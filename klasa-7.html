@@ -24,37 +24,98 @@ body {
 }
 a {text-decoration:none;color:inherit}
 
-/* MENU */
+
+/* MENU PROFESIONALE EDU SCIENCE */
 .topbar {
-  background:#102b50;
-  color:white;
-  padding:15px 6%;
+  min-height:82px;
+  padding:12px 3.5%;
+  background:linear-gradient(100deg,#03152f,#071f43);
+  border-bottom:2px solid #00aaff;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
-  box-shadow:0 4px 15px #102b5030;
+  gap:22px;
+  color:white;
+  box-shadow:0 5px 22px #00152f80;
 }
+
 .brand {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:17px;
+  flex-shrink:0;
 }
+
 .brand-icon {
-  width:43px;height:43px;
-  border-radius:13px;
-  background:#1677d2;
+  width:74px;
+  height:60px;
   display:grid;
   place-items:center;
-  font-size:25px;
+  background:transparent;
+  color:#24caff;
+  font-size:58px;
+  border-radius:0;
+  text-shadow:0 0 16px #00aaff;
 }
-.brand h2 {margin:0;font-size:21px;letter-spacing:1px}
-.brand small {display:block;color:#b9d9fa;margin-top:4px}
-.nav-links {display:flex;gap:25px;align-items:center}
-.nav-links a {font-size:14px;color:#e4efff}
-.nav-links a:hover {color:#70c4ff}
 
-/* HERO */
+.brand h2 {
+  margin:0;
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.brand h2 span {color:#20caff}
+
+.brand small {display:none}
+
+.tagline {
+  border-left:2px solid #159edc;
+  padding-left:28px;
+  color:#f0f5ff;
+  font-size:15px;
+  font-style:italic;
+  white-space:nowrap;
+  flex:1;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:0;
+  flex-shrink:0;
+}
+
+.nav-links a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 20px;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  white-space:nowrap;
+  border-left:1px solid #168acb;
+  transition:.2s;
+}
+
+.nav-links a:first-child {
+  background:linear-gradient(100deg,#00baff,#0873d0);
+  border-radius:30px;
+  border-left:0;
+}
+
+.nav-links a:hover {
+  color:#42d2ff;
+  text-shadow:0 0 10px #00aaff;
+}
+
+.nav-links a:first-child:hover {
+  color:white;
+}
+
 .hero {
   margin:28px auto;
   width:88%;
@@ -227,25 +288,87 @@ footer strong {font-size:17px;letter-spacing:1px;color:white}
   .material-grid {gap:9px}
   .material {padding:13px 10px}
 }
+  
+/* MENU RESPONSIVE */
+@media(max-width:1000px) {
+  .topbar {
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .tagline {
+    font-size:13px;
+  }
+}
+
+@media(max-width:550px) {
+  .topbar {
+    flex-direction:column;
+    align-items:center;
+    padding:14px 10px;
+    gap:12px;
+  }
+
+  .brand {
+    justify-content:center;
+    gap:10px;
+  }
+
+  .brand-icon {
+    width:48px;
+    height:45px;
+    font-size:43px;
+  }
+
+  .brand h2 {
+    font-size:24px;
+  }
+
+  .tagline {
+    border-left:0;
+    border-top:1px solid #159edc;
+    padding:10px 0 0;
+    text-align:center;
+    width:100%;
+    font-size:12px;
+  }
+
+  .nav-links {
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .nav-links a {
+    padding:10px 9px;
+    font-size:12px;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
 <header class="topbar">
+
   <div class="brand">
     <div class="brand-icon">⚛</div>
-    <div>
-      <h2>EDU SCIENCE</h2>
-      <small>Shkenca përmes dijes dhe teknologjisë</small>
-    </div>
+    <h2>EDU <span>SCIENCE</span></h2>
   </div>
+
+  <div class="tagline">
+    Shkenca përmes dijes dhe teknologjisë.
+  </div>
+
   <nav class="nav-links">
-    <a href="index.html">⌂ Kryefaqja</a>
-    <a href="fizike.html">⚛ Fizikë</a>
-    <a href="matematike.html">∑ Matematikë</a>
+    <a href="index.html">⌂ &nbsp; Kryefaqja</a>
+    <a href="fizike.html">♙ &nbsp; Fizikë &nbsp;⌄</a>
+    <a href="matematike.html">▦ &nbsp; Matematikë &nbsp;⌄</a>
+    <a href="index.html" aria-label="Kërko">⌕</a>
   </nav>
+
 </header>
+
 
 <section class="hero">
   <div>
