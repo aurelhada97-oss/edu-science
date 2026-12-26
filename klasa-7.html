@@ -1,608 +1,336 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Fizikë klasa 7 në EDU SCIENCE. Mësime, shpjegime, ushtrime dhe aktivitete shkencore interaktive.">
-<title>Fizikë Klasa 7 | EDU SCIENCE – Mëso duke zbuluar</title>
+<title>Fizikë Klasa 7 | EDU SCIENCE</title>
+<meta name="description" content="Mëso fizikën e klasës së 7-të me EDU SCIENCE. Tema, materiale dhe aktivitete interaktive.">
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+  --navy:#102b50;
+  --blue:#1677d2;
+  --light:#edf4fc;
+  --text:#26364b;
+  --muted:#718096;
+  --white:#ffffff;
 }
-
+* {box-sizing:border-box}
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f6fc;
-    color: #142b4a;
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
 }
+a {text-decoration:none;color:inherit}
 
 /* MENU */
-nav {
-    background: #071f43;
-    color: white;
-    padding: 17px 4%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+.topbar {
+  background:#102b50;
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  box-shadow:0 4px 15px #102b5030;
 }
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 1px;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
-
-.logo span {
-    color: #48b9f5;
+.brand-icon {
+  width:43px;height:43px;
+  border-radius:13px;
+  background:#1677d2;
+  display:grid;
+  place-items:center;
+  font-size:25px;
 }
+.brand h2 {margin:0;font-size:21px;letter-spacing:1px}
+.brand small {display:block;color:#b9d9fa;margin-top:4px}
+.nav-links {display:flex;gap:25px;align-items:center}
+.nav-links a {font-size:14px;color:#e4efff}
+.nav-links a:hover {color:#70c4ff}
 
-.nav-links {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-}
-
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-/* HEADER */
+/* HERO */
 .hero {
-    background: linear-gradient(120deg, #082653, #075c9e, #123b70);
-    color: white;
-    padding: 55px 7%;
-    position: relative;
-    overflow: hidden;
+  margin:28px auto;
+  width:88%;
+  padding:34px 40px;
+  border-radius:22px;
+  background:linear-gradient(120deg,#102b50,#176fc1);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  overflow:hidden;
+  box-shadow:0 12px 30px #173d6725;
 }
-
-.hero h1 {
-    font-size: 38px;
-    margin: 0 0 12px;
+.hero-label {
+  color:#a9d8ff;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
 }
-
-.hero p {
-    font-size: 19px;
-    color: #d9edff;
-    margin: 0;
-}
-
-.hero-symbol {
-    position: absolute;
-    right: 8%;
-    top: 10px;
-    font-size: 125px;
-    opacity: 0.22;
-}
+.hero h1 {font-size:32px;margin:12px 0}
+.hero p {margin:0;color:#d8eaff;line-height:1.6}
+.atom {font-size:82px;opacity:.85;padding:0 25px}
 
 /* MAIN */
-main {
-    max-width: 1450px;
-    margin: 30px auto;
-    padding: 0 22px;
+.container {
+  width:88%;
+  margin:0 auto 40px;
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  gap:25px;
 }
-
-.layout {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 22px;
-    align-items: start;
+.panel {
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 5px 22px #173d6710;
+  border:1px solid #e7edf5;
 }
-
-.section {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 14px #102b5015;
-    margin-bottom: 18px;
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0 0 20px;
 }
-
-.section-title {
-    background: #0c3268;
-    color: white;
-    padding: 17px 20px;
-    font-size: 21px;
-    font-weight: bold;
+.section-heading .heading-icon {
+  width:40px;height:40px;
+  background:#e8f3ff;
+  color:#1677d2;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
 }
+.section-heading h2 {font-size:19px;margin:0;color:#102b50}
+.section-heading p {font-size:12px;color:#8997a8;margin:4px 0 0}
 
-.lesson-list {
-    padding: 10px 16px;
-}
-
+/* LESSONS */
 .lesson {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid #e0e8f2;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 14px;
+  border:1px solid #e9eff6;
+  border-radius:12px;
+  margin-bottom:10px;
+  background:#fff;
+  transition:.2s;
 }
-
-.lesson:last-child {
-    border-bottom: none;
+.lesson:hover {
+  border-color:#9cccf5;
+  background:#f6faff;
+  transform:translateX(3px);
 }
-
-.number {
-    background: #1768c2;
-    color: white;
-    min-width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
+.lesson-icon {
+  flex-shrink:0;
+  width:39px;height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#eaf4ff;
+  font-size:19px;
 }
-
-.lesson-content {
-    flex: 1;
+.lesson-number {
+  color:#8b9aab;
+  font-size:11px;
+  font-weight:bold;
 }
-
-.lesson h3 {
-    font-size: 16px;
-    margin: 0 0 6px;
-    color: #102b50;
-}
-
-.lesson p {
-    font-size: 13px;
-    line-height: 1.5;
-    color: #64748b;
-    margin: 0;
-}
-
-.lesson-link {
-    color: #1768c2;
-    font-weight: bold;
-    text-decoration: none;
-    white-space: nowrap;
-    font-size: 13px;
-}
-
-.lesson-link:hover {
-    text-decoration: underline;
-}
+.lesson-name {font-size:13px;font-weight:bold;color:#263b55;margin-top:4px}
+.lesson-arrow {margin-left:auto;color:#8aa2bc;font-size:20px}
+.lesson a {display:flex;align-items:center;gap:13px;width:100%}
 
 /* MATERIALS */
 .material-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 15px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
-
 .material {
-    min-height: 125px;
-    border-radius: 13px;
-    padding: 18px 12px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  border:1px solid #e8eef6;
+  border-radius:14px;
+  padding:17px 14px;
+  min-height:112px;
+  background:#fbfdff;
 }
-
-.material .symbol {
-    font-size: 32px;
-    margin-bottom: 9px;
+.material-icon {
+  font-size:25px;
+  margin-bottom:10px;
 }
-
-.material h3 {
-    font-size: 16px;
-    margin: 0 0 7px;
-    color: #102b50;
-}
-
-.material p {
-    font-size: 12px;
-    color: #52647c;
-    margin: 0;
-    line-height: 1.4;
-}
-
-.blue {
-    background: #e0edff;
-}
-
-.green {
-    background: #e0f5e7;
-}
-
-.purple {
-    background: #eee7ff;
-}
-
-.orange {
-    background: #ffeadc;
-}
-
-.activity-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 15px;
-}
-
-.activity {
-    text-align: center;
-    border-radius: 13px;
-    padding: 20px 12px;
-    background: #edf3ff;
-}
-
-.activity:nth-child(2) {
-    background: #f0eaff;
-}
-
-.activity .symbol {
-    font-size: 34px;
-}
-
-.activity h3 {
-    font-size: 16px;
-    margin: 9px 0 6px;
-}
-
-.activity p {
-    font-size: 13px;
-    color: #64748b;
-    margin: 0;
-}
-
+.material h3 {font-size:13px;margin:0 0 7px;color:#203b5c}
 .status {
-    display: inline-block;
-    margin-top: 12px;
-    background: #dce7f7;
-    color: #234d7d;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
+  display:inline-block;
+  font-size:10px;
+  color:#7a8798;
+  background:#edf1f5;
+  border-radius:20px;
+  padding:5px 9px;
 }
+.activity-title {
+  font-size:15px;
+  color:#102b50;
+  margin:25px 0 13px;
+}
+.activity {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:1px solid #e8eef6;
+  padding:13px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+.activity-icon {
+  font-size:23px;
+  background:#edf5ff;
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  border-radius:11px;
+}
+.activity strong {font-size:13px;display:block;margin-bottom:5px}
+.activity small {color:#8190a1;font-size:11px}
 
-/* BACK LINK */
 .back {
-    display: inline-block;
-    margin: 15px 0 30px;
-    color: #1768c2;
-    font-weight: bold;
-    text-decoration: none;
+  display:inline-block;
+  margin-top:18px;
+  color:#1677d2;
+  font-size:13px;
+  font-weight:bold;
 }
-
-/* FOOTER */
 footer {
-    background: #071f43;
-    color: white;
-    padding: 25px 5%;
-    text-align: center;
+  background:#102b50;
+  color:#d8e7f8;
+  text-align:center;
+  padding:25px 15px;
+  font-size:12px;
 }
-
-footer p {
-    color: #d3e2f4;
-    font-size: 13px;
+footer strong {font-size:17px;letter-spacing:1px;color:white}
+@media(max-width:850px) {
+  .container {grid-template-columns:1fr}
+  .hero,.container {width:92%}
 }
-
-/* MOBILE */
-@media (max-width: 850px) {
-    .layout {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-symbol {
-        font-size: 85px;
-        right: 5%;
-    }
-
-    .hero h1 {
-        font-size: 29px;
-    }
-}
-
-@media (max-width: 500px) {
-    nav {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .nav-links {
-        justify-content: center;
-        gap: 13px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 38px 22px;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    main {
-        padding: 0 10px;
-        margin-top: 18px;
-    }
-
-    .lesson-list {
-        padding: 8px 12px;
-    }
-
-    .lesson {
-        gap: 10px;
-    }
-
-    .lesson h3 {
-        font-size: 14px;
-    }
-
-    .lesson p {
-        font-size: 12px;
-    }
-
-    .number {
-        min-width: 29px;
-        height: 29px;
-        font-size: 12px;
-    }
-
-    .lesson-link {
-        font-size: 11px;
-    }
-
-    .section-title {
-        font-size: 18px;
-    }
+@media(max-width:550px) {
+  .topbar {padding:13px 5%;align-items:flex-start;flex-direction:column}
+  .nav-links {gap:18px;flex-wrap:wrap}
+  .nav-links a {font-size:12px}
+  .hero {padding:25px 22px;margin:20px auto}
+  .hero h1 {font-size:24px}
+  .hero p {font-size:13px}
+  .atom {font-size:48px;padding:0 0 0 8px}
+  .panel {padding:17px}
+  .material-grid {gap:9px}
+  .material {padding:13px 10px}
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">EDU <span>SCIENCE</span></div>
-    <div class="nav-links">
-        <a href="index.html">⌂ Kryefaqja</a>
-        <a href="fizike.html">⚗ Fizikë</a>
-        <a href="matematike.html">▦ Matematikë</a>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">⚛</div>
+    <div>
+      <h2>EDU SCIENCE</h2>
+      <small>Shkenca përmes dijes dhe teknologjisë</small>
     </div>
-</nav>
-
-<header class="hero">
-    <div class="hero-symbol">⚛</div>
-    <h1>FIZIKË – KLASA 7</h1>
-    <p>Eksploro botën përmes shkencës!</p>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+    <a href="matematike.html">∑ Matematikë</a>
+  </nav>
 </header>
 
-<main>
+<section class="hero">
+  <div>
+    <div class="hero-label">EDU SCIENCE • FIZIKË</div>
+    <h1>Fizikë – Klasa 7</h1>
+    <p>Zbulo energjinë, lëvizjen dhe universin përmes<br>
+    mësimit, eksperimenteve dhe aktiviteteve.</p>
+  </div>
+  <div class="atom">⚛</div>
+</section>
 
-<div class="layout">
+<main class="container">
 
-<!-- TEMAT MËSIMORE -->
-<div class="section">
-    <div class="section-title">📖 Temat mësimore</div>
-
-    <div class="lesson-list">
-
-        <div class="lesson">
-            <div class="number">1</div>
-            <div class="lesson-content">
-                <h3>Përdorimi i energjisë</h3>
-                <p>Mëso për format e energjisë dhe përdorimin e saj në jetën e përditshme.</p>
-            </div>
-            <a class="lesson-link" href="perdorimi-i-energjise.html">Hap ↗</a>
-        </div>
-
-        <div class="lesson">
-            <div class="number">2</div>
-            <div class="lesson-content">
-                <h3>Furnizimi me karburant i banesave</h3>
-                <p>Veprimtari praktike 11.</p>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">3</div>
-            <div class="lesson-content">
-                <h3>Burimet kimike të energjisë</h3>
-                <p>Njohja me burimet kimike të energjisë.</p>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">4</div>
-            <div class="lesson-content">
-                <h3>Energjia e çliruar prej lëndëve djegëse</h3>
-                <p>Veprimtari praktike 12.</p>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">5</div>
-            <div class="lesson-content">
-                <h3>Energjia termike</h3>
-                <p>Njohuri mbi energjinë termike.</p>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">6</div>
-            <div class="lesson-content">
-                <h3>Shkëmbimi i energjisë termike</h3>
-                <p>Veprimtari praktike: Ngrohja e lëngjeve të ndryshme.</p>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">7</div>
-            <div class="lesson-content">
-                <h3>Energjia kinetike</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">8</div>
-            <div class="lesson-content">
-                <h3>Ushtrime</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">9</div>
-            <div class="lesson-content">
-                <h3>Përçimi i energjisë</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">10</div>
-            <div class="lesson-content">
-                <h3>Përçimi i energjisë – Veprimtari praktike</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">11</div>
-            <div class="lesson-content">
-                <h3>Energjia ndryshon formë</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">12</div>
-            <div class="lesson-content">
-                <h3>Ushtrime</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">13</div>
-            <div class="lesson-content">
-                <h3>Ligji i ruajtjes së energjisë</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">14</div>
-            <div class="lesson-content">
-                <h3>Rendimenti</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">15</div>
-            <div class="lesson-content">
-                <h3>Dita dhe nata</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">16</div>
-            <div class="lesson-content">
-                <h3>Qielli i yjëzuar</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">17</div>
-            <div class="lesson-content">
-                <h3>Lëvizja e planetëve</h3>
-            </div>
-        </div>
-
-        <div class="lesson">
-            <div class="number">18</div>
-            <div class="lesson-content">
-                <h3>Rrotullimi dhe orbitat e planetëve</h3>
-            </div>
-        </div>
-
+<section class="panel">
+  <div class="section-heading">
+    <div class="heading-icon">📚</div>
+    <div>
+      <h2>Temat mësimore</h2>
+      <p>Programi mësimor • Klasa 7</p>
     </div>
-</div>
+  </div>
 
-<!-- MATERIALET DHE AKTIVITETET -->
-<div>
+  <div class="lesson">
+    <a href="perdorimi-i-energjise.html">
+      <div class="lesson-icon">⚡</div>
+      <div><div class="lesson-number">TEMA 01</div><div class="lesson-name">Përdorimi i energjisë</div></div>
+      <div class="lesson-arrow">›</div>
+    </a>
+  </div>
 
-    <div class="section">
-        <div class="section-title">▶ Materiale për të mësuar</div>
+  <div class="lesson"><div class="lesson-icon">🔥</div><div><div class="lesson-number">TEMA 02</div><div class="lesson-name">Furnizimi me karburant i banesave – Veprimtari praktike 11</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🧪</div><div><div class="lesson-number">TEMA 03</div><div class="lesson-name">Burimet kimike të energjisë</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🧯</div><div><div class="lesson-number">TEMA 04</div><div class="lesson-name">Energjia e çliruar prej lëndëve djegëse – Veprimtari praktike 12</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🌡️</div><div><div class="lesson-number">TEMA 05</div><div class="lesson-name">Energjia termike</div></div></div>
+  <div class="lesson"><div class="lesson-icon">💧</div><div><div class="lesson-number">TEMA 06</div><div class="lesson-name">Shkëmbimi i energjisë termike. Ngrohja e lëngjeve të ndryshme – Veprimtari praktike</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🏃</div><div><div class="lesson-number">TEMA 07</div><div class="lesson-name">Energjia kinetike</div></div></div>
+  <div class="lesson"><div class="lesson-icon">✏️</div><div><div class="lesson-number">TEMA 08</div><div class="lesson-name">Ushtrime</div></div></div>
+  <div class="lesson"><div class="lesson-icon">➡️</div><div><div class="lesson-number">TEMA 09</div><div class="lesson-name">Përçimi i energjisë</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🔬</div><div><div class="lesson-number">TEMA 10</div><div class="lesson-name">Përçimi i energjisë – Veprimtari praktike</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🔄</div><div><div class="lesson-number">TEMA 11</div><div class="lesson-name">Energjia ndryshon formë</div></div></div>
+  <div class="lesson"><div class="lesson-icon">📝</div><div><div class="lesson-number">TEMA 12</div><div class="lesson-name">Ushtrime</div></div></div>
+  <div class="lesson"><div class="lesson-icon">♻️</div><div><div class="lesson-number">TEMA 13</div><div class="lesson-name">Ligji i ruajtjes së energjisë</div></div></div>
+  <div class="lesson"><div class="lesson-icon">📊</div><div><div class="lesson-number">TEMA 14</div><div class="lesson-name">Rendimenti</div></div></div>
+  <div class="lesson"><div class="lesson-icon">☀️</div><div><div class="lesson-number">TEMA 15</div><div class="lesson-name">Dita dhe nata</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🌌</div><div><div class="lesson-number">TEMA 16</div><div class="lesson-name">Qielli i yjëzuar</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🪐</div><div><div class="lesson-number">TEMA 17</div><div class="lesson-name">Lëvizja e planetëve</div></div></div>
+  <div class="lesson"><div class="lesson-icon">🌍</div><div><div class="lesson-number">TEMA 18</div><div class="lesson-name">Rrotullimi dhe orbitat e planetëve</div></div></div>
 
-        <div class="material-grid">
+  <a class="back" href="fizike.html">← Kthehu te Fizika</a>
+</section>
 
-            <div class="material blue">
-                <div class="symbol">📘</div>
-                <h3>Shpjegime</h3>
-                <p>Mësime të qarta dhe interaktive.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material green">
-                <div class="symbol">📝</div>
-                <h3>Ushtrime</h3>
-                <p>Praktiko njohuritë e fituara.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material purple">
-                <div class="symbol">▶</div>
-                <h3>Video-mësime</h3>
-                <p>Mëso përmes pamjeve dhe demonstrimeve.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material orange">
-                <div class="symbol">📄</div>
-                <h3>Fletë pune</h3>
-                <p>Materiale për praktikë dhe përsëritje.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-        </div>
+<aside class="panel">
+  <div class="section-heading">
+    <div class="heading-icon">🎓</div>
+    <div>
+      <h2>Materiale për të mësuar</h2>
+      <p>Burime ndihmëse për çdo nxënës</p>
     </div>
+  </div>
 
-    <div class="section">
-        <div class="section-title">🎮 Aktivitete interaktive</div>
+  <div class="material-grid">
+    <div class="material"><div class="material-icon">📖</div><h3>Shpjegime mësimore</h3><span class="status">Në përgatitje</span></div>
+    <div class="material"><div class="material-icon">✍️</div><h3>Ushtrime praktike</h3><span class="status">Në përgatitje</span></div>
+    <div class="material"><div class="material-icon">🎬</div><h3>Video-mësime</h3><span class="status">Në përgatitje</span></div>
+    <div class="material"><div class="material-icon">📄</div><h3>Fletë pune</h3><span class="status">Në përgatitje</span></div>
+  </div>
 
-        <div class="activity-grid">
+  <h3 class="activity-title">Aktivitete interaktive</h3>
 
-            <div class="activity">
-                <div class="symbol">⚛️</div>
-                <h3>Test njohurish</h3>
-                <p>Kontrollo sa ke mësuar!</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="activity">
-                <div class="symbol">🧩</div>
-                <h3>Kuiz argëtues</h3>
-                <p>Mëso duke luajtur!</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-        </div>
-    </div>
-
-</div>
-</div>
-
-<a class="back" href="fizike.html">← Kthehu te Fizika</a>
+  <div class="activity">
+    <div class="activity-icon">🧠</div>
+    <div><strong>Test njohurish</strong><small>Kontrollo njohuritë e tua • Në përgatitje</small></div>
+  </div>
+  <div class="activity">
+    <div class="activity-icon">🎯</div>
+    <div><strong>Kuiz argëtues</strong><small>Mëso duke luajtur • Në përgatitje</small></div>
+  </div>
+</aside>
 
 </main>
 
 <footer>
-    <h2>EDU SCIENCE</h2>
-    <p>Shkenca përmes dijes dhe teknologjisë.</p>
-    <p>© 2026 EDU SCIENCE – Të gjitha të drejtat e rezervuara.</p>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>© 2026 EDU SCIENCE</p>
 </footer>
 
 </body>
