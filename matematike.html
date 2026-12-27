@@ -2,71 +2,661 @@
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-  <meta name="description" content="Mëso Matematikën në mënyrë të thjeshtë dhe interaktive me EDU SCIENCE. Mësime, shpjegime, ushtrime dhe veprimtari praktike për nxënësit e shkollës 9-vjeçare.">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matematikë – Mësime dhe Ushtrime | EDU SCIENCE</title>
+
+<meta name="description" content="Mëso Matematikën me EDU SCIENCE. Mësime, shpjegime, ushtrime dhe veprimtari për nxënësit e klasave 6–12.">
+
+<title>Matematikë | EDU SCIENCE</title>
+
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
-header{background:#142b4a;color:white;text-align:center;padding:35px 20px}
-header h1{margin:0 0 10px}
-main{max-width:900px;margin:30px auto;padding:15px}
-.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;border-radius:14px;padding:25px;box-shadow:0 3px 12px #0001}
-.card h3{color:#176b83}
-.card p{color:#64748b;line-height:1.6}
-a{display:inline-block;background:#176b83;color:white;padding:12px 17px;border-radius:8px;text-decoration:none;font-weight:bold}
-a:hover{background:#124c65}
-.back{background:#64748b;margin-top:25px}
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#edf4fc;
+  --text:#26364b;
+  --muted:#718096;
+  --white:#ffffff;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6fb;
+  color:var(--text);
+}
+
+/* HEADER */
+
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.brand-icon{
+  width:45px;
+  height:45px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+  background:linear-gradient(135deg,#1677d2,#45d6c5);
+  font-size:27px;
+  color:white;
+}
+
+.brand span{
+  color:var(--cyan);
+}
+
+.nav-links{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.nav-links a{
+  color:#e8f2ff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:var(--cyan);
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  min-height:350px;
+  padding:55px 7%;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:30px;
+  background:
+    radial-gradient(circle at 80% 40%,#1677d255,transparent 35%),
+    linear-gradient(120deg,#102b50,#145b9d);
+  color:white;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(#ffffff12 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+  background-size:35px 35px;
+  opacity:.45;
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:570px;
+}
+
+.hero-label{
+  display:inline-block;
+  background:#45d6c525;
+  color:var(--cyan);
+  border:1px solid #45d6c566;
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-size:clamp(30px,4vw,47px);
+  line-height:1.15;
+  margin:0 0 18px;
+}
+
+.hero h1 span{
+  color:var(--cyan);
+}
+
+.hero p{
+  color:#d9eaff;
+  line-height:1.8;
+  font-size:16px;
+  max-width:500px;
+  margin:0;
+}
+
+.hero-visual{
+  position:relative;
+  height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+}
+
+.coordinate{
+  position:relative;
+  width:245px;
+  height:215px;
+  border-left:2px solid #b9e9ff;
+  border-bottom:2px solid #b9e9ff;
+  background-image:
+    linear-gradient(#ffffff20 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff20 1px,transparent 1px);
+  background-size:25px 25px;
+  transform:skewY(-8deg);
+}
+
+.coordinate::before{
+  content:"";
+  position:absolute;
+  width:175px;
+  height:3px;
+  background:var(--cyan);
+  left:30px;
+  top:115px;
+  transform:rotate(-35deg);
+  border-radius:5px;
+  box-shadow:0 0 12px #45d6c5;
+}
+
+.coordinate::after{
+  content:"";
+  position:absolute;
+  width:3px;
+  height:170px;
+  background:#b9e9ff;
+  left:50%;
+  top:0;
+  opacity:.9;
+}
+
+.axis-x,.axis-y{
+  position:absolute;
+  color:#b9e9ff;
+  font-weight:bold;
+  font-size:17px;
+}
+
+.axis-x{
+  right:-20px;
+  bottom:-23px;
+}
+
+.axis-y{
+  left:-18px;
+  top:-20px;
+}
+
+.math-symbol{
+  position:absolute;
+  color:var(--cyan);
+  font-size:29px;
+  font-weight:bold;
+  text-shadow:0 0 15px #45d6c5;
+}
+
+.symbol-one{
+  top:0;
+  right:8%;
+}
+
+.symbol-two{
+  bottom:12%;
+  right:0;
+}
+
+.symbol-three{
+  top:20%;
+  left:5%;
+  color:#ffffff;
+}
+
+.symbol-four{
+  bottom:0;
+  left:5%;
+  color:#ffffff;
+}
+
+/* CLASS SECTION */
+
+main{
+  max-width:1200px;
+  margin:45px auto;
+  padding:0 22px;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-heading h2{
+  color:var(--navy);
+  font-size:30px;
+  margin:0 0 10px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  line-height:1.6;
+  margin:0;
+}
+
+.classes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  background:white;
+  border-radius:18px;
+  padding:27px;
+  box-shadow:0 5px 20px #102b5010;
+  border:1px solid #e6edf6;
+  transition:transform .3s,box-shadow .3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 28px #102b5020;
+}
+
+.card-top{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:17px;
+}
+
+.class-icon{
+  width:53px;
+  height:53px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#eaf4ff;
+  color:var(--blue);
+  font-size:27px;
+  font-weight:bold;
+}
+
+.card h3{
+  margin:0;
+  color:var(--navy);
+  font-size:21px;
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+  min-height:48px;
+  margin:0 0 20px;
+}
+
+.card a{
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+  padding:12px 17px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.card a:hover{
+  background:var(--navy);
+}
+
+/* LOWER SECTION */
+
+.discovery{
+  margin:55px 0 15px;
+  padding:35px;
+  border-radius:20px;
+  background:linear-gradient(120deg,#102b50,#1769ae);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  overflow:hidden;
+}
+
+.discovery h2{
+  font-size:26px;
+  margin:0 0 12px;
+}
+
+.discovery p{
+  color:#dcecff;
+  line-height:1.7;
+  margin:0;
+  max-width:650px;
+}
+
+.discovery-icon{
+  font-size:65px;
+  color:var(--cyan);
+  flex-shrink:0;
+}
+
+/* BACK LINK */
+
+.back-wrap{
+  text-align:center;
+  margin:35px 0;
+}
+
+.back{
+  display:inline-block;
+  background:#64748b;
+  color:white;
+  text-decoration:none;
+  padding:12px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.back:hover{
+  background:var(--navy);
+}
+
+/* FOOTER */
+
+footer{
+  background:#0b203b;
+  color:#dce8f5;
+  text-align:center;
+  padding:28px 15px;
+  line-height:1.8;
+}
+
+footer h3{
+  color:white;
+  margin:0 0 8px;
+  letter-spacing:1px;
+}
+
+footer p{
+  margin:5px 0;
+  font-size:14px;
+}
+
+.creator{
+  color:var(--cyan);
+  font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:45px 7%;
+  }
+
+  .hero-content{
+    margin:auto;
+  }
+
+  .hero p{
+    margin:auto;
+  }
+
+  .hero-visual{
+    height:220px;
+  }
+
+  .classes{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px){
+  .topbar{
+    flex-direction:column;
+    text-align:center;
+    padding:15px 10px;
+  }
+
+  .nav-links{
+    justify-content:center;
+    gap:17px;
+  }
+
+  .hero{
+    padding:40px 20px;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+  .hero-visual{
+    height:190px;
+  }
+
+  .coordinate{
+    transform:scale(.8) skewY(-8deg);
+  }
+
+  .classes{
+    grid-template-columns:1fr;
+  }
+
+  main{
+    margin:32px auto;
+    padding:0 15px;
+  }
+
+  .section-heading h2{
+    font-size:25px;
+  }
+
+  .discovery{
+    padding:25px;
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .discovery-icon{
+    font-size:48px;
+  }
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>📐 MATEMATIKË</h1>
-<p>Logjikë • Arsyetim • Zbulim</p>
+
+<header class="topbar">
+
+  <div class="brand">
+    <div class="brand-icon">∑</div>
+    <div>EDU <span>SCIENCE</span></div>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+    <a href="matematike.html">∑ Matematikë</a>
+  </nav>
+
 </header>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="hero-label">MATEMATIKË • LOGJIKË • ZBULIM</div>
+
+    <h1>
+      Matematika është kudo <span>rreth nesh!</span>
+    </h1>
+
+    <p>
+      Zbulo botën e numrave, formulave dhe figurave gjeometrike.
+      Zhvillo logjikën, arsyetimin dhe aftësitë për të zgjidhur
+      probleme nga jeta e përditshme.
+    </p>
+
+  </div>
+
+  <div class="hero-visual">
+
+    <div class="coordinate">
+      <span class="axis-x">x</span>
+      <span class="axis-y">y</span>
+    </div>
+
+    <span class="math-symbol symbol-one">π</span>
+    <span class="math-symbol symbol-two">√</span>
+    <span class="math-symbol symbol-three">∞</span>
+    <span class="math-symbol symbol-four">∑</span>
+
+  </div>
+
+</section>
+
 <main>
-<h2>Zgjidh klasën</h2>
-<div class="classes">
- <div class="card">
-<h3>Klasa 6</h3>
-<p>Njohuri dhe aktivitete interaktive në matematikë.</p>
-<a href="matematike-klasa-6.html">Hyr në klasën 6</a>
-</div> 
-<div class="card">
-<h3>Klasa 7</h3>
-<p>Numrat, veprimet, algjebra dhe gjeometria.</p>
-<a href="matematike-klasa-7.html">Hyr në klasën 7</a>
-</div>
-<div class="card">
-<h3>Klasa 8</h3>
-<p>Algjebra, ekuacionet dhe figurat gjeometrike.</p>
-<a href="matematike-klasa-8.html">Hyr në klasën 8</a>
-</div>
-<div class="card">
-<h3>Klasa 9</h3>
-<p>Funksionet, ekuacionet dhe zbatimet matematikore.</p>
-<a href="matematike-klasa-9.html">Hyr në klasën 9</a>
-</div>
-  <div class="card">
-<h3>Klasa 10</h3>
-<p>Njohuri dhe aktivitete interaktive në matematikë.</p>
-<a href="matematike-klasa-10.html">Hyr në klasën 10</a>
-</div>
 
-<div class="card">
-<h3>Klasa 11</h3>
-<p>Njohuri dhe aktivitete interaktive në matematikë.</p>
-<a href="matematike-klasa-11.html">Hyr në klasën 11</a>
-</div>
+  <div class="section-heading">
+    <h2>Zgjidh klasën</h2>
+    <p>
+      Përzgjidh klasën tënde dhe fillo të eksplorosh botën e matematikës!
+    </p>
+  </div>
 
-<div class="card">
-<h3>Klasa 12</h3>
-<p>Njohuri dhe aktivitete interaktive në matematikë.</p>
-<a href="matematike-klasa-12.html">Hyr në klasën 12</a>
-</div>
-</div>
-<a class="back" href="index.html">← Kthehu në faqen kryesore</a>
+  <div class="classes">
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">＋</div>
+        <h3>Klasa 6</h3>
+      </div>
+      <p>Numrat, veprimet matematikore, thyesat dhe njohuritë fillestare gjeometrike.</p>
+      <a href="matematike-klasa-6.html">Hyr në klasën 6 →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">x²</div>
+        <h3>Klasa 7</h3>
+      </div>
+      <p>Ekuacionet, këndet, ndërtimet gjeometrike, formulat dhe vargjet.</p>
+      <a href="matematike-klasa-7.html">Hyr në klasën 7 →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">△</div>
+        <h3>Klasa 8</h3>
+      </div>
+      <p>Algjebra, ekuacionet, kongruenca e trekëndëshave dhe statistika.</p>
+      <a href="matematike-klasa-8.html">Hyr në klasën 8 →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">√</div>
+        <h3>Klasa 9</h3>
+      </div>
+      <p>Teorema e Pitagorës, gjeometria në hapësirë, formulat dhe probabiliteti.</p>
+      <a href="matematike-klasa-9.html">Hyr në klasën 9 →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">π</div>
+        <h3>Klasa 10</h3>
+      </div>
+      <p>Njohuri matematikore, koncepte algjebrike dhe zbatime gjeometrike.</p>
+      <a href="matematike-klasa-10.html">Hyr në klasën 10 →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">∫</div>
+        <h3>Klasa 11</h3>
+      </div>
+      <p>Konceptet matematikore dhe zhvillimi i aftësive për zgjidhjen e problemave.</p>
+      <a href="matematike-klasa-11.html">Hyr në klasën 11 →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">∞</div>
+        <h3>Klasa 12</h3>
+      </div>
+      <p>Njohuri dhe koncepte matematikore për përgatitjen në nivele më të avancuara.</p>
+      <a href="matematike-klasa-12.html">Hyr në klasën 12 →</a>
+    </div>
+
+  </div>
+
+  <section class="discovery">
+
+    <div>
+      <h2>Mendo, llogarit, zbulo!</h2>
+      <p>
+        Çdo problem ka një zgjidhje. Çdo formulë fsheh një ide.
+        Matematika të ndihmon të kuptosh më mirë botën dhe të
+        mendosh në mënyrë krijuese.
+      </p>
+    </div>
+
+    <div class="discovery-icon">∠</div>
+
+  </section>
+
+  <div class="back-wrap">
+    <a class="back" href="index.html">← Kthehu në faqen kryesore</a>
+  </div>
+
 </main>
+
+<footer>
+  <h3>EDU SCIENCE</h3>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>© 2026 EDU SCIENCE</p>
+  <p class="creator">Krijuar nga Aurel Hada</p>
+</footer>
+
 </body>
 </html>
