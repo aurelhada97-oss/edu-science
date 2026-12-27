@@ -2,78 +2,690 @@
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-  <meta name="description" content="Mëso Fizikën në mënyrë të thjeshtë dhe interaktive me EDU SCIENCE. Mësime, shpjegime, ushtrime dhe veprimtari praktike për nxënësit e shkollës 9-vjeçare.">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fizikë – Mësime dhe Ushtrime | EDU SCIENCE</title>
+
+<meta name="description" content="Mëso Fizikën në mënyrë të thjeshtë dhe interaktive me EDU SCIENCE. Mësime, shpjegime, ushtrime dhe veprimtari praktike për nxënësit.">
+
+<title>Fizikë | EDU SCIENCE</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
-header{background:#142b4a;color:white;padding:35px 20px;text-align:center}
-header h1{font-size:32px;margin:0 0 10px}
-header p{margin:0;color:#d5e4f5}
-main{max-width:900px;margin:30px auto;padding:15px}
-h2{color:#173d68}
-.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;border-radius:14px;padding:24px;box-shadow:0 3px 12px #0001}
-.card h3{color:#174a7c;margin-top:0}
-.card p{color:#64748b;line-height:1.5}
-a{display:inline-block;background:#1769aa;color:white;padding:11px 17px;border-radius:8px;text-decoration:none}
-a:hover{background:#104c80}
-.back{background:#64748b;margin-top:25px}
-footer{text-align:center;padding:25px;color:#64748b}
+:root {
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#35c5e8;
+  --light:#edf4fc;
+  --text:#26364b;
+  --muted:#718096;
+  --white:#ffffff;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* HEADER */
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:17px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon {
+  width:45px;
+  height:45px;
+  border-radius:13px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.brand h1 {
+  font-size:21px;
+  letter-spacing:1px;
+}
+
+.tagline {
+  font-size:12px;
+  color:#c7d9ed;
+}
+
+.nav-links {
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.nav-links a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.nav-links a:hover {
+  color:var(--cyan);
+}
+
+/* HERO */
+.hero {
+  position:relative;
+  overflow:hidden;
+  min-height:340px;
+  padding:45px 7%;
+  background:
+    radial-gradient(circle at 80% 40%,rgba(53,197,232,.22),transparent 30%),
+    linear-gradient(120deg,#102b50,#145b9b 65%,#1677d2);
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:25px;
+  color:white;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);
+  background-size:35px 35px;
+}
+
+.hero-content,
+.hero-visual {
+  position:relative;
+  z-index:1;
+}
+
+.hero-label {
+  display:inline-block;
+  background:rgba(53,197,232,.18);
+  border:1px solid rgba(53,197,232,.5);
+  color:#8de8ff;
+  padding:6px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:16px;
+}
+
+.hero h2 {
+  font-size:clamp(30px,4vw,45px);
+  line-height:1.15;
+  margin-bottom:16px;
+}
+
+.hero p {
+  max-width:520px;
+  color:#d9e9f8;
+  font-size:16px;
+  line-height:1.8;
+}
+
+.hero-visual {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.atom {
+  width:100%;
+  max-width:390px;
+  height:260px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.atom-center {
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#75e7ff,#1688e3);
+  box-shadow:0 0 45px rgba(53,197,232,.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:32px;
+  font-weight:bold;
+  z-index:2;
+}
+
+.orbit {
+  position:absolute;
+  width:280px;
+  height:105px;
+  border:2px solid rgba(130,226,255,.8);
+  border-radius:50%;
+}
+
+.orbit.one {
+  transform:rotate(0deg);
+}
+
+.orbit.two {
+  transform:rotate(60deg);
+}
+
+.orbit.three {
+  transform:rotate(-60deg);
+}
+
+.electron {
+  position:absolute;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#ffd166;
+  box-shadow:0 0 15px #ffd166;
+}
+
+.electron.one {
+  top:55px;
+  right:62px;
+}
+
+.electron.two {
+  bottom:48px;
+  left:65px;
+}
+
+.atom-symbol {
+  position:absolute;
+  color:#a9eaff;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.atom-symbol.one {
+  top:5px;
+  left:55px;
+}
+
+.atom-symbol.two {
+  bottom:5px;
+  right:55px;
+}
+
+/* MAIN */
+main {
+  width:86%;
+  max-width:1250px;
+  margin:40px auto;
+}
+
+.intro {
+  margin-bottom:25px;
+}
+
+.intro h2 {
+  font-size:29px;
+  color:var(--navy);
+  margin-bottom:7px;
+}
+
+.intro p {
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* CLASS CARDS */
+.classes {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card {
+  position:relative;
+  overflow:hidden;
+  background:white;
+  border:1px solid #e6edf5;
+  border-radius:19px;
+  padding:24px;
+  box-shadow:0 6px 22px rgba(16,43,80,.06);
+  transition:transform .25s,box-shadow .25s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 13px 28px rgba(16,43,80,.12);
+}
+
+.card::after {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.class-icon {
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  background:#e8f4ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+}
+
+.class-number {
+  color:#c5d8eb;
+  font-size:27px;
+  font-weight:bold;
+}
+
+.card h3 {
+  color:#174a7c;
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  min-height:47px;
+  margin-bottom:18px;
+}
+
+.card a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(110deg,#1769aa,#1677d2);
+  color:white;
+  padding:12px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.card a:hover {
+  background:var(--navy);
+}
+
+.card a span {
+  font-size:20px;
+}
+
+/* BOTTOM SECTION */
+.discovery {
+  margin-top:35px;
+  padding:25px 28px;
+  border-radius:18px;
+  background:linear-gradient(120deg,#102b50,#176bb0);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.discovery h3 {
+  font-size:21px;
+  margin-bottom:5px;
+}
+
+.discovery p {
+  color:#d4e7f8;
+  font-size:14px;
+  max-width:650px;
+}
+
+.discovery-icon {
+  flex-shrink:0;
+  width:65px;
+  height:65px;
+  border-radius:18px;
+  background:rgba(255,255,255,.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:35px;
+}
+
+/* BACK */
+.back {
+  display:inline-block;
+  margin-top:27px;
+  color:var(--blue);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.back:hover {
+  text-decoration:underline;
+}
+
+/* FOOTER */
+footer {
+  background:#102b50;
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+  margin-top:45px;
+}
+
+footer h3 {
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+footer p {
+  color:#c7d9ed;
+  font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px) {
+  .classes {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero {
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:650px) {
+  .topbar {
+    flex-direction:column;
+    text-align:center;
+    padding:16px 12px;
+  }
+
+  .brand {
+    justify-content:center;
+  }
+
+  .nav-links {
+    justify-content:center;
+    gap:20px;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:38px 6%;
+  }
+
+  .hero p {
+    margin:auto;
+  }
+
+  .atom {
+    max-width:320px;
+    height:220px;
+  }
+
+  .orbit {
+    width:230px;
+    height:88px;
+  }
+
+  main {
+    width:91%;
+    margin:30px auto;
+  }
+
+  .intro h2 {
+    font-size:25px;
+  }
+
+  .classes {
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+  .card {
+    padding:22px;
+  }
+
+  .card p {
+    min-height:auto;
+  }
+
+  .discovery {
+    padding:21px;
+  }
+}
+
+@media(max-width:380px) {
+  .nav-links {
+    gap:13px;
+  }
+
+  .nav-links a {
+    font-size:13px;
+  }
+
+  .atom {
+    transform:scale(.9);
+  }
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>EDU SCIENCE</h1>
-<p>FIZIKË – Mëso, Eksploro, Zbulo!</p>
+
+<header class="topbar">
+
+  <div class="brand">
+    <div class="brand-icon">⚛</div>
+    <div>
+      <h1>EDU SCIENCE</h1>
+      <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+
 </header>
+
+<section class="hero">
+
+  <div class="hero-content">
+    <span class="hero-label">EKSPLOZO BOTËN E SHKENCËS</span>
+
+    <h2>Fizika shpjegon botën që na rrethon!</h2>
+
+    <p>
+      Zbulo ligjet e natyrës, kupto dukuritë fizike dhe
+      eksploro lidhjen e shkencës me jetën e përditshme.
+      Mëso përmes shpjegimeve, eksperimenteve dhe
+      aktiviteteve praktike.
+    </p>
+  </div>
+
+  <div class="hero-visual">
+    <div class="atom">
+      <div class="orbit one"></div>
+      <div class="orbit two"></div>
+      <div class="orbit three"></div>
+
+      <div class="atom-center">⚛</div>
+
+      <div class="electron one"></div>
+      <div class="electron two"></div>
+
+      <div class="atom-symbol one">E=mc²</div>
+      <div class="atom-symbol two">F=ma</div>
+    </div>
+  </div>
+
+</section>
+
 <main>
-<h2>Zgjidh klasën</h2>
-<div class="classes">
-   <div class="card">
-<h3>Klasa 6</h3>
-<p>Njohuri dhe aktivitete interaktive në fizikë.</p>
-<a href="klasa-6.html">Hyr në klasën 6</a>
-</div> 
-<div class="card">
 
-<h3>Klasa 7</h3>
-<p>Njohuri dhe aktivitete interaktive në fizikë.</p>
-<a href="klasa-7.html">Hyr në klasën 7</a>
-</div>
-<div class="card">
-<h3>Klasa 8</h3>
-<p>Mësime, ushtrime dhe eksperimente fizike.</p>
-<a href="klasa-8.html">Hyr në klasën 8</a>
-</div>
-<div class="card">
-<h3>Klasa 9</h3>
-<p>Konceptet fizike dhe zbatimet praktike.</p>
-<a href="klasa-9.html">Hyr në klasën 9</a>
-</div>
+  <section class="intro">
+    <h2>Zgjidh klasën</h2>
+    <p>
+      Zgjidh nivelin tënd dhe fillo të eksplorosh botën e fizikës.
+    </p>
+  </section>
 
-<div class="card">
-<h3>Klasa 10</h3>
-<p>Njohuri dhe aktivitete interaktive në fizikë.</p>
-<a href="klasa-10.html">Hyr në klasën 10</a>
-</div>
+  <section class="classes">
 
-<div class="card">
-<h3>Klasa 11</h3>
-<p>Njohuri dhe aktivitete interaktive në fizikë.</p>
-<a href="klasa-11.html">Hyr në klasën 11</a>
-</div>
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">🌍</div>
+        <span class="class-number">06</span>
+      </div>
+      <h3>Fizikë – Klasa 6</h3>
+      <p>
+        Njohuri fillestare mbi botën fizike, dukuritë natyrore
+        dhe zbulimin përmes vëzhgimit.
+      </p>
+      <a href="klasa-6.html">Hyr në klasën 6 <span>→</span></a>
+    </div>
 
-<div class="card">
-<h3>Klasa 12</h3>
-<p>Njohuri dhe aktivitete interaktive në fizikë.</p>
-<a href="klasa-12.html">Hyr në klasën 12</a>
-</div> 
-</div>
-<a class="back" href="index.html">← Kthehu te faqja kryesore</a>
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">⚡</div>
+        <span class="class-number">07</span>
+      </div>
+      <h3>Fizikë – Klasa 7</h3>
+      <p>
+        Eksploro energjinë, burimet e saj dhe dukuritë
+        fizike përmes shembujve praktikë.
+      </p>
+      <a href="klasa-7.html">Hyr në klasën 7 <span>→</span></a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">🔊</div>
+        <span class="class-number">08</span>
+      </div>
+      <h3>Fizikë – Klasa 8</h3>
+      <p>
+        Mëso për tingullin, valët, magnetizmin
+        dhe përdorimet e elektromagnetit.
+      </p>
+      <a href="klasa-8.html">Hyr në klasën 8 <span>→</span></a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">💡</div>
+        <span class="class-number">09</span>
+      </div>
+      <h3>Fizikë – Klasa 9</h3>
+      <p>
+        Eksploro elektricitetin, qarqet elektrike
+        dhe zbatimet e fizikës në teknologji.
+      </p>
+      <a href="klasa-9.html">Hyr në klasën 9 <span>→</span></a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">🔬</div>
+        <span class="class-number">10</span>
+      </div>
+      <h3>Fizikë – Klasa 10</h3>
+      <p>
+        Zbulo konceptet themelore të fizikës
+        dhe lidhjen e tyre me botën reale.
+      </p>
+      <a href="klasa-10.html">Hyr në klasën 10 <span>→</span></a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">🧲</div>
+        <span class="class-number">11</span>
+      </div>
+      <h3>Fizikë – Klasa 11</h3>
+      <p>
+        Thello njohuritë mbi ligjet fizike,
+        energjinë dhe dukuritë natyrore.
+      </p>
+      <a href="klasa-11.html">Hyr në klasën 11 <span>→</span></a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="class-icon">🚀</div>
+        <span class="class-number">12</span>
+      </div>
+      <h3>Fizikë – Klasa 12</h3>
+      <p>
+        Eksploro koncepte më të avancuara
+        dhe zbatimet e tyre shkencore.
+      </p>
+      <a href="klasa-12.html">Hyr në klasën 12 <span>→</span></a>
+    </div>
+
+  </section>
+
+  <section class="discovery">
+    <div>
+      <h3>Shkenca fillon me një pyetje!</h3>
+      <p>
+        Vëzhgo, eksperimento, zbulo dhe kupto se si funksionon
+        bota përmes fizikës.
+      </p>
+    </div>
+
+    <div class="discovery-icon">🔭</div>
+  </section>
+
+  <a class="back" href="index.html">← Kthehu te faqja kryesore</a>
+
 </main>
-<footer>© 2026 EDU SCIENCE | Mëso përmes zbulimit</footer>
+
+<footer>
+  <h3>EDU SCIENCE</h3>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>© 2026 EDU SCIENCE</p>
+</footer>
+
 </body>
 </html>
