@@ -4,75 +4,844 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Fizikë Klasa 6 | EDU SCIENCE</title>
-<meta name="description" content="Fizikë për klasën e 6-të në EDU SCIENCE. Një hapësirë për mësime, ushtrime dhe aktivitete shkencore.">
+<meta name="description" content="Mëso fizikën e klasës së 6-të me EDU SCIENCE. Pasqyrimi dhe përthyerja e dritës, elektriciteti dhe qarqet elektrike.">
 
 <style>
+:root {
+  --navy:#102b50;
+  --blue:#1677d2;
+  --light:#edf4fc;
+  --text:#26364b;
+  --muted:#718096;
+  --white:#ffffff;
+}
+
+* {
+  box-sizing:border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #17243a;
-    margin: 0;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
 }
-header {
-    background: #102b50;
-    color: white;
-    padding: 25px 7%;
+
+a {
+  text-decoration:none;
+  color:inherit;
 }
-main {
-    padding: 30px 7%;
+
+/* MENU PROFESIONALE EDU SCIENCE */
+
+.topbar {
+  min-height:82px;
+  padding:12px 3.5%;
+  background:linear-gradient(100deg,#03152f,#071f43);
+  border-bottom:2px solid #00aaff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  color:white;
+  box-shadow:0 5px 22px #00152f80;
 }
-.card {
-    background: white;
-    padding: 22px;
-    margin: 18px 0;
-    border-radius: 10px;
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:17px;
+  flex-shrink:0;
 }
+
+.brand-icon {
+  width:74px;
+  height:60px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  color:#24caff;
+  font-size:58px;
+  border-radius:0;
+  text-shadow:0 0 16px #00aaff;
+}
+
+.brand h2 {
+  margin:0;
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.brand h2 span {
+  color:#20caff;
+}
+
+.brand small {
+  display:none;
+}
+
+.tagline {
+  border-left:2px solid #159edc;
+  padding-left:28px;
+  color:#f0f5ff;
+  font-size:15px;
+  font-style:italic;
+  white-space:nowrap;
+  flex:1;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:0;
+  flex-shrink:0;
+}
+
+.nav-links a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 20px;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  white-space:nowrap;
+  border-left:1px solid #168acb;
+  transition:.2s;
+}
+
+.nav-links a:first-child {
+  background:linear-gradient(100deg,#00baff,#0873d0);
+  border-radius:30px;
+  border-left:0;
+}
+
+.nav-links a:hover {
+  color:#42d2ff;
+  text-shadow:0 0 10px #00aaff;
+}
+
+.nav-links a:first-child:hover {
+  color:white;
+}
+
+/* HERO */
+
+.hero {
+  margin:28px auto;
+  width:88%;
+  min-height:275px;
+  padding:42px 48px;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 85% 50%,#1264a8 0%,transparent 42%),
+    linear-gradient(115deg,#061a38,#0b315d 65%,#07518b);
+  border:1px solid #1768a4;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  overflow:hidden;
+  box-shadow:0 12px 35px #082c5035;
+  position:relative;
+}
+
+.hero-content {
+  position:relative;
+  z-index:3;
+  max-width:650px;
+}
+
+.hero-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#48caff;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.hero-dot {
+  width:8px;
+  height:8px;
+  background:#35d2ff;
+  border-radius:50%;
+  box-shadow:0 0 12px #35d2ff;
+}
+
+.hero h1 {
+  font-size:38px;
+  line-height:1.2;
+  letter-spacing:1px;
+  margin:19px 0 13px;
+  color:white;
+}
+
+.hero h1 span {
+  color:#48caff;
+}
+
+.hero-content p {
+  max-width:500px;
+  font-size:15px;
+  line-height:1.8;
+  color:#d0e7ff;
+}
+
+.hero-bottom {
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+  margin-top:24px;
+  color:#62ceff;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+/* ILUSTRIMI: DRITA DHE ELEKTRICITETI */
+
+.hero-visual {
+  position:relative;
+  width:260px;
+  height:210px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  z-index:2;
+}
+
+.hero-glow {
+  position:absolute;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:#008dff;
+  filter:blur(55px);
+  opacity:.5;
+}
+
+.prism {
+  position:absolute;
+  width:0;
+  height:0;
+  border-left:66px solid transparent;
+  border-right:66px solid transparent;
+  border-bottom:118px solid rgba(75,205,255,.32);
+  filter:drop-shadow(0 0 15px #32caff);
+  z-index:3;
+}
+
+.prism:after {
+  content:"";
+  position:absolute;
+  left:-52px;
+  top:17px;
+  width:0;
+  height:0;
+  border-left:52px solid transparent;
+  border-right:52px solid transparent;
+  border-bottom:92px solid rgba(130,225,255,.22);
+}
+
+.light-ray {
+  position:absolute;
+  width:95px;
+  height:4px;
+  left:4px;
+  top:89px;
+  background:linear-gradient(90deg,#ffffff,#50caff);
+  border-radius:5px;
+  box-shadow:0 0 12px #42caff;
+  transform:rotate(-9deg);
+}
+
+.spectrum {
+  position:absolute;
+  width:105px;
+  height:5px;
+  right:-1px;
+  top:84px;
+  border-radius:10px;
+  background:linear-gradient(90deg,
+    #ff4a55,
+    #ffad35,
+    #fff35a,
+    #4ee88c,
+    #39aaff,
+    #a16bff
+  );
+  box-shadow:0 0 12px #36baff;
+  transform:rotate(17deg);
+}
+
+.electric-symbol {
+  position:absolute;
+  right:8px;
+  bottom:17px;
+  color:#7be4ff;
+  font-size:55px;
+  text-shadow:0 0 15px #00aaff,0 0 30px #008cff;
+  z-index:4;
+}
+
+.orbit {
+  position:absolute;
+  width:210px;
+  height:85px;
+  border:1px solid rgba(67,195,255,.5);
+  border-radius:50%;
+  box-shadow:0 0 12px #00aaff;
+}
+
+.orbit-one {
+  transform:rotate(55deg);
+}
+
+.orbit-two {
+  transform:rotate(-55deg);
+}
+
+/* MAIN */
+
+.container {
+  width:88%;
+  margin:0 auto 40px;
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  gap:25px;
+}
+
+.panel {
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 5px 22px #173d6710;
+  border:1px solid #e7edf5;
+}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0 0 20px;
+}
+
+.section-heading .heading-icon {
+  width:40px;
+  height:40px;
+  background:#e8f3ff;
+  color:#1677d2;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  flex-shrink:0;
+}
+
+.section-heading h2 {
+  font-size:19px;
+  margin:0;
+  color:#102b50;
+}
+
+.section-heading p {
+  font-size:12px;
+  color:#8997a8;
+  margin:4px 0 0;
+}
+
+/* LESSONS */
+
+.lesson {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 14px;
+  border:1px solid #e9eff6;
+  border-radius:12px;
+  margin-bottom:10px;
+  background:#fff;
+  transition:.2s;
+}
+
+.lesson:hover {
+  border-color:#9cccf5;
+  background:#f6faff;
+  transform:translateX(3px);
+}
+
+.lesson-icon {
+  flex-shrink:0;
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#eaf4ff;
+  font-size:19px;
+}
+
+.lesson-number {
+  color:#8b9aab;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.lesson-name {
+  font-size:13px;
+  font-weight:bold;
+  color:#263b55;
+  margin-top:4px;
+  line-height:1.5;
+}
+
+.lesson-arrow {
+  margin-left:auto;
+  color:#8aa2bc;
+  font-size:20px;
+}
+
+/* MATERIALS */
+
+.material-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.material {
+  border:1px solid #e8eef6;
+  border-radius:14px;
+  padding:17px 14px;
+  min-height:112px;
+  background:#fbfdff;
+}
+
+.material-icon {
+  font-size:25px;
+  margin-bottom:10px;
+}
+
+.material h3 {
+  font-size:13px;
+  margin:0 0 7px;
+  color:#203b5c;
+}
+
+.status {
+  display:inline-block;
+  font-size:10px;
+  color:#7a8798;
+  background:#edf1f5;
+  border-radius:20px;
+  padding:5px 9px;
+}
+
+.activity-title {
+  font-size:15px;
+  color:#102b50;
+  margin:25px 0 13px;
+}
+
+.activity {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:1px solid #e8eef6;
+  padding:13px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.activity-icon {
+  font-size:23px;
+  background:#edf5ff;
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  flex-shrink:0;
+}
+
+.activity strong {
+  font-size:13px;
+  display:block;
+  margin-bottom:5px;
+}
+
+.activity small {
+  color:#8190a1;
+  font-size:11px;
+}
+
 .back {
-    display: inline-block;
-    background: #102b50;
-    color: white;
-    padding: 12px 18px;
-    border-radius: 6px;
-    text-decoration: none;
+  display:inline-block;
+  margin-top:18px;
+  color:#1677d2;
+  font-size:13px;
+  font-weight:bold;
 }
+
+/* FOOTER */
+
 footer {
-    background: #102b50;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
+  background:#102b50;
+  color:#d8e7f8;
+  text-align:center;
+  padding:25px 15px;
+  font-size:12px;
+}
+
+footer strong {
+  font-size:17px;
+  letter-spacing:1px;
+  color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .topbar {
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  .tagline {
+    font-size:13px;
+  }
+}
+
+@media(max-width:850px) {
+  .container {
+    grid-template-columns:1fr;
+  }
+
+  .hero,
+  .container {
+    width:92%;
+  }
+}
+
+@media(max-width:550px) {
+  .topbar {
+    padding:14px 10px;
+    align-items:center;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .brand {
+    justify-content:center;
+    gap:10px;
+  }
+
+  .brand-icon {
+    width:48px;
+    height:45px;
+    font-size:43px;
+  }
+
+  .brand h2 {
+    font-size:24px;
+  }
+
+  .tagline {
+    border-left:0;
+    border-top:1px solid #159edc;
+    padding:10px 0 0;
+    text-align:center;
+    width:100%;
+    font-size:12px;
+  }
+
+  .nav-links {
+    width:100%;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .nav-links a {
+    padding:10px 9px;
+    font-size:12px;
+  }
+
+  .hero {
+    padding:27px 22px;
+    margin:20px auto;
+    min-height:240px;
+    gap:0;
+  }
+
+  .hero-content {
+    max-width:100%;
+  }
+
+  .hero h1 {
+    font-size:27px;
+  }
+
+  .hero-content p {
+    font-size:13px;
+  }
+
+  .hero-visual {
+    width:100%;
+    height:130px;
+  }
+
+  .prism {
+    transform:scale(.75);
+  }
+
+  .hero-bottom {
+    gap:12px;
+    font-size:9px;
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  .material-grid {
+    gap:9px;
+  }
+
+  .material {
+    padding:13px 10px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>FIZIKË – KLASA 6</h1>
-<p>Eksploro botën e fizikës përmes dijes dhe zbulimit!</p>
+<header class="topbar">
+
+  <div class="brand">
+    <div class="brand-icon">⚛</div>
+    <h2>EDU <span>SCIENCE</span></h2>
+  </div>
+
+  <div class="tagline">
+    Shkenca përmes dijes dhe teknologjisë.
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html">⌂ &nbsp; Kryefaqja</a>
+    <a href="fizike.html">♙ &nbsp; Fizikë &nbsp;⌄</a>
+    <a href="matematike.html">▦ &nbsp; Matematikë &nbsp;⌄</a>
+    <a href="index.html" aria-label="Kërko">⌕</a>
+  </nav>
+
 </header>
 
-<main>
+<section class="hero">
 
-<div class="card">
-<h2>Mirë se vjen në Fizikën e klasës së 6-të!</h2>
-<p>Kjo hapësirë do të përmbajë mësime, shpjegime, ushtrime dhe aktivitete interaktive.</p>
-</div>
+  <div class="hero-content">
 
-<div class="card">
-<h2>Temat mësimore</h2>
-<p>Përmbajtja mësimore do të plotësohet në një fazë të mëvonshme.</p>
-</div>
+    <div class="hero-label">
+      <span class="hero-dot"></span>
+      EDU SCIENCE / FIZIKË
+    </div>
 
-<a class="back" href="fizike.html">← Kthehu te Fizika</a>
+    <h1>FIZIKË <span>– KLASA 6</span></h1>
+
+    <p>
+      Eksploro botën e dritës dhe elektricitetit.
+      Zbulo si pasqyrohet dhe përthyhet drita,
+      si përçojnë lëndët elektricitetin dhe si ndërtohen qarqet elektrike.
+    </p>
+
+    <div class="hero-bottom">
+      <span>✦ MËSO</span>
+      <span>✦ EKSPLORO</span>
+      <span>✦ ZBULO</span>
+    </div>
+
+  </div>
+
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="hero-glow"></div>
+    <div class="light-ray"></div>
+    <div class="prism"></div>
+    <div class="spectrum"></div>
+    <div class="electric-symbol">ϟ</div>
+  </div>
+
+</section>
+
+<main class="container">
+
+<section class="panel">
+
+  <div class="section-heading">
+    <div class="heading-icon">📚</div>
+    <div>
+      <h2>Temat mësimore</h2>
+      <p>Programi mësimor • Klasa 6</p>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">🪞</div>
+    <div>
+      <div class="lesson-number">TEMA 01</div>
+      <div class="lesson-name">Pasqyrimi i dritës</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">🔭</div>
+    <div>
+      <div class="lesson-number">TEMA 02 · VEPRIMTARI PRAKTIKE</div>
+      <div class="lesson-name">Ndërtimi i periskopit</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">🌈</div>
+    <div>
+      <div class="lesson-number">TEMA 03</div>
+      <div class="lesson-name">Përthyerja e dritës</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">⚡</div>
+    <div>
+      <div class="lesson-number">TEMA 04</div>
+      <div class="lesson-name">Cilat lëndë e përçojnë elektricitetin?</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">💧</div>
+    <div>
+      <div class="lesson-number">TEMA 05</div>
+      <div class="lesson-name">A e përçon uji elektricitetin?</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">🔌</div>
+    <div>
+      <div class="lesson-number">TEMA 06</div>
+      <div class="lesson-name">A e përçojnë njësoj elektricitetin metalet e ndryshme?</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">🛠️</div>
+    <div>
+      <div class="lesson-number">TEMA 07</div>
+      <div class="lesson-name">Lëndët e përshtatshme për pajisje elektrike</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">🧪</div>
+    <div>
+      <div class="lesson-number">TEMA 08 · PROJEKT</div>
+      <div class="lesson-name">Materialet dhe elektriciteti</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <div class="lesson">
+    <div class="lesson-icon">🔋</div>
+    <div>
+      <div class="lesson-number">TEMA 09</div>
+      <div class="lesson-name">Simbolet e qarkut elektrik</div>
+    </div>
+    <div class="lesson-arrow">›</div>
+  </div>
+
+  <a class="back" href="fizike.html">← Kthehu te Fizika</a>
+
+</section>
+
+<aside class="panel">
+
+  <div class="section-heading">
+    <div class="heading-icon">🎓</div>
+    <div>
+      <h2>Materiale për të mësuar</h2>
+      <p>Burime ndihmëse për çdo nxënës</p>
+    </div>
+  </div>
+
+  <div class="material-grid">
+
+    <div class="material">
+      <div class="material-icon">📖</div>
+      <h3>Shpjegime mësimore</h3>
+      <span class="status">Në përgatitje</span>
+    </div>
+
+    <div class="material">
+      <div class="material-icon">✍️</div>
+      <h3>Ushtrime praktike</h3>
+      <span class="status">Në përgatitje</span>
+    </div>
+
+    <div class="material">
+      <div class="material-icon">🎬</div>
+      <h3>Video-mësime</h3>
+      <span class="status">Në përgatitje</span>
+    </div>
+
+    <div class="material">
+      <div class="material-icon">📄</div>
+      <h3>Fletë pune</h3>
+      <span class="status">Në përgatitje</span>
+    </div>
+
+  </div>
+
+  <h3 class="activity-title">Aktivitete interaktive</h3>
+
+  <div class="activity">
+    <div class="activity-icon">🧠</div>
+    <div>
+      <strong>Test njohurish</strong>
+      <small>Kontrollo njohuritë e tua • Në përgatitje</small>
+    </div>
+  </div>
+
+  <div class="activity">
+    <div class="activity-icon">🎯</div>
+    <div>
+      <strong>Kuiz argëtues</strong>
+      <small>Mëso duke luajtur • Në përgatitje</small>
+    </div>
+  </div>
+
+</aside>
 
 </main>
 
 <footer>
-<h3>EDU SCIENCE</h3>
-<p>Shkenca përmes dijes dhe teknologjisë.</p>
-<p>© 2026 EDU SCIENCE</p>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>© 2026 EDU SCIENCE</p>
 </footer>
 
 </body>
