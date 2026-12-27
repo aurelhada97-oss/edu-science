@@ -4,571 +4,482 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Matematikë për klasën e 9-të në EDU SCIENCE. Teorema e Pitagorës, gjeometri, algjebër, statistikë dhe probabilitet.">
+
+<meta name="description" content="Matematikë për klasën e 9-të në EDU SCIENCE. Mësime, shpjegime, ushtrime dhe veprimtari matematikore.">
+
 <title>Matematikë Klasa 9 | EDU SCIENCE</title>
 
 <style>
 :root {
-    --navy:#10243f;
-    --blue:#1769aa;
-    --cyan:#35c6e8;
-    --orange:#ffad42;
-    --light:#edf4fc;
-    --text:#26364b;
-    --muted:#718096;
-    --white:#ffffff;
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#35c5e8;
+  --light:#edf4fc;
+  --text:#26364b;
+  --muted:#718096;
+  --white:#ffffff;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 body {
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f7fb;
-    color:var(--text);
+  font-family:Arial, sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.6;
 }
 
 /* HEADER */
-
 .topbar {
-    background:var(--navy);
-    color:white;
-    padding:18px 7%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
+  background:var(--navy);
+  color:white;
+  padding:17px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
 }
 
 .brand {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:21px;
-    font-weight:bold;
-    letter-spacing:.5px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
 .brand-icon {
-    width:42px;
-    height:42px;
-    border-radius:12px;
-    background:linear-gradient(135deg,#1769aa,#35c6e8);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:22px;
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#35c5e8,#1677d2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+  font-weight:bold;
+  color:white;
+}
+
+.brand h1 {
+  font-size:21px;
+  letter-spacing:1px;
 }
 
 .tagline {
-    font-size:12px;
-    color:#c5d9ef;
-    margin-top:4px;
+  font-size:12px;
+  color:#c7d9ed;
 }
 
 .nav-links {
-    display:flex;
-    gap:24px;
-    flex-wrap:wrap;
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
 }
 
 .nav-links a {
-    color:white;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:bold;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
 }
 
-.nav-links a:hover { color:var(--orange); }
+.nav-links a:hover {
+  color:var(--cyan);
+}
 
 /* HERO */
-
 .hero {
-    position:relative;
-    overflow:hidden;
-    min-height:340px;
-    padding:42px 7%;
-    background:linear-gradient(115deg,#10243f,#174d78 65%,#1769aa);
-    color:white;
-    display:grid;
-    grid-template-columns:1.05fr .95fr;
-    align-items:center;
-    gap:25px;
-}
-
-.hero-content {
-    position:relative;
-    z-index:2;
-}
-
-.hero-label {
-    display:inline-block;
-    background:#ffffff16;
-    border:1px solid #ffffff40;
-    padding:8px 14px;
-    border-radius:30px;
-    color:#ffd08a;
-    font-size:12px;
-    font-weight:bold;
-    letter-spacing:1px;
-}
-
-.hero h1 {
-    font-size:36px;
-    line-height:1.2;
-    margin:18px 0 12px;
-}
-
-.hero p {
-    max-width:500px;
-    line-height:1.7;
-    color:#d6e8f8;
-    font-size:15px;
-}
-
-.formula {
-    display:inline-block;
-    margin-top:10px;
-    padding:12px 20px;
-    border-radius:12px;
-    background:#ffad4220;
-    border:1px solid #ffad4270;
-    color:#ffd08a;
-    font-size:23px;
-    font-weight:bold;
-    letter-spacing:1px;
-}
-
-/* ILUSTRIMI PITAGORA */
-
-.pythagoras-scene {
-    position:relative;
-    width:100%;
-    max-width:410px;
-    height:270px;
-    margin:auto;
-}
-
-.wall {
-    position:absolute;
-    right:35px;
-    top:8px;
-    width:150px;
-    height:215px;
-    border-right:7px solid #75c6ed;
-    border-top:2px solid #75c6ed;
-    background:repeating-linear-gradient(
-        0deg,
-        #ffffff08 0px,
-        #ffffff08 1px,
-        transparent 1px,
-        transparent 27px
-    );
-}
-
-.ground {
-    position:absolute;
-    bottom:28px;
-    left:20px;
-    right:25px;
-    height:5px;
-    background:#9bdcf5;
-    border-radius:5px;
-    box-shadow:0 5px 15px #0004;
-}
-
-.ladder {
-    position:absolute;
-    width:245px;
-    height:7px;
-    left:66px;
-    top:135px;
-    background:linear-gradient(90deg,#ffad42,#ffda8c);
-    border-radius:8px;
-    transform:rotate(-48deg);
-    transform-origin:left center;
-    box-shadow:0 4px 12px #0006;
-}
-
-.ladder::before {
-    content:"";
-    position:absolute;
-    left:15px;
-    right:15px;
-    top:-7px;
-    height:21px;
-    background:repeating-linear-gradient(
-        90deg,
-        transparent 0px,
-        transparent 25px,
-        #ffe0a6 25px,
-        #ffe0a6 28px
-    );
-}
-
-.triangle-side {
-    position:absolute;
-    left:65px;
-    bottom:33px;
-    width:245px;
-    height:1px;
-    background:#ffad42;
-}
-
-.triangle-height {
-    position:absolute;
-    right:32px;
-    bottom:32px;
-    height:190px;
-    width:2px;
-    background:#35c6e8;
-}
-
-.right-angle {
-    position:absolute;
-    right:33px;
-    bottom:32px;
-    width:18px;
-    height:18px;
-    border-left:2px solid #35c6e8;
-    border-top:2px solid #35c6e8;
-}
-
-.dimension {
-    position:absolute;
-    font-size:14px;
-    font-weight:bold;
-    padding:6px 9px;
-    border-radius:7px;
-    background:#10243fdd;
-    border:1px solid #ffffff40;
-}
-
-.dim-a {
-    bottom:5px;
-    left:165px;
-    color:#ffca78;
-}
-
-.dim-b {
-    right:3px;
-    top:105px;
-    color:#70e5ff;
-}
-
-.dim-c {
-    left:125px;
-    top:35px;
-    color:#ffca78;
-}
-
-.scene-caption {
-    position:absolute;
-    left:20px;
-    top:8px;
-    color:#d6e8f8;
-    font-size:12px;
-    letter-spacing:.5px;
+  position:relative;
+  overflow:hidden;
+  min-height:330px;
+  padding:42px 7%;
+  background:
+    radial-gradient(circle at 80% 30%,rgba(53,197,232,.22),transparent 30%),
+    linear-gradient(120deg,#102b50,#145b9b 65%,#1677d2);
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:25px;
+  color:white;
 }
 
 .hero::before {
-    content:"";
-    position:absolute;
-    width:330px;
-    height:330px;
-    border:1px solid #ffffff18;
-    border-radius:50%;
-    right:-80px;
-    top:-170px;
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);
+  background-size:35px 35px;
+  pointer-events:none;
 }
 
-.hero::after {
-    content:"";
-    position:absolute;
-    width:420px;
-    height:420px;
-    border:1px solid #ffffff12;
-    border-radius:50%;
-    right:5%;
-    bottom:-340px;
+.hero-content,
+.hero-visual {
+  position:relative;
+  z-index:1;
 }
 
-/* MAIN */
+.hero-label {
+  display:inline-block;
+  background:rgba(53,197,232,.18);
+  border:1px solid rgba(53,197,232,.5);
+  color:#8de8ff;
+  padding:6px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
 
+.hero h2 {
+  font-size:clamp(28px,4vw,43px);
+  line-height:1.15;
+  margin-bottom:15px;
+}
+
+.hero p {
+  max-width:510px;
+  color:#d9e9f8;
+  font-size:16px;
+}
+
+.hero-visual {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.pythagoras-svg {
+  width:100%;
+  max-width:420px;
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.2));
+}
+
+/* MAIN CONTENT */
 .container {
-    max-width:1250px;
-    margin:35px auto;
-    padding:0 22px;
-    display:grid;
-    grid-template-columns:1.25fr .85fr;
-    gap:24px;
+  width:86%;
+  max-width:1250px;
+  margin:35px auto;
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  gap:25px;
+  align-items:start;
 }
 
 .panel {
-    background:white;
-    border-radius:17px;
-    padding:25px;
-    box-shadow:0 5px 22px #102b5010;
-    margin-bottom:22px;
+  background:white;
+  border-radius:19px;
+  padding:25px;
+  box-shadow:0 7px 25px rgba(16,43,80,.07);
+  border:1px solid #e5edf6;
 }
 
 .section-heading {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin:0 0 20px;
-    color:var(--navy);
-    font-size:21px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:20px;
+  padding-bottom:13px;
+  border-bottom:2px solid #eaf1f8;
 }
 
-.section-icon {
-    width:40px;
-    height:40px;
-    background:var(--light);
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:21px;
+.section-heading span {
+  width:37px;
+  height:37px;
+  border-radius:11px;
+  background:#e5f3ff;
+  color:var(--blue);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
 }
 
-/* CHAPTERS */
-
-.chapter {
-    margin-bottom:20px;
-    border:1px solid #e5edf7;
-    border-radius:13px;
-    overflow:hidden;
-    background:white;
+.section-heading h2 {
+  font-size:21px;
+  color:var(--navy);
 }
 
-.chapter-title {
-    background:#edf4fc;
-    padding:14px 16px;
-    color:var(--navy);
-    font-size:16px;
-    font-weight:bold;
-    border-left:4px solid var(--blue);
+/* TOPIC GROUPS */
+.topic-group {
+  margin-bottom:23px;
 }
 
-.chapter-subtitle {
-    font-size:12px;
-    color:var(--muted);
-    font-weight:normal;
-    display:block;
-    margin-top:4px;
+.topic-group:last-child {
+  margin-bottom:0;
 }
 
-.lesson-list { padding:8px 14px; }
+.topic-group h3 {
+  font-size:17px;
+  color:var(--blue);
+  margin-bottom:11px;
+  padding-left:11px;
+  border-left:4px solid var(--cyan);
+}
+
+.lesson-list {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
 
 .lesson {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:12px 5px;
-    border-bottom:1px solid #edf1f6;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  background:#f5f8fc;
+  border:1px solid #e8eff7;
+  border-radius:12px;
+  transition:.2s;
 }
 
-.lesson:last-child { border-bottom:none; }
+.lesson:hover {
+  background:#eaf5ff;
+  border-color:#b9dcfa;
+  transform:translateX(3px);
+}
 
-.lesson-number {
-    min-width:29px;
-    height:29px;
-    border-radius:9px;
-    background:#e5f2ff;
-    color:var(--blue);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:12px;
-    font-weight:bold;
+.lesson-icon {
+  flex-shrink:0;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  background:#e1f1ff;
+  color:var(--blue);
+  font-size:17px;
 }
 
 .lesson-name {
-    flex:1;
-    font-size:14px;
-    line-height:1.5;
+  font-size:14px;
+  font-weight:600;
+  color:#34465d;
 }
 
-/* TEST */
-
-.test-card {
-    border-radius:14px;
-    padding:20px;
-    background:linear-gradient(120deg,#10243f,#1769aa);
-    color:white;
-}
-
-.test-card h3 {
-    margin:0 0 9px;
-    font-size:18px;
-}
-
-.test-card p {
-    font-size:13px;
-    line-height:1.6;
-    color:#e1effb;
-    margin:0;
-}
-
-.test-label {
-    display:inline-block;
-    font-size:10px;
-    letter-spacing:1px;
-    color:#ffd08a;
-    font-weight:bold;
-    margin-bottom:9px;
+.lesson-arrow {
+  margin-left:auto;
+  color:#8ba5c0;
+  font-size:18px;
 }
 
 /* MATERIALS */
-
 .material-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 
 .material {
-    border:1px solid #e5edf7;
-    border-radius:13px;
-    padding:16px 12px;
-    background:#fbfdff;
+  background:#f5f8fc;
+  border:1px solid #e8eff7;
+  border-radius:13px;
+  padding:15px;
+  min-height:112px;
 }
 
 .material-icon {
-    font-size:25px;
-    margin-bottom:9px;
+  font-size:23px;
+  margin-bottom:5px;
 }
 
 .material h3 {
-    font-size:14px;
-    margin:0 0 7px;
-    color:var(--navy);
+  font-size:14px;
+  color:var(--navy);
+  margin-bottom:5px;
 }
 
 .material p {
-    font-size:12px;
-    color:var(--muted);
-    margin:0;
-    line-height:1.5;
+  font-size:12px;
+  color:var(--muted);
 }
 
 .status {
-    display:inline-block;
-    margin-top:10px;
-    font-size:10px;
-    font-weight:bold;
-    color:#9a6b12;
-    background:#fff4d9;
-    padding:5px 8px;
-    border-radius:20px;
+  display:inline-block;
+  margin-top:8px;
+  font-size:10px;
+  font-weight:bold;
+  color:#a36b16;
+  background:#fff3d9;
+  padding:4px 8px;
+  border-radius:20px;
 }
 
-/* PITAGORA CARD */
-
-.pythagoras-card {
-    background:linear-gradient(145deg,#fff8ed,#fff);
-    border:1px solid #ffe2b7;
-    border-radius:14px;
-    padding:19px;
+/* PYTHAGORAS BOX */
+.pythagoras-box {
+  margin-top:22px;
+  padding:19px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#102b50,#176bb0);
+  color:white;
 }
 
-.pythagoras-card h3 {
-    margin:0 0 10px;
-    color:#a85c0b;
-    font-size:17px;
+.pythagoras-box h3 {
+  font-size:18px;
+  margin-bottom:8px;
 }
 
-.pythagoras-card p {
-    font-size:13px;
-    line-height:1.7;
-    color:#6b7280;
+.pythagoras-box p {
+  color:#d6e8f8;
+  font-size:13px;
+  margin-bottom:12px;
 }
 
-.pythagoras-equation {
-    text-align:center;
-    font-size:24px;
-    font-weight:bold;
-    color:#1769aa;
-    padding:12px;
-    background:white;
-    border-radius:10px;
-    border:1px solid #ffe2b7;
+.formula {
+  text-align:center;
+  font-size:25px;
+  font-weight:bold;
+  color:#8de8ff;
+  padding:10px;
+  background:rgba(255,255,255,.09);
+  border-radius:10px;
 }
 
-/* BACK AND FOOTER */
+/* TEST */
+.test-card {
+  margin-top:18px;
+  padding:16px;
+  background:#fff8e9;
+  border:1px solid #f4dfb2;
+  border-radius:13px;
+}
 
+.test-card h3 {
+  color:#9a6718;
+  font-size:16px;
+  margin-bottom:5px;
+}
+
+.test-card p {
+  font-size:13px;
+  color:#796344;
+}
+
+.test-status {
+  display:inline-block;
+  margin-top:8px;
+  background:#f9e8c3;
+  color:#946318;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+/* BACK LINK */
 .back {
-    display:inline-block;
-    color:var(--blue);
-    font-weight:bold;
-    text-decoration:none;
-    margin:5px 0 15px;
-    font-size:14px;
+  display:inline-block;
+  margin-top:25px;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
 }
 
+.back:hover {
+  text-decoration:underline;
+}
+
+/* FOOTER */
 footer {
-    background:var(--navy);
-    color:#d5e4f3;
-    text-align:center;
-    padding:25px 15px;
-    font-size:13px;
-    line-height:1.7;
+  background:#102b50;
+  color:white;
+  text-align:center;
+  padding:27px 15px;
+  margin-top:45px;
+}
+
+footer h3 {
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+footer p {
+  color:#c7d9ed;
+  font-size:13px;
 }
 
 /* RESPONSIVE */
+@media(max-width:900px) {
+  .container {
+    width:90%;
+    grid-template-columns:1fr;
+  }
 
-@media(max-width:850px) {
-    .container { grid-template-columns:1fr; }
-    .hero { grid-template-columns:1fr .9fr; }
-    .hero h1 { font-size:30px; }
+  .hero {
+    grid-template-columns:1fr 1fr;
+  }
 }
 
-@media(max-width:600px) {
-    .topbar {
-        flex-direction:column;
-        text-align:center;
-        padding:17px 12px;
-    }
+@media(max-width:650px) {
+  .topbar {
+    flex-direction:column;
+    text-align:center;
+    padding:15px;
+  }
 
-    .nav-links {
-        justify-content:center;
-        gap:18px;
-    }
+  .brand {
+    justify-content:center;
+  }
 
-    .hero {
-        grid-template-columns:1fr;
-        text-align:center;
-        padding:35px 15px 15px;
-    }
+  .nav-links {
+    justify-content:center;
+    gap:18px;
+  }
 
-    .hero h1 { font-size:28px; }
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:35px 6%;
+  }
 
-    .hero p {
-        margin-left:auto;
-        margin-right:auto;
-    }
+  .hero p {
+    margin:auto;
+  }
 
-    .formula { font-size:21px; }
+  .hero-visual {
+    margin-top:12px;
+  }
 
-    .pythagoras-scene {
-        max-width:360px;
-        height:245px;
-        transform:scale(.9);
-        transform-origin:top center;
-        margin-bottom:-15px;
-    }
+  .pythagoras-svg {
+    max-width:330px;
+  }
 
-    .container {
-        margin:22px auto;
-        padding:0 13px;
-    }
+  .container {
+    width:92%;
+    margin:22px auto;
+  }
 
-    .panel { padding:18px 14px; }
+  .panel {
+    padding:18px;
+  }
 
-    .material-grid { grid-template-columns:1fr 1fr; }
+  .material-grid {
+    grid-template-columns:1fr 1fr;
+  }
+}
 
-    .lesson-name { font-size:13px; }
+@media(max-width:390px) {
+  .material-grid {
+    grid-template-columns:1fr;
+  }
+
+  .lesson {
+    padding:10px;
+  }
+
+  .lesson-name {
+    font-size:13px;
+  }
 }
 </style>
 </head>
@@ -576,266 +487,297 @@ footer {
 <body>
 
 <header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">√</div>
     <div>
-        <div class="brand">
-            <div class="brand-icon">√</div>
-            EDU SCIENCE
-        </div>
-        <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+      <h1>EDU SCIENCE</h1>
+      <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
     </div>
+  </div>
 
-    <nav class="nav-links">
-        <a href="index.html">Kryefaqja</a>
-        <a href="matematike.html">Matematikë</a>
-        <a href="fizike.html">Fizikë</a>
-    </nav>
+  <nav class="nav-links">
+    <a href="index.html">Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="fizike.html">Fizikë</a>
+  </nav>
 </header>
 
 <section class="hero">
-    <div class="hero-content">
-        <span class="hero-label">MATEMATIKË • KLASA 9</span>
-        <h1>Matematika në botën reale!</h1>
-        <p>
-            Nga matja e lartësisë së një ndërtese deri te
-            gjetja e gjatësisë së një shkalle, matematika
-            na ndihmon të zgjidhim probleme të jetës së përditshme.
-        </p>
-        <div class="formula">a² + b² = c²</div>
-    </div>
+  <div class="hero-content">
+    <span class="hero-label">MATEMATIKË • KLASA 9</span>
+    <h2>Matematika në botën reale!</h2>
+    <p>
+      Zbulo lidhjen e matematikës me jetën e përditshme.
+      Eksploro gjeometrinë, matjet, algjebrën dhe probabilitetin
+      përmes shembujve dhe zbatimeve praktike.
+    </p>
+  </div>
 
-    <div class="pythagoras-scene">
-        <div class="scene-caption">TEOREMA E PITAGORËS NË JETËN REALE</div>
-        <div class="wall"></div>
-        <div class="ground"></div>
-        <div class="ladder"></div>
-        <div class="triangle-side"></div>
-        <div class="triangle-height"></div>
-        <div class="right-angle"></div>
-        <span class="dimension dim-a">a</span>
-        <span class="dimension dim-b">b</span>
-        <span class="dimension dim-c">c</span>
-    </div>
+  <div class="hero-visual">
+    <svg class="pythagoras-svg"
+         viewBox="0 0 400 290"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Shkallë e mbështetur në mur që formon trekëndësh kënddrejtë">
+
+      <!-- Muri -->
+      <path d="M65 25 V235"
+            stroke="#dceeff"
+            stroke-width="8"
+            stroke-linecap="round"/>
+
+      <!-- Toka -->
+      <path d="M65 235 H350"
+            stroke="#dceeff"
+            stroke-width="8"
+            stroke-linecap="round"/>
+
+      <!-- Trekëndëshi kënddrejtë -->
+      <path d="M65 55 L65 235 L300 235 Z"
+            fill="rgba(53,197,232,.15)"
+            stroke="none"/>
+
+      <!-- Kateti vertikal -->
+      <path d="M65 55 V235"
+            stroke="#53d6f5"
+            stroke-width="4"
+            stroke-linecap="round"/>
+
+      <!-- Kateti horizontal -->
+      <path d="M65 235 H300"
+            stroke="#53d6f5"
+            stroke-width="4"
+            stroke-linecap="round"/>
+
+      <!-- Hipotenuza c: lidh saktësisht dy skajet -->
+      <path d="M65 55 L300 235"
+            stroke="#ffffff"
+            stroke-width="7"
+            stroke-linecap="round"/>
+
+      <!-- Shkalla, e vendosur mbi hipotenuzën -->
+      <g stroke="#ffd166" stroke-width="3.5" stroke-linecap="round">
+        <path d="M65 55 L300 235"/>
+        <path d="M91 75 L78 92"/>
+        <path d="M119 96 L106 113"/>
+        <path d="M147 118 L134 135"/>
+        <path d="M175 139 L162 156"/>
+        <path d="M203 161 L190 178"/>
+        <path d="M231 182 L218 199"/>
+        <path d="M259 204 L246 221"/>
+      </g>
+
+      <!-- Këndi i drejtë -->
+      <path d="M65 213 H87 V235"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="3"/>
+
+      <!-- Etiketa e katetit a -->
+      <text x="35" y="145"
+            fill="#8de8ff"
+            font-size="20"
+            font-weight="bold">a</text>
+
+      <!-- Etiketa e katetit b -->
+      <text x="175" y="265"
+            fill="#8de8ff"
+            font-size="20"
+            font-weight="bold">b</text>
+
+      <!-- Etiketa c, pranë hipotenuzës -->
+      <text x="190" y="105"
+            fill="#ffffff"
+            font-size="23"
+            font-weight="bold"
+            transform="rotate(37.5 190 105)">c</text>
+
+      <!-- Shënimi i këndit të drejtë -->
+      <text x="91" y="210"
+            fill="#ffffff"
+            font-size="13">90°</text>
+
+      <!-- Pikat fundore -->
+      <circle cx="65" cy="55" r="5" fill="#ffd166"/>
+      <circle cx="65" cy="235" r="5" fill="#ffd166"/>
+      <circle cx="300" cy="235" r="5" fill="#ffd166"/>
+
+    </svg>
+  </div>
 </section>
 
 <main class="container">
 
-<section>
-    <div class="panel">
-        <h2 class="section-heading">
-            <span class="section-icon">📚</span>
-            Temat mësimore
-        </h2>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                GJEOMETRI NË HAPËSIRË
-                <span class="chapter-subtitle">10</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Trupat gjeometrikë 3D</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Planet e simetrisë për trupat 3D</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Ndërtimi i drejtëzave pingule</span></div>
-                <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ndërtimi i shumëkëndëshave</span></div>
-                <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Shkalla e zvogëlimit në harta</span></div>
-                <div class="lesson"><span class="lesson-number">6</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                MATJA – Teorema e Pitagorës
-                <span class="chapter-subtitle">11</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Teorema e Pitagorës</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Zbatime të teoremës së Pitagorës</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Problema me teoremën e Pitagorës</span></div>
-                <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                STATISTIKË
-                <span class="chapter-subtitle">12</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Skatergrafi dhe korelacioni</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Krahasimi i shpërndarjeve</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                MATJA – Syprina dhe vëllimi
-                <span class="chapter-subtitle">13</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Syprina</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Vëllimi</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Perimetri i rrethit dhe syprina e qarkut të tij</span></div>
-                <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Prizmat dhe cilindrat</span></div>
-                <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                ALGJEBËR – Formulat
-                <span class="chapter-subtitle">14</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Nxjerrja e formulave dhe zëvendësimi i shkronjave në formula</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Nxjerrja e një shkronje në varësi të të tjerave në formulë</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Shprehja e ndryshores negative në formulë në varësi të të tjerave</span></div>
-                <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Formula në trajtë thyesore</span></div>
-                <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Formula që përmbajnë katrorë dhe rrënjë katrore</span></div>
-                <div class="lesson"><span class="lesson-number">6</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                SHNDËRRIME GJEOMETRIKE
-                <span class="chapter-subtitle">15</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Mozaikët</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Vendi gjeometrik i pikave</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Përshkruajmë shndërrimet gjeometrike</span></div>
-                <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Zmadhimi (zvogëlimi)</span></div>
-                <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                ALGJEBËR – Vargjet
-                <span class="chapter-subtitle">16</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Rregulla kufizë pas kufize për formimin e vargjeve</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Gjetja e formulës vend-kufizë</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Formula për kufizën e n-të të një progresioni aritmetik</span></div>
-                <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
-
-        <div class="chapter">
-            <div class="chapter-title">
-                PROBABILITET
-                <span class="chapter-subtitle">17</span>
-            </div>
-            <div class="lesson-list">
-                <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Ngjarjet reciprokisht të papajtueshme</span></div>
-                <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Hapësira e rezultateve dhe probabiliteti për dy ngjarje që ndodhin njëkohësisht</span></div>
-                <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Probabiliteti eksperimental</span></div>
-                <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-            </div>
-        </div>
+  <!-- TEMAT -->
+  <section class="panel">
+    <div class="section-heading">
+      <span>📚</span>
+      <h2>Temat mësimore</h2>
     </div>
 
-    <div class="panel">
-        <h2 class="section-heading">
-            <span class="section-icon">📝</span>
-            Vlerësimi
-        </h2>
-
-        <div class="test-card">
-            <span class="test-label">VLERËSIM I NJOHURIVE</span>
-            <h3>Test</h3>
-            <p>
-                Test për vlerësimin e njohurive dhe aftësive
-                të fituara gjatë kapitujve mësimorë.
-            </p>
-        </div>
-    </div>
-</section>
-
-<aside>
-    <div class="panel">
-        <h2 class="section-heading">
-            <span class="section-icon">🎓</span>
-            Materiale mësimore
-        </h2>
-
-        <div class="material-grid">
-            <div class="material">
-                <div class="material-icon">📖</div>
-                <h3>Shpjegime</h3>
-                <p>Mësime të qarta dhe shembuj të zgjidhur.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material">
-                <div class="material-icon">✏️</div>
-                <h3>Ushtrime</h3>
-                <p>Ushtrime për praktikë dhe përforcim.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material">
-                <div class="material-icon">🎬</div>
-                <h3>Video</h3>
-                <p>Shpjegime vizuale të koncepteve matematikore.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material">
-                <div class="material-icon">🧩</div>
-                <h3>Kuize</h3>
-                <p>Sfida për të testuar njohuritë.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material">
-                <div class="material-icon">📄</div>
-                <h3>Fletë pune</h3>
-                <p>Materiale për punë individuale dhe në grup.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-
-            <div class="material">
-                <div class="material-icon">📐</div>
-                <h3>Gjeometri</h3>
-                <p>Figura, ndërtime dhe zbatime në hapësirë.</p>
-                <span class="status">Në përgatitje</span>
-            </div>
-        </div>
+    <div class="topic-group">
+      <h3>Gjeometri në hapësirë</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">◇</span><span class="lesson-name">Trupat gjeometrikë 3D</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">◇</span><span class="lesson-name">Planet e simetrisë për trupat 3D</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">📐</span><span class="lesson-name">Ndërtime drejtëzash pingule</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">△</span><span class="lesson-name">Ndërtimi i shumëkëndëshave</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">🗺️</span><span class="lesson-name">Shkalla e zvogëlimit në harta</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
     </div>
 
-    <div class="panel">
-        <h2 class="section-heading">
-            <span class="section-icon">📏</span>
-            Matematika në jetën reale
-        </h2>
-
-        <div class="pythagoras-card">
-            <h3>Teorema e Pitagorës</h3>
-            <p>
-                Një shkallë mbështetet në mur. Nëse dimë
-                largësinë e bazës nga muri dhe lartësinë
-                ku mbështetet shkalla, mund të gjejmë
-                gjatësinë e saj.
-            </p>
-            <div class="pythagoras-equation">
-                a² + b² = c²
-            </div>
-        </div>
+    <div class="topic-group">
+      <h3>Matja</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">📐</span><span class="lesson-name">Teorema e Pitagorës</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">🏠</span><span class="lesson-name">Zbatime të teoremës së Pitagorës</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">🧮</span><span class="lesson-name">Problema me teoremën e Pitagorës</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
     </div>
-</aside>
+
+    <div class="topic-group">
+      <h3>Statistikë</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">📊</span><span class="lesson-name">Skatergrafi dhe korelacioni</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">📈</span><span class="lesson-name">Krahasimi i shpërndarjeve</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="topic-group">
+      <h3>Matja</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">📏</span><span class="lesson-name">Syprina</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">📦</span><span class="lesson-name">Vëllimi</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">⭕</span><span class="lesson-name">Perimetri i rrethit dhe syprina e qarkut të tij</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">▱</span><span class="lesson-name">Prizmat dhe cilindrat</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="topic-group">
+      <h3>Algjebër</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">ƒ</span><span class="lesson-name">Nxjerrja e formulave dhe zëvendësimi i shkronjave në formula</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">x</span><span class="lesson-name">Nxjerrja e një shkronje në varësi të të tjerave në formulë</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">−</span><span class="lesson-name">Shprehja e ndryshores negative në formulë në varësi të të tjerave</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">÷</span><span class="lesson-name">Formula në trajtë thyesore</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">√</span><span class="lesson-name">Formula që përmbajnë katrorë dhe rrënjë katrore</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="topic-group">
+      <h3>Shndërrime gjeometrike</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">▧</span><span class="lesson-name">Mozaikët</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">📍</span><span class="lesson-name">Vendi gjeometrik i pikave</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">↔</span><span class="lesson-name">Përshkruajmë shndërrimet gjeometrike</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">↗</span><span class="lesson-name">Zmadhimi (zvogëlimi)</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="topic-group">
+      <h3>Algjebër</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">🔢</span><span class="lesson-name">Rregulla kufizë pas kufize për formimin e vargjeve</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">ƒ</span><span class="lesson-name">Gjetja e formulës vend-kufizë</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">n</span><span class="lesson-name">Formula për kufizën e n-të të një progresioni aritmetik</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="topic-group">
+      <h3>Probabilitet</h3>
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-icon">🎲</span><span class="lesson-name">Ngjarjet reciprokisht të papajtueshme</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">🎯</span><span class="lesson-name">Hapësira e rezultateve dhe probabiliteti për dy ngjarje që ndodhin njëkohësisht</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">📊</span><span class="lesson-name">Probabiliteti eksperimental</span><span class="lesson-arrow">›</span></div>
+        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <h3>📝 Test</h3>
+      <p>Test vlerësues për temat e zhvilluara.</p>
+      <span class="test-status">Në përgatitje</span>
+    </div>
+
+  </section>
+
+  <!-- MATERIALET -->
+  <aside class="panel">
+    <div class="section-heading">
+      <span>🎓</span>
+      <h2>Materiale mësimore</h2>
+    </div>
+
+    <div class="material-grid">
+      <div class="material">
+        <div class="material-icon">📖</div>
+        <h3>Shpjegime</h3>
+        <p>Materiale teorike për temat mësimore.</p>
+        <span class="status">Në përgatitje</span>
+      </div>
+
+      <div class="material">
+        <div class="material-icon">🧮</div>
+        <h3>Ushtrime</h3>
+        <p>Ushtrime të zgjidhura dhe për praktikë.</p>
+        <span class="status">Në përgatitje</span>
+      </div>
+
+      <div class="material">
+        <div class="material-icon">🎬</div>
+        <h3>Video mësimore</h3>
+        <p>Shpjegime vizuale dhe shembuj praktikë.</p>
+        <span class="status">Në përgatitje</span>
+      </div>
+
+      <div class="material">
+        <div class="material-icon">📄</div>
+        <h3>Fletë pune</h3>
+        <p>Materiale për punë individuale.</p>
+        <span class="status">Në përgatitje</span>
+      </div>
+
+      <div class="material">
+        <div class="material-icon">💻</div>
+        <h3>Aktivitete interaktive</h3>
+        <p>Eksplorim dhe zbatim i njohurive.</p>
+        <span class="status">Në përgatitje</span>
+      </div>
+
+      <div class="material">
+        <div class="material-icon">🏆</div>
+        <h3>Kuize</h3>
+        <p>Kontrollo njohuritë e fituara.</p>
+        <span class="status">Në përgatitje</span>
+      </div>
+    </div>
+
+    <div class="pythagoras-box">
+      <h3>Matematika në jetën reale</h3>
+      <p>
+        Si mund të llogarisim gjatësinë e një shkalle që mbështetet
+        në mur? Teorema e Pitagorës na ndihmon të zgjidhim
+        situata të tilla praktike.
+      </p>
+      <div class="formula">a² + b² = c²</div>
+    </div>
+
+    <a class="back" href="matematike.html">← Kthehu te Matematikë</a>
+  </aside>
 
 </main>
 
-<div style="max-width:1250px;margin:0 auto;padding:0 22px 25px;">
-    <a class="back" href="matematike.html">← Kthehu te Matematikë</a>
-</div>
-
 <footer>
-    <strong>EDU SCIENCE</strong><br>
-    Shkenca përmes dijes dhe teknologjisë.<br>
-    © 2026 EDU SCIENCE
+  <h3>EDU SCIENCE</h3>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>© 2026 EDU SCIENCE</p>
 </footer>
 
 </body>
