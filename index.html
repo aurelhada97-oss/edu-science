@@ -1,171 +1,996 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-  <meta name="description" content="EDU SCIENCE është një platformë edukative për nxënësit e shkollës 9-vjeçare, që ofron mësime, ushtrime dhe aktivitete interaktive në Fizikë dhe Matematikë, përmes dijes dhe teknologjisë.">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="cISIqpEs_kQ0h2zSXeFara3_l5Y8XOYw5iuLvEbkr5o" />
-  <title>EDU SCIENCE – Platformë Edukative për Shkollën 9-vjeçare</title>
+<meta name="description" content="EDU SCIENCE është një platformë edukative për nxënësit e shkollës 9-vjeçare, që ofron mësime, ushtrime dhe aktivitete interaktive në Fizikë dhe Matematikë, përmes dijes dhe teknologjisë.">
+<meta name="google-site-verification" content="cISIqpEs_kQ0h2zSXeFara3_l5Y8XOYw5iuLvEbkr5o">
+<meta name="theme-color" content="#061a3b">
+<title>EDU SCIENCE | Mëso duke zbuluar</title>
+
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:#061a3b;
+  --navy-2:#082a59;
+  --blue:#087ee8;
+  --cyan:#19d9f2;
+  --ink:#102746;
+  --muted:#526783;
+  --paper:#f2f8ff;
+  --white:#fff;
+  --shadow:0 12px 30px rgba(5,36,82,.13);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f7fb;
-  color: #17243a;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  overflow-x:hidden;
 }
-header {
-  background: #102b50;
-  color: white;
-  padding: 22px 7%;
+
+a {
+  -webkit-tap-highlight-color:transparent;
 }
-.logo { font-size: 27px; font-weight: bold; }
-.logo span { color: #45d6c5; }
-header p { margin-top: 7px; color: #d2e4f5; }
-nav {
-  background: #183c66;
-  padding: 15px 7%;
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
+
+/* HEADER */
+
+.site-header {
+  min-height:76px;
+  padding:12px clamp(18px,4.5vw,66px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  color:white;
+  background:linear-gradient(105deg,#04132e,#082b5a 65%,#041b3d);
+  border-bottom:1px solid rgba(25,217,242,.55);
+  position:relative;
+  z-index:5;
 }
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  min-width:0;
+  text-decoration:none;
 }
-nav a:hover { color: #45d6c5; }
+
+.brand-mark {
+  width:52px;
+  height:52px;
+  flex:0 0 52px;
+  color:var(--cyan);
+  filter:drop-shadow(0 0 9px rgba(25,217,242,.4));
+}
+
+.brand-name {
+  color:white;
+  font-size:clamp(21px,2.5vw,31px);
+  font-weight:900;
+  letter-spacing:-.8px;
+  white-space:nowrap;
+}
+
+.brand-name span {
+  color:var(--cyan);
+}
+
+.brand-divider {
+  width:2px;
+  height:39px;
+  background:var(--cyan);
+  opacity:.8;
+  margin:0 8px 0 4px;
+}
+
+.tagline {
+  color:#e2efff;
+  font-size:14px;
+  font-style:italic;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+.main-nav {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:5px;
+  border:1px solid rgba(34,170,255,.35);
+  border-radius:30px;
+  background:rgba(0,15,43,.35);
+}
+
+.main-nav a {
+  color:#f3f8ff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+  padding:12px 19px;
+  border-radius:24px;
+  transition:.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background:linear-gradient(120deg,#0787ed,#05b8ed);
+  color:white;
+  box-shadow:0 4px 16px rgba(0,154,255,.28);
+}
+
+/* HERO */
+
 .hero {
-  padding: 75px 7%;
-  background: linear-gradient(120deg,#102b50,#247e91);
-  color: white;
+  min-height:430px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  isolation:isolate;
+  overflow:hidden;
+  color:white;
+  background:
+    radial-gradient(circle at 66% 45%,rgba(0,135,255,.34),transparent 34%),
+    linear-gradient(105deg,#04132e 0%,#06285a 54%,#034b87 100%);
 }
-.hero h1 { font-size: 38px; margin-bottom: 18px; }
-.hero p { font-size: 18px; line-height: 1.7; max-width: 650px; }
-.hero a {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 13px 24px;
-  background: #45d6c5;
-  color: #102b50;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:radial-gradient(rgba(39,211,255,.65) 1px,transparent 1.8px);
+  background-size:34px 34px;
+  opacity:.16;
 }
-section { padding: 50px 7%; }
-section h2 { margin-bottom: 25px; font-size: 27px; }
+
+.hero-art {
+  position:absolute;
+  z-index:-1;
+  right:0;
+  top:0;
+  height:100%;
+  width:62%;
+  object-fit:cover;
+  object-position:center 35%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 14%,#000 35%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 14%,#000 35%);
+}
+
+.hero-content {
+  width:min(570px,52%);
+  padding:62px 0 65px clamp(22px,5.4vw,82px);
+  position:relative;
+  z-index:1;
+}
+
+.hero h1 {
+  font-size:clamp(35px,4.3vw,61px);
+  line-height:1.04;
+  letter-spacing:-1.7px;
+  font-weight:900;
+  margin-bottom:19px;
+}
+
+.hero h1 span {
+  display:block;
+  color:var(--cyan);
+}
+
+.hero p {
+  max-width:480px;
+  color:#eef7ff;
+  font-size:clamp(16px,1.5vw,19px);
+  line-height:1.48;
+  font-weight:600;
+}
+
+.primary-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:18px;
+  margin-top:25px;
+  padding:15px 26px;
+  border-radius:30px;
+  color:#00284b;
+  text-decoration:none;
+  background:linear-gradient(100deg,#13d8ed,#20c8f4);
+  font-size:17px;
+  font-weight:900;
+  box-shadow:0 8px 25px rgba(0,197,255,.25);
+  transition:transform .2s,box-shadow .2s;
+}
+
+.primary-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(0,197,255,.4);
+}
+
+.btn-arrow {
+  font-size:23px;
+  line-height:12px;
+}
+
+.hero-glow {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#13d9ff,#fff,#13d9ff,transparent);
+  box-shadow:0 0 18px #00cfff;
+}
+
+/* SUBJECT SECTION */
+
+.learning-section {
+  padding:27px clamp(18px,3vw,44px) 22px;
+  background:linear-gradient(#f9fcff,#edf5ff);
+}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  text-align:center;
+  margin:0 auto 24px;
+}
+
+.section-heading .atom {
+  width:54px;
+  height:54px;
+  color:#0788ed;
+  flex:0 0 auto;
+}
+
+.section-heading h2 {
+  font-size:clamp(25px,3vw,36px);
+  color:#102b50;
+  letter-spacing:-.7px;
+}
+
+.section-heading p {
+  color:#294461;
+  font-size:16px;
+  margin-top:4px;
+}
+
+.heading-line {
+  height:1px;
+  max-width:260px;
+  flex:1;
+  background:linear-gradient(90deg,transparent,#70baff);
+}
+
+.heading-line:last-child {
+  transform:rotate(180deg);
+}
+
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  max-width:1450px;
+  margin:0 auto;
 }
+
 .card {
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 4px 15px #17243a12;
+  overflow:hidden;
+  background:white;
+  border:1px solid #d6e8ff;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  transition:transform .22s,box-shadow .22s;
 }
-.card h3 { margin-bottom: 12px; color: #176b83; }
-.card p { line-height: 1.6; color: #526174; }
-.card a {
-  display: inline-block;
-  margin-top: 18px;
-  color: #147b88;
-  font-weight: bold;
-  text-decoration: none;
+
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 17px 34px rgba(5,36,82,.19);
 }
-.activity {
-  background: #e3f5f4;
-  border-radius: 14px;
-  padding: 30px;
-  line-height: 1.8;
+
+.card-image {
+  width:100%;
+  height:138px;
+  object-fit:cover;
+  display:block;
+  background:#07366d;
 }
+
+.card-body {
+  padding:14px 15px 17px;
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:center;
+}
+
+.card h3 {
+  color:#102b50;
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.card p {
+  color:#29415d;
+  line-height:1.42;
+  font-size:15px;
+  min-height:63px;
+}
+
+.card-link,
+.card-soon {
+  margin-top:12px;
+  min-height:38px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  padding:8px 18px;
+  border-radius:24px;
+  background:#d9f2ff;
+  border:1px solid #8ed5ff;
+  color:#06447d;
+  font-size:14px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+.card-link:hover {
+  background:#bceaff;
+}
+
+.card-soon {
+  color:#64758b;
+  background:#f1f5fa;
+  border-color:#dce5ef;
+}
+
+/* FEATURED ACTIVITY */
+
+.featured-wrap {
+  padding:0 clamp(18px,2.5vw,36px) 24px;
+  background:#edf5ff;
+}
+
+.featured {
+  position:relative;
+  min-height:225px;
+  overflow:hidden;
+  border-radius:22px;
+  background:linear-gradient(100deg,#041c43 0%,#07569a 53%,#0877b5 100%);
+  border:2px solid #0a9ce8;
+  box-shadow:var(--shadow);
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+}
+
+.featured-art {
+  position:absolute;
+  z-index:-1;
+  right:0;
+  top:0;
+  width:67%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 25%);
+  mask-image:linear-gradient(90deg,transparent,#000 25%);
+}
+
+.featured-content {
+  color:white;
+  width:47%;
+  padding:22px 20px 22px 30px;
+}
+
+.featured-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:800;
+  margin-bottom:9px;
+}
+
+.flask-icon {
+  color:var(--cyan);
+  font-size:28px;
+}
+
+.featured h2 {
+  font-size:clamp(25px,3vw,36px);
+  line-height:1.08;
+  margin-bottom:9px;
+}
+
+.featured h2 span {
+  color:var(--cyan);
+}
+
+.featured p {
+  font-size:15px;
+  line-height:1.4;
+  max-width:420px;
+  color:#eaf5ff;
+}
+
+.yellow-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:13px;
+  margin-top:12px;
+  padding:9px 19px;
+  border-radius:25px;
+  background:#ffdb19;
+  color:#17243a;
+  text-decoration:none;
+  font-weight:900;
+  font-size:14px;
+}
+
+.yellow-btn:hover {
+  background:#ffe95d;
+}
+
+/* FOOTER */
+
 footer {
-  background: #102b50;
-  color: white;
-  text-align: center;
-  padding: 25px;
-  line-height: 1.8;
+  min-height:140px;
+  padding:22px clamp(18px,4vw,60px);
+  background:linear-gradient(105deg,#03132f,#062b5a,#031630);
+  color:white;
+  display:grid;
+  grid-template-columns:100px 1fr 100px;
+  align-items:center;
+  gap:20px;
+  text-align:center;
+  border-top:2px solid #0a8fd2;
 }
+
+.footer-atom {
+  width:68px;
+  height:68px;
+  color:var(--cyan);
+}
+
+.footer-main h2 {
+  font-size:29px;
+  margin-bottom:3px;
+}
+
+.footer-main h2 span {
+  color:var(--cyan);
+}
+
+.footer-main p {
+  color:#e0efff;
+  line-height:1.5;
+  font-size:14px;
+}
+
+.footer-main .copyright {
+  margin-top:5px;
+  font-size:13px;
+}
+
+.footer-rule {
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  margin:0 auto 10px;
+  max-width:300px;
+}
+
+/* TABLET */
+
+@media(max-width:900px) {
+  .site-header {
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+  }
+
+  .brand {
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .tagline {
+    white-space:normal;
+    text-align:center;
+  }
+
+  .hero {
+    min-height:410px;
+  }
+
+  .hero-content {
+    width:57%;
+  }
+
+  .hero-art {
+    width:62%;
+    object-position:56% center;
+  }
+
+  .cards {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:720px;
+  }
+
+  .card-image {
+    height:155px;
+  }
+}
+
+/* MOBILE */
+
 @media(max-width:600px) {
-  .hero h1 { font-size: 30px; }
-  nav { gap: 15px; }
+  .site-header {
+    padding:12px 12px 14px;
+  }
+
+  .brand {
+    gap:8px;
+  }
+
+  .brand-mark {
+    width:40px;
+    height:40px;
+    flex-basis:40px;
+  }
+
+  .brand-name {
+    font-size:22px;
+  }
+
+  .brand-divider {
+    height:30px;
+    margin:0 4px;
+  }
+
+  .tagline {
+    width:100%;
+    font-size:12px;
+  }
+
+  .main-nav {
+    width:100%;
+    justify-content:center;
+  }
+
+  .main-nav a {
+    padding:10px 16px;
+    font-size:13px;
+  }
+
+  .hero {
+    min-height:600px;
+    align-items:flex-start;
+  }
+
+  .hero-content {
+    width:100%;
+    padding:36px 22px 290px;
+  }
+
+  .hero h1 {
+    font-size:39px;
+    max-width:390px;
+  }
+
+  .hero p {
+    font-size:16px;
+    max-width:390px;
+  }
+
+  .hero-art {
+    top:auto;
+    bottom:0;
+    width:100%;
+    height:310px;
+    object-position:62% center;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.65) 16%,#000 34%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.65) 16%,#000 34%);
+  }
+
+  .primary-btn {
+    margin-top:18px;
+    padding:13px 21px;
+    font-size:15px;
+  }
+
+  .learning-section {
+    padding:24px 14px 18px;
+  }
+
+  .heading-line {
+    display:none;
+  }
+
+  .section-heading {
+    gap:9px;
+    margin-bottom:18px;
+  }
+
+  .section-heading .atom {
+    width:42px;
+    height:42px;
+  }
+
+  .section-heading h2 {
+    font-size:24px;
+  }
+
+  .section-heading p {
+    font-size:13px;
+  }
+
+  .cards {
+    gap:12px;
+  }
+
+  .card {
+    border-radius:15px;
+  }
+
+  .card-image {
+    height:105px;
+  }
+
+  .card-body {
+    padding:11px 9px 13px;
+  }
+
+  .card h3 {
+    font-size:16px;
+    min-height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .card p {
+    font-size:12px;
+    min-height:68px;
+  }
+
+  .card-link,
+  .card-soon {
+    padding:7px 10px;
+    font-size:11px;
+    gap:5px;
+  }
+
+  .featured-wrap {
+    padding:0 12px 18px;
+  }
+
+  .featured {
+    min-height:390px;
+    align-items:flex-start;
+    border-radius:17px;
+  }
+
+  .featured-content {
+    width:100%;
+    padding:20px 18px 210px;
+  }
+
+  .featured h2 {
+    font-size:28px;
+    max-width:340px;
+  }
+
+  .featured p {
+    font-size:13px;
+    max-width:330px;
+  }
+
+  .featured-art {
+    top:auto;
+    bottom:0;
+    width:100%;
+    height:220px;
+    object-position:65% center;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 20%);
+    mask-image:linear-gradient(180deg,transparent,#000 20%);
+  }
+
+  footer {
+    grid-template-columns:1fr;
+    gap:5px;
+    padding:22px 15px;
+  }
+
+  .footer-atom {
+    display:none;
+  }
+
+  .footer-main h2 {
+    font-size:25px;
+  }
+
+  .footer-rule {
+    max-width:180px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition:none !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">EDU <span>SCIENCE</span></div>
-  <p>Mëso • Eksploro • Zbulo</p>
+<header class="site-header">
+
+  <a class="brand" href="index.html" aria-label="EDU SCIENCE - Kryefaqja">
+
+    <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2.8">
+        <ellipse cx="32" cy="32" rx="27" ry="10"/>
+        <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(60 32 32)"/>
+        <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(120 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="4" fill="currentColor"/>
+    </svg>
+
+    <span class="brand-name">EDU <span>SCIENCE</span></span>
+    <span class="brand-divider"></span>
+    <span class="tagline">Shkenca përmes dijes dhe teknologjisë.</span>
+
+  </a>
+
+  <nav class="main-nav" aria-label="Menuja kryesore">
+    <a class="active" href="index.html">⌂ &nbsp;Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+
 </header>
 
-<nav>
-  <a href="index.html">Kryefaqja</a>
-  <a href="fizike.html">Fizikë</a>
-  <a href="matematike.html">Matematikë</a>
-  <a href="materiale.html">Materiale</a>
-  <a href="kuize.html">Kuize</a>
-</nav>
+<main>
 
-<div class="hero">
-  <h1>Mirë se vini në EDU SCIENCE!</h1>
-  <p>
-    Një hapësirë digjitale ku shkenca bëhet më e kuptueshme,
-    interesante dhe interaktive. Zbulo fizikën dhe matematikën
-    përmes eksperimenteve, aktiviteteve dhe sfidave.
-  </p>
-  <a href="fizike.html">Eksploro mësimet</a>
-</div>
+  <!-- HERO -->
 
-<section>
-  <h2>Eksploro fushat e dijes</h2>
-  <div class="cards">
+  <section class="hero" aria-labelledby="hero-title">
 
-    <div class="card">
-      <h3>⚛️ Fizikë</h3>
-      <p>Mësime, eksperimente dhe simulime interaktive për botën që na rrethon.</p>
-      <a href="fizike.html">Zbulo fizikën →</a>
+    <img class="hero-art"
+         src="hero-laborator.jpg"
+         alt="Nxënës në laborator duke vëzhguar një enë me lëng blu, pranë epruvetave dhe mikroskopit">
+
+    <div class="hero-content">
+
+      <h1 id="hero-title">
+        Mirë se vini në
+        <span>EDU SCIENCE!</span>
+      </h1>
+
+      <p>
+        Një hapësirë digjitale ku shkenca bëhet më e kuptueshme,
+        interesante dhe interaktive. Zbulo fizikën dhe matematikën
+        përmes eksperimenteve, aktiviteteve dhe sfidave.
+      </p>
+
+      <a class="primary-btn" href="fizike.html">
+        Eksploro mësimet
+        <span class="btn-arrow">→</span>
+      </a>
+
     </div>
 
-    <div class="card">
-      <h3>📐 Matematikë</h3>
-      <p>Ushtrime, probleme logjike dhe sfida për zhvillimin e të menduarit.</p>
-      <a href="matematike.html">Zbulo matematikën →</a>
+    <div class="hero-glow"></div>
+
+  </section>
+
+  <!-- FUSHAT E DIJES -->
+
+  <section class="learning-section" aria-labelledby="learning-title">
+
+    <div class="section-heading">
+
+      <span class="heading-line"></span>
+
+      <svg class="atom" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.8">
+          <ellipse cx="32" cy="32" rx="27" ry="10"/>
+          <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(60 32 32)"/>
+          <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(120 32 32)"/>
+        </g>
+        <circle cx="32" cy="32" r="4" fill="currentColor"/>
+      </svg>
+
+      <div>
+        <h2 id="learning-title">Eksploro fushat e dijes</h2>
+        <p>Zgjidhni lëndën që dëshironi të mësoni:</p>
+      </div>
+
+      <span class="heading-line"></span>
+
     </div>
 
-    <div class="card">
-      <h3>📚 Materiale mësimore</h3>
-      <p>Burime dhe materiale ndihmëse për nxënës dhe mësues.</p>
-      <a href="materiale.html">Shiko materialet →</a>
+    <div class="cards">
+
+      <article class="card">
+
+        <img class="card-image"
+             src="karte-fizike.jpg"
+             alt="Ilustrim atomik për fizikën">
+
+        <div class="card-body">
+          <h3>Fizikë</h3>
+
+          <p>
+            Mësime, eksperimente dhe simulime interaktive
+            për botën që na rrethon.
+          </p>
+
+          <a class="card-link" href="fizike.html">
+            Zbulo fizikën <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <img class="card-image"
+             src="karte-matematike.jpg"
+             alt="Simbol matematikor dhe makinë llogaritëse">
+
+        <div class="card-body">
+          <h3>Matematikë</h3>
+
+          <p>
+            Ushtrime, probleme logjike dhe sfida
+            për zhvillimin e të menduarit.
+          </p>
+
+          <a class="card-link" href="matematike.html">
+            Zbulo matematikën <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <img class="card-image"
+             src="karte-materiale.jpg"
+             alt="Libra dhe materiale mësimore">
+
+        <div class="card-body">
+          <h3>Materiale mësimore</h3>
+
+          <p>
+            Burime dhe materiale ndihmëse
+            për nxënës dhe mësues.
+          </p>
+
+          <span class="card-soon">Në përgatitje</span>
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <img class="card-image"
+             src="karte-kuize.jpg"
+             alt="Kupë për sfida dhe kuize">
+
+        <div class="card-body">
+          <h3>Kuize dhe sfida</h3>
+
+          <p>
+            Testo njohuritë dhe mëso përmes
+            aktiviteteve argëtuese.
+          </p>
+
+          <span class="card-soon">Në përgatitje</span>
+        </div>
+
+      </article>
+
     </div>
 
-    <div class="card">
-      <h3>🎯 Kuize dhe sfida</h3>
-      <p>Testo njohuritë dhe mëso përmes aktiviteteve argëtuese.</p>
-      <a href="kuize.html">Fillo sfidën →</a>
+  </section>
+
+  <!-- AKTIVITETI I VEÇANTË -->
+
+  <section class="featured-wrap" aria-labelledby="featured-title">
+
+    <div class="featured">
+
+      <img class="featured-art"
+           src="aktiviteti-energjise.jpg"
+           alt="Shtëpi me panele diellore, turbinë ere dhe llambë që simbolizon energjinë">
+
+      <div class="featured-content">
+
+        <div class="featured-label">
+          <span class="flask-icon">⚗</span>
+          Aktiviteti i veçantë
+        </div>
+
+        <h2 id="featured-title">
+          Smart Learning –
+          <span>Përdorimi i energjisë</span>
+        </h2>
+
+        <p>
+          Zbulo format e energjisë, shndërrimet e saj
+          dhe përdorimin në jetën e përditshme përmes
+          një aktiviteti mësimor interaktiv.
+        </p>
+
+        <a class="yellow-btn" href="perdorimi-i-energjise.html">
+          Zbulo aktivitetin <span>→</span>
+        </a>
+
+      </div>
+
     </div>
 
-  </div>
-</section>
+  </section>
 
-<section>
-  <h2>Aktiviteti i veçantë</h2>
-  <div class="activity">
-    <h3>Smart Learning – Përdorimi i energjisë</h3>
-    <p>
-      Zbulo format e energjisë, shndërrimet e saj dhe përdorimin
-      në jetën e përditshme përmes një aktiviteti mësimor interaktiv.
-    </p>
-    <a href="perdorimi-i-energjise.html">Shiko aktivitetin →</a>
-  </div>
-</section>
+</main>
+
+<!-- FOOTER -->
 
 <footer>
-  <h3>EDU SCIENCE</h3>
-  <p>Shkenca përmes dijes dhe teknologjisë.</p>
-  <p>Krijuar dhe zhvilluar nga Aurel Hada.</p>
-  <p>© 2026 EDU SCIENCE – Të gjitha të drejtat e rezervuara.</p>
+
+  <svg class="footer-atom" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="2.8">
+      <ellipse cx="32" cy="32" rx="27" ry="10"/>
+      <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(60 32 32)"/>
+      <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(120 32 32)"/>
+    </g>
+    <circle cx="32" cy="32" r="4" fill="currentColor"/>
+  </svg>
+
+  <div class="footer-main">
+
+    <div class="footer-rule"></div>
+
+    <h2>EDU <span>SCIENCE</span></h2>
+
+    <p>Shkenca përmes dijes dhe teknologjisë.</p>
+
+    <p>Krijuar dhe zhvilluar nga Aurel Hada.</p>
+
+    <p class="copyright">
+      © 2026 EDU SCIENCE – Të gjitha të drejtat e rezervuara.
+    </p>
+
+  </div>
+
+  <div></div>
+
 </footer>
 
 </body>
