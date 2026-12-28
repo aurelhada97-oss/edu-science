@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngjyra ndryshon | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari praktike për ngjyrën e objekteve dhe ndikimin e dritës me ngjyra në pamjen e tyre.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --text:#24364b;--muted:#65758a;--shadow:0 12px 32px rgba(16,43,80,.10)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#f4f8fd;line-height:1.65}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 3px 18px rgba(16,43,80,.08)}
+.nav{max-width:1150px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:20px;font-weight:900;color:var(--navy)}
+.brand span{color:var(--blue)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:normal}
+.back{text-decoration:none;background:#eaf3ff;color:var(--blue);padding:9px 13px;border-radius:12px;font-size:13px;font-weight:bold}
+.hero{color:white;padding:65px 20px;background:radial-gradient(circle at 82% 20%,rgba(69,214,197,.3),transparent 25%),linear-gradient(125deg,#102b50,#145b9e 65%,#1677d2)}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px}
+.eyebrow{color:#8df3e4;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,53px);line-height:1.12;margin:13px 0}
+.hero p{color:#e0efff}
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:200px}
+.color-ball{width:155px;height:155px;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);box-shadow:0 0 45px rgba(255,255,255,.25);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.container{max-width:1100px;margin:auto;padding:30px 18px 65px}
+.card{background:#fff;border-radius:20px;padding:24px;margin:20px 0;box-shadow:var(--shadow);border:1px solid #e8eff8}
+h2{color:var(--navy);font-size:25px;margin:0 0 15px}
+h3{color:var(--navy);margin:0 0 9px}
+.lead{font-size:17px;color:#41566e}
+.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#eaf8f6;color:#087e75;font-size:12px;font-weight:bold;margin-bottom:10px}
+.question{background:linear-gradient(120deg,#eaf5ff,#eafaf7);border-left:5px solid var(--cyan);padding:18px;border-radius:13px;font-size:17px;font-weight:bold}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{background:#f4f8ff;padding:17px;border-radius:15px;border-top:4px solid var(--blue)}
+.outcome:nth-child(2){border-color:#45bda9}.outcome:nth-child(3){border-color:#f0a43b}
+.level{font-size:11px;color:var(--muted);font-weight:bold;text-transform:uppercase}
+.outcome p{font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info{background:#f4f8fd;border-radius:15px;padding:18px}
+.info strong{color:var(--blue)}
+.note{background:#fff7e8;border-left:4px solid #f0ae42;padding:13px 16px;border-radius:10px;margin:14px 0}
+.good{background:#eaf8f4;border-left:4px solid #38b99a;padding:13px 16px;border-radius:10px}
+canvas{display:block;width:100%;max-width:780px;margin:12px auto;border-radius:15px;background:#07152b}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#eaf3ff;color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #f0ae42;outline-offset:3px}
+select{padding:10px 12px;border:1px solid #cad8e8;border-radius:10px;background:white;color:var(--navy);font-size:15px}
+label{font-weight:bold}
+.exercise{padding:14px 0;border-bottom:1px solid #e8eef5}
+.exercise:last-child{border:0}
+details{margin-top:8px;background:#f4f8fd;border-radius:10px;padding:10px 13px}
+summary{cursor:pointer;color:var(--blue);font-weight:bold}
+.quiz-question{padding:15px 0;border-bottom:1px solid #e7edf5}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer;font-weight:normal}
+#result{margin-top:15px;font-weight:bold;padding:14px;border-radius:12px;display:none}
+footer{text-align:center;padding:25px;background:var(--navy);color:#dceaff;font-size:13px}
+@media(max-width:760px){
+ .hero-inner{grid-template-columns:1fr;text-align:center}
+ .hero-art{min-height:150px}
+ .outcomes,.two{grid-template-columns:1fr}
+ .card{padding:19px}
+ .nav{padding:11px 13px}.brand{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<div class="brand">⚛ EDU <span>SCIENCE</span><small>Shkenca përmes dijes dhe teknologjisë</small></div>
+<a class="back" href="klasa-8.html">← Fizika 8</a>
+</div>
+</header>
+<section class="hero">
+<div class="hero-inner">
+<div>
+<div class="eyebrow">Fizikë • Klasa 8 • Veprimtari praktike</div>
+<h1>Ngjyra ndryshon</h1>
+<p>A e ndryshon një objekt ngjyrën kur ndryshojmë dritën që e ndriçon? Eksploro lidhjen midis dritës, ngjyrës dhe objekteve.</p>
+</div>
+<div class="hero-art"><div class="color-ball"></div></div>
+</div>
+</section>
+<main class="container">
+<section class="card">
+<span class="tag">Situata e të nxënit</span>
+<h2>Pse një bluzë e kuqe duket ndryshe në ndriçime të ndryshme?</h2>
+<div class="question">Imagjino një bluzë të kuqe në një dhomë të ndriçuar me dritë të bardhë. Çfarë ndodh me pamjen e saj nëse dhoma ndriçohet vetëm me dritë blu ose të gjelbër?</div>
+<p class="lead">Përgjigjja lidhet me mënyrën se si sipërfaqet pasqyrojnë dhe përthithin pjesë të ndryshme të dritës.</p>
+</section>
+<section class="card">
+<h2>Rezultatet e të nxënit</h2>
+<div class="outcomes">
+<div class="outcome"><div class="level">Niveli bazë</div><p>Shpjegon se ngjyra e një objekti lidhet me dritën që ai pasqyron drejt syrit.</p></div>
+<div class="outcome"><div class="level">Niveli mesatar</div><p>Përshkruan si ndryshon pamja e një objekti kur ndriçohet me dritë me ngjyra të ndryshme.</p></div>
+<div class="outcome"><div class="level">Niveli i avancuar</div><p>Parashikon pamjen e objekteve me ngjyra të ndryshme nën ndriçim të caktuar dhe argumenton përgjigjen.</p></div>
+</div>
+</section>
+<section class="card">
+<h2>1. Pse objektet kanë ngjyra të ndryshme?</h2>
+<p>Kur drita bie mbi një objekt, një pjesë e saj mund të pasqyrohet, ndërsa një pjesë tjetër përthithet. Ngjyra që perceptojmë varet nga drita që arrin në syrin tonë.</p>
+<div class="two">
+<div class="info">
+<h3>Objekti i kuq</h3>
+<p>Një objekt i kuq, i ndriçuar me dritë të bardhë, pasqyron më shumë dritë të kuqe dhe përthith një pjesë të madhe të ngjyrave të tjera.</p>
+<h3>Objekti i bardhë</h3>
+<p>Një sipërfaqe e bardhë pasqyron një pjesë të madhe të ngjyrave të spektrit të dukshëm.</p>
+</div>
+<div class="info">
+<h3>Objekti i zi</h3>
+<p>Një sipërfaqe e zezë përthith pjesën më të madhe të dritës së dukshme që bie mbi të dhe pasqyron shumë pak.</p>
+<h3>Objekti blu</h3>
+<p>Një objekt blu pasqyron më shumë dritë blu sesa ngjyrat e tjera kur ndriçohet me dritë të bardhë.</p>
+</div>
+</div>
+<div class="note"><strong>E rëndësishme:</strong> Ngjyra e objektit nuk varet vetëm nga vetitë e sipërfaqes, por edhe nga ngjyra e dritës që e ndriçon atë.</div>
+</section>
+<section class="card">
+<h2>2. Laboratori interaktiv – Ndrysho ngjyrën e dritës</h2>
+<p>Zgjidh një burim drite dhe vëzhgo si duket objekti i kuq, i gjelbër, blu, i bardhë dhe i zi.</p>
+<div class="controls">
+<label for="lightChoice">Ngjyra e dritës:</label>
+<select id="lightChoice">
+<option value="white">Dritë e bardhë</option>
+<option value="red">Dritë e kuqe</option>
+<option value="green">Dritë e gjelbër</option>
+<option value="blue">Dritë blu</option>
+<option value="yellow">Dritë e verdhë</option>
+</select>
+</div>
+<canvas id="objectCanvas" width="780" height="390" aria-label="Simulim i objekteve nën ndriçime me ngjyra të ndryshme"></canvas>
+<div class="good" id="lightExplanation" aria-live="polite">Nën dritën e bardhë, objektet paraqesin ngjyrat e tyre të zakonshme.</div>
+<p style="font-size:13px;color:var(--muted);text-align:center">Simulim ilustrues: paraqitja është e thjeshtuar dhe nuk modelon spektrin real të reflektimit të materialeve.</p>
+</section>
+<section class="card">
+<h2>3. Tabela e vëzhgimit</h2>
+<p>Parashiko si mund të duken objektet nën burime të ndryshme drite. Për materialet ideale, përdorim modelin e thjeshtuar të pasqyrimit të ngjyrave.</p>
+<table>
+<thead><tr><th>Objekti</th><th>Dritë e bardhë</th><th>Dritë e kuqe</th><th>Dritë e gjelbër</th><th>Dritë blu</th></tr></thead>
+<tbody>
+<tr><td>I kuq</td><td>I kuq</td><td>I kuq</td><td>I errët</td><td>I errët</td></tr>
+<tr><td>I gjelbër</td><td>I gjelbër</td><td>I errët</td><td>I gjelbër</td><td>I errët</td></tr>
+<tr><td>Blu</td><td>Blu</td><td>I errët</td><td>I errët</td><td>Blu</td></tr>
+<tr><td>I bardhë</td><td>I bardhë</td><td>I kuq</td><td>I gjelbër</td><td>Blu</td></tr>
+<tr><td>I zi</td><td>I errët</td><td>I errët</td><td>I errët</td><td>I errët</td></tr>
+</tbody>
+</table>
+<div class="note">Tabela paraqet një model ideal të objekteve dhe dritave. Materialet reale mund të pasqyrojnë edhe një pjesë të ngjyrave të tjera, prandaj rezultatet mund të mos jenë kaq të pastra.</div>
+</section>
+<section class="card">
+<h2>4. Veprimtaria praktike</h2>
+<span class="tag">Vëzhgo dhe krahaso</span>
+<div class="two">
+<div>
+<h3>Materialet</h3>
+<ul>
+<li>Letër ose karton i kuq, i gjelbër, blu, i bardhë dhe i zi;</li>
+<li>Elektrik dore me dritë të bardhë;</li>
+<li>Filtra me ngjyra, nëse janë të disponueshëm;</li>
+<li>Një sipërfaqe e bardhë për vëzhgim.</li>
+</ul>
+<h3>Hapat</h3>
+<div class="steps">
+<div class="exercise">1. Vendos kartonët pranë njëri-tjetrit.</div>
+<div class="exercise">2. Ndriçoji me dritë të bardhë dhe vëzhgo ngjyrat.</div>
+<div class="exercise">3. Ndrysho ndriçimin duke përdorur një filtër me ngjyrë, të vendosur para burimit të dritës.</div>
+<div class="exercise">4. Krahaso pamjen e secilit karton.</div>
+<div class="exercise">5. Shëno cilat ngjyra duken më të ndritshme dhe cilat duken më të errëta.</div>
+</div>
+</div>
+<div class="info">
+<h3>Pyetje për vëzhgimin</h3>
+<p>1. Çfarë ndodhi me kartonin e kuq nën dritën blu?</p>
+<p>2. Si u duk kartoni i bardhë nën dritën e gjelbër?</p>
+<p>3. Pse kartoni i zi mbeti i errët?</p>
+<p>4. A ndryshoi ngjyra e vetë materialit apo vetëm pamja e tij?</p>
+<div class="good"><strong>Përfundim:</strong> Ndriçimi ndryshon dritën që objekti mund të pasqyrojë drejt syrit. Prandaj pamja e tij mund të ndryshojë.</div>
+</div>
+</div>
+<div class="note"><strong>Siguria:</strong> Përdor vetëm elektrik dore me dritë të zakonshme. Mos përdor lazer dhe mos drejto burime të forta drite drejt syve.</div>
+</section>
+<section class="card">
+<h2>5. Shembuj të zgjidhur</h2>
+<div class="exercise"><strong>Shembulli 1.</strong> Një objekt i kuq ndriçohet vetëm me dritë blu. Si mund të duket?
+<details open><summary>Shiko zgjidhjen</summary>Në modelin ideal, objekti duket shumë i errët, sepse nuk ka dritë të kuqe që të pasqyrojë drejt syrit.</details></div>
+<div class="exercise"><strong>Shembulli 2.</strong> Një fletë e bardhë ndriçohet vetëm me dritë të gjelbër. Çfarë ngjyre duket?
+<details><summary>Shiko zgjidhjen</summary>Duket e gjelbër, sepse sipërfaqja e bardhë pasqyron dritën e gjelbër që e ndriçon.</details></div>
+<div class="exercise"><strong>Shembulli 3.</strong> Pse një objekt blu duket blu nën dritën e bardhë?
+<details><summary>Shiko zgjidhjen</summary>Sepse pasqyron më shumë dritën blu drejt syrit dhe përthith një pjesë të madhe të ngjyrave të tjera.</details></div>
+<div class="exercise"><strong>Shembulli 4.</strong> Një objekt i gjelbër ndriçohet me dritë të kuqe. Çfarë pritet të ndodhë?
+<details><summary>Shiko zgjidhjen</summary>Në modelin ideal, objekti duket i errët, sepse nuk ka dritë të gjelbër për të pasqyruar.</details></div>
+</section>
+<section class="card">
+<h2>6. Ushtrime për punë të pavarur</h2>
+<div class="exercise"><strong>1.</strong> Pse një objekt i kuq duket i kuq nën dritën e bardhë?<details><summary>Kontrollo përgjigjen</summary>Sepse pasqyron më shumë dritë të kuqe drejt syrit.</details></div>
+<div class="exercise"><strong>2.</strong> Si duket një objekt i bardhë kur ndriçohet me dritë blu?<details><summary>Kontrollo përgjigjen</summary>Duket blu, në modelin ideal.</details></div>
+<div class="exercise"><strong>3.</strong> Pse një objekt i kuq mund të duket i errët nën dritën e gjelbër?<details><summary>Kontrollo përgjigjen</summary>Sepse objekti i kuq nuk pasqyron në mënyrë të konsiderueshme dritën e gjelbër në modelin ideal.</details></div>
+<div class="exercise"><strong>4.</strong> Çfarë ndodh me pamjen e një objekti blu kur ndriçohet vetëm me dritë të kuqe?<details><summary>Kontrollo përgjigjen</summary>Në modelin ideal duket i errët, sepse mungon drita blu që ai pasqyron.</details></div>
+<div class="exercise"><strong>5.</strong> Shpjego pse një objekt i bardhë mund të duket me ngjyra të ndryshme në ndriçime të ndryshme.<details><summary>Kontrollo përgjigjen</summary>Sepse pasqyron dritën që e ndriçon. Nëse drita është e kuqe, duket e kuqe; nëse është blu, duket blu.</details></div>
+<div class="exercise"><strong>6.</strong> A ndryshon vetë materiali kur e ndriçojmë me dritë blu në vend të dritës së bardhë?<details><summary>Kontrollo përgjigjen</summary>Jo domosdoshmërisht. Ndryshon drita që pasqyrohet dhe, për pasojë, pamja e materialit.</details></div>
+<div class="exercise"><strong>7.</strong> Pse një sipërfaqe e zezë duket e errët nën shumicën e ndriçimeve të zakonshme?<details><summary>Kontrollo përgjigjen</summary>Sepse përthith pjesën më të madhe të dritës së dukshme që bie mbi të dhe pasqyron pak.</details></div>
+<div class="exercise"><strong>8.</strong> Një karton i gjelbër ndriçohet me dritë të bardhë dhe pastaj me dritë të kuqe. Krahaso pamjen në të dy rastet.<details><summary>Kontrollo përgjigjen</summary>Nën dritën e bardhë duket i gjelbër. Nën dritën e kuqe, në modelin ideal, duket i errët.</details></div>
+<div class="exercise"><strong>9.</strong> Pse është e rëndësishme ngjyra e ndriçimit në fotografi dhe në skenat e teatrit?<details><summary>Kontrollo përgjigjen</summary>Sepse ndriçimi ndikon në ngjyrat që pasqyrojnë objektet dhe në pamjen e tyre për vëzhguesin.</details></div>
+<div class="exercise"><strong>10.</strong> Jep një shembull nga jeta e përditshme ku ngjyra e dritës ndryshon pamjen e një objekti.<details><summary>Kontrollo përgjigjen</summary>Për shembull, rrobat mund të duken ndryshe nën dritën e ngrohtë të një llambë sesa nën dritën e bardhë të ditës.</details></div>
+</section>
+<section class="card">
+<h2>7. Sfida e të menduarit</h2>
+<div class="question">Një mollë e kuqe dhe një gjethe e gjelbër vendosen në një dhomë që ndriçohet vetëm me dritë blu. Cila prej tyre pritet të duket më e ndritshme? Argumento përgjigjen.</div>
+<details><summary>Shiko një përgjigje të mundshme</summary>Në modelin ideal, të dyja duken të errëta, sepse molla e kuqe pasqyron kryesisht të kuqen, ndërsa gjethja e gjelbër kryesisht të gjelbrën. Drita blu nuk përputhet me ngjyrat që ato pasqyrojnë më shumë.</details>
+</section>
+<section class="card" id="quiz">
+<h2>8. Testo njohuritë</h2>
+<p>Zgjidh një përgjigje për secilën pyetje.</p>
+<form id="quizForm">
+<div class="quiz-question"><strong>1. Pse një objekt i kuq duket i kuq nën dritën e bardhë?</strong>
+<label><input type="radio" name="q1" value="a"> Pasqyron më shumë dritë të kuqe</label>
+<label><input type="radio" name="q1" value="b"> Pasqyron vetëm dritë blu</label>
+<label><input type="radio" name="q1" value="c"> Nuk pasqyron asnjë dritë</label></div>
+<div class="quiz-question"><strong>2. Si duket një sipërfaqe e bardhë nën dritën e kuqe?</strong>
+<label><input type="radio" name="q2" value="a"> E gjelbër</label>
+<label><input type="radio" name="q2" value="b"> E kuqe</label>
+<label><input type="radio" name="q2" value="c"> Blu</label></div>
+<div class="quiz-question"><strong>3. Si duket një objekt i kuq nën dritën blu, në modelin ideal?</strong>
+<label><input type="radio" name="q3" value="a"> I kuq i ndritshëm</label>
+<label><input type="radio" name="q3" value="b"> I bardhë</label>
+<label><input type="radio" name="q3" value="c"> I errët</label></div>
+<div class="quiz-question"><strong>4. Çfarë ndodh me dritën që nuk pasqyrohet nga një objekt?</strong>
+<label><input type="radio" name="q4" value="a"> Një pjesë mund të përthithet</label>
+<label><input type="radio" name="q4" value="b"> Shndërrohet gjithmonë në dritë blu</label>
+<label><input type="radio" name="q4" value="c"> Zhduket pa ndërvepruar me materialin</label></div>
+<div class="quiz-question"><strong>5. A ndryshon domosdoshmërisht materiali kur ndryshojmë ngjyrën e dritës?</strong>
+<label><input type="radio" name="q5" value="a"> Po, gjithmonë</label>
+<label><input type="radio" name="q5" value="b"> Jo, mund të ndryshojë vetëm pamja e tij</label>
+<label><input type="radio" name="q5" value="c"> Materiali bëhet i tejdukshëm</label></div>
+<div class="quiz-question"><strong>6. Pse një sipërfaqe e zezë duket zakonisht e errët?</strong>
+<label><input type="radio" name="q6" value="a"> Përthith pjesën më të madhe të dritës së dukshme</label>
+<label><input type="radio" name="q6" value="b"> E kthen të gjithë dritën në të bardhë</label>
+<label><input type="radio" name="q6" value="c"> E emeton vetë dritën</label></div>
+<div class="controls">
+<button type="button" id="gradeBtn">✓ Vlerëso përgjigjet</button>
+<button type="reset" class="secondary" id="resetQuiz">↻ Provo përsëri</button>
+</div>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>9. Përmbledhje</h2>
+<ul>
+<li>Ngjyra që shohim varet nga drita që arrin te syri.</li>
+<li>Objektet pasqyrojnë disa ngjyra dhe përthithin të tjera.</li>
+<li>Një objekt i kuq pasqyron kryesisht dritën e kuqe.</li>
+<li>Një objekt i bardhë pasqyron një pjesë të madhe të ngjyrave të dukshme.</li>
+<li>Një objekt i zi përthith pjesën më të madhe të dritës së dukshme.</li>
+<li>Ndryshimi i ngjyrës së ndriçimit mund të ndryshojë pamjen e objektit.</li>
+</ul>
+<div class="good"><strong>Detyrë shtëpie:</strong> Zgjidh tri objekte me ngjyra të ndryshme në shtëpi. Për secilin, parashiko si do të dukej nën dritë të kuqe, të gjelbër dhe blu. Shpjego arsyetimin.</div>
+</section>
+</main>
+<footer>
+EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+(() => {
+const canvas=document.getElementById("objectCanvas");
+const ctx=canvas.getContext("2d");
+const select=document.getElementById("lightChoice");
+const explanation=document.getElementById("lightExplanation");
+const lights={
+ white:{color:"#ffffff",name:"e bardhë"},
+ red:{color:"#ff3333",name:"e kuqe"},
+ green:{color:"#28d75b",name:"e gjelbër"},
+ blue:{color:"#3478ff",name:"blu"},
+ yellow:{color:"#ffe34a",name:"e verdhë"}
+};
+const objects=[
+ {name:"I KUQ",color:[235,35,40],reflect:[1,0,0]},
+ {name:"I GJELBËR",color:[30,185,75],reflect:[0,1,0]},
+ {name:"BLU",color:[45,90,225],reflect:[0,0,1]},
+ {name:"I BARDHË",color:[245,245,245],reflect:[1,1,1]},
+ {name:"I ZI",color:[20,20,20],reflect:[0,0,0]}
+];
+function draw(){
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ const light=select.value;
+ const source=lights[light];
+ ctx.fillStyle="#07152b";
+ ctx.fillRect(0,0,w,h);
+ // Burimi i dritës
+ ctx.fillStyle=source.color;
+ ctx.shadowColor=source.color;
+ ctx.shadowBlur=30;
+ ctx.beginPath();
+ ctx.arc(390,48,18,0,Math.PI*2);
+ ctx.fill();
+ ctx.shadowBlur=0;
+ ctx.fillStyle="#fff";
+ ctx.font="bold 15px Arial";
+ ctx.textAlign="center";
+ ctx.fillText("DRITA "+source.name.toUpperCase(),390,88);
+ const lightVector={
+  white:[1,1,1],red:[1,0,0],green:[0,1,0],
+  blue:[0,0,1],yellow:[1,1,0]
+ }[light];
+ objects.forEach((obj,i)=>{
+  const x=85+i*155,y=205;
+  const reflected=obj.reflect.map((v,j)=>v*lightVector[j]);
+  let rgb=reflected.map(v=>Math.round(v*235+12));
+  if(obj.reflect.every(v=>v===0))rgb=[15,15,20];
+  if(light==="white"&&obj.reflect.every(v=>v===1))rgb=[245,245,245];
+  const gradient=ctx.createRadialGradient(x-20,y-20,5,x,y,65);
+  gradient.addColorStop(0,`rgb(${rgb.join(",")})`);
+  gradient.addColorStop(1,`rgb(${rgb.map(v=>Math.round(v*.55)).join(",")})`);
+  ctx.fillStyle=gradient;
+  ctx.beginPath();
+  ctx.arc(x,y,55,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle="#fff";
+  ctx.font="bold 13px Arial";
+  ctx.fillText(obj.name,x,292);
+ });
+ const messages={
+  white:"Nën dritën e bardhë, secili objekt paraqet përafërsisht ngjyrën e vet.",
+  red:"Drita e kuqe: objektet që pasqyrojnë të kuqen duken më të ndritshme. Të tjerat duken më të errëta.",
+  green:"Drita e gjelbër: objekti i gjelbër dhe sipërfaqja e bardhë pasqyrojnë dritë të gjelbër.",
+  blue:"Drita blu: objekti blu dhe sipërfaqja e bardhë pasqyrojnë dritë blu.",
+  yellow:"Drita e verdhë përmban përbërës të kuq dhe të gjelbër. Objekti i kuq dhe ai i gjelbër mund të pasqyrojnë pjesë të saj."
+ };
+ explanation.textContent=messages[light];
+}
+select.addEventListener("change",draw);
+draw();
+const answers={q1:"a",q2:"b",q3:"c",q4:"a",q5:"b",q6:"a"};
+const result=document.getElementById("result");
+document.getElementById("gradeBtn").addEventListener("click",()=>{
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===answers[q])score++;
+  }
+ });
+ result.style.display="block";
+ result.style.background=score>=5?"#eaf8f1":"#fff4e5";
+ result.style.color="#18334e";
+ result.innerHTML="Rezultati: "+score+" / 6 pikë.<br>"+
+ "Pyetje të plotësuara: "+answered+" nga 6.<br>"+
+ (score===6?"Shkëlqyeshëm! I ke kuptuar konceptet kryesore.":
+ score>=4?"Punë e mirë! Rishiko pyetjet ku gabove.":
+ "Rilexo mësimin dhe provo përsëri.");
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("resetQuiz").addEventListener("click",()=>{
+ result.style.display="none";
+});
+})();
+</script>
+</body>
+</html>
