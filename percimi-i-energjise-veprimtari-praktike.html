@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Veprimtari praktike në fizikë për klasën e 7-të: hulumtimi i përçimit të energjisë termike në materiale të ndryshme.">
+<title>Përçimi i energjisë – Veprimtari praktike | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --orange:#ed641f;
+  --green:#159b78;
+  --light:#f0f4f8;
+  --text:#26394d;
+  --muted:#60758d;
+  --border:#dce5ed;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c8d9ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:45px 7%;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,42px);
+  line-height:1.2;
+  margin:5px 0 15px;
+}
+.hero p{color:#e0efff}
+.hero-art{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;
+  padding:12px;
+  text-align:center;
+}
+.hero-art svg{width:100%;max-width:390px}
+.container{width:min(1000px,92%);margin:30px auto}
+.card{
+  background:white;
+  padding:23px;
+  border-radius:17px;
+  margin-bottom:22px;
+  box-shadow:0 8px 25px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:var(--blue);margin:18px 0 9px}
+.question{
+  background:#edf7ff;
+  border-left:5px solid var(--blue);
+  padding:16px 19px;
+  border-radius:11px;
+}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.level{
+  background:#f3f8fd;
+  padding:16px;
+  border-radius:13px;
+  border-top:4px solid var(--blue);
+}
+.level:nth-child(2){border-color:var(--green)}
+.level:nth-child(3){border-color:#efa93b}
+.level strong{display:block;color:var(--navy);margin-bottom:6px}
+.materials{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.material{
+  background:#f4f8fc;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+}
+.material strong{color:var(--navy)}
+.visual{
+  background:#f4f8fc;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin:16px 0;
+  text-align:center;
+}
+.visual svg{width:100%;max-width:650px;height:auto}
+.caption{font-size:13px;color:var(--muted)}
+.activity{
+  background:#eef9f5;
+  border-left:5px solid var(--green);
+  padding:17px;
+  border-radius:11px;
+}
+.note{
+  background:#fff8e9;
+  border-left:5px solid #efa93b;
+  padding:14px 17px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.steps{
+  counter-reset:step;
+  list-style:none;
+  padding:0;
+}
+.steps li{
+  counter-increment:step;
+  position:relative;
+  padding:10px 10px 10px 48px;
+  margin:9px 0;
+  background:#f4f8fc;
+  border-radius:9px;
+}
+.steps li:before{
+  content:counter(step);
+  position:absolute;
+  left:12px;
+  top:9px;
+  background:var(--blue);
+  color:white;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  text-align:center;
+  line-height:25px;
+  font-weight:bold;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0;
+  font-size:14px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf2fc;color:var(--navy)}
+td input{
+  width:100%;
+  min-width:70px;
+  border:1px solid #cbd8e5;
+  border-radius:6px;
+  padding:8px;
+  font:inherit;
+}
+.exercise{
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:11px;
+  margin:12px 0;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 15px;
+  border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+button:hover{background:var(--navy)}
+.answer{
+  display:none;
+  background:#eaf8f4;
+  color:#176b56;
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+}
+.quiz-option{display:block;margin:9px 0}
+.quiz-option input{margin-right:8px}
+#quizResult{
+  margin-top:15px;
+  font-weight:700;
+  padding:12px;
+  border-radius:9px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:700;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#dce9f6;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:45px;
+}
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:35px 6%}
+  .levels,.materials{grid-template-columns:1fr}
+  .card{padding:18px}
+  table{font-size:12px}
+  th,td{padding:7px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</header>
+<section class="hero">
+  <div>
+    <p>FIZIKË • KLASA 7 • TEMA 10</p>
+    <h1>Përçimi i energjisë – Veprimtari praktike</h1>
+    <p>Hulumto si kalon energjia termike në materiale të ndryshme. Vëzhgo, krahaso dhe nxirr përfundime si një studiues i vogël!</p>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 420 235" role="img" aria-label="Lugë metalike dhe lugë plastike në ujë të ngrohtë">
+      <rect x="65" y="110" width="290" height="85" rx="12" fill="#72c8e8" opacity=".8"/>
+      <path d="M65 110 Q105 98 145 110 T225 110 T305 110 T355 110" fill="none" stroke="#d9f5ff" stroke-width="4"/>
+      <path d="M135 50 Q110 25 135 10 M170 50 Q145 25 170 10" fill="none" stroke="#ffbd61" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="135" cy="76" rx="20" ry="12" fill="#dce5ed" stroke="#60758d" stroke-width="3"/>
+      <rect x="130" y="76" width="10" height="82" rx="5" fill="#b7c6d4"/>
+      <ellipse cx="275" cy="76" rx="20" ry="12" fill="#dce5ed" stroke="#60758d" stroke-width="3"/>
+      <rect x="270" y="76" width="10" height="42" rx="5" fill="#b7c6d4"/>
+      <rect x="263" y="116" width="24" height="48" rx="9" fill="#45d6c5"/>
+      <text x="135" y="220" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Metal</text>
+      <text x="275" y="220" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Plastikë</text>
+    </svg>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <div class="question">
+    Në kuzhinë, një lugë metalike lihet brenda një filxhani me pije të ngrohtë. Pas disa minutash, edhe doreza e lugës mund të ndihet më e ngrohtë. Një lugë plastike, e vendosur në të njëjtën mënyrë, nuk ngrohet aq shpejt në dorezë.
+    <br><br>
+    <strong>Pyetja hulumtuese:</strong> A e përcjellin të gjitha materialet energjinë termike me të njëjtën lehtësi?
+    <br><br>
+    <strong>Detyra:</strong> Kryej një veprimtari praktike për të krahasuar përçimin e energjisë termike në materiale të ndryshme.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli bazë</strong>
+      Identifikon materialet e përdorura në veprimtari dhe përshkruan vëzhgimet për mënyrën si ngrohen.
+    </div>
+    <div class="level">
+      <strong>Niveli mesatar</strong>
+      Krahason përçimin e energjisë termike në materiale të ndryshme dhe plotëson tabelën e vëzhgimeve.
+    </div>
+    <div class="level">
+      <strong>Niveli i avancuar</strong>
+      Analizon rezultatet e veprimtarisë, nxjerr përfundime dhe argumenton përdorimin e materialeve përcjellëse dhe izoluese.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Rikujtojmë konceptin</h2>
+  <p><strong>Përçimi i energjisë termike</strong> është kalimi i energjisë termike nga një pjesë më e ngrohtë drejt një pjese më të ftohtë, përmes kontaktit.</p>
+  <p>Materialet nuk e përcjellin energjinë termike njësoj:</p>
+  <ul>
+    <li><strong>Metalet</strong>, si bakri dhe alumini, janë zakonisht përcjellës të mirë të energjisë termike.</li>
+    <li><strong>Druri dhe plastika</strong> janë zakonisht përcjellës të dobët dhe përdoren si materiale izoluese.</li>
+  </ul>
+  <div class="note">
+    Në këtë veprimtari do të krahasojmë materiale të ndryshme në të njëjtat kushte. Kështu, mund të vërejmë dallimet në mënyrën si përcillet energjia termike.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Veprimtaria praktike</h2>
+  <div class="activity">
+    <h3>Titulli: Krahasimi i përçimit të energjisë termike</h3>
+    <p><strong>Qëllimi:</strong> Të vëzhgojmë dhe krahasojmë se si përcillet energjia termike nëpër materiale të ndryshme.</p>
+    <h3>Materialet e nevojshme</h3>
+    <div class="materials">
+      <div class="material">🥄 <strong>Një lugë metalike</strong></div>
+      <div class="material">🥄 <strong>Një lugë plastike</strong></div>
+      <div class="material">🥄 <strong>Një lugë druri</strong></div>
+      <div class="material">🥣 <strong>Një enë me ujë të ngrohtë</strong></div>
+      <div class="material">⏱️ <strong>Kronometër ose orë</strong></div>
+      <div class="material">🌡️ <strong>Termometër, nëse disponohet</strong></div>
+    </div>
+    <h3>Parashikimi</h3>
+    <p>Para se të fillosh, parashiko: Cila lugë mendon se do ta përcjellë më shpejt energjinë termike drejt dorezës? Shkruaj arsyen.</p>
+    <h3>Hapat e veprimtarisë</h3>
+    <ol class="steps">
+      <li>Përgatit një enë me ujë të ngrohtë, jo të valuar.</li>
+      <li>Vendos lugën metalike, lugën plastike dhe lugën prej druri në enë, në mënyrë që pjesët e tyre të jenë në kontakt me ujin.</li>
+      <li>Lëri lugët për të njëjtën kohë, për shembull 3 minuta.</li>
+      <li>Vëzhgo nëse pjesët e dorezave janë ngrohur në të njëjtën mënyrë.</li>
+      <li>Nëse disponon termometër të përshtatshëm, mësuesi mund të masë temperaturën e dorezave pa i prekur ato me dorë.</li>
+      <li>Shëno rezultatet dhe krahaso materialet.</li>
+    </ol>
+    <div class="note">
+      <strong>Siguria:</strong> Përdor vetëm ujë të ngrohtë, jo të valuar. Veprimtaria kryhet nën mbikëqyrjen e mësuesit ose të një të rrituri. Mos prek ujin e ngrohtë ose enën për të provuar temperaturën. Mos përdor enë qelqi të brishta.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Vëzhgimi dhe regjistrimi i rezultateve</h2>
+  <p>Plotëso tabelën duke shënuar çfarë vëren te doreza e secilës lugë pas të njëjtës kohë qëndrimi në ujë.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Materiali</th>
+        <th>Vëzhgimi te doreza</th>
+        <th>Përfundimi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Metal</td>
+        <td><input type="text" placeholder="Shkruaj vëzhgimin"></td>
+        <td><input type="text" placeholder="Përcjellës / izolues"></td>
+      </tr>
+      <tr>
+        <td>Plastikë</td>
+        <td><input type="text" placeholder="Shkruaj vëzhgimin"></td>
+        <td><input type="text" placeholder="Përcjellës / izolues"></td>
+      </tr>
+      <tr>
+        <td>Dru</td>
+        <td><input type="text" placeholder="Shkruaj vëzhgimin"></td>
+        <td><input type="text" placeholder="Përcjellës / izolues"></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Kujdes:</strong> Rezultatet duhet të bazohen në vëzhgimet reale të nxënësve. Tabela nuk ka përgjigje të paracaktuara, sepse kushtet dhe materialet mund të ndikojnë në rezultat.</p>
+</section>
+<section class="card">
+  <h2>6. Analizojmë rezultatet</h2>
+  <div class="visual">
+    <svg viewBox="0 0 650 260" role="img" aria-label="Krahasimi i përçimit të energjisë termike në metal, plastikë dhe dru">
+      <text x="325" y="25" text-anchor="middle" fill="#102b50" font-size="17" font-weight="bold">Krahasimi i materialeve</text>
+      <rect x="55" y="65" width="150" height="48" rx="8" fill="#b7c6d4"/>
+      <rect x="55" y="65" width="65" height="48" rx="8" fill="#ed641f"/>
+      <path d="M125 89 H185 M172 78 L188 89 L172 100" fill="none" stroke="#1677d2" stroke-width="4"/>
+      <text x="130" y="140" text-anchor="middle" fill="#102b50" font-size="15" font-weight="bold">Metal</text>
+      <text x="130" y="160" text-anchor="middle" fill="#60758d" font-size="12">Përcjellës i mirë</text>
+      <rect x="250" y="65" width="150" height="48" rx="8" fill="#dce5ed"/>
+      <rect x="250" y="65" width="65" height="48" rx="8" fill="#ed641f"/>
+      <path d="M320 89 H355 M345 80 L358 89 L345 98" fill="none" stroke="#1677d2" stroke-width="3" opacity=".5"/>
+      <text x="325" y="140" text-anchor="middle" fill="#102b50" font-size="15" font-weight="bold">Plastikë</text>
+      <text x="325" y="160" text-anchor="middle" fill="#60758d" font-size="12">Përcjellës i dobët</text>
+      <rect x="445" y="65" width="150" height="48" rx="8" fill="#d7b68a"/>
+      <rect x="445" y="65" width="65" height="48" rx="8" fill="#ed641f"/>
+      <path d="M515 89 H530 M522 82 L533 89 L522 96" fill="none" stroke="#1677d2" stroke-width="2" opacity=".3"/>
+      <text x="520" y="140" text-anchor="middle" fill="#102b50" font-size="15" font-weight="bold">Dru</text>
+      <text x="520" y="160" text-anchor="middle" fill="#60758d" font-size="12">Përcjellës i dobët</text>
+      <text x="325" y="215" text-anchor="middle" fill="#60758d" font-size="13">Skemë konceptuale, jo rezultate matjeje.</text>
+    </svg>
+  </div>
+  <p>Pas veprimtarisë, përgjigju pyetjeve:</p>
+  <ol>
+    <li>Cila nga lugët e përcolli më lehtë energjinë termike drejt dorezës?</li>
+    <li>Cilat materiale e përcollën energjinë termike më ngadalë?</li>
+    <li>A përputhej rezultati me parashikimin tënd?</li>
+    <li>Pse ishte e rëndësishme që të gjitha lugët të qëndronin në ujë për të njëjtën kohë?</li>
+    <li>Pse duhet të përdornim të njëjtën temperaturë fillestare të ujit?</li>
+  </ol>
+</section>
+<section class="card">
+  <h2>7. Përfundimi i veprimtarisë</h2>
+  <div class="question">
+    Nga kjo veprimtari kuptojmë se materialet nuk e përcjellin energjinë termike njësoj. Metalet janë zakonisht përcjellës më të mirë se plastika dhe druri. Kjo shpjegon pse metalet përdoren shpesh për pjesët e enëve që duhet të ngrohen, ndërsa materialet izoluese përdoren për dorezat.
+  </div>
+  <p><strong>Plotëso përfundimin:</strong></p>
+  <p>Materiali që e përcolli më lehtë energjinë termike ishte __________. Materialet që e përcollën më ngadalë ishin __________. Prandaj, për dorezat e enëve është më e përshtatshme të përdoren __________.</p>
+</section>
+<section class="card">
+  <h2>8. Ushtrime për përforcim</h2>
+  <div class="exercise">
+    <strong>1.</strong> Pse duhet që lugët të qëndrojnë në ujë për të njëjtën kohë?
+    <button onclick="toggleAnswer('a1')">Shfaq përgjigjen</button>
+    <div class="answer" id="a1">Që krahasimi të jetë sa më i drejtë dhe ndryshimi të lidhet me llojin e materialit, jo me kohën e ndryshme të qëndrimit në ujë.</div>
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Pse metali ngrohet më shpejt se plastika në këtë veprimtari?
+    <button onclick="toggleAnswer('a2')">Shfaq përgjigjen</button>
+    <div class="answer" id="a2">Sepse metalet janë zakonisht përcjellës më të mirë të energjisë termike se plastika.</div>
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Pse nuk duhet të përdorim ujë të valuar?
+    <button onclick="toggleAnswer('a3')">Shfaq përgjigjen</button>
+    <div class="answer" id="a3">Për të shmangur rrezikun e djegies dhe derdhjes së ujit shumë të nxehtë.</div>
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> Pse është e rëndësishme të përsëritet veprimtaria në të njëjtat kushte?
+    <button onclick="toggleAnswer('a4')">Shfaq përgjigjen</button>
+    <div class="answer" id="a4">Sepse kështu rezultatet mund të krahasohen më drejt dhe ndikimi i faktorëve të tjerë zvogëlohet.</div>
+  </div>
+  <div class="exercise">
+    <strong>5.</strong> Jep dy shembuj të përdorimit të materialeve izoluese në jetën e përditshme.
+    <button onclick="toggleAnswer('a5')">Shfaq përgjigjen</button>
+    <div class="answer" id="a5">Dorezat plastike të enëve të gatimit dhe materialet izoluese në muret e banesave.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>9. Testo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+  <form id="quiz">
+    <div class="exercise">
+      <p>1. Cili ishte qëllimi kryesor i veprimtarisë?</p>
+      <label class="quiz-option"><input type="radio" name="q1" value="a"> Të krahasojmë përçimin e energjisë termike në materiale të ndryshme</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="b"> Të masim masën e lugëve</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="c"> Të krahasojmë ngjyrat e materialeve</label>
+    </div>
+    <div class="exercise">
+      <p>2. Cili material është zakonisht përcjellës më i mirë i energjisë termike?</p>
+      <label class="quiz-option"><input type="radio" name="q2" value="a"> Druri</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="b"> Metali</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="c"> Plastika</label>
+    </div>
+    <div class="exercise">
+      <p>3. Pse duhet të përdorim të njëjtën kohë për të gjitha lugët?</p>
+      <label class="quiz-option"><input type="radio" name="q3" value="a"> Për një krahasim më të drejtë</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="b"> Që uji të ftohet plotësisht</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="c"> Që lugët të ndryshojnë masë</label>
+    </div>
+    <div class="exercise">
+      <p>4. Cili material përdoret zakonisht për dorezat e enëve?</p>
+      <label class="quiz-option"><input type="radio" name="q4" value="a"> Bakri</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="b"> Alumini</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="c"> Plastika e përshtatshme për temperatura të larta</label>
+    </div>
+    <div class="exercise">
+      <p>5. Çfarë duhet të përdorim në veprimtari?</p>
+      <label class="quiz-option"><input type="radio" name="q5" value="a"> Ujë të valuar</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="b"> Ujë të ngrohtë, jo të valuar</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="c"> Flakë të hapur</label>
+    </div>
+    <div class="exercise">
+      <p>6. Çfarë duhet të bëjmë me rezultatet e veprimtarisë?</p>
+      <label class="quiz-option"><input type="radio" name="q6" value="a"> T'i hamendësojmë</label>
+      <label class="quiz-option"><input type="radio" name="q6" value="b"> T'i regjistrojmë dhe t'i analizojmë</label>
+      <label class="quiz-option"><input type="radio" name="q6" value="c"> T'i lëmë pa i krahasuar</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Rifillo testin</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>10. Vetëvlerësimi</h2>
+  <p>Shëno pohimet që mund t'i realizosh pas kësaj veprimtarie.</p>
+  <label><input type="checkbox"> Kuptoj çfarë është përçimi i energjisë termike.</label><br>
+  <label><input type="checkbox"> Dalloj materialet përcjellëse nga ato izoluese.</label><br>
+  <label><input type="checkbox"> Mund të kryej një vëzhgim të thjeshtë shkencor.</label><br>
+  <label><input type="checkbox"> Di të regjistroj rezultatet në një tabelë.</label><br>
+  <label><input type="checkbox"> Mund të nxjerr përfundime nga rezultatet e vëzhgimit.</label>
+</section>
+<section class="card">
+  <h2>11. Përfundim</h2>
+  <div class="question">
+    Veprimtaritë praktike na ndihmojnë të kuptojmë më mirë dukuritë fizike. Përmes vëzhgimit dhe krahasimit zbulojmë pse disa materiale përdoren për të përcjellë energjinë termike, ndërsa të tjerat për ta penguar ose ngadalësuar kalimin e saj.
+    <br><br>
+    <strong>Mendo:</strong> Nëse do të projektoje një enë që ruan pijen të ngrohtë për një kohë të gjatë, çfarë materialesh do të përdorje dhe pse?
+  </div>
+</section>
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <small>Krijuar dhe zhvilluar nga Aurel Hada.</small>
+</footer>
+<script>
+function toggleAnswer(id){
+  const answer=document.getElementById(id);
+  answer.style.display=answer.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const correct={
+    q1:"a",
+    q2:"b",
+    q3:"a",
+    q4:"c",
+    q5:"b",
+    q6:"b"
+  };
+  let score=0;
+  let answered=0;
+  for(const q in correct){
+    const selected=document.querySelector(
+      'input[name="'+q+'"]:checked'
+    );
+    if(selected){
+      answered++;
+      if(selected.value===correct[q]) score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(answered<6){
+    result.textContent="Plotëso të gjitha pyetjet për të parë rezultatin.";
+    result.style.background="#fff5e5";
+    result.style.color="#a96508";
+    return;
+  }
+  let message="";
+  if(score===6){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=4){
+    message="Shumë mirë! Rishiko përgjigjet e pasakta.";
+  }else{
+    message="Përsërit veprimtarinë dhe provo përsëri.";
+  }
+  result.textContent="Rezultati: "+score+" / 6. "+message;
+  result.style.background="#eaf8f4";
+  result.style.color="#176b56";
+}
+function resetQuiz(){
+  document.getElementById("quizResult").textContent="";
+}
+</script>
+</body>
+</html>
