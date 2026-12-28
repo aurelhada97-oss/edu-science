@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Furnizimi me karburant i banesave – mësim dhe veprimtari praktike për Fizikën, klasën e 7-të.">
+<title>Furnizimi me karburant i banesave | EDU SCIENCE</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --bg:#f2f6fa;
+  --text:#203047;
+}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:20px 6%;
+}
+header a{color:var(--cyan);text-decoration:none;font-weight:bold}
+header h1{font-size:clamp(25px,4vw,36px);line-height:1.25;margin:20px 0 8px}
+header p{color:#d5e5f2;margin:0}
+nav{
+  background:#183c66;
+  padding:13px 6%;
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:35px 6%;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:25px;
+  align-items:center;
+}
+.hero h2{font-size:27px;margin:0 0 10px}
+.hero p{color:#e0edfa}
+.hero-visual{
+  min-height:190px;
+  border:1px solid #ffffff55;
+  border-radius:20px;
+  background:#ffffff12;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:75px;
+}
+.container{max-width:1050px;margin:auto;padding:20px 16px}
+section{
+  background:white;
+  padding:24px;
+  margin:20px 0;
+  border-radius:15px;
+  box-shadow:0 3px 15px #102b5010;
+}
+h2{color:#176b83;margin-top:0}
+h3{color:#24516e}
+p,li{line-height:1.7}
+.intro{background:#e0f5f2;border-left:5px solid #27a99b}
+.levels,.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+}
+.card{
+  background:#f0f6fa;
+  padding:17px;
+  border-radius:12px;
+}
+.card strong{color:#176b83}
+.level{border-top:4px solid var(--blue)}
+.level:nth-child(2){border-color:#27a99b}
+.level:nth-child(3){border-color:#d69a31}
+.visual{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:12px;
+  margin:16px 0;
+  background:#eaf2f8;
+}
+.note{
+  background:#eaf8f7;
+  border-left:5px solid var(--cyan);
+  padding:15px;
+  border-radius:9px;
+  margin:16px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:5px solid #e6a23c;
+  padding:15px;
+  border-radius:9px;
+  margin:16px 0;
+}
+.activity{
+  background:#f3f7fc;
+  border:1px solid #dce7f1;
+  padding:18px;
+  border-radius:12px;
+  margin:14px 0;
+}
+.question{
+  padding:15px 0;
+  border-bottom:1px solid #e2e8ee;
+}
+label{display:block;padding:7px;cursor:pointer}
+input[type=text]{
+  padding:11px;
+  border:1px solid #b8c9d5;
+  border-radius:7px;
+  width:100%;
+  max-width:400px;
+  font-size:16px;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 18px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 4px 5px 0;
+}
+button:hover{background:var(--navy)}
+.feedback{font-weight:bold;margin-top:10px}
+.back-area{text-align:center;padding:25px 10px 40px}
+.back-button{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:14px 24px;
+  border-radius:10px;
+  font-weight:bold;
+}
+.back-button:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:24px;
+}
+@media(max-width:650px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero-visual{min-height:130px}
+  section{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html">← EDU SCIENCE</a>
+<h1>🔥 Furnizimi me karburant i banesave</h1>
+<p>Fizikë | Klasa 7 | Veprimtari praktike 11</p>
+</header>
+
+<nav>
+<a href="#situata">Situata</a>
+<a href="#rezultatet">Rezultatet</a>
+<a href="#mesimi">Mësimi</a>
+<a href="#veprimtaria">Veprimtaria</a>
+<a href="#ushtrime">Ushtrime</a>
+<a href="#testi">Testi</a>
+</nav>
+
+<div class="hero">
+<div>
+<h2>Si ngrohet shtëpia jonë?</h2>
+<p>
+Në ditët e ftohta, familjet përdorin sisteme të ndryshme
+për të ngrohur banesat dhe për të përgatitur ushqimin.
+Por nga vjen energjia që përdorin këto sisteme?
+</p>
+</div>
+<div class="hero-visual">🏠 🔥</div>
+</div>
+
+<main class="container">
+
+<section class="intro" id="situata">
+<h2>🌍 1. Situatë nga jeta e përditshme</h2>
+<p>
+Imagjino një familje që jeton në një zonë ku dimrat janë të ftohtë.
+Në shtëpinë e saj përdoren soba me dru, një pajisje elektrike
+dhe një sistem ngrohjeje me gaz.
+</p>
+<p>
+Familja dëshiron të zgjedhë mënyrën më të përshtatshme për
+ngrohjen e banesës. Çfarë duhet të marrë parasysh?
+</p>
+<div class="note">
+<strong>Pyetje për të menduar:</strong>
+A mjafton të dimë sa nxehtësi prodhon një karburant,
+apo duhet të shqyrtojmë edhe sigurinë, koston dhe ndikimin në mjedis?
+</div>
+</section>
+
+<section id="rezultatet">
+<h2>🎯 2. Rezultatet e të nxënit</h2>
+<div class="levels">
+<div class="card level">
+<strong>Niveli bazë</strong>
+<p>Nxënësi identifikon karburantet dhe burimet e energjisë që përdoren për ngrohjen e banesave.</p>
+</div>
+<div class="card level">
+<strong>Niveli mesatar</strong>
+<p>Nxënësi shpjegon mënyrat e furnizimit të banesave me karburant dhe përdorimin e tyre për ngrohje e gatim.</p>
+</div>
+<div class="card level">
+<strong>Niveli i lartë</strong>
+<p>Nxënësi krahason mënyrat e furnizimit të banesave, duke vlerësuar sigurinë, përparësitë, mangësitë dhe ndikimin në mjedis.</p>
+</div>
+</div>
+</section>
+
+<section id="mesimi">
+<h2>📖 3. Si furnizohen banesat me energji?</h2>
+<p>
+Për të ngrohur banesat dhe për të përgatitur ushqimin,
+përdoren burime të ndryshme energjie. Disa prej tyre janë
+karburante që çlirojnë energji gjatë djegies, ndërsa të tjerat
+shfrytëzojnë energjinë elektrike ose burime të rinovueshme.
+</p>
+
+<h3>Karburantet më të përdorura</h3>
+<div class="grid">
+<div class="card">
+<strong>🪵 Druri</strong>
+<p>Përdoret në soba dhe oxhaqe. Gjatë djegies çliron energji termike.</p>
+</div>
+<div class="card">
+<strong>🪨 Qymyri</strong>
+<p>Është karburant i ngurtë që mund të përdoret për ngrohje në pajisje të posaçme.</p>
+</div>
+<div class="card">
+<strong>🛢️ Nafta</strong>
+<p>Disa sisteme ngrohjeje përdorin naftë për të prodhuar energji termike.</p>
+</div>
+<div class="card">
+<strong>🔥 Gazi natyror</strong>
+<p>Transportohet zakonisht nëpërmjet tubacioneve dhe përdoret për gatim e ngrohje.</p>
+</div>
+<div class="card">
+<strong>🔥 Gazi i lëngshëm (GLN)</strong>
+<p>Ruhet në bombola ose depozita të posaçme dhe përdoret në pajisje të përshtatshme.</p>
+</div>
+<div class="card">
+<strong>⚡ Energjia elektrike</strong>
+<p>Përdoret në ngrohëse elektrike, bojlerë dhe pajisje gatimi.</p>
+</div>
+</div>
+
+<h3>Si arrin energjia deri në banesë?</h3>
+<div class="grid">
+<div class="card">
+<strong>Rrjeti i gazit</strong>
+<p>Gazi transportohet nëpërmjet tubacioneve deri te banesat e lidhura me rrjetin.</p>
+</div>
+<div class="card">
+<strong>Bombolat e gazit</strong>
+<p>Gazi i lëngshëm furnizohet në bombola të posaçme dhe përdoret me pajisje të përshtatshme.</p>
+</div>
+<div class="card">
+<strong>Furnizimi me dru</strong>
+<p>Drutë transportohen dhe ruhen në një vend të thatë e të përshtatshëm.</p>
+</div>
+<div class="card">
+<strong>Rrjeti elektrik</strong>
+<p>Energjia elektrike mbërrin në banesë nëpërmjet rrjetit të shpërndarjes.</p>
+</div>
+</div>
+
+<div class="note">
+<strong>Mbaj mend:</strong>
+Karburanti është lëndë që mund të çlirojë energji gjatë një procesi,
+siç është djegia. Energjia elektrike nuk është karburant,
+por është një burim energjie që përdoret gjerësisht në banesa.
+</div>
+
+<h3>Çfarë ndodh gjatë djegies?</h3>
+<p>
+Kur një karburant digjet në prani të oksigjenit, zhvillohet një
+reaksion kimik gjatë të cilit çlirohet energji, kryesisht në formë
+termike dhe shpesh edhe drite.
+</p>
+<div class="note">
+<strong>Shndërrimi i energjisë:</strong><br>
+Energjia kimike e karburantit → energji termike dhe dritore.
+</div>
+</section>
+
+<section>
+<h2>🖼️ 4. Krahasimi i mënyrave të ngrohjes</h2>
+<p>
+Çdo mënyrë ngrohjeje ka përparësi dhe kufizime.
+Zgjedhja varet nga banesa, mundësitë e furnizimit,
+kostoja, siguria dhe ndikimi në mjedis.
+</p>
+<div class="grid">
+<div class="card">
+<strong>🪵 Soba me dru</strong>
+<p><b>Përparësi:</b> Mund të përdoret në zona pa rrjet gazi.</p>
+<p><b>Kufizime:</b> Kërkon ruajtje të druve, pastrim dhe oxhak të përshtatshëm.</p>
+</div>
+<div class="card">
+<strong>🔥 Ngrohja me gaz</strong>
+<p><b>Përparësi:</b> Mundëson ngrohje dhe gatim me pajisje të posaçme.</p>
+<p><b>Kufizime:</b> Kërkon instalim të sigurt, kontroll dhe mirëmbajtje.</p>
+</div>
+<div class="card">
+<strong>⚡ Ngrohja elektrike</strong>
+<p><b>Përparësi:</b> Pajisjet janë të lehta për t'u përdorur.</p>
+<p><b>Kufizime:</b> Konsumi i energjisë elektrike mund të jetë i lartë.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>🛡️ 5. Siguria gjatë përdorimit të karburanteve</h2>
+<p>
+Përdorimi i karburanteve kërkon kujdes. Djegia jo e plotë
+mund të prodhojë monoksid karboni (CO), një gaz shumë të rrezikshëm,
+pa ngjyrë dhe pa erë.
+</p>
+<ul>
+<li>Pajisjet e gazit dhe ngrohjes duhet të instalohen e kontrollohen nga specialistë.</li>
+<li>Duhet të sigurohet ajrosja e përshtatshme sipas udhëzimeve të pajisjes.</li>
+<li>Nuk duhet të bllokohen oxhaqet dhe daljet e tymit.</li>
+<li>Nuk duhet të përdoren pajisje ngrohëse në mënyra të papërcaktuara nga prodhuesi.</li>
+<li>Duhet të përdoren detektorë të përshtatshëm të monoksidit të karbonit kur rekomandohen.</li>
+</ul>
+<div class="warning">
+<strong>Kujdes!</strong>
+Nëse dyshohet për rrjedhje gazi, mos ndizni flakë dhe mos përdorni
+çelësa elektrikë. Largohuni nga ambienti dhe kërkoni ndihmë
+nga shërbimet përkatëse nga një vend i sigurt.
+</div>
+</section>
+
+<section id="veprimtaria">
+<h2>🔬 6. Veprimtari praktike 11</h2>
+<h3>Si furnizohet banesa jonë me energji?</h3>
+<p><strong>Qëllimi:</strong> Të identifikojmë burimet e energjisë që përdoren në banesë dhe mënyrën si furnizohet ajo.</p>
+
+<div class="activity">
+<strong>Materialet e nevojshme:</strong>
+<ul>
+<li>Fletore dhe laps</li>
+<li>Skicë e thjeshtë e banesës</li>
+<li>Informacion nga një i rritur për burimet e energjisë që përdoren</li>
+</ul>
+<strong>Hapat e veprimtarisë:</strong>
+<ol>
+<li>Vëzhgo pajisjet që përdoren në banesë për gatim dhe ngrohje.</li>
+<li>Identifiko nëse përdorin energji elektrike, gaz, dru ose burime të tjera.</li>
+<li>Shëno mënyrën se si furnizohet banesa me secilin burim.</li>
+<li>Plotëso tabelën e mëposhtme.</li>
+</ol>
+</div>
+
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:500px">
+<tr style="background:#eaf2f8">
+<th style="padding:10px;border:1px solid #ccd8e3">Pajisja</th>
+<th style="padding:10px;border:1px solid #ccd8e3">Burimi i energjisë</th>
+<th style="padding:10px;border:1px solid #ccd8e3">Përdorimi</th>
+</tr>
+<tr><td style="padding:10px;border:1px solid #ccd8e3">Sobë</td><td style="padding:10px;border:1px solid #ccd8e3">________</td><td style="padding:10px;border:1px solid #ccd8e3">Ngrohje</td></tr>
+<tr><td style="padding:10px;border:1px solid #ccd8e3">Pajisje gatimi</td><td style="padding:10px;border:1px solid #ccd8e3">________</td><td style="padding:10px;border:1px solid #ccd8e3">Gatim</td></tr>
+<tr><td style="padding:10px;border:1px solid #ccd8e3">Bojler</td><td style="padding:10px;border:1px solid #ccd8e3">________</td><td style="padding:10px;border:1px solid #ccd8e3">Ngrohje uji</td></tr>
+</table>
+</div>
+
+<p><strong>Përfundim:</strong> Shkruaj dy fjali për mënyrën se si furnizohet banesa jote me energji.</p>
+<div class="warning">
+Veprimtaria është vetëm vëzhguese. Mos prek bombola, instalime gazi,
+pajisje elektrike ose sisteme ngrohjeje. Mos kryej eksperimente me flakë.
+Për çdo informacion kërko ndihmën e një të rrituri.
+</div>
+</section>
+
+<section>
+<h2>🧠 7. Sfida e vogël</h2>
+<p>
+Një familje dëshiron të ngrohë banesën gjatë dimrit.
+Ajo ka mundësi të përdorë sobë me dru, ngrohëse elektrike
+ose sistem me gaz.
+</p>
+<p><strong>Detyra:</strong> Shkruaj cilat tri kritere duhet të shqyrtojë familja përpara se të zgjedhë sistemin e ngrohjes. Shpjego pse janë të rëndësishme.</p>
+<textarea id="challenge" rows="4" style="width:100%;padding:12px;border:1px solid #b8c9d5;border-radius:8px;font:inherit" placeholder="Shkruaj mendimin tënd..."></textarea>
+</section>
+
+<section id="ushtrime">
+<h2>✏️ 8. Ushtrime për përforcim</h2>
+
+<div class="question">
+<strong>1. Përmend dy karburante që përdoren për ngrohjen e banesave.</strong>
+<input type="text" id="a1" placeholder="Shkruaj përgjigjen...">
+<button onclick="checkAnswer(1)">Kontrollo</button>
+<div class="feedback" id="f1"></div>
+</div>
+
+<div class="question">
+<strong>2. Si quhet gazi i rrezikshëm që mund të prodhohet gjatë djegies jo të plotë?</strong>
+<input type="text" id="a2" placeholder="Shkruaj përgjigjen...">
+<button onclick="checkAnswer(2)">Kontrollo</button>
+<div class="feedback" id="f2"></div>
+</div>
+
+<div class="question">
+<strong>3. Çfarë forme energjie çlirohet kryesisht gjatë djegies së karburantit?</strong>
+<input type="text" id="a3" placeholder="Shkruaj përgjigjen...">
+<button onclick="checkAnswer(3)">Kontrollo</button>
+<div class="feedback" id="f3"></div>
+</div>
+</section>
+
+<section id="testi">
+<h2>🏆 9. Testo njohuritë!</h2>
+<p>Zgjidh alternativën e saktë.</p>
+<form id="quiz">
+
+<div class="question">
+<strong>1. Cili nga këta është karburant?</strong>
+<label><input type="radio" name="q1" value="a"> Druri</label>
+<label><input type="radio" name="q1" value="b"> Uji</label>
+<label><input type="radio" name="q1" value="c"> Ajri</label>
+</div>
+
+<div class="question">
+<strong>2. Si furnizohet një banesë e lidhur me rrjetin e gazit natyror?</strong>
+<label><input type="radio" name="q2" value="a"> Me tubacione</label>
+<label><input type="radio" name="q2" value="b"> Me kabllo elektrike</label>
+<label><input type="radio" name="q2" value="c"> Me tuba uji</label>
+</div>
+
+<div class="question">
+<strong>3. Çfarë energjie çlirohet gjatë djegies së karburanteve?</strong>
+<label><input type="radio" name="q3" value="a"> Vetëm energji elektrike</label>
+<label><input type="radio" name="q3" value="b"> Energji termike</label>
+<label><input type="radio" name="q3" value="c"> Vetëm energji zanore</label>
+</div>
+
+<div class="question">
+<strong>4. Pse është i rrezikshëm monoksidi i karbonit?</strong>
+<label><input type="radio" name="q4" value="a"> Ka ngjyrë të fortë</label>
+<label><input type="radio" name="q4" value="b"> Është gaz pa ngjyrë dhe pa erë që mund të shkaktojë helmim</label>
+<label><input type="radio" name="q4" value="c"> Është gaz që përdoret për të aromatizuar ajrin</label>
+</div>
+
+<div class="question">
+<strong>5. Cili veprim është i sigurt?</strong>
+<label><input type="radio" name="q5" value="a"> Kontrollimi i pajisjeve nga specialistët</label>
+<label><input type="radio" name="q5" value="b"> Ndryshimi vetë i tubacioneve të gazit</label>
+<label><input type="radio" name="q5" value="c"> Bllokimi i oxhakut</label>
+</div>
+
+<button type="button" onclick="gradeQuiz()">Përfundo testin</button>
+<button type="reset" onclick="document.getElementById('result').innerHTML=''">Rifillo testin</button>
+</form>
+<div id="result" class="feedback" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>💡 10. Përmbledhje</h2>
+<ul>
+<li>Banesat përdorin burime të ndryshme energjie për ngrohje dhe gatim.</li>
+<li>Druri, qymyri, nafta dhe gazi janë karburante.</li>
+<li>Energjia elektrike përdoret gjerësisht, por nuk është karburant.</li>
+<li>Djegia e karburanteve çliron energji termike.</li>
+<li>Siguria dhe mbrojtja e mjedisit janë shumë të rëndësishme.</li>
+</ul>
+</section>
+
+<div class="back-area">
+<a class="back-button" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+</div>
+
+</main>
+
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>Krijuar dhe zhvilluar nga Aurel Hada.</p>
+</footer>
+
+<script>
+function checkAnswer(n){
+ const val=document.getElementById('a'+n).value.toLowerCase().trim();
+ const answers={
+  1:['dru','qymyr','naft','gaz'],
+  2:['monoksid karboni','co'],
+  3:['termike','nxehtësi','nxehtesi']
+ };
+ const ok=answers[n].some(x=>val.includes(x));
+ const f=document.getElementById('f'+n);
+ f.textContent=ok?'✓ Saktë!':'✗ Provo përsëri.';
+ f.style.color=ok?'#16834a':'#c0392b';
+}
+function gradeQuiz(){
+ const correct={q1:'a',q2:'a',q3:'b',q4:'b',q5:'a'};
+ let score=0,answered=0;
+ for(let q in correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===correct[q])score++;
+  }
+ }
+ const result=document.getElementById('result');
+ if(answered<5){
+  result.style.color='#c0392b';
+  result.textContent='Plotësoni të 5 pyetjet. Keni plotësuar '+answered+' nga 5.';
+  return;
+ }
+ result.style.color='#176b83';
+ result.innerHTML='<h3>Rezultati: '+score+'/5 pikë</h3><p>'+
+ (score===5?'Shkëlqyeshëm!':score>=3?'Mirë! Vazhdoni të ushtroni.':'Rilexoni mësimin dhe provoni përsëri.')+
+ '</p>';
+}
+</script>
+
+</body>
+</html>
