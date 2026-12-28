@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso për energjinë termike, temperaturën dhe shembujt e saj në jetën e përditshme. Fizikë klasa 7.">
+<title>Energjia termike | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --orange:#ff9d43;
+  --light:#f2f7fc;
+  --text:#26384c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:var(--cyan)}
+header small{color:#dcecff}
+main{max-width:1100px;margin:auto;padding:25px 18px 50px}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1767a9);
+  color:white;
+  border-radius:24px;
+  padding:35px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  align-items:center;
+  gap:20px;
+}
+.hero h1{font-size:clamp(28px,4vw,40px);line-height:1.2}
+.hero p{color:#e0edff}
+.tag{
+  display:inline-block;
+  background:#ffffff20;
+  border:1px solid #ffffff55;
+  padding:6px 12px;
+  border-radius:30px;
+  font-size:13px;
+}
+.heat-art{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:180px;
+  font-size:100px;
+  position:relative;
+}
+.heat-art:before{
+  content:"";
+  position:absolute;
+  width:180px;height:180px;
+  background:#ffad4530;
+  border-radius:50%;
+  box-shadow:0 0 45px #ffad4540;
+}
+.heat-art span{position:relative}
+.section{
+  background:white;
+  padding:24px;
+  border-radius:18px;
+  margin-top:22px;
+  box-shadow:0 5px 20px #102b5010;
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:#1767a9}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.card{
+  background:#f3f8fd;
+  border:1px solid #e0eaf4;
+  border-radius:14px;
+  padding:17px;
+}
+.symbol{font-size:38px}
+.level{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#e5f2ff;
+  color:#145b9b;
+  font-size:12px;
+  font-weight:bold;
+}
+.question{
+  background:#fff5e9;
+  border-left:5px solid var(--orange);
+  border-radius:10px;
+  padding:16px;
+  margin:15px 0;
+}
+.info{
+  background:#eaf6ff;
+  border-left:5px solid var(--blue);
+  padding:16px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff2ed;
+  border-left:5px solid #ed8b45;
+  padding:15px;
+  border-radius:10px;
+}
+.heat-scale{
+  display:flex;
+  justify-content:space-around;
+  gap:10px;
+  text-align:center;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+.heat-item{
+  flex:1;
+  min-width:120px;
+  background:#f5f8fc;
+  padding:15px;
+  border-radius:13px;
+}
+.heat-item .symbol{font-size:35px}
+.activity-step{
+  border-left:3px solid var(--cyan);
+  padding:5px 0 5px 15px;
+  margin:12px 0;
+}
+.exercise{
+  border:1px solid #dce6f0;
+  padding:16px;
+  border-radius:13px;
+  margin:14px 0;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 15px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{background:#105da8}
+.option{
+  display:block;
+  background:#f1f6fb;
+  border:1px solid #dce6f0;
+  padding:10px;
+  border-radius:9px;
+  margin:8px 0;
+  cursor:pointer;
+}
+.feedback{font-weight:bold;margin-top:8px}
+.summary{
+  background:linear-gradient(120deg,#eaf8f7,#eef5ff);
+  padding:18px;
+  border-radius:14px;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:12px 20px;
+  border-radius:10px;
+  margin-top:25px;
+}
+footer{text-align:center;padding:22px;color:#65758a}
+@media(max-width:750px){
+  .hero{grid-template-columns:1fr;padding:25px}
+  .heat-art{min-height:110px;font-size:75px}
+  .grid{grid-template-columns:1fr}
+  .section{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚛ EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë</small>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <span class="tag">FIZIKË • KLASA 7 • TEMA 05</span>
+    <h1>Energjia termike</h1>
+    <p>Pse një filxhan çaji është i ngrohtë? Pse akulli shkrihet në një dhomë të ngrohtë? Zbulo çfarë është energjia termike!</p>
+  </div>
+  <div class="heat-art"><span>🌡️</span></div>
+</section>
+
+<section class="section">
+  <h2>1. Një situatë nga jeta jonë</h2>
+  <div class="question">
+    <strong>Mendo pak!</strong>
+    <p>Ke dy gota: njërën me ujë të ngrohtë dhe tjetrën me ujë të ftohtë. Pse ato nuk kanë të njëjtën temperaturë?</p>
+    <p>Çfarë ndodh nëse i lëmë në të njëjtën dhomë për një kohë të gjatë?</p>
+  </div>
+  <p>Në jetën e përditshme hasim shumë trupa të ngrohtë dhe të ftohtë. Dielli ngroh Tokën, soba ngroh dhomën dhe ushqimi i sapogatuar është i nxehtë.</p>
+</section>
+
+<section class="section">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="level">Niveli bazë</span>
+      <p>Përkufizon me fjalë të thjeshta energjinë termike.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli mesatar</span>
+      <p>Dallon energjinë termike nga temperatura dhe jep shembuj nga jeta e përditshme.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli i lartë</span>
+      <p>Shpjegon pse trupat ngrohen ose ftohen dhe interpreton vëzhgime të thjeshta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>3. Çfarë është energjia termike?</h2>
+  <p>Çdo trup përbëhet nga grimca shumë të vogla. Këto grimca janë në lëvizje të vazhdueshme.</p>
+  <p><strong>Energjia termike</strong> lidhet me lëvizjen dhe bashkëveprimin e grimcave që përbëjnë një trup.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">🧊</div>
+      <h3>Trup i ftohtë</h3>
+      <p>Grimcat kanë, mesatarisht, lëvizje më të ngadaltë krahasuar me të njëjtën lëndë në temperaturë më të lartë.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">💧</div>
+      <h3>Trup i ngrohtë</h3>
+      <p>Grimcat kanë lëvizje mesatare më të shpejtë se në të njëjtën lëndë kur është më e ftohtë.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">♨️</div>
+      <h3>Trup i nxehtë</h3>
+      <p>Temperatura e tij është më e lartë dhe grimcat kanë lëvizje mesatare më të shpejtë.</p>
+    </div>
+  </div>
+  <div class="info">
+    <strong>Kujto:</strong> Temperatura na tregon sa i ngrohtë ose i ftohtë është një trup. Energjia termike lidhet me gjendjen e grimcave të tij dhe varet edhe nga sasia e lëndës.
+  </div>
+</section>
+
+<section class="section">
+  <h2>4. Energjia termike në jetën e përditshme</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">☀️</div>
+      <h3>Dielli</h3>
+      <p>Na ngroh dhe ndihmon në ngrohjen e sipërfaqes së Tokës.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🍲</div>
+      <h3>Gatimi</h3>
+      <p>Ushqimi merr energji termike nga soba ose pajisja e gatimit.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🧥</div>
+      <h3>Veshjet</h3>
+      <p>Rrobat e trasha ndihmojnë në ngadalësimin e humbjes së nxehtësisë nga trupi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>5. Temperatura dhe matja e saj</h2>
+  <p>Temperatura matet me termometër. Në jetën e përditshme përdorim shpesh gradën Celsius (°C).</p>
+
+  <div class="heat-scale">
+    <div class="heat-item">
+      <div class="symbol">❄️</div>
+      <strong>Temperaturë e ulët</strong>
+      <p>Ujë shumë i ftohtë</p>
+    </div>
+    <div class="heat-item">
+      <div class="symbol">🌤️</div>
+      <strong>Temperaturë mesatare</strong>
+      <p>Ujë në temperaturë dhome</p>
+    </div>
+    <div class="heat-item">
+      <div class="symbol">♨️</div>
+      <strong>Temperaturë e lartë</strong>
+      <p>Ujë i ngrohtë</p>
+    </div>
+  </div>
+
+  <div class="question">
+    <strong>Pyetje:</strong>
+    <p>Pse nuk duhet ta provojmë temperaturën e ujit duke futur dorën në një enë që mund të jetë shumë e nxehtë?</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>6. Veprimtari praktike – A ndryshon temperatura?</h2>
+  <p><strong>Qëllimi:</strong> Të vëzhgojmë si ndryshon temperatura e ujit kur ai lihet në një dhomë.</p>
+
+  <h3>Materialet</h3>
+  <ul>
+    <li>Dy gota me sasi të njëjtë uji.</li>
+    <li>Ujë me temperatura të ndryshme, të sigurta për t'u prekur.</li>
+    <li>Termometër i përshtatshëm.</li>
+    <li>Fletore për shënime.</li>
+  </ul>
+
+  <h3>Hapat e veprimtarisë</h3>
+  <div class="activity-step">1. Vendos në njërën gotë ujë më të ngrohtë dhe në tjetrën ujë më të ftohtë.</div>
+  <div class="activity-step">2. Mat temperaturën e secilës gotë me termometër.</div>
+  <div class="activity-step">3. Lëri gotat në të njëjtën dhomë.</div>
+  <div class="activity-step">4. Pas një kohe, mat përsëri temperaturën.</div>
+  <div class="activity-step">5. Krahaso rezultatet dhe shkruaj çfarë vëzhgove.</div>
+
+  <div class="warning">
+    Përdor vetëm ujë me temperaturë të sigurt. Mos përdor ujë të valuar dhe mos prek enë të nxehta.
+  </div>
+
+  <h3>Tabela e vëzhgimit</h3>
+  <table>
+    <tr><th>Gota</th><th>Temperatura fillestare</th><th>Temperatura pas një kohe</th></tr>
+    <tr><td>Uji i ngrohtë</td><td>Plotëso pas matjes</td><td>Plotëso pas matjes</td></tr>
+    <tr><td>Uji i ftohtë</td><td>Plotëso pas matjes</td><td>Plotëso pas matjes</td></tr>
+  </table>
+
+  <p><strong>Përfundim:</strong> Çfarë ndodhi me temperaturën e dy gotave? Pse mendon se ndodhi kjo?</p>
+</section>
+
+<section class="section">
+  <h2>7. Provo veten – ushtrime interaktive</h2>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 1.</strong> Me çfarë matet temperatura?</p>
+    <button onclick="check('e1','a')">A. Me termometër</button>
+    <button onclick="check('e1','b')">B. Me peshore</button>
+    <button onclick="check('e1','c')">C. Me vizore</button>
+    <div id="e1" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 2.</strong> Çfarë ndodh zakonisht me ujin e ngrohtë kur lihet në një dhomë më të freskët?</p>
+    <button onclick="check('e2','a')">A. Ftohet gradualisht</button>
+    <button onclick="check('e2','b')">B. Ngrohet pa fund</button>
+    <button onclick="check('e2','c')">C. Zhduket</button>
+    <div id="e2" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 3.</strong> Cili është burim natyror i energjisë termike për Tokën?</p>
+    <button onclick="check('e3','a')">A. Hëna</button>
+    <button onclick="check('e3','b')">B. Dielli</button>
+    <button onclick="check('e3','c')">C. Një gur</button>
+    <div id="e3" class="feedback"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>8. Test vetëvlerësimi</h2>
+
+  <div id="quiz">
+    <div class="exercise">
+      <p><strong>1.</strong> Energjia termike lidhet me:</p>
+      <label class="option"><input type="radio" name="q1" value="a"> Lëvizjen dhe bashkëveprimin e grimcave</label>
+      <label class="option"><input type="radio" name="q1" value="b"> Vetëm madhësinë e trupit</label>
+    </div>
+
+    <div class="exercise">
+      <p><strong>2.</strong> Temperatura matet me:</p>
+      <label class="option"><input type="radio" name="q2" value="a"> Termometër</label>
+      <label class="option"><input type="radio" name="q2" value="b"> Kronometër</label>
+    </div>
+
+    <div class="exercise">
+      <p><strong>3.</strong> Njësia e zakonshme e temperaturës në jetën e përditshme është:</p>
+      <label class="option"><input type="radio" name="q3" value="a"> Kilogrami</label>
+      <label class="option"><input type="radio" name="q3" value="b"> Grada Celsius</label>
+    </div>
+
+    <div class="exercise">
+      <p><strong>4.</strong> Çfarë ndodh me ujin e ngrohtë në një dhomë më të freskët?</p>
+      <label class="option"><input type="radio" name="q4" value="a"> Ftohet gradualisht</label>
+      <label class="option"><input type="radio" name="q4" value="b"> Nxehet gjithnjë e më shumë</label>
+    </div>
+
+    <div class="exercise">
+      <p><strong>5.</strong> Cili është një shembull i transferimit të energjisë termike?</p>
+      <label class="option"><input type="radio" name="q5" value="a"> Uji ngrohet në një enë mbi sobë</label>
+      <label class="option"><input type="radio" name="q5" value="b"> Një libër që qëndron mbi tavolinë</label>
+    </div>
+  </div>
+
+  <button onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+  <div id="result" class="feedback"></div>
+</section>
+
+<section class="section">
+  <h2>9. Sfida e mendimit</h2>
+  <div class="question">
+    Në një ditë të ftohtë, një lugë metalike dhe një lugë druri qëndrojnë në të njëjtën dhomë për disa orë. Kur i prek, luga metalike mund të të duket më e ftohtë.
+    <p><strong>Pyetja:</strong> A do të thotë kjo se luga metalike ka domosdoshmërisht temperaturë më të ulët? Shpjego mendimin tënd.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>10. Përmbledhje e mësimit</h2>
+  <div class="summary">
+    <ul>
+      <li>Energjia termike lidhet me lëvizjen dhe bashkëveprimin e grimcave të një trupi.</li>
+      <li>Temperatura tregon sa i ngrohtë ose i ftohtë është një trup.</li>
+      <li>Temperatura matet me termometër.</li>
+      <li>Energjia termike mund të transferohet nga një trup më i ngrohtë te një trup më i ftohtë.</li>
+      <li>Dielli është burim i rëndësishëm natyror i energjisë termike për Tokën.</li>
+    </ul>
+  </div>
+</section>
+
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+
+</main>
+
+<footer>
+EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë
+</footer>
+
+<script>
+function check(id,answer){
+  const correct={e1:'a',e2:'a',e3:'b'};
+  const messages={
+    e1:'Saktë! Temperatura matet me termometër.',
+    e2:'Saktë! Uji i ngrohtë humbet energji termike dhe ftohet.',
+    e3:'Saktë! Dielli është burim natyror i energjisë termike.'
+  };
+  const el=document.getElementById(id);
+  if(answer===correct[id]){
+    el.textContent=messages[id];
+    el.style.color='#16834a';
+  }else{
+    el.textContent='Përgjigjja nuk është e saktë. Provo përsëri!';
+    el.style.color='#d04444';
+  }
+}
+
+function gradeQuiz(){
+  const answers={q1:'a',q2:'a',q3:'b',q4:'a',q5:'a'};
+  let score=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected && selected.value===answers[q]) score++;
+  }
+  let message='Rezultati: '+score+' / 5 pikë. ';
+  if(score===5) message+='Shkëlqyeshëm! E ke kuptuar temën.';
+  else if(score>=3) message+='Mirë! Rishiko përgjigjet ku gabove.';
+  else message+='Përsërite mësimin dhe provo përsëri.';
+  document.getElementById('result').textContent=message;
+}
+</script>
+
+</body>
+</html>
