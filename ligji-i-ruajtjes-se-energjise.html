@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ligji i ruajtjes së energjisë për klasën e 7-të. Skema, ilustrime, shembuj, ushtrime dhe simulim interaktiv i energjisë mekanike.">
+<title>Ligji i ruajtjes së energjisë | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --purple:#7856c5;
+  --orange:#f39b37;
+  --green:#1a9b70;
+  --light:#f2f7fc;
+  --text:#26384d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:24px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#d1e5f8;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+.header-label{font-size:13px;color:#cde8ff}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:55px 7%;
+  color:white;
+  background:linear-gradient(125deg,#102b50,#125da5 65%,#1686ba);
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:310px;height:310px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:50%;
+  right:-65px;top:-130px;
+  box-shadow:0 0 0 35px rgba(255,255,255,.035),
+             0 0 0 70px rgba(255,255,255,.025);
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(30px,5vw,47px);line-height:1.15;margin:12px 0}
+.hero p{max-width:690px;color:#e3f1ff;font-size:17px}
+.hero-symbols{
+  font-size:clamp(25px,5vw,45px);
+  margin-top:20px;
+  letter-spacing:12px;
+}
+.container{width:min(1080px,91%);margin:30px auto 60px}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:19px;
+  box-shadow:0 8px 27px rgba(16,43,80,.08);
+  margin-bottom:24px;
+}
+h2{color:var(--navy);font-size:25px;margin-top:0;line-height:1.3}
+h3{color:#145b9c;margin-top:22px}
+.lead{font-size:17px}
+.situation{
+  background:linear-gradient(120deg,#e9f9f7,#f3fbff);
+  border-left:5px solid var(--cyan);
+}
+.results{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;
+}
+.result{
+  background:#f1f7fd;
+  border-radius:13px;
+  padding:17px;
+  border-top:4px solid var(--blue);
+}
+.result strong{display:block;color:var(--navy);margin-bottom:6px}
+.diagram{
+  background:linear-gradient(145deg,#f6faff,#edf5fd);
+  border:1px solid #dce9f5;
+  border-radius:16px;
+  padding:15px;
+  margin:18px 0;
+  overflow:hidden;
+}
+.diagram svg{display:block;width:100%;height:auto;max-height:360px}
+.caption{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
+.flow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:18px 0;
+}
+.flow span{
+  background:#edf5ff;
+  color:#124f8a;
+  border:1px solid #cbdff2;
+  border-radius:12px;
+  padding:12px 15px;
+  font-weight:bold;
+  text-align:center;
+}
+.flow b{font-size:23px;color:#1594a0}
+.example{
+  background:#f5f9fd;
+  border:1px solid #dce8f3;
+  padding:17px;
+  border-radius:12px;
+  margin:14px 0;
+}
+.note{
+  background:#fff8e7;
+  border-left:4px solid #e6a526;
+  padding:15px 18px;
+  border-radius:10px;
+  margin:16px 0;
+}
+.advanced{
+  border:2px solid #8a6ad6;
+  background:linear-gradient(145deg,#fbf9ff,#f2efff);
+}
+.advanced-tag{
+  display:inline-block;
+  background:#7250b9;
+  color:white;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:.5px;
+}
+.formula{
+  text-align:center;
+  font-size:clamp(23px,4vw,34px);
+  font-weight:bold;
+  color:#543a9a;
+  background:white;
+  border:1px dashed #9b83d2;
+  padding:18px;
+  border-radius:14px;
+  margin:15px 0;
+}
+.variables{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:11px;
+}
+.variables div{
+  background:white;
+  border-radius:11px;
+  padding:13px;
+}
+.variables strong{color:#543a9a}
+.simulator{
+  background:white;
+  border:1px solid #ded5f3;
+  border-radius:16px;
+  padding:18px;
+  margin-top:20px;
+}
+.control{margin:15px 0}
+.control label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-weight:bold;
+  color:var(--navy);
+}
+input[type=range]{width:100%;accent-color:#7250b9;margin-top:10px}
+button{
+  border:0;
+  background:#1677d2;
+  color:white;
+  border-radius:9px;
+  padding:11px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+button:hover{background:#105b9f}
+button.secondary{background:#7250b9}
+button.secondary:hover{background:#543a9a}
+.energy-readings{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:10px;
+  margin-top:16px;
+}
+.reading{
+  padding:13px;
+  border-radius:11px;
+  background:#f4f6fa;
+  text-align:center;
+}
+.reading small{display:block;color:#526477;font-weight:bold}
+.reading strong{font-size:23px;display:block;margin-top:4px}
+.ep-color{color:#1677d2}
+.ek-color{color:#e28a24}
+.em-color{color:#7250b9}
+.energy-bars{margin-top:18px}
+.bar-row{margin:13px 0}
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:5px;
+}
+.bar-bg{height:17px;background:#e5eaf0;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;width:0%;border-radius:20px;transition:width .2s}
+.ep-fill{background:#1677d2}
+.ek-fill{background:#eea13b}
+.em-fill{background:#8062c6}
+.exercise{
+  border:1px solid #dce8f3;
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.solution{
+  background:#f1f8ff;
+  padding:17px;
+  border-radius:12px;
+  margin:14px 0;
+}
+.answer{
+  display:none;
+  background:#eaf8f3;
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+}
+.level{
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.basic{background:#e4f5eb;color:#17633b}
+.medium{background:#fff2d8;color:#885900}
+.high{background:#eee8fc;color:#593b9b}
+.quiz-question{padding:15px;border-bottom:1px solid #e3ebf3}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#score{font-weight:bold;color:#126b51;margin-top:15px}
+.back{
+  display:inline-block;
+  color:#1269b5;
+  font-weight:bold;
+  text-decoration:none;
+  margin:5px 0 25px;
+}
+.back:hover{text-decoration:underline}
+footer{
+  background:var(--navy);
+  color:#d7e8f7;
+  text-align:center;
+  padding:25px 15px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  .hero{padding:42px 6%}
+  .card{padding:19px}
+  .diagram{padding:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div class="header-label">FIZIKË • KLASA 7</div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <small>TEMA MËSIMORE • 13</small>
+    <h1>Ligji i ruajtjes së energjisë</h1>
+    <p>Energjia mund të transferohet dhe të shndërrohet nga një formë në tjetrën, por nuk krijohet dhe nuk zhduket.</p>
+    <div class="hero-symbols">⚡ 🔄 🌍</div>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+<section class="card situation">
+  <h2>🤔 Situatë e të nxënit</h2>
+  <p>Imagjino një top që mbahet në një lartësi dhe më pas lëshohet. Në fillim ai është i palëvizshëm. Gjatë rënies, shpejtësia e tij rritet. Kur prek tokën, ai mund të kërcejë përsëri.</p>
+  <p><strong>Pyetja:</strong> Nëse topi humbet lartësi, nga vjen energjia që e bën të lëvizë më shpejt? A zhduket energjia kur topi ndalon së kërcyeri?</p>
+</section>
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="results">
+    <div class="result">
+      <strong>Niveli bazë</strong>
+      Përshkruan ligjin e ruajtjes së energjisë dhe jep shembuj nga jeta e përditshme.
+    </div>
+    <div class="result">
+      <strong>Niveli mesatar</strong>
+      Identifikon shndërrimet dhe transferimet e energjisë në situata të ndryshme.
+    </div>
+    <div class="result">
+      <strong>Niveli i avancuar</strong>
+      Shpjegon ruajtjen e energjisë mekanike dhe përdor formulat e energjisë potenciale dhe kinetike në një lëvizje vijëpërkulur.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë thotë ligji i ruajtjes së energjisë?</h2>
+  <p class="lead">Ligji i ruajtjes së energjisë shpreh një parim themelor të fizikës: <strong>energjia nuk krijohet dhe nuk zhduket, por vetëm transferohet ose shndërrohet nga një formë në një tjetër.</strong></p>
+  <div class="diagram">
+    <svg viewBox="0 0 700 250" role="img" aria-label="Skemë e ruajtjes së energjisë">
+      <defs>
+        <linearGradient id="energyGrad" x1="0" x2="1">
+          <stop offset="0" stop-color="#1677d2"/>
+          <stop offset="1" stop-color="#45d6c5"/>
+        </linearGradient>
+      </defs>
+      <rect x="15" y="35" width="190" height="145" rx="18" fill="#e7f2ff" stroke="#1677d2" stroke-width="2"/>
+      <text x="110" y="76" text-anchor="middle" font-size="18" font-weight="bold" fill="#102b50">Energjia</text>
+      <text x="110" y="110" text-anchor="middle" font-size="35">⚡</text>
+      <text x="110" y="145" text-anchor="middle" font-size="14" fill="#36516e">Në një sistem</text>
+      <path d="M220 105 H280 M270 95 L280 105 L270 115" stroke="#1594a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="295" y="35" width="190" height="145" rx="18" fill="#eaf9f5" stroke="#1a9b70" stroke-width="2"/>
+      <text x="390" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#145b4a">Shndërrimi</text>
+      <text x="390" y="112" text-anchor="middle" font-size="35">🔄</text>
+      <text x="390" y="145" text-anchor="middle" font-size="14" fill="#36516e">Forma ndryshon</text>
+      <path d="M500 105 H560 M550 95 L560 105 L550 115" stroke="#1594a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="575" y="35" width="110" height="145" rx="18" fill="#f3edff" stroke="#8062c6" stroke-width="2"/>
+      <text x="630" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#543a9a">Energjia</text>
+      <text x="630" y="110" text-anchor="middle" font-size="30">✨</text>
+      <text x="630" y="145" text-anchor="middle" font-size="12" fill="#36516e">Ruhet</text>
+      <text x="350" y="222" text-anchor="middle" font-size="16" font-weight="bold" fill="#102b50">Sasia totale e energjisë ruhet.</text>
+    </svg>
+    <div class="caption">Skemë konceptuale: energjia mund të ndryshojë formë, por ruhet në sistemin e përgjithshëm.</div>
+  </div>
+  <h3>Shembull nga jeta e përditshme</h3>
+  <p>Kur ndezim një llambë, energjia elektrike shndërrohet në energji drite dhe energji termike. Edhe pse forma e energjisë ndryshon, energjia nuk zhduket.</p>
+  <div class="flow">
+    <span>Energjia elektrike</span><b>→</b>
+    <span>Energjia e dritës</span>
+    <span>+</span>
+    <span>Energjia termike</span>
+  </div>
+</section>
+<section class="card">
+  <h2>2. Ruajtja e energjisë në dukuri të ndryshme</h2>
+  <div class="example">
+    <h3>🪀 Lëkundja e lavjerrësit</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 650 260" role="img" aria-label="Lavjerrësi në tri pozicione">
+        <line x1="325" y1="25" x2="325" y2="48" stroke="#102b50" stroke-width="5"/>
+        <circle cx="325" cy="48" r="7" fill="#102b50"/>
+        <path d="M325 48 L145 190 M325 48 L325 210 M325 48 L505 190" stroke="#71849b" stroke-width="3" fill="none"/>
+        <path d="M145 190 Q325 280 505 190" fill="none" stroke="#d5e3ef" stroke-width="2" stroke-dasharray="5 6"/>
+        <circle cx="145" cy="190" r="21" fill="#1677d2" stroke="white" stroke-width="4"/>
+        <circle cx="325" cy="210" r="21" fill="#1a9b70" stroke="white" stroke-width="4"/>
+        <circle cx="505" cy="190" r="21" fill="#1677d2" stroke="white" stroke-width="4"/>
+        <text x="145" y="235" text-anchor="middle" font-size="14" font-weight="bold" fill="#145b9c">Ep më e madhe</text>
+        <text x="325" y="250" text-anchor="middle" font-size="14" font-weight="bold" fill="#147653">Ek më e madhe</text>
+        <text x="505" y="235" text-anchor="middle" font-size="14" font-weight="bold" fill="#145b9c">Ep më e madhe</text>
+        <text x="325" y="17" text-anchor="middle" font-size="13" fill="#526477">Pika e varjes</text>
+      </svg>
+      <div class="caption">Lavjerrësi: në skajet e lëkundjes shpejtësia është çastërisht zero; në pikën më të ulët shpejtësia është më e madhe.</div>
+    </div>
+    <p>Kur lavjerrësi lëviz nga një skaj drejt pikës më të ulët, energjia potenciale shndërrohet në energji kinetike. Gjatë ngjitjes ndodh e kundërta.</p>
+  </div>
+  <div class="example">
+    <h3>🎢 Treni në një pistë me pjerrësi</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 650 250" role="img" aria-label="Tren lodër në një pistë me ulje dhe ngritje">
+        <path d="M35 55 Q155 55 220 185 Q300 270 390 115 Q470 20 610 90" fill="none" stroke="#1677d2" stroke-width="8" stroke-linecap="round"/>
+        <path d="M35 68 Q155 68 220 198 Q300 283 390 128 Q470 33 610 103" fill="none" stroke="#45d6c5" stroke-width="3"/>
+        <g transform="translate(105 63)">
+          <rect x="0" y="0" width="65" height="35" rx="8" fill="#f39b37"/>
+          <circle cx="15" cy="37" r="8" fill="#102b50"/>
+          <circle cx="50" cy="37" r="8" fill="#102b50"/>
+        </g>
+        <text x="100" y="30" fill="#145b9c" font-size="14" font-weight="bold">Lartësi e madhe</text>
+        <text x="280" y="225" fill="#147653" font-size="14" font-weight="bold">Shpejtësi më e madhe</text>
+        <text x="500" y="45" fill="#145b9c" font-size="14" font-weight="bold">Ngjitje</text>
+      </svg>
+      <div class="caption">Ilustrim i shndërrimit të energjisë gjatë lëvizjes në një pistë.</div>
+    </div>
+    <p>Në zbritje, energjia potenciale zvogëlohet dhe energjia kinetike rritet. Në ngjitje, energjia kinetike shndërrohet përsëri në energji potenciale.</p>
+  </div>
+  <div class="example">
+    <h3>⚽ Topi që kërcen</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 650 220" role="img" aria-label="Topi që kërcen dhe humbet lartësi">
+        <line x1="30" y1="190" x2="620" y2="190" stroke="#71849b" stroke-width="3"/>
+        <circle cx="115" cy="50" r="23" fill="#f39b37" stroke="#d77b13" stroke-width="3"/>
+        <circle cx="300" cy="125" r="23" fill="#f39b37" stroke="#d77b13" stroke-width="3"/>
+        <circle cx="485" cy="160" r="23" fill="#f39b37" stroke="#d77b13" stroke-width="3"/>
+        <path d="M150 58 Q220 95 270 120 M335 132 Q400 150 455 158" fill="none" stroke="#1677d2" stroke-width="3" stroke-dasharray="6 6"/>
+        <text x="115" y="20" text-anchor="middle" font-size="13" fill="#145b9c">Lart</text>
+        <text x="300" y="90" text-anchor="middle" font-size="13" fill="#145b9c">Më poshtë</text>
+        <text x="485" y="120" text-anchor="middle" font-size="13" fill="#145b9c">Pranë tokës</text>
+      </svg>
+      <div class="caption">Në kërcimet reale, topi zakonisht arrin lartësi gjithnjë e më të vogla.</div>
+    </div>
+    <p>Gjatë rënies, energjia potenciale shndërrohet në kinetike. Gjatë goditjes me tokën, një pjesë e energjisë kalon në tingull dhe në energji termike, prandaj topi nuk kthehet në të njëjtën lartësi.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Ku përfundon energjia kur një trup ndalon?</h2>
+  <p>Kur një biçikletë frenon, ajo ngadalësohet dhe ndalon. Kjo nuk do të thotë se energjia e saj është zhdukur. Për shkak të fërkimit, një pjesë e energjisë kinetike shndërrohet në energji termike te frenat dhe pjesët që janë në kontakt. Mund të prodhohet edhe tingull.</p>
+  <div class="flow">
+    <span>Energjia kinetike</span><b>→</b>
+    <span>Energjia termike</span>
+    <span>+</span>
+    <span>Energjia zanore</span>
+  </div>
+  <div class="note">
+    <strong>E rëndësishme:</strong> Ligji i ruajtjes së energjisë vlen për sistemin e përgjithshëm. Në një sistem ku veprojnë fërkimi dhe rezistenca e ajrit, energjia mekanike mund të zvogëlohet, por energjia totale ruhet kur përfshihen edhe format e tjera të energjisë.
+  </div>
+</section>
+<section class="card advanced">
+  <span class="advanced-tag">NIVEL I AVANCUAR I NJOHURIVE</span>
+  <h2 style="margin-top:15px">4. Ruajtja e energjisë mekanike</h2>
+  <p>Kur një trup lëviz dhe ndryshon lartësinë, energjia e tij mekanike mund të jetë në formën e energjisë potenciale dhe kinetike.</p>
+  <div class="formula">E<sub>m</sub> = E<sub>p</sub> + E<sub>k</sub></div>
+  <div class="formula">E<sub>p</sub> = m · g · h</div>
+  <div class="formula">E<sub>k</sub> = ½ · m · v²</div>
+  <div class="variables">
+    <div><strong>Em</strong><br>Energjia mekanike (J)</div>
+    <div><strong>Ep</strong><br>Energjia potenciale (J)</div>
+    <div><strong>Ek</strong><br>Energjia kinetike (J)</div>
+    <div><strong>m</strong><br>Masa (kg)</div>
+    <div><strong>g</strong><br>Fusha gravitacionale (N/kg)</div>
+    <div><strong>h</strong><br>Lartësia (m)</div>
+    <div><strong>v</strong><br>Shpejtësia (m/s)</div>
+  </div>
+  <h3>Kur ruhet energjia mekanike?</h3>
+  <p>Nëse mbi trup vepron vetëm forca e rëndesës dhe neglizhojmë fërkimin dhe rezistencën e ajrit, energjia mekanike mbetet konstante.</p>
+  <div class="formula">E<sub>m</sub> = E<sub>p</sub> + E<sub>k</sub> = konstante</div>
+  <div class="note">
+    Në simulimin e mëposhtëm, trupi rrëshqet në një pistë të lakuar pa fërkim. Ai nis nga qetësia në lartësinë 3 m. Modeli nuk përfshin rrotullimin e trupit, fërkimin ose rezistencën e ajrit.
+  </div>
+  <h3>🧪 Simulim interaktiv – Trupi në trajektore të lakuar</h3>
+  <p>Ndrysho masën dhe pozicionin e trupit në pistë. Vëzhgo energjinë potenciale, kinetike dhe mekanike.</p>
+  <div class="simulator">
+    <div class="diagram" style="background:#f4f8ff">
+      <svg id="trackSvg" viewBox="0 0 700 350" role="img" aria-label="Simulim i trupit që lëviz në një trajektore të lakuar">
+        <defs>
+          <linearGradient id="trackGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#1677d2"/>
+            <stop offset="1" stop-color="#45d6c5"/>
+          </linearGradient>
+          <filter id="ballShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4"/>
+          </filter>
+        </defs>
+        <rect x="0" y="0" width="700" height="350" rx="12" fill="#f4f8ff"/>
+        <path d="M75 105 Q375 292.5 675 292.5" fill="none" stroke="#c4d7e8" stroke-width="17" stroke-linecap="round"/>
+        <path d="M75 105 Q375 292.5 675 292.5" fill="none" stroke="url(#trackGrad)" stroke-width="8" stroke-linecap="round"/>
+        <line x1="35" y1="330" x2="680" y2="330" stroke="#71849b" stroke-width="2"/>
+        <text x="40" y="320" font-size="12" fill="#526477">Niveli i referimit</text>
+        <line x1="45" y1="105" x2="45" y2="292" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M39 115 L45 105 L51 115 M39 282 L45 292 L51 282" stroke="#1677d2" stroke-width="2" fill="none"/>
+        <text x="12" y="200" font-size="14" font-weight="bold" fill="#1677d2">h</text>
+        <circle cx="75" cy="105" r="6" fill="#1677d2"/>
+        <circle cx="675" cy="292.5" r="6" fill="#1677d2"/>
+        <text x="80" y="83" font-size="13" font-weight="bold" fill="#145b9c">Fillimi</text>
+        <text x="600" y="270" font-size="13" font-weight="bold" fill="#145b9c">Fundi</text>
+        <circle id="ballShadow" cx="75" cy="105" r="17" fill="#102b50" opacity=".15" filter="url(#ballShadow)"/>
+        <circle id="movingBall" cx="75" cy="105" r="15" fill="#f39b37" stroke="#b96b12" stroke-width="3"/>
+        <path id="velocityArrow" d="M90 105 L125 105" stroke="#e28a24" stroke-width="4" stroke-linecap="round"/>
+        <path d="M125 98 L137 105 L125 112" fill="none" stroke="#e28a24" stroke-width="3"/>
+        <text id="positionLabel" x="90" y="135" font-size="13" font-weight="bold" fill="#102b50">Trupi</text>
+      </svg>
+      <div class="caption">Trupi lëviz përgjatë një trajektoreje të lakuar. Lartësia zvogëlohet ndërsa shpejtësia rritet.</div>
+    </div>
+    <div class="control">
+      <label for="mass">Masa e trupit <span id="massValue">2 kg</span></label>
+      <input type="range" id="mass" min="1" max="5" step="1" value="2">
+    </div>
+    <div class="control">
+      <label for="position">Pozicioni në trajektore <span id="positionValue">0%</span></label>
+      <input type="range" id="position" min="0" max="100" step="1" value="0">
+    </div>
+    <button type="button" id="playButton" class="secondary" onclick="toggleMotion()">▶ Nis lëvizjen</button>
+    <button type="button" onclick="resetMotion()">↺ Rivendos</button>
+    <div class="energy-readings">
+      <div class="reading">
+        <small>Lartësia</small>
+        <strong id="heightValue">3,00 m</strong>
+      </div>
+      <div class="reading">
+        <small>Shpejtësia</small>
+        <strong id="speedValue">0,00 m/s</strong>
+      </div>
+      <div class="reading">
+        <small>Energjia potenciale</small>
+        <strong class="ep-color" id="epValue">60 J</strong>
+      </div>
+      <div class="reading">
+        <small>Energjia kinetike</small>
+        <strong class="ek-color" id="ekValue">0 J</strong>
+      </div>
+      <div class="reading">
+        <small>Energjia mekanike</small>
+        <strong class="em-color" id="emValue">60 J</strong>
+      </div>
+    </div>
+    <div class="energy-bars">
+      <div class="bar-row">
+        <div class="bar-label"><span>Energjia potenciale</span><span id="epPercent">100%</span></div>
+        <div class="bar-bg"><div class="bar-fill ep-fill" id="epBar"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Energjia kinetike</span><span id="ekPercent">0%</span></div>
+        <div class="bar-bg"><div class="bar-fill ek-fill" id="ekBar"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Energjia mekanike</span><span id="emPercent">100%</span></div>
+        <div class="bar-bg"><div class="bar-fill em-fill" id="emBar"></div></div>
+      </div>
+    </div>
+    <div class="note" id="simulationExplanation">
+      Në fillim trupi është në qetësi. Energjia potenciale është maksimale dhe energjia kinetike është zero.
+    </div>
+  </div>
+  <h3>Çfarë tregon simulimi?</h3>
+  <ul>
+    <li>Në fillim trupi ndodhet në lartësinë më të madhe dhe ka energji potenciale maksimale.</li>
+    <li>Ndërsa zbret, energjia potenciale zvogëlohet.</li>
+    <li>Shpejtësia dhe energjia kinetike rriten.</li>
+    <li>Shuma e energjisë potenciale dhe kinetike mbetet e pandryshuar në këtë model ideal.</li>
+    <li>Ndryshimi i masës ndryshon vlerat e energjive, por jo përqindjen e energjisë potenciale dhe kinetike në të njëjtin pozicion.</li>
+  </ul>
+  <h3>Ushtrim i zgjidhur</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Një trup me masë 2 kg ndodhet fillimisht në lartësinë 3 m dhe nis lëvizjen nga qetësia. Gjej energjinë mekanike fillestare. Përdor g = 10 N/kg.</p>
+    <p><strong>Të dhënat:</strong></p>
+    <p>m = 2 kg; h = 3 m; v = 0 m/s; g = 10 N/kg.</p>
+    <p>Ep = m · g · h = 2 · 10 · 3 = 60 J</p>
+    <p>Ek = ½ · m · v² = ½ · 2 · 0² = 0 J</p>
+    <p>Em = Ep + Ek = 60 + 0</p>
+    <p><strong>Përgjigjja: Em = 60 J.</strong></p>
+    <p>Nëse në një pozicion tjetër energjia potenciale është 20 J, atëherë energjia kinetike është 40 J, sepse shuma duhet të mbetet 60 J.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Ushtrime për të kontrolluar kuptimin</h2>
+  <div class="exercise">
+    <strong>1.</strong> Një trup bie nga një lartësi. Cila formë energjie zvogëlohet dhe cila rritet, nëse neglizhojmë rezistencën e ajrit?
+    <button onclick="showAnswer('a1')">Shfaq përgjigjen</button>
+    <div class="answer" id="a1">Energjia potenciale zvogëlohet, ndërsa energjia kinetike rritet.</div>
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Pse topi që kërcen arrin zakonisht në një lartësi më të vogël pas çdo kërcimi?
+    <button onclick="showAnswer('a2')">Shfaq përgjigjen</button>
+    <div class="answer" id="a2">Sepse një pjesë e energjisë mekanike shndërrohet në energji termike dhe zanore gjatë goditjes dhe për shkak të rezistencës së ajrit.</div>
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Një trup ka energji potenciale 30 J dhe energji kinetike 20 J. Sa është energjia mekanike?
+    <button onclick="showAnswer('a3')">Shfaq përgjigjen</button>
+    <div class="answer" id="a3">Em = Ep + Ek = 30 + 20 = 50 J.</div>
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> Në një sistem ideal, energjia mekanike është 100 J. Në një pozicion të caktuar energjia potenciale është 65 J. Sa është energjia kinetike?
+    <button onclick="showAnswer('a4')">Shfaq përgjigjen</button>
+    <div class="answer" id="a4">Ek = Em − Ep = 100 − 65 = 35 J.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Përmbledhje e mësimit</h2>
+  <ul>
+    <li>Energjia nuk krijohet dhe nuk zhduket; ajo transferohet ose shndërrohet.</li>
+    <li>Energjia potenciale dhe kinetike mund të shndërrohen në njëra-tjetrën.</li>
+    <li>Energjia mekanike është shuma e energjisë potenciale dhe kinetike.</li>
+    <li>Në një sistem ideal pa fërkim, energjia mekanike ruhet.</li>
+    <li>Në sistemet reale, fërkimi dhe rezistenca e ajrit mund të shndërrojnë një pjesë të energjisë mekanike në forma të tjera.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>7. Kontrollo njohuritë</h2>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Çfarë thotë ligji i ruajtjes së energjisë?</strong>
+      <label><input type="radio" name="q1" value="a"> Energjia zhduket pas përdorimit.</label>
+      <label><input type="radio" name="q1" value="b"> Energjia nuk krijohet dhe nuk zhduket, por transferohet ose shndërrohet.</label>
+      <label><input type="radio" name="q1" value="c"> Energjia krijohet nga lëvizja.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Çfarë ndodh me energjinë potenciale të një trupi gjatë rënies?</strong>
+      <label><input type="radio" name="q2" value="a"> Zakonisht zvogëlohet.</label>
+      <label><input type="radio" name="q2" value="b"> Gjithmonë rritet.</label>
+      <label><input type="radio" name="q2" value="c"> Nuk ndryshon.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Si llogaritet energjia mekanike?</strong>
+      <label><input type="radio" name="q3" value="a"> Em = Ep + Ek</label>
+      <label><input type="radio" name="q3" value="b"> Em = Ep − Ek</label>
+      <label><input type="radio" name="q3" value="c"> Em = m + h</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Kur ruhet energjia mekanike në modelin e thjeshtë të mësuar?</strong>
+      <label><input type="radio" name="q4" value="a"> Kur ka fërkim të madh.</label>
+      <label><input type="radio" name="q4" value="b"> Kur neglizhohen fërkimi dhe rezistenca e ajrit.</label>
+      <label><input type="radio" name="q4" value="c"> Vetëm kur trupi është i palëvizshëm.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Nëse Em = 80 J dhe Ep = 30 J, sa është Ek?</strong>
+      <label><input type="radio" name="q5" value="a"> 110 J</label>
+      <label><input type="radio" name="q5" value="b"> 50 J</label>
+      <label><input type="radio" name="q5" value="c"> 30 J</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <div id="score"></div>
+  </form>
+</section>
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br><br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+const massInput=document.getElementById("mass");
+const positionInput=document.getElementById("position");
+let motionTimer=null;
+function formatNumber(value,decimals=2){
+  return value.toFixed(decimals).replace(".",",");
+}
+function updateMotion(){
+  const m=Number(massInput.value);
+  const t=Number(positionInput.value)/100;
+  const g=10;
+  const h0=3;
+  // Lartësia ndryshon përgjatë trajektores së lakuar.
+  const h=0.5+2.5*Math.pow(1-t,2);
+  // Trupi nis nga qetësia; nuk përfshihet fërkimi.
+  const ep=m*g*h;
+  const em=m*g*h0;
+  const ek=Math.max(0,em-ep);
+  const v=Math.sqrt(2*g*(h0-h));
+  const x=75+600*t;
+  const y=330-h*75;
+  document.getElementById("movingBall").setAttribute("cx",x);
+  document.getElementById("movingBall").setAttribute("cy",y);
+  document.getElementById("ballShadow").setAttribute("cx",x+5);
+  document.getElementById("ballShadow").setAttribute("cy",y+7);
+  const arrowLength=Math.min(75,12+v*8);
+  const arrow=document.getElementById("velocityArrow");
+  arrow.setAttribute("d","M"+(x+14)+" "+(y-4)+" l"+arrowLength+" 0");
+  arrow.style.opacity=t<0.02?"0":"1";
+  document.getElementById("positionLabel").setAttribute("x",Math.min(570,x+18));
+  document.getElementById("positionLabel").setAttribute("y",Math.max(30,y-23));
+  document.getElementById("massValue").textContent=m+" kg";
+  document.getElementById("positionValue").textContent=Math.round(t*100)+"%";
+  document.getElementById("heightValue").textContent=formatNumber(h)+" m";
+  document.getElementById("speedValue").textContent=formatNumber(v)+" m/s";
+  document.getElementById("epValue").textContent=formatNumber(ep,1)+" J";
+  document.getElementById("ekValue").textContent=formatNumber(ek,1)+" J";
+  document.getElementById("emValue").textContent=formatNumber(em,1)+" J";
+  const epPct=ep/em*100;
+  const ekPct=ek/em*100;
+  document.getElementById("epBar").style.width=epPct+"%";
+  document.getElementById("ekBar").style.width=ekPct+"%";
+  document.getElementById("emBar").style.width="100%";
+  document.getElementById("epPercent").textContent=formatNumber(epPct,0)+"%";
+  document.getElementById("ekPercent").textContent=formatNumber(ekPct,0)+"%";
+  document.getElementById("emPercent").textContent="100%";
+  let explanation="";
+  if(t<0.02){
+    explanation="Në fillim trupi është në qetësi. Energjia potenciale është maksimale dhe energjia kinetike është zero.";
+  }else if(t>0.98){
+    explanation="Trupi ka zbritur në pjesën më të ulët të pistës. Energjia kinetike është rritur, ndërsa energjia potenciale është zvogëluar.";
+  }else{
+    explanation="Gjatë zbritjes, energjia potenciale shndërrohet në energji kinetike. Shuma e tyre mbetet "+formatNumber(em,1)+" J.";
+  }
+  document.getElementById("simulationExplanation").textContent=explanation;
+}
+function stopMotion(){
+  if(motionTimer!==null){
+    clearInterval(motionTimer);
+    motionTimer=null;
+  }
+  document.getElementById("playButton").textContent="▶ Nis lëvizjen";
+}
+function toggleMotion(){
+  if(motionTimer!==null){
+    stopMotion();
+    return;
+  }
+  if(Number(positionInput.value)>=100){
+    positionInput.value=0;
+    updateMotion();
+  }
+  document.getElementById("playButton").textContent="Ⅱ Ndalo";
+  motionTimer=setInterval(function(){
+    let next=Number(positionInput.value)+1;
+    if(next>=100){
+      positionInput.value=100;
+      updateMotion();
+      stopMotion();
+      return;
+    }
+    positionInput.value=next;
+    updateMotion();
+  },55);
+}
+function resetMotion(){
+  stopMotion();
+  massInput.value=2;
+  positionInput.value=0;
+  updateMotion();
+}
+massInput.addEventListener("input",updateMotion);
+positionInput.addEventListener("input",function(){
+  stopMotion();
+  updateMotion();
+});
+function showAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"a",q4:"b",q5:"b"};
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const output=document.getElementById("score");
+  if(unanswered>0){
+    output.textContent="Ke ende "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha!";
+    return;
+  }
+  let message="";
+  if(score===5){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=3){
+    message="Mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message="Rilexo mësimin dhe provo përsëri.";
+  }
+  output.textContent="Rezultati: "+score+" nga 5. "+message;
+}
+updateMotion();
+</script>
+</body>
+</html>
