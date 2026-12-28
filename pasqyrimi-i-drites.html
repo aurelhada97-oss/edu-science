@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso ligjin e pasqyrimit të dritës me skema, simulim interaktiv dhe ushtrime për klasën e 8-të.">
+<title>Pasqyrimi i dritës | Fizikë Klasa 8 – EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --text:#24364b;--light:#f1f7fd;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+header small{display:block;color:#c9e8ff;font-size:11px}
+.back{color:white;text-decoration:none;border:1px solid #7892ad;border-radius:22px;padding:9px 14px;font-size:13px}
+.hero{padding:48px 7%;background:radial-gradient(circle at 80% 30%,rgba(69,214,197,.2),transparent 28%),linear-gradient(120deg,#0b1c35,#145c9f);color:white;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 12px}
+.hero p{color:#e0efff;max-width:600px}
+.hero-art{display:flex;align-items:center;justify-content:center;min-height:180px}
+.mirror-art{width:180px;height:125px;border:8px solid #9bc5e6;border-radius:12px;background:linear-gradient(135deg,#bde7f8,#2778aa,#d9f4ff);transform:perspective(300px) rotateY(-15deg);box-shadow:0 15px 35px #07152b}
+main{max-width:1100px;margin:auto;padding:28px 18px}
+section{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 9px 28px rgba(16,43,80,.09)}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#155c9b}
+.intro{background:#effbfa;border-left:5px solid var(--cyan);border-radius:10px;padding:16px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{background:#f1f7fd;border-radius:12px;padding:16px;border-top:4px solid var(--blue)}
+.level{color:var(--blue);font-size:13px;font-weight:bold}
+.visual{background:#0c1d36;padding:15px;border-radius:14px;overflow:hidden}
+.visual svg{display:block;width:100%;height:auto}
+.caption{text-align:center;font-size:13px;color:#64758a}
+.formula{background:#edf5ff;padding:18px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold;color:#145c9f;margin:15px 0}
+.simulator{background:#0b1930;border-radius:15px;padding:16px;color:white}
+canvas{display:block;width:100%;max-width:760px;margin:10px auto;border-radius:10px;background:#142743}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#50677f}
+button:focus,input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+#simText{background:#1a3859;border-radius:9px;padding:12px;min-height:55px}
+.activity{background:#fff8e9;border-left:5px solid #edb548;padding:17px;border-radius:10px}
+.warning{background:#fff0ef;border-left:5px solid #d94a43;padding:14px;border-radius:10px}
+.question{background:#f2f7fc;padding:14px;border-radius:11px;margin:12px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.result{background:#eaf7f5;padding:12px;border-radius:9px;margin-top:12px;font-weight:bold}
+footer{text-align:center;background:var(--navy);color:#dcecff;padding:22px;font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:36px 7%}.outcomes{grid-template-columns:1fr}section{padding:19px}}
+</style>
+</head>
+
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë.</small>
+ </div>
+ <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+</header>
+
+<div class="hero">
+ <div>
+  <h1>Pasqyrimi i dritës</h1>
+  <p>Pse mund ta shohim fytyrën tonë në pasqyrë? Si ndryshon drejtimi i dritës kur ajo bie mbi një sipërfaqe? Zbulo ligjin që shpjegon pasqyrimin.</p>
+ </div>
+ <div class="hero-art"><div class="mirror-art"></div></div>
+</div>
+
+<main>
+
+<section>
+ <h2>1. Situatë nga jeta e përditshme</h2>
+ <div class="intro">
+  Kur qëndrojmë përpara një pasqyre, shohim figurën tonë.
+  Kur drita e një makine bie mbi një sipërfaqe të lagur, mund të shohim një reflektim të ndritshëm.
+  Çfarë ndodh me dritën kur ajo godet një sipërfaqe dhe kthehet përsëri?
+ </div>
+</section>
+
+<section>
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="outcome"><div class="level">NIVELI BAZË</div>Nxënësi përkufizon pasqyrimin e dritës dhe identifikon rrezen rënëse dhe rrezen e pasqyruar.</div>
+  <div class="outcome"><div class="level">NIVELI MESATAR</div>Nxënësi shpjegon ligjin e pasqyrimit dhe përcakton këndin e pasqyrimit.</div>
+  <div class="outcome"><div class="level">NIVELI I AVANCUAR</div>Nxënësi zbaton ligjin e pasqyrimit në situata praktike dhe interpreton skema të rrezeve të dritës.</div>
+ </div>
+</section>
+
+<section>
+ <h2>3. Çfarë është pasqyrimi i dritës?</h2>
+ <p>
+  Pasqyrimi i dritës është dukuria gjatë së cilës drita, pasi bie mbi një sipërfaqe,
+  kthehet përsëri në mjedisin nga ka ardhur.
+ </p>
+ <p>
+  Pasqyrimi ndodh në shumë sipërfaqe, por mënyra se si e shohim varet nga lëmueshmëria
+  e sipërfaqes.
+ </p>
+ <ul>
+  <li><b>Pasqyrimi i rregullt:</b> ndodh kur rrezet bien mbi një sipërfaqe të lëmuar,
+  si pasqyra ose metali i lëmuar. Rrezet e pasqyruara ruajnë një drejtim të rregullt.</li>
+  <li><b>Pasqyrimi i çrregullt:</b> ndodh kur rrezet bien mbi një sipërfaqe të ashpër,
+  si muri ose letra. Rrezet pasqyrohen në drejtime të ndryshme.</li>
+ </ul>
+
+ <div class="visual">
+  <svg viewBox="0 0 760 330" role="img" aria-label="Krahasimi i pasqyrimit të rregullt dhe të çrregullt">
+   <rect width="760" height="330" rx="12" fill="#0c1d36"/>
+   <text x="180" y="32" fill="#fff" font-size="17" text-anchor="middle">Pasqyrim i rregullt</text>
+   <text x="570" y="32" fill="#fff" font-size="17" text-anchor="middle">Pasqyrim i çrregullt</text>
+   <line x1="55" y1="250" x2="320" y2="250" stroke="#dcecff" stroke-width="5"/>
+   <line x1="440" y1="250" x2="700" y2="250" stroke="#dcecff" stroke-width="5"/>
+   <path d="M120 70 L185 250 M185 250 L250 70" stroke="#ffd166" stroke-width="3" fill="none"/>
+   <path d="M485 70 L545 250 M545 250 L500 80 M545 250 L590 90 M545 250 L650 125" stroke="#45d6c5" stroke-width="3" fill="none"/>
+   <path d="M440 250 l15 -7 l12 8 l13 -8 l12 7 l13 -9 l13 9 l13 -8 l13 8 l13 -7 l13 7 l13 -8 l13 8 l13 -7" fill="none" stroke="#fff" stroke-width="3"/>
+   <text x="180" y="290" fill="#cbdcf0" font-size="14" text-anchor="middle">Sipërfaqe e lëmuar</text>
+   <text x="570" y="290" fill="#cbdcf0" font-size="14" text-anchor="middle">Sipërfaqe e ashpër</text>
+  </svg>
+ </div>
+ <p class="caption">Në të dy rastet drita pasqyrohet, por rrezet shpërndahen ndryshe.</p>
+</section>
+
+<section>
+ <h2>4. Ligji i pasqyrimit</h2>
+ <p>
+  Për të përshkruar pasqyrimin, përdorim tri elemente kryesore:
+ </p>
+ <ul>
+  <li><b>Rrezja rënëse:</b> rrezja e dritës që bie mbi sipërfaqe.</li>
+  <li><b>Normalja:</b> drejtëza imagjinare pingule me sipërfaqen në pikën ku bie rrezja.</li>
+  <li><b>Rrezja e pasqyruar:</b> rrezja që largohet nga sipërfaqja pas pasqyrimit.</li>
+ </ul>
+ <div class="formula">Këndi i rënies = Këndi i pasqyrimit</div>
+ <p>
+  Këndet maten gjithmonë nga normalja, jo nga sipërfaqja e pasqyrës.
+ </p>
+
+ <div class="visual">
+  <svg viewBox="0 0 760 360" role="img" aria-label="Ligji i pasqyrimit me rrezen rënëse, normalen dhe rrezen e pasqyruar">
+   <rect width="760" height="360" rx="12" fill="#0c1d36"/>
+   <line x1="80" y1="260" x2="680" y2="260" stroke="#dcecff" stroke-width="6"/>
+   <line x1="380" y1="40" x2="380" y2="315" stroke="#9cb8d5" stroke-width="2" stroke-dasharray="8 7"/>
+   <path d="M145 65 L380 260" stroke="#ffd166" stroke-width="5" fill="none"/>
+   <path d="M380 260 L615 65" stroke="#45d6c5" stroke-width="5" fill="none"/>
+   <path d="M145 65 L165 75 L153 88" fill="none" stroke="#ffd166" stroke-width="3"/>
+   <path d="M615 65 L595 75 L607 88" fill="none" stroke="#45d6c5" stroke-width="3"/>
+   <path d="M380 205 A55 55 0 0 0 337 225" fill="none" stroke="#ffd166" stroke-width="3"/>
+   <path d="M380 205 A55 55 0 0 1 423 225" fill="none" stroke="#45d6c5" stroke-width="3"/>
+   <text x="130" y="48" fill="#ffd166" font-size="17">Rrezja rënëse</text>
+   <text x="520" y="48" fill="#45d6c5" font-size="17">Rrezja e pasqyruar</text>
+   <text x="390" y="50" fill="#cbdcf0" font-size="15">Normalja</text>
+   <text x="300" y="215" fill="#ffd166" font-size="16">i</text>
+   <text x="442" y="215" fill="#45d6c5" font-size="16">r</text>
+   <text x="380" y="300" fill="#fff" font-size="15" text-anchor="middle">Pasqyra e rrafshët</text>
+  </svg>
+ </div>
+ <p class="caption">Këndet i dhe r maten ndërmjet rrezeve dhe normales.</p>
+</section>
+
+<section>
+ <h2>5. Shembull i zgjidhur</h2>
+ <div class="intro">
+  <b>Ushtrimi:</b> Një rreze drite bie mbi një pasqyrë të rrafshët me kënd rënieje 35°.
+  Sa është këndi i pasqyrimit?
+  <p><b>Zgjidhja:</b></p>
+  Sipas ligjit të pasqyrimit:
+  <div class="formula">r = i = 35°</div>
+  Pra, këndi i pasqyrimit është <b>35°</b>.
+ </div>
+ <h3>Një tjetër situatë</h3>
+ <p>
+  Nëse këndi ndërmjet rrezes rënëse dhe sipërfaqes së pasqyrës është 25°,
+  këndi i rënies ndaj normales është:
+ </p>
+ <div class="formula">90° − 25° = 65°</div>
+ <p>Prandaj, këndi i pasqyrimit është gjithashtu 65°.</p>
+</section>
+
+<section>
+ <h2>6. Simulim interaktiv: Ndrysho këndin e rënies</h2>
+ <p>
+  Lëviz rrëshqitësin dhe vëzhgo se si ndryshon drejtimi i rrezes së pasqyruar.
+  Këndet maten nga normalja.
+ </p>
+ <div class="simulator">
+  <label for="angle">Këndi i rënies:</label>
+  <input id="angle" type="range" min="0" max="80" value="35" style="width:100%">
+  <p id="angleValue">Këndi i rënies: 35°</p>
+  <canvas id="reflectionCanvas" width="760" height="330"></canvas>
+  <div id="simText" aria-live="polite"></div>
+  <div class="controls">
+   <button class="secondary" onclick="resetAngle()">Rivendos</button>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>7. Veprimtari praktike: Vëzhgo pasqyrimin</h2>
+ <div class="activity">
+  <h3>Materialet</h3>
+  <ul>
+   <li>Një pasqyrë e vogël e rrafshët.</li>
+   <li>Një elektrik dore me dritë të zakonshme.</li>
+   <li>Një fletë e bardhë.</li>
+   <li>Një laps dhe vizore.</li>
+  </ul>
+  <h3>Hapat</h3>
+  <ol>
+   <li>Vendos pasqyrën mbi një sipërfaqe të qëndrueshme.</li>
+   <li>Vendos fletën e bardhë pranë pasqyrës.</li>
+   <li>Drejto rrezen e elektriktores mbi pasqyrë nga një kënd i pjerrët.</li>
+   <li>Vëzhgo drejtimin në të cilin pasqyrohet drita.</li>
+   <li>Ndrysho këndin e rrezes rënëse dhe vëzhgo ndryshimin e drejtimit të rrezes së pasqyruar.</li>
+  </ol>
+  <p><b>Përfundim:</b> Kur ndryshon këndi i rënies, ndryshon edhe këndi i pasqyrimit në të njëjtën masë.</p>
+ </div>
+ <div class="warning">
+  Mos drejto dritën drejt syve të personave të tjerë. Mos përdor lazer.
+  Fikso pasqyrën që të mos rrëzohet ose thyhet.
+ </div>
+</section>
+
+<section>
+ <h2>8. Pasqyrimi në jetën e përditshme</h2>
+ <ul>
+  <li>Pasqyrat përdoren për të parë figurën tonë.</li>
+  <li>Pasqyrat e automjeteve ndihmojnë drejtuesit të vëzhgojnë mjedisin.</li>
+  <li>Reflektorët përdorin sipërfaqe pasqyruese për të drejtuar dritën.</li>
+  <li>Pasqyrimi në sipërfaqet e ujit mundëson shfaqjen e figurave të objekteve.</li>
+  <li>Periskopët përdorin pasqyra për të ndryshuar drejtimin e dritës.</li>
+ </ul>
+</section>
+
+<section>
+ <h2>9. Sfido njohuritë e tua</h2>
+ <p>
+  Një rreze drite bie mbi një pasqyrë me kënd 40° ndaj normales.
+  Një nxënës thotë se këndi i pasqyrimit është 50°.
+ </p>
+ <p>
+  A është i saktë? Shpjego gabimin duke përdorur ligjin e pasqyrimit.
+ </p>
+</section>
+
+<section>
+ <h2>10. Testo njohuritë</h2>
+ <form id="quiz">
+  <div class="question">
+   <b>1. Çfarë është pasqyrimi i dritës?</b>
+   <label><input type="radio" name="q1" value="a"> Kalimi i dritës nëpër një trup.</label>
+   <label><input type="radio" name="q1" value="b"> Kthimi i dritës pas rënies mbi një sipërfaqe.</label>
+   <label><input type="radio" name="q1" value="c"> Shndërrimi i dritës në zë.</label>
+  </div>
+  <div class="question">
+   <b>2. Nga ku matet këndi i rënies?</b>
+   <label><input type="radio" name="q2" value="a"> Nga normalja.</label>
+   <label><input type="radio" name="q2" value="b"> Nga sipërfaqja e pasqyrës.</label>
+   <label><input type="radio" name="q2" value="c"> Nga tavani.</label>
+  </div>
+  <div class="question">
+   <b>3. Cili është ligji i pasqyrimit?</b>
+   <label><input type="radio" name="q3" value="a"> Këndi i rënies është dy herë më i madh.</label>
+   <label><input type="radio" name="q3" value="b"> Këndi i pasqyrimit është gjithmonë 90°.</label>
+   <label><input type="radio" name="q3" value="c"> Këndi i rënies është i barabartë me këndin e pasqyrimit.</label>
+  </div>
+  <div class="question">
+   <b>4. Çfarë lloj pasqyrimi ndodh në një sipërfaqe të ashpër?</b>
+   <label><input type="radio" name="q4" value="a"> Pasqyrim i rregullt.</label>
+   <label><input type="radio" name="q4" value="b"> Pasqyrim i çrregullt.</label>
+   <label><input type="radio" name="q4" value="c"> Nuk ndodh asnjë pasqyrim.</label>
+  </div>
+  <div class="question">
+   <b>5. Nëse këndi i rënies është 55°, sa është këndi i pasqyrimit?</b>
+   <label><input type="radio" name="q5" value="a"> 35°.</label>
+   <label><input type="radio" name="q5" value="b"> 90°.</label>
+   <label><input type="radio" name="q5" value="c"> 55°.</label>
+  </div>
+  <button type="submit">Kontrollo përgjigjet</button>
+  <div class="result" id="quizResult" aria-live="polite"></div>
+ </form>
+</section>
+
+<section>
+ <h2>11. Përmbledhje</h2>
+ <ul>
+  <li>Pasqyrimi është kthimi i dritës pas rënies mbi një sipërfaqe.</li>
+  <li>Rrezja rënëse, normalja dhe rrezja e pasqyruar përdoren për të përshkruar pasqyrimin.</li>
+  <li>Këndi i rënies është i barabartë me këndin e pasqyrimit.</li>
+  <li>Këndet maten nga normalja.</li>
+  <li>Pasqyrimi mund të jetë i rregullt ose i çrregullt.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+const angle=document.getElementById("angle");
+const canvas=document.getElementById("reflectionCanvas");
+const ctx=canvas.getContext("2d");
+
+function drawReflection(){
+ const a=Number(angle.value);
+ const rad=a*Math.PI/180;
+ const cx=380,cy=245,L=190;
+
+ ctx.clearRect(0,0,760,330);
+ ctx.fillStyle="#142743";
+ ctx.fillRect(0,0,760,330);
+
+ // Pasqyra
+ ctx.strokeStyle="#dcecff";
+ ctx.lineWidth=7;
+ ctx.beginPath();
+ ctx.moveTo(65,cy);
+ ctx.lineTo(695,cy);
+ ctx.stroke();
+
+ // Normalja
+ ctx.strokeStyle="#90a9c4";
+ ctx.lineWidth=2;
+ ctx.setLineDash([8,7]);
+ ctx.beginPath();
+ ctx.moveTo(cx,35);
+ ctx.lineTo(cx,cy+40);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ // Rrezja rënëse
+ const ix=cx-L*Math.sin(rad);
+ const iy=cy-L*Math.cos(rad);
+ ctx.strokeStyle="#ffd166";
+ ctx.lineWidth=4;
+ ctx.beginPath();
+ ctx.moveTo(ix,iy);
+ ctx.lineTo(cx,cy);
+ ctx.stroke();
+
+ // Rrezja e pasqyruar
+ const rx=cx+L*Math.sin(rad);
+ const ry=cy-L*Math.cos(rad);
+ ctx.strokeStyle="#45d6c5";
+ ctx.lineWidth=4;
+ ctx.beginPath();
+ ctx.moveTo(cx,cy);
+ ctx.lineTo(rx,ry);
+ ctx.stroke();
+
+ // Shigjeta
+ function arrow(x1,y1,x2,y2,color){
+  const t=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-13*Math.cos(t-.45),y2-13*Math.sin(t-.45));
+  ctx.lineTo(x2-13*Math.cos(t+.45),y2-13*Math.sin(t+.45));
+  ctx.closePath();ctx.fill();
+ }
+ arrow(cx,cy,ix,iy,"#ffd166");
+ arrow(cx,cy,rx,ry,"#45d6c5");
+
+ // Këndet
+ ctx.strokeStyle="#ffd166";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.arc(cx,cy,55,-Math.PI/2-rad,-Math.PI/2);
+ ctx.stroke();
+
+ ctx.strokeStyle="#45d6c5";
+ ctx.beginPath();
+ ctx.arc(cx,cy,55,-Math.PI/2,-Math.PI/2+rad);
+ ctx.stroke();
+
+ ctx.fillStyle="#fff";
+ ctx.font="15px Arial";
+ ctx.fillText("Rrezja rënëse",Math.max(10,ix-105),Math.max(20,iy-10));
+ ctx.fillText("Rrezja e pasqyruar",Math.min(570,rx+10),Math.max(20,ry-10));
+ ctx.fillText("Normalja",390,42);
+ ctx.fillText("Pasqyra",345,285);
+ ctx.fillStyle="#ffd166";
+ ctx.fillText("i = "+a+"°",cx-105,cy-65);
+ ctx.fillStyle="#45d6c5";
+ ctx.fillText("r = "+a+"°",cx+55,cy-65);
+
+ document.getElementById("angleValue").textContent="Këndi i rënies: "+a+"°";
+ document.getElementById("simText").textContent=
+  "Këndi i rënies është "+a+"° dhe këndi i pasqyrimit është po "+a+"°. Ligji i pasqyrimit plotësohet.";
+}
+angle.addEventListener("input",drawReflection);
+function resetAngle(){angle.value=35;drawReflection()}
+drawReflection();
+
+document.getElementById("quiz").addEventListener("submit",function(e){
+ e.preventDefault();
+ const answers={q1:"b",q2:"a",q3:"c",q4:"b",q5:"c"};
+ let score=0;
+ for(const key in answers){
+  const selected=document.querySelector('input[name="'+key+'"]:checked');
+  if(selected && selected.value===answers[key])score++;
+ }
+ document.getElementById("quizResult").textContent=
+  "Rezultati yt: "+score+" / 5. "+
+  (score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pjesët ku gabove.":"Rilexo shpjegimin dhe provo përsëri.");
+});
+</script>
+
+</body>
+</html>
