@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime dhe përsëritje në fizikë për klasën e 7-të. Energjia, burimet kimike, energjia termike, shkëmbimi i nxehtësisë dhe energjia kinetike.">
+<title>Ushtrime – Fizikë Klasa 7 | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --orange:#ed641f;
+  --green:#159b78;
+  --light:#f0f4f8;
+  --text:#26394d;
+  --muted:#60758d;
+  --border:#dce5ed;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c8d9ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:48px 7%;
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,44px);
+  line-height:1.2;
+  margin:5px 0 15px;
+}
+.hero p{color:#e0efff;font-size:16px}
+.hero-art{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:22px;
+  padding:12px;
+  text-align:center;
+}
+.hero-art svg{width:100%;max-width:390px}
+.container{width:min(1050px,92%);margin:32px auto}
+.card{
+  background:white;
+  padding:24px;
+  border-radius:17px;
+  margin-bottom:22px;
+  box-shadow:0 8px 25px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:var(--blue);margin:18px 0 9px}
+h4{color:var(--navy);margin:10px 0}
+.question{
+  background:#edf7ff;
+  border-left:5px solid var(--blue);
+  padding:16px 19px;
+  border-radius:11px;
+}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.level{
+  background:#f3f8fd;
+  padding:16px;
+  border-radius:13px;
+  border-top:4px solid var(--blue);
+}
+.level:nth-child(2){border-color:var(--green)}
+.level:nth-child(3){border-color:#efa93b}
+.level strong{display:block;color:var(--navy);margin-bottom:6px}
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.topic{
+  background:#f4f8fc;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:11px;
+}
+.topic strong{color:var(--navy);display:block}
+.formula{
+  background:#edf3f8;
+  border-left:5px solid var(--orange);
+  padding:16px;
+  border-radius:10px;
+  margin:12px 0;
+  text-align:center;
+  font-size:23px;
+  font-weight:800;
+  color:var(--navy);
+}
+.example{
+  background:#f7f9fc;
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  margin:14px 0;
+}
+.solution{
+  background:#eaf8f4;
+  border-left:4px solid var(--green);
+  padding:13px;
+  border-radius:8px;
+  margin-top:12px;
+}
+.solution strong{color:#126b53}
+.exercise{
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+  margin:13px 0;
+}
+.exercise p{font-weight:600;margin-top:0}
+.exercise-number{
+  color:var(--blue);
+  font-weight:800;
+}
+.level-label{
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#eaf2fc;
+  color:var(--blue);
+  margin-bottom:8px;
+}
+.level-label.medium{background:#e8f8f2;color:#138060}
+.level-label.high{background:#fff3df;color:#a96508}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+button:hover{background:var(--navy)}
+.reveal{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  border-radius:9px;
+  background:#eaf8f4;
+  color:#176b56;
+}
+.note{
+  background:#fff8e9;
+  border-left:5px solid #efa93b;
+  padding:14px 17px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.quiz-option{display:block;margin:9px 0;font-weight:400}
+.quiz-option input{margin-right:8px}
+#quizResult{
+  margin-top:15px;
+  font-weight:700;
+  padding:12px;
+  border-radius:9px;
+}
+.self-check label{
+  display:block;
+  margin:10px 0;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:700;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#dce9f6;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:45px;
+}
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:35px 6%}
+  .levels,.topic-grid{grid-template-columns:1fr}
+  .card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</header>
+
+<section class="hero">
+  <div>
+    <p>FIZIKË • KLASA 7</p>
+    <h1>Ushtrime dhe përsëritje</h1>
+    <p>Rikujto konceptet kryesore, zbato njohuritë dhe sfido veten me ushtrime nga temat e energjisë.</p>
+  </div>
+
+  <div class="hero-art">
+    <svg viewBox="0 0 400 230" role="img" aria-label="Ilustrim i energjisë termike dhe kinetike">
+      <circle cx="200" cy="110" r="52" fill="#45d6c5" opacity=".2"/>
+      <circle cx="200" cy="110" r="36" fill="#45d6c5"/>
+      <path d="M200 85 V135 M175 110 H225 M182 92 L218 128 M218 92 L182 128"
+        stroke="#102b50" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70 65 Q50 45 70 25 M95 65 Q75 45 95 25"
+        fill="none" stroke="#ffbd61" stroke-width="5" stroke-linecap="round"/>
+      <path d="M305 150 H355 M343 138 L357 150 L343 162"
+        fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="305" cy="150" r="18" fill="#ed641f"/>
+      <text x="200" y="205" fill="white" font-size="17" font-weight="bold" text-anchor="middle">Mëso • Zbato • Kupto</text>
+    </svg>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <div class="question">
+    Një familje përdor energji elektrike për ndriçimin e banesës, gaz për gatim dhe një ngrohës për të ngrohur dhomën. Në të njëjtën kohë, një fëmijë luan me një top që rrokulliset në oborr.
+    <br><br>
+    <strong>Pyetje:</strong> Çfarë llojesh energjie dallojmë në këto situata? Si çlirohet energjia nga karburantet? Si kalon energjia termike nga një trup më i ngrohtë te një trup më i ftohtë? Pse topi në lëvizje zotëron energji?
+  </div>
+  <p>Nëpërmjet kësaj situate do të rikujtojmë konceptet e mësuara dhe do t'i përdorim ato për të zgjidhur ushtrime të ndryshme.</p>
+</section>
+
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli bazë</strong>
+      Rikujton dhe përkufizon konceptet kryesore të energjisë, burimeve të saj, energjisë termike dhe kinetike.
+    </div>
+    <div class="level">
+      <strong>Niveli mesatar</strong>
+      Zbaton njohuritë për të shpjeguar dukuri të përditshme dhe zgjidh ushtrime me llogaritje të thjeshta.
+    </div>
+    <div class="level">
+      <strong>Niveli i avancuar</strong>
+      Analizon situata problemore dhe zgjidh ushtrime që ndërthurin disa koncepte të energjisë.
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Përsëritje e shkurtër teorike</h2>
+  <p>Para se të fillojmë ushtrimet, rikujtojmë konceptet më të rëndësishme nga shtatë temat e para.</p>
+
+  <div class="topic-grid">
+    <div class="topic">
+      <strong>1. Përdorimi i energjisë</strong>
+      Energjia përdoret për ndriçim, ngrohje, lëvizje, gatim dhe funksionimin e pajisjeve. Ajo mund të shndërrohet nga një formë në një tjetër.
+    </div>
+
+    <div class="topic">
+      <strong>2. Furnizimi me karburant i banesave</strong>
+      Banesat mund të përdorin gaz natyror, gaz të lëngshëm, dru ose burime të tjera energjie për gatim dhe ngrohje. Pajisjet me karburant kërkojnë ajrosje dhe përdorim të sigurt.
+    </div>
+
+    <div class="topic">
+      <strong>3. Burimet kimike të energjisë</strong>
+      Ushqimet, lëndët djegëse dhe bateritë janë shembuj të burimeve që përmbajnë energji kimike.
+    </div>
+
+    <div class="topic">
+      <strong>4. Energjia e çliruar prej lëndëve djegëse</strong>
+      Gjatë djegies, energjia kimike e lëndës djegëse shndërrohet kryesisht në energji termike dhe shpesh edhe në energji drite.
+    </div>
+
+    <div class="topic">
+      <strong>5. Energjia termike</strong>
+      Energjia termike lidhet me lëvizjen e grimcave të lëndës. Temperatura na ndihmon të përshkruajmë sa i ngrohtë apo i ftohtë është një trup.
+    </div>
+
+    <div class="topic">
+      <strong>6. Shkëmbimi i energjisë termike</strong>
+      Energjia termike kalon nga trupi me temperaturë më të lartë drejt trupit me temperaturë më të ulët, derisa temperaturat të barazohen në kushtet e duhura.
+    </div>
+
+    <div class="topic">
+      <strong>7. Energjia kinetike</strong>
+      Është energjia që zotëron një trup për shkak të lëvizjes. Ajo varet nga masa dhe shpejtësia e trupit.
+    </div>
+  </div>
+
+  <h3>Formula e energjisë kinetike</h3>
+  <div class="formula">
+    E<sub>k</sub> = (m · v²) / 2
+  </div>
+  <ul>
+    <li>E<sub>k</sub> – energjia kinetike, në xhaul (J).</li>
+    <li>m – masa, në kilogramë (kg).</li>
+    <li>v – shpejtësia, në metra për sekondë (m/s).</li>
+  </ul>
+
+  <div class="note">
+    <strong>Kujdes:</strong> Shpejtësia është në katror. Nëse shpejtësia dyfishohet, energjia kinetike katërfishohet, kur masa mbetet e njëjtë.
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Ushtrime të zgjidhura</h2>
+  <p>Lexo me kujdes mënyrën e zgjidhjes. Përpiqu të kuptosh hapat dhe arsyetimin.</p>
+
+  <div class="example">
+    <span class="level-label">Ushtrimi 1 – Konceptet bazë</span>
+    <p><strong>Pyetje:</strong> Përcakto nëse pohimet e mëposhtme janë të sakta apo të pasakta.</p>
+    <ol>
+      <li>Një top që rrokulliset ka energji kinetike.</li>
+      <li>Energjia termike kalon vetvetiu nga trupi më i ftohtë te trupi më i ngrohtë.</li>
+      <li>Bateritë janë burime të energjisë kimike.</li>
+      <li>Gjatë djegies së një lënde çlirohet energji.</li>
+    </ol>
+    <div class="solution">
+      <strong>Zgjidhja:</strong>
+      <ol>
+        <li>E saktë.</li>
+        <li>E pasaktë. Energjia termike kalon nga trupi më i ngrohtë te trupi më i ftohtë.</li>
+        <li>E saktë.</li>
+        <li>E saktë.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="level-label">Ushtrimi 2 – Burimet e energjisë</span>
+    <p><strong>Pyetje:</strong> Klasifiko burimet e mëposhtme sipas energjisë që përmbajnë: ushqimi, bateria, druri.</p>
+    <div class="solution">
+      <strong>Zgjidhja:</strong>
+      <ul>
+        <li>Ushqimi – energji kimike.</li>
+        <li>Bateria – energji kimike, e cila mund të shndërrohet në energji elektrike.</li>
+        <li>Druri – energji kimike, e cila gjatë djegies shndërrohet kryesisht në energji termike dhe drite.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="level-label">Ushtrimi 3 – Energjia termike</span>
+    <p><strong>Pyetje:</strong> Një lugë metalike vendoset në një filxhan me ujë të ngrohtë. Pas pak kohe, luga ngrohet. Pse?</p>
+    <div class="solution">
+      <strong>Zgjidhja:</strong>
+      Energjia termike kalon nga uji më i ngrohtë te luga më e ftohtë. Si rezultat, temperatura e lugës rritet.
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="level-label">Ushtrimi 4 – Llogaritje me energjinë kinetike</span>
+    <p><strong>Pyetje:</strong> Një top me masë 2 kg lëviz me shpejtësi 4 m/s. Gjej energjinë e tij kinetike.</p>
+    <div class="solution">
+      <strong>Zgjidhja:</strong><br>
+      Të dhënat:<br>
+      m = 2 kg<br>
+      v = 4 m/s<br><br>
+      Formula:<br>
+      E<sub>k</sub> = (m · v²) / 2<br><br>
+      Zëvendësojmë:<br>
+      E<sub>k</sub> = (2 · 4²) / 2<br>
+      E<sub>k</sub> = (2 · 16) / 2<br>
+      <strong>E<sub>k</sub> = 16 J</strong>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="level-label">Ushtrimi 5 – Krahasim</span>
+    <p><strong>Pyetje:</strong> Dy trupa kanë të njëjtën masë. Trupi A lëviz me shpejtësi 2 m/s, ndërsa trupi B me shpejtësi 4 m/s. Sa herë më e madhe është energjia kinetike e trupit B?</p>
+    <div class="solution">
+      <strong>Zgjidhja:</strong><br>
+      Shpejtësia e trupit B është dy herë më e madhe.<br>
+      Energjia kinetike varet nga katrori i shpejtësisë.<br>
+      2² = 4 dhe 4² = 16.<br>
+      16 : 4 = 4.<br>
+      <strong>Trupi B ka energji kinetike katër herë më të madhe.</strong>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="level-label">Ushtrimi 6 – Situatë nga jeta</span>
+    <p><strong>Pyetje:</strong> Një familje përdor sobën me gaz për gatim. Përshkruaj shndërrimin e energjisë që ndodh gjatë përdorimit të saj.</p>
+    <div class="solution">
+      <strong>Zgjidhja:</strong>
+      Energjia kimike e gazit gjatë djegies shndërrohet kryesisht në energji termike dhe energji drite. Energjia termike ngroh enën dhe ushqimin.
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Ushtrime të pazgjidhura – Niveli bazë</h2>
+  <p>Plotëso ushtrimet pa parë zgjidhjet. Në këtë nivel përqendrohu te njohja e koncepteve dhe zbatimet e drejtpërdrejta.</p>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">1.</span> Çfarë kuptojmë me energji? Përmend tri përdorime të saj në jetën e përditshme.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">2.</span> Përmend tri burime kimike të energjisë.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">3.</span> Çfarë ndodh me energjinë kimike të gazit gjatë djegies?</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">4.</span> Çfarë quajmë energji termike?</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">5.</span> Në cilin drejtim kalon energjia termike kur një trup i ngrohtë prek një trup më të ftohtë?</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">6.</span> Cili prej trupave ka energji kinetike: një makinë e parkuar apo një makinë që lëviz? Shpjego përgjigjen.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">7.</span> Plotëso fjalinë: Energjia kinetike është energjia që zotëron një trup për shkak të __________ së tij.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">8.</span> Shkruaj formulën e energjisë kinetike dhe përcakto njësitë matëse të madhësive që përmban.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">9.</span> Një top me masë 1 kg lëviz me shpejtësi 2 m/s. Llogarit energjinë e tij kinetike.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label">Niveli bazë</span>
+    <p><span class="exercise-number">10.</span> Përmend dy rregulla sigurie që duhen respektuar gjatë përdorimit të pajisjeve me gaz në banesë.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Ushtrime të pazgjidhura – Niveli mesatar</h2>
+  <p>Në këtë nivel duhet të shpjegosh dukuri, të krahasosh situata dhe të kryesh llogaritje.</p>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">11.</span> Një familje përdor dru për ngrohje. Shpjego çfarë shndërrimi energjie ndodh gjatë djegies së drurit dhe si ndikon kjo në temperaturën e dhomës.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">12.</span> Një lugë metalike dhe një lugë plastike vendosen në dy enë me ujë të ngrohtë. Çfarë ndryshimi mund të vërehet pas një kohe? Shpjegoje.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">13.</span> Një trup me masë 3 kg lëviz me shpejtësi 2 m/s. Llogarit energjinë e tij kinetike.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">14.</span> Një biçikletë dhe një automobil lëvizin me të njëjtën shpejtësi. Automobili ka masë më të madhe. Cili prej tyre ka energji kinetike më të madhe? Shpjego pse.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">15.</span> Një top me masë 2 kg lëviz me shpejtësi 5 m/s. Sa është energjia e tij kinetike?</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">16.</span> Një trup ka energji kinetike 36 J dhe masë 2 kg. Duke përdorur formulën, gjej shpejtësinë e tij.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">17.</span> Një gotë me ujë në temperaturë 20°C vendoset në një dhomë më të ngrohtë me temperaturë 28°C. Në cilin drejtim do të kalojë energjia termike? Çfarë pritet të ndodhë me temperaturën e ujit?</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">18.</span> Dy trupa kanë të njëjtën masë. I pari lëviz me shpejtësi 3 m/s, ndërsa i dyti me shpejtësi 6 m/s. Sa herë më e madhe është energjia kinetike e trupit të dytë?</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">19.</span> Shpjego pse një bateri mund të përdoret për të ndezur një llambë elektrike. Përshkruaj shndërrimin e energjisë.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label medium">Niveli mesatar</span>
+    <p><span class="exercise-number">20.</span> Një top me masë 4 kg lëviz me shpejtësi 3 m/s. Llogarit energjinë kinetike.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Ushtrime të pazgjidhura – Niveli i avancuar</h2>
+  <p>Këto ushtrime kërkojnë arsyetim, analizë dhe lidhjen e disa koncepteve së bashku.</p>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">21.</span> Një familje përdor gaz për gatim dhe një ngrohës elektrik për ngrohjen e dhomës. Krahaso dy mënyrat e përdorimit të energjisë dhe përshkruaj shndërrimet që ndodhin në secilin rast.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">22.</span> Një trup me masë 2 kg lëviz me shpejtësi 4 m/s. Një trup tjetër ka masë 4 kg dhe lëviz me shpejtësi 2 m/s. Llogarit energjinë kinetike të secilit dhe krahasoji.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">23.</span> Një automobil lëviz me shpejtësi 10 m/s. Më pas shpejtësia e tij dyfishohet. Sa herë ndryshon energjia kinetike, nëse masa mbetet e njëjtë? Shpjego arsyetimin.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">24.</span> Një trup ka energji kinetike 100 J dhe shpejtësi 10 m/s. Gjej masën e tij.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">25.</span> Në dy enë vendosen sasi të njëjta uji. Ena A ka ujë me temperaturë 70°C, ndërsa ena B ka ujë me temperaturë 25°C. Nëse vendosim një lugë metalike fillimisht në enën A dhe pastaj në enën B, përshkruaj drejtimin e shkëmbimit të energjisë termike në secilin rast.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">26.</span> Një top me masë 0,5 kg lëviz me shpejtësi 8 m/s. Një top tjetër me masë 2 kg lëviz me shpejtësi 4 m/s. Llogarit energjinë kinetike të secilit. Çfarë përfundimi nxjerr?</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">27.</span> Një nxënës thotë: “Nëse shpejtësia e një trupi dyfishohet, edhe energjia e tij kinetike dyfishohet.” A është i saktë pohimi? Argumentoje me një shembull numerik.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">28.</span> Një trup me masë 5 kg ka energji kinetike 40 J. Llogarit shpejtësinë e tij.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">29.</span> Shpjego lidhjen midis përdorimit të lëndëve djegëse, çlirimit të energjisë termike dhe ngrohjes së një banese. Përmend edhe një mënyrë për të zvogëluar humbjet e energjisë termike.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level-label high">Niveli i avancuar</span>
+    <p><span class="exercise-number">30.</span> Një top me masë 2 kg lëviz me shpejtësi 3 m/s. Më pas shpejtësia e tij bëhet 6 m/s. Llogarit energjinë kinetike në të dy rastet dhe përcakto sa është rritur ajo.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Sfida problemore – Fizika në jetën reale</h2>
+
+  <div class="example">
+    <h3>Sfida 1 – Ngrohja e banesës</h3>
+    <p>Një familje dëshiron të mbajë ngrohtë banesën gjatë dimrit. Ajo përdor një pajisje ngrohëse dhe mban dritaret të mbyllura.</p>
+    <ol>
+      <li>Çfarë forme energjie përdoret për ngrohjen?</li>
+      <li>Si kalon energjia termike nga pajisja te ajri i dhomës?</li>
+      <li>Pse izolimi i mureve dhe dritareve ndihmon në ruajtjen e ngrohtësisë?</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <h3>Sfida 2 – Dy çiklistë</h3>
+    <p>Dy çiklistë kanë masa të ndryshme dhe lëvizin me shpejtësi të ndryshme.</p>
+    <ol>
+      <li>A mjafton vetëm shpejtësia për të përcaktuar se cili ka energji kinetike më të madhe?</li>
+      <li>Cilat dy madhësi duhet të krahasojmë?</li>
+      <li>Si mund ta përdorim formulën për ta përcaktuar?</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <h3>Sfida 3 – Burimet e energjisë</h3>
+    <p>Një llambë ndizet me bateri, ndërsa një sobë funksionon me gaz.</p>
+    <ol>
+      <li>Cili është burimi fillestar i energjisë në secilin rast?</li>
+      <li>Çfarë shndërrimesh energjie ndodhin?</li>
+      <li>Cilat janë rregullat kryesore të sigurisë për përdorimin e gazit?</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card">
+  <h2>9. Test për kontrollin e njohurive</h2>
+  <p>Zgjidh alternativën e saktë. Në fund shtyp butonin për të kontrolluar rezultatin.</p>
+
+  <form id="quiz">
+
+    <div class="exercise">
+      <p>1. Cili prej tyre është burim i energjisë kimike?</p>
+      <label class="quiz-option"><input type="radio" name="q1" value="a"> Bateria</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="b"> Pasqyra</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="c"> Xhami</label>
+    </div>
+
+    <div class="exercise">
+      <p>2. Gjatë djegies së drurit, energjia kimike shndërrohet kryesisht në:</p>
+      <label class="quiz-option"><input type="radio" name="q2" value="a"> Energji termike dhe drite</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="b"> Energji zanore</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="c"> Energji magnetike</label>
+    </div>
+
+    <div class="exercise">
+      <p>3. Energjia termike kalon natyrshëm:</p>
+      <label class="quiz-option"><input type="radio" name="q3" value="a"> Nga trupi më i ftohtë te më i ngrohti</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="b"> Nga trupi më i ngrohtë te më i ftohti</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="c"> Vetëm nga trupat e ngurtë</label>
+    </div>
+
+    <div class="exercise">
+      <p>4. Cila është formula e energjisë kinetike?</p>
+      <label class="quiz-option"><input type="radio" name="q4" value="a"> Eₖ = m · v</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="b"> Eₖ = (m · v²) / 2</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="c"> Eₖ = m + v</label>
+    </div>
+
+    <div class="exercise">
+      <p>5. Një trup me masë 2 kg lëviz me shpejtësi 3 m/s. Energjia e tij kinetike është:</p>
+      <label class="quiz-option"><input type="radio" name="q5" value="a"> 6 J</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="b"> 9 J</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="c"> 18 J</label>
+    </div>
+
+    <div class="exercise">
+      <p>6. Nëse shpejtësia e një trupi dyfishohet dhe masa nuk ndryshon, energjia kinetike:</p>
+      <label class="quiz-option"><input type="radio" name="q6" value="a"> Dyfishohet</label>
+      <label class="quiz-option"><input type="radio" name="q6" value="b"> Katërfishohet</label>
+      <label class="quiz-option"><input type="radio" name="q6" value="c"> Përgjysmohet</label>
+    </div>
+
+    <div class="exercise">
+      <p>7. Cili prej veprimeve ndihmon në kursimin e energjisë termike në banesë?</p>
+      <label class="quiz-option"><input type="radio" name="q7" value="a"> Mbajtja hapur e dritareve gjatë ngrohjes</label>
+      <label class="quiz-option"><input type="radio" name="q7" value="b"> Izolimi i mirë i banesës</label>
+      <label class="quiz-option"><input type="radio" name="q7" value="c"> Lënia hapur e derës së jashtme</label>
+    </div>
+
+    <div class="exercise">
+      <p>8. Një trup që qëndron në qetësi ka energji kinetike:</p>
+      <label class="quiz-option"><input type="radio" name="q8" value="a"> Zero</label>
+      <label class="quiz-option"><input type="radio" name="q8" value="b"> Gjithmonë 10 J</label>
+      <label class="quiz-option"><input type="radio" name="q8" value="c"> Gjithmonë 100 J</label>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Rifillo testin</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>10. Vetëvlerësimi</h2>
+  <p>Vlerëso sa mirë i ke kuptuar temat e përsëritura.</p>
+  <div class="self-check">
+    <label><input type="checkbox"> Mund të shpjegoj çfarë është energjia dhe si përdoret.</label>
+    <label><input type="checkbox"> Dalloj burimet kimike të energjisë.</label>
+    <label><input type="checkbox"> Shpjegoj çfarë ndodh gjatë djegies së lëndëve djegëse.</label>
+    <label><input type="checkbox"> Kuptoj si ndodh shkëmbimi i energjisë termike.</label>
+    <label><input type="checkbox"> Përdor formulën e energjisë kinetike.</label>
+    <label><input type="checkbox"> Mund të zgjidh ushtrime me disa hapa.</label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>11. Përfundim</h2>
+  <div class="question">
+    Energjia është pjesë e çdo procesi që ndodh rreth nesh. Duke kuptuar burimet, shndërrimet dhe mënyrat e transferimit të saj, mund të shpjegojmë shumë dukuri të jetës së përditshme.
+    <br><br>
+    <strong>Vazhdo të ushtrohesh:</strong> Mos u mjafto vetëm me përgjigjen përfundimtare. Përpiqu të shpjegosh pse është e saktë zgjidhja që ke bërë.
+  </div>
+</section>
+
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <small>Krijuar dhe zhvilluar nga Aurel Hada.</small>
+</footer>
+
+<script>
+function checkQuiz(){
+  const correct={
+    q1:"a",
+    q2:"a",
+    q3:"b",
+    q4:"b",
+    q5:"b",
+    q6:"b",
+    q7:"b",
+    q8:"a"
+  };
+
+  let score=0;
+  let answered=0;
+
+  for(const q in correct){
+    const selected=document.querySelector(
+      'input[name="'+q+'"]:checked'
+    );
+
+    if(selected){
+      answered++;
+      if(selected.value===correct[q]) score++;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(answered<8){
+    result.textContent="Plotëso të gjitha pyetjet për të parë rezultatin.";
+    result.style.background="#fff5e5";
+    result.style.color="#a96508";
+    return;
+  }
+
+  let message="";
+
+  if(score===8){
+    message="Shkëlqyeshëm! I ke përvetësuar shumë mirë konceptet.";
+  }else if(score>=6){
+    message="Shumë mirë! Rishiko pyetjet ku ke gabuar.";
+  }else if(score>=4){
+    message="Rezultat i kënaqshëm. Përsërit edhe një herë konceptet.";
+  }else{
+    message="Duhet të punosh më shumë me temat dhe ushtrimet.";
+  }
+
+  result.textContent="Rezultati: "+score+" / 8. "+message;
+  result.style.background="#eaf8f4";
+  result.style.color="#176b56";
+}
+
+function resetQuiz(){
+  const result=document.getElementById("quizResult");
+  result.textContent="";
+  result.style.background="transparent";
+}
+</script>
+
+</body>
+</html>
