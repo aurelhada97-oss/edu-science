@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ylberi në laborator | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari praktike për formimin e ylberit, shpërndarjen e dritës së bardhë dhe eksperimentet optike për Fizikën 8.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#24364b;
+  --muted:#65758a;
+  --white:#fff;
+  --shadow:0 12px 32px rgba(16,43,80,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f4f8fd;
+  line-height:1.65;
+}
+header{
+  background:rgba(255,255,255,.97);
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 3px 18px rgba(16,43,80,.08);
+}
+.nav{
+  max-width:1150px;
+  margin:auto;
+  padding:13px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.brand{
+  font-size:20px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:.4px;
+}
+.brand span{color:var(--blue)}
+.nav small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:normal;
+  letter-spacing:0;
+}
+.back{
+  text-decoration:none;
+  background:#eaf3ff;
+  color:var(--blue);
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero{
+  color:white;
+  padding:65px 20px 75px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(69,214,197,.3),transparent 24%),
+    radial-gradient(circle at 15% 90%,rgba(22,119,210,.45),transparent 30%),
+    linear-gradient(125deg,#102b50,#145b9e 65%,#1677d2);
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:35px;
+}
+.eyebrow{
+  color:#8df3e4;
+  font-weight:bold;
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.12;
+  margin:13px 0;
+}
+.hero p{color:#e0efff;max-width:650px}
+.hero-art{
+  min-height:230px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.rainbow{
+  width:260px;
+  height:160px;
+  position:relative;
+  overflow:hidden;
+}
+.arc{
+  position:absolute;
+  left:10px;
+  bottom:-115px;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  border:13px solid transparent;
+  border-top-color:#ff5555;
+  transform:rotate(180deg);
+  animation:appear 2s ease both;
+}
+.arc:nth-child(2){inset:auto;left:23px;bottom:-102px;width:214px;height:214px;border-top-color:#ff9d36}
+.arc:nth-child(3){left:36px;bottom:-89px;width:188px;height:188px;border-top-color:#ffe34d}
+.arc:nth-child(4){left:49px;bottom:-76px;width:162px;height:162px;border-top-color:#42d17a}
+.arc:nth-child(5){left:62px;bottom:-63px;width:136px;height:136px;border-top-color:#36a5ff}
+.arc:nth-child(6){left:75px;bottom:-50px;width:110px;height:110px;border-top-color:#7359e8}
+@keyframes appear{from{opacity:0;transform:rotate(180deg) scale(.7)}to{opacity:1;transform:rotate(180deg) scale(1)}}
+.container{max-width:1100px;margin:auto;padding:30px 18px 65px}
+.card{
+  background:white;
+  border-radius:20px;
+  padding:24px;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+  border:1px solid #e8eff8;
+}
+h2{color:var(--navy);font-size:25px;margin:0 0 15px}
+h3{color:var(--navy);margin:0 0 9px}
+p{margin:9px 0}
+.lead{font-size:17px;color:#41566e}
+.tag{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  background:#eaf8f6;
+  color:#087e75;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.outcome{
+  background:#f4f8ff;
+  padding:17px;
+  border-radius:15px;
+  border-top:4px solid var(--blue);
+}
+.outcome:nth-child(2){border-color:#45bda9}
+.outcome:nth-child(3){border-color:#f0a43b}
+.level{font-size:11px;color:var(--muted);font-weight:bold;text-transform:uppercase}
+.outcome p{font-size:14px}
+.question{
+  background:linear-gradient(120deg,#eaf5ff,#eafaf7);
+  border-left:5px solid var(--cyan);
+  padding:18px;
+  border-radius:13px;
+  font-size:17px;
+  font-weight:bold;
+}
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.info{
+  background:#f4f8fd;
+  border-radius:15px;
+  padding:18px;
+}
+.info strong{color:var(--blue)}
+.steps{counter-reset:step}
+.step{
+  position:relative;
+  padding:12px 14px 12px 52px;
+  margin:10px 0;
+  background:#f4f8fd;
+  border-radius:12px;
+}
+.step:before{
+  counter-increment:step;
+  content:counter(step);
+  position:absolute;
+  left:13px;
+  top:12px;
+  width:27px;height:27px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  color:white;background:var(--blue);
+  font-weight:bold;
+}
+canvas{
+  display:block;
+  width:100%;
+  max-width:780px;
+  margin:12px auto;
+  border-radius:15px;
+  background:#071b36;
+}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  margin:12px 0;
+}
+button{
+  border:0;
+  border-radius:11px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary{background:#eaf3ff;color:var(--blue)}
+input[type=range]{accent-color:var(--blue);width:min(260px,65vw)}
+.note{
+  background:#fff7e8;
+  border-left:4px solid #f0ae42;
+  padding:13px 16px;
+  border-radius:10px;
+  margin:14px 0;
+}
+.good{
+  background:#eaf8f4;
+  border-left:4px solid #38b99a;
+  padding:13px 16px;
+  border-radius:10px;
+}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px;border-bottom:1px solid #e6edf5;text-align:left}
+th{background:#edf5ff;color:var(--navy)}
+.exercise{
+  padding:14px 0;
+  border-bottom:1px solid #e8eef5;
+}
+.exercise:last-child{border:0}
+details{
+  margin-top:8px;
+  background:#f4f8fd;
+  border-radius:10px;
+  padding:10px 13px;
+}
+summary{cursor:pointer;color:var(--blue);font-weight:bold}
+.quiz-question{
+  padding:15px 0;
+  border-bottom:1px solid #e7edf5;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#result{
+  margin-top:15px;
+  font-weight:bold;
+  padding:14px;
+  border-radius:12px;
+  display:none;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:var(--navy);
+  color:#dceaff;
+  font-size:13px;
+}
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-art{min-height:150px}
+  .outcomes,.two{grid-template-columns:1fr}
+  .card{padding:19px}
+  .nav{padding:11px 13px}
+  .brand{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">⚛ EDU <span>SCIENCE</span>
+      <small>Shkenca përmes dijes dhe teknologjisë</small>
+    </div>
+    <a class="back" href="klasa-8.html">← Fizika 8</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Fizikë • Klasa 8 • Veprimtari praktike</div>
+      <h1>Ylberi në laborator</h1>
+      <p>Zbulo si drita e bardhë ndahet në ngjyra dhe si krijohet ylberi në natyrë.</p>
+    </div>
+    <div class="hero-art">
+      <div class="rainbow">
+        <div class="arc"></div><div class="arc"></div>
+        <div class="arc"></div><div class="arc"></div>
+        <div class="arc"></div><div class="arc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <span class="tag">Nisim nga një pyetje</span>
+  <h2>Situata e të nxënit</h2>
+  <div class="question">
+    Pse pas shiut, kur ndriçon Dielli, mund të shohim një hark me shumë ngjyra në qiell? A është ylberi një objekt që ndodhet diku në hapësirë?
+  </div>
+  <p class="lead">Përgjigjja lidhet me mënyrën se si drita e Diellit bashkëvepron me pikëzat e ujit në atmosferë.</p>
+</section>
+<section class="card">
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <div class="level">Niveli bazë</div>
+      <p>Identifikon ngjyrat kryesore të spektrit të dritës së bardhë.</p>
+    </div>
+    <div class="outcome">
+      <div class="level">Niveli mesatar</div>
+      <p>Shpjegon si përthyerja dhe shpërndarja e dritës krijojnë spektrin e ngjyrave.</p>
+    </div>
+    <div class="outcome">
+      <div class="level">Niveli i avancuar</div>
+      <p>Interpreton formimin e ylberit duke lidhur përthyerjen, pasqyrimin e brendshëm dhe daljen e dritës nga pikëza e ujit.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Si formohet ylberi?</h2>
+  <p>Drita e Diellit duket e bardhë, por përbëhet nga shumë ngjyra. Kur kalon nëpër një pikëz uji, ajo ndryshon drejtim dhe ngjyrat e saj shpërndahen.</p>
+  <div class="two">
+    <div class="info">
+      <h3>Çfarë ndodh brenda pikëzës?</h3>
+      <p><strong>1. Përthyerja:</strong> Drita hyn në pikëzën e ujit dhe ndryshon drejtim.</p>
+      <p><strong>2. Shpërndarja:</strong> Ngjyrat përthyhen me kënde paksa të ndryshme dhe ndahen.</p>
+      <p><strong>3. Pasqyrimi i brendshëm:</strong> Një pjesë e dritës pasqyrohet në pjesën e brendshme të pikëzës.</p>
+      <p><strong>4. Dalja:</strong> Drita përthyhet përsëri kur del nga pikëza.</p>
+    </div>
+    <div class="info">
+      <h3>Renditja e ngjyrave</h3>
+      <p>Spektri i dukshëm paraqitet zakonisht në këtë renditje:</p>
+      <div style="display:flex;height:25px;border-radius:9px;overflow:hidden;margin:15px 0">
+        <div style="background:#ed3030;flex:1"></div>
+        <div style="background:#ff8c24;flex:1"></div>
+        <div style="background:#ffe33d;flex:1"></div>
+        <div style="background:#39bd65;flex:1"></div>
+        <div style="background:#2998e8;flex:1"></div>
+        <div style="background:#3446bb;flex:1"></div>
+        <div style="background:#8d49c9;flex:1"></div>
+      </div>
+      <p><strong>E kuqe → Portokalli → E verdhë → E gjelbër → Blu → Indigo → Vjollcë.</strong></p>
+      <p>E kuqja devijohet më pak, ndërsa vjollca më shumë në një prizëm të zakonshëm qelqi.</p>
+    </div>
+  </div>
+  <div class="note">
+    <strong>Kujdes:</strong> Ylberi nuk është një objekt i vendosur në një pikë të caktuar. Ai shihet kur drita që vjen nga shumë pikëza uji arrin te syri i vëzhguesit në kënde të përshtatshme.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Laboratori interaktiv – Ndiq rrugën e dritës</h2>
+  <p>Vëzhgo një paraqitje skematike të rrugës së dritës së bardhë në një pikëz uji. Shtyp butonin për të nisur ose ndalur animacionin.</p>
+  <canvas id="rainbowCanvas" width="780" height="390"></canvas>
+  <div class="controls">
+    <button id="playBtn">Ⅱ Ndalo animacionin</button>
+    <button class="secondary" id="restartBtn">↻ Fillo nga e para</button>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:13px">Skemë ilustruese: rruga e rrezeve është e thjeshtuar dhe nuk paraqet përmasa apo kënde të sakta optike.</p>
+</section>
+<section class="card">
+  <h2>3. Eksperimenti praktik</h2>
+  <span class="tag">Ylberi me dritë të bardhë</span>
+  <div class="two">
+    <div>
+      <h3>Materialet</h3>
+      <ul>
+        <li>Një prizëm qelqi, nëse është i disponueshëm;</li>
+        <li>Një elektrik dore me dritë të bardhë;</li>
+        <li>Një fletë e bardhë letre;</li>
+        <li>Një dhomë ku mund të zvogëlohet ndriçimi.</li>
+      </ul>
+      <h3>Veprimtaria</h3>
+      <div class="steps">
+        <div class="step">Vendos fletën e bardhë në një sipërfaqe të përshtatshme.</div>
+        <div class="step">Ndriço prizmin me rrezen e elektrik-dorës.</div>
+        <div class="step">Ndrysho me kujdes pozicionin e prizmit dhe fletës.</div>
+        <div class="step">Vëzhgo nëse shfaqen ngjyrat në fletë.</div>
+        <div class="step">Shëno renditjen e ngjyrave që dallon.</div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Çfarë duhet të vëzhgosh?</h3>
+      <p>Kur drita e bardhë kalon nëpër prizëm, ajo ndahet në ngjyrat përbërëse. Kjo dukuri quhet <strong>shpërndarje e dritës</strong>.</p>
+      <p>Provo të ndryshosh këndin e prizmit. A ndryshon vendi ku shfaqet spektri?</p>
+      <div class="good">
+        <strong>Përfundimi:</strong> Drita e bardhë nuk është një ngjyrë e vetme. Ajo përmban ngjyra të ndryshme që mund të ndahen gjatë përthyerjes.
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    Eksperimentin kryeje me elektrik dore dhe prizëm, jo duke drejtuar shikimin nga Dielli. Mos shiko kurrë drejtpërdrejt Diellin përmes prizmit, dylbive apo teleskopit.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Ylberi në natyrë</h2>
+  <p>Në natyrë, pikëzat e shiut veprojnë si shumë prizma të vogla. Secila pikëz mund të përthyejë, shpërndajë dhe pasqyrojë brenda saj dritën e Diellit.</p>
+  <div class="two">
+    <div class="info">
+      <h3>Kur mund ta shohim?</h3>
+      <ul>
+        <li>Kur ka pikëza uji në ajër;</li>
+        <li>Kur drita e Diellit ndriçon pikëzat;</li>
+        <li>Kur vëzhguesi ka Diellin pas vetes dhe shiun përpara.</li>
+      </ul>
+    </div>
+    <div class="info">
+      <h3>Pse ka formë harku?</h3>
+      <p>Ngjyrat që arrijnë te syri i vëzhguesit vijnë nga pikëza të ndryshme, të vendosura në drejtime të caktuara. Për këtë arsye, ylberi shihet si hark nga pozicioni i vëzhguesit.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Shembuj të zgjidhur</h2>
+  <div class="exercise">
+    <strong>Shembulli 1.</strong> Çfarë ndodh me dritën e bardhë kur kalon nëpër një prizëm?
+    <details open>
+      <summary>Shiko zgjidhjen</summary>
+      Drita përthyhet dhe shpërndahet në ngjyrat përbërëse të spektrit të dukshëm.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Shembulli 2.</strong> Cila ngjyrë devijohet më shumë në një prizëm të zakonshëm qelqi: e kuqja apo vjollca?
+    <details>
+      <summary>Shiko zgjidhjen</summary>
+      Vjollca devijohet më shumë, ndërsa e kuqja më pak.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Shembulli 3.</strong> Pse nuk mjafton vetëm prania e shiut për të parë ylberin?
+    <details>
+      <summary>Shiko zgjidhjen</summary>
+      Duhet edhe drita e Diellit dhe një pozicion i përshtatshëm i vëzhguesit. Pa ndriçimin e duhur, pikëzat nuk mund të krijojnë ylberin e dukshëm.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Shembulli 4.</strong> Cilat janë dukuritë kryesore që ndodhin kur drita kalon nëpër një pikëz uji dhe krijon ylberin?
+    <details>
+      <summary>Shiko zgjidhjen</summary>
+      Përthyerja dhe shpërndarja gjatë hyrjes, pasqyrimi i brendshëm dhe përthyerja gjatë daljes nga pikëza.
+    </details>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ushtrime për punë të pavarur</h2>
+  <p>Zgjidhi në fletore. Pastaj hap përgjigjen për të kontrolluar arsyetimin.</p>
+  <div class="exercise">
+    <strong>1.</strong> Shkruaj shtatë ngjyrat e spektrit të dukshëm sipas renditjes.
+    <details><summary>Kontrollo përgjigjen</summary>E kuqe, portokalli, e verdhë, e gjelbër, blu, indigo dhe vjollcë.</details>
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Si quhet dukuria gjatë së cilës drita e bardhë ndahet në ngjyrat përbërëse?
+    <details><summary>Kontrollo përgjigjen</summary>Shpërndarja e dritës.</details>
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Pse një prizëm mund të krijojë një spektër ngjyrash?
+    <details><summary>Kontrollo përgjigjen</summary>Sepse ngjyrat përthyhen me kënde të ndryshme kur kalojnë nëpër prizëm.</details>
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> Cila ngjyrë devijohet më pak në një prizëm të zakonshëm qelqi?
+    <details><summary>Kontrollo përgjigjen</summary>E kuqja.</details>
+  </div>
+  <div class="exercise">
+    <strong>5.</strong> Shpjego rolin e pikëzave të ujit në formimin e ylberit.
+    <details><summary>Kontrollo përgjigjen</summary>Ato përthyejnë dhe shpërndajnë dritën, e pasqyrojnë atë brenda pikëzës dhe e përthyejnë përsëri gjatë daljes.</details>
+  </div>
+  <div class="exercise">
+    <strong>6.</strong> Pse ylberi shihet zakonisht në anën e kundërt të qiellit nga Dielli?
+    <details><summary>Kontrollo përgjigjen</summary>Sepse drita e Diellit hyn në pikëzat e ujit përpara vëzhguesit dhe kthehet drejt syrit të tij. Prandaj Dielli ndodhet pas vëzhguesit.</details>
+  </div>
+  <div class="exercise">
+    <strong>7.</strong> A mund të krijohet spektri i ngjyrave edhe në laborator, pa shi? Shpjego.
+    <details><summary>Kontrollo përgjigjen</summary>Po. Një burim drite të bardhë dhe një prizëm mund të krijojnë spektrin e ngjyrave.</details>
+  </div>
+  <div class="exercise">
+    <strong>8.</strong> Përshkruaj me radhë katër proceset që ndodhin në një pikëz uji gjatë formimit të ylberit.
+    <details><summary>Kontrollo përgjigjen</summary>Përthyerja dhe shpërndarja gjatë hyrjes, pasqyrimi i brendshëm dhe përthyerja gjatë daljes.</details>
+  </div>
+  <div class="exercise">
+    <strong>9.</strong> Një nxënës thotë se ylberi është një objekt fizik që mund të arrihet duke ecur drejt tij. A është i saktë? Argumento.
+    <details><summary>Kontrollo përgjigjen</summary>Jo. Ylberi është një dukuri optike që varet nga pozicioni i vëzhguesit, burimi i dritës dhe pikëzat e ujit.</details>
+  </div>
+  <div class="exercise">
+    <strong>10.</strong> Pse nuk duhet të shikojmë drejtpërdrejt Diellin për të vëzhguar një ylber?
+    <details><summary>Kontrollo përgjigjen</summary>Shikimi drejtpërdrejt në Diell mund të dëmtojë sytë. Ylberi vëzhgohet me Diellin pas shpinës.</details>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Sfida e të menduarit</h2>
+  <div class="question">
+    Në një ditë me shi, një nxënës qëndron me Diellin përballë dhe shiun pas shpine. A është ky pozicion i përshtatshëm për të parë ylberin? Pse?
+  </div>
+  <details>
+    <summary>Shiko një përgjigje të mundshme</summary>
+    Jo. Për të parë ylberin, Dielli duhet të jetë pas vëzhguesit, ndërsa pikëzat e ujit përpara tij. Në këtë rast, pozicionet janë të kundërta.
+  </details>
+</section>
+<section class="card" id="quiz">
+  <h2>8. Testo njohuritë</h2>
+  <p>Zgjidh vetëm një përgjigje për çdo pyetje dhe në fund shtyp “Vlerëso përgjigjet”.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Çfarë është shpërndarja e dritës?</strong>
+      <label><input type="radio" name="q1" value="a"> Ndarja e dritës së bardhë në ngjyrat përbërëse</label>
+      <label><input type="radio" name="q1" value="b"> Zhdukja e dritës</label>
+      <label><input type="radio" name="q1" value="c"> Kthimi i dritës nga pasqyra</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Cila ngjyrë devijohet më shumë në një prizëm të zakonshëm qelqi?</strong>
+      <label><input type="radio" name="q2" value="a"> E kuqja</label>
+      <label><input type="radio" name="q2" value="b"> E verdha</label>
+      <label><input type="radio" name="q2" value="c"> Vjollca</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Cili është burimi kryesor i dritës që krijon ylberin natyror?</strong>
+      <label><input type="radio" name="q3" value="a"> Hëna</label>
+      <label><input type="radio" name="q3" value="b"> Dielli</label>
+      <label><input type="radio" name="q3" value="c"> Yjet</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Çfarë ndodh me dritën kur hyn në pikëzën e ujit?</strong>
+      <label><input type="radio" name="q4" value="a"> Përthyhet dhe shpërndahet</label>
+      <label><input type="radio" name="q4" value="b"> Shndërrohet në zë</label>
+      <label><input type="radio" name="q4" value="c"> Zhduket</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Ku duhet të jetë Dielli në raport me vëzhguesin për të parë ylberin?</strong>
+      <label><input type="radio" name="q5" value="a"> Përpara tij</label>
+      <label><input type="radio" name="q5" value="b"> Pas tij</label>
+      <label><input type="radio" name="q5" value="c"> Pikërisht mbi kokën e tij</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Cila dukuri ndodh brenda pikëzës së ujit pas përthyerjes fillestare?</strong>
+      <label><input type="radio" name="q6" value="a"> Pasqyrimi i brendshëm</label>
+      <label><input type="radio" name="q6" value="b"> Prodhimi i energjisë elektrike</label>
+      <label><input type="radio" name="q6" value="c"> Shndërrimi në tingull</label>
+    </div>
+    <div class="controls">
+      <button type="button" id="gradeBtn">✓ Vlerëso përgjigjet</button>
+      <button type="reset" class="secondary" id="resetQuiz">↻ Provo përsëri</button>
+    </div>
+  </form>
+  <div id="result"></div>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje</h2>
+  <ul>
+    <li>Drita e bardhë përmban ngjyra të ndryshme.</li>
+    <li>Prizmi mund ta ndajë dritën e bardhë në spektrin e dukshëm.</li>
+    <li>Ngjyrat përthyhen me kënde të ndryshme.</li>
+    <li>Ylberi formohet nga bashkëveprimi i dritës së Diellit me pikëzat e ujit.</li>
+    <li>Gjatë formimit të ylberit ndodhin përthyerja, shpërndarja, pasqyrimi i brendshëm dhe përthyerja gjatë daljes.</li>
+  </ul>
+  <div class="good">
+    <strong>Detyrë shtëpie:</strong> Vizato një skemë që tregon formimin e ylberit në një pikëz uji. Shëno me shigjeta hyrjen e dritës, pasqyrimin e brendshëm dhe daljen e saj.
+  </div>
+</section>
+</main>
+<footer>
+  EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+(() => {
+  const canvas = document.getElementById("rainbowCanvas");
+  const ctx = canvas.getContext("2d");
+  const playBtn = document.getElementById("playBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  let running = true;
+  let progress = 0;
+  let lastTime = 0;
+  let animationId;
+  const colors = [
+    "#ff4141","#ff9636","#ffe34d",
+    "#42d17a","#36a5ff","#465ee8","#a66be8"
+  ];
+  function drawArrow(x1,y1,x2,y2,color,width=3){
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-10*Math.cos(a-.45),y2-10*Math.sin(a-.45));
+    ctx.lineTo(x2-10*Math.cos(a+.45),y2-10*Math.sin(a+.45));
+    ctx.closePath();
+    ctx.fill();
+  }
+  function draw(){
+    const w=canvas.width,h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    const bg=ctx.createLinearGradient(0,0,0,h);
+    bg.addColorStop(0,"#0b2444");
+    bg.addColorStop(1,"#07152b");
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,w,h);
+    // Pikëza e ujit
+    const cx=390,cy=195,r=108;
+    const glow=ctx.createRadialGradient(cx-25,cy-30,5,cx,cy,r);
+    glow.addColorStop(0,"rgba(190,235,255,.28)");
+    glow.addColorStop(1,"rgba(60,150,220,.10)");
+    ctx.fillStyle=glow;
+    ctx.beginPath();
+    ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fill();
+    ctx.strokeStyle="rgba(160,220,255,.8)";
+    ctx.lineWidth=3;
+    ctx.stroke();
+    // Rrezja hyrëse
+    drawArrow(35,110,cx-r*.72,cy-r*.70,"#fff5bd",4);
+    ctx.fillStyle="#fff";
+    ctx.font="bold 17px Arial";
+    ctx.fillText("Drita e bardhë",35,83);
+    // Rrugë skematike brenda pikëzës
+    const p1={x:cx-r*.72,y:cy-r*.70};
+    const p2={x:cx+r*.82,y:cy-r*.56};
+    const p3={x:cx+r*.52,y:cy+r*.85};
+    ctx.save();
+    ctx.setLineDash([7,5]);
+    ctx.strokeStyle="rgba(255,255,255,.5)";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(p1.x,p1.y);
+    ctx.lineTo(p2.x,p2.y);
+    ctx.lineTo(p3.x,p3.y);
+    ctx.stroke();
+    ctx.restore();
+    // Rrezet e shpërndara në dalje
+    const startX=p3.x,startY=p3.y;
+    colors.forEach((color,i)=>{
+      const endX=680+i*8;
+      const endY=90+i*31;
+      const x=startX+(endX-startX)*progress;
+      const y=startY+(endY-startY)*progress;
+      ctx.strokeStyle=color;
+      ctx.lineWidth=3.5;
+      ctx.beginPath();
+      ctx.moveTo(startX,startY);
+      ctx.lineTo(x,y);
+      ctx.stroke();
+      if(progress>.85){
+        ctx.beginPath();
+        ctx.arc(endX,endY,3.5,0,Math.PI*2);
+        ctx.fillStyle=color;
+        ctx.fill();
+      }
+    });
+    // Shënimet
+    ctx.fillStyle="#dcecff";
+    ctx.font="bold 15px Arial";
+    ctx.fillText("Pikëza e ujit",cx-52,cy+8);
+    ctx.font="13px Arial";
+    ctx.fillStyle="#b9d6f4";
+    ctx.fillText("Përthyerja dhe",cx-250,315);
+    ctx.fillText("shpërndarja",cx-250,334);
+    ctx.fillText("Pasqyrimi i",cx+105,310);
+    ctx.fillText("brendshëm",cx+105,329);
+    ctx.fillText("Spektri i ngjyrave",590,55);
+  }
+  function animate(time){
+    if(!running)return;
+    if(!lastTime)lastTime=time;
+    const delta=Math.min(time-lastTime,50);
+    lastTime=time;
+    progress+=delta/4500;
+    if(progress>1)progress=0;
+    draw();
+    animationId=requestAnimationFrame(animate);
+  }
+  function start(){
+    cancelAnimationFrame(animationId);
+    running=true;
+    lastTime=0;
+    playBtn.textContent="Ⅱ Ndalo animacionin";
+    animationId=requestAnimationFrame(animate);
+  }
+  playBtn.addEventListener("click",()=>{
+    running=!running;
+    if(running){
+      start();
+    }else{
+      cancelAnimationFrame(animationId);
+      playBtn.textContent="▶ Vazhdo animacionin";
+    }
+  });
+  restartBtn.addEventListener("click",()=>{
+    progress=0;
+    start();
+  });
+  draw();
+  animationId=requestAnimationFrame(animate);
+  // Testi
+  const answers={q1:"a",q2:"c",q3:"b",q4:"a",q5:"b",q6:"a"};
+  const gradeBtn=document.getElementById("gradeBtn");
+  const result=document.getElementById("result");
+  gradeBtn.addEventListener("click",()=>{
+    let score=0;
+    let answered=0;
+    Object.keys(answers).forEach(q=>{
+      const selected=document.querySelector('input[name="'+q+'"]:checked');
+      if(selected){
+        answered++;
+        if(selected.value===answers[q])score++;
+      }
+    });
+    result.style.display="block";
+    result.style.background=score>=5?"#eaf8f1":"#fff4e5";
+    result.style.color="#18334e";
+    result.innerHTML=
+      "Rezultati: "+score+" / 6 pikë.<br>"+
+      "Pyetje të plotësuara: "+answered+" nga 6.<br>"+
+      (score===6?"Shkëlqyeshëm! I ke kuptuar konceptet kryesore.":
+       score>=4?"Punë e mirë! Rishiko pyetjet ku gabove.":
+       "Rilexo shpjegimin dhe provo përsëri.");
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  document.getElementById("resetQuiz").addEventListener("click",()=>{
+    result.style.display="none";
+  });
+})();
+</script>
+</body>
+</html>
