@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Përthyerja e Dritës | EDU SCIENCE</title>
+<meta name="description" content="Mëso pasqyrimin dhe përthyerjen e dritës përmes laboratorëve virtualë interaktivë.">
+<style>
+:root{--navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;--ink:#20334d;--muted:#63758d;--orange:#f0a43a;--green:#16865b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c8ddf3;border-left:2px solid var(--cyan);padding-left:10px}
+.back{color:white;text-decoration:none;border:1px solid #ffffff55;padding:8px 14px;border-radius:25px;font-size:13px}
+.hero{background:radial-gradient(circle at 85% 20%,#2586d7,transparent 28%),linear-gradient(120deg,#102b50,#145b9e);color:white;padding:48px 7%}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold;letter-spacing:1.5px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0}
+.hero p{max-width:720px;color:#e1efff;font-size:17px}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.tags span{background:#ffffff19;border:1px solid #ffffff35;border-radius:12px;padding:8px 12px}
+.container{max-width:1100px;margin:auto;padding:28px 5% 60px}
+.card{background:#fff;border:1px solid #e3ebf5;border-radius:19px;padding:23px;margin:20px 0;box-shadow:0 10px 28px #102b5010}
+h2{color:var(--navy);font-size:23px;margin:0 0 13px}
+h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f1f7fd;border-top:4px solid var(--blue);padding:15px;border-radius:13px}
+.outcome small{font-weight:bold;color:var(--blue)}
+.outcome p{font-size:14px;margin-bottom:0}
+.callout{background:#eaf8f6;border-left:5px solid var(--cyan);padding:15px;border-radius:12px}
+.warning{background:#fff6e8;border-left:5px solid var(--orange);padding:14px;border-radius:12px;margin-top:12px}
+.lab{background:linear-gradient(140deg,#102b50,#174e82);color:white;padding:20px;border-radius:17px;margin-top:15px}
+.lab p{color:#d6e8fb}
+canvas{width:100%;height:auto;background:#f8fbff;border-radius:12px;display:block}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls label{font-size:14px}
+input[type=range]{accent-color:var(--cyan);flex:1;min-width:130px}
+select{padding:9px;border-radius:9px;border:1px solid #bdd1e5}
+button{border:0;border-radius:25px;padding:11px 17px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.alt{background:#e7f1fc;color:#174c7e}
+.readout{background:#ffffff18;border:1px solid #ffffff35;border-radius:11px;padding:11px;color:#e6f5ff;font-size:14px}
+.readout strong{color:var(--cyan)}
+.steps{counter-reset:s;display:grid;gap:11px}
+.step{background:#f3f8fd;padding:14px 15px 14px 55px;border-radius:13px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;background:var(--blue);color:white;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.question{background:#f3f8fd;padding:14px;border-radius:12px;margin:12px 0}
+.question p{font-weight:bold;margin:0 0 8px}
+.question label{display:block;padding:5px}
+.result{font-weight:bold;margin-top:12px}
+footer{text-align:center;background:var(--navy);color:#c7d8eb;padding:23px;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:18px}.hero{padding:40px 6%}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="logo">EDU <span>SCIENCE</span></div><div class="tagline">Shkenca përmes dijes dhe teknologjisë</div></div>
+<a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+</header>
+<section class="hero">
+<div class="hero-inner">
+<div class="eyebrow">FIZIKË • KLASA 8 • OPTIKË</div>
+<h1>Përthyerja e dritës</h1>
+<p>Pse një laps duket sikur thyhet në ujë? Pse një objekt duket në një pozicion tjetër kur e shohim përmes ujit? Eksploro rrugën e dritës dhe zbulo çfarë ndodh kur ajo kalon nga një mjedis në tjetrin.</p>
+<div class="tags"><span>💡 Rrezet e dritës</span><span>🪞 Pasqyrimi</span><span>💧 Përthyerja</span><span>🎮 Laborator virtual</span></div>
+</div>
+</section>
+<main class="container">
+<section class="card callout">
+<h2>🔎 Situata e të nxënit</h2>
+<p>Vendos një laps në një gotë transparente me ujë dhe shikoje nga anash. Pjesa e lapsit që ndodhet në ujë duket sikur është zhvendosur ose përthyer. A është lapsi vërtet i përkulur? Jo! Drita ndryshon drejtim kur kalon nga uji në ajër.</p>
+<strong>Pyetja udhëheqëse:</strong> Pse ndryshon drejtimi i dritës kur kalon nga një mjedis transparent në një tjetër?
+</section>
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="outcome"><small>NIVELI BAZË</small><p>Përkufizon përthyerjen e dritës dhe identifikon rrezen rënëse e rrezen e përthyer.</p></div>
+<div class="outcome"><small>NIVELI MESATAR</small><p>Përshkruan ndryshimin e drejtimit të dritës kur kalon nga ajri në ujë dhe anasjelltas.</p></div>
+<div class="outcome"><small>NIVELI I AVANCUAR</small><p>Shpjegon dukuri të përditshme që lidhen me përthyerjen duke u mbështetur në rrugën e rrezeve të dritës.</p></div>
+</div>
+</section>
+<section class="card">
+<h2>📘 Rikujtim: Pasqyrimi i dritës</h2>
+<p>Para se të studiojmë përthyerjen, rikujtojmë se kur drita bie mbi një sipërfaqe dhe kthehet në të njëjtin mjedis, kemi pasqyrim.</p>
+<div class="callout">
+<strong>Ligji i pasqyrimit:</strong> Këndi i rënies është i barabartë me këndin e pasqyrimit. Të dy këndet maten ndaj pingules me sipërfaqen, jo ndaj vetë sipërfaqes.
+</div>
+<p>Kur rrezja bie pingul mbi pasqyrë, ajo kthehet në të njëjtën vijë, por në drejtim të kundërt. Kur bie pjerrtas, ajo pasqyrohet në një drejtim tjetër.</p>
+</section>
+<section class="card">
+<h2>🎮 Laboratori 1 – Ndrysho këndin e rënies</h2>
+<p>Lëviz rrëshqitësin dhe shiko se si ndryshon drejtimi i rrezes së pasqyruar. Vija e ndërprerë është pingulja me pasqyrën.</p>
+<div class="lab">
+<h3>Pasqyrimi në një sipërfaqe të rrafshët</h3>
+<canvas id="reflectionCanvas" width="700" height="360"></canvas>
+<div class="controls">
+<label for="incidence">Këndi i rënies:</label>
+<input id="incidence" type="range" min="0" max="80" value="35">
+<strong id="incidenceValue">35°</strong>
+</div>
+<div class="readout" id="reflectionInfo">Këndi i pasqyrimit është i barabartë me këndin e rënies.</div>
+</div>
+</section>
+<section class="card">
+<h2>🎮 Laboratori 2 – Pasqyrimi në sipërfaqe të lëmuar</h2>
+<p>Shiko disa rreze paralele që bien mbi një sipërfaqe të lëmuar. Ato pasqyrohen në drejtime paralele, sepse pingulat në pikat e rënies kanë të njëjtin drejtim.</p>
+<div class="lab">
+<h3>Pasqyrim i rregullt</h3>
+<canvas id="smoothCanvas" width="700" height="330"></canvas>
+<div class="controls">
+<label for="smoothAngle">Këndi i rënies:</label>
+<input id="smoothAngle" type="range" min="10" max="70" value="35">
+<strong id="smoothValue">35°</strong>
+</div>
+<div class="readout">Vëzhgo: rrezet hyrëse paralele mbeten paralele edhe pas pasqyrimit.</div>
+</div>
+</section>
+<section class="card">
+<h2>🎮 Laboratori 3 – Pasqyrimi në sipërfaqe të ashpër</h2>
+<p>Tani drita bie mbi një sipërfaqe jo të lëmuar. Pikat e sipërfaqes kanë orientime të ndryshme, prandaj rrezet pasqyrohen në drejtime të ndryshme.</p>
+<div class="lab">
+<h3>Pasqyrim i çrregullt (difuz)</h3>
+<canvas id="roughCanvas" width="700" height="350"></canvas>
+<div class="controls">
+<label for="roughness">Ashpërsia e sipërfaqes:</label>
+<input id="roughness" type="range" min="0" max="100" value="65">
+<strong id="roughValue">65%</strong>
+</div>
+<div class="readout" id="roughInfo">Sipërfaqja ka orientime të ndryshme, ndaj rrezet pasqyrohen në drejtime të ndryshme.</div>
+</div>
+<div class="callout"><strong>Kujdes:</strong> Edhe në sipërfaqe të ashpër, çdo rreze pasqyrohet sipas ligjit të pasqyrimit në pikën ku bie. Ndryshimi vjen nga orientimi i ndryshëm i pjesëve të vogla të sipërfaqes.</div>
+</section>
+<section class="card">
+<h2>📘 Çfarë është përthyerja e dritës?</h2>
+<p>Përthyerja e dritës është ndryshimi i drejtimit të përhapjes së dritës kur ajo kalon pjerrtas nga një mjedis transparent në një mjedis tjetër, si për shembull nga ajri në ujë.</p>
+<p>Kjo ndodh sepse shpejtësia e përhapjes së dritës ndryshon nga një mjedis në tjetrin.</p>
+<div class="callout">
+<strong>Mbaj mend:</strong>
+<ul>
+<li>Kur drita kalon nga ajri në ujë, ajo përthyhet drejt pingules.</li>
+<li>Kur kalon nga uji në ajër, ajo përthyhet larg pingules.</li>
+<li>Kur bie pingul mbi kufirin ndarës, drejtimi i saj nuk ndryshon, megjithëse shpejtësia ndryshon.</li>
+</ul>
+</div>
+</section>
+<section class="card">
+<h2>🎮 Laboratori 4 – Nga ajri në ujë</h2>
+<p>Ndrysho këndin e rënies dhe vëzhgo rrezen kur kalon nga ajri në ujë. Këndet maten ndaj pingules.</p>
+<div class="lab">
+<h3>Përthyerja e dritës</h3>
+<canvas id="refractionCanvas" width="700" height="370"></canvas>
+<div class="controls">
+<label for="refAngle">Këndi i rënies:</label>
+<input id="refAngle" type="range" min="0" max="75" value="45">
+<strong id="refAngleValue">45°</strong>
+</div>
+<div class="readout" id="refInfo">Rrezja përthyhet drejt pingules kur kalon nga ajri në ujë.</div>
+</div>
+</section>
+<section class="card">
+<h2>🎮 Laboratori 5 – Ndrysho mjedisin</h2>
+<p>Zgjidh drejtimin e kalimit të dritës. Vëzhgo si ndryshon këndi i përthyerjes.</p>
+<div class="lab">
+<h3>Ajër dhe ujë</h3>
+<canvas id="mediumCanvas" width="700" height="360"></canvas>
+<div class="controls">
+<label for="direction">Drejtimi:</label>
+<select id="direction">
+<option value="air">Ajër → Ujë</option>
+<option value="water">Ujë → Ajër</option>
+</select>
+<label for="mediumAngle">Këndi:</label>
+<input id="mediumAngle" type="range" min="0" max="65" value="40">
+<strong id="mediumAngleValue">40°</strong>
+</div>
+<div class="readout" id="mediumInfo"></div>
+</div>
+</section>
+<section class="card">
+<h2>🧪 Veprimtari praktike – Lapsi në ujë</h2>
+<div class="steps">
+<div class="step"><strong>Përgatit materialet.</strong><br>Një gotë transparente, ujë dhe një laps i drejtë.</div>
+<div class="step"><strong>Vëzhgo lapsin.</strong><br>Vendose lapsin në gotë bosh dhe shikoje nga anash.</div>
+<div class="step"><strong>Shto ujë.</strong><br>Mbush gotën pjesërisht me ujë dhe vëzhgo përsëri lapsin nga i njëjti drejtim.</div>
+<div class="step"><strong>Krahaso pamjen.</strong><br>Vëzhgo si duket pjesa e lapsit që ndodhet në ujë.</div>
+<div class="step"><strong>Shpjego dukurinë.</strong><br>Shpjego pse pjesa e zhytur duket e zhvendosur në krahasim me pjesën jashtë ujit.</div>
+</div>
+<div class="warning">Përdor gotë të qëndrueshme dhe ujë në temperaturë normale. Mos përdor enë qelqi të dëmtuara.</div>
+</section>
+<section class="card">
+<h2>🧠 Sfida e mendimit</h2>
+<p>Një peshk ndodhet në fund të një akuariumi. Një person e sheh nga jashtë. A ndodhet peshku pikërisht aty ku duket se është?</p>
+<button class="alt" onclick="document.getElementById('challengeAnswer').hidden=false">Shfaq shpjegimin</button>
+<p id="challengeAnswer" hidden>Peshku mund të duket në një pozicion tjetër nga pozicioni i tij real, sepse rrezet e dritës ndryshojnë drejtim kur kalojnë nga uji në ajër. Syri i zgjat rrezet në vijë të drejtë dhe krijon një pozicion të dukshëm të zhvendosur.</p>
+</section>
+<section class="card">
+<h2>📝 Kontrollo njohuritë</h2>
+<form id="quiz">
+<div class="question"><p>1. Çfarë ndodh kur drita kalon pjerrtas nga ajri në ujë?</p>
+<label><input type="radio" name="q1" value="a"> Përthyhet drejt pingules</label>
+<label><input type="radio" name="q1" value="b"> Përthyhet larg pingules</label>
+<label><input type="radio" name="q1" value="c"> Nuk ndryshon kurrë drejtim</label></div>
+<div class="question"><p>2. Çfarë ndodh kur rrezja bie pingul mbi kufirin ndarës?</p>
+<label><input type="radio" name="q2" value="a"> Kthehet mbrapsht gjithmonë</label>
+<label><input type="radio" name="q2" value="b"> Nuk ndryshon drejtim</label>
+<label><input type="radio" name="q2" value="c"> Përthyhet 90°</label></div>
+<div class="question"><p>3. Pse ndodh përthyerja?</p>
+<label><input type="radio" name="q3" value="a"> Sepse ndryshon shpejtësia e dritës në mjedise të ndryshme</label>
+<label><input type="radio" name="q3" value="b"> Sepse drita shndërrohet në tingull</label>
+<label><input type="radio" name="q3" value="c"> Sepse uji e ndalon plotësisht dritën</label></div>
+<div class="question"><p>4. Çfarë ndodh në pasqyrimin difuz?</p>
+<label><input type="radio" name="q4" value="a"> Rrezet pasqyrohen në drejtime të ndryshme</label>
+<label><input type="radio" name="q4" value="b"> Të gjitha rrezet zhduken</label>
+<label><input type="radio" name="q4" value="c"> Rrezet përthyhen në ujë</label></div>
+<div class="question"><p>5. Pse lapsi duket sikur është i përthyer në ujë?</p>
+<label><input type="radio" name="q5" value="a"> Sepse ndryshon drejtimi i dritës kur kalon ujë-ajër</label>
+<label><input type="radio" name="q5" value="b"> Sepse lapsi ndryshon formë</label>
+<label><input type="radio" name="q5" value="c"> Sepse uji e zmadhon gjithmonë lapsin</label></div>
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" class="alt" onclick="document.getElementById('quizResult').textContent=''">Rifillo</button>
+<div id="quizResult" class="result" aria-live="polite"></div>
+</form>
+</section>
+<section class="card">
+<h2>💡 Përmbledhje</h2>
+<ul>
+<li>Pasqyrimi është kthimi i dritës në të njëjtin mjedis.</li>
+<li>Në sipërfaqe të lëmuara kemi pasqyrim të rregullt.</li>
+<li>Në sipërfaqe të ashpra kemi pasqyrim difuz, sepse orientimi i pjesëve të sipërfaqes ndryshon.</li>
+<li>Përthyerja ndodh kur drita kalon nga një mjedis transparent në një tjetër dhe ndryshon drejtim për shkak të ndryshimit të shpejtësisë.</li>
+<li>Nga ajri në ujë, rrezja përthyhet drejt pingules; nga uji në ajër, larg pingules, kur kalon pjerrtas.</li>
+</ul>
+</section>
+</main>
+<footer>EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>Krijuar dhe zhvilluar nga Aurel Hada.</footer>
+<script>
+function setup(id){const c=document.getElementById(id);return{c,ctx:c.getContext("2d")};}
+function clear(ctx,w,h){ctx.clearRect(0,0,w,h);ctx.fillStyle="#f8fbff";ctx.fillRect(0,0,w,h);}
+function arrow(ctx,x1,y1,x2,y2,color="#e8a12d",width=4){
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ const a=Math.atan2(y2-y1,x2-x1),s=11;
+ ctx.beginPath();ctx.moveTo(x2,y2);
+ ctx.lineTo(x2-s*Math.cos(a-.5),y2-s*Math.sin(a-.5));
+ ctx.lineTo(x2-s*Math.cos(a+.5),y2-s*Math.sin(a+.5));
+ ctx.closePath();ctx.fill();
+}
+function normal(ctx,x,y,len=145){
+ ctx.strokeStyle="#9aabc0";ctx.lineWidth=2;ctx.setLineDash([7,6]);
+ ctx.beginPath();ctx.moveTo(x,y-len);ctx.lineTo(x,y+len);ctx.stroke();ctx.setLineDash([]);
+}
+function angleArc(ctx,x,y,r,start,end,label){
+ ctx.strokeStyle="#1677d2";ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(x,y,r,start,end);ctx.stroke();
+ ctx.fillStyle="#102b50";ctx.font="bold 14px Arial";
+ ctx.fillText(label,x+Math.cos((start+end)/2)*(r+20),y+Math.sin((start+end)/2)*(r+20));
+}
+function drawReflection(){
+ const a=+document.getElementById("incidence").value;
+ const c=setup("reflectionCanvas").ctx;clear(c,700,360);
+ const x=350,y=260,L=190,r=a*Math.PI/180;
+ c.fillStyle="#9cc9e7";c.fillRect(30,260,640,8);
+ c.strokeStyle="#1677d2";c.lineWidth=5;c.beginPath();c.moveTo(30,260);c.lineTo(670,260);c.stroke();
+ normal(c,x,y,210);
+ const ix=x-L*Math.sin(r),iy=y-L*Math.cos(r);
+ const rx=x+L*Math.sin(r),ry=y-L*Math.cos(r);
+ arrow(c,ix,iy,x,y,"#e8a12d",5);
+ arrow(c,x,y,rx,ry,"#e8a12d",5);
+ c.fillStyle="#102b50";c.font="bold 14px Arial";c.textAlign="center";
+ c.fillText("PASQYRA E RRAFSHËT",350,300);
+ c.fillText("Pingulja",370,65);
+ c.textAlign="left";
+ c.fillText("Rrezja rënëse",ix-110,iy-12);
+ c.fillText("Rrezja e pasqyruar",rx+5,ry-12);
+ if(a===0){
+  c.fillText("Rrezja bie pingul dhe kthehet në të njëjtën vijë.",190,30);
+ }else{
+  angleArc(c,x,y,48,-Math.PI/2,-Math.PI/2-r,"i");
+  angleArc(c,x,y,48,-Math.PI/2,-Math.PI/2+r,"p");
+ }
+ document.getElementById("incidenceValue").textContent=a+"°";
+ document.getElementById("reflectionInfo").textContent=a===0?
+ "Rrezja bie pingul. Ajo kthehet në të njëjtën vijë, në drejtim të kundërt.":
+ "Këndi i rënies = "+a+"° dhe këndi i pasqyrimit = "+a+"°. Këndet maten nga pingulja.";
+}
+document.getElementById("incidence").oninput=drawReflection;drawReflection();
+function drawSmooth(){
+ const a=+document.getElementById("smoothAngle").value*Math.PI/180;
+ const c=setup("smoothCanvas").ctx;clear(c,700,330);
+ const y=245;
+ c.fillStyle="#a6c9df";c.fillRect(30,y,640,8);
+ c.strokeStyle="#1677d2";c.lineWidth=4;c.beginPath();c.moveTo(30,y);c.lineTo(670,y);c.stroke();
+ normal(c,350,y,180);
+ for(let i=0;i<5;i++){
+  const x=110+i*120;
+  const dx=75*Math.sin(a),dy=75*Math.cos(a);
+  arrow(c,x-dx,y-dy,x,y,"#e8a12d",3);
+  arrow(c,x,y,x+dx,y-dy,"#16865b",3);
+ }
+ c.fillStyle="#102b50";c.font="bold 14px Arial";c.textAlign="center";
+ c.fillText("SIPËRFAQE E LËMUAR",350,285);
+ c.fillText("Rrezet hyrëse paralele",350,25);
+ c.fillStyle="#e8a12d";c.fillText("Rrezet rënëse",170,65);
+ c.fillStyle="#16865b";c.fillText("Rrezet e pasqyruara",520,65);
+ document.getElementById("smoothValue").textContent=document.getElementById("smoothAngle").value+"°";
+}
+document.getElementById("smoothAngle").oninput=drawSmooth;drawSmooth();
+function drawRough(){
+ const rough=+document.getElementById("roughness").value;
+ const c=setup("roughCanvas").ctx;clear(c,700,350);
+ const y=245;
+ c.fillStyle="#e4e9ef";c.fillRect(25,y,650,70);
+ c.strokeStyle="#536b82";c.lineWidth=3;c.beginPath();c.moveTo(25,y);
+ for(let x=25;x<=675;x+=10)c.lineTo(x,y+(Math.sin(x*.09)*rough*.12)+(Math.sin(x*.23)*rough*.045));
+ c.stroke();
+ normal(c,350,y,180);
+ for(let i=0;i<7;i++){
+  const x=90+i*85;
+  const local=Math.sin(x*.09)*rough*.12+Math.sin(x*.23)*rough*.045;
+  const yy=y+local;
+  const inc=-Math.PI/2+.55;
+  const len=68;
+  arrow(c,x-len*Math.cos(inc),yy-len*Math.sin(inc),x,yy,"#e8a12d",2.5);
+  const tilt=Math.atan((Math.cos(x*.09)*.09*rough*.12+Math.cos(x*.23)*.23*rough*.045));
+  const reflected=Math.PI/2+0.55+2*tilt;
+  const ex=x+len*Math.cos(reflected),ey=yy+len*Math.sin(reflected);
+  arrow(c,x,yy,ex,ey,"#16865b",2.5);
+ }
+ c.fillStyle="#102b50";c.font="bold 14px Arial";c.textAlign="center";
+ c.fillText("SIPËRFAQE E ASHPËR",350,330);
+ c.fillText("Rrezet hyrëse",160,35);c.fillText("Rrezet e shpërndara",520,35);
+ document.getElementById("roughValue").textContent=rough+"%";
+ document.getElementById("roughInfo").textContent=rough===0?
+ "Sipërfaqja paraqitet pothuajse e lëmuar. Rrezet pasqyrohen në drejtime të afërta.":
+ "Pabarazitë ndryshojnë orientimin lokal të sipërfaqes. Rrezet pasqyrohen në drejtime të ndryshme.";
+}
+document.getElementById("roughness").oninput=drawRough;drawRough();
+function refractAngle(deg,n1,n2){
+ const r=deg*Math.PI/180;
+ const s=(n1/n2)*Math.sin(r);
+ if(Math.abs(s)>1)return null;
+ return Math.asin(s);
+}
+function drawRefraction(canvasId,angleId,angleValueId,infoId,n1,n2,reverse=false){
+ const a=+document.getElementById(angleId).value;
+ const c=setup(canvasId).ctx;clear(c,700,370);
+ const x=350,y=185,L=150,rad=a*Math.PI/180;
+ c.fillStyle=reverse?"#dff3ff":"#e8f6ff";c.fillRect(25,185,650,160);
+ c.fillStyle=reverse?"#e8f6ff":"#dff3ff";c.fillRect(25,25,650,160);
+ c.strokeStyle="#1677d2";c.lineWidth=3;c.beginPath();c.moveTo(25,y);c.lineTo(675,y);c.stroke();
+ normal(c,x,y,155);
+ const refr=refractAngle(a,n1,n2);
+ const sign=-1;
+ const startX=x-L*Math.sin(rad),startY=y+sign*L*Math.cos(rad);
+ arrow(c,startX,startY,x,y,"#e8a12d",5);
+ if(refr!==null){
+  const endX=x+L*Math.sin(refr),endY=y+L*Math.cos(refr);
+  arrow(c,x,y,endX,endY,"#16865b",5);
+ }
+ c.fillStyle="#102b50";c.font="bold 15px Arial";c.textAlign="center";
+ c.fillText(reverse?"UJI":"AJRI",350,45);
+ c.fillText(reverse?"AJRI":"UJI",350,345);
+ c.fillText("Kufiri ndarës",350,175);
+ c.textAlign="left";c.fillText("Pingulja",365,40);
+ document.getElementById(angleValueId).textContent=a+"°";
+ document.getElementById(infoId).textContent=refr===null?
+ "Në këtë model, këndi është mbi këndin kritik: ndodh pasqyrim i plotë i brendshëm, jo rreze e përthyer.":
+ "Këndi i rënies: "+a+"°. Këndi i përthyer: "+(refr*180/Math.PI).toFixed(1)+"°. Këndet maten ndaj pingules.";
+}
+function drawRef(){drawRefraction("refractionCanvas","refAngle","refAngleValue","refInfo",1,1.33,false);}
+document.getElementById("refAngle").oninput=drawRef;drawRef();
+function drawMedium(){
+ const dir=document.getElementById("direction").value;
+ const a=+document.getElementById("mediumAngle").value;
+ if(dir==="air")drawRefraction("mediumCanvas","mediumAngle","mediumAngleValue","mediumInfo",1,1.33,false);
+ else drawRefraction("mediumCanvas","mediumAngle","mediumAngleValue","mediumInfo",1.33,1,true);
+}
+document.getElementById("direction").onchange=drawMedium;
+document.getElementById("mediumAngle").oninput=drawMedium;drawMedium();
+function checkQuiz(){
+ const answers={q1:"a",q2:"b",q3:"a",q4:"a",q5:"a"};
+ let score=0,count=0;
+ for(const q in answers){const v=document.querySelector('input[name="'+q+'"]:checked');if(v){count++;if(v.value===answers[q])score++;}}
+ const out=document.getElementById("quizResult");
+ if(count<5){out.style.color="#b56a00";out.textContent="Plotëso të 5 pyetjet. Ke plotësuar "+count+".";return;}
+ out.style.color=score>=4?"#16865b":"#b34b4b";
+ out.textContent="Rezultati: "+score+"/5. "+(score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pyetjet e gabuara.":"Rikthehu te shpjegimi dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
