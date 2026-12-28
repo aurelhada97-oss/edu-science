@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si funksionojnë aparati fotografik dhe syri i njeriut. Krahaso pjesët, kupto fokusimin dhe provo simulimin interaktiv.">
+<title>Aparati fotografik dhe syri | Fizikë Klasa 8 – EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --text:#24364b;--light:#f1f7fd;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+header small{display:block;color:#c9e8ff;font-size:11px}
+.back{color:white;text-decoration:none;border:1px solid #7892ad;border-radius:22px;padding:9px 14px;font-size:13px}
+.hero{padding:48px 7%;background:radial-gradient(circle at 80% 30%,rgba(69,214,197,.2),transparent 28%),linear-gradient(120deg,#0b1c35,#145c9f);color:white;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 12px}
+.hero p{color:#e0efff;max-width:600px}
+.hero-art{display:flex;align-items:center;justify-content:center;min-height:170px}
+.camera{width:170px;height:110px;background:#263e59;border:8px solid #a8bfd7;border-radius:18px;position:relative;display:grid;place-items:center;box-shadow:0 12px 35px #07152b}
+.camera:before{content:"";position:absolute;top:-22px;left:25px;width:55px;height:16px;background:#a8bfd7;border-radius:7px 7px 0 0}
+.lens{width:70px;height:70px;border:9px solid #d9e7f5;border-radius:50%;background:radial-gradient(circle,#45d6c5,#1677d2 55%,#102b50 60%)}
+main{max-width:1100px;margin:auto;padding:28px 18px}
+section{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 9px 28px rgba(16,43,80,.09)}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#155c9b}
+.intro{background:#effbfa;border-left:5px solid var(--cyan);border-radius:10px;padding:16px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{background:#f1f7fd;border-radius:12px;padding:16px;border-top:4px solid var(--blue)}
+.level{color:var(--blue);font-size:13px;font-weight:bold}
+.compare{width:100%;border-collapse:collapse;margin-top:15px}
+.compare th,.compare td{padding:12px;border:1px solid #d9e5f0;text-align:left}
+.compare th{background:#eaf3fc;color:var(--navy)}
+.compare tr:nth-child(even){background:#f7faff}
+.visual{background:#0c1d36;padding:15px;border-radius:14px;overflow:hidden}
+.visual svg{display:block;width:100%;height:auto}
+.caption{text-align:center;font-size:13px;color:#64758a}
+.simulator{background:#0b1930;border-radius:15px;padding:16px;color:white}
+canvas{display:block;width:100%;max-width:760px;margin:10px auto;border-radius:10px;background:#142743}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#50677f}
+button:focus,input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+#simText{background:#1a3859;border-radius:9px;padding:12px;min-height:55px}
+.activity{background:#fff8e9;border-left:5px solid #edb548;padding:17px;border-radius:10px}
+.warning{background:#fff0ef;border-left:5px solid #d94a43;padding:14px;border-radius:10px}
+.question{background:#f2f7fc;padding:14px;border-radius:11px;margin:12px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.result{background:#eaf7f5;padding:12px;border-radius:9px;margin-top:12px;font-weight:bold}
+footer{text-align:center;background:var(--navy);color:#dcecff;padding:22px;font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:36px 7%}.outcomes{grid-template-columns:1fr}section{padding:19px}.compare{font-size:13px}.compare th,.compare td{padding:8px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë.</small>
+ </div>
+ <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+</header>
+
+<div class="hero">
+ <div>
+  <h1>Aparati fotografik dhe syri</h1>
+  <p>Si arrin aparati fotografik të krijojë fotografi? Si arrin syri të na mundësojë të shohim botën? Zbulo ngjashmëritë dhe dallimet mes tyre.</p>
+ </div>
+ <div class="hero-art"><div class="camera"><div class="lens"></div></div></div>
+</div>
+
+<main>
+
+<section>
+ <h2>1. Situatë nga jeta e përditshme</h2>
+ <div class="intro">
+  Kur fotografojmë një objekt, aparati e regjistron figurën e tij.
+  Kur e shikojmë të njëjtin objekt me sy, drita hyn në sy dhe krijon një figurë në brendësi të tij.
+  Por si mund të funksionojnë këto dy sisteme në mënyrë të ngjashme?
+ </div>
+</section>
+
+<section>
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="outcome"><div class="level">NIVELI BAZË</div>Nxënësi emërton pjesët kryesore të aparatit fotografik dhe të syrit.</div>
+  <div class="outcome"><div class="level">NIVELI MESATAR</div>Nxënësi shpjegon rolin e lentes, diafragmës dhe retinës në formimin e figurës.</div>
+  <div class="outcome"><div class="level">NIVELI I AVANCUAR</div>Nxënësi krahason funksionimin e aparatit fotografik me syrin dhe shpjegon mënyrën e fokusimit.</div>
+ </div>
+</section>
+
+<section>
+ <h2>3. Si funksionon aparati fotografik?</h2>
+ <p>Aparati fotografik përdor një sistem optik për të formuar figurën e objektit mbi sensorin elektronik ose filmin fotografik.</p>
+ <ul>
+  <li><b>Lentja objektive:</b> përthyen rrezet e dritës dhe ndihmon në fokusimin e figurës.</li>
+  <li><b>Diafragma:</b> rregullon sasinë e dritës që hyn në aparat.</li>
+  <li><b>Qepeni:</b> kontrollon kohën gjatë së cilës drita arrin te sensori.</li>
+  <li><b>Sensori:</b> regjistron figurën e formuar.</li>
+ </ul>
+ <div class="visual">
+  <svg viewBox="0 0 760 300" role="img" aria-label="Skemë e aparatit fotografik dhe rrugës së dritës">
+   <rect width="760" height="300" rx="12" fill="#0c1d36"/>
+   <rect x="235" y="60" width="390" height="180" rx="15" fill="#294766" stroke="#8ba8c8" stroke-width="3"/>
+   <path d="M235 60 L300 35 L400 35 L420 60" fill="#3b5877" stroke="#8ba8c8" stroke-width="3"/>
+   <circle cx="235" cy="150" r="42" fill="#102b50" stroke="#45d6c5" stroke-width="8"/>
+   <circle cx="235" cy="150" r="20" fill="#1677d2"/>
+   <rect x="580" y="83" width="9" height="135" fill="#45d6c5"/>
+   <path d="M50 95 L235 130 L580 205" stroke="#ffd166" stroke-width="3" fill="none"/>
+   <path d="M50 205 L235 150 L580 95" stroke="#45d6c5" stroke-width="3" fill="none"/>
+   <path d="M50 95 L50 205" stroke="#fff" stroke-width="7"/>
+   <text x="30" y="245" fill="#fff" font-size="15">Objekti</text>
+   <text x="190" y="220" fill="#fff" font-size="14">Lentja</text>
+   <text x="555" y="265" fill="#fff" font-size="14">Sensori</text>
+   <text x="330" y="25" fill="#fff" font-size="14">Trupi i aparatit</text>
+  </svg>
+ </div>
+ <p class="caption">Skemë e thjeshtuar e kalimit të dritës në aparatin fotografik.</p>
+</section>
+
+<section>
+ <h2>4. Si funksionon syri i njeriut?</h2>
+ <p>Syri është organi i shikimit. Drita hyn nëpër bebëz, përthyhet nga kornea dhe thjerrëza dhe fokusohet në retinë.</p>
+ <ul>
+  <li><b>Kornea:</b> pjesa e tejdukshme në pjesën e përparme të syrit; ndihmon në përthyerjen e dritës.</li>
+  <li><b>Bebëza:</b> hapja në qendër të irisit, nëpër të cilën hyn drita.</li>
+  <li><b>Irisi:</b> pjesa me ngjyrë që ndryshon madhësinë e bebëzës.</li>
+  <li><b>Thjerrëza:</b> fokuson dritën mbi retinë duke ndryshuar formën e saj.</li>
+  <li><b>Retina:</b> shtresa e ndjeshme ndaj dritës ku formohet figura.</li>
+  <li><b>Nervi optik:</b> përcjell informacionin pamor drejt trurit.</li>
+ </ul>
+ <div class="visual">
+  <svg viewBox="0 0 760 340" role="img" aria-label="Skemë e prerjes së syrit me pjesët kryesore">
+   <rect width="760" height="340" rx="12" fill="#0c1d36"/>
+   <path d="M160 170 C160 65 285 40 425 65 C565 90 625 170 425 275 C285 300 160 275 160 170Z" fill="#d7e9f7" stroke="#8cb5d6" stroke-width="5"/>
+   <path d="M160 170 Q120 170 145 105 Q175 65 215 85 Q245 170 215 255 Q175 275 145 235 Q120 170 160 170" fill="#45d6c5" stroke="#fff" stroke-width="3"/>
+   <path d="M230 120 Q275 170 230 220 Q190 170 230 120" fill="#7bc8e8" stroke="#fff" stroke-width="3"/>
+   <ellipse cx="300" cy="170" rx="30" ry="62" fill="#9cc7ed" stroke="#fff" stroke-width="3"/>
+   <path d="M565 105 Q625 170 565 235" fill="none" stroke="#ffca62" stroke-width="12"/>
+   <path d="M595 170 L685 170" stroke="#45d6c5" stroke-width="9"/>
+   <text x="60" y="45" fill="#fff" font-size="16">Kornea</text>
+   <path d="M105 50 L160 110" stroke="#fff" stroke-width="1.5"/>
+   <text x="250" y="35" fill="#fff" font-size="16">Thjerrëza</text>
+   <path d="M300 42 L300 105" stroke="#fff" stroke-width="1.5"/>
+   <text x="485" y="45" fill="#fff" font-size="16">Retina</text>
+   <path d="M535 55 L570 110" stroke="#fff" stroke-width="1.5"/>
+   <text x="640" y="145" fill="#fff" font-size="14">Nervi</text>
+   <text x="640" y="165" fill="#fff" font-size="14">optik</text>
+   <text x="190" y="320" fill="#cbdcf0" font-size="14">Skemë e thjeshtuar e syrit</text>
+  </svg>
+ </div>
+ <p class="caption">Skemë orientuese e strukturës së syrit. Pjesët janë paraqitur në mënyrë të thjeshtuar.</p>
+</section>
+
+<section>
+ <h2>5. Si formohet figura në sy?</h2>
+ <ol>
+  <li>Drita e reflektuar nga objekti hyn në sy përmes kornesë dhe bebëzës.</li>
+  <li>Kornea dhe thjerrëza e përthyejnë dritën.</li>
+  <li>Rrezet fokusohen në retinë.</li>
+  <li>Në retinë formohet një figurë reale, e përmbysur dhe zakonisht më e vogël se objekti.</li>
+  <li>Qelizat e ndjeshme ndaj dritës e shndërrojnë informacionin në sinjale nervore, të cilat përcillen në tru.</li>
+ </ol>
+ <div class="intro">
+  Truri përpunon informacionin që vjen nga sytë dhe na mundëson të perceptojmë botën përreth.
+ </div>
+</section>
+
+<section>
+ <h2>6. Krahasimi i aparatit fotografik me syrin</h2>
+ <table class="compare">
+  <tr><th>Aparati fotografik</th><th>Syri</th><th>Funksioni</th></tr>
+  <tr><td>Lentja objektive</td><td>Kornea dhe thjerrëza</td><td>Fokusojnë dritën.</td></tr>
+  <tr><td>Diafragma</td><td>Irisi</td><td>Rregullojnë sasinë e dritës që hyn.</td></tr>
+  <tr><td>Hapja e aparatit</td><td>Bebëza</td><td>Lejojnë kalimin e dritës.</td></tr>
+  <tr><td>Sensori ose filmi</td><td>Retina</td><td>Marrin figurën e formuar.</td></tr>
+  <tr><td>Sistemi elektronik i përpunimit</td><td>Truri</td><td>Përpunojnë informacionin e figurës.</td></tr>
+ </table>
+ <p><b>Kujdes:</b> Krahasimi është funksional. Syri është organ biologjik dhe nuk është identik me një aparat fotografik.</p>
+</section>
+
+<section>
+ <h2>7. Si fokusohet syri?</h2>
+ <p>
+  Syri përshtatet për të parë objekte në largësi të ndryshme. Këtë e bën duke ndryshuar
+  lakimin e thjerrëzës përmes muskujve ciliarë.
+ </p>
+ <ul>
+  <li>Kur shohim një objekt afër, thjerrëza bëhet më e rrumbullakët dhe rrit fuqinë përthyerëse.</li>
+  <li>Kur shohim një objekt larg, thjerrëza bëhet më e sheshtë dhe zvogëlon fuqinë përthyerëse.</li>
+ </ul>
+ <div class="intro">
+  <b>Akkomodimi i syrit</b> është aftësia e syrit për të ndryshuar fuqinë optike të thjerrëzës
+  në mënyrë që figura të formohet qartë në retinë.
+ </div>
+</section>
+
+<section>
+ <h2>8. Simulim interaktiv: Fokusimi i figurës</h2>
+ <p>Ndrysho largësinë e objektit dhe vëzhgo si ndryshon forma e thjerrëzës në modelin tonë.</p>
+ <div class="simulator">
+  <label for="focus">Largësia e objektit:</label>
+  <input id="focus" type="range" min="1" max="10" value="5" style="width:100%">
+  <p id="focusValue">Largësi mesatare</p>
+  <canvas id="focusCanvas" width="760" height="290"></canvas>
+  <div id="simText" aria-live="polite"></div>
+  <div class="controls"><button class="secondary" onclick="resetFocus()">Rivendos</button></div>
+ </div>
+</section>
+
+<section>
+ <h2>9. Veprimtari praktike: Si ndryshon bebëza?</h2>
+ <div class="activity">
+  <h3>Qëllimi</h3>
+  Të vëzhgojmë se si ndryshon madhësia e bebëzës në kushte të ndryshme ndriçimi.
+  <h3>Hapat</h3>
+  <ol>
+   <li>Qëndro në një ambient me ndriçim normal.</li>
+   <li>Vëzhgo madhësinë e bebëzës në pasqyrë, pa përdorur burime të forta drite.</li>
+   <li>Kalo në një ambient pak më të errët dhe prit disa çaste.</li>
+   <li>Vëzhgo përsëri ndryshimin e madhësisë së bebëzës.</li>
+   <li>Kthehu në ndriçimin normal dhe krahaso vëzhgimet.</li>
+  </ol>
+  <h3>Pyetje</h3>
+  <p>Pse bebëza bëhet më e madhe në një ambient të errët dhe më e vogël në një ambient të ndriçuar?</p>
+ </div>
+ <div class="warning">
+  Mos drejto elektrik dore, lazer ose burime të forta drite drejt syve. Mos e shiko Diellin.
+  Aktiviteti kryhet vetëm duke vëzhguar ndryshimet në ndriçim normal të ambientit.
+ </div>
+</section>
+
+<section>
+ <h2>10. Sfido njohuritë e tua</h2>
+ <p>
+  Një aparat fotografik dhe syri mund të fokusojnë objekte në largësi të ndryshme.
+  Por aparati mund ta zhvendosë lentën, ndërsa syri ndryshon formën e thjerrëzës.
+  Pse të dy sistemet kanë nevojë për fokusim?
+ </p>
+</section>
+
+<section>
+ <h2>11. Testo njohuritë</h2>
+ <form id="quiz">
+  <div class="question">
+   <b>1. Ku formohet figura në syrin e njeriut?</b>
+   <label><input type="radio" name="q1" value="a"> Në bebëz.</label>
+   <label><input type="radio" name="q1" value="b"> Në retinë.</label>
+   <label><input type="radio" name="q1" value="c"> Në iris.</label>
+  </div>
+  <div class="question">
+   <b>2. Cila pjesë e aparatit fotografik rregullon sasinë e dritës?</b>
+   <label><input type="radio" name="q2" value="a"> Diafragma.</label>
+   <label><input type="radio" name="q2" value="b"> Sensori.</label>
+   <label><input type="radio" name="q2" value="c"> Ekrani.</label>
+  </div>
+  <div class="question">
+   <b>3. Cila pjesë e syrit ndryshon madhësinë e bebëzës?</b>
+   <label><input type="radio" name="q3" value="a"> Retina.</label>
+   <label><input type="radio" name="q3" value="b"> Nervi optik.</label>
+   <label><input type="radio" name="q3" value="c"> Irisi.</label>
+  </div>
+  <div class="question">
+   <b>4. Çfarë ndodh me thjerrëzën e syrit kur shohim një objekt afër?</b>
+   <label><input type="radio" name="q4" value="a"> Bëhet më e rrumbullakët.</label>
+   <label><input type="radio" name="q4" value="b"> Zhduket.</label>
+   <label><input type="radio" name="q4" value="c"> Bëhet plotësisht e sheshtë.</label>
+  </div>
+  <div class="question">
+   <b>5. Cila është ngjashmëria mes sensorit të aparatit dhe retinës?</b>
+   <label><input type="radio" name="q5" value="a"> Të dy prodhojnë dritë.</label>
+   <label><input type="radio" name="q5" value="b"> Të dy marrin figurën e formuar nga sistemi optik.</label>
+   <label><input type="radio" name="q5" value="c"> Të dy rregullojnë madhësinë e bebëzës.</label>
+  </div>
+  <button type="submit">Kontrollo përgjigjet</button>
+  <div class="result" id="quizResult" aria-live="polite"></div>
+ </form>
+</section>
+
+<section>
+ <h2>12. Përmbledhje</h2>
+ <ul>
+  <li>Aparati fotografik dhe syri përdorin sisteme optike për të fokusuar dritën.</li>
+  <li>Lentja e aparatit dhe kornea e thjerrëza e syrit ndihmojnë në fokusim.</li>
+  <li>Diafragma dhe irisi rregullojnë sasinë e dritës që hyn.</li>
+  <li>Sensori dhe retina marrin figurën e formuar.</li>
+  <li>Syri ndryshon formën e thjerrëzës për të fokusuar objekte në largësi të ndryshme.</li>
+  <li>Truri përpunon informacionin pamor që vjen nga retina.</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+const focus=document.getElementById("focus");
+const canvas=document.getElementById("focusCanvas");
+const ctx=canvas.getContext("2d");
+
+function drawFocus(){
+ const v=Number(focus.value);
+ ctx.clearRect(0,0,760,290);
+ ctx.fillStyle="#142743";
+ ctx.fillRect(0,0,760,290);
+
+ // Objekt
+ ctx.strokeStyle="#45d6c5";
+ ctx.lineWidth=7;
+ ctx.beginPath();
+ ctx.moveTo(75,190);
+ ctx.lineTo(75,95);
+ ctx.stroke();
+ ctx.fillStyle="#fff";
+ ctx.font="14px Arial";
+ ctx.fillText("Objekti",48,220);
+
+ // Sy i skematizuar
+ ctx.fillStyle="#d7e9f7";
+ ctx.beginPath();
+ ctx.ellipse(430,145,145,95,0,0,Math.PI*2);
+ ctx.fill();
+ ctx.strokeStyle="#8bb6d7";
+ ctx.lineWidth=4;
+ ctx.stroke();
+
+ // Thjerrëza: më e rrumbullakët për objekte afër
+ const bulge=12+(11-v)*2.5;
+ ctx.fillStyle="#68bce5";
+ ctx.beginPath();
+ ctx.moveTo(330,75);
+ ctx.quadraticCurveTo(330-bulge,145,330,215);
+ ctx.quadraticCurveTo(330+bulge,145,330,75);
+ ctx.fill();
+ ctx.strokeStyle="#1677d2";
+ ctx.lineWidth=3;
+ ctx.stroke();
+
+ // Retina
+ ctx.strokeStyle="#e6a34c";
+ ctx.lineWidth=10;
+ ctx.beginPath();
+ ctx.arc(430,145,133,-0.95,0.95);
+ ctx.stroke();
+
+ // Rrezet skematike
+ ctx.strokeStyle="#ffd166";
+ ctx.lineWidth=2;
+ ctx.beginPath();
+ ctx.moveTo(75,95);
+ ctx.lineTo(330,145);
+ ctx.lineTo(540,190);
+ ctx.stroke();
+
+ ctx.strokeStyle="#45d6c5";
+ ctx.beginPath();
+ ctx.moveTo(75,190);
+ ctx.lineTo(330,145);
+ ctx.lineTo(540,100);
+ ctx.stroke();
+
+ ctx.fillStyle="#fff";
+ ctx.fillText("Thjerrëza",285,245);
+ ctx.fillText("Retina",520,55);
+
+ let text;
+ if(v<=3){
+  text="Objekti është afër. Thjerrëza e syrit bëhet më e rrumbullakët dhe rrit fuqinë e saj përthyerëse.";
+ }else if(v<=7){
+  text="Objekti është në largësi mesatare. Thjerrëza merr një formë të ndërmjetme për të fokusuar dritën.";
+ }else{
+  text="Objekti është larg. Thjerrëza bëhet më e sheshtë dhe zvogëlon fuqinë e saj përthyerëse.";
+ }
+ document.getElementById("focusValue").textContent=
+  v<=3?"Objekt afër":v<=7?"Largësi mesatare":"Objekt larg";
+ document.getElementById("simText").textContent=text;
+}
+focus.addEventListener("input",drawFocus);
+function resetFocus(){focus.value=5;drawFocus()}
+drawFocus();
+
+document.getElementById("quiz").addEventListener("submit",function(e){
+ e.preventDefault();
+ const answers={q1:"b",q2:"a",q3:"c",q4:"a",q5:"b"};
+ let score=0;
+ for(const key in answers){
+  const selected=document.querySelector('input[name="'+key+'"]:checked');
+  if(selected && selected.value===answers[key])score++;
+ }
+ document.getElementById("quizResult").textContent=
+  "Rezultati yt: "+score+" / 5. "+
+  (score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pjesët ku gabove.":"Rilexo shpjegimin dhe provo përsëri.");
+});
+</script>
+
+</body>
+</html>
