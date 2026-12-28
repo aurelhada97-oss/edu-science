@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rrezet lazer | EDU SCIENCE</title>
+<meta name="description" content="Mëso për rrezet lazer, vetitë, përdorimet dhe sigurinë e tyre me shpjegime dhe simulime interaktive.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#20344d;
+  --muted:#60748c;
+  --red:#ef4444;
+  --border:#dce8f5;
+  --shadow:0 12px 30px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f4f8fd;
+  line-height:1.65;
+}
+header{
+  background:#fff;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  box-shadow:0 3px 15px rgba(0,0,0,.06);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-size:21px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:.5px;
+}
+.logo span{color:var(--blue)}
+.tagline{
+  font-size:12px;
+  color:var(--muted);
+  border-left:3px solid var(--cyan);
+  padding-left:9px;
+}
+.back{
+  text-decoration:none;
+  background:var(--light);
+  color:var(--blue);
+  padding:9px 14px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:13px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#155a9d 65%,#087f9c);
+  color:white;
+  padding:55px 6%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:35px;
+  align-items:center;
+}
+.eyebrow{
+  color:#9ff5e9;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+}
+.hero h1{
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.15;
+  margin:12px 0;
+}
+.hero p{color:#e0efff;max-width:650px}
+.hero-art{
+  min-height:230px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:25px;
+  background:rgba(255,255,255,.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+main{max-width:1050px;margin:30px auto;padding:0 18px 50px}
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+}
+h2{
+  color:var(--navy);
+  font-size:24px;
+  margin:0 0 15px;
+}
+h3{color:var(--blue);margin-top:20px}
+.lead{color:var(--muted);margin-top:-5px}
+.question{
+  border-left:5px solid var(--cyan);
+  background:#edfbfa;
+  padding:17px 20px;
+  border-radius:12px;
+  margin:15px 0;
+}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.outcome{
+  background:#f3f8ff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+}
+.outcome strong{display:block;color:var(--blue);margin-bottom:6px}
+.level{font-size:11px;color:var(--muted);font-weight:bold;text-transform:uppercase}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:center;
+}
+.info{
+  background:#f3f8ff;
+  border-radius:14px;
+  padding:17px;
+  margin:12px 0;
+}
+.note{
+  background:#fff8e8;
+  border-left:4px solid #e8a12a;
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.danger{
+  background:#fff0f0;
+  border:1px solid #fecaca;
+  border-left:5px solid var(--red);
+  border-radius:13px;
+  padding:17px;
+  margin:16px 0;
+}
+.danger strong{color:#b91c1c}
+.diagram{
+  background:#071b35;
+  color:white;
+  padding:18px;
+  border-radius:17px;
+  text-align:center;
+}
+.diagram svg{width:100%;height:auto;max-height:240px}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{padding:11px;border:1px solid var(--border);text-align:left}
+th{background:#edf5ff;color:var(--navy)}
+.sim{
+  background:#071b35;
+  color:white;
+  border-radius:18px;
+  padding:18px;
+}
+.sim canvas{
+  width:100%;
+  display:block;
+  background:#071b35;
+  border-radius:12px;
+  margin:12px 0;
+}
+.control{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:12px 0;
+}
+input[type=range]{accent-color:var(--cyan);flex:1;min-width:120px}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 17px;
+  border-radius:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+button.secondary{background:#e5effb;color:var(--navy)}
+button:focus,input:focus{outline:3px solid #80d9ef;outline-offset:2px}
+.quiz-question{
+  padding:16px;
+  background:#f5f9ff;
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin:13px 0;
+}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.result{
+  padding:15px;
+  background:#e9fbf7;
+  border-radius:12px;
+  margin-top:15px;
+  display:none;
+  font-weight:700;
+}
+.exercise{
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+}
+.summary{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  border-radius:18px;
+  padding:23px;
+}
+.summary h2{color:white}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#102b50;
+  color:#dceaff;
+  font-size:13px;
+}
+@media(max-width:700px){
+  header{padding:12px 4%;flex-wrap:wrap}
+  .tagline{display:none}
+  .hero{padding:40px 5%}
+  .hero-inner,.grid2{grid-template-columns:1fr}
+  .hero-art{min-height:170px}
+  .outcomes{grid-template-columns:1fr}
+  .card{padding:19px}
+  h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <a class="back" href="klasa-8.html">← Kthehu te temat e klasës 8</a>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Fizikë · Klasa 8 · Tema 19</div>
+      <h1>Rrezet lazer</h1>
+      <p>Zbulo çfarë e bën dritën lazer të veçantë, si përhapet dhe ku përdoret në teknologjinë moderne.</p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Skemë e një pajisjeje lazer që lëshon një rreze të kuqe">
+        <defs>
+          <linearGradient id="beam" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff4b55" stop-opacity=".25"/>
+            <stop offset="1" stop-color="#ff263d" stop-opacity="1"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <rect x="18" y="80" width="110" height="60" rx="13" fill="#d8e7f8"/>
+        <rect x="30" y="91" width="75" height="38" rx="7" fill="#193c65"/>
+        <rect x="110" y="96" width="22" height="28" rx="5" fill="#8ab8df"/>
+        <path d="M132 110 L385 103 L385 117 L132 110" fill="url(#beam)" filter="url(#glow)"/>
+        <path d="M132 110 L385 110" stroke="#ff334b" stroke-width="3"/>
+        <circle cx="132" cy="110" r="6" fill="#ff9aa4"/>
+        <text x="70" y="166" fill="#e9f4ff" text-anchor="middle" font-size="12">Burimi lazer</text>
+        <text x="275" y="88" fill="#ffb8c0" text-anchor="middle" font-size="12">Rreze e ngushtë</text>
+        <circle cx="365" cy="110" r="5" fill="#ff4659"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<main>
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <div class="question">
+    <strong>Pyetja nxitëse:</strong>
+    Pse një rreze lazeri mund të përhapet në një drejtim shumë të përcaktuar dhe të krijojë një pikë të vogël drite në një sipërfaqe, ndërsa drita e një llambe shpërndahet në shumë drejtime?
+  </div>
+  Mendo për lexuesin e barkodeve në dyqan, pajisjet që përdoren në mjekësi dhe sistemet e matjes me lazer. Çfarë kanë të përbashkët këto pajisje?
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <span class="level">Niveli bazë</span>
+      <strong>Identifikon</strong>
+      përkufizon rrezen lazer dhe dallon atë nga drita e zakonshme.
+    </div>
+    <div class="outcome">
+      <span class="level">Niveli mesatar</span>
+      <strong>Shpjegon</strong>
+      vetitë kryesore të rrezes lazer dhe përmend përdorime të saj.
+    </div>
+    <div class="outcome">
+      <span class="level">Niveli i avancuar</span>
+      <strong>Arsyeton</strong>
+      pse rrezja lazer është e përshtatshme për matje dhe përçim informacioni, duke zbatuar rregullat e sigurisë.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Çfarë është lazeri?</h2>
+  <p>Lazeri është një pajisje që prodhon dritë me veti të veçanta. Fjala LASER vjen nga shprehja angleze <em>Light Amplification by Stimulated Emission of Radiation</em>, që përshkruan mënyrën se si krijohet dhe përforcohet drita në këtë pajisje.</p>
+  <p>Ndryshe nga një llambë e zakonshme, e cila lëshon dritë në shumë drejtime dhe me shumë ngjyra, një lazer zakonisht prodhon një rreze të ngushtë dhe të drejtuar.</p>
+  <div class="grid2">
+    <div class="info">
+      <h3>Drita e zakonshme</h3>
+      <ul>
+        <li>Përhapet në shumë drejtime.</li>
+        <li>Mund të përmbajë shumë ngjyra.</li>
+        <li>Rrezet e saj nuk janë të organizuara në të njëjtën mënyrë.</li>
+      </ul>
+    </div>
+    <div class="info">
+      <h3>Drita lazer</h3>
+      <ul>
+        <li>Formon një rreze shumë të drejtuar.</li>
+        <li>Shpesh ka një ngjyrë të vetme ose një brez shumë të ngushtë ngjyrash.</li>
+        <li>Valët e saj janë të bashkërenduara, veti që quhet koherencë.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Vetitë kryesore të rrezeve lazer</h2>
+  <h3>1. Drejtueshmëria</h3>
+  <p>Rrezja lazer është shumë e ngushtë dhe përhapet kryesisht në një drejtim të caktuar. Ajo mund të ruajë një gjerësi relativisht të vogël edhe në distanca të konsiderueshme.</p>
+  <h3>2. Ngjyra e përcaktuar</h3>
+  <p>Shumë lazerë lëshojnë dritë me një gjatësi vale të vetme ose me një interval shumë të ngushtë gjatësish valore. Prandaj rrezja mund të duket e kuqe, e gjelbër ose me një ngjyrë tjetër të caktuar.</p>
+  <h3>3. Koherenca</h3>
+  <p>Valët e dritës lazer kanë një lidhje të qëndrueshme ndërmjet fazave të tyre. Kjo veti quhet <strong>koherencë</strong> dhe e bën dritën lazer të dobishme në shumë pajisje optike.</p>
+  <h3>4. Përqendrimi i energjisë</h3>
+  <p>Energjia e rrezes mund të përqendrohet në një zonë të vogël. Për këtë arsye, disa lazerë përdoren në prerje industriale dhe në procedura mjekësore të specializuara.</p>
+  <div class="note">
+    <strong>Kujdes:</strong> Jo të gjithë lazerët kanë të njëjtën fuqi. Disa janë të dobët, ndërsa të tjerë mund të shkaktojnë dëmtime serioze të syve ose të lëkurës.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Skemë: Si ndryshon përhapja e dritës?</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 700 260" role="img" aria-label="Krahasim skematik i dritës së zakonshme dhe rrezes lazer">
+      <rect x="10" y="18" width="680" height="105" rx="13" fill="#102e50"/>
+      <rect x="10" y="137" width="680" height="105" rx="13" fill="#102e50"/>
+      <text x="28" y="42" fill="#dceeff" font-size="15" font-weight="bold">Drita e zakonshme</text>
+      <text x="28" y="161" fill="#dceeff" font-size="15" font-weight="bold">Rrezja lazer</text>
+      <rect x="40" y="63" width="38" height="38" rx="8" fill="#ffe08a"/>
+      <path d="M78 82 L220 48 M78 82 L220 65 M78 82 L220 82 M78 82 L220 99 M78 82 L220 116" stroke="#ffd56b" stroke-width="3" fill="none"/>
+      <path d="M220 48 L440 28 M220 65 L440 57 M220 82 L440 82 M220 99 L440 107 M220 116 L440 135" stroke="#ffd56b" stroke-width="2" fill="none" opacity=".7"/>
+      <rect x="40" y="181" width="38" height="38" rx="8" fill="#dceeff"/>
+      <path d="M78 200 L630 200" stroke="#ff4258" stroke-width="7" opacity=".25"/>
+      <path d="M78 200 L630 200" stroke="#ff4258" stroke-width="3"/>
+      <text x="480" y="68" fill="#dceeff" font-size="12">Shpërndahet</text>
+      <text x="480" y="188" fill="#ffb4bd" font-size="12">Rreze e drejtuar</text>
+    </svg>
+    <p style="font-size:12px;color:#c5d9ef">Skemë ilustruese, jo në përpjesëtim real.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Simulim interaktiv: Drita e zakonshme dhe lazeri</h2>
+  <p class="lead">Zgjidh burimin e dritës dhe vëzhgo si ndryshon përhapja e saj në këtë model skematik.</p>
+  <div class="sim">
+    <div class="control">
+      <button id="ordinaryBtn" class="secondary" type="button">Dritë e zakonshme</button>
+      <button id="laserBtn" type="button">Rreze lazer</button>
+    </div>
+    <canvas id="beamCanvas" width="700" height="260" aria-label="Simulim i përhapjes së dritës"></canvas>
+    <p id="simText">Drita e zakonshme shpërndahet në shumë drejtime.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Ku përdoren rrezet lazer?</h2>
+  <div class="grid2">
+    <div class="info">
+      <h3>Mjekësi</h3>
+      <p>Përdoren në disa ndërhyrje kirurgjikale dhe trajtime të specializuara, nga profesionistë të trajnuar.</p>
+    </div>
+    <div class="info">
+      <h3>Industri</h3>
+      <p>Përdoren për prerjen, përpunimin dhe matjen e materialeve me saktësi të lartë.</p>
+    </div>
+    <div class="info">
+      <h3>Komunikim</h3>
+      <p>Drita lazer përdoret në disa sisteme të komunikimit optik, përfshirë lidhjet me fibra optike.</p>
+    </div>
+    <div class="info">
+      <h3>Matje dhe ndërtim</h3>
+      <p>Matësit lazer ndihmojnë në përcaktimin e largësive dhe nivelimit të sipërfaqeve.</p>
+    </div>
+    <div class="info">
+      <h3>Leximi i barkodeve</h3>
+      <p>Disa lexues përdorin lazer për të skanuar vijat e barkodeve dhe për të lexuar informacionin.</p>
+    </div>
+    <div class="info">
+      <h3>Shkencë</h3>
+      <p>Përdoren në eksperimente, kërkime dhe pajisje të ndryshme matëse.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Aktivitet: Vëzhgo dhe krahaso</h2>
+  <p><strong>Qëllimi:</strong> Të dallosh përhapjen e dritës së zakonshme nga ajo e një rrezeje lazer, pa përdorur pajisje lazeri.</p>
+  <h3>Materialet</h3>
+  <ul>
+    <li>Një llambë e zakonshme ose elektrik dore.</li>
+    <li>Një fletë e bardhë letre.</li>
+    <li>Simulimi interaktiv i mësimit.</li>
+  </ul>
+  <h3>Hapat</h3>
+  <ol>
+    <li>Ndriço fletën me elektrik dore nga një largësi e sigurt.</li>
+    <li>Vëzhgo zonën e ndriçuar.</li>
+    <li>Përdor simulimin për të krahasuar përhapjen e dritës së zakonshme me atë të lazerit.</li>
+    <li>Shëno dy dallime dhe një ngjashmëri.</li>
+  </ol>
+  <div class="note">
+    Ky aktivitet nuk kërkon përdorimin e një lazeri fizik. Simulimi shërben për të kuptuar vetitë e rrezes lazer.
+  </div>
+</section>
+<section class="card">
+  <h2>9. Siguria gjatë përdorimit të lazerit</h2>
+  <div class="danger">
+    <strong>Rregulla që duhen respektuar gjithmonë</strong>
+    <ul>
+      <li>Mos drejto kurrë një rreze lazeri drejt syve të askujt.</li>
+      <li>Mos drejto lazerin drejt njerëzve, automjeteve ose avionëve.</li>
+      <li>Mos shiko drejtpërdrejt në burimin e lazerit.</li>
+      <li>Mos e drejto rrezen drejt pasqyrave ose sipërfaqeve shumë reflektuese.</li>
+      <li>Mos përdor pajisje lazeri pa udhëzimin dhe mbikëqyrjen e një të rrituri të kualifikuar.</li>
+    </ul>
+  </div>
+  <p>Edhe një rreze që duket e dobët mund të jetë e rrezikshme për syrin. Dëmtimi mund të ndodhë pa dhimbje të menjëhershme.</p>
+</section>
+<section class="card">
+  <h2>10. Shembuj të zgjidhur</h2>
+  <h3>Shembulli 1</h3>
+  <p><strong>Pyetje:</strong> Pse rrezja lazer është më e përshtatshme se drita e një llambe për matjen e largësisë?</p>
+  <p><strong>Zgjidhje:</strong> Sepse rrezja lazer është e ngushtë dhe e drejtuar. Kjo ndihmon që ajo të arrijë në një pikë të përcaktuar dhe të përdoret në matje të sakta.</p>
+  <h3>Shembulli 2</h3>
+  <p><strong>Pyetje:</strong> Një lazer lëshon dritë të kuqe. A do të thotë kjo se të gjithë lazerët lëshojnë dritë të kuqe?</p>
+  <p><strong>Zgjidhje:</strong> Jo. Lazerët mund të prodhojnë dritë me ngjyra të ndryshme, në varësi të llojit të pajisjes dhe gjatësisë valore të dritës që lëshojnë.</p>
+  <h3>Shembulli 3</h3>
+  <p><strong>Pyetje:</strong> Pse nuk duhet drejtuar lazeri drejt syve?</p>
+  <p><strong>Zgjidhje:</strong> Sepse drita mund të përqendrohet në retinën e syrit dhe të shkaktojë dëmtime serioze të shikimit.</p>
+</section>
+<section class="card">
+  <h2>11. Ushtrime për përforcim</h2>
+  <div class="exercise"><strong>1.</strong> Çfarë është lazeri?</div>
+  <div class="exercise"><strong>2.</strong> Përmend dy dallime ndërmjet dritës së zakonshme dhe dritës lazer.</div>
+  <div class="exercise"><strong>3.</strong> Çfarë kuptojmë me drejtueshmëri të rrezes lazer?</div>
+  <div class="exercise"><strong>4.</strong> Çfarë do të thotë që drita lazer është pothuajse njëngjyrëshe?</div>
+  <div class="exercise"><strong>5.</strong> Shpjego me fjalët e tua kuptimin e koherencës.</div>
+  <div class="exercise"><strong>6.</strong> Përmend tri fusha ku përdoren lazerët.</div>
+  <div class="exercise"><strong>7.</strong> Pse përdoret lazeri në matjen e largësive?</div>
+  <div class="exercise"><strong>8.</strong> A janë të gjithë lazerët njësoj të fuqishëm? Shpjego.</div>
+  <div class="exercise"><strong>9.</strong> Pse nuk duhet drejtuar lazeri drejt një sipërfaqeje pasqyruese?</div>
+  <div class="exercise"><strong>10.</strong> Shpjego pse rrezja lazer është e dobishme në komunikimin me fibra optike.</div>
+  <div class="exercise"><strong>11. *</strong> Një nxënës thotë: “Lazeri është thjesht një elektrik dore më i fuqishëm.” Pse kjo shprehje nuk është e saktë?</div>
+  <div class="exercise"><strong>12. *</strong> Shpjego si vetitë e drejtueshmërisë dhe koherencës e bëjnë dritën lazer të dobishme në shkencë dhe teknologji.</div>
+</section>
+<section class="card">
+  <h2>12. Testo njohuritë</h2>
+  <p class="lead">Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Si përhapet zakonisht rrezja lazer?</strong>
+      <label><input type="radio" name="q1" value="a"> Në shumë drejtime</label>
+      <label><input type="radio" name="q1" value="b"> Në një drejtim të përcaktuar</label>
+      <label><input type="radio" name="q1" value="c"> Vetëm në ujë</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Çfarë është koherenca?</strong>
+      <label><input type="radio" name="q2" value="a"> Një lidhje e qëndrueshme ndërmjet fazave të valëve</label>
+      <label><input type="radio" name="q2" value="b"> Përthithja e plotë e dritës</label>
+      <label><input type="radio" name="q2" value="c"> Shpërndarja e dritës në të gjitha drejtimet</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Cila është një përdorim i lazerit?</strong>
+      <label><input type="radio" name="q3" value="a"> Prodhimi i tingullit në çdo pajisje</label>
+      <label><input type="radio" name="q3" value="b"> Matja e largësive</label>
+      <label><input type="radio" name="q3" value="c"> Krijimi i gravitetit</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Çfarë do të thotë se lazeri është pothuajse njëngjyrësh?</strong>
+      <label><input type="radio" name="q4" value="a"> Përmban gjithmonë të gjitha ngjyrat</label>
+      <label><input type="radio" name="q4" value="b"> Nuk prodhon dritë</label>
+      <label><input type="radio" name="q4" value="c"> Lëshon dritë me një gjatësi vale ose brez shumë të ngushtë</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Cila sjellje është e rrezikshme?</strong>
+      <label><input type="radio" name="q5" value="a"> Drejtimi i lazerit drejt syve</label>
+      <label><input type="radio" name="q5" value="b"> Leximi për përdorimet e lazerit</label>
+      <label><input type="radio" name="q5" value="c"> Përdorimi i simulimit në ekran</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Pse përdoren lazerët në industri?</strong>
+      <label><input type="radio" name="q6" value="a"> Për të ndryshuar gravitetin</label>
+      <label><input type="radio" name="q6" value="b"> Për prerje dhe përpunim të saktë të materialeve</label>
+      <label><input type="radio" name="q6" value="c"> Për të ndaluar përhapjen e dritës</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+    <div class="result" id="result"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>13. Vetëvlerësimi</h2>
+  <p>Shëno çfarë arrin të bësh pas përfundimit të mësimit:</p>
+  <label><input type="checkbox"> Dalloj dritën lazer nga drita e zakonshme.</label><br>
+  <label><input type="checkbox"> Shpjegoj vetitë kryesore të rrezeve lazer.</label><br>
+  <label><input type="checkbox"> Përmend përdorimet e lazerit në jetën e përditshme.</label><br>
+  <label><input type="checkbox"> Zbatoj rregullat e sigurisë gjatë përdorimit të lazerit.</label>
+</section>
+<section class="summary">
+  <h2>14. Përmbledhje</h2>
+  <ul>
+    <li>Lazeri është pajisje që prodhon dritë me veti të veçanta.</li>
+    <li>Rrezja lazer është e ngushtë dhe shumë e drejtuar.</li>
+    <li>Drita lazer zakonisht është pothuajse njëngjyrëshe dhe koherente.</li>
+    <li>Lazerët përdoren në mjekësi, industri, komunikim, matje dhe shkencë.</li>
+    <li>Rrezet lazer mund të jenë të rrezikshme për sytë dhe duhen përdorur me kujdes.</li>
+  </ul>
+  <p><strong>Detyrë shtëpie:</strong> Zgjidh tri pajisje që përdorin lazer dhe shpjego shkurt funksionin e lazerit në secilën prej tyre. Përfshi edhe një rregull sigurie.</p>
+</section>
+</main>
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+const canvas = document.getElementById("beamCanvas");
+const ctx = canvas.getContext("2d");
+let mode = "ordinary";
+function drawBeam(){
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "#071b35";
+  ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = "#dceeff";
+  ctx.font = "15px Arial";
+  ctx.fillText(mode === "ordinary" ? "BURIM I ZAKONSHËM DRITE" : "BURIM LAZERI",20,25);
+  ctx.fillStyle = mode === "ordinary" ? "#ffe08a" : "#ff6576";
+  ctx.fillRect(35,95,65,65);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "12px Arial";
+  ctx.fillText("Burimi",43,178);
+  if(mode === "ordinary"){
+    const angles = [-.55,-.38,-.19,0,.19,.38,.55];
+    angles.forEach((a,i)=>{
+      ctx.beginPath();
+      ctx.moveTo(100,127);
+      ctx.lineTo(650,127 + Math.tan(a)*190);
+      ctx.strokeStyle = ["#ffd56b","#ffb86b","#fff0a1","#ffe08a","#a8e6ff","#b9d8ff","#e4c4ff"][i];
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+    document.getElementById("simText").textContent =
+      "Drita e zakonshme shpërndahet në shumë drejtime.";
+  }else{
+    ctx.beginPath();
+    ctx.moveTo(100,127);
+    ctx.lineTo(650,127);
+    ctx.strokeStyle = "rgba(255,55,80,.35)";
+    ctx.lineWidth = 17;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(100,127);
+    ctx.lineTo(650,127);
+    ctx.strokeStyle = "#ff4058";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    document.getElementById("simText").textContent =
+      "Rrezja lazer është e ngushtë dhe e drejtuar. Simulimi është skematik.";
+  }
+}
+document.getElementById("ordinaryBtn").addEventListener("click",()=>{
+  mode="ordinary";
+  drawBeam();
+});
+document.getElementById("laserBtn").addEventListener("click",()=>{
+  mode="laser";
+  drawBeam();
+});
+function checkQuiz(){
+  const answers = {
+    q1:"b",q2:"a",q3:"b",q4:"c",q5:"a",q6:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const key in answers){
+    const selected=document.querySelector('input[name="'+key+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[key]){
+      score++;
+    }
+  }
+  const result=document.getElementById("result");
+  result.style.display="block";
+  if(unanswered>0){
+    result.textContent="Ke lënë pa përgjigje "+unanswered+" pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+  }else{
+    result.textContent="Rezultati: "+score+" / 6 pikë. "+
+      (score===6?"Shkëlqyeshëm!":score>=4?"Punë e mirë! Përsërit pyetjet ku gabove.":"Rishiko mësimin dhe provo përsëri.");
+  }
+}
+function resetQuiz(){
+  document.getElementById("result").style.display="none";
+}
+drawBeam();
+</script>
+</body>
+</html>
