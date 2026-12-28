@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso për burimet kimike të energjisë, ushqimet, lëndët djegëse dhe bateritë përmes shpjegimeve dhe veprimtarive interaktive.">
+<title>Burimet kimike të energjisë | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#35c8ef;
+  --light:#edf5ff;
+  --text:#26364b;
+  --muted:#718096;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+.topbar{
+  min-height:78px;
+  padding:12px 4%;
+  background:linear-gradient(100deg,#03152f,#071f43);
+  border-bottom:2px solid #00aaff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  color:white;
+  box-shadow:0 5px 22px #00152f55;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand-icon{
+  color:#35caff;
+  font-size:45px;
+  text-shadow:0 0 15px #00aaff;
+}
+.brand h2{
+  margin:0;
+  font-size:25px;
+  letter-spacing:1px;
+}
+.brand h2 span{color:#35caff}
+.tagline{
+  border-left:2px solid #159edc;
+  padding-left:20px;
+  color:#e6f4ff;
+  font-size:13px;
+  font-style:italic;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.nav-links a{
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+  padding:10px 13px;
+  border-radius:25px;
+}
+.nav-links a:hover{background:#1264a8}
+
+.hero{
+  width:90%;
+  max-width:1250px;
+  min-height:310px;
+  margin:28px auto;
+  padding:38px 5%;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 78% 48%,#176ca9 0%,transparent 30%),
+    linear-gradient(115deg,#061a38,#0b315d 65%,#07518b);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  overflow:hidden;
+  border:1px solid #1768a4;
+  box-shadow:0 12px 35px #082c5035;
+}
+.hero-content{max-width:690px}
+.eyebrow{
+  color:#55d6ff;
+  font-weight:bold;
+  font-size:12px;
+  letter-spacing:2px;
+}
+.hero h1{
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.15;
+  margin:16px 0;
+}
+.hero h1 span{color:#54d7ff}
+.hero p{
+  color:#d5eaff;
+  max-width:610px;
+  font-size:15px;
+}
+.hero-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+.hero-tags span{
+  padding:7px 12px;
+  border:1px solid #48caff66;
+  background:#ffffff10;
+  border-radius:20px;
+  color:#bceaff;
+  font-size:11px;
+  font-weight:bold;
+}
+.hero-art{
+  width:230px;
+  min-width:180px;
+  height:220px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.molecule{
+  position:relative;
+  width:150px;
+  height:150px;
+  border:2px solid #53d5ff;
+  border-radius:50%;
+  box-shadow:0 0 35px #00aaff55,inset 0 0 30px #00aaff22;
+}
+.atom-dot{
+  position:absolute;
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  background:#5de1ff;
+  box-shadow:0 0 20px #39d8ff;
+}
+.dot-one{top:-10px;left:60px}
+.dot-two{right:-10px;top:60px;background:#8cf3c4}
+.dot-three{bottom:-10px;left:60px;background:#ffcf70}
+.dot-four{left:-10px;top:60px;background:#ff8e9c}
+.molecule-core{
+  position:absolute;
+  width:43px;
+  height:43px;
+  top:52px;
+  left:52px;
+  border-radius:50%;
+  background:#168ed0;
+  border:2px solid #b5f2ff;
+  box-shadow:0 0 25px #00baff;
+}
+.energy-orbit{
+  position:absolute;
+  width:205px;
+  height:85px;
+  border:2px solid #54cfff88;
+  border-radius:50%;
+  transform:rotate(-35deg);
+}
+.energy-orbit.two{transform:rotate(35deg)}
+
+.container{
+  width:90%;
+  max-width:1250px;
+  margin:0 auto 45px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+.panel{
+  background:white;
+  border:1px solid #e6edf6;
+  border-radius:19px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 22px #173d6710;
+}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 17px;
+  color:var(--navy);
+  font-size:21px;
+}
+.section-icon{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:#e8f3ff;
+  font-size:23px;
+}
+.lead{
+  color:#52657b;
+  font-size:15px;
+}
+.question-box{
+  background:linear-gradient(120deg,#eaf6ff,#f3fbff);
+  border-left:5px solid #168bd4;
+  padding:19px;
+  border-radius:13px;
+  margin-top:17px;
+}
+.question-box strong{color:#10528b}
+.results{
+  display:grid;
+  gap:12px;
+}
+.result{
+  padding:15px;
+  border:1px solid #e5edf7;
+  border-radius:13px;
+  background:#fbfdff;
+}
+.level{
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+.basic{background:#e8f5e9;color:#28743b}
+.middle{background:#e8f2ff;color:#1767ad}
+.high{background:#fff1df;color:#a65b0b}
+.result p{margin:0;font-size:14px}
+.concept{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:17px;
+}
+.concept-card{
+  background:#f7faff;
+  border:1px solid #e4edf8;
+  border-radius:14px;
+  padding:17px 12px;
+  text-align:center;
+}
+.concept-card .emoji{font-size:35px}
+.concept-card h3{
+  font-size:14px;
+  color:#173e68;
+  margin:8px 0 5px;
+}
+.concept-card p{
+  font-size:12px;
+  color:#66788e;
+  margin:0;
+}
+.info{
+  background:#eef8ff;
+  border:1px solid #d4eaff;
+  padding:16px;
+  border-radius:13px;
+  margin:15px 0;
+  font-size:14px;
+}
+.info strong{color:#125c99}
+.flow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:20px 0;
+}
+.flow-step{
+  padding:12px 15px;
+  border-radius:12px;
+  background:#eaf4ff;
+  border:1px solid #cfe5fa;
+  color:#174c7b;
+  font-size:13px;
+  font-weight:bold;
+  text-align:center;
+}
+.flow-arrow{color:#168bd4;font-size:22px;font-weight:bold}
+.example-list{
+  display:grid;
+  gap:11px;
+}
+.example{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:13px;
+  background:#fbfdff;
+  border:1px solid #e8eef6;
+  border-radius:12px;
+}
+.example-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border-radius:12px;
+  background:#eaf4ff;
+  font-size:23px;
+}
+.example strong{color:#173e68;font-size:14px}
+.example p{margin:3px 0 0;font-size:13px;color:#63758a}
+.comparison{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  margin-top:14px;
+}
+.comparison th,.comparison td{
+  padding:11px;
+  text-align:left;
+  border-bottom:1px solid #e8eef5;
+}
+.comparison th{
+  background:#edf5ff;
+  color:#174c7b;
+}
+.comparison td{vertical-align:top}
+.activity-box{
+  background:linear-gradient(135deg,#f0faff,#f8fbff);
+  border:1px solid #dceeff;
+  border-radius:16px;
+  padding:19px;
+}
+.activity-box h3{margin-top:0;color:#14558e}
+.activity-steps{
+  padding-left:20px;
+  font-size:14px;
+}
+.activity-steps li{margin:8px 0}
+.warning{
+  padding:14px;
+  border-radius:12px;
+  background:#fff6e8;
+  border:1px solid #f6dfb8;
+  color:#80551b;
+  font-size:13px;
+  margin-top:14px;
+}
+.challenge{
+  background:linear-gradient(120deg,#102b50,#176fc1);
+  color:white;
+  border-radius:17px;
+  padding:22px;
+}
+.challenge h3{margin-top:0;color:#7de1ff}
+.challenge p{font-size:14px;color:#e0efff}
+.exercise{
+  padding:16px;
+  border:1px solid #e7edf5;
+  border-radius:13px;
+  margin:12px 0;
+  background:#fcfdff;
+}
+.exercise p{font-weight:bold;margin:0 0 10px;color:#203c5c}
+.exercise label{
+  display:block;
+  font-size:14px;
+  padding:7px 0;
+  cursor:pointer;
+}
+.exercise input{margin-right:7px;accent-color:#1677d2}
+button{
+  border:0;
+  border-radius:25px;
+  background:linear-gradient(100deg,#087acb,#1456a0);
+  color:white;
+  padding:12px 21px;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{filter:brightness(1.08)}
+.feedback{
+  margin-top:12px;
+  font-weight:bold;
+  font-size:14px;
+}
+.quiz-question{
+  padding:17px;
+  border:1px solid #e5edf6;
+  border-radius:13px;
+  margin:13px 0;
+}
+.quiz-question h3{
+  margin:0 0 10px;
+  font-size:14px;
+  color:#173e68;
+}
+.quiz-question label{
+  display:block;
+  padding:7px 0;
+  font-size:14px;
+  cursor:pointer;
+}
+.quiz-question input{margin-right:7px;accent-color:#1677d2}
+#quiz-result{
+  margin-top:15px;
+  padding:14px;
+  border-radius:12px;
+  background:#edf7ff;
+  color:#174c7b;
+  font-weight:bold;
+  display:none;
+}
+.summary{
+  display:grid;
+  gap:10px;
+}
+.summary div{
+  padding:12px 14px;
+  border-radius:11px;
+  background:#f4f8fd;
+  font-size:14px;
+}
+.back{
+  display:inline-block;
+  margin:10px 0 35px;
+  background:#102b50;
+  color:white;
+  padding:13px 20px;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:bold;
+}
+.back:hover{background:#1677d2}
+footer{
+  background:#102b50;
+  color:#d8e7f8;
+  text-align:center;
+  padding:25px 15px;
+  font-size:12px;
+}
+footer strong{font-size:18px;color:white;letter-spacing:1px}
+
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .hero,.container{width:93%}
+}
+@media(max-width:600px){
+  .topbar{
+    flex-direction:column;
+    gap:9px;
+    padding:13px 10px;
+  }
+  .brand-icon{font-size:37px}
+  .brand h2{font-size:22px}
+  .tagline{
+    border:0;
+    border-top:1px solid #159edc;
+    padding:8px 0 0;
+    text-align:center;
+    width:100%;
+    font-size:11px;
+  }
+  .nav-links{flex-wrap:wrap;justify-content:center}
+  .nav-links a{font-size:11px;padding:8px}
+  .hero{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:26px 22px;
+    margin:18px auto;
+  }
+  .hero h1{font-size:29px}
+  .hero p{font-size:13px}
+  .hero-art{
+    align-self:center;
+    height:160px;
+    margin-top:5px;
+  }
+  .panel{padding:18px}
+  .concept{grid-template-columns:1fr}
+  .comparison{font-size:11px}
+  .comparison th,.comparison td{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">⚛</div>
+    <h2>EDU <span>SCIENCE</span></h2>
+  </div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  <nav class="nav-links">
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">EDU SCIENCE / FIZIKË / KLASA 7</div>
+    <h1>BURIMET KIMIKE <span>TË ENERGJISË</span></h1>
+    <p>
+      Nga ushqimi që na jep energji, te bateritë që ndezin pajisjet
+      dhe lëndët djegëse që përdorim çdo ditë: zbulo si lidhet
+      energjia kimike me jetën tonë.
+    </p>
+    <div class="hero-tags">
+      <span>⚗️ KIMIA DHE ENERGJIA</span>
+      <span>🔋 BATERITË</span>
+      <span>🌱 JETA E PËRDITSHME</span>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="energy-orbit"></div>
+    <div class="energy-orbit two"></div>
+    <div class="molecule">
+      <div class="atom-dot dot-one"></div>
+      <div class="atom-dot dot-two"></div>
+      <div class="atom-dot dot-three"></div>
+      <div class="atom-dot dot-four"></div>
+      <div class="molecule-core"></div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+<div class="layout">
+
+<div>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">🤔</span>
+    Një pyetje nga jeta reale
+  </h2>
+  <p class="lead">
+    Telefoni ynë punon me bateri, trupi ynë lëviz falë energjisë
+    që marrim nga ushqimi, ndërsa shumë banesa ngrohen me lëndë
+    djegëse. Çfarë kanë të përbashkët këto burime?
+  </p>
+  <div class="question-box">
+    <strong>Mendo dhe përgjigju:</strong>
+    <p>
+      Si mund të çlirohet energji nga një ushqim, një bateri
+      ose një lëndë djegëse, edhe pse ato duken kaq të ndryshme?
+    </p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">🎯</span>
+    Rezultatet e të nxënit
+  </h2>
+  <div class="results">
+    <div class="result">
+      <span class="level basic">NIVELI BAZË</span>
+      <p>Përkufizon energjinë kimike dhe identifikon burime të saj në jetën e përditshme.</p>
+    </div>
+    <div class="result">
+      <span class="level middle">NIVELI MESATAR</span>
+      <p>Shpjegon si çlirohet ose shndërrohet energjia kimike në procese të ndryshme.</p>
+    </div>
+    <div class="result">
+      <span class="level high">NIVELI I LARTË</span>
+      <p>Krahason burime të ndryshme të energjisë kimike dhe argumenton përdorimin e tyre me kujdes dhe përgjegjësi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">⚗️</span>
+    Çfarë është energjia kimike?
+  </h2>
+  <p>
+    Energjia kimike lidhet me mënyrën se si janë të organizuara
+    dhe si ndërveprojnë grimcat në një lëndë. Gjatë një reaksioni
+    kimik, kur lidhjet mes atomeve riorganizohen, energjia mund
+    të çlirohet ose të përthithet.
+  </p>
+  <div class="info">
+    <strong>Mbaj mend:</strong> Në shumë procese të përditshme,
+    energjia kimike shndërrohet në forma të tjera, si energji
+    termike, dritore ose mekanike.
+  </div>
+  <div class="flow">
+    <div class="flow-step">Burim kimik</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">Proces kimik</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">Forma të tjera energjie</div>
+  </div>
+  <p>
+    Për shembull, gjatë djegies së një lënde djegëse, energjia
+    çlirohet kryesisht si energji termike dhe një pjesë si dritë.
+  </p>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">🔋</span>
+    Burimet kryesore të energjisë kimike
+  </h2>
+
+  <div class="concept">
+    <div class="concept-card">
+      <div class="emoji">🍎</div>
+      <h3>Ushqimet</h3>
+      <p>Trupi përdor energjinë kimike të lëndëve ushqyese për proceset jetësore dhe lëvizjen.</p>
+    </div>
+    <div class="concept-card">
+      <div class="emoji">🪵</div>
+      <h3>Lëndët djegëse</h3>
+      <p>Dru, qymyr, gaz natyror dhe karburante që çlirojnë energji gjatë djegies.</p>
+    </div>
+    <div class="concept-card">
+      <div class="emoji">🔋</div>
+      <h3>Bateritë</h3>
+      <p>Reaksionet kimike në qelizat elektrokimike mund të prodhojnë energji elektrike.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">🔄</span>
+    Si shndërrohet energjia?
+  </h2>
+
+  <div class="example-list">
+    <div class="example">
+      <div class="example-icon">🍞</div>
+      <div>
+        <strong>Ushqimi në trupin e njeriut</strong>
+        <p>Energjia kimike e lëndëve ushqyese përdoret nga qelizat për funksionet jetësore, lëvizjen dhe ruajtjen e temperaturës së trupit.</p>
+      </div>
+    </div>
+    <div class="example">
+      <div class="example-icon">🕯️</div>
+      <div>
+        <strong>Djegia e një lënde djegëse</strong>
+        <p>Gjatë djegies, energjia kimike shndërrohet kryesisht në energji termike dhe dritore.</p>
+      </div>
+    </div>
+    <div class="example">
+      <div class="example-icon">🔦</div>
+      <div>
+        <strong>Bateria e një elektrik dore</strong>
+        <p>Reaksionet kimike në bateri mundësojnë kalimin e energjisë te qarku elektrik, ku llamba e shndërron atë në dritë dhe nxehtësi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">📊</span>
+    Krahasimi i burimeve
+  </h2>
+  <p class="lead">Burime të ndryshme kimike përdoren për qëllime të ndryshme.</p>
+  <table class="comparison">
+    <thead>
+      <tr>
+        <th>Burimi</th>
+        <th>Përdorimi</th>
+        <th>Shndërrimi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ushqimi</td>
+        <td>Proceset jetësore</td>
+        <td>Kimike në forma të tjera</td>
+      </tr>
+      <tr>
+        <td>Dru / gaz</td>
+        <td>Ngrohje dhe gatim</td>
+        <td>Kryesisht në termike</td>
+      </tr>
+      <tr>
+        <td>Bateria</td>
+        <td>Pajisje elektrike</td>
+        <td>Kimike në elektrike</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="info">
+    <strong>Kujdes me dallimin:</strong> Energjia elektrike që
+    furnizohet drejtpërdrejt nga rrjeti nuk është vetë burim
+    kimik. Por ajo mund të prodhohet nga bateritë përmes
+    reaksioneve kimike.
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">🌍</span>
+    Burimet dhe mjedisi
+  </h2>
+  <p>
+    Përdorimi i lëndëve djegëse mund të çlirojë ndotës dhe gaze
+    që ndikojnë në cilësinë e ajrit dhe klimë. Edhe bateritë
+    kërkojnë trajtim të kujdesshëm pas përdorimit.
+  </p>
+  <div class="example-list">
+    <div class="example">
+      <div class="example-icon">🌳</div>
+      <div>
+        <strong>Biomasa</strong>
+        <p>Materiale organike, si druri dhe mbetjet bimore, mund të përdoren si burime energjie.</p>
+      </div>
+    </div>
+    <div class="example">
+      <div class="example-icon">♻️</div>
+      <div>
+        <strong>Riciklimi i baterive</strong>
+        <p>Bateritë nuk duhen hedhur në natyrë ose në zjarr. Ato dorëzohen në pika të posaçme grumbullimi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">🔬</span>
+    Veprimtari praktike
+  </h2>
+  <div class="activity-box">
+    <h3>Gjej energjinë kimike rreth teje!</h3>
+    <p><strong>Qëllimi:</strong> Të dallojmë burimet e energjisë kimike në jetën e përditshme.</p>
+    <ol class="activity-steps">
+      <li>Vëzhgo etiketën e një produkti ushqimor dhe gjej informacionin për energjinë ushqimore.</li>
+      <li>Vëzhgo një bateri të zakonshme dhe lexo shënimet e saj.</li>
+      <li>Shëno një shembull të një lënde djegëse që përdoret në banesë.</li>
+      <li>Klasifikoji shembujt sipas përdorimit të tyre.</li>
+      <li>Shpjego në çfarë forme shndërrohet energjia në secilin rast.</li>
+    </ol>
+    <div class="warning">
+      <strong>Siguria:</strong> Mos hap bateri, mos provo të ndezësh
+      lëndë djegëse dhe mos prek pajisje elektrike apo instalime gazi.
+      Veprimtaria është vetëm vëzhguese.
+    </div>
+  </div>
+</section>
+
+<section class="challenge">
+  <h3>🧠 Sfida e mendimit</h3>
+  <p>
+    Një elektrik dore punon me bateri. Një tjetër pajisje ndriçon
+    duke përdorur energjinë e marrë nga ushqimi i një personi që
+    rrotullon një gjenerator me biçikletë.
+  </p>
+  <p>
+    Gjej ngjashmërinë dhe dallimin në rrugën që ndjek energjia
+    deri në prodhimin e dritës.
+  </p>
+  <p><strong>Pyetje:</strong> Pse në të dy rastet energjia përfundon duke u shndërruar në energji elektrike para se të prodhohet drita?</p>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">✍️</span>
+    Ushtrime për të kontrolluar njohuritë
+  </h2>
+
+  <div class="exercise">
+    <p>1. Cili nga këta është burim i energjisë kimike?</p>
+    <label><input type="radio" name="e1" value="a"> Drita e Diellit</label>
+    <label><input type="radio" name="e1" value="b"> Ushqimi</label>
+    <label><input type="radio" name="e1" value="c"> Tingulli</label>
+  </div>
+
+  <div class="exercise">
+    <p>2. Çfarë prodhojnë reaksionet kimike në një bateri?</p>
+    <label><input type="radio" name="e2" value="a"> Energji elektrike</label>
+    <label><input type="radio" name="e2" value="b"> Vetëm tingull</label>
+    <label><input type="radio" name="e2" value="c"> Vetëm dritë</label>
+  </div>
+
+  <div class="exercise">
+    <p>3. Çfarë ndodh gjatë djegies së një lënde djegëse?</p>
+    <label><input type="radio" name="e3" value="a"> Energjia kimike nuk ndryshon</label>
+    <label><input type="radio" name="e3" value="b"> Energjia shndërrohet kryesisht në termike</label>
+    <label><input type="radio" name="e3" value="c"> Zhduket energjia</label>
+  </div>
+
+  <button type="button" onclick="checkExercises()">Kontrollo përgjigjet</button>
+  <div class="feedback" id="exercise-result" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">🏆</span>
+    Test vetëvlerësimi
+  </h2>
+  <p class="lead">Zgjidh përgjigjen e saktë për secilën pyetje. Çdo përgjigje e saktë vlen 1 pikë.</p>
+
+  <div class="quiz-question">
+    <h3>1. Energjia kimike lidhet me:</h3>
+    <label><input type="radio" name="q1" value="a"> Organizimin dhe ndërveprimin e grimcave në lëndë</label>
+    <label><input type="radio" name="q1" value="b"> Vetëm temperaturën</label>
+    <label><input type="radio" name="q1" value="c"> Vetëm lëvizjen e trupave</label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>2. Cili është shembull i një burimi kimik të energjisë?</h3>
+    <label><input type="radio" name="q2" value="a"> Një pasqyrë</label>
+    <label><input type="radio" name="q2" value="b"> Një bateri</label>
+    <label><input type="radio" name="q2" value="c"> Një lente</label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>3. Gjatë djegies së drurit, energjia kimike shndërrohet kryesisht në:</h3>
+    <label><input type="radio" name="q3" value="a"> Energji termike</label>
+    <label><input type="radio" name="q3" value="b"> Energji zanore</label>
+    <label><input type="radio" name="q3" value="c"> Energji magnetike</label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>4. Cili është një përdorim i energjisë kimike të ushqimit?</h3>
+    <label><input type="radio" name="q4" value="a"> Formimi i hijes</label>
+    <label><input type="radio" name="q4" value="b"> Lëvizja e trupit</label>
+    <label><input type="radio" name="q4" value="c"> Pasqyrimi i dritës</label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>5. Si duhet të veprojmë me bateritë e përdorura?</h3>
+    <label><input type="radio" name="q5" value="a"> T'i hedhim në zjarr</label>
+    <label><input type="radio" name="q5" value="b"> T'i hapim për të parë brendësinë</label>
+    <label><input type="radio" name="q5" value="c"> T'i dorëzojmë në pika të posaçme grumbullimi</label>
+  </div>
+
+  <button type="button" onclick="checkQuiz()">Përfundo testin</button>
+  <div id="quiz-result" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">
+    <span class="section-icon">📌</span>
+    Përmbledhje
+  </h2>
+  <div class="summary">
+    <div>⚗️ Energjia kimike lidhet me ndërveprimet dhe organizimin e grimcave në lëndë.</div>
+    <div>🍎 Ushqimet janë burime kimike që trupi i përdor për proceset jetësore.</div>
+    <div>🪵 Lëndët djegëse çlirojnë energji gjatë reaksioneve të djegies.</div>
+    <div>🔋 Bateritë shndërrojnë energjinë kimike në energji elektrike.</div>
+    <div>♻️ Burimet dhe mbetjet energjetike duhen përdorur me përgjegjësi.</div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>Krijuar nga Aurel Hada</p>
+  <p>© 2026 EDU SCIENCE</p>
+</footer>
+
+<script>
+function checkExercises(){
+  const answers={e1:"b",e2:"a",e3:"b"};
+  let score=0;
+  let total=Object.keys(answers).length;
+
+  for(const key in answers){
+    const selected=document.querySelector('input[name="'+key+'"]:checked');
+    if(selected && selected.value===answers[key]) score++;
+  }
+
+  const result=document.getElementById("exercise-result");
+  result.textContent="Rezultati: "+score+" nga "+total+" përgjigje të sakta.";
+}
+
+function checkQuiz(){
+  const answers={q1:"a",q2:"b",q3:"a",q4:"b",q5:"c"};
+  let score=0;
+  let total=Object.keys(answers).length;
+
+  for(const key in answers){
+    const selected=document.querySelector('input[name="'+key+'"]:checked');
+    if(selected && selected.value===answers[key]) score++;
+  }
+
+  const result=document.getElementById("quiz-result");
+  result.style.display="block";
+
+  let message="";
+  if(score===5){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=3){
+    message="Punë e mirë! Rishiko edhe një herë pyetjet ku gabove.";
+  }else{
+    message="Vazhdo të mësosh dhe provo përsëri!";
+  }
+
+  result.textContent="Rezultati: "+score+" / "+total+" pikë. "+message;
+}
+</script>
+
+</body>
+</html>
