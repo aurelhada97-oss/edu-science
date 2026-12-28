@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si bashkëvepron drita me lëndën, përmes shpjegimeve, shembujve dhe simulimeve interaktive.">
+<title>Lënda dhe drita | EDU SCIENCE</title>
+<style>
+:root{--navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;--light:#edf4fc;--text:#26364b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#cbdcf0;border-left:3px solid var(--cyan);padding-left:10px}
+.hero{background:linear-gradient(120deg,#071a35,#124c86,#1677d2);color:white;padding:48px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 15px}
+.hero p{color:#e1efff}
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:200px}
+.prism{width:170px;height:150px;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(135deg,#b8f5ff,#fff 45%,#5c9eff);filter:drop-shadow(0 0 25px #45d6c5)}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 7px 22px #102b5010;border:1px solid #e1eaf5}
+h2{color:var(--navy);margin-top:0;font-size:25px}h3{color:#145c9c}
+.tag{display:inline-block;background:#e1f7f5;color:#087d75;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.question{background:#fff8e8;border-left:5px solid #f2b544;padding:17px;border-radius:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.item{background:#f3f8ff;border-radius:13px;padding:16px;border-top:4px solid var(--blue)}
+.item strong{color:var(--navy);display:block;margin-bottom:7px}
+.note{background:#eaf7ff;border-left:4px solid var(--blue);padding:14px;border-radius:9px}
+.example{background:#f1fbf8;border-left:4px solid #24a88e;padding:14px;border-radius:9px}
+.diagram{background:#071a35;border-radius:15px;padding:20px;color:white;text-align:center;margin:18px 0;overflow:hidden}
+.diagram svg{width:100%;max-width:700px;height:auto}
+.simulator{background:#071a35;color:white;padding:20px;border-radius:15px}
+.simulator canvas{width:100%;height:240px;background:#0d294c;border-radius:10px;display:block;margin:12px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#526b87}
+select{padding:9px;border-radius:8px;border:1px solid #b7c9dc}
+.activity{background:#fff8e8;border:1px solid #f3dfad;padding:18px;border-radius:13px}
+.exercise{border:1px solid #dce7f3;border-radius:12px;padding:15px;margin:12px 0}
+.exercise label{display:block;margin:7px 0;cursor:pointer}
+.score{font-size:20px;font-weight:bold;color:var(--navy)}
+.back{display:inline-block;text-decoration:none;background:white;color:var(--navy);padding:10px 15px;border-radius:9px;font-weight:bold}
+footer{text-align:center;padding:25px;background:var(--navy);color:#dcecff}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:38px 6%}.grid3{grid-template-columns:1fr}.card{padding:18px}.hero-art{min-height:140px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EDU <span>SCIENCE</span></div>
+<div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</header>
+<section class="hero">
+<div>
+<div class="tag">FIZIKË • KLASA 8</div>
+<h1>Lënda dhe drita</h1>
+<p>Pse mund të shohim përmes xhamit, por jo përmes murit? Zbulo si bashkëvepron drita me materiale të ndryshme dhe si përcaktohet kalimi i saj nëpër to.</p>
+</div>
+<div class="hero-art"><div class="prism"></div></div>
+</section>
+<main class="container">
+<section class="card">
+<div class="tag">NISIM NGA JETA E PËRDITSHME</div>
+<h2>Situatë problemore</h2>
+<div class="question">
+Në një ditë me diell, shikon jashtë përmes dritares, por nuk mund të shohësh përmes murit. Ndërsa përmes një perdeje të hollë, drita kalon, por pamja nuk është e qartë.
+<strong>Pse ndodh kjo? A sillet drita njësoj kur bie mbi materiale të ndryshme?</strong>
+</div>
+</section>
+<section class="card">
+<h2>Rezultatet e të nxënit</h2>
+<div class="grid3">
+<div class="item"><strong>Niveli bazë</strong>Dallon materialet transparente, gjysmëtransparente dhe të patejdukshme.</div>
+<div class="item"><strong>Niveli mesatar</strong>Shpjegon si kalon, përthithet dhe shpërndahet drita në materiale të ndryshme.</div>
+<div class="item"><strong>Niveli i lartë</strong>Argumenton zgjedhjen e materialeve të përshtatshme për situata të ndryshme, duke u bazuar në vetitë e tyre optike.</div>
+</div>
+</section>
+<section class="card">
+<h2>1. Çfarë ndodh kur drita bie mbi një material?</h2>
+<p>Kur drita bie mbi një material, ajo mund të sillet në disa mënyra. Një pjesë mund të kalojë përmes materialit, një pjesë mund të përthithet dhe një pjesë mund të reflektohet ose të shpërndahet.</p>
+<div class="diagram">
+<h3 style="color:white">Bashkëveprimi i dritës me lëndën</h3>
+<svg viewBox="0 0 700 230" role="img" aria-label="Drita bie mbi një material dhe ndahet në rreze të transmetuara, të reflektuara dhe të përthithura">
+<rect x="300" y="45" width="100" height="140" rx="8" fill="#4b9acb" opacity=".8"/>
+<path d="M40 115 L300 115" stroke="#ffd166" stroke-width="5"/>
+<path d="M300 115 L250 85" stroke="#45d6c5" stroke-width="4"/>
+<path d="M400 115 L650 115" stroke="#ffd166" stroke-width="5"/>
+<path d="M350 115 L350 185" stroke="#ff7b7b" stroke-width="4"/>
+<g fill="white" font-size="16">
+<text x="45" y="95">Drita hyrëse</text>
+<text x="420" y="95">Drita e kaluar</text>
+<text x="190" y="55">E reflektuar</text>
+<text x="365" y="210">E përthithur</text>
+</g>
+</svg>
+<p style="color:#dcecff">Skemë ilustruese: mënyrat e mundshme të bashkëveprimit të dritës me një material.</p>
+</div>
+<ul>
+<li><strong>Kalimi i dritës:</strong> drita kalon nëpër material.</li>
+<li><strong>Përthithja:</strong> materiali merr një pjesë të energjisë së dritës.</li>
+<li><strong>Reflektimi:</strong> drita kthehet nga sipërfaqja e materialit.</li>
+<li><strong>Shpërndarja:</strong> drita ndryshon drejtime në shumë drejtime, për shembull kur kalon nëpër materiale të turbullta.</li>
+</ul>
+<div class="note">Një material mund të lejojë kalimin e dritës dhe njëkohësisht të reflektojë ose të përthithë një pjesë të saj.</div>
+</section>
+<section class="card">
+<h2>2. Materialet sipas kalimit të dritës</h2>
+<div class="grid3">
+<div class="item">
+<strong>Materiale transparente</strong>
+<p>Lejojnë kalimin e dritës dhe mundësojnë të shohim qartë përmes tyre.</p>
+<p><b>Shembuj:</b> qelqi i pastër, uji i pastër, ajri.</p>
+</div>
+<div class="item">
+<strong>Materiale gjysmëtransparente</strong>
+<p>Lejojnë kalimin e një pjese të dritës, por shpërndajnë atë, prandaj pamja nuk është e qartë.</p>
+<p><b>Shembuj:</b> xhami i mjegulluar, letra e kalkut.</p>
+</div>
+<div class="item">
+<strong>Materiale të patejdukshme</strong>
+<p>Nuk lejojnë kalimin e dritës përmes tyre.</p>
+<p><b>Shembuj:</b> druri, metali, muri.</p>
+</div>
+</div>
+<div class="example">
+<strong>Shembull praktik:</strong> Dritaret ndërtohen zakonisht me qelq transparent për të lejuar hyrjen e dritës dhe për të mundësuar shikimin jashtë. Perdet mund të shpërndajnë dritën dhe të zvogëlojnë qartësinë e pamjes.
+</div>
+</section>
+<section class="card">
+<h2>3. Pse disa materiale janë të tejdukshme dhe disa jo?</h2>
+<p>Qartësia e pamjes varet nga mënyra se si materiali lejon kalimin e dritës. Në materialet transparente, drita kalon në mënyrë të tillë që ruhet informacioni i pamjes. Në materialet gjysmëtransparente, drita shpërndahet në drejtime të ndryshme dhe pamja bëhet e paqartë.</p>
+<p>Materialet e patejdukshme e pengojnë dritën të kalojë përmes tyre. Ato mund ta reflektojnë ose ta përthithin dritën që bie mbi to.</p>
+</section>
+<section class="card">
+<h2>4. Simulim interaktiv: Zgjidh materialin</h2>
+<p>Zgjidh një material dhe vëzhgo se çfarë ndodh me dritën që bie mbi të.</p>
+<div class="simulator">
+<strong>Laboratori virtual</strong>
+<div class="controls">
+<label for="material">Materiali:</label>
+<select id="material">
+<option value="transparent">Qelq i pastër</option>
+<option value="translucent">Xham i mjegulluar</option>
+<option value="opaque">Pllakë druri</option>
+</select>
+</div>
+<canvas id="materialCanvas" width="700" height="240"></canvas>
+<p id="materialInfo" aria-live="polite">Drita kalon përmes qelqit të pastër dhe pamja ruhet e qartë.</p>
+</div>
+</section>
+<section class="card">
+<h2>5. Veprimtari praktike: Cilat materiale e lejojnë dritën të kalojë?</h2>
+<div class="activity">
+<h3>Materialet</h3>
+<ul>
+<li>Një elektrik dore.</li>
+<li>Një copë qelqi transparent, vetëm nëse është e sigurt dhe pa skaje të mprehta.</li>
+<li>Një fletë letre e kalkut ose material tjetër gjysmëtransparent.</li>
+<li>Një copë kartoni.</li>
+</ul>
+<h3>Hapat</h3>
+<ol>
+<li>Vendos secilin material përpara burimit të dritës, një nga një.</li>
+<li>Vëzhgo nëse drita kalon përmes tij.</li>
+<li>Vëzhgo nëse mund të dallosh qartë objektet përtej materialit.</li>
+<li>Regjistro vëzhgimet në tabelë.</li>
+</ol>
+<table style="width:100%;border-collapse:collapse;margin-top:12px">
+<tr style="background:#eaf2fb"><th style="border:1px solid #ccd8e5;padding:8px">Materiali</th><th style="border:1px solid #ccd8e5;padding:8px">Kalimi i dritës</th><th style="border:1px solid #ccd8e5;padding:8px">Lloji</th></tr>
+<tr><td style="border:1px solid #ccd8e5;padding:8px">Qelq i pastër</td><td style="border:1px solid #ccd8e5;padding:8px">Po</td><td style="border:1px solid #ccd8e5;padding:8px">Transparent</td></tr>
+<tr><td style="border:1px solid #ccd8e5;padding:8px">Letër kalku</td><td style="border:1px solid #ccd8e5;padding:8px">Pjesërisht</td><td style="border:1px solid #ccd8e5;padding:8px">Gjysmëtransparent</td></tr>
+<tr><td style="border:1px solid #ccd8e5;padding:8px">Karton</td><td style="border:1px solid #ccd8e5;padding:8px">Jo</td><td style="border:1px solid #ccd8e5;padding:8px">I patejdukshëm</td></tr>
+</table>
+<p><strong>Pyetje:</strong> A mund të jetë një material transparent për dritën, por të mos jetë i tejdukshëm për shkak të sipërfaqes së tij? Diskuto me shokët.</p>
+<p class="note"><strong>Kujdes:</strong> Mos përdor xham të thyer ose materiale me skaje të mprehta. Mos drejto elektrik dorën drejt syve.</p>
+</div>
+</section>
+<section class="card">
+<h2>6. Sfido mendimin tënd</h2>
+<div class="question">
+Pse përdoret xhami i mjegulluar në disa dyer ose dritare të banjës, në vend të xhamit plotësisht transparent?
+</div>
+<p>Shpjego duke përdorur njohuritë për kalimin dhe shpërndarjen e dritës.</p>
+</section>
+<section class="card">
+<h2>7. Test vetëvlerësimi</h2>
+<p>Zgjidh përgjigjen e saktë. Çdo pyetje vlen 1 pikë.</p>
+<form id="quiz">
+<div class="exercise">
+<strong>1. Cili material është transparent?</strong>
+<label><input type="radio" name="q1" value="a"> Druri</label>
+<label><input type="radio" name="q1" value="b"> Qelqi i pastër</label>
+<label><input type="radio" name="q1" value="c"> Metali</label>
+</div>
+<div class="exercise">
+<strong>2. Çfarë karakterizon një material gjysmëtransparent?</strong>
+<label><input type="radio" name="q2" value="a"> Nuk lejon fare dritën të kalojë</label>
+<label><input type="radio" name="q2" value="b"> Lejon dritën të kalojë, por e shpërndan</label>
+<label><input type="radio" name="q2" value="c"> Prodhon vetë dritë</label>
+</div>
+<div class="exercise">
+<strong>3. Çfarë ndodh me dritën që përthithet nga një material?</strong>
+<label><input type="radio" name="q3" value="a"> Materiali merr energji nga drita</label>
+<label><input type="radio" name="q3" value="b"> Drita kalon gjithmonë e pandryshuar</label>
+<label><input type="radio" name="q3" value="c"> Materiali bëhet transparent</label>
+</div>
+<div class="exercise">
+<strong>4. Cili është shembull i materialit të patejdukshëm?</strong>
+<label><input type="radio" name="q4" value="a"> Ajri</label>
+<label><input type="radio" name="q4" value="b"> Uji i pastër</label>
+<label><input type="radio" name="q4" value="c"> Muri</label>
+</div>
+<div class="exercise">
+<strong>5. Pse nuk shohim qartë përmes xhamit të mjegulluar?</strong>
+<label><input type="radio" name="q5" value="a"> Sepse drita shpërndahet në drejtime të ndryshme</label>
+<label><input type="radio" name="q5" value="b"> Sepse xhami prodhon dritë</label>
+<label><input type="radio" name="q5" value="c"> Sepse drita nuk ekziston</label>
+</div>
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>8. Përmbledhje</h2>
+<ul>
+<li>Drita mund të kalojë, të reflektohet, të shpërndahet ose të përthithet nga materialet.</li>
+<li>Materialet transparente lejojnë kalimin e dritës dhe pamje të qartë.</li>
+<li>Materialet gjysmëtransparente lejojnë kalimin e dritës, por shpërndajnë një pjesë të saj.</li>
+<li>Materialet e patejdukshme nuk lejojnë kalimin e dritës përmes tyre.</li>
+<li>Vetitë optike të materialeve përcaktojnë përdorimin e tyre në jetën e përditshme.</li>
+</ul>
+</section>
+<div style="text-align:center;margin:30px 0">
+<a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+</div>
+</main>
+<footer>
+<strong>EDU SCIENCE</strong><br>
+Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+const canvas=document.getElementById("materialCanvas");
+const ctx=canvas.getContext("2d");
+const material=document.getElementById("material");
+const info=document.getElementById("materialInfo");
+function drawMaterial(){
+ const type=material.value;
+ ctx.clearRect(0,0,700,240);
+ // Burimi i dritës
+ ctx.fillStyle="#ffd166";
+ ctx.beginPath();ctx.arc(65,120,18,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#fff";ctx.font="14px Arial";ctx.fillText("Burimi",42,158);
+ // Rrezet hyrëse
+ ctx.strokeStyle="#ffd166";ctx.lineWidth=3;
+ for(let y of [-35,0,35]){
+  ctx.beginPath();ctx.moveTo(85,120);ctx.lineTo(290,120+y);ctx.stroke();
+ }
+ // Materiali
+ if(type==="transparent"){
+  ctx.fillStyle="rgba(100,200,255,.35)";
+  ctx.strokeStyle="#9ee8ff";
+  ctx.lineWidth=3;
+  ctx.fillRect(290,45,35,150);ctx.strokeRect(290,45,35,150);
+  ctx.strokeStyle="#ffd166";ctx.lineWidth=3;
+  for(let y of [-35,0,35]){
+   ctx.beginPath();ctx.moveTo(325,120+y);ctx.lineTo(650,120+y);ctx.stroke();
+  }
+  info.textContent="Qelqi i pastër: drita kalon dhe pamja përmes materialit mbetet e qartë.";
+ }else if(type==="translucent"){
+  ctx.fillStyle="rgba(180,210,225,.55)";
+  ctx.fillRect(290,45,35,150);
+  ctx.strokeStyle="#ffd166";ctx.lineWidth=2;
+  const ends=[70,120,170];
+  for(let i=0;i<3;i++){
+   ctx.beginPath();ctx.moveTo(325,120+[-35,0,35][i]);ctx.lineTo(650,ends[i]);ctx.stroke();
+  }
+  info.textContent="Xham i mjegulluar: drita kalon, por shpërndahet në drejtime të ndryshme. Pamja nuk është e qartë.";
+ }else{
+  ctx.fillStyle="#9b7653";ctx.fillRect(290,45,35,150);
+  ctx.fillStyle="#fff";ctx.font="14px Arial";ctx.fillText("Pengon kalimin",340,125);
+  info.textContent="Pllakë druri: drita nuk kalon përmes saj. Ajo mund të reflektohet ose të përthithet.";
+ }
+ ctx.fillStyle="#fff";ctx.font="14px Arial";
+ ctx.fillText("Materiali",280,30);
+ ctx.fillText("Drejtimi i dritës",490,215);
+}
+material.addEventListener("change",drawMaterial);
+drawMaterial();
+function checkQuiz(){
+ const answers={q1:"b",q2:"b",q3:"a",q4:"c",q5:"a"};
+ let score=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected&&selected.value===answers[q])score++;
+ }
+ const result=document.getElementById("result");
+ result.innerHTML="<p class='score'>Rezultati: "+score+"/5 pikë</p>"+
+ (score===5?"Shkëlqyeshëm!":"Rishiko përgjigjet dhe provo përsëri.");
+}
+function resetQuiz(){document.getElementById("result").textContent="";}
+</script>
+</body>
+</html>
