@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veprimtari Praktike – Shëmbëllimi në Pasqyrën e Rrafshët | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari praktike interaktive për të zbuluar vetitë e shëmbëllimit në pasqyrën e rrafshët.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --ink:#20334d;
+  --muted:#60738d;
+  --white:#fff;
+  --green:#16865b;
+  --orange:#f0a43a;
+  --shadow:0 12px 32px rgba(16,43,80,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#f4f8fd;
+  line-height:1.65;
+}
+header{
+  background:rgba(16,43,80,.97);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c8ddf3;border-left:2px solid var(--cyan);padding-left:10px}
+.back{
+  display:inline-block;
+  color:white;
+  text-decoration:none;
+  background:#ffffff18;
+  border:1px solid #ffffff40;
+  border-radius:25px;
+  padding:9px 15px;
+  font-size:13px;
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:55px 7% 60px;
+  color:white;
+  background:radial-gradient(circle at 85% 25%,#2586d7 0,transparent 28%),
+             linear-gradient(120deg,#102b50,#145b9e);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  right:-100px;bottom:-180px;
+  border:2px solid #ffffff30;border-radius:50%;
+  box-shadow:0 0 0 30px #ffffff0a,0 0 0 60px #ffffff08;
+}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.eyebrow{color:var(--cyan);font-weight:bold;font-size:13px;letter-spacing:1.5px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}
+.hero p{max-width:680px;color:#e1efff;font-size:17px}
+.hero-art{
+  margin-top:25px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.art-item{
+  background:#ffffff17;border:1px solid #ffffff35;
+  padding:12px 16px;border-radius:15px;font-size:14px;
+}
+.art-item strong{color:var(--cyan)}
+.container{max-width:1100px;margin:auto;padding:30px 5% 65px}
+.card{
+  background:white;border-radius:20px;padding:25px;
+  margin:22px 0;box-shadow:var(--shadow);
+  border:1px solid #e4edf7;
+}
+.section-title{font-size:23px;color:var(--navy);margin:0 0 14px}
+.section-title span{color:var(--blue)}
+.intro{
+  background:linear-gradient(120deg,#e8f5ff,#f1fffd);
+  border-left:5px solid var(--cyan);
+}
+.intro strong{color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{
+  background:#f4f8fd;border-radius:14px;padding:17px;
+  border-top:4px solid var(--blue);
+}
+.outcome small{color:var(--blue);font-weight:bold}
+.outcome p{margin:7px 0 0;font-size:14px}
+.level{font-size:12px;font-weight:bold;color:var(--muted)}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{
+  position:relative;padding:16px 16px 16px 58px;
+  background:#f5f9fe;border-radius:14px;
+}
+.step:before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:15px;top:15px;
+  width:29px;height:29px;border-radius:50%;
+  background:var(--blue);color:white;
+  display:grid;place-items:center;font-weight:bold;
+}
+.materials{display:flex;gap:10px;flex-wrap:wrap}
+.material{
+  padding:10px 14px;border-radius:12px;background:#eaf4ff;
+  color:#174c7e;font-weight:bold;font-size:14px;
+}
+.note{
+  background:#fff7e8;border-left:4px solid var(--orange);
+  border-radius:10px;padding:13px 16px;margin-top:15px;
+}
+.diagram-wrap{background:#f5f9fe;border-radius:16px;padding:12px}
+.diagram-wrap svg{display:block;width:100%;height:auto}
+.simulator{
+  background:linear-gradient(140deg,#102b50,#174e82);
+  color:white;border-radius:18px;padding:22px;
+}
+.simulator h3{margin-top:0}
+.simulator p{color:#d8eaff}
+.sim-controls{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:14px 0}
+.sim-controls input{flex:1;min-width:160px;accent-color:var(--cyan)}
+.sim-controls strong{color:var(--cyan)}
+#mirrorCanvas{
+  width:100%;height:auto;display:block;
+  background:#f8fbff;border-radius:13px;
+}
+.sim-result{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;
+}
+.result-box{
+  background:#ffffff16;border:1px solid #ffffff30;
+  padding:12px;border-radius:12px;text-align:center;
+}
+.result-box small{display:block;color:#c7e0fa}
+.result-box strong{color:var(--cyan);font-size:19px}
+.question{
+  padding:16px;background:#f5f9fe;border-radius:14px;margin:13px 0;
+}
+.question p{font-weight:bold;margin:0 0 10px}
+.question label{display:block;padding:7px 9px;margin:5px 0;border-radius:8px;cursor:pointer}
+.question label:hover{background:#e7f2ff}
+button{
+  border:0;border-radius:25px;padding:12px 19px;
+  background:var(--blue);color:white;font-weight:bold;
+  cursor:pointer;font-size:14px;
+}
+button:hover{filter:brightness(1.08)}
+.secondary{background:#e8f2fc;color:#174c7e}
+.feedback{font-weight:bold;margin-top:12px}
+.challenge{
+  background:linear-gradient(120deg,#e9f8f6,#edf5ff);
+  border:1px solid #ccebe6;
+}
+.summary-list{padding-left:20px}
+.summary-list li{margin:8px 0}
+footer{
+  text-align:center;background:var(--navy);color:#c7d8eb;
+  padding:25px 15px;font-size:13px;
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:1fr}
+  .sim-result{grid-template-columns:1fr}
+  .card{padding:19px}
+  .hero{padding:42px 6%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">FIZIKË • KLASA 8 • VEPRIMTARI PRAKTIKE</div>
+    <h1>Çfarë ndodh pas pasqyrës?</h1>
+    <p>Eksploro shëmbëllimin në pasqyrën e rrafshët. Vëzhgo, mat, krahaso dhe zbulo pse shëmbëllimi duket sikur ndodhet pas pasqyrës!</p>
+    <div class="hero-art">
+      <div class="art-item">🪞 <strong>Pasqyra</strong></div>
+      <div class="art-item">📏 <strong>Matja</strong></div>
+      <div class="art-item">🔍 <strong>Vëzhgimi</strong></div>
+      <div class="art-item">💡 <strong>Zbulimi</strong></div>
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="card intro">
+  <h2 class="section-title">🔎 Situata e të nxënit</h2>
+  <p>Qëndro përpara një pasqyre dhe lëviz një hap përpara. Çfarë ndodh me shëmbëllimin tënd? A duket sikur ai afrohet drejt teje? Nëse vendos një objekt 10 cm larg pasqyrës, sa larg saj duket shëmbëllimi?</p>
+  <p><strong>Pyetja udhëheqëse:</strong> A është largësia e shëmbëllimit pas pasqyrës e barabartë me largësinë e objektit përpara saj?</p>
+</section>
+<section class="card">
+  <h2 class="section-title">🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="outcome">
+      <small>NIVELI BAZË</small>
+      <p>Përshkruan pamjen dhe madhësinë e shëmbëllimit në pasqyrën e rrafshët.</p>
+    </div>
+    <div class="outcome">
+      <small>NIVELI MESATAR</small>
+      <p>Mat dhe krahason largësinë e objektit me largësinë e shëmbëllimit nga pasqyra.</p>
+    </div>
+    <div class="outcome">
+      <small>NIVELI I AVANCUAR</small>
+      <p>Shpjegon vetitë e shëmbëllimit duke u mbështetur në vëzhgimet dhe matjet e veprimtarisë.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2 class="section-title">🧰 Materialet e nevojshme</h2>
+  <div class="materials">
+    <span class="material">🪞 Pasqyrë e vogël e rrafshët</span>
+    <span class="material">📏 Vizore</span>
+    <span class="material">📄 Fletë e bardhë</span>
+    <span class="material">✏️ Laps</span>
+    <span class="material">🔴 Një objekt i vogël</span>
+  </div>
+  <div class="note">Kujdes: Përdor një pasqyrë të qëndrueshme, pa cepa të dëmtuar. Nëse pasqyra është prej xhami, veprimtaria duhet të kryhet me kujdes dhe nën mbikëqyrjen e një të rrituri.</div>
+</section>
+<section class="card">
+  <h2 class="section-title">🧪 Si ta zhvillosh veprimtarinë?</h2>
+  <div class="steps">
+    <div class="step"><strong>Vendos pasqyrën.</strong><br>Vendose pasqyrën vertikalisht mbi fletën e bardhë. Shëno vijën ku ndodhet pasqyra.</div>
+    <div class="step"><strong>Vendos objektin.</strong><br>Vendos objektin përpara pasqyrës, në një largësi të matur, për shembull 5 cm.</div>
+    <div class="step"><strong>Vëzhgo shëmbëllimin.</strong><br>Shiko pasqyrën dhe vëzhgo ku duket se ndodhet shëmbëllimi i objektit.</div>
+    <div class="step"><strong>Ndrysho largësinë.</strong><br>Zhvendos objektin në 10 cm dhe pastaj në 15 cm larg pasqyrës. Vëzhgo ndryshimin.</div>
+    <div class="step"><strong>Krahaso rezultatet.</strong><br>Plotëso tabelën dhe nxirr përfundimin. Shëmbëllimi virtual nuk mund të kapet në një ekran, sepse rrezet nuk bashkohen realisht pas pasqyrës.</div>
+  </div>
+</section>
+<section class="card">
+  <h2 class="section-title">📊 Tabela e vëzhgimeve</h2>
+  <p>Plotëso largësinë e objektit dhe vlerën që parashikon për largësinë e shëmbëllimit.</p>
+  <div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;text-align:center">
+    <thead>
+      <tr style="background:#eaf3fc;color:#153d68">
+        <th style="padding:12px;border:1px solid #d7e4f1">Prova</th>
+        <th style="padding:12px;border:1px solid #d7e4f1">Objekti nga pasqyra</th>
+        <th style="padding:12px;border:1px solid #d7e4f1">Shëmbëllimi pas pasqyrës</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:11px;border:1px solid #d7e4f1">1</td><td style="padding:11px;border:1px solid #d7e4f1">5 cm</td><td style="padding:11px;border:1px solid #d7e4f1">5 cm</td></tr>
+      <tr><td style="padding:11px;border:1px solid #d7e4f1">2</td><td style="padding:11px;border:1px solid #d7e4f1">10 cm</td><td style="padding:11px;border:1px solid #d7e4f1">10 cm</td></tr>
+      <tr><td style="padding:11px;border:1px solid #d7e4f1">3</td><td style="padding:11px;border:1px solid #d7e4f1">15 cm</td><td style="padding:11px;border:1px solid #d7e4f1">15 cm</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Vlerat e tabelës janë rezultatet e pritshme për një pasqyrë të rrafshët ideale. Gjatë veprimtarisë, shëno matjet dhe vëzhgimet e tua.</p>
+</section>
+<section class="card">
+  <h2 class="section-title">🕹️ Laboratori virtual – Lëviz objektin!</h2>
+  <p>Zhvendos rrëshqitësin. Shiko si ndryshon largësia e objektit dhe e shëmbëllimit. Vija në mes përfaqëson pasqyrën.</p>
+  <div class="simulator">
+    <h3>Pasqyra virtuale</h3>
+    <p>Objekti ndodhet përpara pasqyrës, ndërsa shëmbëllimi virtual duket pas saj.</p>
+    <canvas id="mirrorCanvas" width="700" height="300" aria-label="Simulim i objektit dhe shëmbëllimit në pasqyrë"></canvas>
+    <div class="sim-controls">
+      <label for="distance">Largësia e objektit:</label>
+      <input id="distance" type="range" min="2" max="12" value="6">
+      <strong><span id="distanceValue">6</span> cm</strong>
+    </div>
+    <div class="sim-result">
+      <div class="result-box"><small>Objekti</small><strong id="objectDistance">6 cm</strong></div>
+      <div class="result-box"><small>Shëmbëllimi</small><strong id="imageDistance">6 cm</strong></div>
+      <div class="result-box"><small>Largësia mes tyre</small><strong id="totalDistance">12 cm</strong></div>
+    </div>
+  </div>
+</section>
+<section class="card challenge">
+  <h2 class="section-title">🧠 Sfida e mendimit</h2>
+  <p>Një nxënës qëndron 2 m përpara një pasqyre të rrafshët. Ai afrohet 50 cm drejt pasqyrës.</p>
+  <p><strong>1.</strong> Sa larg pas pasqyrës duket shëmbëllimi pas lëvizjes?</p>
+  <p><strong>2.</strong> Sa është largësia midis nxënësit dhe shëmbëllimit të tij?</p>
+  <button class="secondary" onclick="document.getElementById('challengeAnswer').hidden=false">Shfaq zgjidhjen</button>
+  <div id="challengeAnswer" hidden>
+    <p><strong>Zgjidhja:</strong> Nxënësi tani ndodhet 1,5 m përpara pasqyrës. Shëmbëllimi duket 1,5 m pas saj. Largësia midis nxënësit dhe shëmbëllimit është 1,5 m + 1,5 m = <strong>3 m</strong>.</p>
+  </div>
+</section>
+<section class="card">
+  <h2 class="section-title">📝 Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="question">
+      <p>1. Si është shëmbëllimi në pasqyrën e rrafshët?</p>
+      <label><input type="radio" name="q1" value="a"> I përmbysur dhe më i vogël</label>
+      <label><input type="radio" name="q1" value="b"> I drejtë dhe me madhësi të njëjtë</label>
+      <label><input type="radio" name="q1" value="c"> Gjithmonë më i madh</label>
+    </div>
+    <div class="question">
+      <p>2. Nëse objekti është 8 cm larg pasqyrës, shëmbëllimi duket:</p>
+      <label><input type="radio" name="q2" value="a"> 4 cm pas pasqyrës</label>
+      <label><input type="radio" name="q2" value="b"> 8 cm pas pasqyrës</label>
+      <label><input type="radio" name="q2" value="c"> 16 cm pas pasqyrës</label>
+    </div>
+    <div class="question">
+      <p>3. Shëmbëllimi në pasqyrën e rrafshët është:</p>
+      <label><input type="radio" name="q3" value="a"> Real</label>
+      <label><input type="radio" name="q3" value="b"> Virtual</label>
+      <label><input type="radio" name="q3" value="c"> I dukshëm vetëm në errësirë</label>
+    </div>
+    <div class="question">
+      <p>4. Çfarë ndodh me shëmbëllimin kur objekti afrohet drejt pasqyrës?</p>
+      <label><input type="radio" name="q4" value="a"> Afrohet po aq drejt pasqyrës</label>
+      <label><input type="radio" name="q4" value="b"> Largohen të dy nga pasqyra</label>
+      <label><input type="radio" name="q4" value="c"> Zhduket</label>
+    </div>
+    <div class="question">
+      <p>5. Nëse objekti është 12 cm larg pasqyrës, sa është largësia midis objektit dhe shëmbëllimit?</p>
+      <label><input type="radio" name="q5" value="a"> 12 cm</label>
+      <label><input type="radio" name="q5" value="b"> 18 cm</label>
+      <label><input type="radio" name="q5" value="c"> 24 cm</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary" onclick="document.getElementById('quizResult').textContent=''">Rifillo</button>
+    <div id="quizResult" class="feedback" aria-live="polite"></div>
+  </form>
+</section>
+<section class="card">
+  <h2 class="section-title">💡 Çfarë mësuam?</h2>
+  <ul class="summary-list">
+    <li>Shëmbëllimi në pasqyrën e rrafshët është virtual dhe i drejtë.</li>
+    <li>Shëmbëllimi ka të njëjtën madhësi me objektin.</li>
+    <li>Largësia e shëmbëllimit pas pasqyrës është e barabartë me largësinë e objektit përpara saj.</li>
+    <li>Objekti dhe shëmbëllimi janë simetrikë në lidhje me sipërfaqen e pasqyrës.</li>
+    <li>Shëmbëllimi virtual nuk mund të projektohet në një ekran.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+const canvas=document.getElementById("mirrorCanvas");
+const ctx=canvas.getContext("2d");
+const slider=document.getElementById("distance");
+function drawMirror(){
+  const d=Number(slider.value);
+  const mirrorX=350;
+  const scale=19;
+  const offset=d*scale;
+  const objectX=mirrorX-offset;
+  const imageX=mirrorX+offset;
+  ctx.clearRect(0,0,700,300);
+  ctx.fillStyle="#f8fbff";
+  ctx.fillRect(0,0,700,300);
+  // Pasqyra
+  ctx.fillStyle="#9bd7ed";
+  ctx.fillRect(mirrorX-5,35,10,220);
+  ctx.strokeStyle="#1677d2";
+  ctx.lineWidth=3;
+  ctx.strokeRect(mirrorX-5,35,10,220);
+  for(let y=45;y<250;y+=18){
+    ctx.strokeStyle="#ffffff";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(mirrorX-5,y+7);
+    ctx.lineTo(mirrorX+5,y-7);
+    ctx.stroke();
+  }
+  // Boshti horizontal
+  ctx.strokeStyle="#8ca3bb";
+  ctx.lineWidth=1.5;
+  ctx.setLineDash([5,5]);
+  ctx.beginPath();
+  ctx.moveTo(35,220);
+  ctx.lineTo(665,220);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // Objekti
+  ctx.fillStyle="#1677d2";
+  ctx.beginPath();
+  ctx.arc(objectX,145,15,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillRect(objectX-9,160,18,48);
+  ctx.fillStyle="#102b50";
+  ctx.font="bold 14px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("OBJEKTI",objectX,245);
+  // Shëmbëllimi virtual
+  ctx.globalAlpha=.48;
+  ctx.fillStyle="#d94b68";
+  ctx.beginPath();
+  ctx.arc(imageX,145,15,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillRect(imageX-9,160,18,48);
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#a52c4a";
+  ctx.fillText("SHËMBËLLIMI",imageX,245);
+  // Distancat
+  ctx.strokeStyle="#1677d2";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(objectX,185);
+  ctx.lineTo(mirrorX-8,185);
+  ctx.stroke();
+  ctx.strokeStyle="#d94b68";
+  ctx.beginPath();
+  ctx.moveTo(mirrorX+8,185);
+  ctx.lineTo(imageX,185);
+  ctx.stroke();
+  ctx.fillStyle="#102b50";
+  ctx.font="bold 13px Arial";
+  ctx.fillText("PASQYRA",mirrorX,22);
+  ctx.fillStyle="#1677d2";
+  ctx.fillText(d+" cm",objectX+(mirrorX-objectX)/2,177);
+  ctx.fillStyle="#a52c4a";
+  ctx.fillText(d+" cm",mirrorX+(imageX-mirrorX)/2,177);
+  document.getElementById("distanceValue").textContent=d;
+  document.getElementById("objectDistance").textContent=d+" cm";
+  document.getElementById("imageDistance").textContent=d+" cm";
+  document.getElementById("totalDistance").textContent=(2*d)+" cm";
+}
+slider.addEventListener("input",drawMirror);
+drawMirror();
+function checkQuiz(){
+  const answers={q1:"b",q2:"b",q3:"b",q4:"a",q5:"c"};
+  let score=0;
+  let answered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected){
+      answered++;
+      if(selected.value===answers[q])score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(answered<5){
+    result.style.color="#b56a00";
+    result.textContent="Ke plotësuar "+answered+" nga 5 pyetje. Përgjigju të gjithave për të marrë rezultatin.";
+    return;
+  }
+  result.style.color=score>=4?"#16865b":"#b34b4b";
+  result.textContent="Rezultati yt: "+score+"/5. "+(score===5?"Shkëlqyeshëm!":"Rishiko shpjegimin dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
