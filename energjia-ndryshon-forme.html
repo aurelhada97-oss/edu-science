@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si shndërrohet energjia nga një formë në tjetrën. Shpjegime, shembuj, ushtrime dhe simulim interaktiv për Fizikën, Klasa 7.">
+<title>Energjia ndryshon formë | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f7fc;
+  --text:#26384d;
+  --muted:#64748b;
+  --white:#fff;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#d1e5f8;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+.header-label{
+  color:#cde8ff;
+  font-size:13px;
+}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1269b5);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"⚡  ⇄  💡";
+  position:absolute;
+  right:7%;
+  top:35px;
+  font-size:clamp(35px,7vw,75px);
+  opacity:.17;
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero small{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.15;
+  margin:12px 0;
+}
+.hero p{max-width:650px;color:#e1efff;font-size:17px}
+.container{
+  width:min(1050px,90%);
+  margin:30px auto 60px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  margin-bottom:24px;
+}
+h2{
+  color:var(--navy);
+  font-size:25px;
+  margin-top:0;
+}
+h3{color:#145b9c;margin-top:22px}
+.lead{font-size:17px}
+.situation{
+  border-left:5px solid var(--cyan);
+  background:#e9f9f7;
+  padding:18px 20px;
+  border-radius:12px;
+}
+.results{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
+}
+.result{
+  background:#f1f7fd;
+  border-radius:13px;
+  padding:17px;
+  border-top:4px solid var(--blue);
+}
+.result strong{color:var(--navy);display:block;margin-bottom:6px}
+.energy-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.energy{
+  border:1px solid #dce8f3;
+  border-radius:14px;
+  padding:18px;
+  background:#fbfdff;
+}
+.energy .symbol{font-size:35px}
+.energy h3{margin:5px 0}
+.flow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:16px 0;
+}
+.flow span{
+  background:#eaf4ff;
+  color:#124f8a;
+  border:1px solid #c8def2;
+  border-radius:10px;
+  padding:10px 13px;
+  font-weight:bold;
+  text-align:center;
+}
+.flow b{color:#168b9c;font-size:22px}
+.example{
+  background:#f5f9fd;
+  border:1px solid #dce8f3;
+  padding:16px;
+  border-radius:12px;
+  margin:12px 0;
+}
+.example strong{color:#145b9c}
+.note{
+  background:#fff8e7;
+  border-left:4px solid #e6a526;
+  padding:14px 17px;
+  border-radius:9px;
+}
+.advanced{
+  border:2px solid #8a6ad6;
+  background:linear-gradient(145deg,#fbf9ff,#f1edff);
+}
+.advanced-tag{
+  display:inline-block;
+  background:#7250b9;
+  color:white;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:.4px;
+}
+.formula{
+  text-align:center;
+  font-size:clamp(25px,5vw,36px);
+  font-weight:bold;
+  color:#543a9a;
+  background:white;
+  border:1px dashed #9b83d2;
+  padding:20px;
+  border-radius:14px;
+  margin:17px 0;
+}
+.variables{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:10px;
+}
+.variables div{
+  background:white;
+  border-radius:10px;
+  padding:13px;
+}
+.simulator{
+  background:white;
+  border:1px solid #ded5f3;
+  border-radius:15px;
+  padding:20px;
+  margin-top:20px;
+}
+.control{margin:20px 0}
+.control label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-weight:bold;
+  color:var(--navy);
+}
+input[type=range]{width:100%;accent-color:#7250b9;margin-top:12px}
+.result-box{
+  background:#eee9fb;
+  color:#49318b;
+  text-align:center;
+  padding:20px;
+  border-radius:13px;
+  margin-top:20px;
+}
+.result-box strong{
+  display:block;
+  font-size:34px;
+}
+.bar-bg{
+  height:15px;
+  background:#ddd5f0;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:13px;
+}
+.bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#8061c6,#45d6c5);
+  border-radius:20px;
+  transition:width .2s;
+}
+.solution{
+  background:#f1f8ff;
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+}
+.solution p{margin:7px 0}
+.exercise{
+  border:1px solid #dce8f3;
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+button{
+  border:0;
+  background:#1677d2;
+  color:white;
+  border-radius:9px;
+  padding:10px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:8px;
+}
+button:hover{background:#105b9f}
+.answer{
+  display:none;
+  background:#eaf8f3;
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+}
+.quiz-question{
+  padding:15px;
+  border-bottom:1px solid #e3ebf3;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#score{
+  font-weight:bold;
+  color:#126b51;
+  margin-top:15px;
+}
+footer{
+  background:var(--navy);
+  color:#d7e8f7;
+  text-align:center;
+  padding:25px 15px;
+  font-size:13px;
+}
+.back{
+  display:inline-block;
+  color:#1269b5;
+  font-weight:bold;
+  text-decoration:none;
+  margin:5px 0 25px;
+}
+.back:hover{text-decoration:underline}
+@media(max-width:600px){
+  .hero{padding:42px 6%}
+  .hero:after{right:5%;top:12px;font-size:38px}
+  .card{padding:19px}
+  .flow{gap:6px}
+  .flow span{padding:8px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div class="header-label">FIZIKË • KLASA 7</div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <small>TEMA MËSIMORE • 11</small>
+    <h1>Energjia ndryshon formë</h1>
+    <p>Energjia nuk shfaqet vetëm në një formë. Ajo mund të shndërrohet nga një formë në tjetrën dhe këtë e vërejmë kudo rreth nesh.</p>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+<section class="card situation">
+  <h2>🤔 Situatë e të nxënit</h2>
+  <p>Imagjino një biçikletë që zbret nga një kodër. Në majë të kodrës ajo ka energji për shkak të lartësisë. Gjatë zbritjes, biçikleta përshpejton. Çfarë ndodh me energjinë e saj?</p>
+  <p><strong>Pyetja kryesore:</strong> A mund të shndërrohet energjia nga një formë në një tjetër? Ku e vërejmë këtë në jetën tonë të përditshme?</p>
+</section>
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="results">
+    <div class="result">
+      <strong>Niveli bazë</strong>
+      Identifikon disa forma të energjisë dhe jep shembuj të shndërrimit të saj.
+    </div>
+    <div class="result">
+      <strong>Niveli mesatar</strong>
+      Përshkruan shndërrimet e energjisë në pajisje dhe situata të përditshme.
+    </div>
+    <div class="result">
+      <strong>Niveli i avancuar</strong>
+      Shpjegon lidhjen ndërmjet energjisë potenciale dhe kinetike dhe zbaton formulën e energjisë potenciale në ushtrime.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. A mund të ndryshojë forma e energjisë?</h2>
+  <p class="lead">Po! Energjia mund të shndërrohet nga një formë në një tjetër. Ky proces quhet <strong>shndërrim i energjisë</strong>.</p>
+  <p>Për shembull, kur ndezim një llambë, energjia elektrike shndërrohet kryesisht në energji drite dhe gjithashtu në energji termike.</p>
+  <div class="flow">
+    <span>Energjia elektrike</span><b>→</b>
+    <span>Energjia e dritës + energjia termike</span>
+  </div>
+  <h3>Shembuj nga jeta e përditshme</h3>
+  <div class="energy-grid">
+    <div class="energy">
+      <div class="symbol">🔦</div>
+      <h3>Elektrik dore</h3>
+      <p>Energjia kimike e baterisë shndërrohet në energji elektrike dhe më pas në energji drite dhe termike.</p>
+    </div>
+    <div class="energy">
+      <div class="symbol">🌀</div>
+      <h3>Ventilatori</h3>
+      <p>Energjia elektrike shndërrohet në energji kinetike të fletëve rrotulluese. Një pjesë shndërrohet edhe në tingull dhe nxehtësi.</p>
+    </div>
+    <div class="energy">
+      <div class="symbol">🔔</div>
+      <h3>Zilja elektrike</h3>
+      <p>Energjia elektrike shndërrohet në energji zanore.</p>
+    </div>
+    <div class="energy">
+      <div class="symbol">🚗</div>
+      <h3>Automobili</h3>
+      <p>Energjia kimike e karburantit shndërrohet në energji termike dhe kinetike, si dhe në forma të tjera.</p>
+    </div>
+    <div class="energy">
+      <div class="symbol">☀️</div>
+      <h3>Paneli diellor</h3>
+      <p>Energjia e rrezatimit diellor shndërrohet në energji elektrike.</p>
+    </div>
+    <div class="energy">
+      <div class="symbol">💧</div>
+      <h3>Hidrocentrali</h3>
+      <p>Energjia e ujit në lartësi shndërrohet në energji kinetike të ujit dhe më pas në energji elektrike.</p>
+    </div>
+  </div>
+  <div class="note">
+    <strong>Kujdes!</strong> Në një pajisje, energjia nuk shndërrohet gjithmonë vetëm në formën që dëshirojmë. Për shembull, një llambë prodhon dritë, por edhe nxehtësi.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Nga energjia potenciale në energji kinetike</h2>
+  <p>Kur një trup ndodhet në një lartësi, ai mund të ketë energji potenciale gravitacionale. Kur fillon të bjerë, lartësia e tij zvogëlohet dhe shpejtësia rritet.</p>
+  <div class="example">
+    <strong>Shembull: Një top që bie</strong>
+    <p>Në fillim, topi i mbajtur lart ka energji potenciale. Gjatë rënies, një pjesë e kësaj energjie shndërrohet në energji kinetike.</p>
+    <div class="flow">
+      <span>Topi lart<br>Ep e madhe</span><b>→</b>
+      <span>Topi gjatë rënies<br>Ep zvogëlohet<br>Ek rritet</span><b>→</b>
+      <span>Pranë tokës<br>Ek e madhe</span>
+    </div>
+  </div>
+  <p>E kundërta ndodh kur hedhim një top vertikalisht lart. Gjatë ngjitjes, shpejtësia e tij zvogëlohet, energjia kinetike zvogëlohet dhe energjia potenciale rritet.</p>
+  <div class="note">
+    Nëse neglizhojmë rezistencën e ajrit, energjia mekanike e topit ruhet gjatë lëvizjes: energjia potenciale dhe kinetike ndryshojnë, por shuma e tyre mbetet e njëjtë.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Provo të dallosh shndërrimet</h2>
+  <p>Lexo situatat dhe mendo se në çfarë forme shndërrohet energjia.</p>
+  <div class="exercise">
+    <strong>Situata A:</strong> Një fëmijë lëshon një makinë lodër që lëviz me bateri.
+    <button onclick="toggleAnswer('a')">Shfaq përgjigjen</button>
+    <div class="answer" id="a">Energjia kimike e baterisë shndërrohet në energji elektrike dhe më pas në energji kinetike të makinës, si dhe në tingull e nxehtësi.</div>
+  </div>
+  <div class="exercise">
+    <strong>Situata B:</strong> Një nxënës ngre një çantë nga dyshemeja në tavolinë.
+    <button onclick="toggleAnswer('b')">Shfaq përgjigjen</button>
+    <div class="answer" id="b">Energjia kimike e trupit të nxënësit përdoret për të kryer punë dhe rrit energjinë potenciale gravitacionale të çantës.</div>
+  </div>
+  <div class="exercise">
+    <strong>Situata C:</strong> Një altoparlant është ndezur.
+    <button onclick="toggleAnswer('c')">Shfaq përgjigjen</button>
+    <div class="answer" id="c">Energjia elektrike shndërrohet kryesisht në energji zanore, si dhe në energji termike.</div>
+  </div>
+</section>
+<section class="card advanced">
+  <span class="advanced-tag">NIVEL I AVANCUAR I NJOHURIVE</span>
+  <h2 style="margin-top:15px">4. Energjia potenciale gravitacionale</h2>
+  <p>Një trup që ndodhet në një lartësi mbi një nivel të zgjedhur ka energji potenciale gravitacionale. Sa më e madhe të jetë masa e trupit dhe lartësia e tij, aq më e madhe është kjo energji.</p>
+  <div class="formula">E<sub>p</sub> = m · g · h</div>
+  <div class="variables">
+    <div><strong>Ep</strong><br>Energjia potenciale<br>Matet me xhaul (J).</div>
+    <div><strong>m</strong><br>Masa e trupit<br>Matet me kilogram (kg).</div>
+    <div><strong>g</strong><br>Fusha gravitacionale<br>Në ushtrime përdorim 10 N/kg.</div>
+    <div><strong>h</strong><br>Lartësia nga niveli i referimit<br>Matet me metër (m).</div>
+  </div>
+  <div class="note" style="margin-top:18px">
+    <strong>Mbaj mend:</strong> Lartësia matet nga niveli që zgjedhim si pikë referimi. Për ushtrimet tona do të përdorim përafrimin g = 10 N/kg.
+  </div>
+  <h3>Ushtrim i zgjidhur 1</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Një trup me masë 2 kg ndodhet në lartësinë 3 m. Gjej energjinë potenciale gravitacionale.</p>
+    <p><strong>Të dhënat:</strong></p>
+    <p>m = 2 kg</p>
+    <p>h = 3 m</p>
+    <p>g = 10 N/kg</p>
+    <p><strong>Formula:</strong> Ep = m · g · h</p>
+    <p><strong>Zëvendësimi:</strong> Ep = 2 · 10 · 3</p>
+    <p><strong>Përgjigjja:</strong> Ep = 60 J</p>
+  </div>
+  <h3>Ushtrim i zgjidhur 2</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Një çantë me masë 4 kg ngrihet në lartësinë 2 m. Sa është energjia e saj potenciale?</p>
+    <p>Ep = m · g · h</p>
+    <p>Ep = 4 · 10 · 2</p>
+    <p><strong>Përgjigjja: Ep = 80 J</strong></p>
+  </div>
+  <h3>Ushtrim i zgjidhur 3</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Një trup ka masë 5 kg dhe energji potenciale 100 J. Në çfarë lartësie ndodhet?</p>
+    <p>Ep = m · g · h</p>
+    <p>h = Ep / (m · g)</p>
+    <p>h = 100 / (5 · 10)</p>
+    <p><strong>Përgjigjja: h = 2 m</strong></p>
+  </div>
+  <h3>🧪 Simulim interaktiv – Ndrysho masën dhe lartësinë</h3>
+  <p>Lëviz rrëshqitësit dhe vëzhgo si ndryshon energjia potenciale gravitacionale. Në këtë simulim, vlera e g mbahet e pandryshuar: 10 N/kg.</p>
+  <div class="simulator">
+    <div class="control">
+      <label for="mass">Masa e trupit (m) <span id="massValue">2 kg</span></label>
+      <input type="range" id="mass" min="1" max="10" step="1" value="2">
+    </div>
+    <div class="control">
+      <label for="height">Lartësia (h) <span id="heightValue">3 m</span></label>
+      <input type="range" id="height" min="1" max="10" step="1" value="3">
+    </div>
+    <div class="result-box">
+      Energjia potenciale
+      <strong id="energyValue">60 J</strong>
+      <div class="bar-bg"><div class="bar" id="energyBar"></div></div>
+      <p id="explanation">Masa 2 kg dhe lartësia 3 m japin energji potenciale 60 J.</p>
+    </div>
+    <button onclick="resetSimulation()">Rivendos vlerat fillestare</button>
+  </div>
+  <h3>Çfarë duhet të vëresh?</h3>
+  <ul>
+    <li>Nëse dyfishon masën dhe lartësia mbetet e njëjtë, energjia potenciale dyfishohet.</li>
+    <li>Nëse dyfishon lartësinë dhe masa mbetet e njëjtë, energjia potenciale dyfishohet.</li>
+    <li>Nëse dyfishon masën dhe lartësinë, energjia potenciale bëhet katër herë më e madhe.</li>
+  </ul>
+  <div class="note">
+    <strong>Pyetje për të menduar:</strong> Nëse një trup ngrihet nga lartësia 2 m në 4 m, ndërsa masa nuk ndryshon, si ndryshon energjia potenciale? Provoje në simulim!
+  </div>
+  <h3>Ushtrime për nivelin e avancuar</h3>
+  <div class="exercise">
+    <strong>1.</strong> Një trup me masë 3 kg ndodhet në lartësinë 4 m. Gjej Ep.
+    <button onclick="toggleAnswer('adv1')">Shfaq zgjidhjen</button>
+    <div class="answer" id="adv1">Ep = 3 · 10 · 4 = <strong>120 J</strong>.</div>
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Një trup me masë 6 kg ndodhet në lartësinë 5 m. Sa është energjia potenciale?
+    <button onclick="toggleAnswer('adv2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="adv2">Ep = 6 · 10 · 5 = <strong>300 J</strong>.</div>
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Një trup ka energji potenciale 200 J dhe masë 4 kg. Gjej lartësinë.
+    <button onclick="toggleAnswer('adv3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="adv3">h = Ep / (m · g) = 200 / (4 · 10) = <strong>5 m</strong>.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Përmbledhje e mësimit</h2>
+  <ul>
+    <li>Energjia mund të shndërrohet nga një formë në një tjetër.</li>
+    <li>Një pajisje elektrike mund ta shndërrojë energjinë elektrike në dritë, tingull, nxehtësi ose lëvizje.</li>
+    <li>Energjia potenciale gravitacionale lidhet me masën dhe lartësinë e trupit.</li>
+    <li>Gjatë rënies së një trupi, energjia potenciale shndërrohet në energji kinetike.</li>
+    <li>Energjia nuk zhduket gjatë shndërrimeve; ajo kalon nga një formë në tjetrën ose transferohet.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>6. Kontrollo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje dhe kontrollo rezultatin.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Çfarë ndodh me energjinë në një llambë të ndezur?</strong>
+      <label><input type="radio" name="q1" value="a"> Energjia e dritës shndërrohet në energji elektrike.</label>
+      <label><input type="radio" name="q1" value="b"> Energjia elektrike shndërrohet në dritë dhe nxehtësi.</label>
+      <label><input type="radio" name="q1" value="c"> Energjia zhduket.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Çfarë ndodh me energjinë potenciale të një topi gjatë rënies?</strong>
+      <label><input type="radio" name="q2" value="a"> Zakonisht zvogëlohet.</label>
+      <label><input type="radio" name="q2" value="b"> Gjithmonë rritet.</label>
+      <label><input type="radio" name="q2" value="c"> Nuk ndryshon.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Cila është formula e energjisë potenciale gravitacionale?</strong>
+      <label><input type="radio" name="q3" value="a"> Ep = m · g · h</label>
+      <label><input type="radio" name="q3" value="b"> Ep = m + g + h</label>
+      <label><input type="radio" name="q3" value="c"> Ep = m / h</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Nëse masa dyfishohet dhe lartësia mbetet e njëjtë, çfarë ndodh me Ep?</strong>
+      <label><input type="radio" name="q4" value="a"> Përgjysmohet.</label>
+      <label><input type="radio" name="q4" value="b"> Dyfishohet.</label>
+      <label><input type="radio" name="q4" value="c"> Nuk ndryshon.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Në një ventilator, energjia elektrike shndërrohet kryesisht në:</strong>
+      <label><input type="radio" name="q5" value="a"> Energji kinetike të fletëve.</label>
+      <label><input type="radio" name="q5" value="b"> Energji potenciale gravitacionale.</label>
+      <label><input type="radio" name="q5" value="c"> Energji kimike.</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <div id="score"></div>
+  </form>
+</section>
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br><br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+function toggleAnswer(id){
+  const element=document.getElementById(id);
+  element.style.display=element.style.display==="block"?"none":"block";
+}
+const mass=document.getElementById("mass");
+const height=document.getElementById("height");
+function updateSimulation(){
+  const m=Number(mass.value);
+  const h=Number(height.value);
+  const g=10;
+  const ep=m*g*h;
+  document.getElementById("massValue").textContent=m+" kg";
+  document.getElementById("heightValue").textContent=h+" m";
+  document.getElementById("energyValue").textContent=ep+" J";
+  document.getElementById("energyBar").style.width=(ep/1000*100)+"%";
+  document.getElementById("explanation").textContent=
+    "Ep = "+m+" × 10 × "+h+" = "+ep+" J. Ndrysho masën ose lartësinë për të parë rezultatin.";
+}
+mass.addEventListener("input",updateSimulation);
+height.addEventListener("input",updateSimulation);
+function resetSimulation(){
+  mass.value=2;
+  height.value=3;
+  updateSimulation();
+}
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"a",q4:"b",q5:"a"};
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const output=document.getElementById("score");
+  if(unanswered>0){
+    output.textContent="Ke ende "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha!";
+    return;
+  }
+  let message="";
+  if(score===5) message="Shkëlqyeshëm! I ke kuptuar shumë mirë shndërrimet e energjisë.";
+  else if(score>=3) message="Mirë! Rishiko pyetjet ku ke gabuar.";
+  else message="Rilexo mësimin dhe provo përsëri.";
+  output.textContent="Rezultati: "+score+" nga 5. "+message;
+}
+updateSimulation();
+</script>
+</body>
+</html>
