@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Periskopi – Parimi i Funksionimit | EDU SCIENCE</title>
+<meta name="description" content="Mëso si funksionon periskopi përmes simulimeve interaktive të pasqyrimit të dritës.">
+<style>
+:root{
+--navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+--light:#eef6ff;--ink:#20334d;--muted:#60738d;
+--green:#16865b;--orange:#f0a43a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c8ddf3;border-left:2px solid var(--cyan);padding-left:10px}
+.back{color:white;text-decoration:none;border:1px solid #ffffff55;padding:8px 14px;border-radius:25px;font-size:13px}
+.hero{background:radial-gradient(circle at 85% 20%,#2586d7,transparent 28%),linear-gradient(120deg,#102b50,#145b9e);color:white;padding:48px 7%}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold;letter-spacing:1.5px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0}
+.hero p{max-width:700px;color:#e1efff;font-size:17px}
+.hero-icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-icons span{background:#ffffff19;border:1px solid #ffffff35;border-radius:13px;padding:9px 14px}
+.container{max-width:1100px;margin:auto;padding:28px 5% 60px}
+.card{background:white;border:1px solid #e3ebf5;border-radius:19px;padding:23px;margin:20px 0;box-shadow:0 10px 28px #102b5010}
+h2{color:var(--navy);font-size:23px;margin:0 0 13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f1f7fd;border-top:4px solid var(--blue);padding:15px;border-radius:13px}
+.outcome small{font-weight:bold;color:var(--blue)}
+.outcome p{font-size:14px;margin-bottom:0}
+.callout{background:#eaf8f6;border-left:5px solid var(--cyan);padding:15px;border-radius:12px}
+.diagram{background:#f4f8fd;padding:12px;border-radius:14px}
+.diagram svg{width:100%;height:auto;display:block}
+.lab{background:linear-gradient(140deg,#102b50,#174e82);color:white;padding:20px;border-radius:17px;margin-top:15px}
+.lab h3{margin:0 0 5px}.lab p{color:#d6e8fb}
+canvas{width:100%;height:auto;background:#f8fbff;border-radius:12px;display:block}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.controls label{font-size:14px}
+input[type=range]{accent-color:var(--cyan);flex:1;min-width:130px}
+input[type=checkbox]{accent-color:var(--cyan);width:18px;height:18px}
+select{padding:9px;border-radius:9px;border:1px solid #bdd1e5}
+.readout{background:#ffffff18;border:1px solid #ffffff35;border-radius:11px;padding:10px 13px;color:#e6f5ff;font-size:14px}
+.readout strong{color:var(--cyan)}
+.btn{background:var(--blue);border:0;color:white;border-radius:25px;padding:11px 17px;font-weight:bold;cursor:pointer}
+.btn.alt{background:#e7f1fc;color:#174c7e}
+.btn:active{transform:scale(.98)}
+.steps{counter-reset:s;display:grid;gap:11px}
+.step{background:#f3f8fd;padding:14px 15px 14px 55px;border-radius:13px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;background:var(--blue);color:white;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.question{background:#f3f8fd;padding:14px;border-radius:12px;margin:12px 0}
+.question p{font-weight:bold;margin:0 0 8px}
+.question label{display:block;padding:5px}
+.result{font-weight:bold;margin-top:12px}
+footer{text-align:center;background:var(--navy);color:#c7d8eb;padding:23px;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:18px}.hero{padding:40px 6%}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="logo">EDU <span>SCIENCE</span></div><div class="tagline">Shkenca përmes dijes dhe teknologjisë</div></div>
+<a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+</header>
+<section class="hero">
+<div class="hero-inner">
+<div class="eyebrow">FIZIKË • KLASA 8 • OPTIKË</div>
+<h1>Periskopi – Si shohim përtej pengesave?</h1>
+<p>Dy pasqyra, një tub dhe rruga e dritës! Zbulo si funksionon periskopi dhe si mund të shohim një objekt që nuk ndodhet drejtpërdrejt përpara syve tanë.</p>
+<div class="hero-icons"><span>🪞 Dy pasqyra</span><span>💡 Rrezet e dritës</span><span>🔭 Periskopi</span><span>🎮 Laborator virtual</span></div>
+</div>
+</section>
+<main class="container">
+<section class="card callout">
+<h2>🔎 Situata e të nxënit</h2>
+<p>Imagjino se je pas një muri dhe dëshiron të shohësh çfarë ndodhet në anën tjetër, pa u ngritur mbi të. Si mund ta bësh këtë? Një pajisje e thjeshtë optike, periskopi, e mundëson këtë duke përdorur pasqyrimin e dritës.</p>
+<strong>Pyetja udhëheqëse:</strong> Si arrin drita nga objekti deri te syri ynë përmes dy pasqyrave?
+</section>
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="outcome"><small>NIVELI BAZË</small><p>Identifikon pjesët kryesore të një periskopi dhe rolin e pasqyrave.</p></div>
+<div class="outcome"><small>NIVELI MESATAR</small><p>Përshkruan rrugën që ndjek drita gjatë pasqyrimit në dy pasqyra.</p></div>
+<div class="outcome"><small>NIVELI I AVANCUAR</small><p>Shpjegon pse pasqyrat vendosen zakonisht në kënd 45° dhe parashikon ndryshimin kur ndryshohet këndi i tyre.</p></div>
+</div>
+</section>
+<section class="card">
+<h2>📘 Si funksionon periskopi?</h2>
+<p>Periskopi i thjeshtë përbëhet nga një tub dhe dy pasqyra të rrafshëta të vendosura paralelisht. Pasqyrat vendosen zakonisht në kënd 45° me drejtimin vertikal të tubit.</p>
+<div class="diagram">
+<svg viewBox="0 0 700 390" role="img" aria-label="Skemë e rrugës së dritës në periskop">
+<rect x="240" y="35" width="220" height="320" rx="12" fill="#dcecf8" stroke="#174e82" stroke-width="7"/>
+<path d="M240 55 L460 55 M240 335 L460 335" stroke="#174e82" stroke-width="7"/>
+<path d="M240 35 L460 35" stroke="#174e82" stroke-width="7"/>
+<path d="M240 355 L460 355" stroke="#174e82" stroke-width="7"/>
+<path d="M260 80 L330 150 M370 150 L440 80" stroke="#1677d2" stroke-width="8"/>
+<path d="M260 310 L330 240 M370 240 L440 310" stroke="#1677d2" stroke-width="8" opacity="0"/>
+<path d="M70 115 L260 115 L330 185 L330 280" fill="none" stroke="#e69b24" stroke-width="5" stroke-dasharray="10 6"/>
+<path d="M322 267 L330 285 L338 267" fill="none" stroke="#e69b24" stroke-width="5"/>
+<path d="M330 185 L440 75" fill="none" stroke="#e69b24" stroke-width="5" opacity="0"/>
+<path d="M70 115 L255 115 L330 190 L330 285" fill="none" stroke="#e69b24" stroke-width="5"/>
+<path d="M320 270 L330 287 L340 270" fill="none" stroke="#e69b24" stroke-width="4"/>
+<path d="M330 190 L405 115 L440 115" fill="none" stroke="#e69b24" stroke-width="5"/>
+<circle cx="70" cy="115" r="10" fill="#f0a43a"/>
+<text x="55" y="92" font-size="17" fill="#102b50">Objekti</text>
+<text x="470" y="120" font-size="17" fill="#102b50">Syri</text>
+<text x="350" y="75" font-size="14" fill="#102b50">Pasqyra 1</text>
+<text x="350" y="330" font-size="14" fill="#102b50">Tub</text>
+<text x="270" y="205" font-size="14" fill="#102b50">Rruga e dritës</text>
+</svg>
+</div>
+<p><strong>Rruga e dritës:</strong> Drita vjen nga objekti, pasqyrohet në pasqyrën e sipërme, udhëton poshtë tubit, pasqyrohet në pasqyrën e poshtme dhe më pas hyn në syrin e vëzhguesit.</p>
+<div class="callout"><strong>Kujto:</strong> Në çdo pasqyrim në pasqyrë të rrafshët, këndi i rënies është i barabartë me këndin e pasqyrimit. Këndet maten ndaj pingules me sipërfaqen e pasqyrës.</div>
+</section>
+<section class="card">
+<h2>🎮 Simulimi 1 – Ndiq rrezen e dritës</h2>
+<p>Aktivizo ose ndalo rrezen. Ndiq rrugën e saj nga objekti deri te syri.</p>
+<div class="lab">
+<h3>Rruga e rrezes në periskop</h3>
+<p>Rrezja e verdhë tregon drejtimin e përhapjes së dritës.</p>
+<canvas id="rayCanvas" width="700" height="370"></canvas>
+<div class="controls">
+<button class="btn" id="playRay">▶ Shfaq rrugën</button>
+<button class="btn alt" id="resetRay">↺ Rifillo</button>
+<label><input type="checkbox" id="showRay" checked> Shfaq rrezen</label>
+</div>
+<div class="readout" id="rayStatus">Rrezja është gati të nisë nga objekti.</div>
+</div>
+</section>
+<section class="card">
+<h2>🎮 Simulimi 2 – Ndrysho këndin e pasqyrës</h2>
+<p>Provo të ndryshosh këndin e pasqyrës së parë. Vëzhgo si ndryshon drejtimi i rrezes së pasqyruar. Në këtë model të thjeshtuar, rrezja hyrëse është horizontale.</p>
+<div class="lab">
+<h3>Laboratori i këndit të pasqyrimit</h3>
+<canvas id="angleCanvas" width="700" height="330"></canvas>
+<div class="controls">
+<label for="angle">Këndi i pasqyrës:</label>
+<input type="range" id="angle" min="20" max="70" value="45">
+<strong id="angleValue">45°</strong>
+</div>
+<div class="readout" id="angleText">Në 45°, rrezja horizontale pasqyrohet vertikalisht.</div>
+</div>
+</section>
+<section class="card">
+<h2>🎮 Simulimi 3 – Ndërto rrugën e periskopit</h2>
+<p>Vendos dy pasqyrat në kënde të ndryshme. Vëzhgo nëse rrezja mund të ndjekë rrugën e duhur deri te syri.</p>
+<div class="lab">
+<h3>Rregullo pasqyrat</h3>
+<canvas id="buildCanvas" width="700" height="330"></canvas>
+<div class="controls">
+<label for="topAngle">Pasqyra e sipërme:</label>
+<input type="range" id="topAngle" min="25" max="65" value="45">
+<strong id="topValue">45°</strong>
+</div>
+<div class="controls">
+<label for="bottomAngle">Pasqyra e poshtme:</label>
+<input type="range" id="bottomAngle" min="25" max="65" value="45">
+<strong id="bottomValue">45°</strong>
+</div>
+<div class="readout" id="buildText">Dy pasqyrat janë në pozicionin standard. Provo të ndryshosh njërën prej tyre.</div>
+</div>
+</section>
+<section class="card">
+<h2>🧪 Veprimtari vëzhguese</h2>
+<p>Vëzhgo një periskop të gatshëm ose modelin virtual. Nëse ndërton një model fizik, përdor materiale të sigurta dhe kërko ndihmën e një të rrituri gjatë prerjes së kartonit.</p>
+<div class="steps">
+<div class="step"><strong>Vëzhgo modelin.</strong><br>Identifiko tubin dhe dy pasqyrat e vendosura brenda tij.</div>
+<div class="step"><strong>Shiko përmes hapjes së poshtme.</strong><br>Vëzhgo një objekt që ndodhet më lart ose pas një pengese.</div>
+<div class="step"><strong>Ndrysho pozicionin.</strong><br>Vëzhgo çfarë ndodh kur e anon pak modelin.</div>
+<div class="step"><strong>Shpjego.</strong><br>Përshkruaj si arrin drita nga objekti deri te syri.</div>
+</div>
+<div class="callout"><strong>Siguria:</strong> Mos përdor lazer dhe mos drejto burime të forta drite drejt syve. Pasqyrat duhet të jenë të vogla, të qëndrueshme dhe pa cepa të dëmtuar.</div>
+</section>
+<section class="card">
+<h2>🧠 Sfida e mendimit</h2>
+<p>Pse dy pasqyrat e një periskopi të thjeshtë vendosen paralelisht? Çfarë mund të ndodhë nëse njëra pasqyrë zhvendoset ose anohet ndryshe nga tjetra?</p>
+<button class="btn alt" onclick="document.getElementById('challenge').hidden=false">Shfaq një shpjegim</button>
+<p id="challenge" hidden>Kur pasqyrat janë paralele dhe të vendosura në këndet e duhura, rrezja mund të ndryshojë drejtim dy herë dhe të arrijë te syri i vëzhguesit. Nëse këndet ndryshojnë, rruga e rrezes ndryshon dhe mund të mos arrijë më te syri.</p>
+</section>
+<section class="card">
+<h2>📝 Kontrollo njohuritë</h2>
+<form id="quiz">
+<div class="question"><p>1. Sa pasqyra ka një periskop i thjeshtë?</p>
+<label><input type="radio" name="q1" value="a"> Një</label>
+<label><input type="radio" name="q1" value="b"> Dy</label>
+<label><input type="radio" name="q1" value="c"> Katër</label></div>
+<div class="question"><p>2. Çfarë dukurie përdor periskopi?</p>
+<label><input type="radio" name="q2" value="a"> Pasqyrimin e dritës</label>
+<label><input type="radio" name="q2" value="b"> Përthyerjen e zërit</label>
+<label><input type="radio" name="q2" value="c"> Shpërndarjen e nxehtësisë</label></div>
+<div class="question"><p>3. Në çfarë këndi vendosen zakonisht pasqyrat në modelin e thjeshtë?</p>
+<label><input type="radio" name="q3" value="a"> 10°</label>
+<label><input type="radio" name="q3" value="b"> 45°</label>
+<label><input type="radio" name="q3" value="c"> 90°</label></div>
+<div class="question"><p>4. Çfarë ndodh me rrezen kur pasqyra anohet?</p>
+<label><input type="radio" name="q4" value="a"> Ndryshon drejtimi i rrezes së pasqyruar</label>
+<label><input type="radio" name="q4" value="b"> Drita zhduket</label>
+<label><input type="radio" name="q4" value="c"> Drita shndërrohet në zë</label></div>
+<div class="question"><p>5. Pse pasqyrat vendosen paralelisht?</p>
+<label><input type="radio" name="q5" value="a"> Që rruga e dritës të drejtohet drejt syrit</label>
+<label><input type="radio" name="q5" value="b"> Që tubi të bëhet më i rëndë</label>
+<label><input type="radio" name="q5" value="c"> Që drita të përthithet</label></div>
+<button type="button" class="btn" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" class="btn alt" onclick="document.getElementById('quizResult').textContent=''">Rifillo</button>
+<div id="quizResult" class="result" aria-live="polite"></div>
+</form>
+</section>
+<section class="card">
+<h2>💡 Përmbledhje</h2>
+<ul>
+<li>Periskopi i thjeshtë përdor dy pasqyra të rrafshëta.</li>
+<li>Drita pasqyrohet dy herë përpara se të arrijë te syri.</li>
+<li>Pasqyrat vendosen zakonisht paralelisht dhe në kënd 45° me boshtin e tubit.</li>
+<li>Këndi i rënies është i barabartë me këndin e pasqyrimit.</li>
+<li>Periskopi përdoret për të vëzhguar objekte që nuk shihen drejtpërdrejt nga pozicioni ynë.</li>
+</ul>
+</section>
+</main>
+<footer>EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>Krijuar dhe zhvilluar nga Aurel Hada.</footer>
+<script>
+function setupCanvas(id){
+ const c=document.getElementById(id);
+ return {c,ctx:c.getContext("2d")};
+}
+function arrow(ctx,x1,y1,x2,y2,color="#e69b24",width=4){
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ const a=Math.atan2(y2-y1,x2-x1),s=11;
+ ctx.beginPath();
+ ctx.moveTo(x2,y2);
+ ctx.lineTo(x2-s*Math.cos(a-.5),y2-s*Math.sin(a-.5));
+ ctx.lineTo(x2-s*Math.cos(a+.5),y2-s*Math.sin(a+.5));
+ ctx.closePath();ctx.fill();
+}
+function drawPeriscope(ctx,progress=1,show=true){
+ ctx.clearRect(0,0,700,370);
+ ctx.fillStyle="#f8fbff";ctx.fillRect(0,0,700,370);
+ ctx.fillStyle="#dcecf8";ctx.fillRect(270,45,160,280);
+ ctx.strokeStyle="#174e82";ctx.lineWidth=7;ctx.strokeRect(270,45,160,280);
+ ctx.strokeStyle="#1677d2";ctx.lineWidth=9;
+ ctx.beginPath();ctx.moveTo(280,65);ctx.lineTo(345,130);ctx.moveTo(355,240);ctx.lineTo(420,305);ctx.stroke();
+ ctx.fillStyle="#102b50";ctx.font="bold 14px Arial";ctx.textAlign="center";
+ ctx.fillText("PASQYRA 1",365,40);ctx.fillText("PASQYRA 2",365,350);
+ ctx.fillText("OBJEKTI",105,105);ctx.fillText("SYRI",585,300);
+ ctx.fillStyle="#f0a43a";ctx.beginPath();ctx.arc(95,135,13,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#1677d2";ctx.beginPath();ctx.arc(590,280,14,0,Math.PI*2);ctx.fill();
+ if(show){
+  const pts=[[110,135],[345,130],[345,240],[585,280]];
+  const lens=[0,1,2];
+  let total=0;
+  for(let i=0;i<3;i++)total+=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);
+  let remaining=total*progress;
+  for(let i=0;i<3;i++){
+   const dx=pts[i+1][0]-pts[i][0],dy=pts[i+1][1]-pts[i][1];
+   const len=Math.hypot(dx,dy),part=Math.min(1,remaining/len);
+   if(part>0)arrow(ctx,pts[i][0],pts[i][1],pts[i][0]+dx*part,pts[i][1]+dy*part);
+   remaining-=len;
+   if(remaining<=0)break;
+  }
+ }
+}
+const ray=setupCanvas("rayCanvas");
+let rayProgress=0,rayTimer=null;
+function renderRay(){drawPeriscope(ray.ctx,rayProgress,document.getElementById("showRay").checked);}
+renderRay();
+document.getElementById("playRay").onclick=()=>{
+ if(rayTimer){clearInterval(rayTimer);rayTimer=null;}
+ rayProgress=0;renderRay();
+ rayTimer=setInterval(()=>{
+  rayProgress=Math.min(1,rayProgress+.025);renderRay();
+  document.getElementById("rayStatus").textContent=rayProgress>=1?"Rrezja arriti te syri!":"Rrezja po përhapet nëpër periskop...";
+  if(rayProgress>=1){clearInterval(rayTimer);rayTimer=null;}
+ },35);
+};
+document.getElementById("resetRay").onclick=()=>{
+ if(rayTimer)clearInterval(rayTimer);
+ rayTimer=null;rayProgress=0;renderRay();
+ document.getElementById("rayStatus").textContent="Rrezja është gati të nisë nga objekti.";
+};
+document.getElementById("showRay").onchange=renderRay;
+const angleCanvas=setupCanvas("angleCanvas");
+function drawAngle(){
+ const a=Number(document.getElementById("angle").value);
+ const ctx=angleCanvas.ctx;
+ ctx.clearRect(0,0,700,330);ctx.fillStyle="#f8fbff";ctx.fillRect(0,0,700,330);
+ const x=350,y=175,rad=a*Math.PI/180,L=135;
+ ctx.strokeStyle="#1677d2";ctx.lineWidth=8;
+ ctx.beginPath();ctx.moveTo(x-L*Math.cos(rad),y+L*Math.sin(rad));ctx.lineTo(x+L*Math.cos(rad),y-L*Math.sin(rad));ctx.stroke();
+ ctx.strokeStyle="#8ca3bb";ctx.lineWidth=2;ctx.setLineDash([5,5]);
+ ctx.beginPath();ctx.moveTo(x,y-145);ctx.lineTo(x,y+145);ctx.stroke();ctx.setLineDash([]);
+ const inAng=Math.PI;
+ const reflected=2*rad-inAng;
+ const rx=x+160*Math.cos(reflected),ry=y-160*Math.sin(reflected);
+ arrow(ctx,80,y,x,y,"#e69b24",5);
+ arrow(ctx,x,y,rx,ry,"#e69b24",5);
+ ctx.fillStyle="#102b50";ctx.font="bold 15px Arial";ctx.textAlign="center";
+ ctx.fillText("Pasqyra",x,y+165);
+ ctx.fillText("Rrezja hyrëse",150,y-15);
+ ctx.fillText("Rrezja e pasqyruar",rx,ry-15);
+ ctx.fillText("Ndrysho këndin dhe vëzhgo drejtimin",350,25);
+ document.getElementById("angleValue").textContent=a+"°";
+ document.getElementById("angleText").textContent=a===45?"Në 45°, rrezja horizontale pasqyrohet vertikalisht.": "Kur këndi i pasqyrës ndryshon, ndryshon edhe drejtimi i rrezes së pasqyruar.";
+}
+document.getElementById("angle").oninput=drawAngle;drawAngle();
+const buildCanvas=setupCanvas("buildCanvas");
+function drawBuild(){
+ const a=Number(document.getElementById("topAngle").value);
+ const b=Number(document.getElementById("bottomAngle").value);
+ const ctx=buildCanvas.ctx;
+ ctx.clearRect(0,0,700,330);ctx.fillStyle="#f8fbff";ctx.fillRect(0,0,700,330);
+ ctx.fillStyle="#dcecf8";ctx.fillRect(270,35,160,260);
+ ctx.strokeStyle="#174e82";ctx.lineWidth=5;ctx.strokeRect(270,35,160,260);
+ function mirror(y,ang){
+  const r=ang*Math.PI/180,L=65;
+  ctx.strokeStyle="#1677d2";ctx.lineWidth=8;
+  ctx.beginPath();ctx.moveTo(350-L*Math.cos(r),y+L*Math.sin(r));ctx.lineTo(350+L*Math.cos(r),y-L*Math.sin(r));ctx.stroke();
+ }
+ mirror(75,a);mirror(255,b);
+ // Schematic ray path: displayed as a guide, not a ray-traced optical solution.
+ ctx.strokeStyle="#e69b24";ctx.lineWidth=4;ctx.setLineDash([9,5]);
+ ctx.beginPath();ctx.moveTo(70,75);ctx.lineTo(350,75);ctx.lineTo(350,255);ctx.lineTo(630,255);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle="#102b50";ctx.font="bold 14px Arial";ctx.textAlign="center";
+ ctx.fillText("Objekti",85,55);ctx.fillText("Syri",620,235);
+ document.getElementById("topValue").textContent=a+"°";
+ document.getElementById("bottomValue").textContent=b+"°";
+ const msg=(a===45&&b===45)?"Të dyja pasqyrat janë në pozicionin standard 45°. Skema tregon rrugën ideale të periskopit.":"Këndet janë ndryshuar. Skema e vijës së ndërprerë është orientuese; në pajisjen reale rrezja do të ndjekë drejtimin e përcaktuar nga ligji i pasqyrimit.";
+ document.getElementById("buildText").textContent=msg;
+}
+document.getElementById("topAngle").oninput=drawBuild;
+document.getElementById("bottomAngle").oninput=drawBuild;
+drawBuild();
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"b",q4:"a",q5:"a"};
+ let score=0,answered=0;
+ for(const q in answers){
+  const v=document.querySelector('input[name="'+q+'"]:checked');
+  if(v){answered++;if(v.value===answers[q])score++;}
+ }
+ const out=document.getElementById("quizResult");
+ if(answered<5){out.style.color="#f0a43a";out.textContent="Plotëso të 5 pyetjet. Ke plotësuar "+answered+".";return;}
+ out.style.color=score>=4?"#45d6c5":"#ffb7a7";
+ out.textContent="Rezultati: "+score+"/5. "+(score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pyetjet e gabuara.":"Rikthehu te simulimet dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
