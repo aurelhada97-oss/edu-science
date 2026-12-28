@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veprimtari praktike: Ngjyra ndryshon | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari praktike e fizikës për klasën e 8-të: eksperimento me dritën dhe ngjyrat e objekteve.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#20344d;
+  --muted:#60748c;
+  --border:#dce8f5;
+  --shadow:0 12px 30px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fd;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:#fff;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  box-shadow:0 3px 15px rgba(0,0,0,.06);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{font-size:21px;font-weight:900;color:var(--navy)}
+.logo span{color:var(--blue)}
+.tagline{
+  font-size:12px;color:var(--muted);
+  border-left:3px solid var(--cyan);
+  padding-left:9px;
+}
+.back{
+  text-decoration:none;background:var(--light);
+  color:var(--blue);padding:9px 14px;
+  border-radius:12px;font-weight:700;font-size:13px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#155a9d 65%,#087f9c);
+  color:white;padding:52px 6%;
+}
+.hero-inner{
+  max-width:1100px;margin:auto;
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:35px;align-items:center;
+}
+.eyebrow{
+  color:#9ff5e9;font-weight:800;
+  text-transform:uppercase;letter-spacing:2px;font-size:12px;
+}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0}
+.hero p{color:#e0efff;max-width:650px}
+.hero-art{
+  min-height:220px;border:1px solid rgba(255,255,255,.2);
+  border-radius:25px;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;padding:15px;
+}
+main{max-width:1050px;margin:30px auto;padding:0 18px 50px}
+.card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:20px;padding:25px;margin:22px 0;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:var(--blue);margin-top:20px}
+.lead{color:var(--muted);margin-top:-5px}
+.question{
+  border-left:5px solid var(--cyan);background:#edfbfa;
+  padding:17px 20px;border-radius:12px;margin:15px 0;
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{
+  background:#f3f8ff;border:1px solid var(--border);
+  border-radius:14px;padding:15px;
+}
+.outcome strong{display:block;color:var(--blue);margin-bottom:6px}
+.level{font-size:11px;color:var(--muted);font-weight:bold;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info{background:#f3f8ff;border-radius:14px;padding:17px;margin:12px 0}
+.note{
+  background:#fff8e8;border-left:4px solid #e8a12a;
+  padding:15px;border-radius:10px;margin:15px 0;
+}
+.danger{
+  background:#fff0f0;border:1px solid #fecaca;
+  border-left:5px solid #ef4444;border-radius:13px;
+  padding:17px;margin:16px 0;
+}
+.steps{
+  counter-reset:step;
+  display:grid;gap:12px;margin:15px 0;
+}
+.step{
+  counter-increment:step;
+  background:#f3f8ff;border:1px solid var(--border);
+  border-radius:13px;padding:15px 15px 15px 55px;
+  position:relative;
+}
+.step:before{
+  content:counter(step);
+  position:absolute;left:15px;top:14px;
+  width:27px;height:27px;border-radius:50%;
+  background:var(--blue);color:white;
+  display:grid;place-items:center;font-weight:bold;
+}
+.sim{
+  background:#071b35;color:white;border-radius:18px;padding:18px;
+}
+.sim canvas{
+  width:100%;display:block;background:#071b35;
+  border-radius:12px;margin:12px 0;
+}
+.control{
+  display:flex;align-items:center;flex-wrap:wrap;
+  gap:12px;margin:13px 0;
+}
+select,input[type=text],textarea{
+  padding:10px 12px;border-radius:10px;
+  border:1px solid #b9cce1;background:white;
+  color:var(--navy);font-size:14px;max-width:100%;
+}
+textarea{width:100%;min-height:75px;resize:vertical}
+button{
+  border:0;background:var(--blue);color:white;
+  padding:11px 17px;border-radius:11px;
+  font-weight:700;cursor:pointer;
+}
+button.secondary{background:#e5effb;color:var(--navy)}
+button:focus,input:focus,select:focus,textarea:focus{
+  outline:3px solid #80d9ef;outline-offset:2px;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{padding:10px;border:1px solid var(--border);text-align:center}
+th{background:#edf5ff;color:var(--navy)}
+td input{width:100%;min-width:75px}
+.quiz-question{
+  padding:16px;background:#f5f9ff;
+  border:1px solid var(--border);
+  border-radius:13px;margin:13px 0;
+}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.exercise{border-bottom:1px solid var(--border);padding:12px 0}
+.result{
+  padding:15px;background:#e9fbf7;
+  border-radius:12px;margin-top:15px;
+  display:none;font-weight:700;
+}
+.summary{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;border-radius:18px;padding:23px;
+}
+.summary h2{color:white}
+footer{
+  text-align:center;padding:25px;background:#102b50;
+  color:#dceaff;font-size:13px;
+}
+@media(max-width:700px){
+  header{padding:12px 4%;flex-wrap:wrap}
+  .tagline{display:none}
+  .hero{padding:40px 5%}
+  .hero-inner,.grid2{grid-template-columns:1fr}
+  .hero-art{min-height:170px}
+  .outcomes{grid-template-columns:1fr}
+  .card{padding:19px}
+  h2{font-size:21px}
+  table{font-size:12px}
+  th,td{padding:7px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <a class="back" href="klasa-8.html">← Kthehu te temat e klasës 8</a>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Fizikë · Klasa 8 · Tema 18</div>
+      <h1>Veprimtari praktike: Ngjyra ndryshon</h1>
+      <p>Eksperimento, vëzhgo dhe zbulo si ndryshon pamja e objekteve kur ndriçohen me burime drite me ngjyra të ndryshme.</p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 420 220" width="100%" role="img" aria-label="Eksperiment me drita me ngjyra dhe objekte">
+        <rect x="20" y="82" width="75" height="58" rx="12" fill="#e6f1ff"/>
+        <circle cx="58" cy="111" r="19" fill="#fff"/>
+        <path d="M95 110 L220 60" stroke="#ff4545" stroke-width="7"/>
+        <path d="M95 110 L220 110" stroke="#4bdf83" stroke-width="7"/>
+        <path d="M95 110 L220 160" stroke="#4c8cff" stroke-width="7"/>
+        <rect x="225" y="75" width="55" height="70" rx="8" fill="#f5f5f5"/>
+        <rect x="300" y="75" width="55" height="70" rx="8" fill="#e84b50"/>
+        <rect x="365" y="75" width="35" height="70" rx="8" fill="#43b86e"/>
+        <text x="60" y="165" text-anchor="middle" fill="#e9f4ff" font-size="12">Drita</text>
+        <text x="280" y="180" text-anchor="middle" fill="#e9f4ff" font-size="12">Objektet</text>
+      </svg>
+    </div>
+  </div>
+</section>
+<main>
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <div class="question">
+    <strong>Pyetja kërkimore:</strong>
+    Një copë letër e kuqe duket e kuqe në dritën e bardhë. Çfarë do të ndodhë nëse e ndriçojmë me dritë të gjelbër? Po një fletë e bardhë?
+  </div>
+  Në këtë veprimtari do të bësh parashikime, do të kryesh vëzhgime dhe do të krahasosh rezultatet për të kuptuar lidhjen ndërmjet ngjyrës së objektit dhe dritës që e ndriçon.
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <span class="level">Niveli bazë</span>
+      <strong>Vëzhgon</strong>
+      ndryshimin e pamjes së objekteve nën ndriçime të ndryshme.
+    </div>
+    <div class="outcome">
+      <span class="level">Niveli mesatar</span>
+      <strong>Regjistron dhe krahason</strong>
+      rezultatet e eksperimentit në një tabelë.
+    </div>
+    <div class="outcome">
+      <span class="level">Niveli i avancuar</span>
+      <strong>Argumenton</strong>
+      përfundimet duke shpjeguar rolin e pasqyrimit dhe përthithjes së dritës.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Qëllimi dhe hipoteza</h2>
+  <p><strong>Qëllimi:</strong> Të vëzhgojmë si ndikon ngjyra e dritës në pamjen e objekteve me ngjyra të ndryshme.</p>
+  <p><strong>Hipoteza:</strong> Nëse ndryshojmë ngjyrën e dritës që ndriçon një objekt, atëherë mund të ndryshojë edhe ngjyra që perceptojmë.</p>
+  <h3>Para eksperimentit: Bëj parashikimin tënd</h3>
+  <p>Shkruaj çfarë mendon se do të ndodhë në secilin rast:</p>
+  <label><strong>1. Një fletë e kuqe ndriçohet me dritë të gjelbër:</strong></label>
+  <textarea id="prediction1" placeholder="Parashikimi im..."></textarea>
+  <label><strong>2. Një fletë e bardhë ndriçohet me dritë blu:</strong></label>
+  <textarea id="prediction2" placeholder="Parashikimi im..."></textarea>
+  <label><strong>3. Një fletë e gjelbër ndriçohet me dritë të kuqe:</strong></label>
+  <textarea id="prediction3" placeholder="Parashikimi im..."></textarea>
+</section>
+<section class="card">
+  <h2>4. Materialet e nevojshme</h2>
+  <div class="grid2">
+    <div class="info">
+      <h3>Materialet</h3>
+      <ul>
+        <li>Elektrik dore me dritë të bardhë.</li>
+        <li>Fletë letre të kuqe.</li>
+        <li>Fletë letre të gjelbër.</li>
+        <li>Fletë letre blu.</li>
+        <li>Fletë letre të bardhë dhe të zezë.</li>
+        <li>Filtra transparentë me ngjyra, nëse disponohen.</li>
+        <li>Fletore dhe laps për shënime.</li>
+      </ul>
+    </div>
+    <div class="info">
+      <h3>Kushtet e punës</h3>
+      <ul>
+        <li>Një dhomë ku mund të zvogëlohet ndriçimi i ambientit.</li>
+        <li>Një sipërfaqe e sheshtë për vendosjen e letrave.</li>
+        <li>Burimi i dritës të mbahet në largësi të përshtatshme.</li>
+        <li>Të përdoren filtra të përshtatshëm dhe të sigurt.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="danger">
+    <strong>Kujdes gjatë punës:</strong>
+    Mos përdor lazer, flakë ose llamba që nxehen shumë. Mos shiko drejtpërdrejt në burimin e dritës. Mos vendos materiale mbi llambën e elektrik dore.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Procedura eksperimentale</h2>
+  <p>Ndiq hapat me radhë dhe vëzhgo me kujdes çdo ndryshim.</p>
+  <div class="steps">
+    <div class="step">
+      <strong>Përgatitja</strong>
+      Vendos fletët me ngjyra mbi një sipërfaqe të sheshtë. Sigurohu që mund t'i vëzhgosh të gjitha nga i njëjti pozicion.
+    </div>
+    <div class="step">
+      <strong>Vëzhgimi në dritën e bardhë</strong>
+      Ndriço fletët me elektrik dore ose me ndriçimin e zakonshëm. Shëno ngjyrën që sheh për secilën fletë.
+    </div>
+    <div class="step">
+      <strong>Ndriçimi me dritë të kuqe</strong>
+      Nëse ke një filtër të përshtatshëm të kuq, vendose përpara burimit të dritës sipas udhëzimeve të tij. Vëzhgo përsëri fletët.
+    </div>
+    <div class="step">
+      <strong>Ndriçimi me dritë të gjelbër</strong>
+      Përsërit vëzhgimin me filtrin e gjelbër. Shëno ndryshimet që vëren.
+    </div>
+    <div class="step">
+      <strong>Ndriçimi me dritë blu</strong>
+      Përsërit vëzhgimin me filtrin blu. Krahaso pamjen e objekteve me vëzhgimet e mëparshme.
+    </div>
+    <div class="step">
+      <strong>Krahasimi</strong>
+      Plotëso tabelën e rezultateve dhe krahaso vëzhgimet me parashikimet që bëre në fillim.
+    </div>
+  </div>
+  <div class="note">
+    Nëse nuk ke filtra me ngjyra, kryej vëzhgimin në dritë të bardhë dhe përdor simulimin interaktiv më poshtë për të shqyrtuar rastet me dritë të kuqe, të gjelbër dhe blu.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Simulim ndihmës i eksperimentit</h2>
+  <p class="lead">Zgjidh ngjyrën e dritës dhe fletën që dëshiron të vëzhgosh. Simulimi paraqet një model të thjeshtuar të pasqyrimit të dritës.</p>
+  <div class="sim">
+    <div class="control">
+      <label for="lightSelect">Ngjyra e dritës:</label>
+      <select id="lightSelect">
+        <option value="white">E bardhë</option>
+        <option value="red">E kuqe</option>
+        <option value="green">E gjelbër</option>
+        <option value="blue">Blu</option>
+        <option value="yellow">E verdhë</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="objectSelect">Fleta që vëzhgojmë:</label>
+      <select id="objectSelect">
+        <option value="red">E kuqe</option>
+        <option value="green">E gjelbër</option>
+        <option value="blue">Blu</option>
+        <option value="white">E bardhë</option>
+        <option value="black">E zezë</option>
+      </select>
+    </div>
+    <canvas id="experimentCanvas" width="700" height="280"></canvas>
+    <p id="simulationText" aria-live="polite"></p>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Tabela e rezultateve</h2>
+  <p>Plotëso tabelën sipas vëzhgimeve të tua. Shkruaj ngjyrën që pe ose përshkruaj nëse objekti u duk i ndritshëm apo i errët.</p>
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Objekti</th>
+          <th>Dritë e bardhë</th>
+          <th>Dritë e kuqe</th>
+          <th>Dritë e gjelbër</th>
+          <th>Dritë blu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Fletë e kuqe</th>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+        </tr>
+        <tr>
+          <th>Fletë e gjelbër</th>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+        </tr>
+        <tr>
+          <th>Fletë blu</th>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+        </tr>
+        <tr>
+          <th>Fletë e bardhë</th>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+        </tr>
+        <tr>
+          <th>Fletë e zezë</th>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+          <td><input type="text" placeholder="Vëzhgimi"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Analiza e rezultateve</h2>
+  <p>Përgjigju pyetjeve duke u mbështetur te vëzhgimet e tua.</p>
+  <div class="exercise">
+    <strong>1.</strong> Cila fletë ndryshoi më shumë pamje kur ndryshove ngjyrën e dritës?
+    <textarea placeholder="Përgjigjja ime..."></textarea>
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Çfarë ndodhi me fletën e bardhë kur e ndriçove me dritë të kuqe?
+    <textarea placeholder="Përgjigjja ime..."></textarea>
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Çfarë vërejte te fleta e kuqe nën dritën e gjelbër?
+    <textarea placeholder="Përgjigjja ime..."></textarea>
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> A u përputhën rezultatet me parashikimet e tua? Shpjego.
+    <textarea placeholder="Përgjigjja ime..."></textarea>
+  </div>
+  <div class="exercise">
+    <strong>5.</strong> Pse ndryshon pamja e një objekti kur ndryshon drita që e ndriçon?
+    <textarea placeholder="Përgjigjja ime..."></textarea>
+  </div>
+</section>
+<section class="card">
+  <h2>9. Përfundimi i veprimtarisë</h2>
+  <div class="question">
+    <strong>Përfundo fjalinë:</strong>
+    Ngjyra që shohim te një objekt varet nga ______________________________.
+  </div>
+  <p>Në përgjithësi, objektet pasqyrojnë disa pjesë të dritës që bie mbi to dhe përthithin pjesë të tjera. Kur ndryshon drita ndriçuese, ndryshon edhe drita që mund të pasqyrohet drejt syrit tonë. Për këtë arsye, një objekt mund të duket ndryshe nën ndriçime të ndryshme.</p>
+</section>
+<section class="card">
+  <h2>10. Ushtrime për përforcim</h2>
+  <div class="exercise"><strong>1.</strong> Pse duhet të vëzhgojmë të njëjtin objekt nën burime të ndryshme drite?</div>
+  <div class="exercise"><strong>2.</strong> Çfarë roli ka filtri me ngjyrë në këtë veprimtari?</div>
+  <div class="exercise"><strong>3.</strong> Si duket një fletë e bardhë kur ndriçohet me dritë blu?</div>
+  <div class="exercise"><strong>4.</strong> Pse një fletë e kuqe mund të duket shumë e errët nën dritën e gjelbër?</div>
+  <div class="exercise"><strong>5.</strong> Cili është ndryshimi ndërmjet vëzhgimit dhe parashikimit në një eksperiment?</div>
+  <div class="exercise"><strong>6.</strong> Pse është e rëndësishme të mbajmë të pandryshuara kushtet e tjera gjatë eksperimentit?</div>
+  <div class="exercise"><strong>7. *</strong> Një fletë blu ndriçohet me dritë të verdhë. Parashiko si mund të duket në modelin ideal dhe shpjego pse.</div>
+  <div class="exercise"><strong>8. *</strong> Si mund ta përmirësoje eksperimentin për të marrë rezultate më të besueshme?</div>
+</section>
+<section class="card">
+  <h2>11. Testo njohuritë</h2>
+  <p class="lead">Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Cili është qëllimi kryesor i veprimtarisë?</strong>
+      <label><input type="radio" name="q1" value="a"> Të matim shpejtësinë e dritës</label>
+      <label><input type="radio" name="q1" value="b"> Të vëzhgojmë ndryshimin e pamjes së objekteve nën drita të ndryshme</label>
+      <label><input type="radio" name="q1" value="c"> Të krijojmë ngjyra të reja me bojë</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Çfarë bën një objekt me dritën që bie mbi të?</strong>
+      <label><input type="radio" name="q2" value="a"> Mund ta pasqyrojë dhe ta përthithë</label>
+      <label><input type="radio" name="q2" value="b"> E ndalon gjithmonë të gjithë dritën</label>
+      <label><input type="radio" name="q2" value="c"> E shndërron gjithmonë në dritë blu</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Si duket një fletë e bardhë nën dritë të kuqe?</strong>
+      <label><input type="radio" name="q3" value="a"> E gjelbër</label>
+      <label><input type="radio" name="q3" value="b"> Blu</label>
+      <label><input type="radio" name="q3" value="c"> E kuqe</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Pse një fletë e kuqe duket e errët nën dritë të gjelbër në modelin ideal?</strong>
+      <label><input type="radio" name="q4" value="a"> Sepse nuk ka dritë të kuqe për të pasqyruar</label>
+      <label><input type="radio" name="q4" value="b"> Sepse bëhet e zezë përgjithmonë</label>
+      <label><input type="radio" name="q4" value="c"> Sepse prodhon dritë blu</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Pse plotësojmë tabelën e rezultateve?</strong>
+      <label><input type="radio" name="q5" value="a"> Për të dekoruar fletoren</label>
+      <label><input type="radio" name="q5" value="b"> Për të regjistruar dhe krahasuar vëzhgimet</label>
+      <label><input type="radio" name="q5" value="c"> Për të ndryshuar ngjyrën e letrave</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Cili veprim është i sigurt gjatë eksperimentit?</strong>
+      <label><input type="radio" name="q6" value="a"> Të përdorim flakë për të ndriçuar letrat</label>
+      <label><input type="radio" name="q6" value="b"> Të drejtojmë lazerin drejt syve</label>
+      <label><input type="radio" name="q6" value="c"> Të përdorim elektrik dore dhe filtra të përshtatshëm</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+    <div class="result" id="result" aria-live="polite"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>12. Vetëvlerësimi</h2>
+  <p>Shëno arritjet e tua pas përfundimit të veprimtarisë:</p>
+  <label><input type="checkbox"> Bëra parashikime para eksperimentit.</label><br>
+  <label><input type="checkbox"> Kryeva vëzhgime me burime drite të ndryshme.</label><br>
+  <label><input type="checkbox"> Regjistrova rezultatet në tabelë.</label><br>
+  <label><input type="checkbox"> Krahasova rezultatet me parashikimet.</label><br>
+  <label><input type="checkbox"> Shpjegova pse ndryshon pamja e objekteve.</label>
+</section>
+<section class="summary">
+  <h2>13. Përmbledhje</h2>
+  <ul>
+    <li>Ngjyra që shohim varet nga drita që ndriçon objektin dhe nga drita që ai pasqyron.</li>
+    <li>Një objekt mund të duket ndryshe kur ndryshon ngjyra e ndriçimit.</li>
+    <li>Objektet e bardha mund të pasqyrojnë pjesën më të madhe të dritës që bie mbi to.</li>
+    <li>Objektet e zeza përthithin pjesën më të madhe të dritës së dukshme.</li>
+    <li>Eksperimenti na ndihmon të krahasojmë parashikimet me rezultatet reale.</li>
+  </ul>
+  <p><strong>Detyrë shtëpie:</strong> Zgjidh dy objekte me ngjyra të ndryshme në shtëpi. Përshkruaj si duken në dritën e zakonshme dhe parashiko si do të dukeshin nën dritë të kuqe ose blu. Shpjego arsyetimin.</p>
+</section>
+</main>
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+const canvas=document.getElementById("experimentCanvas");
+const ctx=canvas.getContext("2d");
+const lightSelect=document.getElementById("lightSelect");
+const objectSelect=document.getElementById("objectSelect");
+const lights={
+  white:[255,255,255],
+  red:[255,0,0],
+  green:[0,255,0],
+  blue:[0,0,255],
+  yellow:[255,255,0]
+};
+const objects={
+  red:[255,0,0],
+  green:[0,255,0],
+  blue:[0,0,255],
+  white:[255,255,255],
+  black:[0,0,0]
+};
+const lightNames={
+  white:"e bardhë",
+  red:"e kuqe",
+  green:"e gjelbër",
+  blue:"blu",
+  yellow:"e verdhë"
+};
+const objectNames={
+  red:"e kuqe",
+  green:"e gjelbër",
+  blue:"blu",
+  white:"e bardhë",
+  black:"e zezë"
+};
+function mixColor(light,object){
+  return light.map((value,index)=>
+    Math.round(value*object[index]/255)
+  );
+}
+function drawExperiment(){
+  const lightKey=lightSelect.value;
+  const objectKey=objectSelect.value;
+  const light=lights[lightKey];
+  const object=objects[objectKey];
+  const reflected=mixColor(light,object);
+  const resultColor="rgb("+reflected.join(",")+")";
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#071b35";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#ffffff";
+  ctx.font="16px Arial";
+  ctx.fillText("BURIMI I DRITËS",25,30);
+  ctx.fillText("OBJEKTI",300,30);
+  ctx.fillText("DRITA E PASQYRUAR",485,30);
+  ctx.fillStyle="rgb("+light.join(",")+")";
+  ctx.fillRect(40,75,95,90);
+  ctx.strokeStyle="#ffffff";
+  ctx.lineWidth=2;
+  ctx.strokeRect(40,75,95,90);
+  ctx.beginPath();
+  ctx.moveTo(135,120);
+  ctx.lineTo(295,120);
+  ctx.strokeStyle="rgb("+light.join(",")+")";
+  ctx.lineWidth=8;
+  ctx.stroke();
+  ctx.fillStyle=resultColor;
+  ctx.fillRect(295,65,115,115);
+  ctx.strokeStyle="#ffffff";
+  ctx.lineWidth=2;
+  ctx.strokeRect(295,65,115,115);
+  ctx.beginPath();
+  ctx.moveTo(410,120);
+  ctx.lineTo(625,120);
+  ctx.strokeStyle=resultColor;
+  ctx.lineWidth=7;
+  ctx.stroke();
+  ctx.fillStyle="#ffffff";
+  ctx.font="13px Arial";
+  ctx.fillText("Ndriçimi",62,190);
+  ctx.fillText("Pamja e objektit",285,205);
+  const maxValue=Math.max(...reflected);
+  let description;
+  if(maxValue<20){
+    description="Objekti paraqitet shumë i errët, sepse në këtë model pasqyron shumë pak nga drita që bie mbi të.";
+  }else{
+    description="Objekti paraqitet me ngjyrën e dritës që arrin të pasqyrojë drejt syrit.";
+  }
+  document.getElementById("simulationText").textContent=
+    "Drita: "+lightNames[lightKey]+
+    " | Objekti: "+objectNames[objectKey]+
+    ". "+description+
+    " Ky është një model i thjeshtuar RGB, jo matje e një materiali real.";
+}
+lightSelect.addEventListener("change",drawExperiment);
+objectSelect.addEventListener("change",drawExperiment);
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"a",
+    q3:"c",
+    q4:"a",
+    q5:"b",
+    q6:"c"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const key in answers){
+    const selected=document.querySelector(
+      'input[name="'+key+'"]:checked'
+    );
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[key]){
+      score++;
+    }
+  }
+  const result=document.getElementById("result");
+  result.style.display="block";
+  if(unanswered>0){
+    result.textContent="Ke lënë pa përgjigje "+unanswered+
+      " pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+  }else{
+    result.textContent="Rezultati: "+score+" / 6 pikë. "+
+      (score===6?"Shkëlqyeshëm!":
+      score>=4?"Punë e mirë! Rishiko përgjigjet e gabuara.":
+      "Rishiko mësimin dhe provo përsëri.");
+  }
+}
+function resetQuiz(){
+  document.getElementById("result").style.display="none";
+}
+drawExperiment();
+</script>
+</body>
+</html>
