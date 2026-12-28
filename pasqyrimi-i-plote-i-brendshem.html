@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasqyrimi i plotë i brendshëm | EDU SCIENCE</title>
+<meta name="description" content="Mëso pasqyrimin e plotë të brendshëm të dritës përmes shpjegimeve, simulimeve interaktive dhe ushtrimeve.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#20344d;
+  --muted:#64748b;
+  --white:#fff;
+  --shadow:0 12px 35px rgba(16,43,80,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:linear-gradient(120deg,#102b50,#145a9c);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d5eaff;border-left:3px solid var(--cyan);padding-left:10px}
+nav a{
+  color:white;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold
+}
+.hero{
+  padding:55px 6%;
+  background:
+  radial-gradient(circle at 80% 30%,rgba(69,214,197,.22),transparent 28%),
+  linear-gradient(120deg,#102b50,#1767ad);
+  color:white;
+}
+.hero-inner{
+  max-width:1100px;margin:auto;
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:30px;align-items:center
+}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 18px}
+.hero p{color:#e0efff;font-size:17px;max-width:650px}
+.hero-art{
+  min-height:210px;border:1px solid rgba(255,255,255,.2);
+  border-radius:22px;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:65px;position:relative;overflow:hidden
+}
+.hero-art span{position:absolute;color:#8ff5e7;font-size:18px;font-weight:bold}
+.hero-art span:nth-child(2){top:20px;left:20px}
+.hero-art span:nth-child(3){bottom:22px;right:22px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;border-radius:18px;padding:24px;
+  margin-bottom:22px;box-shadow:var(--shadow)
+}
+h2{color:var(--navy);margin-top:0;font-size:25px}
+h3{color:#145a9c}
+.badge{
+  display:inline-block;background:#e1f8f5;color:#087c70;
+  padding:5px 12px;border-radius:30px;font-size:12px;font-weight:bold
+}
+.situation{
+  border-left:5px solid var(--cyan);
+  background:#eaf8f7;padding:17px;border-radius:10px
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{
+  background:#f1f7ff;border:1px solid #dceafa;
+  border-radius:13px;padding:15px
+}
+.outcome strong{color:#145a9c;display:block;margin-bottom:5px}
+.diagram{
+  background:#f5faff;border:1px solid #dceafa;border-radius:15px;
+  padding:15px;text-align:center;margin:18px 0
+}
+.diagram svg{width:100%;max-width:680px;height:auto}
+.note{
+  background:#fff7e8;border-left:4px solid #efa92d;
+  padding:14px;border-radius:9px;margin:15px 0
+}
+.key{
+  background:#eaf8f7;border-left:4px solid #22b8a8;
+  padding:14px;border-radius:9px;margin:15px 0
+}
+.simulator{
+  background:#f5faff;border:1px solid #dceafa;
+  border-radius:15px;padding:16px;margin-top:15px
+}
+canvas{
+  width:100%;display:block;background:#fff;
+  border:1px solid #d8e5f3;border-radius:12px;
+  margin:12px 0
+}
+.controls{
+  display:flex;gap:15px;align-items:center;flex-wrap:wrap;
+  margin:12px 0
+}
+.controls label{font-weight:bold;color:var(--navy)}
+input[type=range]{flex:1;min-width:160px;accent-color:#1677d2}
+button{
+  border:0;border-radius:9px;background:#1677d2;color:white;
+  padding:11px 16px;font-weight:bold;cursor:pointer
+}
+button:hover{background:#105da8}
+.result{
+  padding:13px;border-radius:10px;background:#eaf8f7;
+  color:#075f57;font-weight:bold;margin-top:10px
+}
+.exercise{
+  background:#f6f9fd;border:1px solid #e0eaf5;
+  border-radius:12px;padding:15px;margin:12px 0
+}
+.exercise input{
+  width:100%;padding:10px;border:1px solid #cbd8e6;
+  border-radius:8px;margin-top:7px
+}
+.quiz-question{
+  padding:14px 0;border-bottom:1px solid #e5edf5
+}
+.quiz-question label{display:block;margin:6px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:15px}
+footer{
+  text-align:center;background:#102b50;color:#dceaff;
+  padding:25px;margin-top:35px;font-size:13px
+}
+.back{
+  display:inline-block;text-decoration:none;background:#102b50;
+  color:white;padding:12px 18px;border-radius:10px;font-weight:bold
+}
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{min-height:150px}
+  .outcomes{grid-template-columns:1fr}
+  nav a{margin-left:0;margin-right:12px}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="klasa-8.html">Fizikë – Klasa 8</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">FIZIKË • KLASA 8</span>
+      <h1>Pasqyrimi i plotë i brendshëm</h1>
+      <p>Çfarë ndodh kur drita nuk del më nga një mjedis, por kthehet tërësisht brenda tij? Zbulo një dukuri që përdoret edhe në teknologjinë e fibrave optike.</p>
+    </div>
+    <div class="hero-art">
+      <span>AJËR</span>
+      <span>UJË</span>
+      <span>↗</span>
+      ◈
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situatë nga jeta e përditshme</h2>
+  <div class="situation">
+    Imagjino një rreze drite që udhëton brenda ujit dhe arrin te sipërfaqja ujë–ajër. Në disa raste, drita del në ajër duke ndryshuar drejtim. Por në raste të tjera, ajo kthehet plotësisht përsëri në ujë.
+    <br><br>
+    <strong>Pyetja:</strong> Pse ndodh kjo dhe çfarë kushtesh duhet të plotësohen?
+  </div>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      Përkufizon pasqyrimin e plotë të brendshëm të dritës.
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      Shpjegon rolin e këndit kritik në këtë dukuri.
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      Interpreton simulimin dhe shpjegon përdorimin e dukurisë në fibra optike.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Si ndodh pasqyrimi i plotë i brendshëm?</h2>
+  <p>Kur drita kalon nga një mjedis optikisht më i dendur në një mjedis optikisht më pak të dendur, për shembull nga uji në ajër ose nga qelqi në ajër, ajo zakonisht përthyhet duke u larguar nga pingulja.</p>
+  <p>Kur këndi i rënies rritet, rritet edhe këndi i përthyerjes. Në një kënd të caktuar, rrezja e përthyer shkon përgjatë kufirit ndarës të dy mjediseve. Ky është <strong>këndi kritik</strong>.</p>
+  <p>Nëse këndi i rënies bëhet më i madh se këndi kritik, drita nuk përhapet më në mjedisin e dytë. Ajo kthehet tërësisht në mjedisin e parë. Kjo dukuri quhet <strong>pasqyrim i plotë i brendshëm</strong>.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 620 340" role="img" aria-label="Skemë e pasqyrimit të plotë të brendshëm">
+      <rect x="30" y="35" width="560" height="135" rx="8" fill="#e8f5ff"/>
+      <rect x="30" y="170" width="560" height="135" rx="8" fill="#b9e5f5"/>
+      <line x1="30" y1="170" x2="590" y2="170" stroke="#1767ad" stroke-width="3"/>
+      <line x1="310" y1="45" x2="310" y2="300" stroke="#334155" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M190 285 L310 170 L430 285" fill="none" stroke="#f09b22" stroke-width="5" stroke-linecap="round"/>
+      <path d="M310 170 L310 105" fill="none" stroke="#16a085" stroke-width="3" stroke-dasharray="5 5"/>
+      <path d="M300 115 L310 102 L320 115" fill="none" stroke="#16a085" stroke-width="3"/>
+      <text x="45" y="65" font-size="17" fill="#145a9c" font-weight="bold">AJËR</text>
+      <text x="45" y="205" font-size="17" fill="#145a9c" font-weight="bold">UJË / QELQ</text>
+      <text x="325" y="95" font-size="13" fill="#087c70">Pingulja</text>
+      <text x="185" y="315" font-size="13" fill="#9a5b00">Rrezja rënëse</text>
+      <text x="420" y="315" font-size="13" fill="#9a5b00">Rrezja e pasqyruar</text>
+      <text x="350" y="155" font-size="13" fill="#145a9c">Kufiri ndarës</text>
+    </svg>
+    <p><strong>Skemë ilustruese:</strong> rrezja bie nga mjedisi më i dendur dhe pasqyrohet brenda tij.</p>
+  </div>
+  <div class="key">
+    <strong>Mbaj mend:</strong> Pasqyrimi i plotë i brendshëm ndodh vetëm kur drita kalon drejt kufirit nga një mjedis optikisht më i dendur drejt një mjedisi optikisht më pak të dendur dhe këndi i rënies është më i madh se këndi kritik.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Këndi kritik</h2>
+  <p>Këndi kritik është këndi i rënies për të cilin këndi i përthyerjes është 90°. Në këtë rast, rrezja e përthyer përhapet përgjatë sipërfaqes ndarëse.</p>
+  <p>Për kalimin nga uji në ajër, këndi kritik është afërsisht <strong>49°</strong>. Kjo vlerë është e përafërt dhe varet nga treguesit e përthyerjes së mjediseve.</p>
+  <div class="note">
+    Nëse këndi i rënies është më i vogël se këndi kritik, kemi përthyerje. Nëse është i barabartë me këndin kritik, rrezja e përthyer përhapet përgjatë kufirit. Nëse është më i madh, kemi pasqyrim të plotë të brendshëm.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Laboratori interaktiv – Ndrysho këndin e rënies</h2>
+  <p>Lëviz rrëshqitësin dhe vëzhgo se si ndryshon rruga e dritës. Simulimi paraqet kalimin e dritës nga uji në ajër.</p>
+  <div class="simulator">
+    <div class="controls">
+      <label for="angle">Këndi i rënies: <span id="angleValue">30°</span></label>
+      <input id="angle" type="range" min="5" max="75" value="30">
+    </div>
+    <canvas id="rayCanvas" width="700" height="390"></canvas>
+    <div class="result" id="rayStatus">Drita përthyhet në ajër.</div>
+    <div class="controls">
+      <button id="animateBtn">▶ Animo rrezen</button>
+      <button id="resetBtn">Rivendos</button>
+    </div>
+    <p id="angleExplanation">Vëzhgo drejtimin e rrezes së përthyer.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ku përdoret kjo dukuri?</h2>
+  <h3>Fibrat optike</h3>
+  <p>Fibrat optike janë fije shumë të holla prej qelqi ose materiali plastik të përshtatshëm. Drita mund të udhëtojë përgjatë tyre duke u pasqyruar plotësisht brenda fibrës. Kjo mundëson transmetimin e informacionit në distanca të mëdha.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 650 190" role="img" aria-label="Drita që përhapet brenda fibrës optike">
+      <rect x="25" y="48" width="600" height="90" rx="25" fill="#d8f3f7" stroke="#1677d2" stroke-width="3"/>
+      <path d="M45 93 L110 65 L175 120 L240 65 L305 120 L370 65 L435 120 L500 65 L565 120 L610 93"
+      fill="none" stroke="#e99b19" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M590 82 L610 93 L590 104" fill="none" stroke="#e99b19" stroke-width="4"/>
+      <text x="325" y="30" text-anchor="middle" font-size="16" fill="#145a9c" font-weight="bold">Fibër optike – skemë e thjeshtuar</text>
+      <text x="325" y="166" text-anchor="middle" font-size="13" fill="#145a9c">Drita udhëton përgjatë fibrës</text>
+    </svg>
+  </div>
+  <h3>Shembuj të tjerë</h3>
+  <ul>
+    <li>Endoskopët optikë që përdoren në mjekësi.</li>
+    <li>Sistemet e komunikimit me fibra optike.</li>
+    <li>Disa pajisje optike që përdorin prizma për të ndryshuar drejtimin e dritës.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>7. Veprimtari – Vëzhgo dhe arsyeto</h2>
+  <div class="situation">
+    <strong>Materialet:</strong> një gotë transparente me ujë dhe një laps.
+    <br><br>
+    Vendose lapsin në gotë me ujë dhe vëzhgo pamjen e tij nga anash. Vëre se në kufirin ujë–ajër, drita ndryshon drejtim për shkak të përthyerjes.
+    <br><br>
+    <strong>Kujdes:</strong> Kjo veprimtari demonstron përthyerjen e dritës, jo drejtpërdrejt pasqyrimin e plotë të brendshëm.
+  </div>
+  <h3>Pyetje për diskutim</h3>
+  <ol>
+    <li>Pse lapsi duket sikur është i thyer në sipërfaqen e ujit?</li>
+    <li>Çfarë ndryshon kur drita kalon nga uji në ajër?</li>
+    <li>Çfarë kushti duhet të plotësohet që të ndodhë pasqyrimi i plotë i brendshëm?</li>
+  </ol>
+</section>
+<section class="card">
+  <h2>8. Sfida e të menduarit</h2>
+  <div class="exercise">
+    Një rreze drite përhapet në ujë dhe bie në kufirin ujë–ajër.
+    <br><br>
+    <strong>A.</strong> Këndi i rënies është 30°. Çfarë ndodh me rrezen?
+    <br>
+    <strong>B.</strong> Këndi i rënies është 49°. Çfarë ndodh në mënyrë të përafërt?
+    <br>
+    <strong>C.</strong> Këndi i rënies është 60°. Çfarë dukurie ndodh?
+    <br><br>
+    Shpjego përgjigjet duke përdorur konceptin e këndit kritik.
+  </div>
+</section>
+<section class="card">
+  <h2>9. Kontrollo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Pasqyrimi i plotë i brendshëm ndodh kur:</strong>
+      <label><input type="radio" name="q1" value="a"> Drita kalon nga ajri në ujë.</label>
+      <label><input type="radio" name="q1" value="b"> Drita kalon drejt kufirit nga mjedisi më i dendur në më pak të dendur dhe këndi është mbi këndin kritik.</label>
+      <label><input type="radio" name="q1" value="c"> Drita përthithet plotësisht.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Çfarë është këndi kritik?</strong>
+      <label><input type="radio" name="q2" value="a"> Këndi i përthyerjes është 90°.</label>
+      <label><input type="radio" name="q2" value="b"> Këndi i rënies është gjithmonë 90°.</label>
+      <label><input type="radio" name="q2" value="c"> Këndi i pasqyrimit është gjithmonë zero.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Kur këndi i rënies është më i vogël se këndi kritik:</strong>
+      <label><input type="radio" name="q3" value="a"> Ndodh gjithmonë pasqyrim i plotë i brendshëm.</label>
+      <label><input type="radio" name="q3" value="b"> Drita përthyhet në mjedisin e dytë.</label>
+      <label><input type="radio" name="q3" value="c"> Drita zhduket.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Cila pajisje përdor pasqyrimin e plotë të brendshëm?</strong>
+      <label><input type="radio" name="q4" value="a"> Fibra optike.</label>
+      <label><input type="radio" name="q4" value="b"> Termometri me lëng.</label>
+      <label><input type="radio" name="q4" value="c"> Busulla magnetike.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Në kalimin nga uji në ajër, këndi i rënies bëhet më i madh se këndi kritik. Çfarë ndodh?</strong>
+      <label><input type="radio" name="q5" value="a"> Drita del në ajër duke u përthyer.</label>
+      <label><input type="radio" name="q5" value="b"> Drita kthehet tërësisht në ujë.</label>
+      <label><input type="radio" name="q5" value="c"> Drita përhapet pa ndryshuar drejtim në ajër.</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>10. Përmbledhje</h2>
+  <ul>
+    <li>Pasqyrimi i plotë i brendshëm ndodh kur drita shkon nga një mjedis optikisht më i dendur drejt një mjedisi optikisht më pak të dendur.</li>
+    <li>Këndi kritik është këndi i rënies kur këndi i përthyerjes është 90°.</li>
+    <li>Kur këndi i rënies është më i madh se këndi kritik, drita pasqyrohet tërësisht brenda mjedisit të parë.</li>
+    <li>Fibrat optike përdorin këtë dukuri për të përcjellë dritën dhe informacionin.</li>
+  </ul>
+  <div class="key"><strong>Pyetja përfundimtare:</strong> Pse mendon se fibrat optike janë të dobishme për transmetimin e informacionit?</div>
+</section>
+<a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+const canvas=document.getElementById("rayCanvas");
+const ctx=canvas.getContext("2d");
+const slider=document.getElementById("angle");
+const angleValue=document.getElementById("angleValue");
+const statusBox=document.getElementById("rayStatus");
+const explanation=document.getElementById("angleExplanation");
+const animateBtn=document.getElementById("animateBtn");
+const critical=49;
+let angle=30;
+let animationOn=false;
+let animationFrame=0;
+let animationId=null;
+function arrow(x1,y1,x2,y2,color,width=4){
+  ctx.strokeStyle=color;
+  ctx.lineWidth=width;
+  ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(x1,y1);
+  ctx.lineTo(x2,y2);
+  ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-12*Math.cos(a-.45),y2-12*Math.sin(a-.45));
+  ctx.lineTo(x2-12*Math.cos(a+.45),y2-12*Math.sin(a+.45));
+  ctx.closePath();
+  ctx.fill();
+}
+function draw(){
+  angle=Number(slider.value);
+  angleValue.textContent=angle+"°";
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const boundary=190;
+  const cx=350;
+  const cy=boundary;
+  const rad=angle*Math.PI/180;
+  const len=175;
+  ctx.fillStyle="#e9f6ff";
+  ctx.fillRect(0,0,700,boundary);
+  ctx.fillStyle="#bce8f4";
+  ctx.fillRect(0,boundary,700,200);
+  ctx.strokeStyle="#1767ad";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(0,boundary);
+  ctx.lineTo(700,boundary);
+  ctx.stroke();
+  ctx.setLineDash([7,6]);
+  ctx.strokeStyle="#475569";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(cx,25);
+  ctx.lineTo(cx,365);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle="#145a9c";
+  ctx.font="bold 18px Arial";
+  ctx.fillText("AJËR",25,35);
+  ctx.fillText("UJË",25,225);
+  ctx.font="14px Arial";
+  ctx.fillText("Kufiri ujë–ajër",520,180);
+  ctx.fillText("Pingulja",360,55);
+  // Rrezja rënëse: vjen nga uji poshtë-majtas drejt kufirit.
+  const sx=cx-len*Math.sin(rad);
+  const sy=cy+len*Math.cos(rad);
+  arrow(sx,sy,cx,cy,"#e89b18",5);
+  ctx.fillStyle="#9a5b00";
+  ctx.font="bold 14px Arial";
+  ctx.fillText("Rrezja rënëse",sx-15,sy+22);
+  // Rrezja e pasqyruar në ujë.
+  const rx=cx+len*Math.sin(rad);
+  const ry=cy+len*Math.cos(rad);
+  arrow(cx,cy,rx,ry,"#e89b18",5);
+  if(angle<critical){
+    // Ligji i Snell-it për ujë (1.33) -> ajër (1.00).
+    const refracted=Math.asin(Math.min(1,(1.33/1.00)*Math.sin(rad)));
+    const outLen=160;
+    const ex=cx+outLen*Math.sin(refracted);
+    const ey=cy-outLen*Math.cos(refracted);
+    arrow(cx,cy,ex,ey,"#13a58e",5);
+    statusBox.textContent="Përthyerje: një pjesë e dritës del në ajër.";
+    explanation.textContent="Këndi i rënies është më i vogël se këndi kritik. Drita përthyhet në ajër dhe një pjesë pasqyrohet në ujë.";
+  }else if(angle===critical){
+    arrow(cx,cy,cx+165,cy,"#13a58e",5);
+    statusBox.textContent="Këndi kritik: rrezja e përthyer përhapet përgjatë kufirit.";
+    explanation.textContent="Në këtë rast të veçantë, këndi i përthyerjes është 90°.";
+  }else{
+    statusBox.textContent="Pasqyrim i plotë i brendshëm: drita kthehet në ujë.";
+    explanation.textContent="Këndi i rënies është më i madh se këndi kritik. Nuk ka rreze të përthyer që del në ajër.";
+  }
+  // Shëno këndin e rënies.
+  ctx.strokeStyle="#145a9c";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.arc(cx,cy,42,Math.PI/2,Math.PI/2+rad);
+  ctx.stroke();
+  ctx.fillStyle="#145a9c";
+  ctx.font="bold 14px Arial";
+  ctx.fillText(angle+"°",cx-60,cy+50);
+  // Shëno këndin kritik.
+  ctx.fillStyle="#087c70";
+  ctx.font="bold 13px Arial";
+  ctx.fillText("Kritik ≈ 49°",cx+12,cy+75);
+  if(animationOn){
+    const pulse=1+Math.sin(animationFrame/7)*.12;
+    ctx.beginPath();
+    ctx.arc(cx,cy,7*pulse,0,Math.PI*2);
+    ctx.fillStyle="rgba(22,119,210,.25)";
+    ctx.fill();
+    animationFrame++;
+    animationId=requestAnimationFrame(draw);
+  }
+}
+slider.addEventListener("input",()=>{
+  if(animationOn){
+    animationOn=false;
+    cancelAnimationFrame(animationId);
+    animateBtn.textContent="▶ Animo rrezen";
+  }
+  draw();
+});
+animateBtn.addEventListener("click",()=>{
+  animationOn=!animationOn;
+  animateBtn.textContent=animationOn?"⏸ Ndalo animimin":"▶ Animo rrezen";
+  if(animationOn)draw();
+  else cancelAnimationFrame(animationId);
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  animationOn=false;
+  cancelAnimationFrame(animationId);
+  slider.value=30;
+  animateBtn.textContent="▶ Animo rrezen";
+  draw();
+});
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"b",q4:"a",q5:"b"};
+  let score=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected&&selected.value===answers[q])score++;
+  }
+  const result=document.getElementById("quizResult");
+  result.textContent="Rezultati: "+score+" nga 5 përgjigje të sakta.";
+  if(score===5)result.textContent+=" Shkëlqyeshëm! E ke kuptuar temën.";
+  else if(score>=3)result.textContent+=" Mirë! Rishiko pjesët ku ke pasiguri.";
+  else result.textContent+=" Rilexo shpjegimin dhe provo përsëri.";
+}
+draw();
+</script>
+</body>
+</html>
