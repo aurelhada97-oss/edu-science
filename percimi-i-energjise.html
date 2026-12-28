@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso për përçimin e energjisë termike, materialet përcjellëse dhe izoluese me EDU SCIENCE.">
+<title>Përçimi i energjisë | Fizikë Klasa 7 – EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --orange:#ed641f;
+  --green:#159b78;
+  --light:#f0f4f8;
+  --text:#26394d;
+  --muted:#60758d;
+  --border:#dce5ed;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c8d9ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:45px 7%;
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,43px);
+  line-height:1.2;
+  margin:5px 0 15px;
+}
+.hero p{color:#e0efff}
+.hero-art{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;
+  padding:12px;
+  text-align:center;
+}
+.hero-art svg{width:100%;max-width:390px}
+.container{width:min(1000px,92%);margin:30px auto}
+.card{
+  background:white;
+  padding:23px;
+  border-radius:17px;
+  margin-bottom:22px;
+  box-shadow:0 8px 25px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:var(--blue);margin:18px 0 9px}
+.question{
+  background:#edf7ff;
+  border-left:5px solid var(--blue);
+  padding:16px 19px;
+  border-radius:11px;
+}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.level{
+  background:#f3f8fd;
+  padding:16px;
+  border-radius:13px;
+  border-top:4px solid var(--blue);
+}
+.level:nth-child(2){border-color:var(--green)}
+.level:nth-child(3){border-color:#efa93b}
+.level strong{display:block;color:var(--navy);margin-bottom:6px}
+.visual{
+  background:#f4f8fc;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+  margin:16px 0;
+  text-align:center;
+}
+.visual svg{width:100%;max-width:650px;height:auto}
+.caption{font-size:13px;color:var(--muted)}
+.columns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.info{
+  background:#f4f8fc;
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+}
+.info strong{color:var(--navy)}
+.example{
+  background:#f7f9fc;
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+  margin:13px 0;
+}
+.activity{
+  background:#eef9f5;
+  border-left:5px solid var(--green);
+  padding:17px;
+  border-radius:11px;
+}
+.note{
+  background:#fff8e9;
+  border-left:5px solid #efa93b;
+  padding:14px 17px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.exercise{
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:11px;
+  margin:12px 0;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 15px;
+  border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+button:hover{background:var(--navy)}
+.answer{
+  display:none;
+  background:#eaf8f4;
+  color:#176b56;
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+}
+.quiz-option{display:block;margin:9px 0}
+.quiz-option input{margin-right:8px}
+#quizResult{
+  margin-top:15px;
+  font-weight:700;
+  padding:12px;
+  border-radius:9px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:700;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#dce9f6;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:45px;
+}
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:35px 6%}
+  .levels,.columns{grid-template-columns:1fr}
+  .card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</header>
+
+<section class="hero">
+  <div>
+    <p>FIZIKË • KLASA 7 • TEMA 9</p>
+    <h1>Përçimi i energjisë</h1>
+    <p>Si kalon nxehtësia nëpër materiale? Pse një lugë metalike ngrohet më shpejt se një lugë druri? Zbulo mënyrën si përçohet energjia termike!</p>
+  </div>
+
+  <div class="hero-art">
+    <svg viewBox="0 0 420 235" role="img" aria-label="Ilustrim i përçimit të energjisë termike në një shufër">
+      <rect x="35" y="90" width="350" height="48" rx="12" fill="#d8e4ef"/>
+      <rect x="35" y="90" width="115" height="48" rx="12" fill="#ed641f"/>
+      <path d="M65 65 Q48 48 65 30 M95 65 Q78 48 95 30 M125 65 Q108 48 125 30" stroke="#ffbd61" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M155 114 H345 M330 101 L347 114 L330 127" stroke="#1677d2" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="180" cy="114" r="6" fill="#1677d2"/>
+      <circle cx="220" cy="114" r="6" fill="#1677d2"/>
+      <circle cx="260" cy="114" r="6" fill="#1677d2"/>
+      <circle cx="300" cy="114" r="6" fill="#1677d2"/>
+      <text x="92" y="170" fill="white" font-size="14" font-weight="bold" text-anchor="middle">Më e ngrohtë</text>
+      <text x="290" y="170" fill="white" font-size="14" font-weight="bold" text-anchor="middle">Më e ftohtë</text>
+      <text x="210" y="210" fill="white" font-size="17" font-weight="bold" text-anchor="middle">Energjia kalon përgjatë trupit</text>
+    </svg>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <div class="question">
+    Imagjino se po përzien një pije të ngrohtë me një lugë metalike. Pas pak kohe, edhe pjesa e sipërme e lugës, që nuk është futur në pije, fillon të ngrohet.
+    <br><br>
+    <strong>Pyetje për të menduar:</strong>
+    <ul>
+      <li>Si arriti energjia termike deri te pjesa e sipërme e lugës?</li>
+      <li>A do të ndodhte e njëjta gjë me një lugë druri?</li>
+      <li>Pse dorezat e disa enëve bëhen prej materiali që nuk përcjell mirë nxehtësinë?</li>
+    </ul>
+  </div>
+  <p>Në këtë mësim do të zbulojmë se materialet nuk e përcjellin energjinë termike në të njëjtën mënyrë.</p>
+</section>
+
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli bazë</strong>
+      Përkufizon përçimin e energjisë termike dhe dallon materialet përcjellëse nga ato izoluese.
+    </div>
+    <div class="level">
+      <strong>Niveli mesatar</strong>
+      Shpjegon si përçohet energjia termike në materiale të ndryshme dhe jep shembuj nga jeta e përditshme.
+    </div>
+    <div class="level">
+      <strong>Niveli i avancuar</strong>
+      Analizon përdorimin e materialeve përcjellëse dhe izoluese në situata praktike dhe argumenton zgjedhjen e tyre.
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Çfarë është përçimi i energjisë?</h2>
+
+  <p><strong>Përçimi i energjisë termike</strong> është mënyra e kalimit të energjisë termike nga një pjesë më e ngrohtë e një trupi drejt një pjese më të ftohtë, ose ndërmjet trupave që janë në kontakt.</p>
+
+  <p>Gjatë përçimit, energjia kalon përmes materialit pa qenë e nevojshme që i gjithë materiali të lëvizë nga një vend në tjetrin.</p>
+
+  <div class="visual">
+    <svg viewBox="0 0 650 210" role="img" aria-label="Përçimi i energjisë termike përgjatë një shufre">
+      <text x="325" y="25" text-anchor="middle" fill="#102b50" font-size="17" font-weight="bold">Përçimi përgjatë një shufre</text>
+      <rect x="75" y="75" width="500" height="45" rx="9" fill="#c9d7e5"/>
+      <rect x="75" y="75" width="150" height="45" rx="9" fill="#ed641f"/>
+      <path d="M240 97 H515 M500 85 L518 97 L500 109" fill="none" stroke="#1677d2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M110 60 Q95 43 110 28 M150 60 Q135 43 150 28 M190 60 Q175 43 190 28" stroke="#ed641f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="150" y="150" fill="#c94d16" text-anchor="middle" font-size="15" font-weight="bold">Pjesa më e ngrohtë</text>
+      <text x="480" y="150" fill="#1677d2" text-anchor="middle" font-size="15" font-weight="bold">Pjesa më e ftohtë</text>
+      <text x="325" y="185" fill="#60758d" text-anchor="middle" font-size="13">Energjia termike përhapet përgjatë shufrës</text>
+    </svg>
+    <div class="caption">Skemë ilustruese: energjia termike kalon nga zona më e ngrohtë drejt zonës më të ftohtë.</div>
+  </div>
+
+  <h3>Si ndodh përçimi?</h3>
+  <p>Grimcat në pjesën më të ngrohtë të materialit kanë lëvizje më të theksuar. Ato ndërveprojnë me grimcat pranë tyre dhe u përcjellin energji. Kështu, energjia termike përhapet gradualisht në material.</p>
+
+  <div class="note">
+    <strong>Kujto:</strong> Gjatë përçimit, energjia kalon nga zona më e ngrohtë drejt zonës më të ftohtë. Përçimi nuk është i njëjtë me lëvizjen e të gjithë trupit.
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Materialet përcjellëse dhe izoluese</h2>
+
+  <div class="columns">
+    <div class="info">
+      <h3>Materialet përcjellëse</h3>
+      <p>Janë materiale që e përcjellin energjinë termike relativisht lehtë.</p>
+      <strong>Shembuj:</strong>
+      <ul>
+        <li>Bakri</li>
+        <li>Alumini</li>
+        <li>Hekuri</li>
+        <li>Çeliku</li>
+      </ul>
+    </div>
+
+    <div class="info">
+      <h3>Materialet izoluese</h3>
+      <p>Janë materiale që e përcjellin energjinë termike më ngadalë.</p>
+      <strong>Shembuj:</strong>
+      <ul>
+        <li>Druri</li>
+        <li>Plastika</li>
+        <li>Leshi</li>
+        <li>Ajri i qetë</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="visual">
+    <svg viewBox="0 0 650 245" role="img" aria-label="Krahasimi i një luge metalike me një dorezë plastike">
+      <text x="325" y="25" text-anchor="middle" fill="#102b50" font-size="17" font-weight="bold">Përdorimi i materialeve në enët e kuzhinës</text>
+      <path d="M120 85 Q95 55 130 50 Q165 55 145 85 L137 115 L125 115 Z" fill="#aab8c7" stroke="#526b82" stroke-width="3"/>
+      <rect x="125" y="110" width="15" height="80" rx="7" fill="#aab8c7"/>
+      <path d="M310 85 Q285 55 320 50 Q355 55 335 85 L327 115 L315 115 Z" fill="#aab8c7" stroke="#526b82" stroke-width="3"/>
+      <rect x="315" y="110" width="15" height="42" rx="7" fill="#aab8c7"/>
+      <rect x="307" y="148" width="31" height="65" rx="12" fill="#45d6c5"/>
+      <text x="132" y="225" text-anchor="middle" fill="#102b50" font-size="14" font-weight="bold">Lugë metalike</text>
+      <text x="322" y="225" text-anchor="middle" fill="#102b50" font-size="14" font-weight="bold">Dorezë plastike</text>
+      <path d="M400 110 H555" stroke="#ed641f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M540 96 L560 110 L540 124" fill="none" stroke="#ed641f" stroke-width="5"/>
+      <text x="475" y="85" text-anchor="middle" fill="#60758d" font-size="13">Energjia kalon më lehtë</text>
+      <text x="475" y="150" text-anchor="middle" fill="#60758d" font-size="13">nëpër metal</text>
+    </svg>
+    <div class="caption">Metal përcjellës; plastika përdoret si material izolues në dorezë.</div>
+  </div>
+
+  <h3>Pse na duhen materialet izoluese?</h3>
+  <ul>
+    <li>Dorezat plastike ose prej druri të enëve ndihmojnë që të mos ngrohen aq shpejt sa pjesa metalike.</li>
+    <li>Materialet izoluese në mure dhe çati ndihmojnë në zvogëlimin e kalimit të energjisë termike.</li>
+    <li>Rrobat e trasha ndihmojnë në ngadalësimin e humbjes së energjisë termike nga trupi.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>5. Shembuj nga jeta e përditshme</h2>
+
+  <div class="example">
+    <h3>Shembulli 1 – Tenxherja metalike</h3>
+    <p>Tenxheret shpesh prodhohen prej metali, sepse metalet e përcjellin mirë energjinë termike dhe ndihmojnë në ngrohjen e ushqimit.</p>
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 2 – Doreza e tenxheres</h3>
+    <p>Doreza mund të jetë prej plastike ose materiali tjetër izolues, në mënyrë që të mos përcjellë nxehtësinë aq lehtë drejt dorës.</p>
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 3 – Veshjet dimërore</h3>
+    <p>Rrobat e leshta dhe materialet e tjera izoluese ndihmojnë në ruajtjen e ngrohtësisë së trupit.</p>
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 4 – Termosi</h3>
+    <p>Termosi është ndërtuar në mënyrë që të zvogëlojë shkëmbimin e energjisë termike me mjedisin dhe të ndihmojë në ruajtjen e temperaturës së lëngut.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Veprimtari praktike – Cili material e përcjell më mirë energjinë termike?</h2>
+
+  <div class="activity">
+    <strong>Qëllimi:</strong> Të krahasojmë mënyrën si përcillet energjia termike në materiale të ndryshme.
+
+    <h3>Materialet</h3>
+    <ul>
+      <li>Një lugë metalike.</li>
+      <li>Një lugë plastike.</li>
+      <li>Një enë me ujë të ngrohtë, jo të nxehtë.</li>
+      <li>Një orë ose kronometër.</li>
+    </ul>
+
+    <h3>Hapat e veprimtarisë</h3>
+    <ol>
+      <li>Vendos lugën metalike dhe lugën plastike në enën me ujë të ngrohtë, duke lënë dorezat jashtë ujit.</li>
+      <li>Prit disa minuta.</li>
+      <li>Vëzhgo nëse pjesët e dorezave janë ngrohur në të njëjtën mënyrë.</li>
+      <li>Shëno vëzhgimet dhe krahaso materialet.</li>
+    </ol>
+
+    <h3>Pyetje për diskutim</h3>
+    <ol>
+      <li>Cila lugë e përcjell më lehtë energjinë termike?</li>
+      <li>Pse doreza plastike nuk ngrohet aq shpejt sa ajo metalike?</li>
+      <li>Cili material do të ishte më i përshtatshëm për dorezën e një ene gatimi?</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <strong>Kujdes:</strong> Përdor vetëm ujë të ngrohtë, jo ujë të valuar. Veprimtaria kryhet me mbikëqyrjen e mësuesit ose të një të rrituri. Mos e provo temperaturën duke prekur enën ose ujin me dorë.
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Ushtrime për të menduar</h2>
+
+  <div class="exercise">
+    <strong>1.</strong> Pse një lugë metalike e lënë në një pije të ngrohtë ngrohet edhe në pjesën që nuk është futur në lëng?
+    <button onclick="toggleAnswer('a1')">Shfaq përgjigjen</button>
+    <div class="answer" id="a1">Sepse energjia termike përçohet përgjatë metalit nga pjesa më e ngrohtë drejt pjesës më të ftohtë.</div>
+  </div>
+
+  <div class="exercise">
+    <strong>2.</strong> Pse dorezat e shumë enëve të gatimit nuk prodhohen prej metali?
+    <button onclick="toggleAnswer('a2')">Shfaq përgjigjen</button>
+    <div class="answer" id="a2">Sepse materialet izoluese, si plastika e përshtatshme për temperatura të larta, e përcjellin energjinë termike më ngadalë dhe ndihmojnë në mbrojtjen e duarve.</div>
+  </div>
+
+  <div class="exercise">
+    <strong>3.</strong> Pse një shtëpi me izolim të mirë i ruan më gjatë kushtet e ngrohta gjatë dimrit?
+    <button onclick="toggleAnswer('a3')">Shfaq përgjigjen</button>
+    <div class="answer" id="a3">Sepse materialet izoluese ngadalësojnë kalimin e energjisë termike nga brenda banesës drejt mjedisit më të ftohtë.</div>
+  </div>
+
+  <div class="exercise">
+    <strong>4.</strong> Një nxënës thotë se të gjitha materialet e përcjellin energjinë termike njësoj. A ka të drejtë?
+    <button onclick="toggleAnswer('a4')">Shfaq përgjigjen</button>
+    <div class="answer" id="a4">Jo. Metalet zakonisht e përcjellin energjinë termike më lehtë se druri dhe plastika.</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Testo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+
+  <form id="quiz">
+
+    <div class="exercise">
+      <p>1. Çfarë është përçimi i energjisë termike?</p>
+      <label class="quiz-option"><input type="radio" name="q1" value="a"> Kalimi i energjisë termike përmes kontaktit</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="b"> Lëvizja e një trupi në hapësirë</label>
+      <label class="quiz-option"><input type="radio" name="q1" value="c"> Prodhimi i dritës</label>
+    </div>
+
+    <div class="exercise">
+      <p>2. Cili material është përcjellës i mirë i energjisë termike?</p>
+      <label class="quiz-option"><input type="radio" name="q2" value="a"> Druri</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="b"> Bakri</label>
+      <label class="quiz-option"><input type="radio" name="q2" value="c"> Leshi</label>
+    </div>
+
+    <div class="exercise">
+      <p>3. Cili material përdoret zakonisht si izolues termik?</p>
+      <label class="quiz-option"><input type="radio" name="q3" value="a"> Alumini</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="b"> Hekuri</label>
+      <label class="quiz-option"><input type="radio" name="q3" value="c"> Plastika</label>
+    </div>
+
+    <div class="exercise">
+      <p>4. Në cilin drejtim kalon energjia termike gjatë përçimit?</p>
+      <label class="quiz-option"><input type="radio" name="q4" value="a"> Nga pjesa më e ngrohtë drejt asaj më të ftohtë</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="b"> Gjithmonë nga poshtë lart</label>
+      <label class="quiz-option"><input type="radio" name="q4" value="c"> Vetëm nga e majta në të djathtë</label>
+    </div>
+
+    <div class="exercise">
+      <p>5. Pse dorezat e disa enëve bëhen prej druri ose plastike?</p>
+      <label class="quiz-option"><input type="radio" name="q5" value="a"> Sepse janë përcjellës shumë të mirë</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="b"> Sepse e përcjellin energjinë termike më ngadalë</label>
+      <label class="quiz-option"><input type="radio" name="q5" value="c"> Sepse prodhojnë nxehtësi</label>
+    </div>
+
+    <div class="exercise">
+      <p>6. Cili pohim është i saktë?</p>
+      <label class="quiz-option"><input type="radio" name="q6" value="a"> Të gjitha materialet e përcjellin nxehtësinë njësoj</label>
+      <label class="quiz-option"><input type="radio" name="q6" value="b"> Metalet zakonisht janë përcjellës të mirë termikë</label>
+      <label class="quiz-option"><input type="radio" name="q6" value="c"> Druri është përcjellës më i mirë se bakri</label>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Rifillo testin</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>9. Përmbledhje e mësimit</h2>
+  <ul>
+    <li>Përçimi është kalimi i energjisë termike përmes kontaktit.</li>
+    <li>Energjia termike kalon nga zona më e ngrohtë drejt zonës më të ftohtë.</li>
+    <li>Metalet janë zakonisht përcjellës të mirë të energjisë termike.</li>
+    <li>Druri, plastika dhe leshi janë shembuj materialesh izoluese.</li>
+    <li>Materialet izoluese përdoren për të zvogëluar kalimin e energjisë termike.</li>
+  </ul>
+
+  <div class="question">
+    <strong>Pyetja përfundimtare:</strong>
+    Nëse do të ndërtoje një dorezë për një tenxhere, cilin material do të zgjidhje dhe pse?
+  </div>
+</section>
+
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <small>Krijuar dhe zhvilluar nga Aurel Hada.</small>
+</footer>
+
+<script>
+function toggleAnswer(id){
+  const answer=document.getElementById(id);
+  answer.style.display=answer.style.display==="block"?"none":"block";
+}
+
+function checkQuiz(){
+  const correct={
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"a",
+    q5:"b",
+    q6:"b"
+  };
+
+  let score=0;
+  let answered=0;
+
+  for(const q in correct){
+    const selected=document.querySelector(
+      'input[name="'+q+'"]:checked'
+    );
+    if(selected){
+      answered++;
+      if(selected.value===correct[q]) score++;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(answered<6){
+    result.textContent="Plotëso të gjitha pyetjet për të parë rezultatin.";
+    result.style.background="#fff5e5";
+    result.style.color="#a96508";
+    return;
+  }
+
+  let message="";
+  if(score===6){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=4){
+    message="Shumë mirë! Rishiko përgjigjet e pasakta.";
+  }else{
+    message="Përsërit mësimin dhe provo përsëri.";
+  }
+
+  result.textContent="Rezultati: "+score+" / 6. "+message;
+  result.style.background="#eaf8f4";
+  result.style.color="#176b56";
+}
+
+function resetQuiz(){
+  document.getElementById("quizResult").textContent="";
+}
+</script>
+
+</body>
+</html>
