@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime përmbledhëse nga energjia për Fizikën, Klasa 7. Përsëritje teorike, ushtrime të zgjidhura dhe detyra sipas niveleve.">
+<title>Ushtrime përmbledhëse | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f7fc;
+  --text:#26384d;
+  --muted:#64748b;
+  --purple:#7250b9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#d1e5f8;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+.header-label{color:#cde8ff;font-size:13px}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1269b5);
+  color:white;
+  padding:50px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"⚡  🔥  🌡️";
+  position:absolute;
+  right:6%;
+  top:30px;
+  font-size:clamp(35px,7vw,70px);
+  opacity:.18;
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:12px 0}
+.hero p{max-width:700px;color:#e1efff;font-size:17px}
+.container{width:min(1050px,90%);margin:30px auto 60px}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 8px 25px rgba(16,43,80,.09);
+  margin-bottom:24px;
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#145b9c;margin-top:22px}
+.lead{font-size:17px}
+.situation{
+  border-left:5px solid var(--cyan);
+  background:#e9f9f7;
+  padding:18px 20px;
+  border-radius:12px;
+}
+.results{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
+}
+.result{
+  background:#f1f7fd;
+  border-radius:13px;
+  padding:17px;
+  border-top:4px solid var(--blue);
+}
+.result strong{display:block;color:var(--navy);margin-bottom:6px}
+.topic{
+  border:1px solid #dce8f3;
+  background:#fbfdff;
+  border-radius:12px;
+  padding:15px 17px;
+  margin:12px 0;
+}
+.topic strong{color:#145b9c}
+.formula{
+  background:#edf5ff;
+  color:#124f8a;
+  text-align:center;
+  padding:14px;
+  border-radius:10px;
+  font-size:21px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.note{
+  background:#fff8e7;
+  border-left:4px solid #e6a526;
+  padding:14px 17px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.solution{
+  background:#f1f8ff;
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+}
+.solution p{margin:6px 0}
+.exercise{
+  border:1px solid #dce8f3;
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.level{
+  display:inline-block;
+  padding:5px 11px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.basic{background:#e4f5eb;color:#17633b}
+.medium{background:#fff2d8;color:#885900}
+.high{background:#eee8fc;color:#593b9b}
+button{
+  border:0;
+  background:#1677d2;
+  color:white;
+  border-radius:9px;
+  padding:10px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:8px;
+}
+button:hover{background:#105b9f}
+.answer{
+  display:none;
+  background:#eaf8f3;
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+}
+.quiz-question{
+  padding:15px;
+  border-bottom:1px solid #e3ebf3;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#score{font-weight:bold;color:#126b51;margin-top:15px}
+.back{
+  display:inline-block;
+  color:#1269b5;
+  font-weight:bold;
+  text-decoration:none;
+  margin:5px 0 25px;
+}
+.back:hover{text-decoration:underline}
+footer{
+  background:var(--navy);
+  color:#d7e8f7;
+  text-align:center;
+  padding:25px 15px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  .hero{padding:42px 6%}
+  .hero:after{right:4%;top:10px;font-size:35px}
+  .card{padding:19px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div class="header-label">FIZIKË • KLASA 7</div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <small>TEMA MËSIMORE • 12</small>
+    <h1>Ushtrime përmbledhëse</h1>
+    <p>Rikujto njohuritë për energjinë, zbato ato në situata praktike dhe provo sa mirë i ke kuptuar temat e mësuara.</p>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+<section class="card situation">
+  <h2>🤔 Situatë e të nxënit</h2>
+  <p>Një familje përdor energji elektrike për ndriçimin e banesës, energji termike për ngrohje dhe energji kimike nga ushqimet për të kryer aktivitetet e përditshme. Në të njëjtën kohë, një biçikletë lëviz, një tenxhere me ujë ngrohet dhe një top bie nga një lartësi.</p>
+  <p><strong>Detyra jonë:</strong> Të shpjegojmë çfarë forme energjie përfshihet në secilën situatë, si transferohet ajo dhe si mund të shndërrohet nga një formë në tjetrën.</p>
+</section>
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="results">
+    <div class="result">
+      <strong>Niveli bazë</strong>
+      Përkufizon format kryesore të energjisë dhe identifikon burime të ndryshme të saj.
+    </div>
+    <div class="result">
+      <strong>Niveli mesatar</strong>
+      Shpjegon dukuritë e transferimit dhe shndërrimit të energjisë dhe zgjidh ushtrime të thjeshta.
+    </div>
+    <div class="result">
+      <strong>Niveli i avancuar</strong>
+      Zbaton marrëdhëniet dhe formulat e mësuara për të zgjidhur situata problemore dhe për të argumentuar përgjigjet.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Përsëritje e shkurtër teorike</h2>
+  <p class="lead">Para se të fillosh ushtrimet, rikujto konceptet kryesore nga temat e mëparshme.</p>
+  <div class="topic">
+    <strong>Tema 1 – Përdorimi i energjisë</strong>
+    <p>Energjia është e domosdoshme për jetën dhe për veprimtarinë e njeriut. Ajo përdoret për ndriçim, ngrohje, transport, gatim dhe funksionimin e pajisjeve.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 2 – Furnizimi me karburant i banesave</strong>
+    <p>Banesat mund të furnizohen me energji për ngrohje nga burime dhe sisteme të ndryshme. Përdorimi i karburanteve kërkon instalime të sigurta, ajrosje të përshtatshme dhe respektim të rregullave të sigurisë.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 3 – Burimet kimike të energjisë</strong>
+    <p>Ushqimet, lëndët djegëse dhe bateritë janë shembuj të burimeve që përmbajnë energji kimike. Kjo energji mund të shndërrohet në forma të tjera.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 4 – Energjia e çliruar prej lëndëve djegëse</strong>
+    <p>Gjatë djegies, energjia kimike e lëndës djegëse shndërrohet kryesisht në energji termike dhe shpesh edhe në energji drite.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 5 – Energjia termike</strong>
+    <p>Energjia termike lidhet me lëvizjen e grimcave të lëndës. Temperatura na ndihmon të përshkruajmë gjendjen termike të një trupi.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 6 – Shkëmbimi i energjisë termike</strong>
+    <p>Energjia termike kalon vetvetiu nga trupi me temperaturë më të lartë drejt trupit me temperaturë më të ulët, kur ata janë në kontakt ose mund të shkëmbejnë energji.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 7 – Energjia kinetike</strong>
+    <p>Energjia kinetike është energjia që ka një trup për shkak të lëvizjes së tij. Sa më e madhe të jetë shpejtësia, aq më e madhe është energjia kinetike, për të njëjtën masë.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 8 – Ushtrime</strong>
+    <p>Ushtrimet na ndihmojnë të lidhim njohuritë teorike me situata praktike dhe të kontrollojmë sa mirë i kemi kuptuar konceptet.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 9 – Përçimi i energjisë</strong>
+    <p>Energjia termike mund të përçohet përmes lëndëve. Metalet janë zakonisht përçues të mirë të nxehtësisë, ndërsa druri dhe plastika janë përçues të dobët.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 10 – Përçimi i energjisë: veprimtari praktike</strong>
+    <p>Vëzhgimi i lugëve prej materialesh të ndryshme ndihmon të krahasojmë mënyrën si përçohet energjia termike në materiale të ndryshme.</p>
+  </div>
+  <div class="topic">
+    <strong>Tema 11 – Energjia ndryshon formë</strong>
+    <p>Energjia mund të shndërrohet nga një formë në një tjetër. Për shembull, energjia potenciale e një trupi që bie shndërrohet në energji kinetike.</p>
+  </div>
+  <div class="formula">Ep = m · g · h</div>
+  <p>Formula e energjisë potenciale gravitacionale përdoret në ushtrimet e nivelit të avancuar. Në këto ushtrime përdorim g = 10 N/kg.</p>
+</section>
+<section class="card">
+  <h2>2. Ushtrime të zgjidhura</h2>
+  <h3>Ushtrimi 1 – Burimet e energjisë</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Përcakto burimin e energjisë në secilin rast: ushqimi, bateria dhe benzina.</p>
+    <p><strong>Zgjidhja:</strong></p>
+    <p>• Ushqimi – energji kimike.</p>
+    <p>• Bateria – energji kimike.</p>
+    <p>• Benzina – energji kimike.</p>
+    <p><strong>Përfundim:</strong> Të tria përmbajnë energji kimike, e cila mund të shndërrohet në forma të tjera.</p>
+  </div>
+  <h3>Ushtrimi 2 – Shndërrimi i energjisë</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Çfarë shndërrimesh ndodhin kur ndizet një llambë elektrike?</p>
+    <p><strong>Zgjidhja:</strong> Energjia elektrike shndërrohet në energji drite dhe energji termike.</p>
+  </div>
+  <h3>Ushtrimi 3 – Shkëmbimi i energjisë termike</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Një lugë e ftohtë vendoset në një gotë me ujë të ngrohtë. Në cilin drejtim kalon energjia termike?</p>
+    <p><strong>Zgjidhja:</strong> Energjia termike kalon nga uji më i ngrohtë drejt lugës më të ftohtë, derisa të arrihet ekuilibri termik, nëse kushtet lejojnë shkëmbimin e energjisë.</p>
+  </div>
+  <h3>Ushtrimi 4 – Përçuesit termikë</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Pse dorezat e tenxhereve shpesh prodhohen prej plastike ose materiali tjetër izolues?</p>
+    <p><strong>Zgjidhja:</strong> Sepse këto materiale përçojnë më dobët energjinë termike se metalet dhe ndihmojnë në uljen e kalimit të nxehtësisë drejt dorës.</p>
+  </div>
+  <h3>Ushtrimi 5 – Energjia potenciale</h3>
+  <div class="solution">
+    <p><strong>Detyra:</strong> Një trup me masë 3 kg ndodhet në lartësinë 2 m. Gjej energjinë potenciale gravitacionale.</p>
+    <p>Të dhënat: m = 3 kg; h = 2 m; g = 10 N/kg.</p>
+    <p>Ep = m · g · h</p>
+    <p>Ep = 3 · 10 · 2</p>
+    <p><strong>Përgjigjja: Ep = 60 J.</strong></p>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Ushtrime të pazgjidhura – Niveli bazë</h2>
+  <span class="level basic">NIVELI BAZË</span>
+  <p>Zgjidhi duke përdorur njohuritë kryesore të mësimit.</p>
+  <div class="exercise">
+    <strong>1.</strong> Shkruaj tri mënyra se si përdoret energjia në banesë.
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Cila formë energjie gjendet në ushqime?
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Përmend dy burime të energjisë kimike.
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> Çfarë ndodh me energjinë kimike të një lënde djegëse gjatë djegies?
+  </div>
+  <div class="exercise">
+    <strong>5.</strong> Çfarë mat temperatura?
+  </div>
+  <div class="exercise">
+    <strong>6.</strong> Në cilin drejtim kalon energjia termike ndërmjet dy trupave me temperatura të ndryshme?
+  </div>
+  <div class="exercise">
+    <strong>7.</strong> Çfarë quajmë energji kinetike?
+  </div>
+  <div class="exercise">
+    <strong>8.</strong> Jep dy shembuj materialesh që janë përçues të dobët të nxehtësisë.
+  </div>
+  <div class="exercise">
+    <strong>9.</strong> Çfarë shndërrimi energjie ndodh te një ventilator?
+  </div>
+  <div class="exercise">
+    <strong>10.</strong> Pse duhet të përdoren me kujdes lëndët djegëse në banesa?
+  </div>
+</section>
+<section class="card">
+  <h2>4. Ushtrime të pazgjidhura – Niveli mesatar</h2>
+  <span class="level medium">NIVELI MESATAR</span>
+  <p>Arsyeto dhe shpjego përgjigjet duke përdorur konceptet e mësuara.</p>
+  <div class="exercise">
+    <strong>1.</strong> Një nxënës thotë se energjia elektrike në një llambë shndërrohet vetëm në energji drite. A është plotësisht e saktë kjo deklaratë? Argumento.
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Pse një lugë metalike e vendosur në ujë të ngrohtë mund të ngrohet më shpejt se një lugë plastike?
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Një gotë me ujë të ftohtë vendoset në një dhomë më të ngrohtë. Çfarë ndodh me temperaturën e ujit pas një kohe? Shpjego.
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> Përshkruaj shndërrimet e energjisë që ndodhin në një automobil gjatë lëvizjes.
+  </div>
+  <div class="exercise">
+    <strong>5.</strong> Një top hidhet vertikalisht lart. Si ndryshojnë energjia kinetike dhe potenciale gjatë ngjitjes?
+  </div>
+  <div class="exercise">
+    <strong>6.</strong> Pse një trup që lëviz ka energji kinetike?
+  </div>
+  <div class="exercise">
+    <strong>7.</strong> Krahaso përdorimin e energjisë kimike në bateri dhe në karburant.
+  </div>
+  <div class="exercise">
+    <strong>8.</strong> Jep një shembull ku energjia termike transferohet me përçim dhe një shembull ku energjia shndërrohet nga një formë në tjetrën.
+  </div>
+  <div class="exercise">
+    <strong>9.</strong> Pse një material izolues është i dobishëm në ndërtimin e banesave?
+  </div>
+  <div class="exercise">
+    <strong>10.</strong> Shpjego pse energjia nuk duhet të konsiderohet si e zhdukur kur një pajisje ndalon së punuari.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Ushtrime të pazgjidhura – Niveli i avancuar</h2>
+  <span class="level high">NIVELI I AVANCUAR</span>
+  <p>Në këto ushtrime duhet të përdorësh arsyetimin, të lidhësh disa koncepte dhe të kryesh llogaritje.</p>
+  <div class="note">
+    Në ushtrimet me energji potenciale përdor g = 10 N/kg.
+  </div>
+  <div class="exercise">
+    <strong>1.</strong> Një trup me masë 4 kg ndodhet në lartësinë 5 m. Llogarit energjinë potenciale gravitacionale.
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Një çantë me masë 6 kg ngrihet në lartësinë 2 m. Sa është energjia potenciale e saj?
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Një trup ka energji potenciale 150 J dhe masë 3 kg. Gjej lartësinë në të cilën ndodhet.
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> Dy trupa kanë masa të ndryshme: trupi A ka masë 2 kg dhe trupi B ka masë 4 kg. Të dy ndodhen në lartësinë 3 m. Llogarit energjinë potenciale të secilit dhe krahasoji.
+  </div>
+  <div class="exercise">
+    <strong>5.</strong> Një trup ngrihet nga lartësia 2 m në lartësinë 6 m. Sa herë rritet energjia potenciale, nëse masa nuk ndryshon?
+  </div>
+  <div class="exercise">
+    <strong>6.</strong> Një trup bie nga një lartësi. Përshkruaj si ndryshojnë energjia potenciale dhe kinetike gjatë rënies, duke neglizhuar rezistencën e ajrit.
+  </div>
+  <div class="exercise">
+    <strong>7.</strong> Një pajisje përdor energji elektrike për të ngrohur ujin. Përshkruaj shndërrimin e energjisë dhe mënyrën si energjia termike kalon te uji.
+  </div>
+  <div class="exercise">
+    <strong>8.</strong> Një nxënës pohon se një trup me masë më të madhe ka gjithmonë energji potenciale më të madhe. A është kjo e vërtetë në çdo rast? Shpjego duke marrë parasysh edhe lartësinë.
+  </div>
+  <div class="exercise">
+    <strong>9.</strong> Projektimi i një banese kërkon materiale që kufizojnë humbjen e energjisë termike. Cilat veti duhet të kenë materialet dhe pse?
+  </div>
+  <div class="exercise">
+    <strong>10.</strong> Zgjidh një pajisje nga jeta e përditshme dhe paraqit me shigjeta të gjitha shndërrimet kryesore të energjisë që ndodhin gjatë përdorimit të saj.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ushtrime me alternativa</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+  <div class="exercise">
+    <strong>1. Cili nga materialet e mëposhtme është zakonisht përçues më i mirë i nxehtësisë?</strong>
+    <label><input type="radio" name="a1" value="a"> Druri</label>
+    <label><input type="radio" name="a1" value="b"> Bakri</label>
+    <label><input type="radio" name="a1" value="c"> Plastika</label>
+  </div>
+  <div class="exercise">
+    <strong>2. Gjatë rënies së një trupi, duke neglizhuar rezistencën e ajrit:</strong>
+    <label><input type="radio" name="a2" value="a"> Energjia potenciale rritet.</label>
+    <label><input type="radio" name="a2" value="b"> Energjia potenciale zvogëlohet dhe kinetikja rritet.</label>
+    <label><input type="radio" name="a2" value="c"> Të dyja zhduken.</label>
+  </div>
+  <div class="exercise">
+    <strong>3. Cila është njësia matëse e energjisë?</strong>
+    <label><input type="radio" name="a3" value="a"> Metri</label>
+    <label><input type="radio" name="a3" value="b"> Kilogrami</label>
+    <label><input type="radio" name="a3" value="c"> Xhauli</label>
+  </div>
+  <div class="exercise">
+    <strong>4. Kur një trup i ngrohtë vendoset në kontakt me një trup të ftohtë:</strong>
+    <label><input type="radio" name="a4" value="a"> Energjia termike kalon nga trupi më i ngrohtë te trupi më i ftohtë.</label>
+    <label><input type="radio" name="a4" value="b"> Energjia kalon gjithmonë nga i ftohti te i ngrohti.</label>
+    <label><input type="radio" name="a4" value="c"> Nuk ndodh shkëmbim energjie.</label>
+  </div>
+  <div class="exercise">
+    <strong>5. Një trup me masë 2 kg ndodhet në lartësinë 4 m. Sa është Ep?</strong>
+    <label><input type="radio" name="a5" value="a"> 20 J</label>
+    <label><input type="radio" name="a5" value="b"> 80 J</label>
+    <label><input type="radio" name="a5" value="c"> 40 J</label>
+  </div>
+  <div class="exercise">
+    <strong>6. Cili është shembull i shndërrimit të energjisë kimike në energji të tjera?</strong>
+    <label><input type="radio" name="a6" value="a"> Djegia e karburantit.</label>
+    <label><input type="radio" name="a6" value="b"> Një gur i palëvizshëm në tokë.</label>
+    <label><input type="radio" name="a6" value="c"> Një pasqyrë që reflekton dritën.</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="score"></div>
+</section>
+<section class="card">
+  <h2>7. Vetëvlerësimi</h2>
+  <p>Vlerëso sa mirë i zotëron njohuritë pas përfundimit të ushtrimeve.</p>
+  <div class="exercise">
+    <label><input type="checkbox"> Mund të dalloj format kryesore të energjisë.</label><br>
+    <label><input type="checkbox"> Mund të shpjegoj shndërrimet e energjisë.</label><br>
+    <label><input type="checkbox"> Kuptoj shkëmbimin dhe përçimin e energjisë termike.</label><br>
+    <label><input type="checkbox"> Mund të zgjidh ushtrime me energjinë potenciale.</label><br>
+    <label><input type="checkbox"> Mund të argumentoj përgjigjet e mia me shembuj.</label>
+  </div>
+</section>
+<section class="card">
+  <h2>📌 Përfundim</h2>
+  <p>Energjia është pjesë e çdo dukurie që ndodh rreth nesh. Ajo përdoret, transferohet dhe shndërrohet në forma të ndryshme. Duke kuptuar këto procese, mund të shpjegojmë më mirë funksionimin e pajisjeve, dukuritë natyrore dhe përdorimin e energjisë në jetën e përditshme.</p>
+  <p><strong>Vazhdo të ushtrohesh!</strong> Sa më shumë të lidhësh njohuritë teorike me shembuj konkretë, aq më mirë do t'i kuptosh dukuritë fizike.</p>
+</section>
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br><br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+function toggleAnswer(id){
+  const element=document.getElementById(id);
+  element.style.display=element.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const answers={
+    a1:"b",
+    a2:"b",
+    a3:"c",
+    a4:"a",
+    a5:"b",
+    a6:"a"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const output=document.getElementById("score");
+  if(unanswered>0){
+    output.textContent="Ke ende "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha!";
+    return;
+  }
+  let message="";
+  if(score===6){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=4){
+    message="Mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message="Rilexo përsëritjen teorike dhe provo përsëri.";
+  }
+  output.textContent="Rezultati: "+score+" nga 6. "+message;
+}
+</script>
+</body>
+</html>
