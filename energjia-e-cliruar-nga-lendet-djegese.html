@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si çlirohet energjia nga lëndët djegëse dhe si mund të vlerësohet energjia termike në një veprimtari praktike.">
+<title>Energjia e çliruar prej lëndëve djegëse | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --orange:#ff9d43;
+  --red:#ef6262;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:#102b50;
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:var(--cyan)}
+header small{color:#d8e8f8}
+main{max-width:1120px;margin:auto;padding:25px 18px 55px}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1767a9);
+  color:white;
+  border-radius:24px;
+  padding:38px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  align-items:center;
+  gap:20px;
+  overflow:hidden;
+}
+.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.2;margin:8px 0 15px}
+.hero p{color:#e2efff}
+.tag{
+  display:inline-block;
+  background:#ffffff20;
+  border:1px solid #ffffff55;
+  padding:6px 12px;
+  border-radius:30px;
+  font-size:13px;
+}
+.fire-visual{
+  min-height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:105px;
+  position:relative;
+}
+.fire-visual:before{
+  content:"";
+  position:absolute;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:#ffad4530;
+  box-shadow:0 0 55px #ffad4540;
+}
+.fire-visual span{position:relative}
+.section{
+  background:white;
+  margin-top:22px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 5px 20px #102b5010;
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:#1767a9}
+.question{
+  background:#fff5e9;
+  border-left:5px solid var(--orange);
+  padding:17px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.info{
+  background:#eaf6ff;
+  border-left:5px solid var(--blue);
+  padding:16px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff0f0;
+  border-left:5px solid var(--red);
+  padding:16px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.card{
+  background:#f5f9fe;
+  border:1px solid #e0ebf6;
+  border-radius:14px;
+  padding:17px;
+}
+.card .symbol{font-size:32px}
+.level{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#e5f2ff;
+  color:#145b9b;
+  font-size:12px;
+  font-weight:bold;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{padding:12px;border:1px solid #dce6f0;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.formula{
+  background:#102b50;
+  color:white;
+  text-align:center;
+  padding:18px;
+  border-radius:14px;
+  font-size:22px;
+  margin:18px 0;
+}
+.activity-step{
+  border-left:3px solid var(--cyan);
+  padding:5px 0 5px 17px;
+  margin:12px 0;
+}
+.exercise{
+  border:1px solid #dce6f0;
+  padding:16px;
+  border-radius:13px;
+  margin:14px 0;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{background:#105da8}
+.option{
+  display:block;
+  background:#f1f6fb;
+  border:1px solid #dce6f0;
+  padding:10px;
+  border-radius:9px;
+  margin:8px 0;
+  cursor:pointer;
+}
+.feedback{font-weight:bold;margin-top:8px}
+.summary{
+  background:linear-gradient(120deg,#eaf8f7,#eef5ff);
+  border-radius:14px;
+  padding:18px;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:12px 20px;
+  border-radius:10px;
+  margin-top:25px;
+}
+footer{text-align:center;padding:22px;color:#65758a}
+@media(max-width:750px){
+  .hero{grid-template-columns:1fr;padding:27px}
+  .fire-visual{min-height:120px;font-size:75px}
+  .grid{grid-template-columns:1fr}
+  .section{padding:19px}
+  table{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚛ EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë</small>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <span class="tag">FIZIKË • KLASA 7 • TEMA 04</span>
+    <h1>Energjia e çliruar prej lëndëve djegëse</h1>
+    <p>Si shndërrohet energjia kimike në energji termike dhe si mund ta vlerësojmë atë me anë të një veprimtarie praktike?</p>
+  </div>
+  <div class="fire-visual"><span>🔥</span></div>
+</section>
+
+<section class="section">
+  <h2>1. Një situatë nga jeta e përditshme</h2>
+  <div class="question">
+    <strong>Mendo pak!</strong>
+    <p>Kur ndezim një sobë me dru, një pjesë e energjisë së drurit shndërrohet në nxehtësi. Por a çlirojnë të gjitha lëndët djegëse të njëjtën sasi energjie?</p>
+  </div>
+  <p>Druri, qymyri dhe gazi natyror përdoren si burime energjie. Gjatë djegies së tyre ndodh një reaksion kimik, gjatë të cilit energjia kimike shndërrohet kryesisht në energji termike dhe dritore.</p>
+</section>
+
+<section class="section">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="level">Niveli bazë</span>
+      <p>Përshkruan se gjatë djegies së lëndëve djegëse çlirohet energji.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli mesatar</span>
+      <p>Shpjegon shndërrimin e energjisë kimike në energji termike dhe dritore.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli i lartë</span>
+      <p>Përdor të dhëna dhe formulën e energjisë termike për të analizuar një veprimtari praktike.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>3. Si çlirohet energjia gjatë djegies?</h2>
+  <p>Lëndët djegëse përmbajnë energji kimike. Kur ato reagojnë me oksigjenin gjatë djegies, formohen produkte të reja dhe energjia transferohet në mjedis.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">🪵</div>
+      <h3>Druri</h3>
+      <p>Përdoret për ngrohje dhe përmban energji kimike që çlirohet gjatë djegies.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🪨</div>
+      <h3>Qymyri</h3>
+      <p>Është lëndë djegëse e ngurtë që përdoret në disa procese ngrohjeje dhe prodhimi energjie.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🔥</div>
+      <h3>Gazi natyror</h3>
+      <p>Përdoret për gatim, ngrohje dhe prodhim të energjisë elektrike.</p>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Kujdes me konceptin:</strong> Gjatë djegies, energjia nuk krijohet nga asgjëja. Ajo shndërrohet dhe transferohet nga sistemi drejt mjedisit.
+  </div>
+</section>
+
+<section class="section">
+  <h2>4. A çlirojnë të gjitha lëndët djegëse të njëjtën energji?</h2>
+  <p>Jo. Sasia e energjisë së çliruar varet nga lloji i lëndës djegëse dhe masa e saj. Për krahasim përdoret një madhësi fizike që quhet <strong>vlera kalorifike</strong>: energjia që çlirohet nga djegia e një njësie mase të lëndës djegëse.</p>
+  <p>Në kushte të krahasueshme, sa më e madhe të jetë masa e një lënde djegëse, aq më e madhe mund të jetë energjia totale e çliruar prej saj.</p>
+  <div class="question">
+    <strong>Pyetje sfiduese:</strong>
+    <p>Nëse djegim dyfishin e masës së së njëjtës lëndë djegëse dhe djegia është e plotë, si ndryshon energjia e çliruar?</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>5. Si e kuptojmë sa energji merr uji?</h2>
+  <p>Kur uji ngrohet, ai merr energji termike. Sasinë e energjisë së marrë mund ta llogarisim me formulën:</p>
+
+  <div class="formula">
+    Q = m · c · ΔT
+  </div>
+  <ul>
+    <li><strong>Q</strong> – energjia termike e marrë nga uji (J).</li>
+    <li><strong>m</strong> – masa e ujit (kg).</li>
+    <li><strong>c</strong> – nxehtësia specifike e ujit, afërsisht 4200 J/(kg·°C).</li>
+    <li><strong>ΔT</strong> – ndryshimi i temperaturës (°C).</li>
+  </ul>
+  <div class="info">
+    <strong>Shembull i zgjidhur</strong>
+    <p>Një sasi uji me masë 0,2 kg ngrohet nga 20°C në 35°C.</p>
+    <p>ΔT = 35 − 20 = 15°C</p>
+    <p>Q = 0,2 × 4200 × 15</p>
+    <p><strong>Q = 12 600 J = 12,6 kJ</strong></p>
+    <p>Pra, uji ka marrë 12 600 J energji termike.</p>
+  </div>
+  <p>Kjo është energjia e marrë nga uji, jo domosdoshmërisht e gjithë energjia e çliruar nga lënda djegëse. Një pjesë e energjisë kalon në enë dhe në mjedis.</p>
+</section>
+
+<section class="section">
+  <h2>6. Veprimtari praktike 12</h2>
+  <h3>Vlerësimi i energjisë termike që merr uji</h3>
+  <p><strong>Qëllimi:</strong> Të kuptojmë si mund të vlerësohet energjia që merr uji gjatë ngrohjes.</p>
+
+  <h3>Materialet</h3>
+  <ul>
+    <li>Enë me ujë.</li>
+    <li>Termometër.</li>
+    <li>Peshore ose të dhëna të gatshme për masën e ujit.</li>
+    <li>Fletë për regjistrimin e matjeve.</li>
+  </ul>
+
+  <div class="warning">
+    <strong>Siguria:</strong> Kjo veprimtari mund të realizohet me të dhëna të simuluara ose me demonstrim nga mësuesi në kushte të kontrolluara laboratorike. Nxënësit nuk duhet të ndezin lëndë djegëse, të përdorin flakë apo të manipulojnë pajisje me gaz.
+  </div>
+
+  <h3>Hapat e veprimtarisë</h3>
+  <div class="activity-step">1. Përcaktohet masa e ujit që do të ngrohet.</div>
+  <div class="activity-step">2. Matet ose jepet temperatura fillestare e ujit.</div>
+  <div class="activity-step">3. Uji ngrohet në mënyrë të kontrolluar nga personi përgjegjës.</div>
+  <div class="activity-step">4. Matet temperatura përfundimtare.</div>
+  <div class="activity-step">5. Llogaritet energjia termike e marrë nga uji me formulën Q = m · c · ΔT.</div>
+
+  <h3>Të dhënat e veprimtarisë</h3>
+  <table>
+    <tr><th>Madhësia</th><th>Vlera</th></tr>
+    <tr><td>Masa e ujit</td><td>0,2 kg</td></tr>
+    <tr><td>Temperatura fillestare</td><td>20°C</td></tr>
+    <tr><td>Temperatura përfundimtare</td><td>35°C</td></tr>
+    <tr><td>Ndryshimi i temperaturës</td><td>15°C</td></tr>
+    <tr><td>Nxehtësia specifike e ujit</td><td>4200 J/(kg·°C)</td></tr>
+  </table>
+
+  <div class="question">
+    <strong>Detyra:</strong>
+    <p>Llogarit energjinë termike që ka marrë uji. Shkruaj formulën, zëvendëso të dhënat dhe jep përgjigjen me njësi matëse.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>7. Provo veten – ushtrime interaktive</h2>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 1.</strong> Gjatë djegies së drurit, energjia kimike shndërrohet kryesisht në:</p>
+    <button onclick="check('e1','a')">A. Energji termike dhe dritore</button>
+    <button onclick="check('e1','b')">B. Energji elektrike</button>
+    <button onclick="check('e1','c')">C. Energji bërthamore</button>
+    <div id="e1" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 2.</strong> Nëse masa e ujit dyfishohet, ndërsa ndryshimi i temperaturës mbetet i njëjtë, energjia e marrë nga uji:</p>
+    <button onclick="check('e2','a')">A. Përgjysmohet</button>
+    <button onclick="check('e2','b')">B. Dyfishohet</button>
+    <button onclick="check('e2','c')">C. Mbetet e njëjtë</button>
+    <div id="e2" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 3.</strong> A është energjia e marrë nga uji gjithmonë e barabartë me energjinë totale të çliruar nga lënda djegëse?</p>
+    <button onclick="check('e3','a')">A. Po, gjithmonë</button>
+    <button onclick="check('e3','b')">B. Jo, një pjesë transferohet në mjedis dhe në enë</button>
+    <div id="e3" class="feedback"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>8. Test i shkurtër – vetëvlerësimi</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje dhe në fund kontrollo rezultatin.</p>
+
+  <div id="quiz">
+    <div class="exercise">
+      <p><strong>1.</strong> Çfarë lloj energjie përmbajnë lëndët djegëse?</p>
+      <label class="option"><input type="radio" name="q1" value="a"> Energji kimike</label>
+      <label class="option"><input type="radio" name="q1" value="b"> Vetëm energji elektrike</label>
+    </div>
+    <div class="exercise">
+      <p><strong>2.</strong> Çfarë ndodh gjatë djegies?</p>
+      <label class="option"><input type="radio" name="q2" value="a"> Energjia kimike shndërrohet në forma të tjera energjie</label>
+      <label class="option"><input type="radio" name="q2" value="b"> Energjia zhduket</label>
+    </div>
+    <div class="exercise">
+      <p><strong>3.</strong> Cila është formula për energjinë termike të marrë nga uji?</p>
+      <label class="option"><input type="radio" name="q3" value="a"> Q = m · c · ΔT</label>
+      <label class="option"><input type="radio" name="q3" value="b"> Q = m + c + ΔT</label>
+    </div>
+    <div class="exercise">
+      <p><strong>4.</strong> Në çfarë njësie matet energjia?</p>
+      <label class="option"><input type="radio" name="q4" value="a"> Kilogram</label>
+      <label class="option"><input type="radio" name="q4" value="b"> Xhaul (J)</label>
+    </div>
+    <div class="exercise">
+      <p><strong>5.</strong> Pse energjia e marrë nga uji mund të jetë më e vogël se energjia e çliruar nga lënda djegëse?</p>
+      <label class="option"><input type="radio" name="q5" value="a"> Sepse një pjesë e energjisë kalon në enë dhe mjedis</label>
+      <label class="option"><input type="radio" name="q5" value="b"> Sepse uji nuk merr energji</label>
+    </div>
+  </div>
+
+  <button onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+  <div id="result" class="feedback"></div>
+</section>
+
+<section class="section">
+  <h2>9. Sfida e mendimit</h2>
+  <div class="question">
+    Dy nxënës ngrohin sasi të njëjta uji. Njëri përdor një lëndë djegëse, ndërsa tjetri një lëndë tjetër. Në fund, uji i nxënësit të parë ka marrë më shumë energji termike.
+    <p><strong>Pyetja:</strong> A mund të përfundojmë menjëherë se lënda djegëse e parë çliron më shumë energji? Çfarë faktorësh të tjerë duhet të marrim parasysh?</p>
+  </div>
+  <p>Mendo për masën e lëndës djegëse, kushtet e djegies dhe humbjet e energjisë në mjedis.</p>
+</section>
+
+<section class="section">
+  <h2>10. Përmbledhje e mësimit</h2>
+  <div class="summary">
+    <ul>
+      <li>Lëndët djegëse përmbajnë energji kimike.</li>
+      <li>Gjatë djegies, energjia kimike shndërrohet kryesisht në energji termike dhe dritore.</li>
+      <li>Sasia e energjisë së çliruar varet nga lloji dhe masa e lëndës djegëse.</li>
+      <li>Energjia termike që merr uji mund të llogaritet me formulën Q = m · c · ΔT.</li>
+      <li>Jo e gjithë energjia e çliruar nga djegia kalon te uji; një pjesë transferohet në mjedis.</li>
+    </ul>
+  </div>
+</section>
+
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+
+</main>
+
+<footer>
+  EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë
+</footer>
+
+<script>
+function check(id,answer){
+  const correct={e1:'a',e2:'b',e3:'b'};
+  const messages={
+    e1:'Saktë! Gjatë djegies çlirohen kryesisht nxehtësi dhe dritë.',
+    e2:'Saktë! Nga formula Q = m · c · ΔT, dyfishimi i masës dyfishon Q.',
+    e3:'Saktë! Një pjesë e energjisë transferohet në enë dhe në mjedis.'
+  };
+  const el=document.getElementById(id);
+  if(answer===correct[id]){
+    el.textContent=messages[id];
+    el.style.color='#16834a';
+  }else{
+    el.textContent='Jo saktë. Provo përsëri dhe rikujto shpjegimin.';
+    el.style.color='#d04444';
+  }
+}
+
+function gradeQuiz(){
+  const answers={q1:'a',q2:'a',q3:'a',q4:'b',q5:'a'};
+  let score=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected && selected.value===answers[q]) score++;
+  }
+  let message='Rezultati: '+score+' / 5 pikë. ';
+  if(score===5) message+='Shkëlqyeshëm! E ke kuptuar shumë mirë temën.';
+  else if(score>=3) message+='Mirë! Rishiko pyetjet ku gabove.';
+  else message+='Duhet ta përsërisësh temën dhe të provosh përsëri.';
+  document.getElementById('result').textContent=message;
+}
+</script>
+
+</body>
+</html>
