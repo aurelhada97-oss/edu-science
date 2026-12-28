@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shkëmbimi i energjisë termike dhe ngrohja e lëngjeve të ndryshme. Mësim dhe veprimtari praktike për Fizikën e klasës së 7-të.">
+<title>Shkëmbimi i energjisë termike | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --orange:#ff9d43;
+  --light:#f2f7fc;
+  --text:#26384c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:var(--cyan)}
+header small{color:#dcecff}
+main{max-width:1100px;margin:auto;padding:25px 18px 50px}
+.hero{background:linear-gradient(120deg,#102b50,#1767a9);color:white;border-radius:24px;padding:35px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px}
+.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.2}
+.hero p{color:#e0edff}
+.tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;padding:6px 12px;border-radius:30px;font-size:13px}
+.visual{display:flex;justify-content:center;align-items:center;min-height:180px;font-size:90px;position:relative}
+.visual:before{content:"";position:absolute;width:180px;height:180px;background:#45d6c530;border-radius:50%;box-shadow:0 0 45px #45d6c540}
+.visual span{position:relative}
+.section{background:white;padding:24px;border-radius:18px;margin-top:22px;box-shadow:0 5px 20px #102b5010}
+h2{color:var(--navy);margin-top:0}
+h3{color:#1767a9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#f3f8fd;border:1px solid #e0eaf4;border-radius:14px;padding:17px}
+.symbol{font-size:38px}
+.level{display:inline-block;padding:4px 10px;border-radius:20px;background:#e5f2ff;color:#145b9b;font-size:12px;font-weight:bold}
+.question{background:#fff5e9;border-left:5px solid var(--orange);border-radius:10px;padding:16px;margin:15px 0}
+.info{background:#eaf6ff;border-left:5px solid var(--blue);padding:16px;border-radius:10px;margin:15px 0}
+.warning{background:#fff2ed;border-left:5px solid #ed8b45;padding:15px;border-radius:10px}
+.step{border-left:3px solid var(--cyan);padding:5px 0 5px 15px;margin:12px 0}
+.exercise{border:1px solid #dce6f0;padding:16px;border-radius:13px;margin:14px 0}
+button{border:0;background:var(--blue);color:white;padding:10px 15px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
+button:hover{background:#105da8}
+.option{display:block;background:#f1f6fb;border:1px solid #dce6f0;padding:10px;border-radius:9px;margin:8px 0;cursor:pointer}
+.feedback{font-weight:bold;margin-top:8px}
+.summary{background:linear-gradient(120deg,#eaf8f7,#eef5ff);padding:18px;border-radius:14px}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:25px}
+footer{text-align:center;padding:22px;color:#65758a}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding:25px}.visual{min-height:110px;font-size:70px}.grid{grid-template-columns:1fr}.section{padding:19px}}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">⚛ EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë</small>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <span class="tag">FIZIKË • KLASA 7 • TEMA 06</span>
+    <h1>Shkëmbimi i energjisë termike</h1>
+    <p>Si kalon energjia termike nga një trup te tjetri? A ngrohen të gjitha lëngjet në të njëjtën mënyrë?</p>
+  </div>
+  <div class="visual"><span>🌡️💧</span></div>
+</section>
+
+<section class="section">
+  <h2>1. Një situatë nga jeta e përditshme</h2>
+  <div class="question">
+    <strong>Mendo pak!</strong>
+    <p>Vendos një lugë metalike në një filxhan me çaj të ngrohtë. Pas pak, edhe luga ngrohet. Si ndodhi kjo?</p>
+    <p>Energjia termike kaloi nga çaji më i ngrohtë te luga më e ftohtë.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="level">Niveli bazë</span>
+      <p>Shpjegon se energjia termike kalon nga një trup më i ngrohtë te një trup më i ftohtë.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli mesatar</span>
+      <p>Identifikon shembuj të shkëmbimit të energjisë termike në jetën e përditshme.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli i lartë</span>
+      <p>Krahason vëzhgimet e ngrohjes së lëngjeve dhe nxjerr përfundime nga rezultatet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>3. Si shkëmbehet energjia termike?</h2>
+  <p>Kur dy trupa me temperatura të ndryshme janë në kontakt, energjia termike kalon nga trupi më i ngrohtë drejt trupit më të ftohtë.</p>
+  <p>Ky shkëmbim vazhdon derisa temperaturat e tyre të afrohen dhe, në kushte të përshtatshme, të bëhen të njëjta.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">☕</div>
+      <h3>Çaji i ngrohtë</h3>
+      <p>Transferon energji termike te luga dhe ajri përreth.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🧊</div>
+      <h3>Akulli</h3>
+      <p>Merr energji termike nga mjedisi më i ngrohtë dhe fillon të shkrihet.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🖐️</div>
+      <h3>Dora jonë</h3>
+      <p>Kur prekim një objekt të ftohtë, energjia termike kalon nga dora drejt objektit.</p>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Rregulli kryesor:</strong> Energjia termike kalon vetvetiu nga trupi me temperaturë më të lartë te trupi me temperaturë më të ulët.
+  </div>
+</section>
+
+<section class="section">
+  <h2>4. A ngrohen të gjitha lëngjet njësoj?</h2>
+  <p>Jo domosdoshmërisht. Lëngje të ndryshme mund të ngrohen me ritme të ndryshme, edhe kur marrin energji në kushte të ngjashme.</p>
+  <p>Kjo varet nga lloji i lëngut, sasia e tij dhe mënyra se si merr energji termike.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">💧</div>
+      <h3>Uji</h3>
+      <p>Ngrohet dhe ftohet në mënyrë të veçantë. Për këtë arsye përdoret shpesh në sistemet e ngrohjes.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🫗</div>
+      <h3>Vaj</h3>
+      <p>Ka veti të ndryshme nga uji dhe mund të ndryshojë temperaturën ndryshe në të njëjtat kushte.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🥛</div>
+      <h3>Qumështi</h3>
+      <p>Është përzierje e përbërësve të ndryshëm dhe ngrohet kur merr energji termike.</p>
+    </div>
+  </div>
+  <div class="question">
+    <strong>Pyetje:</strong>
+    <p>Pse duhet të përdorim të njëjtën sasi lëngu dhe të njëjtat kushte kur duam të krahasojmë ngrohjen e dy lëngjeve?</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>5. Veprimtari praktike – Ngrohja e lëngjeve të ndryshme</h2>
+  <p><strong>Qëllimi:</strong> Të krahasojmë si ndryshon temperatura e lëngjeve të ndryshme në kushte të njëjta.</p>
+
+  <h3>Materialet</h3>
+  <ul>
+    <li>Dy enë të përshtatshme me sasi të njëjta uji dhe vaji.</li>
+    <li>Termometër i përshtatshëm për matjen e temperaturës.</li>
+    <li>Të dhëna të gatshme nga një demonstrim i kontrolluar.</li>
+    <li>Fletore për shënime.</li>
+  </ul>
+
+  <div class="warning">
+    <strong>Kujdes:</strong> Mos ngrohni vetë vaj ose lëngje në shtëpi për këtë veprimtari. Ngrohja e vajit mund të shkaktojë djegie dhe zjarr. Përdorni të dhëna të gatshme ose një demonstrim të kryer nga mësuesi në kushte laboratorike të sigurta.
+  </div>
+
+  <h3>Hapat e veprimtarisë</h3>
+  <div class="step">1. Vëzhgo dy mostra lëngjesh me sasi të njëjta.</div>
+  <div class="step">2. Shëno temperaturën fillestare të secilit lëng.</div>
+  <div class="step">3. Vëzhgo të dhënat e temperaturës pas marrjes së energjisë termike në kushte të kontrolluara.</div>
+  <div class="step">4. Krahaso ndryshimin e temperaturës së dy lëngjeve.</div>
+  <div class="step">5. Shkruaj përfundimin tënd.</div>
+
+  <h3>Të dhëna shembull për analizë</h3>
+  <p>Tabela më poshtë është një shembull me të dhëna të simuluara për të ushtruar krahasimin, jo rezultat i një matjeje reale.</p>
+
+  <table style="width:100%;border-collapse:collapse">
+    <tr style="background:#eaf3fc">
+      <th style="padding:10px;border:1px solid #dce6f0">Lëngu</th>
+      <th style="padding:10px;border:1px solid #dce6f0">Temperatura fillestare</th>
+      <th style="padding:10px;border:1px solid #dce6f0">Temperatura përfundimtare</th>
+    </tr>
+    <tr>
+      <td style="padding:10px;border:1px solid #dce6f0">Uji</td>
+      <td style="padding:10px;border:1px solid #dce6f0">20°C</td>
+      <td style="padding:10px;border:1px solid #dce6f0">30°C</td>
+    </tr>
+    <tr>
+      <td style="padding:10px;border:1px solid #dce6f0">Vaji</td>
+      <td style="padding:10px;border:1px solid #dce6f0">20°C</td>
+      <td style="padding:10px;border:1px solid #dce6f0">35°C</td>
+    </tr>
+  </table>
+
+  <div class="question">
+    <strong>Analizo:</strong>
+    <p>1. Cili lëng pati rritje më të madhe të temperaturës në këtë shembull?</p>
+    <p>2. A mund të themi se ky lëng mori patjetër më shumë energji? Pse duhet të dimë edhe sasinë e lëngut dhe kushtet e ngrohjes?</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>6. Ku e hasim këtë dukuri?</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">🍵</div>
+      <h3>Ftohja e çajit</h3>
+      <p>Çaji transferon energji termike drejt ajrit dhe enës përreth.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🚗</div>
+      <h3>Ftohja e motorit</h3>
+      <p>Lëngu ftohës ndihmon në largimin e energjisë termike nga motori.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">❄️</div>
+      <h3>Shkrirja e akullit</h3>
+      <p>Akulli merr energji termike nga mjedisi dhe shndërrohet në ujë.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>7. Provo veten – ushtrime interaktive</h2>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 1.</strong> Në cilin drejtim kalon energjia termike vetvetiu?</p>
+    <button onclick="check('e1','a')">A. Nga trupi më i ngrohtë te më i ftohti</button>
+    <button onclick="check('e1','b')">B. Nga trupi më i ftohtë te më i ngrohti</button>
+    <div id="e1" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 2.</strong> Çfarë ndodh me akullin kur merr energji termike?</p>
+    <button onclick="check('e2','a')">A. Shkrihet</button>
+    <button onclick="check('e2','b')">B. Kthehet menjëherë në gaz</button>
+    <div id="e2" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <p><strong>Ushtrimi 3.</strong> Për të krahasuar ngrohjen e dy lëngjeve, duhet:</p>
+    <button onclick="check('e3','a')">A. Të krahasojmë kushte të njëjta</button>
+    <button onclick="check('e3','b')">B. Të përdorim sasi dhe kushte krejt të ndryshme</button>
+    <div id="e3" class="feedback"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>8. Test vetëvlerësimi</h2>
+
+  <div class="exercise">
+    <p><strong>1.</strong> Energjia termike kalon vetvetiu:</p>
+    <label class="option"><input type="radio" name="q1" value="a"> Nga trupi më i ngrohtë te më i ftohti</label>
+    <label class="option"><input type="radio" name="q1" value="b"> Nga trupi më i ftohtë te më i ngrohti</label>
+  </div>
+
+  <div class="exercise">
+    <p><strong>2.</strong> Çfarë ndodh kur një lugë e ftohtë vendoset në çaj të ngrohtë?</p>
+    <label class="option"><input type="radio" name="q2" value="a"> Luga merr energji termike</label>
+    <label class="option"><input type="radio" name="q2" value="b"> Luga humbet të gjithë masën</label>
+  </div>
+
+  <div class="exercise">
+    <p><strong>3.</strong> Çfarë ndodh me temperaturat e dy trupave në kontakt, pas një kohe të mjaftueshme?</p>
+    <label class="option"><input type="radio" name="q3" value="a"> Afrohen drejt së njëjtës temperaturë</label>
+    <label class="option"><input type="radio" name="q3" value="b"> Gjithmonë bëhen më të ndryshme</label>
+  </div>
+
+  <div class="exercise">
+    <p><strong>4.</strong> Çfarë duhet të mbajmë të njëjtë për një krahasim të drejtë të ngrohjes së lëngjeve?</p>
+    <label class="option"><input type="radio" name="q4" value="a"> Kushtet e eksperimentit dhe sasinë e lëngjeve</label>
+    <label class="option"><input type="radio" name="q4" value="b"> Vetëm ngjyrën e enëve</label>
+  </div>
+
+  <div class="exercise">
+    <p><strong>5.</strong> Pse shkrihet akulli në një dhomë të ngrohtë?</p>
+    <label class="option"><input type="radio" name="q5" value="a"> Merr energji termike nga mjedisi</label>
+    <label class="option"><input type="radio" name="q5" value="b"> Humb energjinë dhe bëhet më i ngrohtë</label>
+  </div>
+
+  <button onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+  <div id="result" class="feedback"></div>
+</section>
+
+<section class="section">
+  <h2>9. Sfida e mendimit</h2>
+  <div class="question">
+    Një gotë me ujë të ftohtë vendoset në një dhomë të ngrohtë. Pas një kohe, uji ngrohet.
+    <p><strong>Pyetja:</strong> A mund të ndodhë e kundërta me një gotë me ujë të ngrohtë të vendosur në një dhomë të ftohtë? Shpjego pse.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>10. Përmbledhje e mësimit</h2>
+  <div class="summary">
+    <ul>
+      <li>Energjia termike kalon nga trupi më i ngrohtë te trupi më i ftohtë.</li>
+      <li>Shkëmbimi vazhdon derisa temperaturat të afrohen dhe të arrijnë ekuilibrin termik.</li>
+      <li>Lëngje të ndryshme mund të ngrohen me ritme të ndryshme.</li>
+      <li>Për krahasim të drejtë duhen kushte të njëjta dhe sasi të krahasueshme.</li>
+      <li>Akulli shkrihet kur merr energji termike nga mjedisi.</li>
+    </ul>
+  </div>
+</section>
+
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+
+</main>
+
+<footer>
+EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë
+</footer>
+
+<script>
+function check(id,answer){
+  const correct={e1:'a',e2:'a',e3:'a'};
+  const messages={
+    e1:'Saktë! Energjia termike kalon vetvetiu nga trupi më i ngrohtë te më i ftohti.',
+    e2:'Saktë! Akulli merr energji termike dhe shkrihet.',
+    e3:'Saktë! Për krahasim të drejtë duhet të mbajmë kushtet sa më të njëjta.'
+  };
+  const el=document.getElementById(id);
+  if(answer===correct[id]){
+    el.textContent=messages[id];
+    el.style.color='#16834a';
+  }else{
+    el.textContent='Përgjigjja nuk është e saktë. Provo përsëri!';
+    el.style.color='#d04444';
+  }
+}
+
+function gradeQuiz(){
+  const answers={q1:'a',q2:'a',q3:'a',q4:'a',q5:'a'};
+  let score=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected && selected.value===answers[q]) score++;
+  }
+  let message='Rezultati: '+score+' / 5 pikë. ';
+  if(score===5) message+='Shkëlqyeshëm! E ke kuptuar temën.';
+  else if(score>=3) message+='Mirë! Rishiko përgjigjet ku gabove.';
+  else message+='Përsërite mësimin dhe provo përsëri.';
+  document.getElementById('result').textContent=message;
+}
+</script>
+
+</body>
+</html>
