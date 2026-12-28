@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso rendimentin në fizikë për klasën e 7-të. Shpjegime, shembuj, ushtrime dhe simulim interaktiv.">
+<title>Rendimenti | Fizikë Klasa 7 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#24364b;
+  --muted:#60748a;
+  --white:#fff;
+  --green:#16845b;
+  --orange:#ed9b32;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.header-note{font-size:13px;color:#c9e4ff}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:55px 7%;
+  color:white;
+  background:linear-gradient(120deg,#102b50,#1265ad,#168fc2);
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:50%;
+}
+.hero:before{width:280px;height:280px;right:-70px;top:-100px}
+.hero:after{width:190px;height:190px;right:10px;top:-55px}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero small{color:#8ef4e8;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:12px 0}
+.hero p{max-width:650px;font-size:18px;color:#e5f4ff}
+.hero-visual{
+  position:absolute;right:8%;bottom:18px;
+  font-size:100px;opacity:.16;
+}
+.container{max-width:1100px;margin:auto;padding:28px 18px}
+.card{
+  background:white;border-radius:18px;padding:25px;
+  margin:20px 0;box-shadow:0 7px 24px rgba(20,55,90,.07);
+  border:1px solid #e5edf6;
+}
+h2{color:var(--navy);margin-top:0;font-size:25px}
+h3{color:#1765a5}
+.tag{
+  display:inline-block;background:#e5f5ff;color:#1264a5;
+  padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold;
+}
+.situation{
+  border-left:5px solid var(--cyan);
+  background:#effcfb;padding:18px;border-radius:12px;
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{
+  background:#f4f8fd;padding:17px;border-radius:13px;
+  border-top:4px solid var(--blue);
+}
+.outcome strong{display:block;color:var(--navy);margin-bottom:7px}
+.formula{
+  background:#102b50;color:white;border-radius:15px;
+  padding:22px;text-align:center;margin:18px 0;
+}
+.formula .big{font-size:clamp(25px,4vw,34px);font-weight:bold;color:#8ef4e8}
+.formula p{margin:8px 0 0;color:#e3efff}
+.example{
+  background:#fff8ed;border-left:5px solid var(--orange);
+  border-radius:12px;padding:17px;margin:15px 0;
+}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.visual{
+  background:#f1f7fd;border-radius:15px;padding:18px;text-align:center;
+}
+.energy-bar{
+  display:flex;height:32px;border-radius:8px;overflow:hidden;
+  margin:12px 0;background:#dfe8f1;
+}
+.useful{background:#16845b}
+.loss{background:#ed9b32}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:13px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.activity{background:#f0f8ff;border:1px solid #d8eafa}
+input[type=number],input[type=range]{
+  width:100%;margin:8px 0 14px;
+}
+input[type=number]{
+  padding:11px;border:1px solid #cbd8e6;border-radius:9px;font-size:16px;
+}
+button{
+  border:0;background:var(--blue);color:white;padding:11px 17px;
+  border-radius:9px;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#105da7}
+.result{
+  background:#eaf8f2;border-radius:12px;padding:17px;
+  text-align:center;margin-top:15px;
+}
+.result strong{font-size:30px;color:var(--green)}
+.question{
+  padding:15px;background:#f6f9fd;border-radius:12px;margin:13px 0;
+}
+.answer{display:none;background:#eaf8f2;padding:12px;border-radius:9px;margin-top:8px}
+.quiz label{display:block;margin:8px 0}
+#score{font-weight:bold;color:var(--green);margin-top:15px}
+footer{
+  background:var(--navy);color:#dcecff;text-align:center;
+  padding:25px 15px;margin-top:35px;
+}
+.back{
+  display:inline-block;background:var(--blue);color:white;
+  text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:bold;
+}
+@media(max-width:750px){
+  .outcomes,.grid-two{grid-template-columns:1fr}
+  .hero{padding:40px 22px}
+  .hero-visual{right:0;font-size:75px}
+  .card{padding:19px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="header-note">Shkenca përmes dijes dhe teknologjisë</div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <small>FIZIKË • KLASA 7</small>
+    <h1>Rendimenti</h1>
+    <p>Sa mirë e përdorin pajisjet energjinë? Zbulo pse një pjesë e energjisë është e dobishme, ndërsa një pjesë tjetër shndërrohet në forma të tjera.</p>
+  </div>
+  <div class="hero-visual">⚙️</div>
+</section>
+<main class="container">
+<section class="card">
+  <span class="tag">Situata e të nxënit</span>
+  <h2>A e përdorin të gjitha pajisjet energjinë njësoj?</h2>
+  <div class="situation">
+    Dy llamba ndriçojnë një dhomë. Të dyja marrin energji elektrike, por njëra mund të japë më shumë dritë dhe të çlirojë më pak nxehtësi se tjetra.
+    <br><br>
+    <strong>Pyetja:</strong> Si mund të kuptojmë se cila pajisje e përdor energjinë në mënyrë më të efektshme?
+  </div>
+</section>
+<section class="card">
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      Përkufizon rendimentin dhe dallon energjinë e dobishme nga energjia e marrë.
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      Shpjegon pse një pjesë e energjisë shndërrohet në forma të tjera gjatë punës së pajisjeve.
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      Llogarit rendimentin në raste të thjeshta dhe interpreton rezultatin.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë është rendimenti?</h2>
+  <p>
+    Kur një pajisje punon, ajo merr energji dhe e shndërron atë në forma të ndryshme. Një pjesë e energjisë shërben për qëllimin kryesor të pajisjes. Kjo quhet <strong>energji e dobishme</strong>.
+  </p>
+  <p>
+    Pjesa tjetër mund të shndërrohet, për shembull, në energji termike ose zanore, të cilat nuk janë qëllimi kryesor i pajisjes. Këto quhen <strong>forma jo të dobishme të energjisë</strong> për atë proces.
+  </p>
+  <p>
+    <strong>Rendimenti</strong> tregon se sa nga energjia e marrë nga pajisja shndërrohet në energji të dobishme.
+  </p>
+  <div class="formula">
+    <div class="big">η = (E dobishme / E marrë) × 100%</div>
+    <p>Rendimenti shprehet në përqindje.</p>
+  </div>
+  <ul>
+    <li><strong>Energjia e dobishme:</strong> energjia që shërben për qëllimin e pajisjes.</li>
+    <li><strong>Energjia e marrë:</strong> energjia që pajisja merr nga burimi.</li>
+    <li><strong>η (eta):</strong> simboli që përdoret për rendimentin.</li>
+  </ul>
+  <div class="visual">
+    <h3>Si shpërndahet energjia?</h3>
+    <svg viewBox="0 0 600 220" width="100%" role="img" aria-label="Skemë e energjisë së marrë që ndahet në energji të dobishme dhe energji të tjera">
+      <rect x="15" y="72" width="145" height="65" rx="12" fill="#1677d2"/>
+      <text x="87" y="99" fill="white" text-anchor="middle" font-size="15" font-weight="bold">Energjia</text>
+      <text x="87" y="119" fill="white" text-anchor="middle" font-size="15">e marrë</text>
+      <path d="M160 104 H220 M220 104 V48 H270 M220 104 V160 H270" stroke="#526b84" stroke-width="3" fill="none"/>
+      <path d="M260 41 L270 48 L260 55 M260 153 L270 160 L260 167" stroke="#526b84" stroke-width="3" fill="none"/>
+      <rect x="270" y="17" width="300" height="62" rx="12" fill="#16845b"/>
+      <text x="420" y="43" fill="white" text-anchor="middle" font-size="16" font-weight="bold">Energjia e dobishme</text>
+      <text x="420" y="63" fill="white" text-anchor="middle" font-size="13">Për qëllimin kryesor</text>
+      <rect x="270" y="130" width="300" height="62" rx="12" fill="#ed9b32"/>
+      <text x="420" y="156" fill="white" text-anchor="middle" font-size="16" font-weight="bold">Forma të tjera energjie</text>
+      <text x="420" y="176" fill="white" text-anchor="middle" font-size="13">P.sh. nxehtësi ose zë</text>
+    </svg>
+    <p><small>Skemë shpjeguese: energjia e marrë shndërrohet në energji të dobishme dhe forma të tjera energjie.</small></p>
+  </div>
+</section>
+<section class="card">
+  <h2>2. Shembuj nga jeta e përditshme</h2>
+  <div class="grid-two">
+    <div class="visual">
+      <div style="font-size:55px">💡</div>
+      <h3>Llamba</h3>
+      <p>Qëllimi kryesor është të japë dritë. Një pjesë e energjisë elektrike mund të shndërrohet edhe në nxehtësi.</p>
+    </div>
+    <div class="visual">
+      <div style="font-size:55px">🌀</div>
+      <h3>Ventilatori</h3>
+      <p>Qëllimi kryesor është të vërë ajrin në lëvizje. Një pjesë e energjisë shndërrohet edhe në nxehtësi dhe zë.</p>
+    </div>
+    <div class="visual">
+      <div style="font-size:55px">🚲</div>
+      <h3>Biçikleta</h3>
+      <p>Energjia e trupit përdoret për lëvizje. Fërkimi mund të shndërrojë një pjesë të energjisë në nxehtësi.</p>
+    </div>
+    <div class="visual">
+      <div style="font-size:55px">🔊</div>
+      <h3>Altoparlanti</h3>
+      <p>Qëllimi kryesor është të prodhojë tingull. Një pjesë e energjisë shndërrohet edhe në nxehtësi.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Pse rendimenti nuk është gjithmonë 100%?</h2>
+  <p>
+    Në pajisjet reale, jo e gjithë energjia e marrë shndërrohet në formën e dobishme që dëshirojmë. Një pjesë mund të shpërndahet në mjedis si nxehtësi ose tingull.
+  </p>
+  <p>
+    Për shembull, kur një motor punon, një pjesë e energjisë përdoret për lëvizje, ndërsa një pjesë shndërrohet në nxehtësi dhe tingull.
+  </p>
+  <div class="example">
+    <strong>Kujdes:</strong> Energjia nuk zhduket. Ajo shndërrohet në forma të tjera. Prandaj, kur themi se një pjesë e energjisë është “e humbur”, nënkuptojmë se nuk po përdoret për qëllimin kryesor.
+  </div>
+  <p>
+    Rendimenti 100% do të nënkuptonte që e gjithë energjia e marrë të shndërrohej në energji të dobishme. Në pajisjet reale, kjo nuk arrihet.
+  </p>
+</section>
+<section class="card">
+  <h2>4. Si llogaritet rendimenti?</h2>
+  <p>Për të llogaritur rendimentin, pjesëtojmë energjinë e dobishme me energjinë e marrë dhe rezultatin e shumëzojmë me 100.</p>
+  <div class="example">
+    <h3>Shembull i zgjidhur</h3>
+    Një pajisje merr 200 J energji. Prej saj, 150 J shndërrohen në energji të dobishme.
+    <br><br>
+    <strong>Të dhënat:</strong><br>
+    Energjia e marrë = 200 J<br>
+    Energjia e dobishme = 150 J
+    <br><br>
+    <strong>Zgjidhja:</strong><br>
+    η = (150 / 200) × 100%<br>
+    η = 0,75 × 100%<br>
+    <strong>η = 75%</strong>
+    <br><br>
+    <strong>Përfundim:</strong> Pajisja e shndërron 75% të energjisë së marrë në energji të dobishme.
+  </div>
+  <div class="example">
+    <h3>Shembull i dytë</h3>
+    Një pajisje merr 500 J energji dhe ka rendiment 80%. Sa është energjia e dobishme?
+    <br><br>
+    80% e 500 J = 0,8 × 500 J<br>
+    <strong>E dobishme = 400 J</strong>
+  </div>
+</section>
+<section class="card activity">
+  <span class="tag">Eksplorojmë</span>
+  <h2>5. Simulim interaktiv – Ndrysho energjinë dhe rendimentin</h2>
+  <p>Ndrysho energjinë e marrë dhe energjinë e dobishme. Shiko si ndryshon rendimenti.</p>
+  <label for="received"><strong>Energjia e marrë (J)</strong></label>
+  <input id="received" type="number" min="1" max="10000" value="200">
+  <label for="usefulEnergy"><strong>Energjia e dobishme (J)</strong></label>
+  <input id="usefulEnergy" type="range" min="0" max="200" value="150" oninput="updateEfficiency()">
+  <p>Energjia e dobishme: <strong id="usefulValue">150 J</strong></p>
+  <div class="result">
+    <div>Rendimenti i pajisjes</div>
+    <strong id="efficiency">75%</strong>
+    <div id="message">Pajisja shndërron 75% të energjisë në energji të dobishme.</div>
+  </div>
+  <div class="energy-bar">
+    <div class="useful" id="usefulBar" style="width:75%"></div>
+    <div class="loss" id="otherBar" style="width:25%"></div>
+  </div>
+  <div class="legend">
+    <span><i class="dot useful"></i>Energjia e dobishme</span>
+    <span><i class="dot loss"></i>Energjia e mbetur në forma të tjera</span>
+  </div>
+  <p id="energyCheck"><small>Energjia e marrë: 200 J. Energjia e dobishme: 150 J. Pjesa tjetër: 50 J.</small></p>
+  <button onclick="resetSimulation()">Rivendos vlerat</button>
+</section>
+<section class="card">
+  <h2>6. Veprimtari praktike – Krahasojmë pajisjet</h2>
+  <p><strong>Qëllimi:</strong> Të kuptojmë se pajisjet mund të shndërrojnë energjinë në forma të dobishme dhe në forma të tjera.</p>
+  <h3>Materialet</h3>
+  <ul>
+    <li>Një llambë LED dhe një llambë tjetër e disponueshme për demonstrim.</li>
+    <li>Etiketat e pajisjeve ose të dhënat e dhëna nga prodhuesi.</li>
+    <li>Fletore për shënime.</li>
+  </ul>
+  <h3>Hapat</h3>
+  <ol>
+    <li>Vëzhgo dy llambat dhe mënyrën se si ndriçojnë.</li>
+    <li>Lexo etiketat për fuqinë elektrike, nëse të dhënat janë të disponueshme.</li>
+    <li>Diskuto se cila pjesë e energjisë shërben për ndriçim dhe cila mund të shndërrohet në nxehtësi.</li>
+    <li>Shëno përfundimet në tabelë.</li>
+  </ol>
+  <div class="example">
+    <strong>Siguria:</strong> Mos hap pajisjet dhe mos prek llambat gjatë punës. Demonstrimi elektrik kryhet vetëm me pajisje të sigurta dhe nën mbikëqyrje.
+  </div>
+  <p><strong>Diskutim:</strong> A mjafton vetëm fuqia e shënuar në etiketë për të përcaktuar rendimentin? Çfarë të dhënash të tjera do të na duheshin?</p>
+</section>
+<section class="card">
+  <h2>7. Ushtrime për të menduar</h2>
+  <div class="question">
+    <strong>1.</strong> Një pajisje merr 100 J energji dhe shndërron 60 J në energji të dobishme. Gjej rendimentin.
+    <button onclick="showAnswer('a1')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a1">η = (60 / 100) × 100% = <strong>60%</strong>.</div>
+  </div>
+  <div class="question">
+    <strong>2.</strong> Një pajisje merr 400 J energji dhe ka rendiment 50%. Sa energji e dobishme prodhon?
+    <button onclick="showAnswer('a2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a2">E dobishme = 50% × 400 J = <strong>200 J</strong>.</div>
+  </div>
+  <div class="question">
+    <strong>3.</strong> Një pajisje merr 300 J energji dhe shndërron 240 J në energji të dobishme. Sa energji shndërrohet në forma të tjera? Sa është rendimenti?
+    <button onclick="showAnswer('a3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a3">Energjia tjetër = 300 − 240 = <strong>60 J</strong>. Rendimenti = (240 / 300) × 100% = <strong>80%</strong>.</div>
+  </div>
+  <div class="question">
+    <strong>4.</strong> Pse një motor mund të nxehet gjatë punës, edhe kur qëllimi i tij është të prodhojë lëvizje?
+    <button onclick="showAnswer('a4')">Shfaq përgjigjen</button>
+    <div class="answer" id="a4">Sepse një pjesë e energjisë shndërrohet në energji termike, për shembull për shkak të fërkimit dhe proceseve të brendshme të motorit.</div>
+  </div>
+</section>
+<section class="card quiz">
+  <h2>8. Testo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+  <div class="question">
+    <strong>1. Çfarë tregon rendimenti?</strong>
+    <label><input type="radio" name="q1" value="a"> Sa energji merr pajisja gjithsej.</label>
+    <label><input type="radio" name="q1" value="b"> Sa nga energjia e marrë shndërrohet në energji të dobishme.</label>
+    <label><input type="radio" name="q1" value="c"> Sa e rëndë është pajisja.</label>
+  </div>
+  <div class="question">
+    <strong>2. Si shprehet zakonisht rendimenti?</strong>
+    <label><input type="radio" name="q2" value="a"> Në përqindje.</label>
+    <label><input type="radio" name="q2" value="b"> Në kilogramë.</label>
+    <label><input type="radio" name="q2" value="c"> Në metra.</label>
+  </div>
+  <div class="question">
+    <strong>3. Një pajisje merr 100 J dhe përdor 80 J si energji të dobishme. Rendimenti është:</strong>
+    <label><input type="radio" name="q3" value="a"> 20%</label>
+    <label><input type="radio" name="q3" value="b"> 80%</label>
+    <label><input type="radio" name="q3" value="c"> 100%</label>
+  </div>
+  <div class="question">
+    <strong>4. Pse një pjesë e energjisë nuk shërben për qëllimin kryesor të pajisjes?</strong>
+    <label><input type="radio" name="q4" value="a"> Sepse energjia zhduket.</label>
+    <label><input type="radio" name="q4" value="b"> Sepse energjia mund të shndërrohet në forma të tjera.</label>
+    <label><input type="radio" name="q4" value="c"> Sepse pajisja nuk merr energji.</label>
+  </div>
+  <div class="question">
+    <strong>5. Nëse rendimenti i një pajisjeje është 100%, kjo do të thotë se:</strong>
+    <label><input type="radio" name="q5" value="a"> E gjithë energjia e marrë shndërrohet në energji të dobishme.</label>
+    <label><input type="radio" name="q5" value="b"> Pajisja nuk punon.</label>
+    <label><input type="radio" name="q5" value="c"> Pajisja nuk merr energji.</label>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="score"></div>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje</h2>
+  <ul>
+    <li>Rendimenti tregon sa mirë përdoret energjia e marrë nga një pajisje për qëllimin kryesor.</li>
+    <li>Energjia e dobishme është pjesa që shërben për atë që duam të realizojmë.</li>
+    <li>Një pjesë e energjisë mund të shndërrohet në nxehtësi, tingull ose forma të tjera.</li>
+    <li>Rendimenti llogaritet duke pjesëtuar energjinë e dobishme me energjinë e marrë dhe duke shumëzuar me 100%.</li>
+    <li>Energjia nuk zhduket, por shndërrohet nga një formë në një tjetër.</li>
+  </ul>
+</section>
+<a class="back" href="klasa-7.html">← Kthehu te Fizika – Klasa 7</a>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  <small>Krijuar dhe zhvilluar nga Aurel Hada.</small>
+</footer>
+<script>
+function updateEfficiency(){
+  const received = Number(document.getElementById("received").value);
+  const slider = document.getElementById("usefulEnergy");
+  const useful = Number(slider.value);
+  document.getElementById("usefulValue").textContent = useful + " J";
+  if(!Number.isFinite(received) || received <= 0){
+    document.getElementById("efficiency").textContent = "—";
+    document.getElementById("message").textContent = "Vendos një energji të marrë më të madhe se zero.";
+    document.getElementById("usefulBar").style.width = "0%";
+    document.getElementById("otherBar").style.width = "100%";
+    document.getElementById("energyCheck").textContent = "Kontrollo vlerën e energjisë së marrë.";
+    return;
+  }
+  if(useful > received){
+    document.getElementById("efficiency").textContent = "Vlerë e pavlefshme";
+    document.getElementById("message").textContent = "Energjia e dobishme nuk mund të jetë më e madhe se energjia e marrë.";
+    document.getElementById("usefulBar").style.width = "0%";
+    document.getElementById("otherBar").style.width = "100%";
+    document.getElementById("energyCheck").textContent = "Ulja e energjisë së dobishme ose rritja e energjisë së marrë.";
+    return;
+  }
+  const efficiency = useful / received * 100;
+  const other = received - useful;
+  document.getElementById("efficiency").textContent = efficiency.toFixed(1) + "%";
+  document.getElementById("message").textContent =
+    "Pajisja shndërron " + efficiency.toFixed(1) + "% të energjisë së marrë në energji të dobishme.";
+  document.getElementById("usefulBar").style.width = efficiency + "%";
+  document.getElementById("otherBar").style.width = (100-efficiency) + "%";
+  document.getElementById("energyCheck").textContent =
+    "Energjia e marrë: " + received + " J. Energjia e dobishme: " +
+    useful + " J. Pjesa tjetër: " + other + " J.";
+}
+document.getElementById("received").addEventListener("input", function(){
+  const received = Number(this.value);
+  const slider = document.getElementById("usefulEnergy");
+  if(received > 0 && Number.isFinite(received)){
+    slider.max = Math.min(received,10000);
+    if(Number(slider.value) > Number(slider.max)){
+      slider.value = slider.max;
+    }
+  }
+  updateEfficiency();
+});
+function resetSimulation(){
+  document.getElementById("received").value = 200;
+  document.getElementById("usefulEnergy").max = 200;
+  document.getElementById("usefulEnergy").value = 150;
+  updateEfficiency();
+}
+function showAnswer(id){
+  const answer = document.getElementById(id);
+  answer.style.display = answer.style.display === "block" ? "none" : "block";
+}
+function checkQuiz(){
+  const answers = {
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"b",
+    q5:"a"
+  };
+  let score = 0;
+  for(let q in answers){
+    const selected = document.querySelector('input[name="'+q+'"]:checked');
+    if(selected && selected.value === answers[q]) score++;
+  }
+  let message = "";
+  if(score === 5) message = "Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  else if(score >= 3) message = "Mirë! Rishiko pyetjet ku ke gabuar.";
+  else message = "Rishiko shpjegimin dhe provo përsëri.";
+  document.getElementById("score").textContent =
+    "Rezultati: " + score + " / 5. " + message;
+}
+updateEfficiency();
+</script>
+</body>
+</html>
