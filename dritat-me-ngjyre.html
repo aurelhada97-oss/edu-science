@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dritat me ngjyrë | EDU SCIENCE</title>
+<meta name="description" content="Mëso për përzierjen e dritave me ngjyrë, sistemin RGB dhe sintezën mbledhëse me simulime interaktive.">
+<style>
+:root{
+  --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+  --text:#24364b;--muted:#65758a;--shadow:0 12px 32px rgba(16,43,80,.10)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#f4f8fd;line-height:1.65}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 3px 18px rgba(16,43,80,.08)}
+.nav{max-width:1150px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:20px;font-weight:900;color:var(--navy)}
+.brand span{color:var(--blue)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:normal}
+.back{text-decoration:none;background:#eaf3ff;color:var(--blue);padding:9px 13px;border-radius:12px;font-size:13px;font-weight:bold}
+.hero{color:white;padding:65px 20px;background:radial-gradient(circle at 80% 30%,rgba(69,214,197,.3),transparent 25%),linear-gradient(125deg,#102b50,#145b9e 65%,#1677d2)}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px}
+.eyebrow{color:#8df3e4;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,53px);line-height:1.12;margin:13px 0}
+.hero p{color:#e0efff}
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:210px}
+.light-symbol{position:relative;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#d9f7ff 8%,rgba(69,214,197,.3) 30%,transparent 70%);animation:pulse 2.5s infinite alternate}
+.light-symbol:before,.light-symbol:after{content:"";position:absolute;inset:30px;border:3px solid rgba(255,255,255,.7);border-radius:50%;transform:rotate(45deg) scaleX(1.5)}
+.light-symbol:after{transform:rotate(-45deg) scaleX(1.5)}
+@keyframes pulse{from{transform:scale(.9);filter:brightness(.9)}to{transform:scale(1.08);filter:brightness(1.4)}}
+.container{max-width:1100px;margin:auto;padding:30px 18px 65px}
+.card{background:white;border-radius:20px;padding:24px;margin:20px 0;box-shadow:var(--shadow);border:1px solid #e8eff8}
+h2{color:var(--navy);font-size:25px;margin:0 0 15px}
+h3{color:var(--navy);margin:0 0 9px}
+.lead{font-size:17px;color:#41566e}
+.tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#eaf8f6;color:#087e75;font-size:12px;font-weight:bold;margin-bottom:10px}
+.question{background:linear-gradient(120deg,#eaf5ff,#eafaf7);border-left:5px solid var(--cyan);padding:18px;border-radius:13px;font-size:17px;font-weight:bold}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{background:#f4f8ff;padding:17px;border-radius:15px;border-top:4px solid var(--blue)}
+.outcome:nth-child(2){border-color:#45bda9}.outcome:nth-child(3){border-color:#f0a43b}
+.level{font-size:11px;color:var(--muted);font-weight:bold;text-transform:uppercase}
+.outcome p{font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info{background:#f4f8fd;border-radius:15px;padding:18px}
+.info strong{color:var(--blue)}
+.note{background:#fff7e8;border-left:4px solid #f0ae42;padding:13px 16px;border-radius:10px;margin:14px 0}
+.good{background:#eaf8f4;border-left:4px solid #38b99a;padding:13px 16px;border-radius:10px}
+canvas{display:block;width:100%;max-width:780px;margin:12px auto;border-radius:15px;background:#080f22}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#eaf3ff;color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #f0ae42;outline-offset:3px}
+.switches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.switch{padding:13px;border-radius:12px;text-align:center;background:#f4f8fd}
+.switch label{display:block;font-weight:bold}
+.switch input{width:20px;height:20px;accent-color:var(--blue)}
+.exercise{padding:14px 0;border-bottom:1px solid #e8eef5}
+.exercise:last-child{border:0}
+details{margin-top:8px;background:#f4f8fd;border-radius:10px;padding:10px 13px}
+summary{cursor:pointer;color:var(--blue);font-weight:bold}
+.quiz-question{padding:15px 0;border-bottom:1px solid #e7edf5}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#result{margin-top:15px;font-weight:bold;padding:14px;border-radius:12px;display:none}
+footer{text-align:center;padding:25px;background:var(--navy);color:#dceaff;font-size:13px}
+@media(max-width:760px){
+.hero-inner{grid-template-columns:1fr;text-align:center}
+.hero-art{min-height:150px}
+.outcomes,.two{grid-template-columns:1fr}
+.switches{grid-template-columns:1fr}
+.card{padding:19px}
+.nav{padding:11px 13px}.brand{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<div class="brand">⚛ EDU <span>SCIENCE</span><small>Shkenca përmes dijes dhe teknologjisë</small></div>
+<a class="back" href="klasa-8.html">← Fizika 8</a>
+</div>
+</header>
+<section class="hero">
+<div class="hero-inner">
+<div>
+<div class="eyebrow">Fizikë • Klasa 8</div>
+<h1>Dritat me ngjyrë</h1>
+<p>Çfarë ndodh kur bashkojmë dritën e kuqe, të gjelbër dhe blu? Zbulo si krijohen ngjyrat e tjera përmes përzierjes së dritës.</p>
+</div>
+<div class="hero-art"><div class="light-symbol"></div></div>
+</div>
+</section>
+<main class="container">
+<section class="card">
+<span class="tag">Situata e të nxënit</span>
+<h2>Si krijohen ngjyrat në ekran?</h2>
+<div class="question">Ekrani i telefonit duket sikur paraqet miliona ngjyra. Por a e di se shumë prej tyre krijohen duke kombinuar vetëm tri ngjyra drite?</div>
+<p class="lead">Në këtë mësim do të zbulojmë si bashkëveprojnë dritat me ngjyra dhe pse kjo dukuri përdoret në televizorë, telefona dhe projektorë.</p>
+</section>
+<section class="card">
+<h2>Rezultatet e të nxënit</h2>
+<div class="outcomes">
+<div class="outcome"><div class="level">Niveli bazë</div><p>Identifikon tri ngjyrat bazë të dritës: të kuqe, të gjelbër dhe blu.</p></div>
+<div class="outcome"><div class="level">Niveli mesatar</div><p>Shpjegon si krijohen ngjyra të tjera nga bashkimi i dritave me ngjyra.</p></div>
+<div class="outcome"><div class="level">Niveli i avancuar</div><p>Interpreton përzierjen mbledhëse të dritës dhe e lidh atë me funksionimin e ekraneve.</p></div>
+</div>
+</section>
+<section class="card">
+<h2>1. Tri ngjyrat bazë të dritës</h2>
+<p>Kur përziejmë drita me ngjyra, përdorim parimin e quajtur <strong>sintezë mbledhëse</strong>. Tri ngjyrat bazë të dritës janë:</p>
+<div class="two">
+<div class="info">
+<h3>🔴 E kuqe (Red)</h3>
+<p>Një nga tri ngjyrat bazë të sistemit RGB.</p>
+<h3>🟢 E gjelbër (Green)</h3>
+<p>Ngjyra e dytë bazë e sistemit RGB.</p>
+<h3>🔵 Blu (Blue)</h3>
+<p>Ngjyra e tretë bazë e sistemit RGB.</p>
+</div>
+<div class="info">
+<h3>Çfarë ndodh kur i bashkojmë?</h3>
+<ul>
+<li>E kuqe + e gjelbër = e verdhë.</li>
+<li>E gjelbër + blu = cian.</li>
+<li>Blu + e kuqe = magenta.</li>
+<li>E kuqe + e gjelbër + blu = e bardhë.</li>
+</ul>
+</div>
+</div>
+<div class="note"><strong>Kujdes:</strong> Këtu flasim për përzierjen e dritave, jo të bojërave apo pigmenteve. Përzierja e bojrave ndjek një parim tjetër.</div>
+</section>
+<section class="card">
+<h2>2. Simulimi interaktiv – Përziej dritat</h2>
+<p>Aktivizo ose çaktivizo burimet e dritës. Vëzhgo ngjyrën që krijohet në zonat ku dritat mbivendosen.</p>
+<canvas id="rgbCanvas" width="780" height="430" aria-label="Simulim i përzierjes së dritave të kuqe, të gjelbër dhe blu"></canvas>
+<div class="switches">
+<div class="switch"><label style="color:#d92f35">🔴 Drita e kuqe</label><input type="checkbox" id="red" checked aria-label="Aktivizo dritën e kuqe"></div>
+<div class="switch"><label style="color:#168b48">🟢 Drita e gjelbër</label><input type="checkbox" id="green" checked aria-label="Aktivizo dritën e gjelbër"></div>
+<div class="switch"><label style="color:#2467d8">🔵 Drita blu</label><input type="checkbox" id="blue" checked aria-label="Aktivizo dritën blu"></div>
+</div>
+<div class="controls">
+<button id="allBtn">Aktivizo të gjitha</button>
+<button class="secondary" id="noneBtn">Fiki të gjitha</button>
+</div>
+<div class="good" id="mixText" aria-live="polite">Të tria dritat janë aktive. Rezultati është dritë e bardhë.</div>
+</section>
+<section class="card">
+<h2>3. Ku përdoret përzierja e dritave?</h2>
+<div class="two">
+<div class="info">
+<h3>Ekranet elektronike</h3>
+<p>Telefonat, televizorët dhe monitorët përdorin pikëza shumë të vogla drite të kuqe, të gjelbër dhe blu. Ndryshimi i ndriçimit të tyre krijon ngjyra të ndryshme.</p>
+</div>
+<div class="info">
+<h3>Projektorët</h3>
+<p>Projektorët mund të përdorin burime drite me ngjyra për të krijuar imazhe me shumë nuanca.</p>
+</div>
+</div>
+<p>Një piksel në ekran mund të përmbajë tri pjesë të vogla që emetojnë dritë të kuqe, të gjelbër dhe blu. Duke ndryshuar intensitetin e tyre, ekrani paraqet ngjyra të ndryshme.</p>
+</section>
+<section class="card">
+<h2>4. Shembuj të zgjidhur</h2>
+<div class="exercise"><strong>Shembulli 1.</strong> Çfarë ngjyre krijohet kur bashkohen drita e kuqe dhe ajo e gjelbër me intensitet të përshtatshëm?
+<details open><summary>Shiko zgjidhjen</summary>Krijohet drita e verdhë.</details></div>
+<div class="exercise"><strong>Shembulli 2.</strong> Çfarë ngjyre krijohet nga bashkimi i dritës së gjelbër me dritën blu?
+<details><summary>Shiko zgjidhjen</summary>Krijohet drita cian.</details></div>
+<div class="exercise"><strong>Shembulli 3.</strong> Një ekran aktivizon njëkohësisht dritat e kuqe, të gjelbër dhe blu me intensitet të plotë. Çfarë ngjyre shohim?
+<details><summary>Shiko zgjidhjen</summary>Kur tri dritat bazë bashkohen me intensitet të plotë, krijohet dritë e bardhë.</details></div>
+<div class="exercise"><strong>Shembulli 4.</strong> Pse përzierja e dritave nuk është e njëjtë me përzierjen e bojërave?
+<details><summary>Shiko zgjidhjen</summary>Dritat bashkohen në mënyrë mbledhëse: shtimi i dritës mund të krijojë të bardhën. Pigmentet përthithin dhe pasqyrojnë pjesë të ndryshme të dritës, ndaj përzierja e tyre ndjek një parim tjetër.</details></div>
+</section>
+<section class="card">
+<h2>5. Ushtrime për punë të pavarur</h2>
+<div class="exercise"><strong>1.</strong> Shkruaj tri ngjyrat bazë të dritës në sistemin RGB.<details><summary>Kontrollo përgjigjen</summary>E kuqe, e gjelbër dhe blu.</details></div>
+<div class="exercise"><strong>2.</strong> Çfarë ngjyre krijohet nga e kuqja dhe e gjelbra?<details><summary>Kontrollo përgjigjen</summary>E verdhë.</details></div>
+<div class="exercise"><strong>3.</strong> Çfarë ngjyre krijohet nga e gjelbra dhe bluja?<details><summary>Kontrollo përgjigjen</summary>Cian.</details></div>
+<div class="exercise"><strong>4.</strong> Çfarë ngjyre krijohet nga bluja dhe e kuqja?<details><summary>Kontrollo përgjigjen</summary>Magenta.</details></div>
+<div class="exercise"><strong>5.</strong> Çfarë ndodh kur bashkohen të tria dritat bazë me intensitet të plotë?<details><summary>Kontrollo përgjigjen</summary>Krijohet drita e bardhë.</details></div>
+<div class="exercise"><strong>6.</strong> Shpjego pse sistemi RGB përdoret në ekranet elektronike.<details><summary>Kontrollo përgjigjen</summary>Sepse ekranet mund të kombinojnë dritën e kuqe, të gjelbër dhe blu në intensitete të ndryshme për të krijuar shumë ngjyra.</details></div>
+<div class="exercise"><strong>7.</strong> Një pajisje lëshon vetëm dritë të kuqe dhe blu. A mund të krijojë dritë të gjelbër vetëm duke i bashkuar këto dy drita?<details><summary>Kontrollo përgjigjen</summary>Jo. Bashkimi i dritës së kuqe dhe blu krijon magenta, jo të gjelbër.</details></div>
+<div class="exercise"><strong>8.</strong> Shpjego dallimin midis përzierjes së dritave dhe përzierjes së bojërave.<details><summary>Kontrollo përgjigjen</summary>Dritat përzihen në mënyrë mbledhëse, ndërsa pigmentet përthithin pjesë të dritës dhe përzierja e tyre nuk ndjek të njëjtin rregull.</details></div>
+<div class="exercise"><strong>9.</strong> Pse një piksel i ekranit mund të paraqesë shumë ngjyra, megjithëse përbëhet nga tri pjesë me ngjyra bazë?<details><summary>Kontrollo përgjigjen</summary>Sepse intensiteti i secilës pjesë mund të ndryshohet në shumë nivele dhe kombinimet krijojnë nuanca të ndryshme.</details></div>
+<div class="exercise"><strong>10.</strong> Një ekran ka vetëm dritat e kuqe dhe të gjelbra aktive. Çfarë ngjyre pritet të shfaqet në zonën ku ato mbivendosen?<details><summary>Kontrollo përgjigjen</summary>E verdhë, nëse intensitetet janë të përshtatshme.</details></div>
+</section>
+<section class="card">
+<h2>6. Sfida e të menduarit</h2>
+<div class="question">Në një ekran, një piksel paraqet ngjyrën e bardhë. Një nxënës thotë se kjo ndodh sepse ekrani përzien bojë të kuqe, të gjelbër dhe blu. Pse shpjegimi i tij është i gabuar?</div>
+<details><summary>Shiko përgjigjen e mundshme</summary>Ekrani nuk përzien bojëra. Ai emeton dritë të kuqe, të gjelbër dhe blu. Kur këto drita bashkohen me intensitet të përshtatshëm, krijojnë dritë të bardhë.</details>
+</section>
+<section class="card" id="quiz">
+<h2>7. Testo njohuritë</h2>
+<p>Zgjidh një përgjigje për secilën pyetje.</p>
+<form id="quizForm">
+<div class="quiz-question"><strong>1. Cilat janë tri ngjyrat bazë të dritës në sistemin RGB?</strong>
+<label><input type="radio" name="q1" value="a"> E kuqe, e gjelbër dhe blu</label>
+<label><input type="radio" name="q1" value="b"> E verdhë, portokalli dhe vjollcë</label>
+<label><input type="radio" name="q1" value="c"> E bardhë, e zezë dhe gri</label></div>
+<div class="quiz-question"><strong>2. Çfarë krijohet nga bashkimi i dritës së kuqe dhe të gjelbër?</strong>
+<label><input type="radio" name="q2" value="a"> Blu</label>
+<label><input type="radio" name="q2" value="b"> E verdhë</label>
+<label><input type="radio" name="q2" value="c"> Magenta</label></div>
+<div class="quiz-question"><strong>3. Çfarë krijohet nga bashkimi i të tria dritave bazë?</strong>
+<label><input type="radio" name="q3" value="a"> E zezë</label>
+<label><input type="radio" name="q3" value="b"> E bardhë</label>
+<label><input type="radio" name="q3" value="c"> Portokalli</label></div>
+<div class="quiz-question"><strong>4. Çfarë ngjyre krijohet nga drita e kuqe dhe blu?</strong>
+<label><input type="radio" name="q4" value="a"> Magenta</label>
+<label><input type="radio" name="q4" value="b"> Cian</label>
+<label><input type="radio" name="q4" value="c"> E verdhë</label></div>
+<div class="quiz-question"><strong>5. Si quhet përzierja e dritave me ngjyra?</strong>
+<label><input type="radio" name="q5" value="a"> Përthithje</label>
+<label><input type="radio" name="q5" value="b"> Sintezë mbledhëse</label>
+<label><input type="radio" name="q5" value="c"> Shpërndarje</label></div>
+<div class="quiz-question"><strong>6. Ku përdoret sistemi RGB?</strong>
+<label><input type="radio" name="q6" value="a"> Në ekranet elektronike</label>
+<label><input type="radio" name="q6" value="b"> Vetëm në pasqyrat e rrafshëta</label>
+<label><input type="radio" name="q6" value="c"> Vetëm në lente optike</label></div>
+<div class="controls">
+<button type="button" id="gradeBtn">✓ Vlerëso përgjigjet</button>
+<button type="reset" class="secondary" id="resetQuiz">↻ Provo përsëri</button>
+</div>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>8. Përmbledhje</h2>
+<ul>
+<li>Tri ngjyrat bazë të dritës janë e kuqja, e gjelbra dhe bluja.</li>
+<li>Përzierja e dritave quhet sintezë mbledhëse.</li>
+<li>E kuqe + e gjelbër = e verdhë.</li>
+<li>E gjelbër + blu = cian.</li>
+<li>Blu + e kuqe = magenta.</li>
+<li>Të tria dritat së bashku krijojnë të bardhën.</li>
+<li>Sistemi RGB përdoret në ekranet elektronike.</li>
+</ul>
+<div class="good"><strong>Detyrë shtëpie:</strong> Përgatit një tabelë me tri ngjyrat bazë të dritës dhe kombinimet e tyre dyshe. Shpjego me fjalët e tua pse përzierja e dritave ndryshon nga përzierja e bojërave.</div>
+</section>
+</main>
+<footer>
+EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+(() => {
+const canvas=document.getElementById("rgbCanvas");
+const ctx=canvas.getContext("2d");
+const red=document.getElementById("red");
+const green=document.getElementById("green");
+const blue=document.getElementById("blue");
+const mixText=document.getElementById("mixText");
+function draw(){
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle="#080f22";
+ ctx.fillRect(0,0,w,h);
+ const active=[
+  {el:red,x:285,y:155,color:"rgba(255,0,0,.78)",label:"E KUQE"},
+  {el:green,x:495,y:155,color:"rgba(0,255,0,.72)",label:"E GJELBËR"},
+  {el:blue,x:390,y:290,color:"rgba(0,80,255,.78)",label:"BLU"}
+ ];
+ ctx.save();
+ ctx.globalCompositeOperation="screen";
+ active.forEach(item=>{
+  if(!item.el.checked)return;
+  const gradient=ctx.createRadialGradient(item.x,item.y,5,item.x,item.y,150);
+  gradient.addColorStop(0,item.color);
+  gradient.addColorStop(.55,item.color);
+  gradient.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=gradient;
+  ctx.beginPath();
+  ctx.arc(item.x,item.y,150,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.restore();
+ ctx.font="bold 17px Arial";
+ ctx.textAlign="center";
+ active.forEach(item=>{
+  if(item.el.checked){
+   ctx.fillStyle="#fff";
+   ctx.fillText(item.label,item.x,item.y);
+  }
+ });
+ const r=red.checked,g=green.checked,b=blue.checked;
+ let message="";
+ if(r&&g&&b) message="Të tria dritat janë aktive. Rezultati është dritë e bardhë.";
+ else if(r&&g) message="E kuqe + e gjelbër = e verdhë.";
+ else if(g&&b) message="E gjelbër + blu = cian.";
+ else if(r&&b) message="E kuqe + blu = magenta.";
+ else if(r) message="Vetëm drita e kuqe është aktive.";
+ else if(g) message="Vetëm drita e gjelbër është aktive.";
+ else if(b) message="Vetëm drita blu është aktive.";
+ else message="Të gjitha burimet janë fikur. Nuk emetohet dritë nga simulimi.";
+ mixText.textContent=message;
+}
+[red,green,blue].forEach(el=>el.addEventListener("change",draw));
+document.getElementById("allBtn").addEventListener("click",()=>{
+ red.checked=green.checked=blue.checked=true;draw();
+});
+document.getElementById("noneBtn").addEventListener("click",()=>{
+ red.checked=green.checked=blue.checked=false;draw();
+});
+draw();
+const answers={q1:"a",q2:"b",q3:"b",q4:"a",q5:"b",q6:"a"};
+const result=document.getElementById("result");
+document.getElementById("gradeBtn").addEventListener("click",()=>{
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===answers[q])score++;
+  }
+ });
+ result.style.display="block";
+ result.style.background=score>=5?"#eaf8f1":"#fff4e5";
+ result.style.color="#18334e";
+ result.innerHTML="Rezultati: "+score+" / 6 pikë.<br>"+
+ "Pyetje të plotësuara: "+answered+" nga 6.<br>"+
+ (score===6?"Shkëlqyeshëm! I ke kuptuar konceptet kryesore.":
+ score>=4?"Punë e mirë! Rishiko pyetjet ku gabove.":
+ "Rilexo mësimin dhe provo përsëri.");
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("resetQuiz").addEventListener("click",()=>{
+ result.style.display="none";
+});
+})();
+</script>
+</body>
+</html>
