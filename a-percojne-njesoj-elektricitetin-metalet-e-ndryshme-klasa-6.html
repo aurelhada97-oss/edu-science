@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A i përçojnë njësoj elektricitetin metalet? | EDU SCIENCE</title>
+<meta name="description" content="Mësim interaktiv për klasën e 6-të: krahasimi i përçueshmërisë elektrike të metaleve të ndryshme.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --ink:#20334b;
+  --muted:#61748b;
+  --white:#fff;
+  --green:#15966b;
+  --orange:#ed9b35;
+  --red:#df5656;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f2f7fc;
+  color:var(--ink);
+  line-height:1.65;
+}
+header{
+  background:linear-gradient(120deg,#102b50,#145eaa);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d7eaff;border-left:3px solid var(--cyan);padding-left:10px}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  background:#ffffff20;
+  border:1px solid #ffffff55;
+  border-radius:22px;
+  padding:9px 15px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero{
+  background:
+    radial-gradient(circle at 80% 20%,#45d6c533,transparent 30%),
+    linear-gradient(135deg,#102b50,#1269b8);
+  color:white;
+  padding:48px 6% 55px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero .symbol{font-size:48px;margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.2;margin:8px auto 14px;max-width:850px}
+.hero p{max-width:720px;margin:auto;color:#e1efff;font-size:17px}
+.hero-label{
+  display:inline-block;
+  background:#45d6c522;
+  border:1px solid #45d6c588;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+main{max-width:1050px;margin:30px auto;padding:0 16px}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:23px;
+  margin:20px 0;
+  box-shadow:0 7px 24px #183c6010;
+  border:1px solid #e3edf7;
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:#145eaa;margin:15px 0 7px}
+p{margin:9px 0}
+.question{
+  background:#e9f6ff;
+  border-left:5px solid var(--blue);
+  padding:17px;
+  border-radius:12px;
+  font-size:17px;
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{
+  background:#f3f8ff;
+  border-radius:13px;
+  padding:15px;
+  border-top:4px solid var(--blue);
+}
+.outcome:nth-child(2){border-color:var(--cyan)}
+.outcome:nth-child(3){border-color:var(--orange)}
+.level{font-size:12px;font-weight:bold;color:#1677d2;text-transform:uppercase}
+.outcome p{font-size:14px}
+.diagram{
+  background:linear-gradient(135deg,#f2f8ff,#e9f6ff);
+  border-radius:15px;
+  padding:16px;
+  margin:15px 0;
+  text-align:center;
+}
+.metals{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:15px}
+.metal{
+  border:1px solid #dce8f4;
+  border-radius:14px;
+  padding:15px 10px;
+  text-align:center;
+  background:#fbfdff;
+}
+.metal .emoji{font-size:35px}
+.metal strong{display:block;color:var(--navy);font-size:17px}
+.metal small{color:var(--muted)}
+.bar-bg{height:12px;background:#e4edf6;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar{height:100%;border-radius:20px}
+.note{
+  background:#fff7e9;
+  border-left:5px solid var(--orange);
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.good{
+  background:#eaf8f2;
+  border-left:5px solid var(--green);
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.simulator{
+  background:#102b50;
+  color:white;
+  border-radius:16px;
+  padding:20px;
+  margin-top:15px;
+}
+.simulator h3{color:#75e8db;margin-top:0}
+.simulator select{
+  width:100%;
+  max-width:350px;
+  padding:12px;
+  border-radius:9px;
+  border:0;
+  font-size:16px;
+  margin:8px 0;
+}
+.sim-result{
+  background:#ffffff12;
+  border:1px solid #ffffff35;
+  border-radius:12px;
+  padding:15px;
+  margin-top:12px;
+}
+.sim-bar{height:17px;background:#ffffff22;border-radius:20px;overflow:hidden;margin:10px 0}
+.sim-fill{height:100%;background:linear-gradient(90deg,#45d6c5,#a4f4e8);border-radius:20px;transition:width .4s}
+.simulator button,.quiz button{
+  border:0;
+  background:var(--cyan);
+  color:#102b50;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+.activity-step{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin:12px 0;
+}
+.number{
+  min-width:30px;height:30px;border-radius:50%;
+  background:#1677d2;color:white;
+  display:grid;place-items:center;font-weight:bold;
+}
+.quiz-question{
+  padding:15px;
+  border:1px solid #dce8f4;
+  border-radius:12px;
+  margin:13px 0;
+  background:#fbfdff;
+}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.quiz input{margin-right:7px}
+#score{font-weight:bold;margin-top:14px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.summary div{background:#f1f7fd;border-radius:12px;padding:14px}
+footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:650px){
+ .outcomes,.metals,.summary{grid-template-columns:1fr}
+ .hero{padding:35px 5%}
+ .card{padding:18px}
+ header{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <a class="back" href="klasa-6.html">← Kthehu te temat</a>
+</header>
+
+<section class="hero">
+  <div class="hero-label">FIZIKË • KLASA 6 • TEMA 6</div>
+  <div class="symbol">⚡ 🔩</div>
+  <h1>A e përçojnë njësoj elektricitetin metalet e ndryshme?</h1>
+  <p>Bakri, alumini dhe hekuri janë metale. Por a e përcjellin të gjithë rrymën elektrike me të njëjtën lehtësi?</p>
+</section>
+
+<main>
+
+<section class="card">
+  <h2>🤔 Situata e të nxënit</h2>
+  <div class="question">
+    Mendo për telat elektrikë që përdoren në shtëpi. Pse shumë prej tyre prodhohen nga bakri dhe jo nga hekuri? A do të silleshin të gjitha metalet njësoj në një qark elektrik?
+  </div>
+  <p>Gjatë këtij mësimi do të krahasojmë disa metale dhe do të zbulojmë pse disa janë përçues më të mirë se të tjerët.</p>
+</section>
+
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <div class="level">Niveli bazë</div>
+      <p>Identifikon metalet si materiale që përçojnë elektricitetin.</p>
+    </div>
+    <div class="outcome">
+      <div class="level">Niveli mesatar</div>
+      <p>Krahason përçueshmërinë elektrike të bakrit, aluminit dhe hekurit.</p>
+    </div>
+    <div class="outcome">
+      <div class="level">Niveli i avancuar</div>
+      <p>Shpjegon pse bakri përdoret gjerësisht në prodhimin e telave elektrikë.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>📘 1. A janë të gjitha metalet përçuese?</h2>
+  <p>Po! Shumica e metaleve e përçojnë elektricitetin. Kjo ndodh sepse brenda tyre ka elektrone që mund të lëvizin dhe të ndihmojnë në përcjelljen e rrymës elektrike.</p>
+  <p>Megjithatë, metalet nuk e përçojnë rrymën me të njëjtën lehtësi. Disa janë përçues shumë të mirë, ndërsa të tjerët kanë rezistencë elektrike më të madhe.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 650 190" width="100%" role="img" aria-label="Skemë e thjeshtë e lëvizjes së elektroneve në një metal">
+      <rect x="20" y="25" width="610" height="140" rx="18" fill="#dceeff" stroke="#1677d2" stroke-width="2"/>
+      <g fill="#1677d2">
+        <circle cx="75" cy="65" r="8"/><circle cx="160" cy="65" r="8"/>
+        <circle cx="245" cy="65" r="8"/><circle cx="330" cy="65" r="8"/>
+        <circle cx="415" cy="65" r="8"/><circle cx="500" cy="65" r="8"/>
+        <circle cx="585" cy="65" r="8"/>
+        <circle cx="75" cy="125" r="8"/><circle cx="160" cy="125" r="8"/>
+        <circle cx="245" cy="125" r="8"/><circle cx="330" cy="125" r="8"/>
+        <circle cx="415" cy="125" r="8"/><circle cx="500" cy="125" r="8"/>
+        <circle cx="585" cy="125" r="8"/>
+      </g>
+      <g fill="#15966b">
+        <circle cx="115" cy="95" r="7"/><circle cx="275" cy="95" r="7"/><circle cx="435" cy="95" r="7"/>
+      </g>
+      <g stroke="#15966b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M130 95 H230 M218 85 L230 95 L218 105"/>
+        <path d="M290 95 H390 M378 85 L390 95 L378 105"/>
+      </g>
+      <text x="325" y="153" text-anchor="middle" font-size="12" fill="#102b50">Lëvizja e elektroneve ndihmon në përcjelljen e rrymës</text>
+    </svg>
+    <small>Skemë ilustruese e thjeshtuar – jo paraqitje e saktë e strukturës së metalit.</small>
+  </div>
+
+  <h3>Çfarë ndodh brenda metalit?</h3>
+  <ul>
+    <li>Metalet kanë elektrone që mund të lëvizin nëpër material.</li>
+    <li>Kur lidhen në një qark elektrik të mbyllur, këto elektrone mundësojnë kalimin e rrymës.</li>
+    <li>Sa më e vogël të jetë rezistenca elektrike e materialit, aq më lehtë kalon rryma, kur kushtet e tjera janë të njëjta.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>🔍 2. Krahasojmë disa metale</h2>
+  <p>Le të krahasojmë përçueshmërinë elektrike të tre metaleve të njohura. Në kushte të njëjta, renditja e tyre nga përçues më i mirë te më i dobët është:</p>
+
+  <div class="metals">
+    <div class="metal">
+      <div class="emoji">🟠</div>
+      <strong>Bakri</strong>
+      <small>Përçues shumë i mirë</small>
+      <div class="bar-bg"><div class="bar" style="width:100%;background:#d47b39"></div></div>
+      <b>1. Përçueshmëri më e lartë</b>
+    </div>
+    <div class="metal">
+      <div class="emoji">⚪</div>
+      <strong>Alumini</strong>
+      <small>Përçues i mirë</small>
+      <div class="bar-bg"><div class="bar" style="width:64%;background:#8c9eaf"></div></div>
+      <b>2. Pas bakrit</b>
+    </div>
+    <div class="metal">
+      <div class="emoji">🔘</div>
+      <strong>Hekuri</strong>
+      <small>Përçues më i dobët</small>
+      <div class="bar-bg"><div class="bar" style="width:17%;background:#53677c"></div></div>
+      <b>3. Më i ulët</b>
+    </div>
+  </div>
+  <p><small>Shiritat paraqesin një krahasim të përafërt të përçueshmërisë elektrike në temperaturë të zakonshme, jo matje eksperimentale. Vlerat reale varen edhe nga pastërtia dhe temperatura e metalit.</small></p>
+
+  <div class="good">
+    <b>Mbaj mend:</b> Bakri e përçon elektricitetin më mirë se alumini dhe hekuri. Alumini gjithashtu është përçues i mirë, ndërsa hekuri ka përçueshmëri më të ulët se dy metalet e tjera.
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏠 3. Ku i përdorim këto metale?</h2>
+  <div class="metals">
+    <div class="metal">
+      <div class="emoji">🔌</div>
+      <strong>Bakri</strong>
+      <p>Përdoret shpesh në telat elektrikë të ndërtesave dhe pajisjeve.</p>
+    </div>
+    <div class="metal">
+      <div class="emoji">⚡</div>
+      <strong>Alumini</strong>
+      <p>Përdoret në shumë linja elektrike ajrore, sepse është i lehtë dhe përçues i mirë.</p>
+    </div>
+    <div class="metal">
+      <div class="emoji">🏗️</div>
+      <strong>Hekuri</strong>
+      <p>Përdoret kryesisht në konstruksione dhe objekte metalike; nuk është zgjedhja e parë për shumë tela elektrikë.</p>
+    </div>
+  </div>
+  <div class="note">
+    <b>Pse nuk përdorim gjithmonë bakrin?</b><br>
+    Zgjedhja e metalit varet edhe nga pesha, çmimi, fortësia, qëndrueshmëria dhe përdorimi. Për shembull, alumini është më i lehtë se bakri dhe përdoret në disa linja elektrike.
+  </div>
+</section>
+
+<section class="card">
+  <h2>🧪 4. Eksperiment: Cili metal e përçon më mirë rrymën?</h2>
+  <p><b>Qëllimi:</b> Të krahasojmë përçueshmërinë elektrike të disa metaleve.</p>
+  <h3>Materialet</h3>
+  <ul>
+    <li>Një burim energjie me tension të ulët, si bateri e përshtatshme.</li>
+    <li>Një ampermetër i përshtatshëm për qarkun.</li>
+    <li>Mostra teli prej bakri, alumini dhe hekuri.</li>
+    <li>Përçues lidhës dhe çelës elektrik.</li>
+  </ul>
+  <h3>Hapat e veprimtarisë</h3>
+  <div class="activity-step"><div class="number">1</div><div>Ndërtohet një qark i thjeshtë me burim të tensionit të ulët, ampermetër dhe vend për vendosjen e mostrës metalike.</div></div>
+  <div class="activity-step"><div class="number">2</div><div>Vendoset mostra e bakrit në qark dhe shënohet vlera e rrymës.</div></div>
+  <div class="activity-step"><div class="number">3</div><div>Ndërrohet mostra me aluminin dhe më pas me hekurin.</div></div>
+  <div class="activity-step"><div class="number">4</div><div>Krahasohen matjet, duke përdorur mostra me gjatësi dhe trashësi të njëjtë.</div></div>
+  <div class="note">
+    <b>Kujdes!</b> Veprimtaria realizohet vetëm nën mbikëqyrjen e mësuesit, me qark me tension të ulët. Mos përdorni kurrë prizën e rrjetit elektrik. Për krahasim të drejtë, mostrat duhet të kenë të njëjtat përmasa dhe temperatura sa më të ngjashme.
+  </div>
+</section>
+
+<section class="card">
+  <h2>🎮 5. Laboratori interaktiv</h2>
+  <p>Zgjidh një metal dhe shiko si ndryshon përçueshmëria e tij në krahasim me metalet e tjera.</p>
+  <div class="simulator">
+    <h3>⚡ Zgjidh metalin</h3>
+    <label for="metalChoice">Metali që dëshiron të krahasosh:</label><br>
+    <select id="metalChoice" onchange="showMetal()">
+      <option value="copper">Bakër</option>
+      <option value="aluminum">Alumin</option>
+      <option value="iron">Hekur</option>
+    </select>
+    <div class="sim-result">
+      <div id="metalName" style="font-size:22px;font-weight:bold">Bakri</div>
+      <div id="metalDesc">Është përçuesi më i mirë nga këta tre metale.</div>
+      <div class="sim-bar"><div class="sim-fill" id="metalFill" style="width:100%"></div></div>
+      <div id="metalRank">Renditja: 1 nga 3</div>
+    </div>
+    <button onclick="showComparison()">Krahaso të tre metalet</button>
+    <div id="comparison" class="sim-result" style="display:none">
+      <b>Renditja e përçueshmërisë:</b>
+      <p>1. Bakri → 2. Alumini → 3. Hekuri</p>
+      <p>Bakri e përçon rrymën më lehtë se alumini dhe hekuri, kur përmasat dhe kushtet janë të njëjta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🧠 6. Mendo dhe arsyeto</h2>
+  <div class="question">
+    Dy tela kanë të njëjtën gjatësi dhe trashësi. Njëri është prej bakri dhe tjetri prej hekuri. Nëse lidhen veçmas në të njëjtin qark, cili prej tyre ka rezistencë elektrike më të vogël? Pse?
+  </div>
+  <p><b>Përgjigjja e pritshme:</b> Teli prej bakri ka rezistencë elektrike më të vogël, sepse bakri ka përçueshmëri elektrike më të lartë se hekuri.</p>
+</section>
+
+<section class="card quiz">
+  <h2>📝 7. Testo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje dhe kontrollo rezultatin.</p>
+
+  <div class="quiz-question" data-answer="b">
+    <b>1. A i përçojnë të gjitha metalet elektricitetin njësoj?</b>
+    <label><input type="radio" name="q1" value="a"> Po, të gjitha njësoj.</label>
+    <label><input type="radio" name="q1" value="b"> Jo, disa e përçojnë më mirë se të tjerat.</label>
+    <label><input type="radio" name="q1" value="c"> Jo, vetëm bakri e përçon elektricitetin.</label>
+  </div>
+
+  <div class="quiz-question" data-answer="a">
+    <b>2. Cili nga këto metale është përçuesi më i mirë?</b>
+    <label><input type="radio" name="q2" value="a"> Bakri.</label>
+    <label><input type="radio" name="q2" value="b"> Hekuri.</label>
+    <label><input type="radio" name="q2" value="c"> Alumini.</label>
+  </div>
+
+  <div class="quiz-question" data-answer="c">
+    <b>3. Pse përdoret shpesh bakri në telat elektrikë?</b>
+    <label><input type="radio" name="q3" value="a"> Sepse nuk është metal.</label>
+    <label><input type="radio" name="q3" value="b"> Sepse nuk lejon kalimin e rrymës.</label>
+    <label><input type="radio" name="q3" value="c"> Sepse e përçon mirë elektricitetin.</label>
+  </div>
+
+  <div class="quiz-question" data-answer="b">
+    <b>4. Çfarë duhet të jetë e njëjtë për një krahasim të drejtë të dy telave?</b>
+    <label><input type="radio" name="q4" value="a"> Vetëm ngjyra e tyre.</label>
+    <label><input type="radio" name="q4" value="b"> Gjatësia dhe trashësia e tyre.</label>
+    <label><input type="radio" name="q4" value="c"> Emri i prodhuesit.</label>
+  </div>
+
+  <div class="quiz-question" data-answer="a">
+    <b>5. Cili metal nga këta tre ka përçueshmëri më të ulët?</b>
+    <label><input type="radio" name="q5" value="a"> Hekuri.</label>
+    <label><input type="radio" name="q5" value="b"> Bakri.</label>
+    <label><input type="radio" name="q5" value="c"> Alumini.</label>
+  </div>
+
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="score" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2>⭐ 8. Përmbledhje</h2>
+  <div class="summary">
+    <div><b>1. Metalet</b><br>Shumica e metaleve janë përçues të elektricitetit.</div>
+    <div><b>2. Përçueshmëria</b><br>Metalet nuk e përçojnë rrymën me të njëjtën lehtësi.</div>
+    <div><b>3. Bakri</b><br>Është përçues më i mirë se alumini dhe hekuri.</div>
+    <div><b>4. Përdorimi</b><br>Zgjedhja e metalit varet edhe nga pesha, çmimi dhe përdorimi.</div>
+  </div>
+  <div class="good">
+    <b>Pyetja që duhet të mbash mend:</b><br>
+    Pse bakri përdoret më shpesh se hekuri për prodhimin e telave elektrikë? Sepse ka përçueshmëri elektrike më të lartë.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+const metals = {
+  copper:{
+    name:"Bakri",
+    desc:"Është përçuesi më i mirë nga këta tre metale.",
+    width:"100%",
+    rank:"Renditja: 1 nga 3"
+  },
+  aluminum:{
+    name:"Alumini",
+    desc:"Është përçues i mirë, por më i dobët se bakri.",
+    width:"64%",
+    rank:"Renditja: 2 nga 3"
+  },
+  iron:{
+    name:"Hekuri",
+    desc:"Ka përçueshmëri më të ulët se bakri dhe alumini.",
+    width:"17%",
+    rank:"Renditja: 3 nga 3"
+  }
+};
+
+function showMetal(){
+  const metal=metals[document.getElementById("metalChoice").value];
+  document.getElementById("metalName").textContent=metal.name;
+  document.getElementById("metalDesc").textContent=metal.desc;
+  document.getElementById("metalFill").style.width=metal.width;
+  document.getElementById("metalRank").textContent=metal.rank;
+  document.getElementById("comparison").style.display="none";
+}
+
+function showComparison(){
+  document.getElementById("comparison").style.display="block";
+}
+
+function checkQuiz(){
+  const questions=document.querySelectorAll(".quiz-question");
+  let correct=0;
+  let unanswered=0;
+
+  questions.forEach((question,index)=>{
+    const selected=document.querySelector('input[name="q'+(index+1)+'"]:checked');
+    if(!selected){
+      unanswered++;
+      return;
+    }
+    if(selected.value===question.dataset.answer){
+      correct++;
+    }
+  });
+
+  const score=document.getElementById("score");
+  if(unanswered>0){
+    score.textContent="Ke ende "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha!";
+    score.style.color="#df5656";
+    return;
+  }
+
+  let message="";
+  if(correct===5) message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  else if(correct>=3) message="Punë e mirë! Rishiko pyetjet ku gabove.";
+  else message="Rilexo mësimin dhe provo përsëri.";
+
+  score.textContent="Rezultati: "+correct+" / 5. "+message;
+  score.style.color=correct>=3?"#15966b":"#df5656";
+}
+</script>
+
+</body>
+</html>
