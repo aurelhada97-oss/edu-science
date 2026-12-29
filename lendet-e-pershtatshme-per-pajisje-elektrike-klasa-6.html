@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lëndët e përshtatshme për pajisje elektrike | EDU SCIENCE</title>
+<meta name="description" content="Mësim interaktiv për klasën e 6-të mbi materialet përçuese dhe izoluese që përdoren në pajisjet elektrike.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --ink:#20334b;
+  --muted:#61748b;
+  --green:#15966b;
+  --orange:#ed9b35;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f7fc;color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#102b50,#145eaa);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d7eaff;border-left:3px solid var(--cyan);padding-left:10px}
+.back{display:inline-block;text-decoration:none;color:white;background:#ffffff20;border:1px solid #ffffff55;border-radius:22px;padding:9px 15px;font-size:13px;font-weight:bold}
+.hero{background:radial-gradient(circle at 80% 20%,#45d6c533,transparent 30%),linear-gradient(135deg,#102b50,#1269b8);color:white;padding:48px 6% 55px;text-align:center}
+.hero .symbol{font-size:48px;margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.2;margin:8px auto 14px;max-width:850px}
+.hero p{max-width:720px;margin:auto;color:#e1efff;font-size:17px}
+.hero-label{display:inline-block;background:#45d6c522;border:1px solid #45d6c588;padding:6px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+main{max-width:1050px;margin:30px auto;padding:0 16px}
+.card{background:white;border-radius:18px;padding:23px;margin:20px 0;box-shadow:0 7px 24px #183c6010;border:1px solid #e3edf7}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:#145eaa;margin:15px 0 7px}
+p{margin:9px 0}
+.question{background:#e9f6ff;border-left:5px solid var(--blue);padding:17px;border-radius:12px;font-size:17px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f3f8ff;border-radius:13px;padding:15px;border-top:4px solid var(--blue)}
+.outcome:nth-child(2){border-color:var(--cyan)}
+.outcome:nth-child(3){border-color:var(--orange)}
+.level{font-size:12px;font-weight:bold;color:#1677d2;text-transform:uppercase}
+.outcome p{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.material{border:1px solid #dce8f4;border-radius:14px;padding:16px;background:#fbfdff}
+.material .emoji{font-size:36px}
+.material strong{display:block;color:var(--navy);font-size:18px}
+.diagram{background:linear-gradient(135deg,#f2f8ff,#e9f6ff);border-radius:15px;padding:16px;margin:15px 0;text-align:center}
+.good{background:#eaf8f2;border-left:5px solid var(--green);padding:15px;border-radius:10px;margin:15px 0}
+.note{background:#fff7e9;border-left:5px solid var(--orange);padding:15px;border-radius:10px;margin:15px 0}
+.simulator{background:#102b50;color:white;border-radius:16px;padding:20px;margin-top:15px}
+.simulator h3{color:#75e8db;margin-top:0}
+.simulator select{width:100%;max-width:380px;padding:12px;border-radius:9px;border:0;font-size:16px;margin:8px 0}
+.sim-result{background:#ffffff12;border:1px solid #ffffff35;border-radius:12px;padding:15px;margin-top:12px}
+.simulator button,.quiz button{border:0;background:var(--cyan);color:#102b50;padding:11px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:10px}
+.activity-step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.number{min-width:30px;height:30px;border-radius:50%;background:#1677d2;color:white;display:grid;place-items:center;font-weight:bold}
+.quiz-question{padding:15px;border:1px solid #dce8f4;border-radius:12px;margin:13px 0;background:#fbfdff}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.quiz input{margin-right:7px}
+#score{font-weight:bold;margin-top:14px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.summary div{background:#f1f7fd;border-radius:12px;padding:14px}
+footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:650px){.outcomes,.grid,.summary{grid-template-columns:1fr}.hero{padding:35px 5%}.card{padding:18px}header{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <a class="back" href="klasa-6.html">← Kthehu te temat</a>
+</header>
+
+<section class="hero">
+  <div class="hero-label">FIZIKË • KLASA 6 • TEMA 7</div>
+  <div class="symbol">🔌 ⚡ 🛡️</div>
+  <h1>Lëndët e përshtatshme për pajisje elektrike</h1>
+  <p>Pse telat janë prej metali, ndërsa mbështjellësit e tyre prej plastike? Zbulo si zgjidhen materialet për pajisjet elektrike!</p>
+</section>
+
+<main>
+
+<section class="card">
+  <h2>🤔 Situata e të nxënit</h2>
+  <div class="question">
+    Shiko një karikues telefoni ose një kabllo elektrike. Brenda saj gjendet një material metalik, ndërsa jashtë ka një mbështjellës plastik. Pse nuk janë të dyja pjesët prej të njëjtit material?
+  </div>
+  <p>Një pajisje elektrike ka nevojë për materiale që kryejnë detyra të ndryshme. Disa përcjellin rrymën, ndërsa të tjerat pengojnë kalimin e saj në vende ku nuk duhet.</p>
+</section>
+
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <div class="level">Niveli bazë</div>
+      <p>Dallon materialet përçuese nga materialet izoluese.</p>
+    </div>
+    <div class="outcome">
+      <div class="level">Niveli mesatar</div>
+      <p>Identifikon materialet e përshtatshme për pjesë të ndryshme të pajisjeve elektrike.</p>
+    </div>
+    <div class="outcome">
+      <div class="level">Niveli i avancuar</div>
+      <p>Shpjegon pse një pajisje elektrike ndërtohet duke kombinuar materiale me veti të ndryshme.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>📘 1. Pse na duhen materiale të ndryshme?</h2>
+  <p>Kur ndërtojmë një pajisje elektrike, duhet të zgjedhim materialin e duhur për secilën pjesë të saj.</p>
+
+  <div class="grid">
+    <div class="material">
+      <div class="emoji">🔩</div>
+      <strong>Materialet përçuese</strong>
+      <p>Lejojnë kalimin e rrymës elektrike. Shembuj: bakri, alumini dhe hekuri.</p>
+    </div>
+    <div class="material">
+      <div class="emoji">🛡️</div>
+      <strong>Materialet izoluese</strong>
+      <p>Pengojnë ose kufizojnë shumë kalimin e rrymës elektrike. Shembuj: plastika, goma dhe qelqi.</p>
+    </div>
+  </div>
+
+  <div class="good">
+    <b>Mbaj mend:</b> Materialet përçuese përdoren aty ku duhet të kalojë rryma. Materialet izoluese përdoren për të mbrojtur dhe ndarë pjesët përçuese.
+  </div>
+</section>
+
+<section class="card">
+  <h2>🔌 2. Si ndërtohet një kabllo elektrike?</h2>
+  <p>Një kabllo elektrike zakonisht ka një ose disa përçues metalikë brenda dhe një mbështjellës izolues jashtë.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 650 250" width="100%" role="img" aria-label="Prerje tërthore e një kablloje elektrike me përçues bakri dhe mbështjellës izolues">
+      <circle cx="185" cy="120" r="91" fill="#263c57"/>
+      <circle cx="185" cy="120" r="70" fill="#e6edf4"/>
+      <circle cx="185" cy="120" r="51" fill="#c87839"/>
+      <g fill="#f4c18d" stroke="#8b4c22" stroke-width="1.5">
+        <circle cx="185" cy="120" r="9"/>
+        <circle cx="185" cy="99" r="8"/>
+        <circle cx="203" cy="109" r="8"/>
+        <circle cx="203" cy="131" r="8"/>
+        <circle cx="185" cy="141" r="8"/>
+        <circle cx="167" cy="131" r="8"/>
+        <circle cx="167" cy="109" r="8"/>
+      </g>
+      <g stroke="#102b50" stroke-width="2" fill="none">
+        <path d="M265 55 L355 38 H420"/>
+        <path d="M255 120 H420"/>
+        <path d="M230 166 L355 202 H420"/>
+      </g>
+      <g font-size="16" fill="#102b50">
+        <text x="430" y="43" font-weight="bold">Mbështjellësi izolues</text>
+        <text x="430" y="125" font-weight="bold">Shtresa mbrojtëse</text>
+        <text x="430" y="208" font-weight="bold">Telat e bakrit</text>
+      </g>
+      <text x="185" y="235" text-anchor="middle" font-size="12" fill="#61748b">Pamje e thjeshtuar e prerjes së kabllos</text>
+    </svg>
+  </div>
+
+  <h3>Çfarë bën secila pjesë?</h3>
+  <ul>
+    <li><b>Bakri:</b> përcjell rrymën elektrike.</li>
+    <li><b>Plastika ose goma:</b> izolon përçuesit dhe ndihmon në mbrojtjen nga kontakti i drejtpërdrejtë.</li>
+  </ul>
+  <p>Kjo është arsyeja pse kabllot nuk prodhohen vetëm prej metali. Mbështjellësi izolues është pjesë e rëndësishme e sigurisë.</p>
+</section>
+
+<section class="card">
+  <h2>🏠 3. Materialet në pajisjet që përdorim çdo ditë</h2>
+  <div class="grid">
+    <div class="material">
+      <div class="emoji">🔌</div>
+      <strong>Priza elektrike</strong>
+      <p>Pjesët e jashtme zakonisht janë prej plastike izoluese. Kontaktet e brendshme janë prej metali përçues.</p>
+    </div>
+    <div class="material">
+      <div class="emoji">💡</div>
+      <strong>Llamba</strong>
+      <p>Kontaktet elektrike janë metalike, ndërsa pjesë të tjera mund të jenë prej qelqi, plastike ose qeramike.</p>
+    </div>
+    <div class="material">
+      <div class="emoji">🔋</div>
+      <strong>Bateria</strong>
+      <p>Ka kontakte metalike për lidhjen me qarkun dhe një trup mbrojtës.</p>
+    </div>
+    <div class="material">
+      <div class="emoji">🎧</div>
+      <strong>Kufjet</strong>
+      <p>Përçuesit metalikë përcjellin sinjalet elektrike, ndërsa pjesët plastike izolojnë dhe mbrojnë.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🧩 4. Si zgjedhim materialin e duhur?</h2>
+  <p>Nuk mjafton që një material të jetë përçues ose izolues. Duhet të marrim parasysh edhe vetitë e tjera të tij.</p>
+  <ul>
+    <li><b>Përçueshmëria:</b> a e përcjell mirë rrymën elektrike?</li>
+    <li><b>Izolimi:</b> a pengon kalimin e rrymës aty ku nuk duhet?</li>
+    <li><b>Qëndrueshmëria:</b> a i reziston përdorimit dhe dëmtimeve?</li>
+    <li><b>Fleksibiliteti:</b> a mund të përkulet pa u dëmtuar lehtë?</li>
+    <li><b>Rezistenca ndaj nxehtësisë:</b> a mund t'i përballojë temperaturat e punës?</li>
+  </ul>
+  <div class="note">
+    <b>Shembull:</b> Një kabllo ka nevojë për një përçues metalik fleksibël dhe për një mbështjellës izolues të qëndrueshëm. Zgjedhja e materialeve varet nga lloji i pajisjes dhe mënyra e përdorimit.
+  </div>
+</section>
+
+<section class="card">
+  <h2>🎮 5. Laboratori interaktiv: Zgjidh materialin!</h2>
+  <p>Zgjidh një pjesë të pajisjes dhe përcakto materialin më të përshtatshëm.</p>
+  <div class="simulator">
+    <h3>🔎 Çfarë pjese po ndërtojmë?</h3>
+    <label for="partChoice">Zgjidh pjesën:</label><br>
+    <select id="partChoice" onchange="showMaterial()">
+      <option value="wire">Përçuesi brenda kabllos</option>
+      <option value="cover">Mbështjellësi i kabllos</option>
+      <option value="contact">Kontakti i prizës</option>
+      <option value="handle">Doreza mbrojtëse e veglës</option>
+    </select>
+    <div class="sim-result">
+      <div id="partName" style="font-size:20px;font-weight:bold">Përçuesi brenda kabllos</div>
+      <p id="partAnswer">Bakri është një zgjedhje e përshtatshme sepse e përçon mirë rrymën elektrike.</p>
+      <div id="partReason">Funksioni: të përcjellë rrymën elektrike.</div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🧪 6. Veprimtari: Përçues apo izolues?</h2>
+  <p><b>Qëllimi:</b> Të dallojmë materialet që lejojnë kalimin e rrymës nga ato që e pengojnë atë.</p>
+  <h3>Materialet</h3>
+  <ul>
+    <li>Qark demonstrues me bateri me tension të ulët dhe llambë të vogël.</li>
+    <li>Mostra të vogla prej bakri, alumini, plastike, gome dhe druri të thatë.</li>
+    <li>Përçues lidhës dhe një vend ku mund të vendoset mostra.</li>
+  </ul>
+  <h3>Hapat</h3>
+  <div class="activity-step"><div class="number">1</div><div>Mësuesi përgatit një qark demonstrues me tension të ulët dhe një hapësirë për materialin që do të testohet.</div></div>
+  <div class="activity-step"><div class="number">2</div><div>Vendoset një mostër metalike në hapësirën e qarkut dhe vëzhgohet llamba.</div></div>
+  <div class="activity-step"><div class="number">3</div><div>Testohen materialet e tjera një nga një.</div></div>
+  <div class="activity-step"><div class="number">4</div><div>Rezultatet shënohen në tabelë dhe materialet ndahen në përçues dhe izolues.</div></div>
+
+  <div class="note">
+    <b>Siguria:</b> Veprimtaria kryhet vetëm nën mbikëqyrjen e mësuesit, me qark me tension të ulët. Mos përdorni kurrë prizën e rrjetit elektrik. Mos testoni lëngje, materiale të lagura ose objekte të panjohura.
+  </div>
+</section>
+
+<section class="card">
+  <h2>🧠 7. Mendo dhe arsyeto</h2>
+  <div class="question">
+    Imagjino sikur mbështjellësi i një kablloje elektrike të ishte prej bakri në vend të plastikës. Çfarë problemi mund të krijohej?
+  </div>
+  <p><b>Përgjigjja:</b> Bakri është përçues. Nëse do të përdorej si mbështjellës i jashtëm pa izolim, mund të krijonte rrezik kontakti me pjesët që përcjellin rrymën. Prandaj përdoret një material izolues i përshtatshëm.</p>
+</section>
+
+<section class="card quiz">
+  <h2>📝 8. Testo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+
+  <div class="quiz-question" data-answer="b">
+    <b>1. Cili material përdoret shpesh për përcjellësit brenda kabllove?</b>
+    <label><input type="radio" name="q1" value="a"> Goma</label>
+    <label><input type="radio" name="q1" value="b"> Bakri</label>
+    <label><input type="radio" name="q1" value="c"> Plastika</label>
+  </div>
+
+  <div class="quiz-question" data-answer="a">
+    <b>2. Pse kabllot kanë mbështjellës plastik?</b>
+    <label><input type="radio" name="q2" value="a"> Për të izoluar dhe mbrojtur përçuesit.</label>
+    <label><input type="radio" name="q2" value="b"> Për të rritur kalimin e rrymës në pjesën e jashtme.</label>
+    <label><input type="radio" name="q2" value="c"> Për t'i bërë kabllot metalike.</label>
+  </div>
+
+  <div class="quiz-question" data-answer="c">
+    <b>3. Cili nga materialet është izolues?</b>
+    <label><input type="radio" name="q3" value="a"> Bakri</label>
+    <label><input type="radio" name="q3" value="b"> Alumini</label>
+    <label><input type="radio" name="q3" value="c"> Goma</label>
+  </div>
+
+  <div class="quiz-question" data-answer="b">
+    <b>4. Çfarë materiali është i përshtatshëm për kontaktet elektrike?</b>
+    <label><input type="radio" name="q4" value="a"> Qelqi</label>
+    <label><input type="radio" name="q4" value="b"> Metal përçues</label>
+    <label><input type="radio" name="q4" value="c"> Plastika</label>
+  </div>
+
+  <div class="quiz-question" data-answer="a">
+    <b>5. Pse përdoren materiale të ndryshme në një pajisje elektrike?</b>
+    <label><input type="radio" name="q5" value="a"> Sepse pjesët kanë funksione të ndryshme.</label>
+    <label><input type="radio" name="q5" value="b"> Sepse të gjitha materialet kanë të njëjtat veti.</label>
+    <label><input type="radio" name="q5" value="c"> Sepse pajisjet nuk kanë nevojë për izolim.</label>
+  </div>
+
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="score" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2>⭐ 9. Përmbledhje</h2>
+  <div class="summary">
+    <div><b>Materialet përçuese</b><br>Lejojnë kalimin e rrymës elektrike.</div>
+    <div><b>Materialet izoluese</b><br>Pengojnë ose kufizojnë shumë kalimin e rrymës.</div>
+    <div><b>Bakri dhe alumini</b><br>Përdoren si përçues në shumë pajisje dhe kabllo.</div>
+    <div><b>Plastika dhe goma</b><br>Përdoren si izolues dhe për mbrojtje.</div>
+  </div>
+  <div class="good">
+    <b>Ideja kryesore:</b> Një pajisje elektrike funksionon dhe përdoret në mënyrë më të sigurt kur çdo pjesë ndërtohet me materialin e përshtatshëm për funksionin e saj.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+const parts={
+  wire:{
+    name:"Përçuesi brenda kabllos",
+    answer:"Bakri është një zgjedhje e përshtatshme sepse e përçon mirë rrymën elektrike.",
+    reason:"Funksioni: të përcjellë rrymën elektrike."
+  },
+  cover:{
+    name:"Mbështjellësi i kabllos",
+    answer:"Plastika e përshtatshme për izolim përdoret për të mbuluar dhe mbrojtur përçuesin.",
+    reason:"Funksioni: të izolojë dhe të ndihmojë në parandalimin e kontaktit të drejtpërdrejtë."
+  },
+  contact:{
+    name:"Kontakti i prizës",
+    answer:"Përdoret metal përçues, sepse duhet të mundësojë lidhjen elektrike.",
+    reason:"Funksioni: të përcjellë rrymën në pikën e kontaktit."
+  },
+  handle:{
+    name:"Doreza mbrojtëse e veglës",
+    answer:"Përdoren materiale izoluese të përshtatshme, si disa lloje plastike ose gome.",
+    reason:"Funksioni: të ndihmojë në mbrojtjen e përdoruesit nga kontakti me pjesët përçuese."
+  }
+};
+
+function showMaterial(){
+  const part=parts[document.getElementById("partChoice").value];
+  document.getElementById("partName").textContent=part.name;
+  document.getElementById("partAnswer").textContent=part.answer;
+  document.getElementById("partReason").textContent=part.reason;
+}
+
+function checkQuiz(){
+  const questions=document.querySelectorAll(".quiz-question");
+  let correct=0;
+  let unanswered=0;
+
+  questions.forEach((question,index)=>{
+    const selected=document.querySelector('input[name="q'+(index+1)+'"]:checked');
+    if(!selected){
+      unanswered++;
+      return;
+    }
+    if(selected.value===question.dataset.answer) correct++;
+  });
+
+  const score=document.getElementById("score");
+  if(unanswered>0){
+    score.textContent="Ke ende "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha!";
+    score.style.color="#df5656";
+    return;
+  }
+
+  let message="";
+  if(correct===5) message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  else if(correct>=3) message="Punë e mirë! Rishiko pyetjet ku gabove.";
+  else message="Rilexo mësimin dhe provo përsëri.";
+
+  score.textContent="Rezultati: "+correct+" / 5. "+message;
+  score.style.color=correct>=3?"#15966b":"#df5656";
+}
+</script>
+
+</body>
+</html>
