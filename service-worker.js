@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "edu-science-v2";
+const CACHE_NAME = "edu-science-v3";
 const BASE_URL = self.registration.scope;
 
 // Faqet HTML që do të ruhen paraprakisht
