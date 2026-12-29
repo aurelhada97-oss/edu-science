@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veprimtari praktike: Shtypja e gazit dhe vëllimi | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari praktike për studimin e lidhjes ndërmjet shtypjes dhe vëllimit të gazit në temperaturë konstante.">
+<style>
+:root{
+  --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+  --light:#eef6ff;--ink:#18324f;--muted:#60758d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900}.brand span{color:var(--cyan)}
+.brand small{display:block;font-size:11px;font-weight:400;letter-spacing:1px;border-left:3px solid var(--cyan);padding-left:8px;margin-top:3px}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
+.hero{padding:48px 7%;background:linear-gradient(125deg,#102b50,#1264ad);color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(29px,4.5vw,44px);line-height:1.2;margin:10px 0}
+.hero p{color:#e4f3ff;font-size:17px}
+.tag{display:inline-block;padding:6px 13px;border-radius:25px;background:#ffffff18;border:1px solid var(--cyan);color:#bafff5;font-weight:bold;font-size:12px}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.card{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 10px 28px #102b5012}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#1264ad}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{background:var(--light);padding:15px;border-radius:12px;border-top:4px solid var(--blue)}
+.outcome b{display:block;color:var(--navy)}
+.callout{background:#e8f8f6;border-left:5px solid var(--cyan);padding:14px 17px;border-radius:10px;margin:15px 0}
+.warning{background:#fff6e7;border-left:5px solid #e6a23c;padding:14px 17px;border-radius:10px;margin:15px 0}
+.formula{background:var(--navy);color:white;text-align:center;padding:17px;border-radius:12px;font-size:24px;font-weight:bold;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid #cbd9e8;padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+input[type=number]{width:100%;max-width:110px;padding:8px;border:1px solid #b9cce0;border-radius:7px;font-size:15px}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{background:#105da7}
+.result{background:#eaf5ff;padding:13px;border-radius:10px;margin-top:12px;font-weight:bold}
+.diagram{background:#f0f6fd;padding:15px;border-radius:14px;text-align:center}
+.quiz-q{padding:14px;border:1px solid #dce8f4;border-radius:11px;margin:12px 0}
+.quiz-q label{display:block;font-weight:normal;margin:6px 0}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:11px 17px;border-radius:10px;font-weight:bold}
+footer{background:var(--navy);color:#dcecff;text-align:center;padding:24px;margin-top:40px;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:35px 6%}.grid{grid-template-columns:1fr}.card{padding:18px}nav a{margin-left:5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">EDU <span>SCIENCE</span><small>Shkenca përmes dijes dhe teknologjisë</small></div>
+  <nav><a href="index.html">⌂ Kryefaqja</a><a href="fizike.html">Fizikë</a><a href="klasa-9.html">Klasa 9</a></nav>
+</header>
+<section class="hero">
+  <div>
+    <span class="tag">FIZIKË • KLASA 9 • VEPRIMTARI PRAKTIKE</span>
+    <h1>Si ndryshon shtypja kur ndryshon vëllimi i gazit?</h1>
+    <p>Do të studiojmë lidhjen ndërmjet shtypjes dhe vëllimit të një sasie gazi, kur temperatura mbahet konstante, dhe do t'i paraqesim rezultatet në grafik.</p>
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 400 230" width="100%" role="img" aria-label="Piston që ngjesh gazin në një cilindër">
+      <rect x="95" y="48" width="210" height="150" rx="9" fill="#dff3ff" stroke="#1677d2" stroke-width="5"/>
+      <rect id="gas" x="100" y="100" width="200" height="93" fill="#45d6c5" fill-opacity=".25"/>
+      <rect id="piston" x="95" y="92" width="210" height="12" rx="3" fill="#18324f"/>
+      <g fill="#1677d2">
+        <circle cx="130" cy="135" r="6"/><circle cx="180" cy="160" r="6"/>
+        <circle cx="240" cy="130" r="6"/><circle cx="270" cy="175" r="6"/>
+      </g>
+      <path d="M200 15v55m-10 -12 10 12 10 -12" stroke="#e49b25" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="200" y="222" text-anchor="middle" fill="#18324f" font-size="13" font-weight="bold">Ngjeshja e gazit</text>
+    </svg>
+  </div>
+</section>
+<main>
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<div class="grid">
+  <div class="outcome"><b>Niveli bazë</b>Identifikon madhësitë që studiohen: shtypjen dhe vëllimin e gazit.</div>
+  <div class="outcome"><b>Niveli mesatar</b>Plotëson tabelën e të dhënave dhe përshkruan lidhjen ndërmjet shtypjes dhe vëllimit.</div>
+  <div class="outcome"><b>Niveli i avancuar</b>Paraqet të dhënat grafikisht dhe interpreton përfundimin e veprimtarisë.</div>
+</div>
+</section>
+<section class="card">
+<h2>1. Problemi që do të studiojmë</h2>
+<p>Kur ngjeshim një sasi gazi në një hapësirë më të vogël, a rritet apo zvogëlohet shtypja e tij?</p>
+<div class="callout"><b>Pyetja kërkimore:</b> Si varet shtypja e një sasie të caktuar gazi nga vëllimi i tij, kur temperatura mbahet konstante?</div>
+<h3>Hipoteza</h3>
+<p>Parashiko: nëse vëllimi i gazit zvogëlohet, çfarë do të ndodhë me shtypjen? Shkruaj përgjigjen tënde para se të shohësh rezultatet.</p>
+<h3>Ndryshoret</h3>
+<ul>
+<li><b>Ndryshorja e pavarur:</b> vëllimi i gazit.</li>
+<li><b>Ndryshorja e varur:</b> shtypja e gazit.</li>
+<li><b>Ndryshoret që mbahen konstante:</b> temperatura dhe sasia e gazit.</li>
+</ul>
+</section>
+<section class="card">
+<h2>2. Materialet dhe metoda</h2>
+<p>Në një laborator, kjo lidhje mund të studiohet me një pajisje të posaçme me piston dhe sensor shtypjeje, e cila lejon ndryshimin e vëllimit pa humbur gazin dhe pa ndryshuar ndjeshëm temperaturën.</p>
+<p>Për këtë mësim do të përdorim një simulim dhe një grup të dhënash model, që të kuptojmë marrëdhënien fizike pa ndërtuar pajisje nën presion.</p>
+<div class="warning"><b>Siguria:</b> Mos e kryej këtë eksperiment me shiringa të bllokuara, enë qelqi të mbyllura ose pajisje të improvizuara nën presion. Puna reale me gaz nën presion kryhet vetëm me pajisje laboratorike të përshtatshme dhe nën mbikëqyrjen e mësuesit.</div>
+</section>
+<section class="card">
+<h2>3. Të dhënat e veprimtarisë</h2>
+<p>Tabela më poshtë paraqet të dhëna model për të njëjtën sasi gazi, në temperaturë konstante. Vlerat janë zgjedhur për të treguar qartë lidhjen ndërmjet madhësive.</p>
+<table>
+<thead><tr><th>Vëllimi (cm³)</th><th>Shtypja (kPa)</th><th>p × V (kPa·cm³)</th></tr></thead>
+<tbody>
+<tr><td>100</td><td>100</td><td>10000</td></tr>
+<tr><td>125</td><td>80</td><td>10000</td></tr>
+<tr><td>200</td><td>50</td><td>10000</td></tr>
+<tr><td>250</td><td>40</td><td>10000</td></tr>
+<tr><td>400</td><td>25</td><td>10000</td></tr>
+</tbody>
+</table>
+<div class="callout">Vëre se prodhimi p × V mbetet i njëjtë në këtë grup të dhënash. Kjo është karakteristikë e lidhjes së studiuar, kur sasia e gazit dhe temperatura janë konstante.</div>
+</section>
+<section class="card">
+<h2>4. Simulimi interaktiv</h2>
+<p>Ndrysho vëllimin dhe shiko si ndryshon shtypja në model. Sasia e gazit dhe temperatura mbahen konstante.</p>
+<label for="vol">Vëllimi: <b id="volLabel">200 cm³</b></label>
+<input id="vol" type="range" min="100" max="400" step="25" value="200" style="width:100%">
+<div class="result" id="presLabel">Shtypja: 50 kPa</div>
+<div class="result" id="productLabel">p × V = 10000 kPa·cm³</div>
+<div class="diagram" style="margin-top:15px">
+<svg viewBox="0 0 340 190" width="100%" role="img" aria-label="Ndryshimi i vëllimit të gazit në cilindër">
+<rect x="70" y="30" width="200" height="130" rx="8" fill="#e6f3ff" stroke="#1677d2" stroke-width="4"/>
+<rect id="simGas" x="75" y="75" width="190" height="80" fill="#45d6c5" fill-opacity=".25"/>
+<rect id="simPiston" x="70" y="68" width="200" height="10" fill="#18324f"/>
+<g fill="#1677d2"><circle cx="110" cy="100" r="5"/><circle cx="155" cy="125" r="5"/><circle cx="205" cy="95" r="5"/><circle cx="235" cy="135" r="5"/></g>
+<text x="170" y="181" text-anchor="middle" fill="#18324f" font-size="12">Model ilustrues</text>
+</svg>
+</div>
+</section>
+<section class="card">
+<h2>5. Paraqitja grafike</h2>
+<p>Grafiku tregon shtypjen p në varësi të vëllimit V. Vëre se kur vëllimi rritet, shtypja zvogëlohet. Kurba nuk është vijë e drejtë.</p>
+<div class="diagram">
+<svg viewBox="0 0 540 350" width="100%" role="img" aria-label="Grafik i shtypjes në varësi të vëllimit, kurba zvogëlohet">
+<line x1="65" y1="285" x2="500" y2="285" stroke="#18324f" stroke-width="2"/>
+<line x1="65" y1="285" x2="65" y2="35" stroke="#18324f" stroke-width="2"/>
+<g stroke="#d4e1ee" stroke-width="1">
+<line x1="65" y1="235" x2="490" y2="235"/><line x1="65" y1="185" x2="490" y2="185"/>
+<line x1="65" y1="135" x2="490" y2="135"/><line x1="65" y1="85" x2="490" y2="85"/>
+</g>
+<g fill="#18324f" font-size="12">
+<text x="50" y="289" text-anchor="end">0</text>
+<text x="50" y="239" text-anchor="end">25</text>
+<text x="50" y="189" text-anchor="end">50</text>
+<text x="50" y="139" text-anchor="end">75</text>
+<text x="50" y="89" text-anchor="end">100</text>
+<text x="65" y="305" text-anchor="middle">100</text>
+<text x="165" y="305" text-anchor="middle">200</text>
+<text x="265" y="305" text-anchor="middle">300</text>
+<text x="365" y="305" text-anchor="middle">400</text>
+<text x="275" y="335" text-anchor="middle" font-weight="bold">Vëllimi (cm³)</text>
+<text x="15" y="160" transform="rotate(-90 15 160)" text-anchor="middle" font-weight="bold">Shtypja (kPa)</text>
+</g>
+<path d="M65 85 C100 145 130 175 165 185 S280 220 365 235" fill="none" stroke="#1677d2" stroke-width="4"/>
+<g fill="#e49b25" stroke="white" stroke-width="2">
+<circle cx="65" cy="85" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="165" cy="185" r="6"/><circle cx="215" cy="205" r="6"/><circle cx="365" cy="235" r="6"/>
+</g>
+</svg>
+</div>
+<p><b>Vërejtje:</b> Grafiku është paraqitje skematike e të dhënave të tabelës, jo grafik i ndërtuar me shkallë të sakta për çdo pikë. Për ndërtim të saktë, përdor çiftet (V, p) të tabelës.</p>
+</section>
+<section class="card">
+<h2>6. Ligji i Bojlit-Mariotit</h2>
+<p>Për një sasi të caktuar gazi, kur temperatura mbahet konstante, shtypja është në përpjesëtim të zhdrejtë me vëllimin.</p>
+<div class="formula">p × V = konstante</div>
+<p>Kjo do të thotë se nëse vëllimi përgjysmohet, shtypja dyfishohet, në kushtet e përshkruara.</p>
+<div class="example">
+<b>Shembull:</b> Një gaz ka shtypjen 40 kPa në vëllimin 250 cm³. Nëse vëllimi zvogëlohet në 100 cm³, sa bëhet shtypja?
+<p>p₁V₁ = p₂V₂</p>
+<p>40 × 250 = p₂ × 100</p>
+<p>p₂ = 10000 / 100 = <b>100 kPa</b></p>
+</div>
+</section>
+<section class="card">
+<h2>7. Ushtrime</h2>
+<div class="example">
+<b>1.</b> Çfarë ndodh me shtypjen nëse vëllimi i gazit zvogëlohet në gjysmën e vlerës fillestare, ndërsa temperatura mbetet konstante?
+</div>
+<div class="example">
+<b>2.</b> Një gaz ka shtypjen 60 kPa në vëllimin 200 cm³. Gjej shtypjen kur vëllimi bëhet 300 cm³.
+</div>
+<div class="example">
+<b>3.</b> Një gaz ka shtypjen 80 kPa në vëllimin 150 cm³. Gjej shtypjen kur vëllimi zvogëlohet në 100 cm³.
+</div>
+<div class="example">
+<b>4.</b> Pse duhet të mbahet temperatura konstante gjatë këtij studimi?
+</div>
+<details>
+<summary style="cursor:pointer;color:#1677d2;font-weight:bold">Shfaq përgjigjet</summary>
+<ol>
+<li>Shtypja dyfishohet.</li>
+<li>p₂ = (60 × 200) / 300 = 40 kPa.</li>
+<li>p₂ = (80 × 150) / 100 = 120 kPa.</li>
+<li>Sepse ndryshimi i temperaturës ndikon gjithashtu në shtypje dhe do të ndikonte në rezultatet e studimit.</li>
+</ol>
+</details>
+</section>
+<section class="card">
+<h2>8. Testo njohuritë</h2>
+<form id="quiz">
+<div class="quiz-q"><b>1. Çfarë mbahet konstante në këtë veprimtari?</b>
+<label><input type="radio" name="q1" value="a"> Temperatura dhe sasia e gazit</label>
+<label><input type="radio" name="q1" value="b"> Vetëm vëllimi</label>
+<label><input type="radio" name="q1" value="c"> Shtypja dhe vëllimi</label></div>
+<div class="quiz-q"><b>2. Kur vëllimi zvogëlohet, shtypja:</b>
+<label><input type="radio" name="q2" value="a"> Zvogëlohet</label>
+<label><input type="radio" name="q2" value="b"> Rritet</label>
+<label><input type="radio" name="q2" value="c"> Bëhet zero</label></div>
+<div class="quiz-q"><b>3. Cila shprehje paraqet ligjin e Bojlit-Mariotit?</b>
+<label><input type="radio" name="q3" value="a"> p + V = konstante</label>
+<label><input type="radio" name="q3" value="b"> p / V = konstante</label>
+<label><input type="radio" name="q3" value="c"> p × V = konstante</label></div>
+<div class="quiz-q"><b>4. Çfarë forme ka grafiku p në varësi të V?</b>
+<label><input type="radio" name="q4" value="a"> Vijë e drejtë rritëse</label>
+<label><input type="radio" name="q4" value="b"> Kurbe zbritëse</label>
+<label><input type="radio" name="q4" value="c"> Vijë horizontale</label></div>
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+</form>
+<div class="result" id="quizResult" aria-live="polite">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+<h2>📌 Përfundimi i veprimtarisë</h2>
+<p>Nga të dhënat dhe simulimi kuptuam se për një sasi të caktuar gazi, në temperaturë konstante, shtypja rritet kur vëllimi zvogëlohet dhe zvogëlohet kur vëllimi rritet.</p>
+<div class="callout"><b>Përfundimi kryesor:</b> Shtypja dhe vëllimi i një sasie të caktuar gazi janë në përpjesëtim të zhdrejtë, kur temperatura mbahet konstante.</div>
+<a class="back" href="klasa-9.html">← Kthehu te temat e klasës 9</a>
+</section>
+</main>
+<footer>EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>Krijuar dhe zhvilluar nga Aurel Hada.</footer>
+<script>
+const vol=document.getElementById("vol");
+function updateModel(){
+  const v=Number(vol.value);
+  const p=10000/v;
+  document.getElementById("volLabel").textContent=v+" cm³";
+  document.getElementById("presLabel").textContent="Shtypja: "+p.toFixed(1)+" kPa";
+  document.getElementById("productLabel").textContent="p × V = "+(p*v).toFixed(0)+" kPa·cm³";
+  const top=45+(v-100)*0.27;
+  document.getElementById("simPiston").setAttribute("y",top);
+  document.getElementById("simGas").setAttribute("y",top+10);
+  document.getElementById("simGas").setAttribute("height",150-top);
+}
+vol.addEventListener("input",updateModel);
+updateModel();
+function checkQuiz(){
+ const correct={q1:"a",q2:"b",q3:"c",q4:"b"};
+ let score=0;
+ for(const q in correct){
+   const answer=document.querySelector('input[name="'+q+'"]:checked');
+   if(answer && answer.value===correct[q])score++;
+ }
+ let msg="Rezultati: "+score+" / 4. ";
+ msg+=score===4?"Shkëlqyeshëm!":score>=2?"Mirë! Rishiko pyetjet ku gabove.":"Rilexo mësimin dhe provo përsëri.";
+ document.getElementById("quizResult").textContent=msg;
+}
+</script>
+</body>
+</html>
