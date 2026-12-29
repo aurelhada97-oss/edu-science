@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ushtrime – Shtypja në lëngje dhe makineritë hidraulike | EDU SCIENCE</title>
+<meta name="description" content="Ushtrime të zgjidhura dhe të pazgjidhura për shtypjen në lëngje, parimin e Paskalit dhe makineritë hidraulike.">
+
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#eef6ff;--text:#26394e;--muted:#63778d;
+ --green:#15966b;--orange:#e9a13a;--red:#d94d55;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7fc;color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c8d9eb;border-left:3px solid var(--cyan);padding-left:10px}
+nav a{color:white;text-decoration:none;margin-left:14px;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(130deg,#102b50,#145a9c 65%,#1677d2);color:white;padding:48px 7%;position:relative;overflow:hidden}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:#ffffff1b;color:#baf8ef;padding:6px 13px;border-radius:30px;font-size:13px}
+.hero h1{font-size:clamp(29px,5vw,44px);line-height:1.2;margin:17px 0 10px}
+.hero p{max-width:760px;color:#e1efff;font-size:16px}
+.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.hero-tags span{background:#ffffff17;border:1px solid #ffffff35;padding:8px 12px;border-radius:10px;font-size:13px}
+.container{max-width:1050px;margin:30px auto;padding:0 17px}
+.card{background:white;border:1px solid #e3ebf4;border-radius:17px;padding:24px;margin-bottom:21px;box-shadow:0 7px 25px #15385b0b}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#155b9a;margin:19px 0 8px}
+p{margin:8px 0}
+.lead{font-size:17px;color:#405a74}
+.question{background:#eaf5ff;border-left:5px solid var(--blue);padding:16px 19px;border-radius:11px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f1f7fd;border-radius:12px;padding:15px;border-top:4px solid var(--blue)}
+.outcome:nth-child(2){border-color:var(--cyan)}
+.outcome:nth-child(3){border-color:var(--orange)}
+.level{font-size:12px;font-weight:bold;color:#1677d2;text-transform:uppercase}
+.outcome p{font-size:14px;margin-bottom:0}
+.formula{background:#102b50;color:white;text-align:center;padding:16px;border-radius:12px;font-size:clamp(20px,4vw,27px);font-weight:bold;margin:13px 0}
+.formula small{display:block;color:#c8d9eb;font-size:13px;font-weight:normal}
+.note{background:#fff8e9;border-left:4px solid var(--orange);padding:13px 16px;border-radius:9px;margin:14px 0}
+.good{background:#eaf8f2;border-left:4px solid var(--green);padding:13px 16px;border-radius:9px;margin:14px 0}
+.example{background:#f5f9fd;border:1px solid #e3edf7;padding:16px;border-radius:12px;margin:13px 0}
+.example strong{color:#145b9b}
+.steps{padding-left:22px}
+.steps li{margin:6px 0}
+.exercise{border:1px solid #e2eaf3;border-radius:12px;padding:15px;margin:12px 0;background:#fff}
+.exercise p{margin:5px 0}
+.exercise .tag{font-size:11px;text-transform:uppercase;font-weight:bold;color:#1677d2}
+.exercise input{width:100%;max-width:260px;padding:9px;border:1px solid #cbd9e7;border-radius:8px;margin-top:8px;font-size:15px}
+.answer{display:none;background:#eaf8f2;border-left:4px solid var(--green);padding:12px 14px;border-radius:9px;margin-top:10px}
+button{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{background:#0e5da8}
+.secondary{background:#e5eff9;color:var(--navy)}
+.secondary:hover{background:#d4e5f5}
+.calculator{background:linear-gradient(140deg,#edf6ff,#e8f8f7);border:1px solid #dceaf4;border-radius:14px;padding:18px}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.calc-grid label{font-size:13px;font-weight:bold;color:var(--navy);display:block;margin-bottom:5px}
+.calc-grid input{width:100%;padding:10px;border:1px solid #cbd9e7;border-radius:8px;font-size:16px;background:white}
+.calc-result{background:var(--navy);color:white;padding:16px;border-radius:10px;margin-top:14px;text-align:center}
+.calc-result strong{font-size:25px;color:var(--cyan)}
+.quiz{border:1px solid #e1eaf3;border-radius:12px;padding:15px;margin:12px 0}
+.quiz label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:14px}
+.summary{background:#f0f7ff;border-radius:12px;padding:17px}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:bold}
+.back:hover{background:var(--blue)}
+footer{background:var(--navy);color:#dceafa;text-align:center;padding:24px 15px;margin-top:35px;font-size:13px}
+@media(max-width:700px){
+ header{align-items:flex-start}nav{width:100%}nav a{margin:0 12px 0 0}
+ .outcomes,.calc-grid{grid-template-columns:1fr}
+ .card{padding:18px}.hero{padding:38px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="klasa-9.html">Klasa 9</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <span class="eyebrow">FIZIKË • KLASA 9 • TEMA 12</span>
+  <h1>Ushtrime: Shtypja në lëngje dhe makineritë hidraulike</h1>
+  <p>Rikujto konceptet, analizo shembujt dhe zgjidh probleme që lidhen me shtypjen në lëngje, parimin e Paskalit dhe përdorimin e sistemeve hidraulike.</p>
+  <div class="hero-tags">
+   <span>💧 Shtypja hidrostatike</span>
+   <span>⚙️ Parimi i Paskalit</span>
+   <span>📐 Zbatimi i formulave</span>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>1. Situata e të nxënit</h2>
+ <div class="question">
+  Një inxhinier po kontrollon një ngritës hidraulik në një servis makinash. Ai duhet të llogarisë presionin në lëng dhe forcën që mund të ushtrojë pistoni i madh.
+  <p><strong>Si mund ta ndihmojnë formulat e fizikës të parashikojë funksionimin e pajisjes?</strong></p>
+ </div>
+ <p class="lead">Në këtë orë do të përdorim njohuritë e tri temave të mëparshme për të zgjidhur situata praktike dhe probleme numerike.</p>
+</section>
+
+<section class="card">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="outcome">
+   <div class="level">Niveli bazë</div>
+   <p>Rikujton madhësitë fizike dhe formulat kryesore të shtypjes në lëngje.</p>
+  </div>
+  <div class="outcome">
+   <div class="level">Niveli mesatar</div>
+   <p>Zgjidh ushtrime numerike duke përdorur formulat e shtypjes hidrostatike dhe parimin e Paskalit.</p>
+  </div>
+  <div class="outcome">
+   <div class="level">Niveli i avancuar</div>
+   <p>Analizon probleme me disa hapa dhe interpreton lidhjen ndërmjet forcës, sipërfaqes dhe zhvendosjes.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Rikujtim i shkurtër i teorisë</h2>
+
+ <h3>A. Shtypja në lëngje</h3>
+ <p>Shtypja hidrostatike në një lëng në qetësi varet nga dendësia e lëngut, thellësia dhe nxitimi i rëndesës.</p>
+ <div class="formula">p = ρ × g × h</div>
+ <ul>
+  <li><strong>p</strong> – shtypja hidrostatike (Pa).</li>
+  <li><strong>ρ</strong> – dendësia e lëngut (kg/m³).</li>
+  <li><strong>g</strong> – nxitimi i rëndesës (m/s²), shpesh merret 10 m/s² në ushtrimet shkollore.</li>
+  <li><strong>h</strong> – thellësia (m).</li>
+ </ul>
+
+ <h3>B. Parimi i Paskalit</h3>
+ <p>Presioni i ushtruar mbi një lëng të mbyllur transmetohet i pandryshuar në të gjitha drejtimet.</p>
+ <div class="formula">p₁ = p₂</div>
+ <div class="formula">F₁ / S₁ = F₂ / S₂</div>
+
+ <h3>C. Forca në pistonin e madh</h3>
+ <div class="formula">F₂ = F₁ × S₂ / S₁</div>
+
+ <h3>D. Puna në sistemin ideal</h3>
+ <div class="formula">F₁ × s₁ = F₂ × s₂</div>
+
+ <div class="note">
+  <strong>Kujdes me njësitë:</strong> Për shtypjen hidrostatike përdor dendësinë në kg/m³ dhe thellësinë në metra. Për formulën e makinerisë hidraulike, sipërfaqet mund të jenë në cm² ose m², por duhet të përdorësh të njëjtën njësi për të dy pistonat.
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Shembuj të zgjidhur</h2>
+
+ <div class="example">
+  <strong>Shembulli 1 – Shtypja në një thellësi</strong>
+  <p>Një zhytës ndodhet në thellësinë 3 m në ujë. Dendësia e ujit është 1000 kg/m³. Gjej shtypjen hidrostatike. Merr g = 10 m/s².</p>
+  <p><strong>Të dhënat:</strong> ρ = 1000 kg/m³; h = 3 m; g = 10 m/s².</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>p = ρ × g × h</p>
+  <p>p = 1000 × 10 × 3</p>
+  <p><strong>p = 30 000 Pa = 30 kPa</strong></p>
+ </div>
+
+ <div class="example">
+  <strong>Shembulli 2 – Gjetja e thellësisë</strong>
+  <p>Në një lëng me dendësi 800 kg/m³, shtypja hidrostatike është 16 000 Pa. Gjej thellësinë. Merr g = 10 m/s².</p>
+  <p>p = ρgh, prandaj h = p/(ρg).</p>
+  <p>h = 16 000/(800 × 10)</p>
+  <p><strong>h = 2 m</strong></p>
+ </div>
+
+ <div class="example">
+  <strong>Shembulli 3 – Makineria hidraulike</strong>
+  <p>Në pistonin e vogël ushtrohet forcë 60 N. Sipërfaqja e tij është 3 cm², ndërsa sipërfaqja e pistonit të madh është 18 cm². Gjej forcën në pistonin e madh.</p>
+  <p>F₂ = F₁ × S₂/S₁</p>
+  <p>F₂ = 60 × 18/3</p>
+  <p><strong>F₂ = 360 N</strong></p>
+ </div>
+
+ <div class="example">
+  <strong>Shembulli 4 – Gjetja e forcës së vogël</strong>
+  <p>Pistoni i madh ushtron forcë 900 N. Sipërfaqet e pistonave janë 30 cm² dhe 5 cm². Gjej forcën që duhet ushtruar në pistonin e vogël.</p>
+  <p>F₁/S₁ = F₂/S₂</p>
+  <p>F₁ = F₂ × S₁/S₂</p>
+  <p>F₁ = 900 × 5/30</p>
+  <p><strong>F₁ = 150 N</strong></p>
+ </div>
+
+ <div class="example">
+  <strong>Shembulli 5 – Zhvendosja e pistonave</strong>
+  <p>Pistoni i vogël zhvendoset 30 cm. Sipërfaqja e pistonit të madh është 6 herë më e madhe se ajo e pistonit të vogël. Sa zhvendoset pistoni i madh në modelin ideal?</p>
+  <p>S₁s₁ = S₂s₂</p>
+  <p>s₂ = s₁ × S₁/S₂ = 30/6</p>
+  <p><strong>s₂ = 5 cm</strong></p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Ushtrime – Niveli bazë</h2>
+ <p>Zgjidhi duke përdorur formulat dhe duke shënuar njësitë e matjes.</p>
+
+ <div class="exercise">
+  <span class="tag">Ushtrimi 1</span>
+  <p>Gjej shtypjen hidrostatike në thellësinë 2 m në ujë. Merr ρ = 1000 kg/m³ dhe g = 10 m/s².</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 2</span>
+  <p>Një lëng ka dendësi 900 kg/m³. Gjej shtypjen hidrostatike në thellësinë 4 m. Merr g = 10 m/s².</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 3</span>
+  <p>Në çfarë thellësie në ujë shtypja hidrostatike është 50 000 Pa? Merr g = 10 m/s².</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 4</span>
+  <p>Një forcë prej 40 N vepron mbi një piston me sipërfaqe 4 cm². Gjej presionin e krijuar në lëng, në Pa.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 5</span>
+  <p>Në pistonin e vogël ushtrohet forcë 25 N. Sipërfaqja e tij është 2 cm², ndërsa e pistonit të madh 10 cm². Gjej forcën në pistonin e madh.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 6</span>
+  <p>Një piston i madh ka sipërfaqe 40 cm², ndërsa i vogli 8 cm². Sa herë është më e madhe sipërfaqja e pistonit të madh?</p>
+ </div>
+
+ <button onclick="toggle('basicAnswers')">Shfaq përgjigjet</button>
+ <div class="answer" id="basicAnswers">
+  <ol>
+   <li>p = 1000 × 10 × 2 = <strong>20 000 Pa</strong>.</li>
+   <li>p = 900 × 10 × 4 = <strong>36 000 Pa</strong>.</li>
+   <li>h = 50 000/(1000 × 10) = <strong>5 m</strong>.</li>
+   <li>S = 4 cm² = 0,0004 m²; p = 40/0,0004 = <strong>100 000 Pa</strong>.</li>
+   <li>F₂ = 25 × 10/2 = <strong>125 N</strong>.</li>
+   <li>40/8 = <strong>5 herë</strong>.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Ushtrime – Niveli mesatar</h2>
+
+ <div class="exercise">
+  <span class="tag">Ushtrimi 7</span>
+  <p>Një lëng ka dendësi 1200 kg/m³. Sa është shtypja hidrostatike në thellësinë 2,5 m? Merr g = 10 m/s².</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 8</span>
+  <p>Në një pikë të lëngut shtypja hidrostatike është 24 000 Pa. Dendësia e lëngut është 800 kg/m³. Gjej thellësinë.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 9</span>
+  <p>Në pistonin e vogël të një makinerie hidraulike ushtrohet forcë 80 N. Sipërfaqet e pistonave janë 4 cm² dhe 28 cm². Gjej forcën në pistonin e madh.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 10</span>
+  <p>Një makineri hidraulike duhet të ushtrojë forcë 1200 N në pistonin e madh. Sipërfaqet janë S₁ = 5 cm² dhe S₂ = 40 cm². Gjej forcën në pistonin e vogël.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 11</span>
+  <p>Në një sistem ideal, pistoni i vogël zhvendoset 24 cm. Sipërfaqja e pistonit të madh është 8 herë më e madhe. Gjej zhvendosjen e pistonit të madh.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 12</span>
+  <p>Një forcë prej 100 N krijon presion 50 000 Pa në lëng. Gjej sipërfaqen e pistonit në m² dhe cm².</p>
+ </div>
+
+ <button onclick="toggle('mediumAnswers')">Shfaq përgjigjet</button>
+ <div class="answer" id="mediumAnswers">
+  <ol start="7">
+   <li>p = 1200 × 10 × 2,5 = <strong>30 000 Pa</strong>.</li>
+   <li>h = 24 000/(800 × 10) = <strong>3 m</strong>.</li>
+   <li>F₂ = 80 × 28/4 = <strong>560 N</strong>.</li>
+   <li>F₁ = 1200 × 5/40 = <strong>150 N</strong>.</li>
+   <li>s₂ = 24/8 = <strong>3 cm</strong>.</li>
+   <li>S = F/p = 100/50 000 = <strong>0,002 m² = 20 cm²</strong>.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="card">
+ <h2>7. Ushtrime – Niveli i avancuar</h2>
+ <p>Këto probleme kërkojnë disa hapa zgjidhjeje. Shëno të dhënat, formulën dhe arsyetimin.</p>
+
+ <div class="exercise">
+  <span class="tag">Ushtrimi 13</span>
+  <p>Një zhytës zbret nga thellësia 2 m në thellësinë 7 m në ujë. Sa ndryshon shtypja hidrostatike? Merr ρ = 1000 kg/m³ dhe g = 10 m/s².</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 14</span>
+  <p>Në një enë ka dy shtresa lëngjesh që nuk përzihen. Shtresa e sipërme ka dendësi 800 kg/m³ dhe trashësi 2 m. Shtresa e poshtme ka dendësi 1200 kg/m³ dhe trashësi 3 m. Gjej shtypjen hidrostatike në fund të enës. Merr g = 10 m/s².</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 15</span>
+  <p>Një makineri hidraulike ka sipërfaqe pistoni të vogël 4 cm² dhe të madh 100 cm². Në pistonin e vogël ushtrohet forcë 120 N. Gjej forcën ideale në pistonin e madh dhe raportin e shumëfishimit të forcës.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 16</span>
+  <p>Pistoni i vogël i një makinerie hidraulike zhvendoset 50 cm dhe ushtron forcë 200 N. Sipërfaqja e pistonit të madh është 5 herë më e madhe. Gjej forcën në pistonin e madh dhe zhvendosjen e tij, në modelin ideal.</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 17</span>
+  <p>Në një sistem hidraulik, presioni është 150 000 Pa. Sipërfaqja e pistonit të madh është 0,04 m². Gjej forcën që ushtron pistoni i madh. Sa forcë duhet ushtruar në pistonin e vogël me sipërfaqe 0,002 m²?</p>
+ </div>
+ <div class="exercise">
+  <span class="tag">Ushtrimi 18</span>
+  <p>Një makineri hidraulike ka raport sipërfaqesh S₂/S₁ = 12. Nëse pistoni i madh duhet të ngrihet 2 cm, sa duhet të zhvendoset pistoni i vogël në modelin ideal? Nëse forca në pistonin e madh është 2400 N, sa është forca në pistonin e vogël?</p>
+ </div>
+
+ <button onclick="toggle('advancedAnswers')">Shfaq zgjidhjet</button>
+ <div class="answer" id="advancedAnswers">
+  <ol start="13">
+   <li>Δh = 7 − 2 = 5 m. Δp = ρgΔh = 1000 × 10 × 5 = <strong>50 000 Pa</strong>.</li>
+   <li>p = ρ₁gh₁ + ρ₂gh₂ = (800 × 10 × 2) + (1200 × 10 × 3) = 16 000 + 36 000 = <strong>52 000 Pa</strong>.</li>
+   <li>F₂ = 120 × 100/4 = <strong>3000 N</strong>. Raporti i shumëfishimit = 100/4 = <strong>25 herë</strong>.</li>
+   <li>F₂ = 200 × 5 = <strong>1000 N</strong>. s₂ = 50/5 = <strong>10 cm</strong>.</li>
+   <li>F₂ = pS₂ = 150 000 × 0,04 = <strong>6000 N</strong>. F₁ = pS₁ = 150 000 × 0,002 = <strong>300 N</strong>.</li>
+   <li>s₁ = 12 × 2 = <strong>24 cm</strong>. F₁ = 2400/12 = <strong>200 N</strong>.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Llogaritësi i fizikës</h2>
+ <p>Përdor llogaritësin për të kontrolluar llogaritjet e ushtrimeve. Zgjidh madhësinë që dëshiron të gjesh.</p>
+
+ <div class="calculator">
+  <label for="calcType"><strong>Zgjidh llogaritjen:</strong></label>
+  <select id="calcType" onchange="updateCalcFields()" style="width:100%;padding:10px;border:1px solid #cbd9e7;border-radius:8px;margin:8px 0 15px">
+   <option value="hydro">Shtypja hidrostatike: p = ρgh</option>
+   <option value="depth">Thellësia: h = p/(ρg)</option>
+   <option value="density">Dendësia: ρ = p/(gh)</option>
+   <option value="force">Forca hidraulike: F₂ = F₁S₂/S₁</option>
+   <option value="smallforce">Forca e pistonit të vogël: F₁ = F₂S₁/S₂</option>
+   <option value="pressure">Presioni: p = F/S</option>
+   <option value="displacement">Zhvendosja: s₂ = s₁S₁/S₂</option>
+  </select>
+
+  <div class="calc-grid" id="calcFields"></div>
+  <button onclick="runCalc()">Llogarit</button>
+  <button class="secondary" onclick="resetCalc()">Pastro</button>
+  <div class="calc-result" aria-live="polite">
+   <div>Rezultati</div>
+   <strong id="calcOutput">—</strong>
+   <div id="calcExplanation" style="font-size:13px;color:#dceafa;margin-top:5px">Plotëso të dhënat.</div>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Sfida e arsyetimit</h2>
+ <div class="question">
+  Dy zhytës ndodhen në të njëjtën thellësi, njëri në ujë dhe tjetri në një lëng me dendësi më të madhe se uji.
+  <p><strong>A përjetojnë të njëjtën shtypje hidrostatike?</strong></p>
+  Shpjego përgjigjen duke iu referuar formulës p = ρgh.
+ </div>
+ <button onclick="toggle('reasonAnswer')">Shfaq përgjigjen</button>
+ <div class="answer" id="reasonAnswer">
+  Jo. Në të njëjtën thellësi dhe me të njëjtën vlerë të g, lëngu me dendësi më të madhe ushtron shtypje hidrostatike më të madhe. Kjo shihet nga formula p = ρgh, ku shtypja është në përpjesëtim të drejtë me dendësinë.
+ </div>
+</section>
+
+<section class="card">
+ <h2>10. Test vetëvlerësimi</h2>
+ <p>Zgjidh alternativën e saktë. Në fund do të marrësh rezultatin.</p>
+
+ <div class="quiz">
+  <strong>1. Shtypja hidrostatike varet nga:</strong>
+  <label><input type="radio" name="q1" value="a"> A) Vetëm forma e enës</label>
+  <label><input type="radio" name="q1" value="b"> B) Dendësia, thellësia dhe g</label>
+  <label><input type="radio" name="q1" value="c"> C) Vetëm sipërfaqja e enës</label>
+ </div>
+
+ <div class="quiz">
+  <strong>2. Nëse thellësia dyfishohet, ndërsa dendësia dhe g mbeten të pandryshuara, shtypja hidrostatike:</strong>
+  <label><input type="radio" name="q2" value="a"> A) Dyfishohet</label>
+  <label><input type="radio" name="q2" value="b"> B) Përgjysmohet</label>
+  <label><input type="radio" name="q2" value="c"> C) Nuk ndryshon</label>
+ </div>
+
+ <div class="quiz">
+  <strong>3. Parimi i Paskalit lidhet me transmetimin e:</strong>
+  <label><input type="radio" name="q3" value="a"> A) Masës</label>
+  <label><input type="radio" name="q3" value="b"> B) Temperaturës</label>
+  <label><input type="radio" name="q3" value="c"> C) Presionit</label>
+ </div>
+
+ <div class="quiz">
+  <strong>4. Në një makineri hidraulike ideale, nëse S₂ = 6S₁, atëherë:</strong>
+  <label><input type="radio" name="q4" value="a"> A) F₂ = 6F₁</label>
+  <label><input type="radio" name="q4" value="b"> B) F₂ = F₁/6</label>
+  <label><input type="radio" name="q4" value="c"> C) F₂ = F₁</label>
+ </div>
+
+ <div class="quiz">
+  <strong>5. Në një sistem ideal, nëse pistoni i vogël zhvendoset 30 cm dhe raporti S₂/S₁ = 10, pistoni i madh zhvendoset:</strong>
+  <label><input type="radio" name="q5" value="a"> A) 300 cm</label>
+  <label><input type="radio" name="q5" value="b"> B) 3 cm</label>
+  <label><input type="radio" name="q5" value="c"> C) 30 cm</label>
+ </div>
+
+ <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+ <button class="secondary" onclick="resetQuiz()">Fillo përsëri</button>
+ <div id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2>11. Përmbledhje</h2>
+ <div class="summary">
+  <ul>
+   <li>Shtypja hidrostatike: <strong>p = ρgh</strong>.</li>
+   <li>Ndryshimi i shtypjes me thellësinë: <strong>Δp = ρgΔh</strong>.</li>
+   <li>Parimi i Paskalit: <strong>p₁ = p₂</strong>.</li>
+   <li>Makineria hidraulike: <strong>F₁/S₁ = F₂/S₂</strong>.</li>
+   <li>Zhvendosjet në sistemin ideal: <strong>S₁s₁ = S₂s₂</strong>.</li>
+   <li>Kontrollo gjithmonë njësitë dhe shëno hapat e zgjidhjes.</li>
+  </ul>
+ </div>
+ <div class="good">
+  <strong>Këshillë për zgjidhjen e problemeve:</strong>
+  Mos fillo menjëherë me zëvendësimin e numrave. Shëno të dhënat, identifiko madhësinë që kërkohet, zgjidh formulën e përshtatshme dhe vetëm pastaj kryej veprimet.
+ </div>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+</div>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function toggle(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const fields={
+ hydro:[
+  ["rho","Dendësia ρ (kg/m³)",1000],
+  ["g","Nxitimi g (m/s²)",10],
+  ["h","Thellësia h (m)",3]
+ ],
+ depth:[
+  ["p","Shtypja p (Pa)",30000],
+  ["rho","Dendësia ρ (kg/m³)",1000],
+  ["g","Nxitimi g (m/s²)",10]
+ ],
+ density:[
+  ["p","Shtypja p (Pa)",30000],
+  ["g","Nxitimi g (m/s²)",10],
+  ["h","Thellësia h (m)",3]
+ ],
+ force:[
+  ["f1","Forca F₁ (N)",50],
+  ["s1","Sipërfaqja S₁ (cm²)",2],
+  ["s2","Sipërfaqja S₂ (cm²)",20]
+ ],
+ smallforce:[
+  ["f2","Forca F₂ (N)",500],
+  ["s1","Sipërfaqja S₁ (cm²)",2],
+  ["s2","Sipërfaqja S₂ (cm²)",20]
+ ],
+ pressure:[
+  ["f","Forca F (N)",40],
+  ["s","Sipërfaqja S (cm²)",4]
+ ],
+ displacement:[
+  ["s1","Zhvendosja s₁ (cm)",30],
+  ["s1area","Sipërfaqja S₁ (cm²)",2],
+  ["s2area","Sipërfaqja S₂ (cm²)",10]
+ ]
+};
+
+function updateCalcFields(){
+ const type=document.getElementById("calcType").value;
+ const container=document.getElementById("calcFields");
+ container.innerHTML="";
+ fields[type].forEach(item=>{
+  const box=document.createElement("div");
+  const label=document.createElement("label");
+  label.htmlFor="v_"+item[0];
+  label.textContent=item[1];
+  const input=document.createElement("input");
+  input.type="number";
+  input.step="any";
+  input.id="v_"+item[0];
+  input.value=item[2];
+  input.min="0";
+  box.appendChild(label);
+  box.appendChild(input);
+  container.appendChild(box);
+ });
+ document.getElementById("calcOutput").textContent="—";
+ document.getElementById("calcExplanation").textContent="Plotëso të dhënat.";
+}
+
+function val(id){
+ return Number(document.getElementById("v_"+id).value);
+}
+
+function runCalc(){
+ const type=document.getElementById("calcType").value;
+ const inputs=fields[type].map(item=>val(item[0]));
+ const out=document.getElementById("calcOutput");
+ const explanation=document.getElementById("calcExplanation");
+
+ if(inputs.some(v=>!Number.isFinite(v)||v<=0)){
+  out.textContent="Të dhëna të pavlefshme";
+  explanation.textContent="Plotëso çdo fushë me një numër pozitiv.";
+  return;
+ }
+
+ let result,unit,formula;
+ if(type==="hydro"){
+  result=val("rho")*val("g")*val("h");unit="Pa";formula="p = ρ × g × h";
+ }else if(type==="depth"){
+  result=val("p")/(val("rho")*val("g"));unit="m";formula="h = p / (ρ × g)";
+ }else if(type==="density"){
+  result=val("p")/(val("g")*val("h"));unit="kg/m³";formula="ρ = p / (g × h)";
+ }else if(type==="force"){
+  result=val("f1")*val("s2")/val("s1");unit="N";formula="F₂ = F₁ × S₂ / S₁";
+ }else if(type==="smallforce"){
+  result=val("f2")*val("s1")/val("s2");unit="N";formula="F₁ = F₂ × S₁ / S₂";
+ }else if(type==="pressure"){
+  result=val("f")/(val("s")/10000);unit="Pa";formula="p = F / S (sipërfaqja u kthye në m²)";
+ }else{
+  result=val("s1")*val("s1area")/val("s2area");unit="cm";formula="s₂ = s₁ × S₁ / S₂";
+ }
+
+ if(!Number.isFinite(result)){
+  out.textContent="Gabim në llogaritje";
+  explanation.textContent="Kontrollo të dhënat.";
+  return;
+ }
+ out.textContent=result.toLocaleString("sq-AL",{maximumFractionDigits:4})+" "+unit;
+ explanation.textContent="Përdorëm formulën: "+formula;
+}
+
+function resetCalc(){
+ updateCalcFields();
+}
+
+function checkQuiz(){
+ const correct={q1:"b",q2:"a",q3:"c",q4:"a",q5:"b"};
+ let score=0,missing=0;
+ for(const q in correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)missing++;
+  else if(selected.value===correct[q])score++;
+ }
+ const result=document.getElementById("quizResult");
+ if(missing){
+  result.textContent="Ke ende "+missing+" pyetje pa përgjigje.";
+  result.style.color="#b36a00";
+  return;
+ }
+ let msg=score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pyetjet ku gabove.":"Përsërit formulat dhe provo përsëri.";
+ result.textContent="Rezultati: "+score+" / 5. "+msg;
+ result.style.color=score>=3?"#15966b":"#d94d55";
+}
+
+function resetQuiz(){
+ document.querySelectorAll('.quiz input[type="radio"]').forEach(x=>x.checked=false);
+ document.getElementById("quizResult").textContent="";
+}
+
+updateCalcFields();
+</script>
+
+</body>
+</html>
