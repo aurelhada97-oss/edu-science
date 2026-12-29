@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projekti: Materialet dhe elektriciteti | EDU SCIENCE</title>
+<meta name="description" content="Projekt praktik për klasën e 6-të: Materialet dhe elektriciteti. Eksplorim, eksperimente, klasifikim dhe prezantim.">
+<style>
+:root{
+--navy:#102b50;
+--blue:#1677d2;
+--cyan:#45d6c5;
+--ink:#20334b;
+--muted:#61748b;
+--green:#15966b;
+--orange:#ed9b35;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f7fc;color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#102b50,#145eaa);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d7eaff;border-left:3px solid var(--cyan);padding-left:10px}
+.back{display:inline-block;text-decoration:none;color:white;background:#ffffff20;border:1px solid #ffffff55;border-radius:22px;padding:9px 15px;font-size:13px;font-weight:bold}
+.hero{background:radial-gradient(circle at 80% 20%,#45d6c533,transparent 30%),linear-gradient(135deg,#102b50,#1269b8);color:white;padding:45px 6% 55px;text-align:center}
+.hero .symbol{font-size:49px;margin-bottom:8px}
+.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.2;margin:8px auto 14px;max-width:850px}
+.hero p{max-width:720px;margin:auto;color:#e1efff;font-size:17px}
+.hero-label{display:inline-block;background:#45d6c522;border:1px solid #45d6c588;padding:6px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+main{max-width:1050px;margin:30px auto;padding:0 16px}
+.card{background:white;border-radius:18px;padding:23px;margin:20px 0;box-shadow:0 7px 24px #183c6010;border:1px solid #e3edf7}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:#145eaa;margin:15px 0 7px}
+p{margin:9px 0}
+.question{background:#e9f6ff;border-left:5px solid var(--blue);padding:17px;border-radius:12px;font-size:17px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f3f8ff;border-radius:13px;padding:15px;border-top:4px solid var(--blue)}
+.outcome:nth-child(2){border-color:var(--cyan)}
+.outcome:nth-child(3){border-color:var(--orange)}
+.level{font-size:12px;font-weight:bold;color:#1677d2;text-transform:uppercase}
+.outcome p{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.box{border:1px solid #dce8f4;border-radius:14px;padding:16px;background:#fbfdff}
+.box .emoji{font-size:34px}
+.box strong{display:block;color:var(--navy);font-size:17px}
+.good{background:#eaf8f2;border-left:5px solid var(--green);padding:15px;border-radius:10px;margin:15px 0}
+.note{background:#fff7e9;border-left:5px solid var(--orange);padding:15px;border-radius:10px;margin:15px 0}
+.step{display:flex;gap:12px;align-items:flex-start;margin:13px 0}
+.number{min-width:32px;height:32px;border-radius:50%;background:#1677d2;color:white;display:grid;place-items:center;font-weight:bold}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px;margin:12px 0}
+th,td{border:1px solid #d8e4f0;padding:11px;text-align:left}
+th{background:#e9f3ff;color:#102b50}
+td input{width:100%;min-width:80px;border:1px solid #d5e1ed;padding:7px;border-radius:6px}
+.simulator{background:#102b50;color:white;border-radius:16px;padding:20px;margin-top:15px}
+.simulator h3{color:#75e8db;margin-top:0}
+.simulator select{width:100%;max-width:380px;padding:12px;border-radius:9px;border:0;font-size:16px;margin:8px 0}
+.sim-result{background:#ffffff12;border:1px solid #ffffff35;border-radius:12px;padding:15px;margin-top:12px}
+.simulator button,.quiz button,.project-button{border:0;background:var(--cyan);color:#102b50;padding:11px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:10px}
+.quiz-question{padding:15px;border:1px solid #dce8f4;border-radius:12px;margin:13px 0;background:#fbfdff}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.quiz input{margin-right:7px}
+#score{font-weight:bold;margin-top:14px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.summary div{background:#f1f7fd;border-radius:12px;padding:14px}
+footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:650px){
+.outcomes,.grid,.summary{grid-template-columns:1fr}
+.hero{padding:35px 5%}
+.card{padding:18px}
+header{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <a class="back" href="klasa-6.html">← Kthehu te temat</a>
+</header>
+
+<section class="hero">
+  <div class="hero-label">FIZIKË • KLASA 6 • TEMA 8</div>
+  <div class="symbol">🔬 ⚡ 🧪</div>
+  <h1>PROJEKT: MATERIALET DHE ELEKTRICITETI</h1>
+  <p>Eksplorojmë materialet përçuese dhe izoluese dhe zbulojmë si përdoren ato në jetën e përditshme.</p>
+</section>
+
+<main>
+
+<section class="card">
+<h2>🌍 1. Hyrje në projekt</h2>
+<div class="question">
+Pse telat elektrikë janë prej metali, ndërsa mbështjellësi i tyre është prej plastike? Pse disa materiale lejojnë kalimin e rrymës elektrike dhe disa të tjera jo?
+</div>
+<p>Në këtë projekt do të bëhemi studiues të vegjël. Do të vëzhgojmë, do të hulumtojmë, do të krahasojmë materiale dhe do të krijojmë një paraqitje që tregon lidhjen midis materialeve dhe elektricitetit.</p>
+<div class="good"><b>Qëllimi i projektit:</b> Të kuptojmë se si vetitë elektrike të materialeve ndikojnë në zgjedhjen dhe përdorimin e tyre në pajisjet elektrike.</div>
+</section>
+
+<section class="card">
+<h2>🎯 2. Rezultatet e të nxënit</h2>
+<div class="outcomes">
+<div class="outcome">
+<div class="level">Niveli bazë</div>
+<p>Dallon materialet përçuese nga materialet izoluese.</p>
+</div>
+<div class="outcome">
+<div class="level">Niveli mesatar</div>
+<p>Klasifikon materiale të ndryshme sipas vetive të tyre elektrike.</p>
+</div>
+<div class="outcome">
+<div class="level">Niveli i avancuar</div>
+<p>Shpjegon rëndësinë e zgjedhjes së materialeve të përshtatshme në ndërtimin e pajisjeve elektrike.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🔎 3. Pyetja kërkimore dhe hipoteza</h2>
+<h3>Pyetja kërkimore</h3>
+<p>A e përçojnë të gjitha materialet elektricitetin njësoj dhe si mund t'i përdorim vetitë e tyre në ndërtimin e pajisjeve elektrike?</p>
+<h3>Formulo hipotezën</h3>
+<p>Para se të fillosh hulumtimin, mendo dhe plotëso fjalinë:</p>
+<div class="question">
+Unë mendoj se materialet __________ e përçojnë elektricitetin, ndërsa materialet __________ përdoren për izolim, sepse __________.
+</div>
+<p>Hipoteza nuk është domosdoshmërisht e saktë. Ajo është parashikimi që do të kontrollojmë gjatë projektit.</p>
+</section>
+
+<section class="card">
+<h2>📚 4. Çfarë duhet të hulumtojmë?</h2>
+<div class="grid">
+<div class="box">
+<div class="emoji">🔩</div>
+<strong>Materialet përçuese</strong>
+<p>Bakri, alumini, hekuri dhe grafiti. Hulumto pse lejojnë kalimin e rrymës elektrike.</p>
+</div>
+<div class="box">
+<div class="emoji">🛡️</div>
+<strong>Materialet izoluese</strong>
+<p>Plastika, goma, qelqi dhe druri i thatë. Hulumto pse përdoren për izolim.</p>
+</div>
+<div class="box">
+<div class="emoji">🔌</div>
+<strong>Përdorimi në pajisje</strong>
+<p>Gjej se cilat materiale përdoren në kabllo, priza, çelësa dhe llamba.</p>
+</div>
+<div class="box">
+<div class="emoji">⚡</div>
+<strong>Siguria elektrike</strong>
+<p>Hulumto pse nuk duhet të prekim pajisjet elektrike me duar të lagura dhe pse kabllot e dëmtuara janë të rrezikshme.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🧪 5. Veprimtaria praktike: Testojmë materialet</h2>
+<p><b>Qëllimi:</b> Të përcaktojmë nëse materiale të ndryshme janë përçuese apo izoluese.</p>
+<h3>Materialet e nevojshme</h3>
+<ul>
+<li>Bateri me tension të ulët.</li>
+<li>Llambë e vogël e përshtatshme për baterinë.</li>
+<li>Telat lidhës dhe çelës elektrik.</li>
+<li>Mostra prej bakri, alumini, hekuri, plastike, gome dhe druri të thatë.</li>
+</ul>
+<h3>Hapat e punës</h3>
+<div class="step"><div class="number">1</div><div>Mësuesi përgatit një qark të thjeshtë demonstrues me bateri dhe llambë, duke lënë një hapësirë për vendosjen e materialit që do të testohet.</div></div>
+<div class="step"><div class="number">2</div><div>Vendoset një mostër metalike në hapësirën e qarkut dhe vëzhgohet nëse llamba ndizet.</div></div>
+<div class="step"><div class="number">3</div><div>Procedura përsëritet me mostrat e tjera, një nga një.</div></div>
+<div class="step"><div class="number">4</div><div>Rezultatet shënohen në tabelë dhe materialet klasifikohen.</div></div>
+
+<div class="note">
+<b>Kujdes:</b> Eksperimenti kryhet vetëm me qark me tension të ulët dhe nën mbikëqyrjen e mësuesit. Mos përdorni kurrë prizën e rrjetit elektrik. Mos testoni lëngje, materiale të lagura apo objekte të panjohura. Grafiti mund të përçojë elektricitetin, ndaj nuk duhet ngatërruar me gomën ose plastikën.
+</div>
+</section>
+
+<section class="card">
+<h2>📊 6. Tabela e rezultateve</h2>
+<p>Pas vëzhgimit, plotëso tabelën me rezultatet e eksperimentit.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Materiali</th><th>Vëzhgimi</th><th>Klasifikimi</th></tr>
+</thead>
+<tbody>
+<tr><td>Bakri</td><td>Llamba ndizet / nuk ndizet</td><td>Përçues / izolues</td></tr>
+<tr><td>Alumini</td><td>Llamba ndizet / nuk ndizet</td><td>Përçues / izolues</td></tr>
+<tr><td>Hekuri</td><td>Llamba ndizet / nuk ndizet</td><td>Përçues / izolues</td></tr>
+<tr><td>Plastika</td><td>Llamba ndizet / nuk ndizet</td><td>Përçues / izolues</td></tr>
+<tr><td>Goma</td><td>Llamba ndizet / nuk ndizet</td><td>Përçues / izolues</td></tr>
+<tr><td>Druri i thatë</td><td>Llamba ndizet / nuk ndizet</td><td>Përçues / izolues</td></tr>
+</tbody>
+</table>
+</div>
+<p><small>Shënim: Tabela plotësohet sipas vëzhgimeve reale. Rezultatet mund të ndikohen nga lagështia, papastërtitë dhe cilësia e kontaktit elektrik.</small></p>
+</section>
+
+<section class="card">
+<h2>🎮 7. Simulimi: Zbulo materialin</h2>
+<p>Zgjidh një material dhe parashiko nëse ai do ta mbyllë qarkun elektrik.</p>
+<div class="simulator">
+<h3>⚡ Laboratori virtual</h3>
+<label for="materialChoice">Zgjidh materialin:</label><br>
+<select id="materialChoice">
+<option value="copper">Bakër</option>
+<option value="aluminum">Alumin</option>
+<option value="iron">Hekur</option>
+<option value="plastic">Plastikë</option>
+<option value="rubber">Gomë</option>
+<option value="wood">Dru i thatë</option>
+<option value="graphite">Grafit</option>
+</select>
+<button onclick="testMaterial()">Testo materialin</button>
+<div class="sim-result">
+<div id="simIcon" style="font-size:36px">💡</div>
+<strong id="simTitle">Gati për testim!</strong>
+<p id="simText">Zgjidh një material dhe shtyp butonin.</p>
+<div id="simStatus">Qarku nuk është testuar ende.</div>
+</div>
+</div>
+<p><small>Ky është simulim mësimor. Ai paraqet sjelljen tipike të materialeve dhe nuk zëvendëson eksperimentin real.</small></p>
+</section>
+
+<section class="card">
+<h2>🏗️ 8. Detyra krijuese: Ndërto një model</h2>
+<p>Grupi juaj do të krijojë një model ose poster që tregon se si përdoren materialet përçuese dhe izoluese në një pajisje elektrike.</p>
+<h3>Ide për projektin</h3>
+<div class="grid">
+<div class="box">
+<div class="emoji">🔌</div>
+<strong>Modeli i kabllos elektrike</strong>
+<p>Paraqit një kabllo me përçuesin metalik në brendësi dhe mbështjellësin izolues jashtë.</p>
+</div>
+<div class="box">
+<div class="emoji">💡</div>
+<strong>Modeli i një qarku</strong>
+<p>Paraqit një bateri, një llambë, një çelës dhe telat lidhës. Shëno materialet e përdorura.</p>
+</div>
+<div class="box">
+<div class="emoji">📋</div>
+<strong>Posteri shkencor</strong>
+<p>Klasifiko materiale të ndryshme dhe paraqit përdorimet e tyre në pajisjet elektrike.</p>
+</div>
+<div class="box">
+<div class="emoji">🏠</div>
+<strong>Pajisjet në shtëpi</strong>
+<p>Gjej shembuj të materialeve përçuese dhe izoluese në pajisjet që përdorim çdo ditë.</p>
+</div>
+</div>
+<div class="good">
+<b>Ide e rëndësishme:</b> Modeli mund të ndërtohet me karton, letër me ngjyra, fije dhe materiale të pastra e të sigurta. Nuk është e nevojshme të lidhet me energji elektrike.
+</div>
+</section>
+
+<section class="card">
+<h2>👥 9. Organizimi i punës në grup</h2>
+<p>Grupi mund t'i ndajë detyrat në këtë mënyrë:</p>
+<div class="grid">
+<div class="box"><strong>🔍 Studiuesi</strong><p>Mbledh informacion për materialet dhe vetitë e tyre.</p></div>
+<div class="box"><strong>🧪 Eksperimentuesi</strong><p>Ndihmon në organizimin dhe regjistrimin e vëzhgimeve nën mbikëqyrjen e mësuesit.</p></div>
+<div class="box"><strong>🎨 Projektuesi</strong><p>Përgatit posterin ose modelin demonstrues.</p></div>
+<div class="box"><strong>🎤 Prezantuesi</strong><p>Shpjegon rezultatet dhe përfundimet e grupit.</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🎤 10. Prezantimi i projektit</h2>
+<p>Gjatë prezantimit, grupi duhet t'u përgjigjet këtyre pyetjeve:</p>
+<ol>
+<li>Cili ishte qëllimi i projektit?</li>
+<li>Cilat materiale u testuan?</li>
+<li>Cilat prej tyre rezultuan përçuese dhe cilat izoluese?</li>
+<li>Çfarë zbuluat nga eksperimenti?</li>
+<li>Pse përdoren materiale të ndryshme në pajisjet elektrike?</li>
+<li>Çfarë rregullash sigurie duhet të respektojmë?</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>📝 11. Vlerësimi i projektit</h2>
+<p>Projekti mund të vlerësohet sipas kritereve të mëposhtme:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Kriteri</th><th>Pikët</th></tr></thead>
+<tbody>
+<tr><td>Saktësia e informacionit shkencor</td><td>0–4</td></tr>
+<tr><td>Organizimi dhe realizimi i veprimtarisë</td><td>0–4</td></tr>
+<tr><td>Krijimtaria dhe modeli/posteri</td><td>0–4</td></tr>
+<tr><td>Bashkëpunimi në grup</td><td>0–4</td></tr>
+<tr><td>Prezantimi dhe argumentimi</td><td>0–4</td></tr>
+<tr><td><b>Gjithsej</b></td><td><b>20 pikë</b></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>🧠 12. Reflektimi përfundimtar</h2>
+<p>Plotëso fjalitë për të vlerësuar çfarë mësove gjatë projektit:</p>
+<ul>
+<li>Sot mësova se...</li>
+<li>U habita kur zbulova se...</li>
+<li>Materiali që më interesoi më shumë ishte...</li>
+<li>Në jetën e përditshme këto njohuri mund t'i përdor për...</li>
+<li>Gjatë punës në grup unë kontribuova duke...</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>⭐ 13. Çfarë duhet të mbajmë mend?</h2>
+<div class="summary">
+<div><b>Materialet përçuese</b><br>Lejojnë kalimin e rrymës elektrike.</div>
+<div><b>Materialet izoluese</b><br>Pengojnë ose kufizojnë shumë kalimin e rrymës.</div>
+<div><b>Zgjedhja e materialit</b><br>Varet nga funksioni që duhet të kryejë pjesa e pajisjes.</div>
+<div><b>Siguria</b><br>Materialet izoluese ndihmojnë në mbrojtjen nga kontakti elektrik.</div>
+</div>
+<div class="good">
+<b>Përfundimi i projektit:</b> Materialet kanë veti të ndryshme elektrike. Njohja e këtyre vetive na ndihmon të kuptojmë si ndërtohen pajisjet elektrike dhe si përdoren ato në mënyrë më të sigurt.
+</div>
+</section>
+
+</main>
+
+<footer>
+EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+const materials={
+copper:{name:"Bakri",conduct:true,description:"Bakri është përçues shumë i mirë i elektricitetit."},
+aluminum:{name:"Alumini",conduct:true,description:"Alumini është përçues i mirë i elektricitetit."},
+iron:{name:"Hekuri",conduct:true,description:"Hekuri është metal përçues i elektricitetit."},
+plastic:{name:"Plastika",conduct:false,description:"Plastika e zakonshme e thatë është material izolues."},
+rubber:{name:"Goma",conduct:false,description:"Goma e zakonshme e thatë është material izolues."},
+wood:{name:"Druri i thatë",conduct:false,description:"Druri i thatë zakonisht sillet si izolues në këtë lloj prove."},
+graphite:{name:"Grafiti",conduct:true,description:"Grafiti është një formë e karbonit që mund të përçojë elektricitetin."}
+};
+
+function testMaterial(){
+const key=document.getElementById("materialChoice").value;
+const material=materials[key];
+document.getElementById("simTitle").textContent=material.name;
+document.getElementById("simText").textContent=material.description;
+document.getElementById("simIcon").textContent=material.conduct?"💡":"🔒";
+document.getElementById("simStatus").textContent=material.conduct?"Në modelin e qarkut: llamba mund të ndizet.":"Në modelin e qarkut: llamba nuk ndizet.";
+}
+</script>
+
+</body>
+</html>
