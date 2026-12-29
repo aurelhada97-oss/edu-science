@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ndërtimi i periskopit | Fizikë Klasa 6 – EDU SCIENCE</title>
+<meta name="description" content="Mëso si ndërtohet një periskop dhe si përdoret pasqyrimi i dritës për të parë përtej pengesave.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --ink:#20334d;
+  --muted:#62748b;
+  --white:#fff;
+  --shadow:0 10px 30px rgba(16,43,80,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#f4f8fd;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.header-sub{font-size:12px;color:#d5e7fa}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:55px 6%;
+  color:white;
+  background:linear-gradient(125deg,#102b50,#1267ad 75%,#1598c7);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:280px;height:280px;
+  border:2px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  right:-65px;top:-100px;
+  box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.03);
+}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#a9fff2;
+  padding:6px 13px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:15px 0}
+.hero p{max-width:700px;font-size:17px;color:#e3f1ff}
+main{max-width:1050px;margin:30px auto;padding:0 18px}
+.section{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 14px}
+h3{color:#155d9e;margin:18px 0 8px}
+.intro{
+  border-left:5px solid var(--cyan);
+  background:#effbfa;
+  padding:16px 18px;
+  border-radius:10px;
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{
+  background:#f2f7ff;
+  border:1px solid #dceaff;
+  padding:16px;border-radius:13px;
+}
+.outcome strong{display:block;color:#1267ad;margin-bottom:5px}
+.diagram-wrap{
+  background:linear-gradient(145deg,#f1f8ff,#e8f5ff);
+  border-radius:15px;
+  padding:14px;
+  overflow:hidden;
+}
+.diagram-wrap svg{display:block;width:100%;height:auto;max-height:420px}
+.note{
+  background:#fff8e8;border-left:5px solid #f0b43c;
+  padding:14px 17px;border-radius:9px;margin:15px 0;
+}
+.info{
+  background:#eef8ff;border-left:5px solid var(--blue);
+  padding:14px 17px;border-radius:9px;margin:15px 0;
+}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{
+  position:relative;padding:15px 15px 15px 58px;
+  border:1px solid #e0eaf5;border-radius:12px;background:#fbfdff;
+}
+.step:before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:15px;top:15px;
+  width:30px;height:30px;border-radius:50%;
+  background:var(--blue);color:white;
+  display:grid;place-items:center;font-weight:bold;
+}
+.materials{display:flex;flex-wrap:wrap;gap:9px}
+.material{
+  background:#edf5ff;color:#155d9e;
+  padding:8px 13px;border-radius:30px;font-size:14px;font-weight:bold;
+}
+.activity{
+  background:#f0fbf8;border:1px solid #c9eee5;
+  padding:18px;border-radius:14px;
+}
+button{
+  border:0;border-radius:9px;padding:11px 16px;
+  background:var(--blue);color:white;font-weight:bold;
+  cursor:pointer;font-size:14px;margin:5px 4px 5px 0;
+}
+button:hover{filter:brightness(.93)}
+button.secondary{background:#e7f0fa;color:#174b7c}
+button:focus,input:focus{outline:3px solid #9dece2;outline-offset:2px}
+.quiz-question{
+  padding:15px;border:1px solid #e1eaf4;
+  border-radius:12px;margin:13px 0;background:#fbfdff;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:12px}
+.summary{
+  background:linear-gradient(120deg,#eaf7ff,#effcf9);
+  padding:20px;border-radius:14px;
+}
+.back{
+  display:inline-block;text-decoration:none;
+  background:var(--navy);color:white;
+  padding:12px 19px;border-radius:10px;font-weight:bold;
+}
+footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
+@media(max-width:700px){
+  .outcomes{grid-template-columns:1fr}
+  .section{padding:19px}
+  .hero{padding:42px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">⚛ EDU <span>SCIENCE</span></div>
+    <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <div style="font-size:13px;color:#dcecff">FIZIKË • KLASA 6</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">VEPRIMTARI PRAKTIKE</span>
+    <h1>Ndërtimi i një periskopi</h1>
+    <p>Si mund të shohim atë që ndodhet përtej një pengese, pa u ngritur dhe pa e kaluar atë? Zbulo sekretin e periskopit dhe ndërto modelin tënd!</p>
+  </div>
+</section>
+
+<main>
+
+<section class="section">
+  <h2>🔎 Situatë nga jeta e përditshme</h2>
+  <div class="intro">
+    Imagjino sikur je pas një muri të lartë dhe dëshiron të shohësh çfarë ndodhet në anën tjetër. A mund ta bësh këtë pa dalë mbi mur?
+    <br><strong>Po! Një periskop mund të të ndihmojë.</strong>
+  </div>
+  <p>Periskopi është një pajisje optike që na lejon të shohim objekte që nuk ndodhen drejtpërdrejt përballë syve tanë. Ai përdor pasqyrimin e dritës.</p>
+</section>
+
+<section class="section">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      Përshkruan çfarë është periskopi dhe për çfarë shërben.
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      Shpjegon rolin e dy pasqyrave në ndryshimin e drejtimit të dritës.
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      Ndërton një model të thjeshtë periskopi dhe shpjegon funksionimin e tij.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>💡 Si funksionon periskopi?</h2>
+  <p>Një periskop i thjeshtë përbëhet nga një tub dhe dy pasqyra të vendosura brenda tij. Pasqyrat vendosen të pjerrëta, zakonisht në kënd rreth 45° ndaj anëve të tubit, dhe paralel me njëra-tjetrën.</p>
+  <p>Drita nga objekti hyn në pjesën e sipërme të periskopit. Pasqyra e parë e pasqyron dritën drejt poshtë. Pasqyra e dytë e pasqyron përsëri drejt syrit të vëzhguesit.</p>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 700 390" role="img" aria-label="Skemë e periskopit me dy pasqyra dhe rrugën e dritës">
+      <defs>
+        <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#e89b18"/>
+        </marker>
+      </defs>
+      <rect x="245" y="45" width="170" height="300" rx="12" fill="#dcecff" stroke="#3479b7" stroke-width="5"/>
+      <rect x="260" y="60" width="140" height="270" rx="5" fill="#fff"/>
+      <path d="M275 75 L395 195" stroke="#176fc1" stroke-width="10" stroke-linecap="round"/>
+      <path d="M275 195 L395 315" stroke="#176fc1" stroke-width="10" stroke-linecap="round" opacity="0"/>
+      <path d="M275 195 L395 315" stroke="#176fc1" stroke-width="10" stroke-linecap="round" opacity="0"/>
+      <path d="M275 315 L395 195" stroke="#176fc1" stroke-width="10" stroke-linecap="round"/>
+      <path d="M415 75 L540 75" stroke="#e89b18" stroke-width="5" marker-end="url(#arrow)"/>
+      <path d="M540 75 L340 175" stroke="#e89b18" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+      <path d="M340 175 L340 215" stroke="#e89b18" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+      <path d="M340 215 L340 275" stroke="#e89b18" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+      <path d="M340 275 L220 315" stroke="#e89b18" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+      <text x="485" y="53" font-size="17" fill="#183b60" font-weight="bold">Objekti</text>
+      <text x="425" y="165" font-size="16" fill="#183b60">Pasqyra 1</text>
+      <path d="M420 170 L390 190" stroke="#183b60" stroke-width="2"/>
+      <text x="425" y="300" font-size="16" fill="#183b60">Pasqyra 2</text>
+      <path d="M420 295 L390 315" stroke="#183b60" stroke-width="2"/>
+      <text x="45" y="322" font-size="17" fill="#183b60" font-weight="bold">Syri</text>
+      <path d="M85 315 L220 315" stroke="#e89b18" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="265" y="25" font-size="17" fill="#183b60" font-weight="bold">Tubi i periskopit</text>
+      <text x="455" y="355" font-size="13" fill="#64748b">Skemë shpjeguese</text>
+    </svg>
+  </div>
+  <div class="info">
+    <strong>Mbaj mend:</strong> Drita ndryshon drejtim kur pasqyrohet nga pasqyra. Dy pasqyrat bëjnë që drita të arrijë te syri edhe kur objekti nuk është në vijën e drejtpërdrejtë të shikimit.
+  </div>
+</section>
+
+<section class="section">
+  <h2>🧰 Materialet që na nevojiten</h2>
+  <div class="materials">
+    <span class="material">📦 Karton i fortë</span>
+    <span class="material">🪞 2 pasqyra të vogla</span>
+    <span class="material">✂️ Gërshërë</span>
+    <span class="material">📏 Vizore</span>
+    <span class="material">✏️ Laps</span>
+    <span class="material">🧻 Ngjitës ose shirit ngjitës</span>
+  </div>
+  <div class="note">
+    <strong>Kujdes!</strong> Përdor pasqyra plastike ose pasqyra të sigurta me skaje të mbrojtura. Prerjen e kartonit dhe përdorimin e mjeteve të mprehta bëje me ndihmën e një të rrituri.
+  </div>
+</section>
+
+<section class="section">
+  <h2>🔨 Ndërtojmë periskopin hap pas hapi</h2>
+  <div class="steps">
+    <div class="step">
+      <strong>Përgatit tubin.</strong>
+      Merr një kuti kartoni të gjatë ose ndërto një tub drejtkëndor prej kartoni.
+    </div>
+    <div class="step">
+      <strong>Hap dritaret.</strong>
+      Në dy skajet e tubit krijo dy hapje të vogla, njëra në pjesën e sipërme dhe tjetra në pjesën e poshtme, në anë të kundërta.
+    </div>
+    <div class="step">
+      <strong>Vendos pasqyrën e parë.</strong>
+      Vendose pranë hapjes së sipërme, të pjerrët rreth 45°, me sipërfaqen pasqyruese të drejtuar nga brenda tubit.
+    </div>
+    <div class="step">
+      <strong>Vendos pasqyrën e dytë.</strong>
+      Vendose pranë hapjes së poshtme, paralel me pasqyrën e parë dhe me sipërfaqen pasqyruese të drejtuar nga brenda.
+    </div>
+    <div class="step">
+      <strong>Fikso pasqyrat.</strong>
+      Përdor shirit ngjitës për t'i mbajtur në vend. Sigurohu që të mos lëvizin.
+    </div>
+    <div class="step">
+      <strong>Provoje periskopin.</strong>
+      Shiko nga hapja e poshtme dhe drejtoje hapjen e sipërme nga një objekt i ndriçuar.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🧪 Provojmë dhe vëzhgojmë</h2>
+  <div class="activity">
+    <p><strong>Detyra:</strong> Vendose një objekt të dukshëm përtej një pengese të ulët. Provo ta shohësh fillimisht pa periskop dhe më pas përmes tij.</p>
+    <ol>
+      <li>A mund ta shohësh objektin drejtpërdrejt?</li>
+      <li>A mund ta shohësh përmes periskopit?</li>
+      <li>Çfarë ndodh nëse njëra pasqyrë lëviz?</li>
+      <li>Pse është e rëndësishme që pasqyrat të jenë të vendosura në drejtimin e duhur?</li>
+    </ol>
+    <p><strong>Përfundimi:</strong> Periskopi funksionon kur drita nga objekti pasqyrohet nga të dyja pasqyrat dhe arrin te syri ynë.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🎮 Sfida: Gjej rrugën e dritës</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <div class="quiz-question">
+    <strong>1. Sa pasqyra ka periskopi i thjeshtë që ndërtuam?</strong>
+    <label><input type="radio" name="q1" value="a"> Një</label>
+    <label><input type="radio" name="q1" value="b"> Dy</label>
+    <label><input type="radio" name="q1" value="c"> Katër</label>
+  </div>
+  <div class="quiz-question">
+    <strong>2. Çfarë ndodh me dritën kur bie mbi pasqyrë?</strong>
+    <label><input type="radio" name="q2" value="a"> Pasqyrohet dhe ndryshon drejtim</label>
+    <label><input type="radio" name="q2" value="b"> Zhduket</label>
+    <label><input type="radio" name="q2" value="c"> Kthehet në zë</label>
+  </div>
+  <div class="quiz-question">
+    <strong>3. Si vendosen zakonisht dy pasqyrat?</strong>
+    <label><input type="radio" name="q3" value="a"> Të rastësishme</label>
+    <label><input type="radio" name="q3" value="b"> Paralel me njëra-tjetrën</label>
+    <label><input type="radio" name="q3" value="c"> Të ngjitura me njëra-tjetrën</label>
+  </div>
+  <div class="quiz-question">
+    <strong>4. Pse përdoret periskopi?</strong>
+    <label><input type="radio" name="q4" value="a"> Për të dëgjuar më mirë</label>
+    <label><input type="radio" name="q4" value="b"> Për të parë përtej pengesave</label>
+    <label><input type="radio" name="q4" value="c"> Për të matur temperaturën</label>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button class="secondary" onclick="resetQuiz()">Provo përsëri</button>
+  <div id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="section">
+  <h2>🧠 Sfida për mendjen</h2>
+  <p>Nëse pasqyra e dytë e periskopit hiqet, a mund të arrijë drita nga pasqyra e parë deri te syri në mënyrën e parashikuar?</p>
+  <button class="secondary" onclick="document.getElementById('challengeAnswer').style.display='block'">Shfaq përgjigjen</button>
+  <div id="challengeAnswer" class="info" style="display:none">
+    Jo, jo në mënyrën e parashikuar. Pasqyra e dytë nevojitet për ta ndryshuar përsëri drejtimin e dritës, në mënyrë që ajo të arrijë te syri i vëzhguesit.
+  </div>
+</section>
+
+<section class="section">
+  <h2>📌 Përmbledhje</h2>
+  <div class="summary">
+    <ul>
+      <li>Periskopi është pajisje optike që na ndihmon të shohim përtej pengesave.</li>
+      <li>Ai përdor pasqyrimin e dritës.</li>
+      <li>Periskopi i thjeshtë ka dy pasqyra paralele, të vendosura zakonisht në kënd rreth 45° ndaj tubit.</li>
+      <li>Drita pasqyrohet fillimisht nga pasqyra e sipërme dhe më pas nga pasqyra e poshtme, derisa arrin te syri.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" style="text-align:center">
+  <h2>🏁 Tani je gati!</h2>
+  <p>Ke mësuar si funksionon periskopi dhe si mund të ndërtosh një model të thjeshtë. Provoje me kujdes dhe shpjegoja shokëve rrugën që ndjek drita!</p>
+  <a class="back" href="klasa-6.html">← Kthehu te temat e Fizikës – Klasa 6</a>
+</section>
+
+</main>
+
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë
+</footer>
+
+<script>
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"b",q4:"b"};
+  let score=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected && selected.value===answers[q]) score++;
+  }
+  const messages=[
+    "Vazhdo të ushtrohesh! Lexo edhe një herë shpjegimin.",
+    "Mirë! Je duke kuptuar si funksionon periskopi.",
+    "Punë e mirë! Ke kuptuar pjesën më të madhe.",
+    "Shkëlqyeshëm! Ke vetëm një përgjigje për të përmirësuar.",
+    "Fantastike! I ke kuptuar të gjitha!"
+  ];
+  document.getElementById("quizResult").textContent=
+    "Rezultati: "+score+"/4. "+messages[score];
+}
+function resetQuiz(){
+  document.querySelectorAll('input[type="radio"]').forEach(el=>el.checked=false);
+  document.getElementById("quizResult").textContent="";
+}
+</script>
+</body>
+</html>
