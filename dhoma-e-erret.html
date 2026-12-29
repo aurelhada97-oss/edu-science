@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Veprimtari praktike për ndërtimin dhe kuptimin e dhomës së errët në fizikë, klasa 8.">
 <title>Dhoma e errët | Fizikë Klasa 8 – EDU SCIENCE</title>
+
 <style>
 :root{
   --navy:#102b50;
@@ -43,6 +45,7 @@ header small{display:block;color:#c9e8ff;font-size:11px}
   padding:9px 14px;
   font-size:13px;
 }
+.back:hover{background:#24466c}
 .hero{
   padding:48px 7%;
   background:
@@ -157,11 +160,18 @@ h3{color:#155c9b}
   padding:16px;
   color:white;
 }
+.simulator input[type="range"]{
+  width:100%;
+  accent-color:var(--cyan);
+  cursor:pointer;
+}
 canvas{
   display:block;
   width:100%;
+  height:auto;
+  aspect-ratio:760 / 320;
   max-width:760px;
-  margin:10px auto;
+  margin:14px auto;
   border-radius:10px;
   background:#142743;
 }
@@ -179,14 +189,26 @@ button{
   padding:11px 15px;
   font-weight:bold;
   cursor:pointer;
+  font-size:14px;
 }
+button:hover{filter:brightness(1.12)}
 button.secondary{background:#50677f}
-button:focus,input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible{
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
 #simText{
   background:#1a3859;
   border-radius:9px;
   padding:12px;
-  min-height:55px;
+  min-height:65px;
+}
+.sim-note{
+  color:#c8d9ec;
+  font-size:12px;
+  margin-top:8px;
 }
 .question{
   background:#f2f7fc;
@@ -194,13 +216,39 @@ button:focus,input:focus{outline:3px solid var(--cyan);outline-offset:2px}
   border-radius:11px;
   margin:12px 0;
 }
-.question label{display:block;margin:7px 0;cursor:pointer}
+.question label{
+  display:block;
+  margin:7px 0;
+  cursor:pointer;
+}
+.question input{accent-color:var(--blue)}
 .result{
   background:#eaf7f5;
   padding:12px;
   border-radius:9px;
   margin-top:12px;
   font-weight:bold;
+  min-height:45px;
+}
+.back-to-lessons{
+  text-align:center;
+  margin:35px 0 20px;
+}
+.back-to-lessons a{
+  display:inline-block;
+  padding:13px 22px;
+  background:linear-gradient(135deg,#1677d2,#0756a5);
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  border-radius:30px;
+  box-shadow:0 5px 15px rgba(22,119,210,.25);
+  transition:.2s;
+}
+.back-to-lessons a:hover{
+  background:#102b50;
+  transform:translateY(-2px);
 }
 footer{
   text-align:center;
@@ -213,10 +261,13 @@ footer{
   .hero{grid-template-columns:1fr;padding:36px 7%}
   .outcomes,.materials{grid-template-columns:1fr}
   section{padding:19px}
+  header{padding:14px 5%}
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div>
     <div class="logo">EDU <span>SCIENCE</span></div>
@@ -224,19 +275,23 @@ footer{
   </div>
   <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
 </header>
+
 <div class="hero">
   <div>
     <h1>Dhoma e errët</h1>
     <p>
-      A mund të krijojmë një figurë të një objekti pa përdorur lente?
-      Ndërto modelin e dhomës së errët dhe zbulo se si drita formon një figurë të përmbysur.
+      A mund të krijojmë figurën e një objekti pa përdorur lente?
+      Ndërto modelin e dhomës së errët dhe zbulo se si drita formon
+      një figurë të përmbysur.
     </p>
   </div>
   <div class="hero-art">
-    <div class="camera-icon"></div>
+    <div class="camera-icon" aria-hidden="true"></div>
   </div>
 </div>
+
 <main>
+
 <section>
   <h2>1. Situatë nga jeta e përditshme</h2>
   <div class="intro">
@@ -246,6 +301,7 @@ footer{
     Por pse figura shfaqet e përmbysur?
   </div>
 </section>
+
 <section>
   <h2>2. Rezultatet e të nxënit</h2>
   <div class="outcomes">
@@ -263,6 +319,7 @@ footer{
     </div>
   </div>
 </section>
+
 <section>
   <h2>3. Çfarë është dhoma e errët?</h2>
   <p>
@@ -278,32 +335,40 @@ footer{
   <p>
     Për këtë arsye, në ekran formohet një figurë e përmbysur.
   </p>
+
   <div class="diagram">
-    <svg viewBox="0 0 760 330" role="img" aria-label="Skemë e dhomës së errët ku rrezet kalojnë nëpër vrimë dhe formojnë figurë të përmbysur">
-      <rect x="0" y="0" width="760" height="330" rx="12" fill="#0c1d36"/>
+    <svg viewBox="0 0 760 330" role="img" aria-label="Skemë e dhomës së errët: rrezet e dritës kryqëzohen te vrima dhe formojnë figurë të përmbysur">
+      <rect width="760" height="330" rx="12" fill="#0c1d36"/>
       <text x="30" y="30" fill="#fff" font-size="16">Objekti</text>
       <text x="320" y="30" fill="#fff" font-size="16">Vrima</text>
       <text x="590" y="30" fill="#fff" font-size="16">Ekrani</text>
+
       <line x1="105" y1="95" x2="105" y2="235" stroke="#45d6c5" stroke-width="9" stroke-linecap="round"/>
-      <circle cx="105" cy="95" r="7" fill="#fff"/>
-      <circle cx="105" cy="235" r="7" fill="#fff"/>
+      <path d="M105 95 L91 117 L119 117 Z" fill="#45d6c5"/>
+
       <rect x="280" y="55" width="260" height="220" rx="5" fill="#203b5b" stroke="#8ba8c8" stroke-width="3"/>
       <rect x="276" y="145" width="8" height="20" fill="#45d6c5"/>
       <rect x="536" y="65" width="5" height="200" fill="#dbeafe"/>
+
       <line x1="105" y1="95" x2="280" y2="155" stroke="#ffce59" stroke-width="2.5"/>
       <line x1="280" y1="155" x2="536" y2="225" stroke="#ffce59" stroke-width="2.5"/>
       <line x1="105" y1="235" x2="280" y2="155" stroke="#45d6c5" stroke-width="2.5"/>
       <line x1="280" y1="155" x2="536" y2="95" stroke="#45d6c5" stroke-width="2.5"/>
+
       <path d="M590 225 L590 95" stroke="#45d6c5" stroke-width="9" stroke-linecap="round"/>
-      <circle cx="590" cy="225" r="7" fill="#fff"/>
-      <circle cx="590" cy="95" r="7" fill="#fff"/>
+      <path d="M590 225 L576 203 L604 203 Z" fill="#45d6c5"/>
+
+      <circle cx="280" cy="155" r="5" fill="#fff"/>
       <text x="30" y="265" fill="#cbdcf0" font-size="13">Objekt i ndriçuar</text>
       <text x="300" y="300" fill="#cbdcf0" font-size="13">Kuti e errët</text>
       <text x="560" y="265" fill="#cbdcf0" font-size="13">Figura e përmbysur</text>
     </svg>
   </div>
-  <p class="caption">Skemë ilustruese: rrezet nga pjesët e ndryshme të objektit kryqëzohen te vrima.</p>
+  <p class="caption">
+    Skemë ilustruese: rrezet nga pjesët e ndryshme të objektit kryqëzohen te vrima.
+  </p>
 </section>
+
 <section>
   <h2>4. Materialet e nevojshme</h2>
   <div class="materials">
@@ -315,6 +380,7 @@ footer{
     <div class="material"><span>📌</span><b>Shirit ngjitës</b><br>Për të fiksuar pjesët.</div>
   </div>
 </section>
+
 <section>
   <h2>5. Ndërtimi i dhomës së errët</h2>
   <div class="activity">
@@ -329,48 +395,65 @@ footer{
     </ol>
     <p><b>Vëzhgimi:</b> Figura duhet të shfaqet e përmbysur, megjithëse objekti është në pozicion normal.</p>
   </div>
+
   <div class="warning">
     <b>Siguria:</b> Mos e drejto vrimën drejt Diellit dhe mos e shiko Diellin përmes saj.
     Përdor objekte të ndriçuara në mjedis, por jo burime drite që mund të dëmtojnë sytë.
     Prerja e kartonit dhe hapja e vrimës bëhen me ndihmën e një të rrituri.
   </div>
 </section>
+
 <section>
   <h2>6. Simulim interaktiv: Si formohet figura?</h2>
   <p>
-    Ndrysho pozicionin e objektit dhe madhësinë e vrimës.
-    Vëzhgo si ndryshon figura e projektuar.
+    Ndrysho largësinë e objektit nga vrima dhe madhësinë e vrimës.
+    Vëzhgo si ndryshon madhësia, ndriçimi dhe qartësia e figurës së projektuar.
   </p>
+
   <div class="simulator">
-    <label for="distance">Largësia e objektit nga vrima:</label>
-    <input id="distance" type="range" min="1" max="10" value="5" style="width:100%">
+    <label for="distance"><b>Largësia e objektit nga vrima:</b></label>
+    <input id="distance" type="range" min="1" max="10" value="5">
     <p id="distanceValue">Largësia: mesatare</p>
-    <label for="hole">Madhësia e vrimës:</label>
-    <input id="hole" type="range" min="1" max="10" value="3" style="width:100%">
+
+    <label for="hole"><b>Madhësia e vrimës:</b></label>
+    <input id="hole" type="range" min="1" max="10" value="3">
     <p id="holeValue">Vrima: e vogël</p>
-    <canvas id="cameraCanvas" width="760" height="300"></canvas>
+
+    <canvas id="cameraCanvas" width="760" height="320"
+      role="img"
+      aria-label="Simulim skematik i dhomës së errët, ku objekti projektohet i përmbysur në ekran.">
+    </canvas>
+
     <div id="simText" aria-live="polite">
       Rrezet nga pjesa e sipërme dhe e poshtme e objektit kryqëzohen te vrima.
     </div>
+
+    <p class="sim-note">
+      Shënim: Simulimi është skematik. Përmasat dhe ndriçimi janë paraqitur në mënyrë ilustruese, jo si matje laboratorike.
+    </p>
+
     <div class="controls">
-      <button onclick="resetSimulation()" class="secondary">Rivendos simulimin</button>
+      <button type="button" onclick="resetSimulation()" class="secondary">Rivendos simulimin</button>
     </div>
   </div>
 </section>
+
 <section>
   <h2>7. Çfarë vërejmë gjatë eksperimentit?</h2>
   <ul>
     <li>Figura formohet e përmbysur.</li>
-    <li>Kur vrima është më e vogël, figura zakonisht bëhet më e qartë, por më e errët.</li>
+    <li>Kur vrima është e vogël, figura zakonisht bëhet më e qartë, por më e errët.</li>
     <li>Kur vrima zmadhohet shumë, figura bëhet më e ndritshme, por mund të humbasë qartësinë.</li>
     <li>Ndryshimi i largësisë së objektit nga vrima ndikon në madhësinë e figurës së projektuar.</li>
   </ul>
+
   <div class="intro">
     <b>Përfundim:</b> Dhoma e errët demonstron përhapjen drejtvizore të dritës.
     Figura e përmbysur formohet sepse rrezet nga pjesët e ndryshme të objektit kalojnë
     nëpër vrimën e vogël dhe kryqëzohen.
   </div>
 </section>
+
 <section>
   <h2>8. Pyetje për të menduar</h2>
   <p>
@@ -382,8 +465,10 @@ footer{
     dhe për faktin se ato vijnë nga pika të ndryshme të objektit.
   </p>
 </section>
+
 <section>
   <h2>9. Testo njohuritë</h2>
+
   <form id="quiz">
     <div class="question">
       <b>1. Çfarë është dhoma e errët?</b>
@@ -391,34 +476,46 @@ footer{
       <label><input type="radio" name="q1" value="b"> Një kuti e errët me vrimë të vogël dhe ekran.</label>
       <label><input type="radio" name="q1" value="c"> Një burim drite.</label>
     </div>
+
     <div class="question">
       <b>2. Pse figura shfaqet e përmbysur?</b>
       <label><input type="radio" name="q2" value="a"> Sepse rrezet kryqëzohen te vrima.</label>
       <label><input type="radio" name="q2" value="b"> Sepse ekrani rrotullohet.</label>
       <label><input type="radio" name="q2" value="c"> Sepse kutia është e bardhë.</label>
     </div>
+
     <div class="question">
       <b>3. Çfarë ndodh zakonisht kur vrima zmadhohet shumë?</b>
       <label><input type="radio" name="q3" value="a"> Figura bëhet gjithmonë më e qartë.</label>
       <label><input type="radio" name="q3" value="b"> Figura mund të bëhet më e paqartë.</label>
       <label><input type="radio" name="q3" value="c"> Drita nuk hyn më në kuti.</label>
     </div>
+
     <div class="question">
       <b>4. Çfarë tregon eksperimenti?</b>
       <label><input type="radio" name="q4" value="a"> Drita përhapet vetëm në kthesa.</label>
       <label><input type="radio" name="q4" value="b"> Drita nuk mund të kalojë nëpër vrima.</label>
       <label><input type="radio" name="q4" value="c"> Drita përhapet në vijë të drejtë.</label>
     </div>
+
     <div class="question">
       <b>5. Çfarë duhet të bëjmë për të parë një figurë më të qartë?</b>
       <label><input type="radio" name="q5" value="a"> Të zmadhojmë sa më shumë vrimën.</label>
       <label><input type="radio" name="q5" value="b"> Të përdorim një vrimë të vogël dhe të kufizojmë hyrjen e dritës anësore.</label>
       <label><input type="radio" name="q5" value="c"> Të hapim të gjitha anët e kutisë.</label>
     </div>
-    <button type="submit">Kontrollo përgjigjet</button>
-    <div class="result" id="quizResult" aria-live="polite"></div>
+
+    <div class="controls">
+      <button type="submit">Kontrollo përgjigjet</button>
+      <button type="reset" class="secondary">Pastro testin</button>
+    </div>
+
+    <div class="result" id="quizResult" aria-live="polite">
+      Zgjidh përgjigjet dhe kontrollo njohuritë e tua.
+    </div>
   </form>
 </section>
+
 <section>
   <h2>10. Përmbledhje</h2>
   <ul>
@@ -429,147 +526,290 @@ footer{
     <li>Dhoma e errët është një nga parimet që ndihmuan në zhvillimin e fotografisë.</li>
   </ul>
 </section>
-  
+
 <div class="back-to-lessons">
-  <a href="klasa-8.html">
-    ← Kthehu te temat e Fizikës – Klasa 8
-  </a>
+  <a href="klasa-8.html">← Kthehu te temat e Fizikës – Klasa 8</a>
 </div>
 
-<style>
-.back-to-lessons {
-  text-align:center;
-  margin:35px 0 20px;
-}
-
-.back-to-lessons a {
-  display:inline-block;
-  padding:13px 22px;
-  background:linear-gradient(135deg,#1677d2,#0756a5);
-  color:#ffffff;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:bold;
-  border-radius:30px;
-  box-shadow:0 5px 15px rgba(22,119,210,.25);
-  transition:.2s;
-}
-
-.back-to-lessons a:hover {
-  background:#102b50;
-  transform:translateY(-2px);
-}
-</style>
-
 </main>
+
 <footer>
   EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
   Krijuar dhe zhvilluar nga Aurel Hada.
 </footer>
+
 <script>
-const canvas=document.getElementById("cameraCanvas");
-const ctx=canvas.getContext("2d");
-const distance=document.getElementById("distance");
-const hole=document.getElementById("hole");
-function drawCamera(){
-  const d=Number(distance.value);
-  const h=Number(hole.value);
-  document.getElementById("distanceValue").textContent=
-    "Largësia: "+(d<=3?"e afërt":d<=7?"mesatare":"e largët");
-  document.getElementById("holeValue").textContent=
-    "Vrima: "+(h<=3?"e vogël":h<=7?"mesatare":"e madhe");
-  ctx.clearRect(0,0,760,300);
-  ctx.fillStyle="#142743";
-  ctx.fillRect(0,0,760,300);
-  // Objekt i thjeshtë
-  const objectX=80;
-  const objectHeight=35+d*5;
-  const objectTop=150-objectHeight;
-  const objectBottom=150+objectHeight;
-  ctx.strokeStyle="#45d6c5";
-  ctx.lineWidth=8;
+const canvas = document.getElementById("cameraCanvas");
+const ctx = canvas.getContext("2d");
+
+const distance = document.getElementById("distance");
+const hole = document.getElementById("hole");
+const distanceValue = document.getElementById("distanceValue");
+const holeValue = document.getElementById("holeValue");
+const simText = document.getElementById("simText");
+
+function drawArrow(x, top, bottom, color, lineWidth, direction){
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.lineCap = "round";
+
   ctx.beginPath();
-  ctx.moveTo(objectX,objectBottom);
-  ctx.lineTo(objectX,objectTop);
+  ctx.moveTo(x, bottom);
+  ctx.lineTo(x, top);
   ctx.stroke();
-  ctx.fillStyle="#45d6c5";
-  ctx.font="14px Arial";
-  ctx.fillText("Objekti",48,260);
-  // Kutia e errët
-  const boxX=300, boxW=350, boxY=45, boxH=210;
-  ctx.fillStyle="#203b5b";
-  ctx.fillRect(boxX,boxY,boxW,boxH);
-  ctx.fillStyle="#dbeafe";
-  ctx.fillRect(boxX+boxW-7,boxY+8,7,boxH-16);
-  // Vrima
-  const holeSize=2+h*1.2;
-  ctx.clearRect(boxX-3,150-holeSize,8,holeSize*2);
-  ctx.fillStyle="#45d6c5";
-  ctx.fillRect(boxX-2,150-holeSize,5,holeSize*2);
-  // Rrezet që kalojnë nëpër vrimë
-  const screenX=boxX+boxW-10;
-  const scale=0.65+(d/10)*0.55;
-  const topImage=150+objectHeight*scale;
-  const bottomImage=150-objectHeight*scale;
-  ctx.strokeStyle="#ffd166";
-  ctx.lineWidth=2;
-  ctx.beginPath();
-  ctx.moveTo(objectX,objectTop);
-  ctx.lineTo(boxX,150);
-  ctx.lineTo(screenX,topImage);
-  ctx.stroke();
-  ctx.strokeStyle="#45d6c5";
-  ctx.beginPath();
-  ctx.moveTo(objectX,objectBottom);
-  ctx.lineTo(boxX,150);
-  ctx.lineTo(screenX,bottomImage);
-  ctx.stroke();
-  // Figura e përmbysur në ekran
-  const brightness=0.35+h*0.045;
-  ctx.globalAlpha=Math.min(brightness,0.8);
-  ctx.strokeStyle="#f7d774";
-  ctx.lineWidth=7;
-  ctx.beginPath();
-  ctx.moveTo(screenX,topImage);
-  ctx.lineTo(screenX,bottomImage);
-  ctx.stroke();
-  ctx.globalAlpha=1;
-  ctx.fillStyle="#fff";
-  ctx.font="14px Arial";
-  ctx.fillText("Vrima",boxX-15,120);
-  ctx.fillText("Ekrani",screenX-30,275);
-  ctx.fillText("Figura e përmbysur",535,25);
-  document.getElementById("simText").textContent=
-    h<=3
-    ? "Vrima është e vogël: kalon më pak dritë, por figura mund të jetë më e qartë."
-    : h<=7
-    ? "Vrima është mesatare: kalon më shumë dritë, por figura mund të humbasë pak qartësinë."
-    : "Vrima është e madhe: kalon shumë dritë, por rrezet nga pika të ndryshme mbivendosen dhe figura bëhet më e paqartë.";
-  if(d>=8){
-    document.getElementById("simText").textContent +=
-      " Në këtë model, objekti është më larg dhe figura e projektuar paraqitet më e vogël.";
+
+  if(direction === "up"){
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.lineTo(x - 10, top + 14);
+    ctx.lineTo(x + 10, top + 14);
+    ctx.closePath();
+    ctx.fill();
+  }else{
+    ctx.beginPath();
+    ctx.moveTo(x, bottom);
+    ctx.lineTo(x - 10, bottom - 14);
+    ctx.lineTo(x + 10, bottom - 14);
+    ctx.closePath();
+    ctx.fill();
   }
 }
-distance.addEventListener("input",drawCamera);
-hole.addEventListener("input",drawCamera);
+
+function drawCamera(){
+  const d = Number(distance.value);
+  const h = Number(hole.value);
+
+  distanceValue.textContent =
+    "Largësia: " +
+    (d <= 3 ? "e afërt" : d <= 7 ? "mesatare" : "e largët");
+
+  holeValue.textContent =
+    "Vrima: " +
+    (h <= 3 ? "e vogël" : h <= 7 ? "mesatare" : "e madhe");
+
+  const objectX = 170 - (d - 1) * 12;
+  const apertureX = 280;
+  const screenX = 640;
+  const centerY = 160;
+  const objectHalf = 27;
+
+  const objectTop = centerY - objectHalf;
+  const objectBottom = centerY + objectHalf;
+
+  const objectDistance = apertureX - objectX;
+  const screenDistance = screenX - apertureX;
+
+  // Madhësia e figurës përcaktohet nga largësitë.
+  const imageHalf = objectHalf * screenDistance / objectDistance;
+
+  // Pjesa e sipërme e objektit formon pjesën e poshtme të figurës.
+  const imageTop = centerY - imageHalf;
+  const imageBottom = centerY + imageHalf;
+
+  // Përmasat e hapjes.
+  const apertureHeight = 2 + h * 1.1;
+
+  // Sfondi.
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#142743";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Kutia e errët.
+  ctx.fillStyle = "#203b5b";
+  ctx.fillRect(apertureX, 45, screenX - apertureX, 230);
+
+  // Konturi i kutisë.
+  ctx.strokeStyle = "#8ba8c8";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(apertureX, 45, screenX - apertureX, 230);
+
+  // Muri i përparmë me hapjen e vogël.
+  ctx.fillStyle = "#a9c3df";
+  ctx.fillRect(apertureX - 5, 45, 10, 115 - apertureHeight);
+  ctx.fillRect(apertureX - 5, 160 + apertureHeight, 10, 115 - apertureHeight);
+
+  // Rrezet kryesore.
+  ctx.lineWidth = 2;
+  ctx.setLineDash([]);
+
+  // Rrezja nga maja e objektit drejt pjesës së poshtme të ekranit.
+  ctx.strokeStyle = "#ffd166";
+  ctx.beginPath();
+  ctx.moveTo(objectX, objectTop);
+  ctx.lineTo(apertureX, centerY);
+  ctx.lineTo(screenX, imageBottom);
+  ctx.stroke();
+
+  // Rrezja nga baza e objektit drejt pjesës së sipërme të ekranit.
+  ctx.strokeStyle = "#45d6c5";
+  ctx.beginPath();
+  ctx.moveTo(objectX, objectBottom);
+  ctx.lineTo(apertureX, centerY);
+  ctx.lineTo(screenX, imageTop);
+  ctx.stroke();
+
+  // Disa rreze ndihmëse për të ilustruar hyrjen e dritës.
+  ctx.globalAlpha = 0.35;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "#ffffff";
+
+  ctx.beginPath();
+  ctx.moveTo(objectX, objectTop);
+  ctx.lineTo(apertureX, centerY - apertureHeight);
+  ctx.lineTo(screenX, imageBottom - apertureHeight * screenDistance / objectDistance);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(objectX, objectBottom);
+  ctx.lineTo(apertureX, centerY + apertureHeight);
+  ctx.lineTo(screenX, imageTop + apertureHeight * screenDistance / objectDistance);
+  ctx.stroke();
+
+  ctx.globalAlpha = 1;
+
+  // Ekrani.
+  ctx.fillStyle = "#dbeafe";
+  ctx.fillRect(screenX - 4, 55, 8, 210);
+
+  // Efekti i paqartësisë kur vrima zmadhohet.
+  const blurWidth = 1 + h * 0.75;
+  const brightness = Math.max(0.22, 0.78 - h * 0.045);
+
+  if(h >= 6){
+    ctx.globalAlpha = 0.18;
+    ctx.strokeStyle = "#ffd166";
+    ctx.lineWidth = blurWidth * 3;
+    ctx.beginPath();
+    ctx.moveTo(screenX, imageTop);
+    ctx.lineTo(screenX, imageBottom);
+    ctx.stroke();
+  }
+
+  // Figura në ekran.
+  ctx.globalAlpha = brightness;
+  drawArrow(
+    screenX,
+    imageTop,
+    imageBottom,
+    "#ffd166",
+    blurWidth,
+    "down"
+  );
+  ctx.globalAlpha = 1;
+
+  // Objekti.
+  drawArrow(
+    objectX,
+    objectTop,
+    objectBottom,
+    "#45d6c5",
+    7,
+    "up"
+  );
+
+  // Etiketat.
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 14px Arial";
+  ctx.fillText("OBJEKTI", objectX - 28, 30);
+  ctx.fillText("VRIMA", apertureX - 23, 30);
+  ctx.fillText("EKRANI", screenX - 32, 30);
+
+  ctx.fillStyle = "#cbdcf0";
+  ctx.font = "12px Arial";
+  ctx.fillText("Kutia e errët", 420, 298);
+  ctx.fillText("Rrezet e dritës", 350, 75);
+
+  // Përshkrimi i simulimit.
+  let message =
+    "Figura formohet e përmbysur: rrezja nga maja e objektit arrin në pjesën e poshtme të ekranit.";
+
+  if(h <= 3){
+    message +=
+      " Vrima është e vogël: kalon më pak dritë dhe figura zakonisht është më e qartë, por më e errët.";
+  }else if(h <= 7){
+    message +=
+      " Vrima është mesatare: kalon më shumë dritë, por mund të fillojë mbivendosja e rrezeve.";
+  }else{
+    message +=
+      " Vrima është e madhe: kalon më shumë dritë, por figura bëhet më e paqartë për shkak të mbivendosjes së rrezeve.";
+  }
+
+  if(d >= 8){
+    message +=
+      " Objekti është më larg dhe figura e projektuar është më e vogël.";
+  }else if(d <= 3){
+    message +=
+      " Objekti është më afër dhe figura e projektuar është më e madhe.";
+  }
+
+  simText.textContent = message;
+}
+
+distance.addEventListener("input", drawCamera);
+hole.addEventListener("input", drawCamera);
+
 function resetSimulation(){
-  distance.value=5;
-  hole.value=3;
+  distance.value = 5;
+  hole.value = 3;
   drawCamera();
 }
+
 drawCamera();
-document.getElementById("quiz").addEventListener("submit",function(e){
+
+// Kontrolli i testit.
+const quiz = document.getElementById("quiz");
+const quizResult = document.getElementById("quizResult");
+
+quiz.addEventListener("submit", function(e){
   e.preventDefault();
-  const answers={q1:"b",q2:"a",q3:"b",q4:"c",q5:"b"};
-  let score=0;
+
+  const answers = {
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"c",
+    q5:"b"
+  };
+
+  let score = 0;
+  let unanswered = [];
+
   for(const key in answers){
-    const selected=document.querySelector('input[name="'+key+'"]:checked');
-    if(selected && selected.value===answers[key])score++;
+    const selected = quiz.querySelector(
+      'input[name="' + key + '"]:checked'
+    );
+
+    if(!selected){
+      unanswered.push(key);
+    }else if(selected.value === answers[key]){
+      score++;
+    }
   }
-  document.getElementById("quizResult").textContent=
-    "Rezultati yt: "+score+" / 5. "+
-    (score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pjesët ku gabove.":"Rilexo shpjegimin dhe provo përsëri.");
+
+  if(unanswered.length > 0){
+    quizResult.textContent =
+      "Ke lënë pa përgjigje " + unanswered.length +
+      " pyetje. Plotëso të pesë pyetjet për të marrë rezultatin.";
+    return;
+  }
+
+  quizResult.textContent =
+    "Rezultati yt: " + score + " / 5. " +
+    (score === 5
+      ? "Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet."
+      : score >= 3
+      ? "Mirë! Rishiko pjesët ku gabove dhe provo përsëri."
+      : "Rilexo shpjegimin dhe provo përsëri.");
+});
+
+quiz.addEventListener("reset", function(){
+  requestAnimationFrame(function(){
+    quizResult.textContent =
+      "Zgjidh përgjigjet dhe kontrollo njohuritë e tua.";
+  });
 });
 </script>
+
 </body>
 </html>
