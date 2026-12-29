@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momenti | Fizikë 9 - EDU SCIENCE</title>
+<meta name="description" content="Mëso momentin e forcës, krahun e forcës dhe efektin rrotullues me shpjegime, shembuj dhe ushtrime interaktive.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#23364d;
+  --muted:#60758d;
+  --white:#fff;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fd;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c5d9ef;border-left:3px solid var(--cyan);padding-left:10px}
+nav a{
+  color:white;text-decoration:none;font-size:14px;
+  margin-left:15px;font-weight:600
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#125da3);
+  color:white;padding:55px 7%;
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"M = F · d";
+  position:absolute;right:5%;top:20px;
+  font-size:clamp(35px,7vw,85px);
+  font-weight:900;color:rgba(255,255,255,.08);
+  transform:rotate(-9deg);
+}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 12px}
+.hero p{max-width:680px;color:#e2efff;font-size:17px}
+.hero-tag{
+  display:inline-block;background:rgba(69,214,197,.17);
+  color:#9ff5e8;border:1px solid rgba(69,214,197,.5);
+  padding:6px 13px;border-radius:30px;font-size:13px;font-weight:bold
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;border-radius:18px;padding:25px;
+  margin:22px 0;box-shadow:var(--shadow);
+  border:1px solid #e5edf7;
+}
+h2{color:var(--navy);margin-top:0;font-size:25px}
+h3{color:#145b9e}
+.lead{font-size:17px}
+.callout{
+  background:#eaf6ff;border-left:5px solid var(--blue);
+  border-radius:10px;padding:16px;margin:18px 0
+}
+.green{
+  background:#eafaf6;border-left:5px solid #20ad8d;
+  border-radius:10px;padding:16px;margin:18px 0
+}
+.formula{
+  background:linear-gradient(135deg,#102b50,#176bb5);
+  color:white;text-align:center;border-radius:16px;
+  padding:25px;margin:20px 0
+}
+.formula strong{font-size:clamp(30px,5vw,43px);display:block}
+.formula small{color:#d4eaff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.mini{
+  background:#f5f9ff;border:1px solid #e0ebf7;
+  padding:18px;border-radius:13px
+}
+.mini h3{margin-top:0}
+.diagram{
+  background:#f4f9ff;border-radius:15px;padding:15px;
+  text-align:center;overflow:hidden;margin:18px 0
+}
+.diagram svg{max-width:100%;height:auto}
+.example{
+  border:1px solid #dce8f5;border-radius:13px;
+  padding:17px;margin:14px 0;background:#fbfdff
+}
+.step{margin:7px 0}
+.step b{color:#145b9e}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{padding:11px;border:1px solid #dce6f1;text-align:left}
+th{background:#eaf3fd;color:var(--navy)}
+button{
+  border:0;background:var(--blue);color:white;
+  padding:11px 17px;border-radius:9px;font-weight:bold;
+  cursor:pointer;margin:5px 3px
+}
+button:hover{filter:brightness(.93)}
+input[type=number]{
+  width:100%;padding:11px;border:1px solid #bdcddd;
+  border-radius:9px;font-size:16px;margin:5px 0 12px
+}
+label{font-weight:bold;display:block;color:var(--navy)}
+.result{
+  background:#eafaf6;color:#075d4e;border-radius:10px;
+  padding:14px;margin-top:12px;font-weight:bold;min-height:45px
+}
+.question{
+  padding:15px;border:1px solid #dce8f5;
+  border-radius:12px;margin:14px 0;background:#fbfdff
+}
+.question p{font-weight:bold;margin-top:0}
+.question label{font-weight:normal;color:var(--text);margin:7px 0}
+.feedback{font-weight:bold;margin-top:8px}
+footer{
+  text-align:center;background:var(--navy);color:#d8e8f8;
+  padding:25px 15px;margin-top:40px;font-size:13px
+}
+.back{
+  display:inline-block;text-decoration:none;
+  background:#e7f1fc;color:#145b9e;
+  padding:11px 17px;border-radius:10px;font-weight:bold
+}
+@media(max-width:700px){
+  header{justify-content:center;text-align:center}
+  nav{width:100%;text-align:center}
+  nav a{margin:5px 8px;display:inline-block}
+  .grid{grid-template-columns:1fr}
+  .card{padding:18px}
+  .hero{padding:40px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="klasa-9.html">Klasa 9</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">FIZIKË · KLASA 9 · TEMA 2</span>
+    <h1>Momenti i forcës</h1>
+    <p>
+      Pse është më e lehtë të hapim një derë duke e shtyrë pranë dorezës?
+      Si ndikon largësia nga boshti i rrotullimit në efektin e forcës?
+      Zbulo si krijohet momenti i forcës!
+    </p>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini">
+      <h3>Niveli bazë</h3>
+      <p>Përkufizon momentin e forcës dhe identifikon boshtin e rrotullimit.</p>
+    </div>
+    <div class="mini">
+      <h3>Niveli mesatar</h3>
+      <p>Llogarit momentin e forcës duke përdorur forcën dhe krahun e saj.</p>
+    </div>
+    <div class="mini">
+      <h3>Niveli i avancuar</h3>
+      <p>Analizon si ndryshon momenti kur ndryshon forca ose largësia nga boshti.</p>
+    </div>
+    <div class="mini">
+      <h3>Zbatim praktik</h3>
+      <p>Shpjegon përdorimin e momentit në mjete dhe situata të përditshme.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🔎 Situata e të nxënit</h2>
+  <p class="lead">
+    Imagjino se po përpiqesh të hapësh një derë të rëndë.
+    Nëse e shtyn pranë menteshave, dera hapet me vështirësi.
+    Nëse e shtyn te doreza, ajo hapet më lehtë.
+  </p>
+  <div class="diagram">
+    <svg viewBox="0 0 650 220" role="img" aria-label="Ilustrim i derës me mentesha, dorezë dhe forcë shtytëse">
+      <rect x="175" y="25" width="270" height="165" rx="5" fill="#d9e9f8" stroke="#145b9e" stroke-width="4"/>
+      <line x1="175" y1="25" x2="175" y2="190" stroke="#102b50" stroke-width="8"/>
+      <circle cx="185" cy="65" r="7" fill="#102b50"/>
+      <circle cx="185" cy="150" r="7" fill="#102b50"/>
+      <circle cx="415" cy="110" r="8" fill="#1677d2"/>
+      <path d="M520 110 L430 110" stroke="#e34b4b" stroke-width="5" fill="none"/>
+      <path d="M442 98 L430 110 L442 122" stroke="#e34b4b" stroke-width="5" fill="none"/>
+      <text x="470" y="90" fill="#c0392b" font-size="15" font-weight="bold">Forca</text>
+      <text x="320" y="215" fill="#102b50" font-size="15" text-anchor="middle">Dera rrotullohet rreth menteshave</text>
+      <text x="90" y="115" fill="#102b50" font-size="14">Boshti</text>
+    </svg>
+  </div>
+  <div class="callout">
+    <b>Pyetje:</b> Pse doreza vendoset larg menteshave dhe jo pranë tyre?
+    Mendo përpara se të lexosh shpjegimin!
+  </div>
+</section>
+
+<section class="card">
+  <h2>1. Çfarë është momenti i forcës?</h2>
+  <p>
+    Kur një forcë vepron mbi një trup që mund të rrotullohet rreth një boshti,
+    ajo mund të shkaktojë rrotullimin e tij. Efekti rrotullues i forcës quhet
+    <b>moment i forcës</b>.
+  </p>
+  <p>
+    Momenti varet nga dy madhësi:
+  </p>
+  <ul>
+    <li><b>Forca (F):</b> sa e madhe është forca që vepron.</li>
+    <li><b>Krahu i forcës (d):</b> largësia pingule nga boshti i rrotullimit
+      deri te drejtëza përgjatë së cilës vepron forca.</li>
+  </ul>
+
+  <div class="formula">
+    <strong>M = F · d</strong>
+    <small>Momenti = Forca × Krahu i forcës</small>
+  </div>
+
+  <p>
+    Në këtë formulë, forca duhet të jetë pingule me krahun e saj.
+    Kur forca vepron në drejtime të tjera, përdoret përbërësi pingul i forcës.
+    Në këtë temë do të punojmë me raste kur forca është pingule me krahun.
+  </p>
+
+  <div class="green">
+    <b>Njësia matëse:</b> Momenti matet me njuton-metër (N·m).
+    Nëse forca është 10 N dhe krahu 0,5 m, momenti është 5 N·m.
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Krahu i forcës</h2>
+  <p>
+    Krahu i forcës nuk është gjithmonë gjatësia e objektit.
+    Ai është largësia më e shkurtër, pra pingule, nga boshti i rrotullimit
+    deri te drejtëza e veprimit të forcës.
+  </p>
+  <div class="diagram">
+    <svg viewBox="0 0 650 250" role="img" aria-label="Skemë e krahut të forcës si largësi pingule nga boshti te drejtëza e forcës">
+      <line x1="95" y1="185" x2="555" y2="185" stroke="#102b50" stroke-width="7"/>
+      <circle cx="95" cy="185" r="11" fill="#e34b4b"/>
+      <line x1="390" y1="185" x2="390" y2="45" stroke="#1677d2" stroke-width="4" stroke-dasharray="8 6"/>
+      <path d="M375 65 L390 40 L405 65" stroke="#1677d2" stroke-width="4" fill="none"/>
+      <line x1="95" y1="185" x2="390" y2="185" stroke="#20ad8d" stroke-width="5"/>
+      <path d="M375 185 L390 185 L390 170" stroke="#20ad8d" stroke-width="3" fill="none"/>
+      <text x="90" y="220" fill="#c0392b" font-size="15">Boshti</text>
+      <text x="240" y="170" fill="#087b65" font-size="17" font-weight="bold">d</text>
+      <text x="405" y="55" fill="#145b9e" font-size="16">Drejtimi i forcës</text>
+      <text x="410" y="205" fill="#102b50" font-size="14">Krahu i forcës</text>
+    </svg>
+    <small style="color:#60758d">Skemë shpjeguese: krahu d matet pingul me drejtëzën e forcës.</small>
+  </div>
+  <div class="callout">
+    <b>Kujdes!</b> Mos e ngatërro krahun e forcës me gjatësinë e levës.
+    Në formulë përdoret largësia pingule nga boshti te drejtëza e veprimit të forcës.
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Nga çfarë varet momenti?</h2>
+  <div class="grid">
+    <div class="mini">
+      <h3>Kur rritet forca</h3>
+      <p>Nëse krahu mbetet i njëjtë, një forcë më e madhe krijon moment më të madh.</p>
+      <p><b>Shembull:</b> Shtyrja më e fortë e dorezës së derës.</p>
+    </div>
+    <div class="mini">
+      <h3>Kur rritet krahu</h3>
+      <p>Nëse forca mbetet e njëjtë, një krah më i gjatë krijon moment më të madh.</p>
+      <p><b>Shembull:</b> Një çelës më i gjatë e lehtëson lirimin e një dadoje.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>Forca</th><th>Krahu</th><th>Momenti</th></tr>
+    <tr><td>10 N</td><td>0,2 m</td><td>2 N·m</td></tr>
+    <tr><td>10 N</td><td>0,4 m</td><td>4 N·m</td></tr>
+    <tr><td>20 N</td><td>0,2 m</td><td>4 N·m</td></tr>
+  </table>
+  <p>
+    Vëre: dyfishimi i forcës ose i krahut e dyfishon momentin,
+    nëse madhësia tjetër nuk ndryshon.
+  </p>
+</section>
+
+<section class="card">
+  <h2>4. Drejtimi i rrotullimit</h2>
+  <p>
+    Momenti mund të shkaktojë rrotullim në drejtim të akrepave të orës
+    ose në drejtim të kundërt.
+  </p>
+  <div class="grid">
+    <div class="mini" style="text-align:center">
+      <div style="font-size:50px;color:#1677d2">↻</div>
+      <h3>Në drejtim të akrepave</h3>
+      <p>Rrotullim në drejtimin e lëvizjes së akrepave të orës.</p>
+    </div>
+    <div class="mini" style="text-align:center">
+      <div style="font-size:50px;color:#20ad8d">↺</div>
+      <h3>Në drejtim të kundërt</h3>
+      <p>Rrotullim në drejtimin e kundërt të akrepave të orës.</p>
+    </div>
+  </div>
+  <p>
+    Kur mbi një trup veprojnë disa forca, secila mund të krijojë moment
+    në një drejtim të caktuar. Për të kuptuar efektin e tyre të përbashkët,
+    duhet të marrim parasysh drejtimin e secilit moment.
+  </p>
+  <div class="callout">
+    Kjo ide do të përdoret më tej te tema <b>“Momentet dhe baraspesha”</b>.
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Momenti në jetën e përditshme</h2>
+  <div class="grid">
+    <div class="mini">
+      <h3>🚪 Dera</h3>
+      <p>Doreza vendoset larg menteshave për të krijuar moment më të madh me të njëjtën forcë.</p>
+    </div>
+    <div class="mini">
+      <h3>🔧 Çelësi i dados</h3>
+      <p>Një çelës më i gjatë jep krah më të madh dhe e bën më të lehtë rrotullimin e dados.</p>
+    </div>
+    <div class="mini">
+      <h3>🚲 Pedalet</h3>
+      <p>Forca e këmbës mbi pedalin krijon moment që ndihmon rrotullimin e mekanizmit.</p>
+    </div>
+    <div class="mini">
+      <h3>🛠️ Hapësja</h3>
+      <p>Hapësja e shisheve përdor momentin për të ngritur kapakun.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Shembuj të zgjidhur</h2>
+
+  <div class="example">
+    <h3>Shembulli 1 – Llogaritja e momentit</h3>
+    <p>Një forcë prej 25 N vepron pingul në një krah me gjatësi 0,4 m. Gjej momentin.</p>
+    <div class="step"><b>Të dhënat:</b> F = 25 N; d = 0,4 m</div>
+    <div class="step"><b>Formula:</b> M = F · d</div>
+    <div class="step"><b>Zëvendësimi:</b> M = 25 · 0,4</div>
+    <div class="step"><b>Përgjigjja:</b> M = 10 N·m</div>
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 2 – Gjetja e forcës</h3>
+    <p>Një moment prej 18 N·m krijohet nga një forcë që vepron në krahun 0,6 m. Gjej forcën.</p>
+    <div class="step"><b>Të dhënat:</b> M = 18 N·m; d = 0,6 m</div>
+    <div class="step"><b>Formula e shndërruar:</b> F = M / d</div>
+    <div class="step"><b>Zëvendësimi:</b> F = 18 / 0,6</div>
+    <div class="step"><b>Përgjigjja:</b> F = 30 N</div>
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 3 – Gjetja e krahut</h3>
+    <p>Një forcë prej 40 N krijon moment 12 N·m. Sa është krahu i forcës?</p>
+    <div class="step"><b>Të dhënat:</b> M = 12 N·m; F = 40 N</div>
+    <div class="step"><b>Formula e shndërruar:</b> d = M / F</div>
+    <div class="step"><b>Zëvendësimi:</b> d = 12 / 40</div>
+    <div class="step"><b>Përgjigjja:</b> d = 0,3 m</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Eksperiment virtual – Ndrysho forcën dhe krahun</h2>
+  <p>
+    Ndrysho vlerat dhe vëzhgo si ndryshon momenti.
+    Në këtë simulim forca vepron pingul me krahun.
+  </p>
+  <div class="grid">
+    <div>
+      <label for="force">Forca (N)</label>
+      <input id="force" type="number" min="0" max="1000" step="1" value="20">
+    </div>
+    <div>
+      <label for="arm">Krahu (m)</label>
+      <input id="arm" type="number" min="0" max="100" step="0.1" value="0.5">
+    </div>
+  </div>
+  <button onclick="calculateMoment()">Llogarit momentin</button>
+  <button onclick="resetMoment()" style="background:#60758d">Rivendos</button>
+  <div class="result" id="momentResult" aria-live="polite">Momenti: 10 N·m</div>
+  <div class="diagram">
+    <svg viewBox="0 0 600 190" role="img" aria-label="Simulim i një krahu horizontal me bosht në njërin skaj dhe forcë pingule">
+      <circle cx="90" cy="130" r="13" fill="#e34b4b"/>
+      <line x1="90" y1="130" x2="470" y2="130" stroke="#102b50" stroke-width="9" stroke-linecap="round"/>
+      <path d="M470 130 L470 35 M455 55 L470 32 L485 55" stroke="#1677d2" stroke-width="5" fill="none"/>
+      <text x="90" y="165" fill="#c0392b" font-size="15" text-anchor="middle">Boshti</text>
+      <text x="280" y="115" fill="#087b65" font-size="18" font-weight="bold">Krahu d</text>
+      <text x="490" y="40" fill="#145b9e" font-size="15">F</text>
+    </svg>
+    <small style="color:#60758d">Skemë ilustruese e forcës pingule me krahun.</small>
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Ushtrime për të menduar dhe zgjidhur</h2>
+  <p class="lead">Puno me kujdes. Shkruaj formulën, zëvendëso të dhënat dhe vendos njësinë matëse.</p>
+
+  <div class="example">
+    <h3>Niveli bazë</h3>
+    <ol>
+      <li>Një forcë 15 N vepron në një krah 0,2 m. Llogarit momentin.</li>
+      <li>Një forcë 50 N krijon moment 20 N·m. Gjej krahun.</li>
+      <li>Çfarë ndodh me momentin nëse forca dyfishohet dhe krahu mbetet i pandryshuar?</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <h3>Niveli mesatar</h3>
+    <ol start="4">
+      <li>Një çelës ka gjatësi 0,35 m. Një forcë 60 N vepron pingul në skajin e tij. Gjej momentin.</li>
+      <li>Një moment prej 36 N·m krijohet nga një forcë 90 N. Sa është krahu?</li>
+      <li>Dy persona ushtrojnë secili forcë 30 N, por njëri vepron në krah 0,2 m dhe tjetri në krah 0,5 m. Llogarit të dy momentet dhe krahasoji.</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <h3>Niveli i avancuar ⭐</h3>
+    <ol start="7">
+      <li>Një mekanizëm duhet të krijojë moment 48 N·m. Në dispozicion është një forcë 80 N. Sa duhet të jetë krahu minimal i forcës, nëse ajo vepron pingul?</li>
+      <li>Një forcë prej 40 N vepron në një krah 0,25 m. Forca rritet me 50%, ndërsa krahu zvogëlohet me 20%. Llogarit momentin e ri dhe krahasoje me momentin fillestar.</li>
+      <li>Një nxënës thotë: “Nëse e shtyj një derë dy herë më larg nga menteshat, momenti bëhet dy herë më i madh.” A është gjithmonë e saktë? Shpjego kushtin që duhet të plotësohet.</li>
+      <li>Një forcë 120 N krijon moment 42 N·m. Një nxënës e zëvendëson krahun me 0,5 m. A do të krijohet i njëjti moment? Argumento me llogaritje.</li>
+    </ol>
+  </div>
+
+  <div class="green">
+    <b>Pyetje sfiduese:</b> Pse një çelës i gjatë mund të jetë më i dobishëm se një çelës i shkurtër,
+    edhe kur ushtrojmë të njëjtën forcë? Shpjego duke përdorur konceptin e momentit.
+  </div>
+</section>
+
+<section class="card">
+  <h2>9. Testo njohuritë – Vetëvlerësim</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje dhe në fund kontrollo rezultatin.</p>
+  <form id="quiz">
+
+    <div class="question">
+      <p>1. Çfarë përshkruan momenti i forcës?</p>
+      <label><input type="radio" name="q1" value="a"> Madhësinë e masës së trupit</label>
+      <label><input type="radio" name="q1" value="b"> Efektin rrotullues të forcës</label>
+      <label><input type="radio" name="q1" value="c"> Shpejtësinë e trupit</label>
+    </div>
+
+    <div class="question">
+      <p>2. Cila është formula e momentit kur forca vepron pingul me krahun?</p>
+      <label><input type="radio" name="q2" value="a"> M = F · d</label>
+      <label><input type="radio" name="q2" value="b"> M = F / d</label>
+      <label><input type="radio" name="q2" value="c"> M = F + d</label>
+    </div>
+
+    <div class="question">
+      <p>3. Cila është njësia matëse e momentit?</p>
+      <label><input type="radio" name="q3" value="a"> N</label>
+      <label><input type="radio" name="q3" value="b"> m</label>
+      <label><input type="radio" name="q3" value="c"> N·m</label>
+    </div>
+
+    <div class="question">
+      <p>4. Një forcë 20 N vepron në krahun 0,3 m. Momenti është:</p>
+      <label><input type="radio" name="q4" value="a"> 6 N·m</label>
+      <label><input type="radio" name="q4" value="b"> 60 N·m</label>
+      <label><input type="radio" name="q4" value="c"> 20,3 N·m</label>
+    </div>
+
+    <div class="question">
+      <p>5. Nëse forca mbetet e njëjtë dhe krahu dyfishohet, momenti:</p>
+      <label><input type="radio" name="q5" value="a"> Përgjysmohet</label>
+      <label><input type="radio" name="q5" value="b"> Dyfishohet</label>
+      <label><input type="radio" name="q5" value="c"> Nuk ndryshon</label>
+    </div>
+
+    <div class="question">
+      <p>6. Krahu i forcës është:</p>
+      <label><input type="radio" name="q6" value="a"> Largësia pingule nga boshti te drejtëza e forcës</label>
+      <label><input type="radio" name="q6" value="b"> Gjithmonë gjatësia e plotë e objektit</label>
+      <label><input type="radio" name="q6" value="c"> Masa e objektit</label>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="document.getElementById('quizResult').innerHTML='';document.querySelectorAll('.feedback').forEach(e=>e.innerHTML='')" style="background:#60758d">Fillo përsëri</button>
+  </form>
+  <div class="result" id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2>10. Veprimtari praktike – Krahasimi i momentit</h2>
+  <h3>Qëllimi</h3>
+  <p>Të vëzhgojmë si ndikon largësia nga boshti në efektin rrotullues të së njëjtës forcë.</p>
+
+  <h3>Materialet</h3>
+  <ul>
+    <li>Një vizore e fortë ose shirit i lehtë.</li>
+    <li>Një gomë ose mbështetëse e qëndrueshme si pikë mbështetëse.</li>
+    <li>Një objekt i vogël me masë të përshtatshme.</li>
+  </ul>
+
+  <h3>Hapat</h3>
+  <ol>
+    <li>Vendos vizoren mbi mbështetëse në mënyrë që të mund të rrotullohet.</li>
+    <li>Vendos objektin në një largësi të caktuar nga pika e mbështetjes.</li>
+    <li>Vëzhgo efektin e rrotullimit.</li>
+    <li>Ndrysho largësinë e objektit dhe krahaso efektin.</li>
+    <li>Shëno vëzhgimet dhe nxirr një përfundim.</li>
+  </ol>
+  <div class="callout">
+    <b>Kujdes:</b> Përdor objekte të lehta dhe mbështetje të qëndrueshme.
+    Mos përdor objekte të rënda ose mjete të mprehta.
+    Kjo veprimtari është demonstrim cilësor; mos i trajto rezultatet si matje të sakta
+    të momentit nëse forca nuk është matur.
+  </div>
+</section>
+
+<section class="card">
+  <h2>11. Përmbledhje e mësimit</h2>
+  <ul>
+    <li>Momenti i forcës përshkruan efektin rrotullues të një force.</li>
+    <li>Kur forca vepron pingul me krahun, momenti llogaritet me formulën M = F · d.</li>
+    <li>Krahu është largësia pingule nga boshti te drejtëza e veprimit të forcës.</li>
+    <li>Momenti matet me N·m.</li>
+    <li>Momenti rritet kur rritet forca ose krahu, duke mbajtur të pandryshuar madhësinë tjetër.</li>
+    <li>Momenti mund të shkaktojë rrotullim në dy drejtime të kundërta.</li>
+  </ul>
+  <div class="formula">
+    <strong>M = F · d</strong>
+    <small>Mos harro: forca duhet të veprojë pingul me krahun në rastet që llogaritëm.</small>
+  </div>
+  <p class="lead"><b>Mendo:</b> Ku mund ta vëresh momentin e forcës në shtëpi, në shkollë ose gjatë sportit?</p>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+</div>
+
+</main>
+
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function calculateMoment(){
+  const F=Number(document.getElementById("force").value);
+  const d=Number(document.getElementById("arm").value);
+  const out=document.getElementById("momentResult");
+
+  if(!Number.isFinite(F)||!Number.isFinite(d)||F<0||d<0||
+     document.getElementById("force").value===""||
+     document.getElementById("arm").value===""){
+    out.textContent="Vendos vlera të vlefshme, zero ose më të mëdha.";
+    return;
+  }
+
+  const M=F*d;
+  out.textContent="Momenti i forcës është: "+Number(M.toFixed(4))+" N·m";
+}
+
+function resetMoment(){
+  document.getElementById("force").value=20;
+  document.getElementById("arm").value=0.5;
+  document.getElementById("momentResult").textContent="Momenti: 10 N·m";
+}
+
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"c",q4:"a",q5:"b",q6:"a"};
+  let score=0;
+  let unanswered=0;
+
+  Object.keys(answers).forEach((q,index)=>{
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    const question=document.querySelectorAll(".question")[index];
+    let feedback=question.querySelector(".feedback");
+
+    if(!feedback){
+      feedback=document.createElement("div");
+      feedback.className="feedback";
+      question.appendChild(feedback);
+    }
+
+    if(!selected){
+      unanswered++;
+      feedback.textContent="Nuk është zgjedhur përgjigje.";
+      feedback.style.color="#b36b00";
+    }else if(selected.value===answers[q]){
+      score++;
+      feedback.textContent="✓ Saktë!";
+      feedback.style.color="#087b65";
+    }else{
+      feedback.textContent="✗ Jo e saktë. Provo ta kuptosh arsyen.";
+      feedback.style.color="#c0392b";
+    }
+  });
+
+  const result=document.getElementById("quizResult");
+  if(unanswered>0){
+    result.textContent="Ke lënë pa përgjigje "+unanswered+" pyetje. Rezultati aktual: "+score+"/6.";
+  }else{
+    result.textContent="Rezultati yt: "+score+"/6. "+
+      (score===6?"Shkëlqyeshëm!":score>=4?"Punë e mirë! Rishiko pyetjet e gabuara.":"Rilexo shpjegimin dhe provo përsëri.");
+  }
+}
+</script>
+<script src="kalkulator.js"></script>
+</body>
+</html>
