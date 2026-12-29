@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -21,6 +22,7 @@ header{background:linear-gradient(120deg,#102b50,#145a9c);color:white;padding:17
 .brand span{color:var(--cyan)}
 .tagline{font-size:12px;color:#d5eaff;border-left:3px solid var(--cyan);padding-left:10px}
 nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
+nav a:hover{text-decoration:underline}
 .hero{padding:48px 6%;background:radial-gradient(circle at 80% 30%,rgba(69,214,197,.2),transparent 28%),linear-gradient(120deg,#102b50,#1767ad);color:white}
 .hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
 .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 15px}
@@ -42,6 +44,7 @@ h3{color:#145a9c;margin-bottom:8px}
 .star{display:inline-block;background:#fff0cf;color:#8b5700;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:7px}
 details{margin-top:12px;background:white;border-radius:9px}
 summary{cursor:pointer;color:#1264aa;font-weight:bold;padding:8px}
+summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0ad32;outline-offset:3px}
 .answer{background:#eaf8f7;border-left:4px solid #22b8a8;padding:14px;border-radius:9px;margin-top:8px}
 .note{background:#fff7e8;border-left:4px solid #efa92d;padding:14px;border-radius:9px;margin:15px 0}
 .key{background:#eaf8f7;border-left:4px solid #22b8a8;padding:14px;border-radius:9px;margin:15px 0}
@@ -60,6 +63,9 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
  nav a{margin-left:0;margin-right:12px}
  .card{padding:18px}
 }
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -68,11 +74,12 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     <div class="brand">EDU <span>SCIENCE</span></div>
     <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
   </div>
-  <nav>
+  <nav aria-label="Navigimi kryesor">
     <a href="index.html">⌂ Kryefaqja</a>
     <a href="klasa-8.html">Fizikë – Klasa 8</a>
   </nav>
 </header>
+
 <section class="hero">
   <div class="hero-inner">
     <div>
@@ -80,9 +87,10 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       <h1>Ushtrime II – Optika</h1>
       <p>Arsyeto, ndërto skema, zbato ligjet e dritës dhe zgjidh probleme që kërkojnë më shumë se një hap.</p>
     </div>
-    <div class="hero-art">🔬 ✨</div>
+    <div class="hero-art" aria-hidden="true">🔬 ✨</div>
   </div>
 </section>
+
 <main class="container">
 <section class="card">
   <h2>1. Situatë problemore</h2>
@@ -92,6 +100,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     Për t'i zgjidhur këto probleme, nuk mjafton të kujtojnë përkufizimet. Duhet të lidhin disa njohuri dhe të argumentojnë çdo hap.
   </div>
 </section>
+
 <section class="card">
   <h2>2. Rezultatet e të nxënit</h2>
   <div class="outcomes">
@@ -109,23 +118,30 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     </div>
   </div>
 </section>
+
 <section class="card">
   <h2>3. Kujtesë teorike dhe marrëdhënie të rëndësishme</h2>
   <div class="formula">Këndi i rënies = Këndi i pasqyrimit</div>
   <p>Këto kënde maten gjithmonë nga pingulja me sipërfaqen, jo nga vetë sipërfaqja.</p>
+
   <div class="formula">Largësia objekt–pasqyrë = Largësia shëmbëllim–pasqyrë</div>
   <p>Shëmbëllimi në pasqyrën e rrafshët është virtual, i drejtë dhe me madhësi të njëjtë me objektin.</p>
+
   <div class="formula">Këndi me pingulen + këndi me sipërfaqen = 90°</div>
   <p>Kjo marrëdhënie përdoret kur këndi jepet në raport me sipërfaqen dhe kërkohet këndi i rënies.</p>
+
   <div class="formula">Këndi i rënies &lt; këndi kritik → përthyerje</div>
   <div class="formula">Këndi i rënies = këndi kritik → rrezja e përthyer shkon përgjatë kufirit</div>
   <div class="formula">Këndi i rënies &gt; këndi kritik → pasqyrim i plotë i brendshëm</div>
+
   <div class="note">
-    Për ushtrimet e kësaj teme, kur thuhet se drita kalon nga uji në ajër, përdorim kënd kritik afërsisht 49°. Kjo vlerë është e përafërt.
+    Për ushtrimet ku jepet këndi kritik 49°, përdore këtë vlerë të rrumbullakosur si të dhënë të problemit. Në kushte të zakonshme, për kalimin nga uji në ajër, këndi kritik është afërsisht 48,8°. Pra, 49° është një përafrim shkollor; në llogaritje më të sakta duhet përdorur vlera e llogaritur nga treguesit e përthyerjes.
   </div>
 </section>
+
 <section class="card">
   <h2>4. Shembuj të zgjidhur – Niveli mesatar</h2>
+
   <div class="example">
     <span class="level">SHEMBULLI 1</span>
     <h3>Këndi ndërmjet rrezes rënëse dhe sipërfaqes</h3>
@@ -141,6 +157,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">SHEMBULLI 2</span>
     <h3>Këndi ndërmjet dy rrezeve</h3>
@@ -155,6 +172,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">SHEMBULLI 3</span>
     <h3>Largësia objekt–shëmbëllim</h3>
@@ -168,6 +186,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">SHEMBULLI 4</span>
     <h3>Zhvendosja e objektit pranë pasqyrës</h3>
@@ -183,34 +202,38 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">SHEMBULLI 5</span>
     <h3>Pasqyrimi i plotë i brendshëm</h3>
-    <p>Një rreze drite kalon nga uji në ajër. Këndi kritik është 49°. Këndi i rënies është 56°. Çfarë ndodh?</p>
+    <p>Një rreze drite kalon nga uji në ajër. Në këtë ushtrim, këndi kritik merret 49°. Këndi i rënies është 56°. Çfarë ndodh?</p>
     <details>
       <summary>Shfaq zgjidhjen hap pas hapi</summary>
       <div class="answer">
-        Krahasojmë këndin e rënies me këndin kritik:
+        Krahasojmë këndin e rënies me këndin kritik të dhënë:
         <br>56° &gt; 49°.
         <br>Prandaj ndodh pasqyrimi i plotë i brendshëm. Drita kthehet në ujë dhe nuk del në ajër si rreze e përthyer.
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">SHEMBULLI 6</span>
     <h3>Analiza e tri rrezeve</h3>
-    <p>Tri rreze drite kalojnë nga uji në ajër. Këndet e rënies janë 30°, 49° dhe 65°. Përshkruaj çfarë ndodh me secilën.</p>
+    <p>Tri rreze drite kalojnë nga uji në ajër. Për këtë ushtrim, këndi kritik merret 49°. Këndet e rënies janë 30°, 49° dhe 65°. Përshkruaj çfarë ndodh me secilën sipas këtij modeli të përafërt.</p>
     <details>
       <summary>Shfaq zgjidhjen hap pas hapi</summary>
       <div class="answer">
         <ul>
           <li>30° &lt; 49°: drita përthyhet në ajër.</li>
-          <li>49° = 49°: rrezja e përthyer përhapet përgjatë kufirit.</li>
+          <li>49° = 49°: në modelin e ushtrimit, rrezja e përthyer përhapet përgjatë kufirit.</li>
           <li>65° &gt; 49°: ndodh pasqyrimi i plotë i brendshëm.</li>
         </ul>
+        <p><strong>Kujdes:</strong> Vlera 49° është e rrumbullakosur. Në një llogaritje më të saktë, këndi kritik për ujë–ajër është afërsisht 48,8°.</p>
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">SHEMBULLI 7</span>
     <h3>Periskopi</h3>
@@ -223,10 +246,11 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">SHEMBULLI 8</span>
     <h3>Hija dhe pozicioni i objektit</h3>
-    <p>Një objekt vendoset ndërmjet një burimi drite dhe një ekrani. Fillimisht është afër ekranit. Më pas zhvendoset drejt burimit. Si ndryshon hija?</p>
+    <p>Një objekt vendoset ndërmjet një burimi drite dhe një ekrani. Fillimisht është afër ekranit. Më pas zhvendoset drejt burimit, ndërsa burimi dhe ekrani mbeten në vend. Si ndryshon hija?</p>
     <details>
       <summary>Shfaq zgjidhjen hap pas hapi</summary>
       <div class="answer">
@@ -235,9 +259,11 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     </details>
   </div>
 </section>
+
 <section class="card">
   <h2>5. Ushtrime të pazgjidhura – Niveli mesatar</h2>
   <p>Zgjidhi me radhë. Në ushtrimet me kënde, vizato pingulen dhe shëno rrezet.</p>
+
   <div class="exercise"><span class="level">1</span><p>Një rreze bie mbi pasqyrë me kënd 27° ndaj sipërfaqes. Gjej këndin e rënies dhe këndin e pasqyrimit.</p></div>
   <div class="exercise"><span class="level">2</span><p>Këndi ndërmjet rrezes rënëse dhe asaj të pasqyruar është 96°. Gjej këndin e rënies.</p></div>
   <div class="exercise"><span class="level">3</span><p>Një rreze bie mbi pasqyrë me kënd 68° ndaj pingules. Sa është këndi ndërmjet rrezes rënëse dhe sipërfaqes?</p></div>
@@ -245,21 +271,23 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
   <div class="exercise"><span class="level">5</span><p>Një nxënës qëndron 2,4 m larg një pasqyre të rrafshët. Gjej largësinë e tij nga shëmbëllimi.</p></div>
   <div class="exercise"><span class="level">6</span><p>Një objekt ndodhet 1,8 m larg pasqyrës. Ai afrohet 0,5 m. Gjej largësinë e re objekt–shëmbëllim.</p></div>
   <div class="exercise"><span class="level">7</span><p>Një objekt largohet 35 cm nga pasqyra. Sa ndryshon largësia ndërmjet objektit dhe shëmbëllimit?</p></div>
-  <div class="exercise"><span class="level">8</span><p>Dy nxënës qëndrojnë përballë një pasqyre. I pari është 1 m larg saj, ndërsa i dyti 2 m larg. Gjej largësinë ndërmjet shëmbëllimeve të tyre, nëse ndodhen në të njëjtën vijë pingule me pasqyrën.</p></div>
-  <div class="exercise"><span class="level">9</span><p>Një rreze bie mbi pasqyrë me kënd 40° ndaj pingules. Pasqyra rrotullohet 10° duke ruajtur drejtimin e rrezes rënëse. Shpjego si ndryshon drejtimi i rrezes së pasqyruar.</p></div>
+  <div class="exercise"><span class="level">8</span><p>Dy nxënës qëndrojnë përballë një pasqyre, në të njëjtën vijë pingule me të. I pari është 1 m larg saj, ndërsa i dyti 2 m larg. Gjej largësinë ndërmjet shëmbëllimeve të tyre.</p></div>
+  <div class="exercise"><span class="level">9</span><p>Një rreze bie mbi pasqyrë me kënd 40° ndaj pingules. Pasqyra rrotullohet 10° në mënyrë që pingulja të afrohet drejt rrezes rënëse, ndërsa rrezja ruan drejtimin. Gjej këndin e ri të rënies dhe shpjego si ndryshon drejtimi i rrezes së pasqyruar.</p></div>
   <div class="exercise"><span class="level">10</span><p>Një objekt vendoset 20 cm përpara pasqyrës. Vizato objektin dhe shëmbëllimin dhe shëno largësitë përkatëse.</p></div>
-  <div class="exercise"><span class="level">11</span><p>Një rreze kalon nga uji në ajër me kënd rënieje 35°. Duke përdorur këndin kritik 49°, përcakto nëse ndodh përthyerje apo pasqyrim i plotë i brendshëm.</p></div>
+  <div class="exercise"><span class="level">11</span><p>Një rreze kalon nga uji në ajër me kënd rënieje 35°. Duke përdorur këndin kritik 49° të dhënë në ushtrim, përcakto nëse ndodh përthyerje apo pasqyrim i plotë i brendshëm.</p></div>
   <div class="exercise"><span class="level">12</span><p>Në të njëjtat kushte, këndi i rënies është 62°. Shpjego çfarë ndodh me rrezen.</p></div>
-  <div class="exercise"><span class="level">13</span><p>Një rreze kalon nga uji në ajër me kënd rënieje 49°. Përshkruaj drejtimin e rrezes së përthyer.</p></div>
+  <div class="exercise"><span class="level">13</span><p>Një rreze kalon nga uji në ajër me kënd rënieje 49°. Në modelin e ushtrimit, këndi kritik merret 49°. Përshkruaj drejtimin e rrezes së përthyer.</p></div>
   <div class="exercise"><span class="level">14</span><p>Një nxënës thotë se pasqyrimi i plotë i brendshëm mund të ndodhë edhe kur drita kalon nga ajri në ujë. A është i saktë? Argumento.</p></div>
   <div class="exercise"><span class="level">15</span><p>Një rreze bie në një sipërfaqe të ashpër. Pse rrezet e pasqyruara nuk shkojnë të gjitha në të njëjtin drejtim?</p></div>
   <div class="exercise"><span class="level">16</span><p>Një nxënës sheh një objekt nëpërmjet periskopit. Përshkruaj dy pasqyrimet që pëson drita para se të arrijë në syrin e tij.</p></div>
   <div class="exercise"><span class="level">17</span><p>Një objekt afrohet drejt një burimi të vogël drite, ndërsa ekrani qëndron i palëvizur. Shpjego ndryshimin e madhësisë së hijes.</p></div>
   <div class="exercise"><span class="level">18</span><p>Një objekt vendoset 30 cm përpara pasqyrës. Pasqyra zhvendoset 10 cm më larg objektit. Gjej largësinë e re ndërmjet objektit dhe shëmbëllimit.</p></div>
 </section>
+
 <section class="card">
   <h2>6. Ushtrime të nivelit të avancuar</h2>
   <p>Këto ushtrime kërkojnë të lidhësh dy ose më shumë koncepte. Shkruaj arsyetimin, jo vetëm rezultatin.</p>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>19.</strong> Një nxënës qëndron 2 m përpara një pasqyre të rrafshët. Ai ecën 0,6 m drejt pasqyrës dhe më pas largohet 0,2 m. Gjej:</p>
@@ -269,61 +297,74 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       <li>Largësinë ndërmjet nxënësit dhe shëmbëllimit.</li>
     </ol>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
-    <p><strong>20.</strong> Këndi ndërmjet rrezes rënëse dhe sipërfaqes së pasqyrës është 24°. Pasqyra rrotullohet me 8°, ndërsa rrezja rënëse ruan drejtimin e saj. Duke marrë parasysh se pingulja rrotullohet bashkë me pasqyrën, përcakto ndryshimin e këndit të rënies dhe të drejtimit të rrezes së pasqyruar. Shpjego arsyetimin.</p>
+    <p><strong>20.</strong> Këndi ndërmjet rrezes rënëse dhe sipërfaqes së pasqyrës është 24°. Pasqyra rrotullohet 8° në mënyrë që pingulja të afrohet drejt rrezes rënëse, ndërsa drejtimi i rrezes rënëse nuk ndryshon. Përcakto këndin e ri të rënies dhe ndryshimin e drejtimit të rrezes së pasqyruar. Shpjego arsyetimin.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
-    <p><strong>21.</strong> Një rreze drite kalon nga uji në ajër. Këndi kritik është 49°. Një nxënës e ndryshon këndin e rënies nga 30° në 40°, pastaj në 50°.</p>
+    <p><strong>21.</strong> Një rreze drite kalon nga uji në ajër. Për këtë ushtrim, këndi kritik merret 49°. Një nxënës e ndryshon këndin e rënies nga 30° në 40°, pastaj në 50°.</p>
     <ol type="a">
       <li>Në cilat raste ka rreze të përthyer në ajër?</li>
       <li>Në cilin rast ndodh pasqyrimi i plotë i brendshëm?</li>
       <li>Pse ndryshon sjellja e rrezes?</li>
     </ol>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>22.</strong> Një nxënës vëren se një objekt duket më i madh në një pasqyrë të lakuar, por jo në një pasqyrë të rrafshët. Shpjego pse vetitë e shëmbëllimit në pasqyrën e rrafshët nuk mund të zbatohen automatikisht për çdo lloj pasqyre.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>23.</strong> Në një dhomë të errët, një objekt ndodhet përballë një vrime të vogël. Objekti ngrihet 10 cm, ndërsa kutia dhe ekrani nuk lëvizin. Shpjego në cilin drejtim zhvendoset shëmbëllimi në ekran dhe pse.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>24.</strong> Një periskop i thjeshtë ka dy pasqyra të rrafshëta paralele, të vendosura në kënde të përshtatshme. Shpjego pse rrezja mund të ndryshojë dy herë drejtim dhe megjithatë të arrijë te syri i vëzhguesit.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>25.</strong> Një objekt vendoset ndërmjet një burimi drite dhe një ekrani. Kur objekti afrohet te burimi, hija zmadhohet. Shpjego këtë duke përdorur përhapjen drejtvizore të dritës dhe skemën e rrezeve kufitare.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>26.</strong> Një rreze kalon nga qelqi në ajër. Këndi kritik për këtë kufi është dhënë në një ushtrim si 42°. Analizo çfarë ndodh kur këndi i rënies është 35°, 42° dhe 55°.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>27.</strong> Një nxënës thotë: “Kur këndi i rënies rritet, këndi i përthyerjes rritet pa kufi.” Vlerëso pohimin për kalimin e dritës nga uji në ajër. Përdor konceptin e këndit kritik.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>28.</strong> Në një sipërfaqe të lëmuar, rrezet paralele pasqyrohen në mënyrë të rregullt. Në një sipërfaqe të ashpër, ato shpërndahen në drejtime të ndryshme. Shpjego pse një sipërfaqe e ashpër mund të shihet nga shumë drejtime, ndërsa një pasqyrë kërkon pozicion të përshtatshëm të vëzhguesit.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>29.</strong> Një nxënës sheh një peshk nën ujë. Drita që vjen nga peshku kalon në ajër dhe arrin në syrin e tij. Shpjego pse pozicioni i dukshëm i peshkut mund të jetë ndryshe nga pozicioni i tij real.</p>
   </div>
+
   <div class="exercise">
     <span class="level">NIVELI I AVANCUAR</span>
     <p><strong>30.</strong> Një rreze drite kalon nëpër një fibër optike. Shpjego çfarë do të ndodhte me përhapjen e saj nëse nuk do të plotësoheshin kushtet për pasqyrim të plotë të brendshëm.</p>
   </div>
 </section>
+
 <section class="card">
   <h2>7. Sfida me yll (*)</h2>
   <div class="note">
     Ushtrimet me yll janë sfida shtesë. Ato kërkojnë arsyetim më të thellë, kombinim të njohurive ose ndërtim të një zgjidhjeje në disa hapa.
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>31.*</strong> Një nxënës qëndron 1,5 m përpara një pasqyre të rrafshët. Ai ecën drejt pasqyrës me 0,5 m dhe më pas ndalet.</p>
@@ -334,46 +375,57 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       <li>Sa është ndryshimi i largësisë ndërmjet objektit dhe shëmbëllimit krahasuar me fillimin?</li>
     </ol>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
-    <p><strong>32.*</strong> Një rreze drite bie mbi një pasqyrë me kënd 30° ndaj sipërfaqes. Pasqyra rrotullohet 12° në drejtim të tillë që pingulja afrohet drejt rrezes rënëse. Gjej këndin e ri të rënies dhe shpjego sa ndryshon drejtimi i rrezes së pasqyruar.</p>
+    <p><strong>32.*</strong> Një rreze drite bie mbi një pasqyrë me kënd 30° ndaj sipërfaqes. Pasqyra rrotullohet 12° në drejtim të tillë që pingulja afrohet drejt rrezes rënëse, ndërsa rrezja ruan drejtimin. Gjej këndin e ri të rënies dhe shpjego sa ndryshon drejtimi i rrezes së pasqyruar.</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>33.*</strong> Një rreze drite kalon nga uji në ajër. Këndi kritik është 49°. Një nxënës thotë se në këndin 49° ndodh pasqyrim i plotë i brendshëm. Shpjego pse ky pohim nuk është plotësisht i saktë dhe çfarë ndodh pikërisht në këndin kritik.</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>34.*</strong> Një rreze drite kalon nga uji në ajër me kënd rënieje 40°. Më pas këndi rritet gradualisht. Përshkruaj ndryshimet në drejtimin e rrezes së përthyer deri në arritjen e këndit kritik. Çfarë ndodh pas kalimit të tij?</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>35.*</strong> Një objekt dhe një pasqyrë e rrafshët ndodhen përballë njëri-tjetrit. Objekti zhvendoset 20 cm drejt pasqyrës, ndërsa pasqyra zhvendoset 10 cm në drejtim të objektit. Përcakto sa ndryshon largësia ndërmjet objektit dhe shëmbëllimit. Paraqit arsyetimin me një skemë.</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>36.*</strong> Një nxënës ndërton një periskop, por pasqyrat nuk janë vendosur në pozicionet e duhura. Rrezja nuk arrin te syri i vëzhguesit. Përshkruaj si duhet të vendosen pasqyrat dhe çfarë duhet të kontrollojë nxënësi për të korrigjuar pajisjen.</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>37.*</strong> Një peshk ndodhet nën sipërfaqen e ujit. Një vëzhgues e sheh nga ajri. Shpjego rrugën e dritës nga peshku deri te syri dhe arsyeto pse pozicioni i dukshëm i peshkut ndryshon nga pozicioni real.</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>38.*</strong> Dy nxënës diskutojnë për pasqyrimin e plotë të brendshëm. I pari thotë se ai ndodh në çdo kufi ndërmjet dy mjediseve. I dyti thotë se duhet të plotësohen kushte të caktuara. Cili ka të drejtë? Shkruaj të dy kushtet dhe jep një shembull.</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>39.*</strong> Një rreze drite bie në një pasqyrë të rrafshët. Këndi ndërmjet rrezes rënëse dhe sipërfaqes është 20°. Pasqyra rrotullohet 15° në drejtim që e zvogëlon këndin ndërmjet rrezes dhe pingules. Gjej këndin e ri të rënies dhe këndin e ri të pasqyrimit.</p>
   </div>
+
   <div class="exercise">
     <span class="star">★ NIVEL I AVANCUAR</span>
     <p><strong>40.*</strong> Projektim: Përshkruaj një pajisje të thjeshtë që përdor pasqyrimin ose përthyerjen e dritës për të zgjidhur një problem nga jeta e përditshme. Përfshi skemën, materialet, mënyrën e funksionimit dhe shpjegimin fizik.</p>
   </div>
 </section>
+
 <section class="card">
   <h2>8. Test për kontrollin e njohurive</h2>
-  <p>Zgjidh përgjigjen e saktë. Në fund do të marrësh rezultatin.</p>
+  <p>Zgjidh përgjigjen e saktë. Duhet t'u përgjigjesh të gjitha pyetjeve për të marrë rezultatin.</p>
+
   <form id="quiz">
     <div class="quiz-question">
       <strong>1. Një rreze formon kënd 30° me sipërfaqen e pasqyrës. Këndi i rënies është:</strong>
@@ -381,52 +433,61 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       <label><input type="radio" name="q1" value="b"> 60°</label>
       <label><input type="radio" name="q1" value="c"> 90°</label>
     </div>
+
     <div class="quiz-question">
       <strong>2. Nëse këndi ndërmjet rrezes rënëse dhe asaj të pasqyruar është 100°, këndi i rënies është:</strong>
       <label><input type="radio" name="q2" value="a"> 25°</label>
       <label><input type="radio" name="q2" value="b"> 50°</label>
       <label><input type="radio" name="q2" value="c"> 100°</label>
     </div>
+
     <div class="quiz-question">
       <strong>3. Një objekt është 1 m larg pasqyrës. Largësia objekt–shëmbëllim është:</strong>
       <label><input type="radio" name="q3" value="a"> 1 m</label>
       <label><input type="radio" name="q3" value="b"> 2 m</label>
       <label><input type="radio" name="q3" value="c"> 3 m</label>
     </div>
+
     <div class="quiz-question">
       <strong>4. Kur këndi i rënies është më i madh se këndi kritik, gjatë kalimit ujë–ajër:</strong>
       <label><input type="radio" name="q4" value="a"> Ndodh pasqyrim i plotë i brendshëm.</label>
       <label><input type="radio" name="q4" value="b"> Drita kalon gjithmonë në ajër.</label>
       <label><input type="radio" name="q4" value="c"> Drita përthithet plotësisht.</label>
     </div>
+
     <div class="quiz-question">
       <strong>5. Në këndin kritik, këndi i përthyerjes është:</strong>
       <label><input type="radio" name="q5" value="a"> 0°</label>
       <label><input type="radio" name="q5" value="b"> 45°</label>
       <label><input type="radio" name="q5" value="c"> 90°</label>
     </div>
+
     <div class="quiz-question">
       <strong>6. Kur objekti afrohet drejt burimit të dritës dhe ekrani nuk lëviz, hija zakonisht:</strong>
       <label><input type="radio" name="q6" value="a"> Zmadhohet.</label>
       <label><input type="radio" name="q6" value="b"> Zhduket gjithmonë.</label>
       <label><input type="radio" name="q6" value="c"> Nuk ndryshon kurrë.</label>
     </div>
+
     <div class="quiz-question">
       <strong>7. Në një sipërfaqe të ashpër ndodh:</strong>
       <label><input type="radio" name="q7" value="a"> Vetëm përthyerje.</label>
       <label><input type="radio" name="q7" value="b"> Pasqyrim i çrregullt.</label>
       <label><input type="radio" name="q7" value="c"> Pasqyrim i plotë i brendshëm.</label>
     </div>
+
     <div class="quiz-question">
       <strong>8. Fibrat optike përdorin kryesisht:</strong>
       <label><input type="radio" name="q8" value="a"> Përthithjen e plotë të dritës.</label>
       <label><input type="radio" name="q8" value="b"> Pasqyrimin e plotë të brendshëm.</label>
       <label><input type="radio" name="q8" value="c"> Formimin e hijes.</label>
     </div>
-    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
-    <div id="quizResult"></div>
+
+    <button type="button" id="checkQuizButton">Kontrollo përgjigjet</button>
+    <div id="quizResult" role="status" aria-live="polite"></div>
   </form>
 </section>
+
 <section class="card">
   <h2>9. Vetëvlerësimi</h2>
   <div class="exercise">
@@ -438,6 +499,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     <label><input type="checkbox"> Mund të zgjidh ushtrime me disa hapa dhe të argumentoj përgjigjet.</label>
   </div>
 </section>
+
 <section class="card">
   <h2>10. Përmbledhje dhe detyrë përforcuese</h2>
   <div class="key">
@@ -453,39 +515,65 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
   <h3>Detyrë për në shtëpi</h3>
   <p>Zgjidh ushtrimet 19–30 dhe të paktën tri nga ushtrimet me yll. Për çdo ushtrim, paraqit edhe arsyetimin ose skemën përkatëse.</p>
 </section>
+
 <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
 </main>
+
 <footer>
   EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
   Krijuar dhe zhvilluar nga Aurel Hada.
 </footer>
+
 <script>
 function checkQuiz(){
   const answers={
-    q1:"b",q2:"b",q3:"b",q4:"a",
-    q5:"c",q6:"a",q7:"b",q8:"b"
+    q1:"b",
+    q2:"b",
+    q3:"b",
+    q4:"a",
+    q5:"c",
+    q6:"a",
+    q7:"b",
+    q8:"b"
   };
+
   let score=0;
   let answered=0;
+
   for(const q in answers){
     const selected=document.querySelector('input[name="'+q+'"]:checked');
+
     if(selected){
       answered++;
-      if(selected.value===answers[q])score++;
+      if(selected.value===answers[q]){
+        score++;
+      }
     }
   }
+
   const result=document.getElementById("quizResult");
+
   if(answered<8){
     result.textContent="Ke plotësuar "+answered+" nga 8 pyetje. Përfundoji të gjitha për të marrë rezultatin.";
     return;
   }
+
   let message="";
-  if(score===8)message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
-  else if(score>=6)message="Shumë mirë! Rishiko vetëm disa koncepte.";
-  else if(score>=4)message="Ke bërë përparim. Përsërit ushtrimet ku ke gabuar.";
-  else message="Rilexo teorinë dhe puno përsëri me shembujt e zgjidhur.";
+
+  if(score===8){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=6){
+    message="Shumë mirë! Rishiko vetëm disa koncepte.";
+  }else if(score>=4){
+    message="Ke bërë përparim. Përsërit ushtrimet ku ke gabuar.";
+  }else{
+    message="Rilexo teorinë dhe puno përsëri me shembujt e zgjidhur.";
+  }
+
   result.textContent="Rezultati: "+score+"/8. "+message;
 }
+
+document.getElementById("checkQuizButton").addEventListener("click",checkQuiz);
 </script>
 </body>
 </html>
