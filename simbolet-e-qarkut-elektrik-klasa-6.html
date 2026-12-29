@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simbolet e qarkut elektrik | EDU SCIENCE</title>
+<meta name="description" content="Mëso simbolet e qarkut elektrik, kuptimin dhe përdorimin e tyre me figura dhe ushtrime interaktive.">
+<style>
+:root{
+--navy:#102b50;
+--blue:#1677d2;
+--cyan:#45d6c5;
+--ink:#20334b;
+--muted:#61748b;
+--green:#15966b;
+--orange:#ed9b35;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f7fc;color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#102b50,#145eaa);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d7eaff;border-left:3px solid var(--cyan);padding-left:10px}
+.back{display:inline-block;text-decoration:none;color:white;background:#ffffff20;border:1px solid #ffffff55;border-radius:22px;padding:9px 15px;font-size:13px;font-weight:bold}
+.hero{background:radial-gradient(circle at 80% 20%,#45d6c533,transparent 30%),linear-gradient(135deg,#102b50,#1269b8);color:white;padding:45px 6% 55px;text-align:center}
+.hero .symbol{font-size:49px;margin-bottom:8px}
+.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.2;margin:8px auto 14px;max-width:850px}
+.hero p{max-width:720px;margin:auto;color:#e1efff;font-size:17px}
+.hero-label{display:inline-block;background:#45d6c522;border:1px solid #45d6c588;padding:6px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+main{max-width:1050px;margin:30px auto;padding:0 16px}
+.card{background:white;border-radius:18px;padding:23px;margin:20px 0;box-shadow:0 7px 24px #183c6010;border:1px solid #e3edf7}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:#145eaa;margin:15px 0 7px}
+p{margin:9px 0}
+.question{background:#e9f6ff;border-left:5px solid var(--blue);padding:17px;border-radius:12px;font-size:17px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f3f8ff;border-radius:13px;padding:15px;border-top:4px solid var(--blue)}
+.outcome:nth-child(2){border-color:var(--cyan)}
+.outcome:nth-child(3){border-color:var(--orange)}
+.level{font-size:12px;font-weight:bold;color:#1677d2;text-transform:uppercase}
+.outcome p{font-size:14px}
+.symbol-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.symbol-card{border:1px solid #dce8f4;border-radius:14px;padding:15px;background:#fbfdff;display:flex;align-items:center;gap:15px}
+.symbol-picture{width:105px;min-width:105px;height:78px;background:#edf5ff;border-radius:11px;display:grid;place-items:center}
+.symbol-picture svg{width:95px;height:65px}
+.symbol-card strong{color:var(--navy);display:block;font-size:17px}
+.symbol-card small{color:var(--muted)}
+.diagram{background:linear-gradient(135deg,#f2f8ff,#e9f6ff);border-radius:15px;padding:15px;margin:15px 0;text-align:center}
+.good{background:#eaf8f2;border-left:5px solid var(--green);padding:15px;border-radius:10px;margin:15px 0}
+.note{background:#fff7e9;border-left:5px solid var(--orange);padding:15px;border-radius:10px;margin:15px 0}
+.simulator{background:#102b50;color:white;border-radius:16px;padding:20px;margin-top:15px}
+.simulator h3{color:#75e8db;margin-top:0}
+.simulator select{width:100%;max-width:380px;padding:12px;border-radius:9px;border:0;font-size:16px;margin:8px 0}
+.sim-result{background:#ffffff12;border:1px solid #ffffff35;border-radius:12px;padding:15px;margin-top:12px}
+.simulator button,.quiz button{border:0;background:var(--cyan);color:#102b50;padding:11px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:10px}
+.activity-step{display:flex;gap:12px;align-items:flex-start;margin:13px 0}
+.number{min-width:32px;height:32px;border-radius:50%;background:#1677d2;color:white;display:grid;place-items:center;font-weight:bold}
+.quiz-question{padding:15px;border:1px solid #dce8f4;border-radius:12px;margin:13px 0;background:#fbfdff}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.quiz input{margin-right:7px}
+#score{font-weight:bold;margin-top:14px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.summary div{background:#f1f7fd;border-radius:12px;padding:14px}
+footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:650px){
+.outcomes,.symbol-grid,.summary{grid-template-columns:1fr}
+.hero{padding:35px 5%}
+.card{padding:18px}
+header{justify-content:center;text-align:center}
+.symbol-card{gap:10px}
+.symbol-picture{width:85px;min-width:85px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="brand">EDU <span>SCIENCE</span></div>
+<div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</div>
+<a class="back" href="klasa-6.html">← Kthehu te temat</a>
+</header>
+
+<section class="hero">
+<div class="hero-label">FIZIKË • KLASA 6 • TEMA 9</div>
+<div class="symbol">🔋 ⚡ 💡</div>
+<h1>Simbolet e qarkut elektrik</h1>
+<p>Mëso si paraqiten elementet e një qarku elektrik me simbole të thjeshta dhe si ndërtohet skema e një qarku.</p>
+</section>
+
+<main>
+
+<section class="card">
+<h2>🤔 Situata e të nxënit</h2>
+<div class="question">
+Nëse duam t'i tregojmë dikujt se si është ndërtuar një qark elektrik, a duhet të vizatojmë çdo bateri, llambë dhe tel në mënyrë të hollësishme? Apo mund të përdorim shenja të veçanta që kuptohen nga të gjithë?
+</div>
+<p>Në fizikë përdorim simbole të përbashkëta për të paraqitur elementet e qarkut elektrik. Këto simbole na ndihmojnë të vizatojmë skema të qarta dhe të kuptojmë si lidhen pjesët e qarkut.</p>
+</section>
+
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<div class="outcomes">
+<div class="outcome">
+<div class="level">Niveli bazë</div>
+<p>Identifikon simbolet kryesore të elementeve të qarkut elektrik.</p>
+</div>
+<div class="outcome">
+<div class="level">Niveli mesatar</div>
+<p>Lidh simbolet elektrike me emrat dhe funksionet e elementeve përkatëse.</p>
+</div>
+<div class="outcome">
+<div class="level">Niveli i avancuar</div>
+<p>Lexon dhe vizaton skemën e një qarku të thjeshtë elektrik duke përdorur simbolet përkatëse.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>📘 1. Çfarë janë simbolet elektrike?</h2>
+<p>Simbolet elektrike janë shenja të veçanta që përdoren në skemat e qarqeve për të paraqitur elemente të ndryshme.</p>
+<p>Për shembull, në vend që të vizatojmë një bateri të vërtetë, përdorim dy vija paralele me gjatësi të ndryshme.</p>
+<div class="good">
+<b>Mbaj mend:</b> Simboli paraqet një element elektrik, ndërsa telat në skemë tregojnë lidhjet ndërmjet elementeve.
+</div>
+</section>
+
+<section class="card">
+<h2>🔎 2. Simbolet kryesore të qarkut elektrik</h2>
+<p>Njihuni me simbolet që do të përdorim në skemat tona.</p>
+
+<div class="symbol-grid">
+
+<div class="symbol-card">
+<div class="symbol-picture">
+<svg viewBox="0 0 120 70">
+<path d="M5 35 H42 M42 15 V55 M55 23 V47 M55 35 H115" stroke="#102b50" stroke-width="3" fill="none"/>
+</svg>
+</div>
+<div><strong>Bateria</strong><small>Burimi i energjisë elektrike. Paraqitet me çifte vijash të gjata dhe të shkurtra.</small></div>
+</div>
+
+<div class="symbol-card">
+<div class="symbol-picture">
+<svg viewBox="0 0 120 70">
+<path d="M5 35 H35 M85 35 H115" stroke="#102b50" stroke-width="3" fill="none"/>
+<circle cx="60" cy="35" r="25" fill="none" stroke="#102b50" stroke-width="3"/>
+<path d="M43 18 L77 52 M77 18 L43 52" stroke="#102b50" stroke-width="3"/>
+</svg>
+</div>
+<div><strong>Llamba</strong><small>Shënohet me një rreth dhe një kryq brenda tij.</small></div>
+</div>
+
+<div class="symbol-card">
+<div class="symbol-picture">
+<svg viewBox="0 0 120 70">
+<path d="M5 35 H42 M42 35 L83 12 M83 35 H115" stroke="#102b50" stroke-width="3" fill="none"/>
+<circle cx="42" cy="35" r="3" fill="#102b50"/>
+<circle cx="83" cy="35" r="3" fill="#102b50"/>
+</svg>
+</div>
+<div><strong>Çelësi i hapur</strong><small>Qarku është i ndërprerë dhe rryma nuk kalon.</small></div>
+</div>
+
+<div class="symbol-card">
+<div class="symbol-picture">
+<svg viewBox="0 0 120 70">
+<path d="M5 35 H42 M42 35 L83 35 M83 35 H115" stroke="#102b50" stroke-width="3" fill="none"/>
+<circle cx="42" cy="35" r="3" fill="#102b50"/>
+<circle cx="83" cy="35" r="3" fill="#102b50"/>
+</svg>
+</div>
+<div><strong>Çelësi i mbyllur</strong><small>Qarku është i plotë dhe mund të kalojë rryma.</small></div>
+</div>
+
+<div class="symbol-card">
+<div class="symbol-picture">
+<svg viewBox="0 0 120 70">
+<path d="M5 35 H115" stroke="#102b50" stroke-width="3" fill="none"/>
+</svg>
+</div>
+<div><strong>Teli lidhës</strong><small>Vijë e drejtë që paraqet lidhjen elektrike.</small></div>
+</div>
+
+<div class="symbol-card">
+<div class="symbol-picture">
+<svg viewBox="0 0 120 70">
+<path d="M5 35 H115" stroke="#102b50" stroke-width="3" fill="none"/>
+<circle cx="60" cy="35" r="4" fill="#102b50"/>
+</svg>
+</div>
+<div><strong>Pika e lidhjes</strong><small>Pika e zezë tregon se telat janë të lidhur elektrikisht.</small></div>
+</div>
+
+</div>
+
+<div class="note">
+<b>Kujdes:</b> Në disa libra dhe skema mund të hasësh variante të vogla të simboleve. Ndiq gjithmonë simbolet e përdorura në tekstin shkollor.
+</div>
+</section>
+
+<section class="card">
+<h2>💡 3. Si lexojmë një skemë elektrike?</h2>
+<p>Le të shohim një qark të thjeshtë me bateri, çelës dhe llambë.</p>
+<div class="diagram">
+<svg viewBox="0 0 650 260" width="100%" role="img" aria-label="Skemë qarku elektrik me bateri, çelës të mbyllur dhe llambë">
+<path d="M115 55 H285 M355 55 H535 V205 H115 V55" fill="none" stroke="#102b50" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="320" cy="55" r="24" fill="#fff2b9" stroke="#102b50" stroke-width="3"/>
+<path d="M305 40 L335 70 M335 40 L305 70" stroke="#102b50" stroke-width="3"/>
+<path d="M115 110 V170 M95 110 H135 M103 170 H127" stroke="#102b50" stroke-width="4"/>
+<text x="75" y="95" fill="#102b50" font-size="14">Bateria</text>
+<text x="320" y="18" text-anchor="middle" fill="#102b50" font-size="14">Llamba</text>
+<text x="325" y="239" text-anchor="middle" fill="#102b50" font-size="14">Qark i mbyllur</text>
+<text x="535" y="125" fill="#15966b" font-size="14" font-weight="bold" text-anchor="middle">Rryma</text>
+<path d="M525 145 L545 145 M538 138 L545 145 L538 152" fill="none" stroke="#15966b" stroke-width="3"/>
+</svg>
+<small>Skemë ilustruese e thjeshtuar. Shigjeta tregon drejtimin e rrymës konvencionale.</small>
+</div>
+<p>Në këtë skemë:</p>
+<ol>
+<li>Bateria furnizon qarkun me energji.</li>
+<li>Çelësi i mbyllur lejon kalimin e rrymës.</li>
+<li>Llamba ndizet, sepse qarku është i plotë.</li>
+<li>Telat lidhin elementet me njëri-tjetrin.</li>
+</ol>
+<div class="good"><b>Mbaj mend:</b> Që llamba të ndizet, qarku duhet të jetë i mbyllur dhe elementet duhet të jenë lidhur siç duhet.</div>
+</section>
+
+<section class="card">
+<h2>🎮 4. Laboratori interaktiv: Hap apo mbyll qarkun?</h2>
+<p>Ndrysho gjendjen e çelësit dhe vëzhgo çfarë ndodh me llambën.</p>
+<div class="simulator">
+<h3>⚡ Qarku elektrik</h3>
+<label for="switchChoice">Gjendja e çelësit:</label><br>
+<select id="switchChoice" onchange="updateCircuit()">
+<option value="closed">Çelësi i mbyllur</option>
+<option value="open">Çelësi i hapur</option>
+</select>
+<div class="sim-result">
+<div id="bulbIcon" style="font-size:48px">💡</div>
+<strong id="circuitTitle">Llamba është e ndezur!</strong>
+<p id="circuitText">Qarku është i mbyllur dhe rryma mund të kalojë.</p>
+<div id="circuitStatus">Qark i plotë ✓</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>✏️ 5. Si vizatojmë një qark elektrik?</h2>
+<p>Për të vizatuar një skemë të thjeshtë, ndiq këta hapa:</p>
+<div class="activity-step"><div class="number">1</div><div>Vizato simbolin e baterisë.</div></div>
+<div class="activity-step"><div class="number">2</div><div>Vizato simbolin e llambës.</div></div>
+<div class="activity-step"><div class="number">3</div><div>Lidhi elementet me vija të drejta që përfaqësojnë telat.</div></div>
+<div class="activity-step"><div class="number">4</div><div>Shto simbolin e çelësit dhe trego nëse është i hapur apo i mbyllur.</div></div>
+<div class="activity-step"><div class="number">5</div><div>Kontrollo nëse qarku është i mbyllur dhe nëse lidhjet janë të sakta.</div></div>
+</section>
+
+<section class="card">
+<h2>🧠 6. Mendo dhe arsyeto</h2>
+<div class="question">
+Në një skemë elektrike shohim një bateri, një llambë dhe një çelës të hapur. A do të ndizet llamba? Çfarë duhet të ndryshojmë që ajo të ndizet?
+</div>
+<p><b>Përgjigjja:</b> Llamba nuk do të ndizet, sepse qarku është i ndërprerë. Duhet të mbyllim çelësin, në mënyrë që qarku të bëhet i plotë.</p>
+</section>
+
+<section class="card quiz">
+<h2>📝 7. Testo njohuritë</h2>
+<p>Zgjidh përgjigjen e saktë.</p>
+
+<div class="quiz-question" data-answer="b">
+<b>1. Çfarë paraqesin simbolet elektrike?</b>
+<label><input type="radio" name="q1" value="a"> Vetëm ngjyrat e telave.</label>
+<label><input type="radio" name="q1" value="b"> Elementet e një qarku elektrik.</label>
+<label><input type="radio" name="q1" value="c"> Vetëm pajisjet e mëdha elektrike.</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>2. Cili simbol paraqet llambën?</b>
+<label><input type="radio" name="q2" value="a"> Rreth me kryq brenda.</label>
+<label><input type="radio" name="q2" value="b"> Vijë e drejtë.</label>
+<label><input type="radio" name="q2" value="c"> Dy vija paralele me gjatësi të ndryshme.</label>
+</div>
+
+<div class="quiz-question" data-answer="c">
+<b>3. Çfarë ndodh kur çelësi është i hapur?</b>
+<label><input type="radio" name="q3" value="a"> Llamba ndizet gjithmonë.</label>
+<label><input type="radio" name="q3" value="b"> Bateria zhduket nga qarku.</label>
+<label><input type="radio" name="q3" value="c"> Qarku është i ndërprerë dhe rryma nuk kalon.</label>
+</div>
+
+<div class="quiz-question" data-answer="b">
+<b>4. Çfarë paraqet vija e drejtë në skemë?</b>
+<label><input type="radio" name="q4" value="a"> Llambën.</label>
+<label><input type="radio" name="q4" value="b"> Telin lidhës.</label>
+<label><input type="radio" name="q4" value="c"> Baterinë.</label>
+</div>
+
+<div class="quiz-question" data-answer="a">
+<b>5. Kur mund të ndizet llamba në një qark të thjeshtë?</b>
+<label><input type="radio" name="q5" value="a"> Kur qarku është i mbyllur dhe lidhjet janë të sakta.</label>
+<label><input type="radio" name="q5" value="b"> Kur çelësi është i hapur.</label>
+<label><input type="radio" name="q5" value="c"> Kur telat nuk janë të lidhur.</label>
+</div>
+
+<button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<div id="score" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>⭐ 8. Përmbledhje</h2>
+<div class="summary">
+<div><b>Simbolet</b><br>Paraqesin elementet e qarkut elektrik.</div>
+<div><b>Bateria</b><br>Është burimi i energjisë elektrike.</div>
+<div><b>Llamba</b><br>Shënohet me rreth dhe kryq brenda.</div>
+<div><b>Çelësi</b><br>Hap ose mbyll qarkun elektrik.</div>
+<div><b>Telat</b><br>Lidhin elementet e qarkut.</div>
+<div><b>Skema</b><br>Paraqet lidhjen ndërmjet elementeve me simbole.</div>
+</div>
+<div class="good">
+<b>Ideja kryesore:</b> Duke njohur simbolet elektrike, mund të lexojmë, kuptojmë dhe vizatojmë skema të qarqeve elektrike.
+</div>
+</section>
+
+</main>
+
+<footer>
+EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function updateCircuit(){
+const closed=document.getElementById("switchChoice").value==="closed";
+document.getElementById("bulbIcon").textContent=closed?"💡":"⚫";
+document.getElementById("circuitTitle").textContent=closed?"Llamba është e ndezur!":"Llamba është e fikur!";
+document.getElementById("circuitText").textContent=closed?
+"Çelësi është i mbyllur. Qarku është i plotë dhe rryma mund të kalojë.":
+"Çelësi është i hapur. Qarku është i ndërprerë dhe rryma nuk kalon.";
+document.getElementById("circuitStatus").textContent=closed?"Qark i plotë ✓":"Qark i ndërprerë ✕";
+}
+
+function checkQuiz(){
+const questions=document.querySelectorAll(".quiz-question");
+let correct=0;
+let unanswered=0;
+questions.forEach((question,index)=>{
+const selected=document.querySelector('input[name="q'+(index+1)+'"]:checked');
+if(!selected){unanswered++;return;}
+if(selected.value===question.dataset.answer)correct++;
+});
+const score=document.getElementById("score");
+if(unanswered>0){
+score.textContent="Ke ende "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha!";
+score.style.color="#df5656";
+return;
+}
+let message=correct===5?"Shkëlqyeshëm! I njeh shumë mirë simbolet elektrike.":correct>=3?"Punë e mirë! Rishiko pyetjet ku gabove.":"Rilexo mësimin dhe provo përsëri.";
+score.textContent="Rezultati: "+correct+" / 5. "+message;
+score.style.color=correct>=3?"#15966b":"#df5656";
+}
+</script>
+
+</body>
+</html>
