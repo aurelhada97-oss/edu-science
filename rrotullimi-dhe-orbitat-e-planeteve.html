@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rrotullimi dhe orbitat e planetëve | Fizikë Klasa 7 – EDU SCIENCE</title>
+<meta name="description" content="Mëso dallimin midis rrotullimit të planetëve rreth boshtit dhe orbitimit rreth Diellit. Shpjegime, simulim dhe kuiz për klasën e 7-të.">
+
+<style>
+:root{
+ --navy:#102747;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --text:#26384d;
+ --border:#dce8f4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;color:var(--text);line-height:1.7;
+}
+header{
+ background:#0b1d3a;color:white;padding:15px 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:15px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c7d9ee;border-left:2px solid var(--cyan);padding-left:10px;margin-top:3px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(130deg,#07142d,#123568,#1767aa);
+ color:white;padding:55px 7%;
+ display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;
+}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:10px 0 15px}
+.hero p{color:#dceaff;font-size:17px;max-width:600px}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold;letter-spacing:1.5px}
+.hero-art{
+ height:270px;border-radius:18px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at center,#1a3765,#050d20 75%);
+ border:1px solid #48658e;
+ display:flex;align-items:center;justify-content:center;
+}
+.hero-art svg{width:100%;height:100%}
+.container{max-width:1150px;margin:auto;padding:30px 5%}
+.card{
+ background:white;border:1px solid var(--border);border-radius:17px;
+ padding:24px;margin-bottom:22px;box-shadow:0 8px 25px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);font-size:25px;margin:0 0 15px}
+h3{color:#145b9e;margin:18px 0 8px}
+.intro{background:#eaf8fb;border-left:5px solid var(--cyan);padding:17px 20px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.info{background:#f3f8fd;border:1px solid var(--border);border-radius:12px;padding:17px}
+.info strong{color:#145b9e}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{background:#f2f7fd;border:1px solid var(--border);padding:16px;border-radius:12px}
+.level strong{color:#1269b2}
+.highlight{background:#fff8e6;border-left:4px solid #e9ad32;padding:15px 18px;border-radius:9px;margin:15px 0}
+.diagram{background:#07142d;color:white;padding:20px;border-radius:15px;text-align:center;overflow:hidden}
+.diagram svg{width:100%;max-width:700px;height:auto}
+.diagram p{color:#d6e8ff;font-size:13px}
+.compare{
+ display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;
+}
+.compare>div{padding:18px;border-radius:13px;background:#f3f8fd;border:1px solid var(--border)}
+.compare h3{margin-top:0}
+.model{
+ background:linear-gradient(135deg,#07142d,#123568);
+ color:white;border-radius:16px;padding:22px;text-align:center;
+}
+.model h2{color:white}
+.model p{color:#d6e8ff}
+.model svg{width:100%;max-width:650px;height:auto}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{
+ border:0;border-radius:9px;padding:12px 18px;
+ background:var(--cyan);color:#082a42;font-weight:bold;
+ cursor:pointer;font-size:14px;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:white;color:var(--navy)}
+.status{color:#a8f4e7;font-weight:bold;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
+th,td{padding:11px 9px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#eaf3fc;color:#123b65}
+tr:nth-child(even){background:#f8fbff}
+.question{padding:15px 0;border-bottom:1px solid var(--border)}
+.question:last-child{border-bottom:0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.result{display:none;background:#e9f8f4;padding:14px;border-radius:10px;margin-top:15px;font-weight:bold}
+footer{background:#0b1d3a;color:#d5e4f4;text-align:center;padding:25px 15px;font-size:13px}
+footer strong{color:var(--cyan)}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;text-align:center;padding:40px 6%}
+ .hero-art{height:230px}
+ .grid,.outcomes,.compare{grid-template-columns:1fr}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .tagline{border:0;padding:0}
+ .card{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">⚛ Fizikë</a>
+  <a href="klasa-7.html">← Klasa 7</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <div class="eyebrow">FIZIKË • KLASA 7 • TEMA 18</div>
+  <h1>Rrotullimi dhe orbitat e planetëve</h1>
+  <p>Çdo planet kryen lëvizje të ndryshme në hapësirë. Zbulo si rrotullohen planetët rreth boshtit të tyre dhe si lëvizin në orbita rreth Diellit.</p>
+ </div>
+ <div class="hero-art">
+  <svg viewBox="0 0 400 270" role="img" aria-label="Planeti Tokë në orbitë rreth Diellit">
+   <ellipse cx="205" cy="135" rx="160" ry="83" fill="none" stroke="#6b9ac9" stroke-width="2" stroke-dasharray="7 6"/>
+   <circle cx="205" cy="135" r="37" fill="#ffbd3e"/>
+   <circle cx="205" cy="135" r="28" fill="#ffe98a"/>
+   <circle cx="355" cy="135" r="19" fill="#378ed0"/>
+   <path d="M343 125 Q351 112 361 126 L356 137 L345 140Z" fill="#4eae77"/>
+   <path d="M354 143 Q364 136 370 149 L360 155Z" fill="#4eae77"/>
+   <path d="M345 103 Q390 75 395 120" fill="none" stroke="#45d6c5" stroke-width="2"/>
+   <path d="M383 111L395 120L382 125" fill="none" stroke="#45d6c5" stroke-width="2"/>
+   <path d="M355 103L355 166" stroke="#e4f4ff" stroke-width="2" stroke-dasharray="4 3"/>
+   <text x="205" y="194" fill="#ffe7a0" font-size="13" text-anchor="middle">DIELLI</text>
+   <text x="355" y="177" fill="#d6eaff" font-size="12" text-anchor="middle">TOKA</text>
+  </svg>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="level">
+   <strong>Niveli bazë</strong>
+   <p>Të dallosh rrotullimin e një planeti rreth boshtit të tij nga lëvizja e tij rreth Diellit.</p>
+  </div>
+  <div class="level">
+   <strong>Niveli mesatar</strong>
+   <p>Të shpjegosh si lidhen rrotullimi me ditën dhe natën dhe orbitimi me vitin planetar.</p>
+  </div>
+  <div class="level">
+   <strong>Niveli i avancuar</strong>
+   <p>Të krahasosh lëvizjet e planetëve dhe të argumentosh pse kohëzgjatjet e tyre ndryshojnë.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🌍 Situata e të nxënit</h2>
+ <div class="intro">
+  Toka rrotullohet rreth vetes dhe njëkohësisht lëviz rreth Diellit. Si është e mundur që ajo të kryejë dy lëvizje në të njëjtën kohë? A kanë edhe planetët e tjerë këto lëvizje?
+ </div>
+ <p>Në këtë temë do të zbulojmë se planetët nuk kryejnë vetëm një lëvizje, por disa lëvizje njëkohësisht.</p>
+</section>
+
+<section class="card">
+ <h2>1. Rrotullimi i planetit rreth boshtit të vet</h2>
+ <p><strong>Rrotullimi</strong> është lëvizja e një planeti rreth një vije të imagjinuar që kalon nëpër të dhe quhet bosht.</p>
+ <p>Toka rrotullohet rreth boshtit të saj nga perëndimi drejt lindjes. Një rrotullim i plotë ndaj Diellit lidhet me një ditë diellore prej rreth 24 orësh.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 650 260" role="img" aria-label="Toka rrotullohet rreth boshtit të saj">
+   <defs>
+    <linearGradient id="earthLight" x1="0" x2="1">
+     <stop offset="50%" stop-color="#3e9cda"/>
+     <stop offset="50%" stop-color="#102747"/>
+    </linearGradient>
+   </defs>
+   <circle cx="325" cy="130" r="85" fill="url(#earthLight)" stroke="#b7e3ff" stroke-width="3"/>
+   <path d="M290 73 Q320 60 340 90 L328 112 L300 116Z" fill="#4bb47e"/>
+   <path d="M320 140 Q348 128 369 158 L348 193 L319 177Z" fill="#4bb47e"/>
+   <path d="M325 22V238" stroke="#fff" stroke-width="2" stroke-dasharray="7 5"/>
+   <path d="M290 37Q325 5 360 37" fill="none" stroke="#45d6c5" stroke-width="3"/>
+   <path d="M349 26L360 37L345 40" fill="none" stroke="#45d6c5" stroke-width="3"/>
+   <text x="325" y="252" fill="#fff" text-anchor="middle" font-size="14">Boshti i Tokës</text>
+   <text x="220" y="135" fill="#fff" font-size="16" text-anchor="middle">DITA</text>
+   <text x="430" y="135" fill="#bcd4f0" font-size="16" text-anchor="middle">NATA</text>
+  </svg>
+  <p>Skemë ilustruese e rrotullimit të Tokës. Ndarja e ditës dhe natës është paraqitur në mënyrë të thjeshtuar.</p>
+ </div>
+ <div class="highlight">
+  <strong>Pasojë e rëndësishme:</strong> Rrotullimi i Tokës rreth boshtit të saj shkakton ndërrimin e ditës dhe natës.
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Orbitimi i planetit rreth Diellit</h2>
+ <p><strong>Orbitimi</strong> është lëvizja e një planeti rreth Diellit përgjatë një trajektoreje të quajtur orbitë.</p>
+ <p>Orbitat e planetëve janë eliptike. Në një orbitë eliptike, Dielli ndodhet në njërën nga dy vatrat e elipsit.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 650 260" role="img" aria-label="Planeti lëviz përgjatë një orbite eliptike rreth Diellit">
+   <ellipse cx="325" cy="130" rx="260" ry="85" fill="none" stroke="#45d6c5" stroke-width="3" stroke-dasharray="8 6"/>
+   <circle cx="220" cy="130" r="27" fill="#ffc13c"/>
+   <circle cx="580" cy="130" r="12" fill="#398dd0"/>
+   <path d="M480 65Q535 50 566 95" fill="none" stroke="#fff" stroke-width="3"/>
+   <path d="M551 90L566 95L565 78" fill="none" stroke="#fff" stroke-width="3"/>
+   <text x="220" y="180" fill="#ffe7a0" font-size="15" text-anchor="middle">Dielli</text>
+   <text x="580" y="164" fill="#d6eaff" font-size="14" text-anchor="middle">Planeti</text>
+  </svg>
+  <p>Orbita paraqitet e zgjatur për ta bërë më të lehtë dallimin e formës së saj.</p>
+ </div>
+ <p>Një orbitim i plotë i Tokës rreth Diellit zgjat rreth 365,25 ditë. Kjo periudhë përbën një vit tokësor.</p>
+</section>
+
+<section class="card">
+ <h2>3. Dallimi midis dy lëvizjeve</h2>
+ <div class="compare">
+  <div>
+   <h3>🔄 Rrotullimi</h3>
+   <ul>
+    <li>Planeti rrotullohet rreth boshtit të vet.</li>
+    <li>Te Toka lidhet me ditën dhe natën.</li>
+    <li>Kohëzgjatja përcakton ditën planetare.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>🪐 Orbitimi</h3>
+   <ul>
+    <li>Planeti lëviz rreth Diellit.</li>
+    <li>Një orbitim i plotë përcakton vitin planetar.</li>
+    <li>Kohëzgjatja ndryshon nga një planet te tjetri.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="highlight">
+  Mos i ngatërro: dita lidhet me rrotullimin rreth boshtit, ndërsa viti lidhet me orbitimin rreth Diellit.
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. A rrotullohen të gjithë planetët njësoj?</h2>
+ <p>Jo. Planetët kanë kohëzgjatje dhe drejtime të ndryshme rrotullimi. Shumica rrotullohen në të njëjtin drejtim të përgjithshëm me orbitimin e tyre rreth Diellit, por ka përjashtime të rëndësishme.</p>
+ <table>
+  <thead>
+   <tr><th>Planeti</th><th>Kohëzgjatja afërsisht e rrotullimit</th></tr>
+  </thead>
+  <tbody>
+   <tr><td>Mërkuri</td><td>58,6 ditë tokësore</td></tr>
+   <tr><td>Venusi</td><td>243 ditë tokësore</td></tr>
+   <tr><td>Toka</td><td>24 orë</td></tr>
+   <tr><td>Marsi</td><td>24,6 orë</td></tr>
+   <tr><td>Jupiteri</td><td>9,9 orë</td></tr>
+   <tr><td>Saturni</td><td>Rreth 10,7 orë</td></tr>
+   <tr><td>Urani</td><td>Rreth 17,2 orë</td></tr>
+   <tr><td>Neptuni</td><td>Rreth 16,1 orë</td></tr>
+  </tbody>
+ </table>
+ <div class="highlight">
+  <strong>Kuriozitet:</strong> Venusi rrotullohet shumë ngadalë dhe në drejtim të kundërt me shumicën e planetëve. Urani ka bosht rrotullimi shumë të pjerrët, ndaj duket sikur rrotullohet pothuajse i shtrirë anash.
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Pse planetët qëndrojnë në orbita?</h2>
+ <p>Graviteti i Diellit tërheq planetët drejt tij. Por planetët kanë edhe shpejtësi anësore. Për shkak të bashkëveprimit të gravitetit dhe lëvizjes së tyre, ata ndjekin trajektore orbitale.</p>
+ <p>Nëse nuk do të vepronte graviteti, një planet do të vazhdonte lëvizjen në drejtim tangjent me orbitën e tij. Graviteti e ndryshon vazhdimisht drejtimin e lëvizjes.</p>
+ <div class="fact" style="background:#eef6ff;border-left:4px solid #1677d2;padding:14px;border-radius:8px;margin-top:15px">
+  Graviteti nuk e ndal planetin. Ai ndryshon drejtimin e lëvizjes së tij dhe e mban në orbitë.
+ </div>
+</section>
+
+<section class="model">
+ <h2>🔬 Simulim interaktiv: Dy lëvizjet e Tokës</h2>
+ <p>Vëzhgo Tokën që rrotullohet rreth boshtit të vet dhe njëkohësisht lëviz rreth Diellit.</p>
+ <svg viewBox="0 0 650 370" role="img" aria-label="Simulim i Tokës që rrotullohet rreth boshtit dhe orbiton rreth Diellit">
+  <ellipse cx="325" cy="185" rx="220" ry="135" fill="none" stroke="#6685ac" stroke-width="2" stroke-dasharray="7 6"/>
+  <circle cx="325" cy="185" r="30" fill="#ffc13c"/>
+  <g id="earthOrbit">
+   <g id="earthSpin">
+    <circle cx="545" cy="185" r="17" fill="#398dd0" stroke="#b9e4ff" stroke-width="2"/>
+    <path d="M536 174Q546 166 553 177L548 186L539 187Z" fill="#4bb47e"/>
+    <path d="M542 191Q551 183 558 195L550 201Z" fill="#4bb47e"/>
+    <path d="M545 160V210" stroke="#fff" stroke-width="2"/>
+   </g>
+  </g>
+  <text x="325" y="238" fill="#ffe7a0" text-anchor="middle" font-size="13">DIELLI</text>
+  <text x="545" y="225" fill="#d6eaff" text-anchor="middle" font-size="12">TOKA</text>
+ </svg>
+ <div class="controls">
+  <button onclick="toggleSimulation()" id="simButton">▶ Fillo simulimin</button>
+  <button class="secondary" onclick="resetSimulation()">Rivendos</button>
+ </div>
+ <div class="status" id="simStatus">Simulimi është i ndalur.</div>
+ <p style="font-size:12px">Model skematik. Shpejtësitë, madhësitë dhe largësitë nuk janë në shkallë reale.</p>
+</section>
+
+<section class="card">
+ <h2>🧪 Veprimtari praktike: Dy lëvizje njëkohësisht</h2>
+ <p><strong>Materialet:</strong> një top i vogël dhe një objekt që përfaqëson Diellin.</p>
+ <ol>
+  <li>Mbaje topin në dorë. Ai përfaqëson Tokën.</li>
+  <li>Rrotulloje topin rreth boshtit të vet.</li>
+  <li>Ndërkohë, lëvize topin në një rreth rreth objektit që përfaqëson Diellin.</li>
+  <li>Vëzhgo se të dyja lëvizjet mund të kryhen njëkohësisht.</li>
+  <li>Shpjego me fjalët e tua se cila lëvizje përfaqëson ditën dhe cila vitin.</li>
+ </ol>
+ <div class="highlight">
+  <strong>Pyetje:</strong> Nëse Toka do të ndalonte së rrotulluari rreth boshtit, por do të vazhdonte të orbitonte rreth Diellit, a do të vazhdonte të kishte një cikël të zakonshëm 24-orësh të ditës dhe natës?
+ </div>
+</section>
+
+<section class="card">
+ <h2>🧠 Kontrollo njohuritë</h2>
+ <form id="quiz">
+  <div class="question">
+   <strong>1. Çfarë është rrotullimi i një planeti?</strong>
+   <label><input type="radio" name="q1" value="a"> Lëvizja rreth Diellit</label>
+   <label><input type="radio" name="q1" value="b"> Lëvizja rreth boshtit të vet</label>
+   <label><input type="radio" name="q1" value="c"> Lëvizja e Hënës rreth Tokës</label>
+  </div>
+  <div class="question">
+   <strong>2. Çfarë është orbitimi?</strong>
+   <label><input type="radio" name="q2" value="a"> Lëvizja e një planeti rreth Diellit</label>
+   <label><input type="radio" name="q2" value="b"> Rrotullimi i planetit rreth boshtit</label>
+   <label><input type="radio" name="q2" value="c"> Ndryshimi i stinëve</label>
+  </div>
+  <div class="question">
+   <strong>3. Cila lëvizje e Tokës lidhet me ndërrimin e ditës dhe natës?</strong>
+   <label><input type="radio" name="q3" value="a"> Orbitimi rreth Diellit</label>
+   <label><input type="radio" name="q3" value="b"> Rrotullimi rreth boshtit</label>
+   <label><input type="radio" name="q3" value="c"> Lëvizja e Hënës</label>
+  </div>
+  <div class="question">
+   <strong>4. Cila lëvizje lidhet me gjatësinë e vitit?</strong>
+   <label><input type="radio" name="q4" value="a"> Rrotullimi rreth boshtit</label>
+   <label><input type="radio" name="q4" value="b"> Orbitimi rreth Diellit</label>
+   <label><input type="radio" name="q4" value="c"> Rrotullimi i Diellit rreth Tokës</label>
+  </div>
+  <div class="question">
+   <strong>5. Çfarë roli ka graviteti i Diellit?</strong>
+   <label><input type="radio" name="q5" value="a"> Ndihmon në mbajtjen e planetëve në orbita</label>
+   <label><input type="radio" name="q5" value="b"> I ndalon planetët të rrotullohen</label>
+   <label><input type="radio" name="q5" value="c"> I largon planetët nga Sistemi Diellor</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo kuizin</button>
+  <div class="result" id="quizResult"></div>
+ </form>
+</section>
+
+<section class="card">
+ <h2>📌 Përmbledhje</h2>
+ <ul>
+  <li>Planetët rrotullohen rreth boshtit të tyre.</li>
+  <li>Planetët orbitonin rreth Diellit në trajektore eliptike.</li>
+  <li>Rrotullimi i Tokës rreth boshtit lidhet me ditën dhe natën.</li>
+  <li>Orbitimi i Tokës rreth Diellit përcakton gjatësinë e vitit.</li>
+  <li>Graviteti i Diellit dhe shpejtësia e planetëve bëjnë të mundur lëvizjen orbitale.</li>
+  <li>Planetët nuk kanë të njëjtën kohëzgjatje rrotullimi dhe orbitimi.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>✍️ Detyrë shtëpie</h2>
+ <ol>
+  <li>Shpjego dallimin midis rrotullimit dhe orbitimit.</li>
+  <li>Sa zgjat afërsisht një rrotullim i Tokës rreth boshtit të saj?</li>
+  <li>Sa zgjat një orbitim i plotë i Tokës rreth Diellit?</li>
+  <li>Pse graviteti është i rëndësishëm për lëvizjen e planetëve?</li>
+  <li><strong>Sfidë:</strong> Pse një planet mund të rrotullohet rreth boshtit të tij dhe njëkohësisht të lëvizë rreth Diellit?</li>
+ </ol>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a href="klasa-7.html" style="display:inline-block;background:#1677d2;color:white;text-decoration:none;padding:13px 23px;border-radius:10px;font-weight:bold">← Kthehu te temat e klasës 7</a>
+</div>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ © 2026 EDU SCIENCE
+</footer>
+
+<script>
+let orbitAngle=0;
+let spinAngle=0;
+let running=false;
+let frame=null;
+
+function animate(){
+ if(!running)return;
+ orbitAngle+=0.012;
+ spinAngle+=0.09;
+
+ const earthOrbit=document.getElementById("earthOrbit");
+ const earthSpin=document.getElementById("earthSpin");
+
+ const x=325+220*Math.cos(orbitAngle);
+ const y=185+135*Math.sin(orbitAngle);
+
+ earthOrbit.setAttribute("transform","translate("+(x-545)+" "+(y-185)+")");
+ earthSpin.setAttribute("transform","rotate("+spinAngle+" 545 185)");
+
+ frame=requestAnimationFrame(animate);
+}
+
+function toggleSimulation(){
+ running=!running;
+ const button=document.getElementById("simButton");
+
+ if(running){
+  button.textContent="⏸ Ndalo simulimin";
+  document.getElementById("simStatus").textContent="Toka po rrotullohet dhe po orbiton.";
+  animate();
+ }else{
+  button.textContent="▶ Vazhdo simulimin";
+  document.getElementById("simStatus").textContent="Simulimi është ndalur.";
+  cancelAnimationFrame(frame);
+ }
+}
+
+function resetSimulation(){
+ running=false;
+ cancelAnimationFrame(frame);
+ orbitAngle=0;
+ spinAngle=0;
+
+ document.getElementById("earthOrbit").setAttribute("transform","translate(0 0)");
+ document.getElementById("earthSpin").setAttribute("transform","rotate(0 545 185)");
+ document.getElementById("simButton").textContent="▶ Fillo simulimin";
+ document.getElementById("simStatus").textContent="Simulimi është rivendosur.";
+}
+
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"b",q4:"b",q5:"a"};
+ let score=0;
+ let unanswered=false;
+
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)unanswered=true;
+  else if(selected.value===answers[q])score++;
+ }
+
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+
+ if(unanswered){
+  result.textContent="Plotëso të gjitha pyetjet përpara kontrollit.";
+  return;
+ }
+
+ let message="";
+ if(score===5)message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+ else if(score>=3)message="Mirë! Rishiko shpjegimet dhe provo përsëri.";
+ else message="Lexo edhe një herë temën dhe provo përsëri.";
+
+ result.textContent="Rezultati: "+score+" nga 5. "+message;
+}
+
+function resetQuiz(){
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+ result.textContent="";
+}
+</script>
+
+</body>
+</html>
