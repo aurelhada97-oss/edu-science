@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spektri i dritës së bardhë | EDU SCIENCE</title>
 <meta name="description" content="Mëso si drita e bardhë shpërndahet në ngjyrat e spektrit përmes prizmit, simulimeve dhe veprimtarive praktike.">
+
 <style>
 :root{
   --navy:#102b50;
@@ -47,6 +49,7 @@ nav a{
   font-size:14px;
   font-weight:bold;
 }
+nav a:hover{text-decoration:underline}
 .hero{
   padding:48px 6%;
   background:
@@ -177,6 +180,13 @@ button{
 }
 button:hover{background:#105da8}
 button.secondary{background:#42617f}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible{
+  outline:3px solid #45d6c5;
+  outline-offset:3px;
+}
 .exercise{
   background:#fbfdff;
   border:1px solid #e0eaf5;
@@ -204,15 +214,22 @@ footer{
   border-radius:10px;
   font-weight:bold;
 }
+.back:hover{background:#1767ad}
 @media(max-width:760px){
   .hero-inner{grid-template-columns:1fr}
   .outcomes{grid-template-columns:1fr}
   nav a{margin-left:0;margin-right:12px}
   .card{padding:18px}
+  .hero{padding:38px 5%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div>
     <div class="brand">EDU <span>SCIENCE</span></div>
@@ -223,6 +240,7 @@ footer{
     <a href="klasa-8.html">Fizikë – Klasa 8</a>
   </nav>
 </header>
+
 <section class="hero">
   <div class="hero-inner">
     <div>
@@ -230,10 +248,12 @@ footer{
       <h1>Spektri i dritës së bardhë</h1>
       <p>Si mund të përftojmë shumë ngjyra nga një rreze e vetme drite të bardhë? Eksploro shpërndarjen e dritës nëpërmjet prizmit.</p>
     </div>
-    <div class="hero-art">🌈 △ ✨</div>
+    <div class="hero-art" aria-hidden="true">🌈 △ ✨</div>
   </div>
 </section>
+
 <main class="container">
+
 <section class="card">
   <h2>1. Situatë nga jeta e përditshme</h2>
   <div class="situation">
@@ -242,6 +262,7 @@ footer{
     Pse ndodh kjo? A përmban drita e bardhë ngjyra të ndryshme, apo prizmi i krijon ato?
   </div>
 </section>
+
 <section class="card">
   <h2>2. Rezultatet e të nxënit</h2>
   <div class="outcomes">
@@ -259,10 +280,12 @@ footer{
     </div>
   </div>
 </section>
+
 <section class="card">
   <h2>3. Çfarë është spektri i dritës së bardhë?</h2>
   <p>Drita e bardhë nuk është një ngjyrë e vetme. Ajo përmban shumë rrezatime me ngjyra të ndryshme, të cilat syri ynë i dallon si pjesë të spektrit të dukshëm.</p>
   <p>Kur drita e bardhë kalon nëpër një prizëm qelqi, ngjyrat e saj devijojnë në kënde të ndryshme. Ky fenomen quhet <strong>shpërndarje e dritës</strong> ose dispersim.</p>
+
   <div class="diagram">
     <svg viewBox="0 0 700 330" role="img" aria-label="Drita e bardhë hyn në prizëm dhe ndahet në ngjyrat e spektrit">
       <defs>
@@ -271,8 +294,8 @@ footer{
           <stop offset="1" stop-color="#6bb8e8" stop-opacity=".25"/>
         </linearGradient>
       </defs>
-      <line x1="25" y1="145" x2="280" y2="145" stroke="#ffffff" stroke-width="10" opacity=".35"/>
-      <line x1="25" y1="145" x2="280" y2="145" stroke="#fff" stroke-width="4"/>
+      <line x1="25" y1="145" x2="280" y2="145" stroke="#64748b" stroke-width="8" opacity=".25"/>
+      <line x1="25" y1="145" x2="280" y2="145" stroke="#ffffff" stroke-width="4"/>
       <text x="35" y="122" font-size="15" fill="#20344d">Drita e bardhë</text>
       <polygon points="280,55 280,245 450,150" fill="url(#prismFill)" stroke="#1684c7" stroke-width="3"/>
       <text x="325" y="160" font-size="18" fill="#145a9c" font-weight="bold">PRIZMI</text>
@@ -289,8 +312,9 @@ footer{
     </svg>
     <p><strong>Vërejtje:</strong> Skema paraqet ndarjen e ngjyrave në mënyrë të thjeshtuar.</p>
   </div>
+
   <h3>Renditja e ngjyrave të spektrit</h3>
-  <div class="spectrum">
+  <div class="spectrum" role="img" aria-label="Ngjyrat e spektrit: e kuqe, portokalli, e verdhë, e gjelbër, blu, indigo dhe vjollcë">
     <span style="background:#ef4444"></span>
     <span style="background:#f97316"></span>
     <span style="background:#eab308"></span>
@@ -300,6 +324,7 @@ footer{
     <span style="background:#8b5cf6"></span>
   </div>
   <p><strong>E kuqe → Portokalli → E verdhë → E gjelbër → Blu → Indigo → Vjollcë.</strong></p>
+
   <div class="key">
     <strong>Mbaj mend:</strong>
     <ul>
@@ -310,15 +335,17 @@ footer{
     </ul>
   </div>
 </section>
+
 <section class="card">
   <h2>4. Pse ndahen ngjyrat?</h2>
   <p>Kur drita kalon nga ajri në qelq dhe pastaj del përsëri në ajër, ajo pëson përthyerje në të dy kufijtë.</p>
   <p>Qelqi nuk i përthyen të gjitha ngjyrat në të njëjtën mënyrë. Indeksi i përthyerjes varet pak nga ngjyra e dritës. Për këtë arsye, rrezet me ngjyra të ndryshme dalin nga prizmi në drejtime paksa të ndryshme.</p>
+
   <div class="diagram">
     <svg viewBox="0 0 650 220" role="img" aria-label="Krahasimi i devijimit të dritës së kuqe dhe vjollcë">
       <polygon points="230,25 230,195 390,110" fill="#c9edff" fill-opacity=".65" stroke="#1684c7" stroke-width="3"/>
-      <line x1="20" y1="110" x2="230" y2="110" stroke="#fff" stroke-width="9"/>
-      <line x1="20" y1="110" x2="230" y2="110" stroke="#64748b" stroke-width="2"/>
+      <line x1="20" y1="110" x2="230" y2="110" stroke="#64748b" stroke-width="7" opacity=".3"/>
+      <line x1="20" y1="110" x2="230" y2="110" stroke="#ffffff" stroke-width="3"/>
       <line x1="390" y1="110" x2="620" y2="65" stroke="#ef4444" stroke-width="4"/>
       <line x1="390" y1="110" x2="620" y2="155" stroke="#8b5cf6" stroke-width="4"/>
       <text x="430" y="48" fill="#b91c1c" font-size="15">E kuqe – devijim më i vogël</text>
@@ -326,25 +353,31 @@ footer{
     </svg>
     <p><strong>Skemë krahasuese, jo vizatim me përmasa reale.</strong></p>
   </div>
+
   <div class="note">
     Spektri i dukshëm është vetëm një pjesë e rrezatimit elektromagnetik. Përtej ngjyrës së kuqe ndodhet rrezatimi infra i kuq, ndërsa përtej vjollcës ndodhet rrezatimi ultraviolet. Këto nuk shihen nga syri i njeriut.
   </div>
 </section>
+
 <section class="card">
   <h2>5. Laboratori interaktiv – Simulo prizmin</h2>
-  <p>Vëzhgo se si një rreze e bardhë ndahet në ngjyra. Ndrysho këndin e simulimit dhe shiko si ndryshon hapja e spektrit.</p>
+  <p>Vëzhgo se si një rreze e bardhë ndahet në ngjyra. Ndrysho hapjen vizuale të spektrit dhe shiko si ndryshon largësia ndërmjet rrezeve.</p>
+
   <div class="simulator">
-    <canvas id="prismCanvas" width="760" height="390"></canvas>
+    <canvas id="prismCanvas" width="760" height="390" aria-label="Simulim skematik i shpërndarjes së dritës së bardhë në prizëm"></canvas>
+
     <div class="sim-controls">
-      <label for="angle">Hapja e spektrit:</label>
+      <label for="angle">Hapja vizuale e spektrit:</label>
       <input id="angle" type="range" min="15" max="55" value="32">
-      <strong id="angleValue">32°</strong>
+      <strong id="angleValue">32</strong>
       <button id="pauseBtn" type="button">Ndalo animimin</button>
     </div>
+
     <p id="simText" style="color:#d9eaff;font-size:13px">
       Vëzhgo rrezen e bardhë dhe ngjyrat që dalin nga prizmi.
     </p>
   </div>
+
   <div class="key">
     <strong>Çfarë duhet të vëresh?</strong>
     <ul>
@@ -354,9 +387,14 @@ footer{
       <li>Hapja e spektrit në simulim është e zmadhuar për ta bërë më të dukshëm fenomenin.</li>
     </ul>
   </div>
+  <div class="note">
+    <strong>Kujdes:</strong> Ky është simulim ilustrues. Vlera e rrëshqitësit ndryshon vetëm hapjen vizuale të rrezeve; ajo nuk përfaqëson një kënd real të përthyerjes dhe nuk përdoret për matje shkencore.
+  </div>
 </section>
+
 <section class="card">
   <h2>6. Shembuj të zgjidhur</h2>
+
   <div class="exercise">
     <h3>Shembulli 1 – Identifikimi i fenomenit</h3>
     <p>Një rreze drite e bardhë kalon nëpër një prizëm dhe në anën tjetër shfaqen disa ngjyra. Si quhet ky fenomen?</p>
@@ -367,6 +405,7 @@ footer{
       </div>
     </details>
   </div>
+
   <div class="exercise">
     <h3>Shembulli 2 – Krahasimi i ngjyrave</h3>
     <p>Cila ngjyrë devijon më shumë në një prizëm qelqi: e kuqja apo vjollca?</p>
@@ -377,6 +416,7 @@ footer{
       </div>
     </details>
   </div>
+
   <div class="exercise">
     <h3>Shembulli 3 – Shpjegimi fizik</h3>
     <p>Pse një prizëm e ndan dritën e bardhë në ngjyra të ndryshme?</p>
@@ -388,8 +428,10 @@ footer{
     </details>
   </div>
 </section>
+
 <section class="card">
   <h2>7. Veprimtari praktike – Përftimi i spektrit</h2>
+
   <h3>Materialet</h3>
   <ul>
     <li>Një prizëm qelqi ose plastik i përshtatshëm për demonstrim.</li>
@@ -397,6 +439,7 @@ footer{
     <li>Një fletë e bardhë ose ekran i bardhë.</li>
     <li>Një dhomë ku mund të zvogëlohet ndriçimi, nëse është e nevojshme.</li>
   </ul>
+
   <h3>Hapat e veprimtarisë</h3>
   <ol>
     <li>Vendos ekranin e bardhë në një pozicion të përshtatshëm.</li>
@@ -405,9 +448,11 @@ footer{
     <li>Vëzhgo ngjyrat që shfaqen në ekran.</li>
     <li>Shëno renditjen e ngjyrave dhe krahaso skajet e spektrit.</li>
   </ol>
+
   <div class="note">
-    <strong>Siguria:</strong> Përdor vetëm burim drite të sigurt, si një llambë e bardhë. Mos e drejto prizmin nga Dielli dhe mos shiko kurrë drejtpërdrejt Diellin, as përmes prizmit, dylbive apo teleskopit. Nëse përdoret pajisje elektrike, veprimtaria kryhet nën mbikëqyrjen e të rriturit ose mësuesit.
+    <strong>Siguria:</strong> Përdor vetëm burim drite të sigurt, si një llambë e bardhë. Mos e drejto prizmin nga Dielli dhe mos shiko kurrë drejtpërdrejt Diellin, as përmes prizmit, dylbive apo teleskopit. Nëse përdoret pajisje elektrike, veprimtaria kryhet nën mbikëqyrjen e mësuesit ose të një të rrituri.
   </div>
+
   <h3>Tabela e vëzhgimeve</h3>
   <div class="exercise">
     <p>Plotëso tabelën sipas vëzhgimit tënd.</p>
@@ -433,68 +478,45 @@ footer{
     </div>
   </div>
 </section>
+
 <section class="card">
   <h2>8. Ushtrime për nxënësit</h2>
-  <div class="exercise">
-    <strong>1.</strong> Çfarë kuptojmë me spektrin e dritës së bardhë?
-  </div>
-  <div class="exercise">
-    <strong>2.</strong> Përmend shtatë ngjyrat e spektrit në rendin e tyre.
-  </div>
-  <div class="exercise">
-    <strong>3.</strong> Si quhet fenomeni gjatë të cilit drita e bardhë ndahet në ngjyra?
-  </div>
-  <div class="exercise">
-    <strong>4.</strong> Cila ngjyrë devijon më pak në prizëm?
-  </div>
-  <div class="exercise">
-    <strong>5.</strong> Cila ngjyrë devijon më shumë?
-  </div>
-  <div class="exercise">
-    <strong>6.</strong> Pse prizmi nuk i devijon të gjitha ngjyrat me të njëjtin kënd?
-  </div>
-  <div class="exercise">
-    <strong>7.</strong> Shpjego pse drita e bardhë nuk duhet të konsiderohet si një ngjyrë e vetme.
-  </div>
-  <div class="exercise">
-    <strong>8.</strong> Çfarë ndodh me dritën kur hyn nga ajri në qelqin e prizmit?
-  </div>
-  <div class="exercise">
-    <strong>9.</strong> A mund të shfaqet spektri edhe kur përdoret një burim tjetër drite që përmban shumë ngjyra? Argumento.
-  </div>
-  <div class="exercise">
-    <strong>10.</strong> Pse në një dhomë të errët spektri mund të vërehet më lehtë në një ekran të bardhë?
-  </div>
-  <div class="exercise">
-    <strong>11.</strong> Shpjego lidhjen ndërmjet përthyerjes dhe shpërndarjes së dritës.
-  </div>
-  <div class="exercise">
-    <strong>12.</strong> Pse ngjyrat e spektrit shfaqen në një renditje të caktuar?
-  </div>
-  <div class="exercise">
-    <strong>13.</strong> Çfarë ndodh me spektrin nëse ndryshon pozicioni i prizmit?
-  </div>
-  <div class="exercise">
-    <strong>14.</strong> Cili është ndryshimi ndërmjet dritës së dukshme dhe rrezatimit infra të kuq?
-  </div>
-  <div class="exercise">
-    <strong>15.</strong> Shpjego pse rrezatimi ultraviolet nuk shihet nga syri i njeriut.
-  </div>
+
+  <div class="exercise"><strong>1.</strong> Çfarë kuptojmë me spektrin e dritës së bardhë?</div>
+  <div class="exercise"><strong>2.</strong> Përmend shtatë ngjyrat e spektrit në rendin e tyre.</div>
+  <div class="exercise"><strong>3.</strong> Si quhet fenomeni gjatë të cilit drita e bardhë ndahet në ngjyra?</div>
+  <div class="exercise"><strong>4.</strong> Cila ngjyrë devijon më pak në prizëm?</div>
+  <div class="exercise"><strong>5.</strong> Cila ngjyrë devijon më shumë?</div>
+  <div class="exercise"><strong>6.</strong> Pse prizmi nuk i devijon të gjitha ngjyrat me të njëjtin kënd?</div>
+  <div class="exercise"><strong>7.</strong> Shpjego pse drita e bardhë nuk duhet të konsiderohet si një ngjyrë e vetme.</div>
+  <div class="exercise"><strong>8.</strong> Çfarë ndodh me dritën kur hyn nga ajri në qelqin e prizmit?</div>
+  <div class="exercise"><strong>9.</strong> A mund të shfaqet spektri edhe kur përdoret një burim tjetër drite që përmban shumë ngjyra? Argumento.</div>
+  <div class="exercise"><strong>10.</strong> Pse në një dhomë të errët spektri mund të vërehet më lehtë në një ekran të bardhë?</div>
+  <div class="exercise"><strong>11.</strong> Shpjego lidhjen ndërmjet përthyerjes dhe shpërndarjes së dritës.</div>
+  <div class="exercise"><strong>12.</strong> Pse ngjyrat e spektrit shfaqen në një renditje të caktuar?</div>
+  <div class="exercise"><strong>13.</strong> Çfarë ndodh me spektrin nëse ndryshon pozicioni i prizmit?</div>
+  <div class="exercise"><strong>14.</strong> Cili është ndryshimi ndërmjet dritës së dukshme dhe rrezatimit infra të kuq?</div>
+  <div class="exercise"><strong>15.</strong> Shpjego pse rrezatimi ultraviolet nuk shihet nga syri i njeriut.</div>
 </section>
+
 <section class="card">
   <h2>9. Sfida e arsyetimit</h2>
+
   <div class="exercise">
     Një nxënës pohon: “Prizmi e ngjyros dritën e bardhë, sepse para kalimit nëpër të nuk shohim asnjë ngjyrë.”
     <br><br>
     A është i saktë ky pohim? Shpjego pse ngjyrat janë pjesë e dritës së bardhë edhe përpara se ajo të kalojë nëpër prizëm.
   </div>
+
   <div class="exercise">
     Imagjino se një rreze drite e kuqe kalon nëpër një prizëm. A do të ndahet ajo në të shtatë ngjyrat e spektrit? Argumento përgjigjen.
   </div>
 </section>
+
 <section class="card">
   <h2>10. Test për kontrollin e njohurive</h2>
   <p>Zgjidh përgjigjen e saktë.</p>
+
   <form id="quiz">
     <div class="quiz-question">
       <strong>1. Drita e bardhë përmban:</strong>
@@ -502,40 +524,47 @@ footer{
       <label><input type="radio" name="q1" value="b"> Ngjyra të ndryshme të spektrit të dukshëm.</label>
       <label><input type="radio" name="q1" value="c"> Vetëm të kuqen dhe blunë.</label>
     </div>
+
     <div class="quiz-question">
       <strong>2. Ndarja e dritës së bardhë në ngjyra quhet:</strong>
       <label><input type="radio" name="q2" value="a"> Përthithje.</label>
       <label><input type="radio" name="q2" value="b"> Dispersim.</label>
       <label><input type="radio" name="q2" value="c"> Pasqyrim i plotë.</label>
     </div>
+
     <div class="quiz-question">
       <strong>3. Cila ngjyrë devijon më shumë në prizëm?</strong>
       <label><input type="radio" name="q3" value="a"> E kuqja.</label>
       <label><input type="radio" name="q3" value="b"> E verdha.</label>
       <label><input type="radio" name="q3" value="c"> Vjollca.</label>
     </div>
+
     <div class="quiz-question">
       <strong>4. Cila ngjyrë devijon më pak?</strong>
       <label><input type="radio" name="q4" value="a"> E kuqja.</label>
       <label><input type="radio" name="q4" value="b"> Vjollca.</label>
       <label><input type="radio" name="q4" value="c"> Bluja.</label>
     </div>
+
     <div class="quiz-question">
       <strong>5. Pse ndahen ngjyrat në prizëm?</strong>
       <label><input type="radio" name="q5" value="a"> Sepse qelqi i përthyen ndryshe ngjyrat e ndryshme.</label>
       <label><input type="radio" name="q5" value="b"> Sepse prizmi i prodhon ngjyrat.</label>
       <label><input type="radio" name="q5" value="c"> Sepse drita ndalon së përhapuri.</label>
     </div>
+
     <div class="quiz-question">
       <strong>6. Rrezatimi ultraviolet:</strong>
       <label><input type="radio" name="q6" value="a"> Është ngjyrë e dukshme.</label>
       <label><input type="radio" name="q6" value="b"> Nuk shihet nga syri i njeriut.</label>
       <label><input type="radio" name="q6" value="c"> Është gjithmonë i kuq.</label>
     </div>
-    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
-    <div id="quizResult"></div>
+
+    <button type="button" id="checkQuizBtn">Kontrollo përgjigjet</button>
+    <div id="quizResult" aria-live="polite"></div>
   </form>
 </section>
+
 <section class="card">
   <h2>11. Vetëvlerësimi</h2>
   <div class="exercise">
@@ -546,6 +575,7 @@ footer{
     <label><input type="checkbox"> Mund të përshkruaj një veprimtari praktike për përftimin e spektrit.</label>
   </div>
 </section>
+
 <section class="card">
   <h2>12. Përmbledhje</h2>
   <div class="key">
@@ -558,21 +588,27 @@ footer{
       <li>Rrezatimi infra i kuq dhe ai ultraviolet ndodhen përtej skajeve të spektrit të dukshëm.</li>
     </ul>
   </div>
+
   <h3>Detyrë për në shtëpi</h3>
   <p>Shpjego me fjalët e tua si formohet spektri i dritës së bardhë. Vizato një prizëm dhe paraqit rrezen hyrëse të bardhë dhe rrezet dalëse me ngjyra. Shëno cila ngjyrë devijon më shumë dhe cila më pak.</p>
 </section>
+
 <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+
 </main>
+
 <footer>
   EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
   Krijuar dhe zhvilluar nga Aurel Hada.
 </footer>
+
 <script>
 const canvas=document.getElementById("prismCanvas");
 const ctx=canvas.getContext("2d");
 const angleSlider=document.getElementById("angle");
 const angleValue=document.getElementById("angleValue");
 const pauseBtn=document.getElementById("pauseBtn");
+
 const colors=[
   "#ef4444",
   "#f97316",
@@ -582,23 +618,33 @@ const colors=[
   "#3b82f6",
   "#a855f7"
 ];
+
 const colorNames=[
-  "E kuqe","Portokalli","E verdhë",
-  "E gjelbër","Blu e çelët","Blu","Vjollcë"
+  "E kuqe",
+  "Portokalli",
+  "E verdhë",
+  "E gjelbër",
+  "Blu e çelët",
+  "Blu",
+  "Vjollcë"
 ];
+
 let running=true;
 let pulse=0;
 let lastTime=0;
+let animationFrame=null;
+
 function draw(){
   const w=canvas.width;
   const h=canvas.height;
   const spread=Number(angleSlider.value);
   const cx=315;
   const cy=195;
+
   ctx.clearRect(0,0,w,h);
-  // Sfondi
   ctx.fillStyle="#07182d";
   ctx.fillRect(0,0,w,h);
+
   // Rrezja hyrëse
   ctx.save();
   ctx.shadowBlur=18;
@@ -607,15 +653,17 @@ function draw(){
   ctx.lineWidth=7;
   ctx.beginPath();
   ctx.moveTo(20,cy);
-  ctx.lineTo(cx-5,cy);
+  ctx.lineTo(cx,cy);
   ctx.stroke();
   ctx.restore();
-  // Shkëlqimi që lëviz në rrezen hyrëse
+
+  // Pika ndriçuese që lëviz në rrezen hyrëse
   const px=25+((pulse*1.8)%270);
   ctx.fillStyle="#ffffff";
   ctx.beginPath();
   ctx.arc(px,cy,5,0,Math.PI*2);
   ctx.fill();
+
   // Prizmi
   ctx.save();
   ctx.fillStyle="rgba(90,190,245,.20)";
@@ -629,20 +677,24 @@ function draw(){
   ctx.fill();
   ctx.stroke();
   ctx.restore();
+
   // Etiketat
   ctx.fillStyle="#dceeff";
   ctx.font="bold 16px Arial";
   ctx.fillText("Drita e bardhë",25,cy-20);
   ctx.fillStyle="#9fe2ff";
   ctx.fillText("PRIZMI",cx+35,cy+8);
-  // Rrezet dalëse
+
+  // Rrezet dalëse – paraqitje skematike
   const startX=cx+145;
   const startY=cy;
   const endX=730;
+
   colors.forEach((color,i)=>{
     const t=i/(colors.length-1);
     const offset=(t-.5)*spread*2.1;
     const endY=startY+offset*2.15;
+
     ctx.save();
     ctx.shadowBlur=10;
     ctx.shadowColor=color;
@@ -653,35 +705,53 @@ function draw(){
     ctx.lineTo(endX,endY);
     ctx.stroke();
     ctx.restore();
+
     ctx.fillStyle=color;
     ctx.font="bold 13px Arial";
     ctx.fillText(colorNames[i],endX-85,endY-10);
   });
-  // Shënim
+
   ctx.fillStyle="#b9d6ef";
   ctx.font="12px Arial";
   ctx.fillText("Simulim skematik – jo gjurmim i saktë optik",20,365);
 }
+
 function animate(time){
-  if(running){
-    const delta=lastTime?time-lastTime:0;
-    pulse+=delta*.045;
-    draw();
-  }
+  if(!running)return;
+
+  const delta=lastTime?time-lastTime:0;
+  pulse+=delta*.045;
+  draw();
   lastTime=time;
-  requestAnimationFrame(animate);
+
+  animationFrame=requestAnimationFrame(animate);
 }
+
 angleSlider.addEventListener("input",()=>{
-  angleValue.textContent=angleSlider.value+"°";
+  angleValue.textContent=angleSlider.value;
   draw();
 });
+
 pauseBtn.addEventListener("click",()=>{
   running=!running;
-  pauseBtn.textContent=running?"Ndalo animimin":"Nis animimin";
-  if(running)draw();
+
+  if(running){
+    pauseBtn.textContent="Ndalo animimin";
+    lastTime=0;
+    animationFrame=requestAnimationFrame(animate);
+  }else{
+    pauseBtn.textContent="Nis animimin";
+    if(animationFrame!==null){
+      cancelAnimationFrame(animationFrame);
+      animationFrame=null;
+    }
+  }
 });
+
 draw();
-requestAnimationFrame(animate);
+animationFrame=requestAnimationFrame(animate);
+
+// Testi i njohurive
 function checkQuiz(){
   const answers={
     q1:"b",
@@ -691,26 +761,48 @@ function checkQuiz(){
     q5:"a",
     q6:"b"
   };
+
   let score=0;
   let answered=0;
+
   for(const q in answers){
-    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    const selected=document.querySelector(
+      'input[name="'+q+'"]:checked'
+    );
+
     if(selected){
       answered++;
       if(selected.value===answers[q])score++;
     }
   }
+
   const result=document.getElementById("quizResult");
+
   if(answered<6){
-    result.textContent="Ke plotësuar "+answered+" nga 6 pyetje. Përfundoji të gjitha për të marrë rezultatin.";
+    result.textContent=
+      "Ke plotësuar "+answered+
+      " nga 6 pyetje. Përfundoji të gjitha për të marrë rezultatin.";
+    result.style.color="#b45309";
     return;
   }
+
   let message="";
-  if(score===6)message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
-  else if(score>=4)message="Shumë mirë! Rishiko pyetjet ku ke gabuar.";
-  else message="Përsërit shpjegimin dhe provo përsëri.";
+
+  if(score===6){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=4){
+    message="Shumë mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message="Përsërit shpjegimin dhe provo përsëri.";
+  }
+
   result.textContent="Rezultati: "+score+"/6. "+message;
+  result.style.color=score>=4?"#087c70":"#b45309";
 }
+
+document.getElementById("checkQuizBtn")
+  .addEventListener("click",checkQuiz);
 </script>
+
 </body>
 </html>
