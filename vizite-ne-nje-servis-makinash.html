@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vizitë në një servis makinash | Fizikë 9 - EDU SCIENCE</title>
+<meta name="description" content="Veprimtari mësimore në servis makinash. Zbulo përdorimin e fizikës në ngritësit hidraulikë, frenat dhe pajisjet e servisit.">
+
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --text:#26394e;--muted:#63778d;--green:#15966b;
+ --orange:#e9a13a;--light:#eef6ff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7fc;color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c8d9eb;border-left:3px solid var(--cyan);padding-left:10px}
+nav a{color:white;text-decoration:none;margin-left:14px;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(130deg,#102b50,#145a9c 65%,#1677d2);color:white;padding:48px 7%}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{display:inline-block;background:#ffffff1b;color:#baf8ef;padding:6px 13px;border-radius:30px;font-size:13px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:17px 0 10px}
+.hero p{max-width:760px;color:#e1efff;font-size:16px}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.tags span{background:#ffffff17;border:1px solid #ffffff35;padding:8px 12px;border-radius:10px;font-size:13px}
+.container{max-width:1050px;margin:30px auto;padding:0 17px}
+.card{background:white;border:1px solid #e3ebf4;border-radius:17px;padding:24px;margin-bottom:21px;box-shadow:0 7px 25px #15385b0b}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#155b9a;margin:19px 0 8px}
+p{margin:8px 0}
+.lead{font-size:17px;color:#405a74}
+.question{background:#eaf5ff;border-left:5px solid var(--blue);padding:16px 19px;border-radius:11px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f1f7fd;border-radius:12px;padding:15px;border-top:4px solid var(--blue)}
+.outcome:nth-child(2){border-color:var(--cyan)}
+.outcome:nth-child(3){border-color:var(--orange)}
+.level{font-size:12px;font-weight:bold;color:#1677d2;text-transform:uppercase}
+.outcome p{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.info{background:#f4f8fd;border:1px solid #e1eaf3;padding:16px;border-radius:12px}
+.info h3{margin-top:0}
+.formula{background:var(--navy);color:white;text-align:center;padding:17px;border-radius:12px;font-size:clamp(20px,4vw,27px);font-weight:bold;margin:13px 0}
+.formula small{display:block;color:#c8d9eb;font-size:13px;font-weight:normal}
+.note{background:#fff8e9;border-left:4px solid var(--orange);padding:13px 16px;border-radius:9px;margin:14px 0}
+.good{background:#eaf8f2;border-left:4px solid var(--green);padding:13px 16px;border-radius:9px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:14px}
+th,td{padding:10px;border:1px solid #dce7f2;text-align:left;vertical-align:top}
+th{background:#eaf3fc;color:var(--navy)}
+ul,ol{padding-left:22px}
+li{margin:7px 0}
+.task{border:1px solid #e1eaf3;border-radius:12px;padding:15px;margin:12px 0}
+.task strong{color:#155b9a}
+.task textarea{width:100%;min-height:65px;margin-top:8px;padding:10px;border:1px solid #cbd9e7;border-radius:8px;font:inherit;resize:vertical}
+button{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{background:#0e5da8}
+.secondary{background:#e5eff9;color:var(--navy)}
+.secondary:hover{background:#d4e5f5}
+.answer{display:none;background:#eaf8f2;border-left:4px solid var(--green);padding:13px 15px;border-radius:9px;margin-top:12px}
+.quiz{border:1px solid #e1eaf3;border-radius:12px;padding:15px;margin:12px 0}
+.quiz label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:14px}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:bold}
+.back:hover{background:var(--blue)}
+footer{background:var(--navy);color:#dceafa;text-align:center;padding:24px 15px;margin-top:35px;font-size:13px}
+@media(max-width:700px){
+ header{align-items:flex-start}nav{width:100%}nav a{margin:0 12px 0 0}
+ .outcomes,.grid2{grid-template-columns:1fr}
+ .card{padding:18px}.hero{padding:38px 6%}
+ table{font-size:12px}
+ th,td{padding:7px}
+}
+@media print{
+ header,nav,button,.back,footer{display:none!important}
+ body{background:white}
+ .card{box-shadow:none;break-inside:avoid}
+ .task textarea{border:1px solid #777}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="klasa-9.html">Klasa 9</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <span class="eyebrow">FIZIKË • KLASA 9 • TEMA 13</span>
+  <h1>Vizitë në një servis makinash</h1>
+  <p>Fizika nuk gjendet vetëm në libra. Ajo përdoret çdo ditë në pajisjet që ngrenë automjetet, në sistemet e frenimit dhe në shumë mekanizma të tjerë.</p>
+  <div class="tags">
+   <span>🚗 Vëzhgim në terren</span>
+   <span>⚙️ Pajisjet mekanike</span>
+   <span>💧 Sistemet hidraulike</span>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>1. Situata e të nxënit</h2>
+ <div class="question">
+  Imagjino se viziton një servis makinash. Një mekanik vendos një automjet mbi një platformë dhe e ngre atë për të kontrolluar pjesën e poshtme.
+  <p><strong>Si arrin pajisja të ngrejë një automjet kaq të rëndë? Çfarë lidhjeje ka kjo me shtypjen në lëngje dhe parimin e Paskalit?</strong></p>
+ </div>
+ <p class="lead">Gjatë kësaj veprimtarie do të vëzhgojmë pajisjet e servisit dhe do të identifikojmë parimet fizike që shpjegojnë funksionimin e tyre.</p>
+</section>
+
+<section class="card">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="outcome">
+   <div class="level">Niveli bazë</div>
+   <p>Identifikon pajisjet kryesore të një servisi dhe përshkruan përdorimin e tyre.</p>
+  </div>
+  <div class="outcome">
+   <div class="level">Niveli mesatar</div>
+   <p>Lidh funksionimin e pajisjeve hidraulike me shtypjen në lëngje dhe parimin e Paskalit.</p>
+  </div>
+  <div class="outcome">
+   <div class="level">Niveli i avancuar</div>
+   <p>Analizon të dhëna të thjeshta nga pajisjet e servisit dhe shpjegon zbatimin e ligjeve fizike në praktikë.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Përgatitja para vizitës</h2>
+ <p>Para se të shkosh në servis, rikujto konceptet që do të të ndihmojnë të kuptosh pajisjet.</p>
+
+ <div class="grid2">
+  <div class="info">
+   <h3>💧 Shtypja në lëngje</h3>
+   <p>Shtypja hidrostatike varet nga dendësia e lëngut dhe thellësia:</p>
+   <div class="formula">p = ρgh</div>
+  </div>
+  <div class="info">
+   <h3>⚙️ Parimi i Paskalit</h3>
+   <p>Presioni i ushtruar mbi një lëng të mbyllur transmetohet i pandryshuar në të gjitha drejtimet.</p>
+   <div class="formula">p₁ = p₂</div>
+  </div>
+ </div>
+
+ <h3>Pyetje përpara vizitës</h3>
+ <ol>
+  <li>Pse përdoren pajisjet hidraulike në servise?</li>
+  <li>Çfarë roli ka lëngu në një sistem hidraulik?</li>
+  <li>Pse një pajisje hidraulike mund të ushtrojë forcë të madhe?</li>
+  <li>Cilat pajisje të tjera mund të përdorin presionin e lëngjeve?</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>4. Pajisjet që mund të vëzhgojmë</h2>
+
+ <div class="info">
+  <h3>1. Ngritësi hidraulik i automjeteve</h3>
+  <p>Përdoret për të ngritur automjetin dhe për t'i krijuar mekanikut hapësirë për të kontrolluar pjesët e poshtme.</p>
+  <p>Kur sistemi përdor lëng hidraulik nën presion, presioni transmetohet në cilindrat hidraulikë që lëvizin pjesët ngritëse.</p>
+ </div>
+
+ <div class="info">
+  <h3>2. Sistemi hidraulik i frenimit</h3>
+  <p>Kur drejtuesi shtyp pedalin e frenave, krijohet presion në lëngun e frenave. Ky presion transmetohet në mekanizmat që veprojnë mbi frenat e rrotave.</p>
+ </div>
+
+ <div class="info">
+  <h3>3. Kompresori i ajrit</h3>
+  <p>Përdoret për të furnizuar me ajër të kompresuar disa pajisje të servisit. Ky është shembull i përdorimit të presionit në gaze, jo i parimit të Paskalit për lëngjet.</p>
+ </div>
+
+ <div class="info">
+  <h3>4. Pajisjet për ndërrimin e gomave</h3>
+  <p>Disa pajisje përdorin mekanizma pneumatikë ose hidraulikë për të ndihmuar në kryerjen e punës.</p>
+ </div>
+
+ <div class="note">
+  <strong>Vërejtje:</strong> Jo çdo pajisje në servis është hidraulike. Disa punojnë me ajër të kompresuar, energji elektrike ose mekanizma të zakonshëm.
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Çfarë duhet të vëzhgojmë?</h2>
+ <p>Gjatë vizitës, përqendrohu te këto elemente:</p>
+
+ <table>
+  <tr>
+   <th>Pajisja</th>
+   <th>Çfarë vëzhgojmë?</th>
+   <th>Lidhja me fizikën</th>
+  </tr>
+  <tr>
+   <td>Ngritësi hidraulik</td>
+   <td>Si ngrihet dhe ulet platforma?</td>
+   <td>Presioni në lëng dhe parimi i Paskalit.</td>
+  </tr>
+  <tr>
+   <td>Frenat</td>
+   <td>Si transmetohet veprimi nga pedali te frenat?</td>
+   <td>Transmetimi i presionit në lëng.</td>
+  </tr>
+  <tr>
+   <td>Kompresori</td>
+   <td>Si ruhet dhe përdoret ajri nën presion?</td>
+   <td>Presioni në gaze.</td>
+  </tr>
+  <tr>
+   <td>Gomat</td>
+   <td>Si kontrollohet presioni i ajrit?</td>
+   <td>Presioni i gazit dhe matja e tij.</td>
+  </tr>
+ </table>
+</section>
+
+<section class="card">
+ <h2>6. Pyetje për mekanikun</h2>
+ <p>Nëse mekaniku ka mundësi të shpjegojë, mund t'i drejtohen këto pyetje:</p>
+ <ol>
+  <li>Çfarë lloj ngritësi përdorni në këtë servis?</li>
+  <li>Si funksionon ngritësi hidraulik?</li>
+  <li>Çfarë lëngu përdoret në sistemin hidraulik?</li>
+  <li>Pse duhet të kontrollohet gjendja e lëngut hidraulik?</li>
+  <li>Si funksionon sistemi hidraulik i frenimit?</li>
+  <li>Çfarë ndodh nëse në sistemin e frenimit futet ajër?</li>
+  <li>Si matet presioni i ajrit në goma?</li>
+  <li>Cilat masa sigurie zbatohen gjatë ngritjes së automjetit?</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>7. Fletë vëzhgimi gjatë vizitës</h2>
+ <p>Plotësoje gjatë vizitës ose pasi të përfundosh vëzhgimin.</p>
+
+ <div class="task">
+  <strong>1. Emri i pajisjes së vëzhguar:</strong>
+  <textarea placeholder="Shkruaj emrin e pajisjes..."></textarea>
+ </div>
+ <div class="task">
+  <strong>2. Për çfarë shërben pajisja?</strong>
+  <textarea placeholder="Përshkruaj funksionin e saj..."></textarea>
+ </div>
+ <div class="task">
+  <strong>3. A përdor lëng, gaz apo mekanizëm tjetër?</strong>
+  <textarea placeholder="Shëno çfarë vëzhgove..."></textarea>
+ </div>
+ <div class="task">
+  <strong>4. Cili parim fizik shpjegon funksionimin e saj?</strong>
+  <textarea placeholder="Shkruaj parimin fizik..."></textarea>
+ </div>
+ <div class="task">
+  <strong>5. Çfarë mase sigurie të bëri më shumë përshtypje?</strong>
+  <textarea placeholder="Shkruaj vëzhgimin tënd..."></textarea>
+ </div>
+
+ <button onclick="window.print()">🖨️ Printo fletën e vëzhgimit</button>
+</section>
+
+<section class="card">
+ <h2>8. Lidhja me llogaritjet fizike</h2>
+ <p>Supozoni se një ngritës hidraulik ka dy pistona me sipërfaqe të ndryshme.</p>
+
+ <div class="formula">F₁ / S₁ = F₂ / S₂</div>
+
+ <div class="example" style="background:#f4f8fd;padding:16px;border-radius:12px">
+  <strong>Shembull:</strong>
+  <p>Forca në pistonin e vogël është 200 N. Sipërfaqja e tij është 5 cm², ndërsa sipërfaqja e pistonit të madh është 100 cm².</p>
+  <p>F₂ = F₁ × S₂/S₁</p>
+  <p>F₂ = 200 × 100/5</p>
+  <p><strong>F₂ = 4000 N</strong></p>
+  <p>Në modelin ideal, pistoni i madh mund të ushtrojë forcë 4000 N.</p>
+ </div>
+
+ <div class="note">
+  Ky është një shembull teorik për të kuptuar parimin. Nuk është udhëzim për të ngritur një automjet dhe nuk zëvendëson të dhënat teknike ose procedurat e sigurisë së pajisjes reale.
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Detyra pas vizitës</h2>
+ <div class="task">
+  <strong>Detyra 1 – Përshkrim</strong>
+  <p>Përshkruaj një pajisje që pe në servis dhe shpjego funksionimin e saj me fjalët e tua.</p>
+  <textarea placeholder="Shkruaj përgjigjen..."></textarea>
+ </div>
+ <div class="task">
+  <strong>Detyra 2 – Arsyetim</strong>
+  <p>Pse një ngritës hidraulik mund të krijojë forcë më të madhe në pistonin e madh?</p>
+  <textarea placeholder="Shpjego duke përdorur parimin e Paskalit..."></textarea>
+ </div>
+ <div class="task">
+  <strong>Detyra 3 – Krahasim</strong>
+  <p>Krahaso një pajisje hidraulike me një pajisje pneumatike. Çfarë përdor secila për të transmetuar veprimin?</p>
+  <textarea placeholder="Shkruaj krahasimin..."></textarea>
+ </div>
+ <div class="task">
+  <strong>Detyra 4 – Përfundim</strong>
+  <p>Shkruaj tri gjëra të reja që mësove nga vizita.</p>
+  <textarea placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+ </div>
+</section>
+
+<section class="card">
+ <h2>10. Sfida e mendimit</h2>
+ <div class="question">
+  Një nxënës vëren se ngritësi hidraulik ngre automjetin, por pistoni i madh zhvendoset më pak se pistoni i vogël.
+  <p><strong>Pse ndodh kjo? A bie ndesh me ligjin e ruajtjes së energjisë?</strong></p>
+ </div>
+ <button onclick="document.getElementById('challenge').style.display='block'">Shfaq shpjegimin</button>
+ <div class="answer" id="challenge">
+  Nuk bie ndesh me ligjin e ruajtjes së energjisë. Në sistemin ideal, kur forca shumëfishohet, zhvendosja zvogëlohet në të njëjtin raport. Puna hyrëse është e barabartë me punën dalëse: F₁s₁ = F₂s₂. Në pajisjet reale ka edhe humbje energjie.
+ </div>
+</section>
+
+<section class="card">
+ <h2>11. Test vetëvlerësimi</h2>
+ <p>Zgjidh alternativën e saktë.</p>
+
+ <div class="quiz">
+  <strong>1. Ngritësi hidraulik përdor kryesisht:</strong>
+  <label><input type="radio" name="q1" value="a"> A) Parimin e Paskalit</label>
+  <label><input type="radio" name="q1" value="b"> B) Përhapjen e dritës</label>
+  <label><input type="radio" name="q1" value="c"> C) Magnetizmin</label>
+ </div>
+
+ <div class="quiz">
+  <strong>2. Në sistemin hidraulik, presioni transmetohet përmes:</strong>
+  <label><input type="radio" name="q2" value="a"> A) Dritës</label>
+  <label><input type="radio" name="q2" value="b"> B) Lëngut</label>
+  <label><input type="radio" name="q2" value="c"> C) Tingullit</label>
+ </div>
+
+ <div class="quiz">
+  <strong>3. Cila pajisje përdor ajër të kompresuar?</strong>
+  <label><input type="radio" name="q3" value="a"> A) Kompresori pneumatik</label>
+  <label><input type="radio" name="q3" value="b"> B) Termometri</label>
+  <label><input type="radio" name="q3" value="c"> C) Pasqyra</label>
+ </div>
+
+ <div class="quiz">
+  <strong>4. Në një sistem ideal, nëse sipërfaqja e pistonit të madh është 10 herë më e madhe, forca në të është:</strong>
+  <label><input type="radio" name="q4" value="a"> A) 10 herë më e vogël</label>
+  <label><input type="radio" name="q4" value="b"> B) E njëjtë</label>
+  <label><input type="radio" name="q4" value="c"> C) 10 herë më e madhe</label>
+ </div>
+
+ <div class="quiz">
+  <strong>5. Pse nuk duhet të qëndrojmë poshtë një automjeti të ngritur pa mbrojtjen e duhur?</strong>
+  <label><input type="radio" name="q5" value="a"> A) Sepse automjeti mund të ulet ose pajisja mund të dështojë</label>
+  <label><input type="radio" name="q5" value="b"> B) Sepse automjeti bëhet më i lehtë</label>
+  <label><input type="radio" name="q5" value="c"> C) Sepse presioni zhduket gjithmonë</label>
+ </div>
+
+ <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+ <button class="secondary" onclick="resetQuiz()">Fillo përsëri</button>
+ <div id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2>12. Përmbledhje</h2>
+ <ul>
+  <li>Fizika zbatohet në shumë pajisje që përdoren në serviset e makinave.</li>
+  <li>Ngritësit hidraulikë përdorin presionin e lëngut për të transmetuar forcën.</li>
+  <li>Frenat hidraulike përdorin transmetimin e presionit për të vepruar mbi frenat.</li>
+  <li>Kompresorët përdorin ajër të kompresuar dhe lidhen me studimin e gazeve.</li>
+  <li>Vëzhgimi i pajisjeve reale na ndihmon të kuptojmë më mirë ligjet e fizikës.</li>
+  <li>Siguria është kusht i domosdoshëm gjatë çdo vizite në servis.</li>
+ </ul>
+ <div class="good">
+  <strong>Përfundim:</strong>
+  Fizika nuk është vetëm teori. Ajo shpjegon mënyrën se si funksionojnë pajisjet që përdorim në jetën e përditshme dhe në teknologjinë moderne.
+ </div>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+</div>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function checkQuiz(){
+ const correct={q1:"a",q2:"b",q3:"a",q4:"c",q5:"a"};
+ let score=0,missing=0;
+ for(const q in correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)missing++;
+  else if(selected.value===correct[q])score++;
+ }
+ const result=document.getElementById("quizResult");
+ if(missing){
+  result.textContent="Ke ende "+missing+" pyetje pa përgjigje.";
+  result.style.color="#b36a00";
+  return;
+ }
+ const msg=score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko përgjigjet ku gabove.":"Përsërit mësimin dhe provo përsëri.";
+ result.textContent="Rezultati: "+score+" / 5. "+msg;
+ result.style.color=score>=3?"#15966b":"#d94d55";
+}
+function resetQuiz(){
+ document.querySelectorAll('.quiz input[type="radio"]').forEach(x=>x.checked=false);
+ document.getElementById("quizResult").textContent="";
+}
+</script>
+</body>
+</html>
