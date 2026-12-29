@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasqyrimi i dritës | Fizikë Klasa 6 – EDU SCIENCE</title>
+<meta name="description" content="Mëso si pasqyrohet drita, me shpjegime të thjeshta, ilustrime, simulim interaktiv dhe ushtrime për klasën e gjashtë.">
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fd;
+  --text:#243650;
+  --muted:#718198;
+  --white:#fff;
+  --shadow:0 12px 35px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.7;
+}
+a{text-decoration:none}
+header{
+  background:#fff;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:0 3px 15px rgba(16,43,80,.06);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-weight:900;
+  font-size:21px;
+  color:var(--navy);
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.back{
+  color:var(--blue);
+  font-weight:700;
+  font-size:13px;
+  background:#edf5ff;
+  padding:10px 14px;
+  border-radius:25px;
+}
+.container{max-width:1050px;margin:auto;padding:25px 17px 60px}
+.hero{
+  background:linear-gradient(130deg,#102b50,#1267b5);
+  color:white;
+  border-radius:27px;
+  padding:35px 28px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:280px;height:280px;
+  border:2px solid rgba(69,214,197,.25);
+  border-radius:50%;
+  right:-75px;top:-90px;
+  box-shadow:0 0 0 35px rgba(69,214,197,.06),
+             0 0 0 70px rgba(69,214,197,.04);
+}
+.eyebrow{
+  color:#8ff5e5;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+.hero h1{font-size:clamp(29px,5vw,43px);line-height:1.15;margin:12px 0}
+.hero p{max-width:650px;color:#e0edff;font-size:16px}
+.hero-art{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.art-chip{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:15px;
+  padding:10px 14px;
+  font-size:14px;
+}
+.section{
+  background:white;
+  margin-top:23px;
+  padding:25px;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+.section h2{
+  color:var(--navy);
+  font-size:23px;
+  margin:0 0 15px;
+}
+.section h3{color:var(--blue);margin:20px 0 8px}
+.intro{color:var(--muted);margin-top:-7px}
+.story{
+  background:#fff9e9;
+  border-left:5px solid #f2b83e;
+  border-radius:13px;
+  padding:17px;
+}
+.story strong{color:#94620b}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.outcome{
+  border-radius:16px;
+  padding:17px;
+  background:#f0f6ff;
+  border-top:4px solid var(--blue);
+}
+.outcome:nth-child(2){border-color:#25b6a5;background:#effbf8}
+.outcome:nth-child(3){border-color:#e9a83b;background:#fff9ed}
+.outcome b{display:block;margin-bottom:6px;color:var(--navy)}
+.visual{
+  background:linear-gradient(145deg,#edf6ff,#f8fbff);
+  border-radius:18px;
+  padding:15px;
+  text-align:center;
+  margin:18px 0;
+}
+.visual svg{width:100%;max-width:650px;height:auto}
+.caption{font-size:13px;color:var(--muted);margin-top:5px}
+.definition{
+  background:#eaf8f7;
+  border:1px solid #c8eeea;
+  border-radius:15px;
+  padding:17px;
+  margin:15px 0;
+}
+.definition strong{color:#087d72}
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.example{
+  background:#f5f8fc;
+  border-radius:15px;
+  padding:16px;
+}
+.example .emoji{font-size:30px}
+.example b{display:block;color:var(--navy);margin:5px 0}
+ul{padding-left:22px}
+li{margin:7px 0}
+.tip{
+  background:#edf5ff;
+  border-radius:14px;
+  padding:15px;
+  margin-top:15px;
+}
+.simulator{
+  background:#f4f8fe;
+  border-radius:18px;
+  padding:15px;
+}
+.simulator svg{
+  display:block;width:100%;height:auto;
+  background:#fff;border-radius:14px;
+}
+.controls{margin:15px 0}
+.controls label{font-weight:700;color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--blue);margin-top:12px}
+.angle-result{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px
+}
+.result-pill{
+  background:#e3f2ff;
+  color:#145a9a;
+  border-radius:30px;
+  padding:8px 13px;
+  font-weight:800;
+  font-size:14px;
+}
+.activity{
+  background:#f0fbf8;
+  border:1px solid #cceee5;
+  border-radius:17px;
+  padding:18px;
+}
+.warning{
+  color:#875b13;
+  background:#fff7e6;
+  border-radius:12px;
+  padding:12px;
+  font-size:14px;
+}
+.question{
+  border:1px solid #e3eaf3;
+  border-radius:15px;
+  padding:16px;
+  margin:14px 0;
+}
+.question p{font-weight:700;margin:0 0 10px}
+.option{
+  display:block;
+  padding:8px 10px;
+  margin:5px 0;
+  background:#f6f8fb;
+  border-radius:9px;
+  cursor:pointer;
+}
+.option:hover{background:#eaf3ff}
+button{
+  border:0;
+  border-radius:12px;
+  background:var(--blue);
+  color:white;
+  font-weight:800;
+  padding:13px 20px;
+  cursor:pointer;
+  font-size:15px;
+}
+button:hover{background:#105fae}
+#testResult{
+  margin-top:15px;
+  font-weight:800;
+  padding:14px;
+  border-radius:12px;
+  display:none;
+}
+.summary{
+  background:linear-gradient(130deg,#102b50,#176cb5);
+  color:white;
+}
+.summary h2{color:white}
+.summary li{color:#edf6ff}
+footer{
+  text-align:center;
+  color:#8391a5;
+  font-size:13px;
+  padding:28px 10px;
+}
+.bottom-back{
+  display:inline-block;
+  margin-top:18px;
+  background:#eaf3ff;
+  color:var(--blue);
+  padding:12px 20px;
+  border-radius:30px;
+  font-weight:800;
+}
+@media(max-width:700px){
+  .outcomes,.grid2{grid-template-columns:1fr}
+  .section{padding:19px}
+  .hero{padding:28px 21px}
+  header{padding:12px 4%}
+  .logo{font-size:18px}
+  .back{font-size:11px;padding:9px 11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚛ EDU <span>SCIENCE</span></div>
+  <a class="back" href="klasa-6.html">← Kthehu te temat e klasës 6</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div class="eyebrow">FIZIKË · KLASA 6 · TEMA 01</div>
+  <h1>Pasqyrimi i dritës</h1>
+  <p>
+    Pse e shohim fytyrën tonë në pasqyrë?
+    Si kthehet drita pasi bie mbi një sipërfaqe?
+    Zbulo sekretin e pasqyrimit të dritës!
+  </p>
+  <div class="hero-art">
+    <div class="art-chip">🔦 Drita</div>
+    <div class="art-chip">🪞 Pasqyra</div>
+    <div class="art-chip">✨ Shëmbëllimi</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <b>Niveli bazë</b>
+      Përkufizon pasqyrimin e dritës dhe dallon sipërfaqet që e pasqyrojnë atë.
+    </div>
+    <div class="outcome">
+      <b>Niveli mesatar</b>
+      Identifikon rrezen rënëse, rrezen e pasqyruar dhe normalen.
+    </div>
+    <div class="outcome">
+      <b>Niveli i avancuar</b>
+      Shpjegon lidhjen ndërmjet këndit të rënies dhe këndit të pasqyrimit.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>💡 Situatë nga jeta e përditshme</h2>
+  <div class="story">
+    <strong>Imagjino këtë situatë:</strong>
+    Në mëngjes qëndron para pasqyrës dhe sheh fytyrën tënde.
+    Por pasqyra nuk ka dritë brenda saj. Atëherë, si arrin
+    drita nga fytyra jote te sytë e tu?
+    <br><br>
+    Përgjigjja lidhet me një dukuri të rëndësishme të fizikës:
+    <strong>pasqyrimin e dritës.</strong>
+  </div>
+</section>
+
+<section class="section">
+  <h2>📖 1. Çfarë është pasqyrimi i dritës?</h2>
+
+  <p>
+    Drita përhapet në vijë të drejtë në një mjedis të njëtrajtshëm.
+    Kur ajo bie mbi një sipërfaqe, një pjesë e saj mund të kthehet
+    përsëri në mjedisin nga erdhi.
+  </p>
+
+  <div class="definition">
+    <strong>Pasqyrimi i dritës</strong> është dukuria kur drita,
+    pasi bie mbi një sipërfaqe, kthehet përsëri në mjedisin
+    fillestar.
+  </div>
+
+  <div class="visual">
+    <svg viewBox="0 0 620 270" role="img" aria-label="Drita bie mbi një pasqyrë dhe kthehet">
+      <defs>
+        <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0 0 L6 3 L0 6" fill="#f0a51c"/>
+        </marker>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0 0 L6 3 L0 6" fill="#1686d9"/>
+        </marker>
+      </defs>
+      <line x1="100" y1="210" x2="520" y2="210" stroke="#8096ae" stroke-width="10" stroke-linecap="round"/>
+      <line x1="310" y1="210" x2="310" y2="25" stroke="#8a9db3" stroke-width="2" stroke-dasharray="7 6"/>
+      <line x1="155" y1="55" x2="310" y2="210" stroke="#f0a51c" stroke-width="5" marker-end="url(#arr1)"/>
+      <line x1="310" y1="210" x2="465" y2="55" stroke="#1686d9" stroke-width="5" marker-end="url(#arr2)"/>
+      <circle cx="310" cy="210" r="7" fill="#102b50"/>
+      <text x="105" y="43" font-size="16" fill="#b77b0c" font-weight="bold">Rrezja rënëse</text>
+      <text x="405" y="43" font-size="16" fill="#1677d2" font-weight="bold">Rrezja e pasqyruar</text>
+      <text x="322" y="40" font-size="15" fill="#64758b">Normalja</text>
+      <text x="320" y="235" font-size="14" fill="#102b50">Pasqyra</text>
+      <text x="325" y="193" font-size="12" fill="#102b50">Pika e rënies</text>
+    </svg>
+    <div class="caption">Drita bie mbi pasqyrë dhe kthehet në një drejtim tjetër.</div>
+  </div>
+
+  <p>
+    Sipërfaqet e lëmuara, si pasqyra, e pasqyrojnë dritën në mënyrë
+    të rregullt. Sipërfaqet e ashpra e shpërndajnë dritën në shumë
+    drejtime. Prandaj nuk mund të shohim një shëmbëllim të qartë
+    në një mur të zakonshëm.
+  </p>
+</section>
+
+<section class="section">
+  <h2>🧭 2. Elementet e pasqyrimit</h2>
+
+  <p>Kur studiojmë pasqyrimin, përdorim disa emërtime të rëndësishme:</p>
+
+  <ul>
+    <li><strong>Rrezja rënëse:</strong> rrezja e dritës që bie mbi sipërfaqe.</li>
+    <li><strong>Pika e rënies:</strong> pika ku rrezja takon sipërfaqen.</li>
+    <li><strong>Normalja:</strong> vija imagjinare pingule me sipërfaqen në pikën e rënies.</li>
+    <li><strong>Rrezja e pasqyruar:</strong> rrezja që largohet nga sipërfaqja pas pasqyrimit.</li>
+    <li><strong>Këndi i rënies:</strong> këndi ndërmjet rrezes rënëse dhe normales.</li>
+    <li><strong>Këndi i pasqyrimit:</strong> këndi ndërmjet rrezes së pasqyruar dhe normales.</li>
+  </ul>
+
+  <div class="tip">
+    ⭐ <strong>Kujdes!</strong> Këndet maten gjithmonë nga normalja,
+    jo nga sipërfaqja e pasqyrës.
+  </div>
+</section>
+
+<section class="section">
+  <h2>📐 3. Ligji i pasqyrimit</h2>
+
+  <p>
+    Pasqyrimi i dritës ndjek një rregull të thjeshtë:
+    këndi i rënies është i barabartë me këndin e pasqyrimit.
+  </p>
+
+  <div class="definition" style="text-align:center">
+    <strong style="font-size:23px">Këndi i rënies = Këndi i pasqyrimit</strong>
+  </div>
+
+  <p>
+    Për shembull, nëse rrezja e dritës bie me kënd 30° ndaj normales,
+    ajo pasqyrohet me kënd 30° në anën tjetër të normales.
+  </p>
+
+  <div class="visual">
+    <svg viewBox="0 0 600 260" role="img" aria-label="Këndet e barabarta të pasqyrimit">
+      <line x1="65" y1="210" x2="535" y2="210" stroke="#8096ae" stroke-width="9"/>
+      <line x1="300" y1="210" x2="300" y2="20" stroke="#899bb0" stroke-width="2" stroke-dasharray="6 5"/>
+      <line x1="150" y1="60" x2="300" y2="210" stroke="#e9a21b" stroke-width="5"/>
+      <line x1="300" y1="210" x2="450" y2="60" stroke="#1686d9" stroke-width="5"/>
+      <path d="M300 135 A75 75 0 0 0 247 157" fill="none" stroke="#e9a21b" stroke-width="3"/>
+      <path d="M300 135 A75 75 0 0 1 353 157" fill="none" stroke="#1686d9" stroke-width="3"/>
+      <text x="198" y="140" font-size="18" fill="#b77b0c">30°</text>
+      <text x="355" y="140" font-size="18" fill="#1677d2">30°</text>
+      <text x="310" y="32" font-size="14" fill="#64758b">Normalja</text>
+      <text x="80" y="45" font-size="14" fill="#b77b0c">Rrezja rënëse</text>
+      <text x="390" y="45" font-size="14" fill="#1677d2">Rrezja e pasqyruar</text>
+      <text x="315" y="238" font-size="14" fill="#102b50">Pasqyra</text>
+    </svg>
+    <div class="caption">Në këtë shembull të dy këndet janë 30°.</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🎮 4. Provoje vetë simulimin!</h2>
+  <p>
+    Lëviz rrëshqitësin dhe ndrysho këndin me të cilin drita bie mbi
+    pasqyrë. Vëzhgo si ndryshon drejtimi i rrezes së pasqyruar.
+  </p>
+
+  <div class="simulator">
+    <svg id="raySimulation" viewBox="0 0 800 390" role="img" aria-label="Simulim interaktiv i pasqyrimit të dritës">
+      <defs>
+        <marker id="simYellowArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0 0 L7 3 L0 6" fill="#f0a51c"/>
+        </marker>
+        <marker id="simBlueArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0 0 L7 3 L0 6" fill="#1686d9"/>
+        </marker>
+      </defs>
+      <line x1="90" y1="285" x2="710" y2="285" stroke="#8ea3bb" stroke-width="13" stroke-linecap="round"/>
+      <line x1="400" y1="285" x2="400" y2="35" stroke="#9aa9bb" stroke-width="3" stroke-dasharray="9 7"/>
+      <line id="incidentRay" x1="250" y1="35" x2="400" y2="285" stroke="#f0a51c" stroke-width="6" marker-end="url(#simYellowArrow)"/>
+      <line id="reflectedRay" x1="400" y1="285" x2="550" y2="35" stroke="#1686d9" stroke-width="6" marker-end="url(#simBlueArrow)"/>
+      <circle cx="400" cy="285" r="8" fill="#102b50"/>
+      <text x="415" y="55" font-size="19" fill="#687b93">Normalja</text>
+      <text x="100" y="45" font-size="20" fill="#b77b0c" font-weight="bold">Rrezja rënëse</text>
+      <text x="520" y="45" font-size="20" fill="#1677d2" font-weight="bold">Rrezja e pasqyruar</text>
+      <text x="415" y="320" font-size="18" fill="#102b50">Pasqyra</text>
+      <text x="415" y="350" font-size="14" fill="#687b93">Pika e rënies</text>
+    </svg>
+
+    <div class="controls">
+      <label for="angleSlider">Ndrysho këndin e rënies:</label>
+      <input id="angleSlider" type="range" min="0" max="80" value="30">
+      <div class="angle-result">
+        <div class="result-pill">Këndi i rënies: <span id="incidenceValue">30°</span></div>
+        <div class="result-pill">Këndi i pasqyrimit: <span id="reflectionValue">30°</span></div>
+      </div>
+    </div>
+    <p id="simulationMessage" aria-live="polite">
+      Shiko: të dy këndet janë të barabartë!
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🌍 5. Ku e ndeshim pasqyrimin në jetën tonë?</h2>
+
+  <div class="grid2">
+    <div class="example">
+      <div class="emoji">🪞</div>
+      <b>Pasqyra e zakonshme</b>
+      Shërben për të parë shëmbëllimin tonë, sepse ka sipërfaqe të lëmuar.
+    </div>
+    <div class="example">
+      <div class="emoji">🌊</div>
+      <b>Uji i qetë</b>
+      Mund të pasqyrojë pemët, ndërtesat dhe objektet përreth.
+    </div>
+    <div class="example">
+      <div class="emoji">🚗</div>
+      <b>Pasqyrat e makinës</b>
+      Ndihmojnë drejtuesin të shohë çfarë ndodh pas automjetit.
+    </div>
+    <div class="example">
+      <div class="emoji">🔭</div>
+      <b>Teleskopët me pasqyra</b>
+      Përdorin pasqyrimin për të mbledhur dritën nga objektet e largëta.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🔬 6. Veprimtari praktike: Drejto dritën!</h2>
+
+  <div class="activity">
+    <h3>Qëllimi</h3>
+    Të vëzhgojmë se si ndryshon drejtimi i dritës kur ajo bie mbi një pasqyrë.
+
+    <h3>Materialet</h3>
+    <ul>
+      <li>Një pasqyrë e vogël e palëvizshme.</li>
+      <li>Një elektrik dore i zakonshëm.</li>
+      <li>Një fletë e bardhë.</li>
+      <li>Një laps.</li>
+    </ul>
+
+    <h3>Hapat e veprimtarisë</h3>
+    <ol>
+      <li>Vendos pasqyrën mbi një tavolinë të qëndrueshme.</li>
+      <li>Vendos fletën e bardhë pranë saj.</li>
+      <li>Ndriço pasqyrën me elektrik dore nga një drejtim anësor.</li>
+      <li>Vëzhgo njollën e dritës që shfaqet në fletë.</li>
+      <li>Ndrysho pak drejtimin e elektrik dore dhe vëzhgo përsëri.</li>
+    </ol>
+
+    <h3>Çfarë vërejmë?</h3>
+    Rrezja e dritës ndryshon drejtim pasi bie mbi pasqyrë.
+    Kur ndryshojmë drejtimin e rrezes rënëse, ndryshon edhe drejtimi
+    i rrezes së pasqyruar.
+
+    <div class="warning">
+      ⚠️ Kujdes: Mos e drejto kurrë dritën drejt syve të askujt.
+      Përdor vetëm elektrik dore të zakonshëm, jo lazer.
+      Veprimtarinë zhvilloje me kujdes dhe me mbikëqyrjen e një të rrituri.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🧠 7. Sfido mendjen!</h2>
+
+  <div class="question">
+    <p>1. Pse mund ta shohim fytyrën tonë në një pasqyrë?</p>
+    <p>
+      Sepse pasqyra prodhon dritë.<br>
+      Sepse pasqyra e pasqyron dritën që vjen nga fytyra jonë.<br>
+      Sepse sytë tanë lëshojnë dritë.
+    </p>
+    <div class="tip">Mendo: A është pasqyra burim drite apo sipërfaqe që e pasqyron atë?</div>
+  </div>
+
+  <div class="question">
+    <p>2. Nëse këndi i rënies është 40°, sa është këndi i pasqyrimit?</p>
+    <p>
+      20° &nbsp; | &nbsp; 40° &nbsp; | &nbsp; 80°
+    </p>
+    <div class="tip">Kujto rregullin e barazisë së dy këndeve.</div>
+  </div>
+</section>
+
+<section class="section" id="test">
+  <h2>📝 8. Testo njohuritë e tua</h2>
+  <p class="intro">Zgjidh përgjigjen e saktë për secilën pyetje. Në fund merr rezultatin.</p>
+
+  <form id="quizForm">
+    <div class="question">
+      <p>1. Çfarë është pasqyrimi i dritës?</p>
+      <label class="option"><input type="radio" name="q1" value="a"> Përthithja e plotë e dritës</label>
+      <label class="option"><input type="radio" name="q1" value="b"> Kthimi i dritës pas rënies mbi një sipërfaqe</label>
+      <label class="option"><input type="radio" name="q1" value="c"> Krijimi i dritës nga objektet</label>
+    </div>
+
+    <div class="question">
+      <p>2. Cila sipërfaqe krijon zakonisht pasqyrim të rregullt?</p>
+      <label class="option"><input type="radio" name="q2" value="a"> Një pasqyrë e lëmuar</label>
+      <label class="option"><input type="radio" name="q2" value="b"> Një mur i ashpër</label>
+      <label class="option"><input type="radio" name="q2" value="c"> Një copë pëlhure e trashë</label>
+    </div>
+
+    <div class="question">
+      <p>3. Nga cila vijë maten këndet e pasqyrimit?</p>
+      <label class="option"><input type="radio" name="q3" value="a"> Nga sipërfaqja e pasqyrës</label>
+      <label class="option"><input type="radio" name="q3" value="b"> Nga normalja</label>
+      <label class="option"><input type="radio" name="q3" value="c"> Nga tavolina</label>
+    </div>
+
+    <div class="question">
+      <p>4. Nëse këndi i rënies është 25°, këndi i pasqyrimit është:</p>
+      <label class="option"><input type="radio" name="q4" value="a"> 50°</label>
+      <label class="option"><input type="radio" name="q4" value="b"> 15°</label>
+      <label class="option"><input type="radio" name="q4" value="c"> 25°</label>
+    </div>
+
+    <div class="question">
+      <p>5. Cila është normalja?</p>
+      <label class="option"><input type="radio" name="q5" value="a"> Vija pingule me sipërfaqen në pikën e rënies</label>
+      <label class="option"><input type="radio" name="q5" value="b"> Rrezja që vjen nga elektrik dore</label>
+      <label class="option"><input type="radio" name="q5" value="c"> Sipërfaqja e pasqyrës</label>
+    </div>
+
+    <button type="submit">Kontrollo përgjigjet</button>
+    <button type="reset" style="background:#718198;margin-left:6px">Rifillo testin</button>
+  </form>
+
+  <div id="testResult" aria-live="polite"></div>
+</section>
+
+<section class="section summary">
+  <h2>⭐ Çfarë mësuam sot?</h2>
+  <ul>
+    <li>Pasqyrimi është kthimi i dritës pas rënies mbi një sipërfaqe.</li>
+    <li>Pasqyra e lëmuar krijon pasqyrim të rregullt.</li>
+    <li>Normalja është vijë pingule me sipërfaqen në pikën e rënies.</li>
+    <li>Këndi i rënies është i barabartë me këndin e pasqyrimit.</li>
+    <li>Këndet maten nga normalja.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>🏠 Detyrë për në shtëpi</h2>
+  <ol>
+    <li>Shkruaj tre shembuj të pasqyrimit të dritës në jetën e përditshme.</li>
+    <li>Vizato një pasqyrë, normalen, rrezen rënëse dhe rrezen e pasqyruar.</li>
+    <li>Nëse këndi i rënies është 55°, gjej këndin e pasqyrimit dhe shpjego pse.</li>
+    <li>Shpjego me fjalët e tua pse nuk shohim një shëmbëllim të qartë në një mur të ashpër.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.
+  <br>Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+const slider = document.getElementById("angleSlider");
+const incident = document.getElementById("incidentRay");
+const reflected = document.getElementById("reflectedRay");
+const incidenceValue = document.getElementById("incidenceValue");
+const reflectionValue = document.getElementById("reflectionValue");
+const simulationMessage = document.getElementById("simulationMessage");
+
+function updateSimulation(){
+  const angle = Number(slider.value);
+  const rad = angle * Math.PI / 180;
+  const length = 235;
+  const x = length * Math.sin(rad);
+  const y = length * Math.cos(rad);
+
+  incident.setAttribute("x1",400-x);
+  incident.setAttribute("y1",285-y);
+  incident.setAttribute("x2",400);
+  incident.setAttribute("y2",285);
+
+  reflected.setAttribute("x1",400);
+  reflected.setAttribute("y1",285);
+  reflected.setAttribute("x2",400+x);
+  reflected.setAttribute("y2",285-y);
+
+  incidenceValue.textContent = angle + "°";
+  reflectionValue.textContent = angle + "°";
+
+  if(angle===0){
+    simulationMessage.textContent =
+      "Drita bie pingul mbi pasqyrë dhe kthehet përgjatë së njëjtës vijë.";
+  }else{
+    simulationMessage.textContent =
+      "Shumë mirë! Këndi i rënies dhe këndi i pasqyrimit janë të barabartë: " + angle + "°.";
+  }
+}
+slider.addEventListener("input",updateSimulation);
+updateSimulation();
+
+document.getElementById("quizForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const answers = {
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"c",
+    q5:"a"
+  };
+
+  let score=0;
+  let unanswered=0;
+
+  for(const question in answers){
+    const selected=this.querySelector('input[name="'+question+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[question]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById("testResult");
+  result.style.display="block";
+
+  if(unanswered>0){
+    result.style.background="#fff4df";
+    result.style.color="#875b13";
+    result.textContent="Ke lënë pa përgjigje "+unanswered+
+      " pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+    return;
+  }
+
+  let message="";
+  if(score===5){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=3){
+    message="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message="Mos u dorëzo! Lexo edhe një herë mësimin dhe provo përsëri.";
+  }
+
+  result.style.background=score>=3?"#e7f8f1":"#fff0ed";
+  result.style.color=score>=3?"#087d58":"#b13e30";
+  result.textContent="Rezultati yt: "+score+" nga 5 pikë. "+message;
+});
+
+document.getElementById("quizForm").addEventListener("reset",function(){
+  const result=document.getElementById("testResult");
+  result.style.display="none";
+});
+</script>
+
+</body>
+</html>
