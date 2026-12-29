@@ -837,5 +837,24 @@ footer {
   </div>
   <div></div>
 </footer>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(registration => {
+        console.log(
+          "EDU SCIENCE PWA u aktivizua:",
+          registration.scope
+        );
+      })
+      .catch(error => {
+        console.error(
+          "Gabim gjatë aktivizimit të PWA:",
+          error
+        );
+      });
+  });
+}
+</script>
 </body>
 </html>
