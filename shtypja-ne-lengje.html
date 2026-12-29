@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shtypja në lëngje | EDU SCIENCE</title>
+<meta name="description" content="Mëso shtypjen hidrostatike, ndikimin e thellësisë dhe dendësisë së lëngut me shembuj dhe simulime interaktive.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#eef6ff;--ink:#18324f;--muted:#60758d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900}.brand span{color:var(--cyan)}
+.brand small{display:block;font-size:11px;font-weight:400;letter-spacing:1px;border-left:3px solid var(--cyan);padding-left:8px;margin-top:3px}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+.hero{padding:50px 7%;background:linear-gradient(125deg,#102b50,#1264ad);color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,46px);line-height:1.15;margin:12px 0}
+.hero p{color:#e4f3ff;font-size:17px}
+.tag{display:inline-block;padding:6px 13px;border-radius:25px;background:#ffffff18;border:1px solid var(--cyan);color:#bafff5;font-size:12px;font-weight:bold}
+.hero-visual{background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;padding:12px}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.card{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 10px 28px #102b5012}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#1264ad}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{background:var(--light);padding:15px;border-radius:12px;border-top:4px solid var(--blue)}
+.outcome b{display:block;color:var(--navy)}
+.callout{background:#e8f8f6;border-left:5px solid var(--cyan);padding:14px 17px;border-radius:10px;margin:15px 0}
+.warning{background:#fff6e7;border-left:5px solid #e6a23c;padding:14px 17px;border-radius:10px;margin:15px 0}
+.formula{background:var(--navy);color:white;text-align:center;padding:17px;border-radius:12px;font-size:25px;font-weight:bold;margin:15px 0}
+.example{border:1px solid #dce8f4;border-radius:12px;padding:15px;margin:12px 0}
+.diagram{background:#f0f6fd;padding:14px;border-radius:14px;text-align:center;margin:15px 0}
+label{display:block;font-weight:bold;margin:8px 0 4px}
+input,select{width:100%;max-width:330px;padding:10px;border:1px solid #b9cce0;border-radius:8px;font-size:16px}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{background:#105da7}
+.result{background:#eaf5ff;padding:13px;border-radius:10px;margin-top:12px;font-weight:bold}
+.quiz-q{padding:14px;border:1px solid #dce8f4;border-radius:11px;margin:12px 0}
+.quiz-q label{font-weight:normal;margin:6px 0}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:11px 17px;border-radius:10px;font-weight:bold}
+footer{background:var(--navy);color:#dcecff;text-align:center;padding:24px;margin-top:40px;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:36px 6%}.grid{grid-template-columns:1fr}.card{padding:18px}nav a{margin-left:5px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">EDU <span>SCIENCE</span><small>Shkenca përmes dijes dhe teknologjisë</small></div>
+ <nav><a href="index.html">⌂ Kryefaqja</a><a href="fizike.html">Fizikë</a><a href="klasa-9.html">Klasa 9</a></nav>
+</header>
+<section class="hero">
+ <div>
+  <span class="tag">FIZIKË • KLASA 9 • TEMA 9</span>
+  <h1>Shtypja në lëngje</h1>
+  <p>Pse një zhytës ndien më shumë shtypje kur zbret më thellë? Pse digat ndërtohen më të trasha në pjesën e poshtme? Zbulo si vepron shtypja brenda lëngjeve.</p>
+ </div>
+ <div class="hero-visual">
+  <svg viewBox="0 0 420 270" width="100%" role="img" aria-label="Zhytës nën ujë në thellësi të ndryshme">
+   <rect x="15" y="15" width="390" height="240" rx="15" fill="#75c9ee"/>
+   <path d="M15 55 Q65 40 115 55 T215 55 T315 55 T405 55 V255 H15Z" fill="#1685c2"/>
+   <path d="M15 55 Q65 40 115 55 T215 55 T315 55 T405 55" fill="none" stroke="#d9f8ff" stroke-width="4"/>
+   <g fill="#fff" opacity=".8"><circle cx="80" cy="100" r="4"/><circle cx="330" cy="125" r="5"/><circle cx="270" cy="85" r="3"/></g>
+   <g transform="translate(190 115)" stroke="#102b50" stroke-width="4" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="0" r="12" fill="#f4c99a"/>
+    <path d="M-10 15 L-18 58 L18 58 L10 15Z" fill="#f4a62a"/>
+    <path d="M-15 25 L-38 45 M15 25 L38 45 M-12 58 L-28 88 M12 58 L28 88"/>
+    <path d="M-8 -5 Q0 -20 10 -5" stroke="#102b50" stroke-width="7"/>
+   </g>
+   <g stroke="#fff" stroke-width="2" fill="none">
+    <path d="M70 75v35m-6 -8 6 8 6 -8"/>
+    <path d="M350 75v80m-6 -8 6 8 6 -8"/>
+    <path d="M80 175v45m-6 -8 6 8 6 -8"/>
+   </g>
+   <text x="210" y="240" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Sa më thellë, aq më e madhe shtypja</text>
+  </svg>
+ </div>
+</section>
+<main>
+<section class="card">
+ <h2>🎯 Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="outcome"><b>Niveli bazë</b>Përkufizon shtypjen hidrostatike dhe identifikon madhësitë nga të cilat ajo varet.</div>
+  <div class="outcome"><b>Niveli mesatar</b>Shpjegon lidhjen ndërmjet shtypjes, thellësisë dhe dendësisë së lëngut.</div>
+  <div class="outcome"><b>Niveli i avancuar</b>Llogarit shtypjen hidrostatike në situata të thjeshta dhe interpreton rezultatet.</div>
+ </div>
+</section>
+<section class="card">
+ <h2>1. Situatë nga jeta e përditshme</h2>
+ <p>Kur futesh në ujë, mund të vëresh se presioni mbi veshët rritet sa më thellë të zhytesh. Edhe muret e digave duhet të përballojnë shtypje më të madhe pranë fundit.</p>
+ <div class="callout"><b>Pyetja kryesore:</b> Pse lëngu ushtron shtypje dhe pse kjo shtypje rritet me thellësinë?</div>
+</section>
+<section class="card">
+ <h2>2. Si krijohet shtypja në lëngje?</h2>
+ <p>Lëngjet kanë peshë. Shtresat e lëngut që ndodhen sipër një pike ushtrojnë forcë mbi shtresat poshtë tyre. Për këtë arsye, në një lëng në qetësi, shtypja rritet me thellësinë.</p>
+ <p>Lëngu ushtron shtypje në të gjitha drejtimet. Në të njëjtën thellësi, në një lëng të njëtrajtshëm në qetësi, shtypja është e njëjtë në të gjitha drejtimet.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Enë me ujë dhe tri pika në thellësi të ndryshme">
+   <rect x="90" y="30" width="340" height="230" rx="8" fill="#c9edff" stroke="#1677d2" stroke-width="5"/>
+   <path d="M93 65 Q150 55 210 65 T330 65 T427 65 V257 H93Z" fill="#299bd1" opacity=".55"/>
+   <path d="M93 65 Q150 55 210 65 T330 65 T427 65" fill="none" stroke="#fff" stroke-width="4"/>
+   <g fill="#e49b25" stroke="#fff" stroke-width="2">
+    <circle cx="260" cy="95" r="9"/><circle cx="260" cy="155" r="9"/><circle cx="260" cy="220" r="9"/>
+   </g>
+   <g fill="#18324f" font-size="15" font-weight="bold">
+    <text x="285" y="100">A</text><text x="285" y="160">B</text><text x="285" y="225">C</text>
+    <text x="260" y="285" text-anchor="middle">Shtypja rritet nga A drejt C</text>
+   </g>
+   <g stroke="#e49b25" stroke-width="3">
+    <path d="M115 95h35m-8 -6 8 6 -8 6"/><path d="M115 155h55m-8 -6 8 6 -8 6"/><path d="M115 220h75m-8 -6 8 6 -8 6"/>
+   </g>
+  </svg>
+ </div>
+ <p>Në figurë, pika C ndodhet më thellë se pika B dhe pika A. Prandaj shtypja hidrostatike në C është më e madhe.</p>
+</section>
+<section class="card">
+ <h2>3. Nga çfarë varet shtypja hidrostatike?</h2>
+ <p>Shtypja hidrostatike varet nga tri madhësi:</p>
+ <ul>
+  <li><b>Dendësia e lëngut (ρ):</b> sa më i madh të jetë dendësia, aq më e madhe është shtypja në të njëjtën thellësi.</li>
+  <li><b>Thellësia (h):</b> sa më thellë të ndodhemi, aq më e madhe është shtypja.</li>
+  <li><b>Nxitimi i rëndesës (g):</b> lidhet me forcën e rëndesës që vepron mbi lëngun.</li>
+ </ul>
+ <div class="formula">p = ρ · g · h</div>
+ <p>Ku:</p>
+ <ul>
+  <li><b>p</b> – shtypja hidrostatike, në paskal (Pa);</li>
+  <li><b>ρ</b> – dendësia e lëngut, në kg/m³;</li>
+  <li><b>g</b> – nxitimi i rëndesës, afërsisht 9,8 m/s² (në ushtrime mund të përdorim 10 N/kg);</li>
+  <li><b>h</b> – thellësia, në metra (m).</li>
+ </ul>
+ <div class="callout"><b>Kujdes:</b> Formula p = ρgh jep shtypjen hidrostatike, pra shtypjen shtesë që shkakton kolona e lëngut. Shtypja absolute përfshin edhe shtypjen mbi sipërfaqen e lëngut, zakonisht shtypjen atmosferike.</div>
+</section>
+<section class="card">
+ <h2>4. Shembuj të zgjidhur</h2>
+ <div class="example">
+  <h3>Shembulli 1 – Shtypja në ujë</h3>
+  Një pikë ndodhet 2 m nën sipërfaqen e ujit. Dendësia e ujit është 1000 kg/m³. Gjej shtypjen hidrostatike. Përdor g = 10 N/kg.
+  <p><b>Të dhënat:</b> ρ = 1000 kg/m³; h = 2 m; g = 10 N/kg.</p>
+  <p>p = ρgh = 1000 × 10 × 2</p>
+  <p><b>p = 20 000 Pa = 20 kPa</b></p>
+ </div>
+ <div class="example">
+  <h3>Shembulli 2 – Ndryshimi i thellësisë</h3>
+  Në ujë, një pikë ndodhet në thellësinë 3 m. Gjej shtypjen hidrostatike, duke përdorur ρ = 1000 kg/m³ dhe g = 10 N/kg.
+  <p>p = 1000 × 10 × 3</p>
+  <p><b>p = 30 000 Pa = 30 kPa</b></p>
+ </div>
+ <div class="example">
+  <h3>Shembulli 3 – Një lëng tjetër</h3>
+  Një lëng ka dendësi 800 kg/m³. Gjej shtypjen hidrostatike në thellësinë 2,5 m. Përdor g = 10 N/kg.
+  <p>p = 800 × 10 × 2,5</p>
+  <p><b>p = 20 000 Pa = 20 kPa</b></p>
+ </div>
+</section>
+<section class="card">
+ <h2>5. Simulimi: si ndryshon shtypja me thellësinë?</h2>
+ <p>Lëviz treguesin dhe vëzhgo shtypjen hidrostatike në ujë. Në këtë simulim përdorim ρ = 1000 kg/m³ dhe g = 10 N/kg.</p>
+ <label for="depth">Thellësia: <span id="depthValue">1,0 m</span></label>
+ <input id="depth" type="range" min="0.5" max="5" step="0.5" value="1" style="width:100%">
+ <div class="result" id="depthPressure">Shtypja hidrostatike: 10 000 Pa</div>
+ <div class="diagram">
+  <svg viewBox="0 0 340 300" width="100%" role="img" aria-label="Simulim i pikës në ujë në thellësi të ndryshueshme">
+   <rect x="65" y="25" width="210" height="245" rx="8" fill="#d8f2ff" stroke="#1677d2" stroke-width="4"/>
+   <path d="M68 65 Q120 55 170 65 T272 65 V267 H68Z" fill="#238fc7" opacity=".55"/>
+   <path d="M68 65 Q120 55 170 65 T272 65" fill="none" stroke="#fff" stroke-width="4"/>
+   <line x1="170" y1="68" x2="170" y2="250" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>
+   <circle id="depthPoint" cx="170" cy="105" r="10" fill="#e49b25" stroke="white" stroke-width="3"/>
+   <text x="170" y="290" text-anchor="middle" fill="#18324f" font-size="12">Pika e studiuar</text>
+  </svg>
+ </div>
+ <p id="depthExplain" class="callout">Kur rritet thellësia, shtypja hidrostatike rritet.</p>
+</section>
+<section class="card">
+ <h2>6. Kalkulatori i shtypjes hidrostatike</h2>
+ <p>Vendos dendësinë e lëngut, thellësinë dhe vlerën e nxitimit të rëndesës.</p>
+ <label for="rho">Dendësia ρ (kg/m³)</label>
+ <input id="rho" type="number" min="0" step="any" value="1000">
+ <label for="h">Thellësia h (m)</label>
+ <input id="h" type="number" min="0" step="any" value="2">
+ <label for="g">Nxitimi i rëndesës g (N/kg)</label>
+ <input id="g" type="number" min="0" step="any" value="10">
+ <br><button type="button" onclick="calculatePressure()">Llogarit shtypjen</button>
+ <div class="result" id="calcResult" aria-live="polite">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+ <h2>7. Veprimtari praktike: shtypja në thellësi të ndryshme</h2>
+ <h3>Materialet</h3>
+ <ul>
+  <li>Një shishe plastike e pastër dhe bosh;</li>
+  <li>ujë;</li>
+  <li>një enë e madhe për të mbledhur ujin;</li>
+  <li>shirit ngjitës;</li>
+  <li>një mjet për hapjen e vrimave, që përdoret vetëm nga i rrituri.</li>
+ </ul>
+ <h3>Hapat</h3>
+ <ol>
+  <li>Një i rritur hap tri vrima të vogla në lartësi të ndryshme në anën e shishes.</li>
+  <li>Vrimat mbulohen me shirit ngjitës.</li>
+  <li>Shishja vendoset mbi enën që do të mbledhë ujin.</li>
+  <li>Mbush shishen me ujë dhe hiq shiritat për të vëzhguar rrjedhjen.</li>
+  <li>Krahaso largësinë me të cilën del uji nga vrimat.</li>
+ </ol>
+ <div class="callout"><b>Vëzhgimi:</b> Uji nga vrima më e poshtme zakonisht del me shpejtësi më të madhe, sepse shtypja hidrostatike në atë thellësi është më e madhe.</div>
+ <div class="warning"><b>Siguria:</b> Vrimat hapen vetëm nga një i rritur. Përdor shishe plastike, jo qelqi. Kryeje aktivitetin mbi një enë ose në një vend ku uji nuk shkakton rrëshqitje.</div>
+</section>
+<section class="card">
+ <h2>8. Ushtrime për të menduar</h2>
+ <div class="example"><b>1.</b> Pse shtypja hidrostatike rritet kur zbresim më thellë në ujë?</div>
+ <div class="example"><b>2.</b> Në të njëjtën thellësi, cili lëng ushtron shtypje më të madhe: uji me dendësi 1000 kg/m³ apo një lëng me dendësi 1200 kg/m³? Pse?</div>
+ <div class="example"><b>3.</b> Llogarit shtypjen hidrostatike në thellësinë 4 m në ujë. Përdor ρ = 1000 kg/m³ dhe g = 10 N/kg.</div>
+ <div class="example"><b>4.</b> Në një lëng me dendësi 900 kg/m³, sa është shtypja hidrostatike në thellësinë 3 m? Përdor g = 10 N/kg.</div>
+ <div class="example"><b>5.</b> Dy pika ndodhen në të njëjtën thellësi, por në dy lëngje me dendësi të ndryshme. A kanë të njëjtën shtypje hidrostatike? Arsyeto.</div>
+ <details>
+  <summary style="cursor:pointer;color:#1677d2;font-weight:bold">Shfaq përgjigjet</summary>
+  <ol>
+   <li>Sepse mbi pikën vepron pesha e një shtrese më të madhe lëngu.</li>
+   <li>Lëngu me dendësi 1200 kg/m³, sepse shtypja rritet me dendësinë.</li>
+   <li>p = 1000 × 10 × 4 = 40 000 Pa.</li>
+   <li>p = 900 × 10 × 3 = 27 000 Pa.</li>
+   <li>Jo. Lëngu me dendësi më të madhe ushtron shtypje hidrostatike më të madhe.</li>
+  </ol>
+ </details>
+</section>
+<section class="card">
+ <h2>9. Testo njohuritë</h2>
+ <form id="quiz">
+  <div class="quiz-q"><b>1. Nga çfarë varet shtypja hidrostatike?</b>
+   <label><input type="radio" name="q1" value="a"> Vetëm nga forma e enës</label>
+   <label><input type="radio" name="q1" value="b"> Nga dendësia, thellësia dhe g</label>
+   <label><input type="radio" name="q1" value="c"> Vetëm nga ngjyra e lëngut</label>
+  </div>
+  <div class="quiz-q"><b>2. Çfarë ndodh me shtypjen kur rritet thellësia?</b>
+   <label><input type="radio" name="q2" value="a"> Rritet</label>
+   <label><input type="radio" name="q2" value="b"> Zvogëlohet</label>
+   <label><input type="radio" name="q2" value="c"> Mbetet gjithmonë zero</label>
+  </div>
+  <div class="quiz-q"><b>3. Cila është formula e shtypjes hidrostatike?</b>
+   <label><input type="radio" name="q3" value="a"> p = F · S</label>
+   <label><input type="radio" name="q3" value="b"> p = ρ · g · h</label>
+   <label><input type="radio" name="q3" value="c"> p = m · V</label>
+  </div>
+  <div class="quiz-q"><b>4. Në të njëjtën thellësi, cili lëng ushtron shtypje më të madhe?</b>
+   <label><input type="radio" name="q4" value="a"> Lëngu me dendësi më të madhe</label>
+   <label><input type="radio" name="q4" value="b"> Lëngu me dendësi më të vogël</label>
+   <label><input type="radio" name="q4" value="c"> Të gjithë lëngjet kanë patjetër shtypje të njëjtë</label>
+  </div>
+  <div class="quiz-q"><b>5. Sa është shtypja hidrostatike në ujë në thellësinë 2 m, nëse g = 10 N/kg?</b>
+   <label><input type="radio" name="q5" value="a"> 200 Pa</label>
+   <label><input type="radio" name="q5" value="b"> 2000 Pa</label>
+   <label><input type="radio" name="q5" value="c"> 20 000 Pa</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+ </form>
+ <div class="result" id="quizResult" aria-live="polite">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+ <h2>📌 Përmbledhje</h2>
+ <ul>
+  <li>Lëngjet në qetësi ushtrojnë shtypje në të gjitha drejtimet.</li>
+  <li>Shtypja hidrostatike rritet me thellësinë.</li>
+  <li>Në të njëjtën thellësi, lëngu me dendësi më të madhe ushtron shtypje më të madhe.</li>
+  <li>Shtypja hidrostatike llogaritet me formulën p = ρgh.</li>
+  <li>Formula jep shtypjen e shkaktuar nga pesha e lëngut, jo shtypjen absolute.</li>
+ </ul>
+ <a class="back" href="klasa-9.html">← Kthehu te temat e klasës 9</a>
+</section>
+</main>
+<footer>
+ EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+<script>
+const depth=document.getElementById("depth");
+function updateDepth(){
+ const h=Number(depth.value);
+ const p=1000*10*h;
+ document.getElementById("depthValue").textContent=h.toFixed(1).replace(".",",")+" m";
+ document.getElementById("depthPressure").textContent=
+  "Shtypja hidrostatike: "+p.toLocaleString("sq-AL")+" Pa ("+(p/1000).toFixed(1).replace(".",",")+" kPa)";
+ const y=65+(h/5)*165;
+ document.getElementById("depthPoint").setAttribute("cy",y);
+ document.getElementById("depthExplain").textContent=
+  "Në thellësinë "+h.toFixed(1).replace(".",",")+" m, shtypja hidrostatike është "+(p/1000).toFixed(1).replace(".",",")+" kPa.";
+}
+depth.addEventListener("input",updateDepth);
+updateDepth();
+function calculatePressure(){
+ const rho=Number(document.getElementById("rho").value);
+ const h=Number(document.getElementById("h").value);
+ const g=Number(document.getElementById("g").value);
+ const out=document.getElementById("calcResult");
+ if(!Number.isFinite(rho)||!Number.isFinite(h)||!Number.isFinite(g)||rho<=0||h<0||g<=0){
+  out.textContent="Kontrollo të dhënat: dendësia dhe g duhet të jenë pozitive, ndërsa thellësia nuk mund të jetë negative.";
+  return;
+ }
+ const p=rho*g*h;
+ out.textContent="p = ρgh = "+rho+" × "+g+" × "+h+" = "+p.toLocaleString("sq-AL")+" Pa ("+(p/1000).toFixed(3)+" kPa)";
+}
+function checkQuiz(){
+ const correct={q1:"b",q2:"a",q3:"b",q4:"a",q5:"c"};
+ let score=0;
+ for(const q in correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected&&selected.value===correct[q])score++;
+ }
+ let msg="Rezultati: "+score+" / 5. ";
+ msg+=score===5?"Shkëlqyeshëm! I ke kuptuar konceptet.":score>=3?"Mirë! Rishiko pyetjet ku gabove.":"Rilexo shpjegimin dhe provo përsëri.";
+ document.getElementById("quizResult").textContent=msg;
+}
+</script>
+</body>
+</html>
