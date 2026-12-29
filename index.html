@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -6,30 +7,16 @@
 <meta name="description" content="EDU SCIENCE është një platformë edukative për nxënësit e klasave 6–12, me mësime, ushtrime, eksperimente dhe aktivitete interaktive në Fizikë dhe Matematikë.">
 <meta name="google-site-verification" content="cISIqpEs_kQ0h2zSXeFara3_l5Y8XOYw5iuLvEbkr5o">
 <meta name="theme-color" content="#061a3b">
-  {
-  "name": "EDU SCIENCE",
-  "short_name": "EDU SCIENCE",
-  "description": "Platformë edukative për Fizikë dhe Matematikë, për nxënësit e klasave 6–12.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#061a3b",
-  "theme_color": "#061a3b",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
-}
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EDU SCIENCE">
+
 <title>EDU SCIENCE | Mëso duke zbuluar</title>
+
 <style>
 :root {
   --navy:#061a3b;
@@ -55,6 +42,7 @@ body {
   overflow-x:hidden;
 }
 a { -webkit-tap-highlight-color:transparent; }
+
 /* HEADER */
 .site-header {
   min-height:76px;
@@ -129,6 +117,7 @@ a { -webkit-tap-highlight-color:transparent; }
   color:white;
   box-shadow:0 4px 16px rgba(0,154,255,.28);
 }
+
 /* HERO */
 .hero {
   min-height:430px;
@@ -216,6 +205,7 @@ a { -webkit-tap-highlight-color:transparent; }
   background:linear-gradient(90deg,transparent,#13d9ff,#fff,#13d9ff,transparent);
   box-shadow:0 0 18px #00cfff;
 }
+
 /* SUBJECT SECTION */
 .learning-section {
   padding:27px clamp(18px,3vw,44px) 22px;
@@ -323,6 +313,7 @@ a { -webkit-tap-highlight-color:transparent; }
   background:#f1f5fa;
   border-color:#dce5ef;
 }
+
 /* FEATURED ACTIVITIES */
 .featured-wrap {
   padding:8px clamp(18px,2.5vw,36px) 30px;
@@ -422,6 +413,7 @@ a { -webkit-tap-highlight-color:transparent; }
   background:#ffe95d;
   transform:translateY(-2px);
 }
+
 /* FOOTER */
 footer {
   min-height:140px;
@@ -460,6 +452,7 @@ footer {
   margin:0 auto 10px;
   max-width:300px;
 }
+
 /* TABLET */
 @media(max-width:900px) {
   .site-header {
@@ -493,6 +486,7 @@ footer {
   }
   .featured-art { width:75%; }
 }
+
 /* MOBILE */
 @media(max-width:600px) {
   .site-header {
@@ -637,6 +631,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="EDU SCIENCE - Kryefaqja">
@@ -658,8 +653,8 @@ footer {
     <a href="matematike.html">Matematikë</a>
   </nav>
 </header>
+
 <main>
-  <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <img class="hero-art"
          src="hero-laborator.jpg"
@@ -681,7 +676,7 @@ footer {
     </div>
     <div class="hero-glow"></div>
   </section>
-  <!-- FUSHAT E DIJES -->
+
   <section class="learning-section" aria-labelledby="learning-title">
     <div class="section-heading">
       <span class="heading-line"></span>
@@ -699,6 +694,7 @@ footer {
       </div>
       <span class="heading-line"></span>
     </div>
+
     <div class="cards">
       <article class="card">
         <img class="card-image"
@@ -715,6 +711,7 @@ footer {
           </a>
         </div>
       </article>
+
       <article class="card">
         <img class="card-image"
              src="karte-matematike.jpg"
@@ -730,6 +727,7 @@ footer {
           </a>
         </div>
       </article>
+
       <article class="card">
         <img class="card-image"
              src="karte-materiale.jpg"
@@ -743,6 +741,7 @@ footer {
           <span class="card-soon">Në përgatitje</span>
         </div>
       </article>
+
       <article class="card">
         <img class="card-image"
              src="karte-kuize.jpg"
@@ -758,14 +757,14 @@ footer {
       </article>
     </div>
   </section>
-  <!-- AKTIVITETET E VEÇANTA -->
+
   <section class="featured-wrap" aria-labelledby="activities-title">
     <div class="featured-heading">
       <h2 id="activities-title">Aktivitetet e veçanta</h2>
       <p>Eksperimento, zbulo dhe mëso përmes projekteve praktike.</p>
     </div>
+
     <div class="featured-grid">
-      <!-- AKTIVITETI 1: PERDORIMI I ENERGJISE -->
       <article class="featured">
         <img class="featured-art"
              src="aktiviteti-energjise.jpg"
@@ -789,7 +788,7 @@ footer {
           </a>
         </div>
       </article>
-      <!-- AKTIVITETI 2: SMART HOME -->
+
       <article class="featured">
         <img class="featured-art"
              src="smart-home.PNG"
@@ -816,7 +815,7 @@ footer {
     </div>
   </section>
 </main>
-<!-- FOOTER -->
+
 <footer>
   <svg class="footer-atom" viewBox="0 0 64 64" fill="none" aria-hidden="true">
     <g stroke="currentColor" stroke-width="2.8">
@@ -837,7 +836,9 @@ footer {
   </div>
   <div></div>
 </footer>
-  <script>
+
+<!-- Regjistrimi i Service Worker -->
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
@@ -856,5 +857,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
 </body>
 </html>
