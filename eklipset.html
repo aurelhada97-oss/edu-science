@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -18,6 +19,7 @@
   --shadow:0 10px 30px rgba(16,43,80,.10);
 }
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -25,6 +27,7 @@ body{
   color:var(--text);
   line-height:1.65;
 }
+
 header{
   background:var(--navy);
   color:white;
@@ -35,9 +38,19 @@ header{
   flex-wrap:wrap;
   gap:10px;
 }
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
 .logo span{color:var(--cyan)}
-header small{display:block;color:#c8e8ff;font-size:11px}
+header small{
+  display:block;
+  color:#c8e8ff;
+  font-size:11px;
+}
+
 .back{
   color:white;
   text-decoration:none;
@@ -46,6 +59,7 @@ header small{display:block;color:#c8e8ff;font-size:11px}
   border-radius:22px;
   font-size:13px;
 }
+
 .hero{
   padding:55px 7%;
   color:white;
@@ -57,8 +71,16 @@ header small{display:block;color:#c8e8ff;font-size:11px}
   align-items:center;
   gap:30px;
 }
-.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 15px}
-.hero p{max-width:620px;color:#e0efff}
+
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  margin:0 0 15px;
+}
+.hero p{
+  max-width:620px;
+  color:#e0efff;
+}
+
 .hero-visual{
   min-height:190px;
   display:flex;
@@ -66,14 +88,33 @@ header small{display:block;color:#c8e8ff;font-size:11px}
   justify-content:center;
   gap:13px;
 }
+
 .planet{
   border-radius:50%;
   box-shadow:0 0 25px rgba(255,255,255,.2);
 }
-.sun{width:75px;height:75px;background:radial-gradient(circle,#fff5ad,#ffb52e 65%,#e77812)}
-.moon{width:35px;height:35px;background:linear-gradient(135deg,#e8edf5,#8998aa)}
-.earth{width:57px;height:57px;background:radial-gradient(circle at 35% 35%,#55d9c0 0 18%,#2686d0 19% 60%,#174b86 61%)}
-main{max-width:1100px;margin:auto;padding:30px 18px}
+.sun{
+  width:75px;
+  height:75px;
+  background:radial-gradient(circle,#fff5ad,#ffb52e 65%,#e77812);
+}
+.moon{
+  width:35px;
+  height:35px;
+  background:linear-gradient(135deg,#e8edf5,#8998aa);
+}
+.earth{
+  width:57px;
+  height:57px;
+  background:radial-gradient(circle at 35% 35%,#55d9c0 0 18%,#2686d0 19% 60%,#174b86 61%);
+}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:30px 18px;
+}
+
 section{
   background:white;
   border-radius:18px;
@@ -81,14 +122,21 @@ section{
   margin-bottom:22px;
   box-shadow:var(--shadow);
 }
-h2{color:var(--navy);margin-top:0;font-size:24px}
+
+h2{
+  color:var(--navy);
+  margin-top:0;
+  font-size:24px;
+}
 h3{color:#155c9b}
+
 .intro{
   border-left:5px solid var(--cyan);
   background:#effbfa;
   padding:16px 18px;
   border-radius:10px;
 }
+
 .outcomes{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -100,7 +148,13 @@ h3{color:#155c9b}
   border-radius:13px;
   border-top:4px solid var(--blue);
 }
-.level{font-weight:bold;color:var(--blue);font-size:13px}
+.level{
+  font-weight:bold;
+  color:var(--blue);
+  font-size:13px;
+  margin-bottom:7px;
+}
+
 .diagram-row{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -121,27 +175,51 @@ h3{color:#155c9b}
   gap:10px;
   margin:22px 0;
 }
-.diagram .sun-small,.diagram .earth-small,.diagram .moon-small{
+.diagram .sun-small,
+.diagram .earth-small,
+.diagram .moon-small{
   border-radius:50%;
   flex-shrink:0;
 }
-.sun-small{width:40px;height:40px;background:#ffc34d;box-shadow:0 0 18px #ffb52e}
-.earth-small{width:34px;height:34px;background:#258bd2}
-.moon-small{width:22px;height:22px;background:#cbd5e1}
-.arrow{color:#a8c7e9;font-size:20px}
-.note{font-size:13px;color:#d5e6fa}
+.sun-small{
+  width:40px;
+  height:40px;
+  background:#ffc34d;
+  box-shadow:0 0 18px #ffb52e;
+}
+.earth-small{
+  width:34px;
+  height:34px;
+  background:#258bd2;
+}
+.moon-small{
+  width:22px;
+  height:22px;
+  background:#cbd5e1;
+}
+.arrow{
+  color:#a8c7e9;
+  font-size:20px;
+}
+.note{
+  font-size:13px;
+  color:#d5e6fa;
+}
+
 .simulator{
   background:#0b1830;
   border-radius:15px;
   padding:16px;
   color:white;
 }
+
 .controls{
   display:flex;
   gap:10px;
   flex-wrap:wrap;
   margin:12px 0;
 }
+
 button{
   border:0;
   border-radius:9px;
@@ -150,42 +228,86 @@ button{
   color:white;
   cursor:pointer;
   font-weight:bold;
+  font-size:14px;
 }
 button.secondary{background:#45617e}
-button:focus,input:focus{outline:3px solid #45d6c5;outline-offset:2px}
+button:hover{filter:brightness(1.1)}
+button.active{
+  background:var(--cyan);
+  color:#102b50;
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible{
+  outline:3px solid #45d6c5;
+  outline-offset:3px;
+}
+
 canvas{
   width:100%;
-  max-width:760px;
+  height:auto;
   display:block;
   margin:10px auto;
   background:#101f38;
   border-radius:12px;
 }
+
 #simText{
   background:#183454;
   padding:12px;
   border-radius:10px;
-  min-height:55px;
+  min-height:65px;
 }
+
+.legend{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin:12px 0;
+  font-size:12px;
+  color:#dcecff;
+}
+.legend span{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.legend i{
+  display:inline-block;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+}
+.legend .full{background:#17243a;border:1px solid white}
+.legend .partial{background:#8c9db4}
+
 .activity{
   background:#fff8e8;
   border-left:5px solid #f1b84b;
   padding:17px;
   border-radius:10px;
 }
+
 .warning{
   background:#fff0ef;
   border-left:5px solid #d94a43;
   padding:14px;
   border-radius:10px;
 }
+
 .question{
   padding:14px;
   background:#f3f7fc;
   border-radius:11px;
   margin:12px 0;
 }
-.question label{display:block;margin:7px 0;cursor:pointer}
+.question label{
+  display:block;
+  margin:9px 0;
+  cursor:pointer;
+}
+.question input{margin-right:7px}
+
 .result{
   font-weight:bold;
   margin-top:14px;
@@ -194,6 +316,28 @@ canvas{
   background:#eaf7f5;
 }
 .summary li{margin:8px 0}
+
+.back-to-lessons{
+  text-align:center;
+  margin:35px 0 20px;
+}
+.back-to-lessons a{
+  display:inline-block;
+  padding:13px 22px;
+  background:linear-gradient(135deg,#1677d2,#0756a5);
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  border-radius:30px;
+  box-shadow:0 5px 15px rgba(22,119,210,.25);
+  transition:.2s;
+}
+.back-to-lessons a:hover{
+  background:#102b50;
+  transform:translateY(-2px);
+}
+
 footer{
   text-align:center;
   background:var(--navy);
@@ -201,8 +345,12 @@ footer{
   padding:22px;
   font-size:13px;
 }
+
 @media(max-width:700px){
-  .hero{grid-template-columns:1fr;padding:38px 7%}
+  .hero{
+    grid-template-columns:1fr;
+    padding:38px 7%;
+  }
   .hero-visual{min-height:120px}
   .outcomes,.diagram-row{grid-template-columns:1fr}
   section{padding:19px}
@@ -229,6 +377,7 @@ footer{
       Zbulo si formohen eklipset diellore dhe hënore.
     </p>
   </div>
+
   <div class="hero-visual" aria-label="Dielli, Toka dhe Hëna">
     <div class="planet sun"></div>
     <div class="planet earth"></div>
@@ -240,235 +389,507 @@ footer{
 
 <section>
   <h2>1. Situatë nga jeta e përditshme</h2>
+
   <div class="intro">
-    Imagjino se gjatë ditës, për pak kohë, një pjesë e Diellit mbulohet nga një trup i errët.
-    Ose mendo sikur Hëna, në vend që të ndriçojë si zakonisht, duket e errët dhe mund të marrë
-    një nuancë të kuqërremtë. Këto dukuri quhen <b>eklipsime</b>.
+    Imagjino se gjatë ditës, për pak kohë, një pjesë e Diellit
+    mbulohet nga një trup i errët. Ose mendo sikur Hëna, në vend
+    që të ndriçojë si zakonisht, duket e errët dhe mund të marrë
+    një nuancë të kuqërremtë.
+
+    Këto dukuri quhen <b>eklipsime</b>.
+
+    <br><br>
     Por si shpjegohen ato me përhapjen drejtvizore të dritës?
   </div>
 </section>
 
 <section>
   <h2>2. Rezultatet e të nxënit</h2>
+
   <div class="outcomes">
     <div class="outcome">
       <div class="level">NIVELI BAZË</div>
-      Nxënësi përkufizon eklipsin dhe dallon eklipsin diellor nga ai hënor.
+      Përkufizon eklipsin dhe dallon eklipsin diellor nga ai hënor.
     </div>
+
     <div class="outcome">
       <div class="level">NIVELI MESATAR</div>
-      Nxënësi shpjegon vendosjen e Diellit, Tokës dhe Hënës gjatë secilit eklips.
+      Shpjegon vendosjen e Diellit, Tokës dhe Hënës gjatë secilit eklips.
     </div>
+
     <div class="outcome">
       <div class="level">NIVELI I AVANCUAR</div>
-      Nxënësi argumenton pse eklipset nuk ndodhin çdo muaj, megjithëse Hëna rrotullohet rreth Tokës.
+      Argumenton pse eklipset nuk ndodhin çdo muaj, megjithëse Hëna rrotullohet rreth Tokës.
     </div>
   </div>
 </section>
 
 <section>
   <h2>3. Çfarë është eklipsi?</h2>
+
   <p>
-    Eklipsi është një dukuri astronomike që ndodh kur Dielli, Toka dhe Hëna vendosen
-    në një pozicion të përshtatshëm, në mënyrë që njëri trup qiellor të pengojë
-    dritën ose të hyjë në hijen e një trupi tjetër.
+    Eklipsi është një dukuri astronomike që ndodh kur Dielli,
+    Toka dhe Hëna vendosen në një pozicion të përshtatshëm,
+    në mënyrë që njëri trup qiellor të pengojë dritën ose
+    të hyjë në hijen e një trupi tjetër.
   </p>
+
   <p>
-    Ekzistojnë dy lloje kryesore: <b>eklipsi diellor</b> dhe <b>eklipsi hënor</b>.
+    Ekzistojnë dy lloje kryesore:
+    <b>eklipsi diellor</b> dhe <b>eklipsi hënor</b>.
   </p>
 
   <div class="diagram-row">
+
     <div class="diagram">
       <h3 style="color:#ffd36a">Eklipsi diellor</h3>
+
       <div class="line">
-        <div class="sun-small"></div><span class="arrow">→</span>
-        <div class="moon-small"></div><span class="arrow">→</span>
+        <div class="sun-small"></div>
+        <span class="arrow">→</span>
+        <div class="moon-small"></div>
+        <span class="arrow">→</span>
         <div class="earth-small"></div>
       </div>
+
       <p class="note"><b>Dielli – Hëna – Toka</b></p>
-      <p class="note">Hëna ndodhet ndërmjet Diellit dhe Tokës. Hija e saj bie mbi një pjesë të Tokës.</p>
+      <p class="note">
+        Hëna ndodhet ndërmjet Diellit dhe Tokës.
+        Hija e saj bie mbi një pjesë të Tokës.
+      </p>
     </div>
+
     <div class="diagram">
       <h3 style="color:#a9d8ff">Eklipsi hënor</h3>
+
       <div class="line">
-        <div class="sun-small"></div><span class="arrow">→</span>
-        <div class="earth-small"></div><span class="arrow">→</span>
+        <div class="sun-small"></div>
+        <span class="arrow">→</span>
+        <div class="earth-small"></div>
+        <span class="arrow">→</span>
         <div class="moon-small"></div>
       </div>
+
       <p class="note"><b>Dielli – Toka – Hëna</b></p>
-      <p class="note">Toka ndodhet ndërmjet Diellit dhe Hënës. Hëna kalon në hijen e Tokës.</p>
+      <p class="note">
+        Toka ndodhet ndërmjet Diellit dhe Hënës.
+        Hëna kalon në hijen e Tokës.
+      </p>
     </div>
+
   </div>
 </section>
 
 <section>
   <h2>4. Eklipsi diellor</h2>
+
   <p>
-    Eklipsi diellor ndodh kur Hëna vendoset ndërmjet Diellit dhe Tokës dhe pengon
-    një pjesë të dritës së Diellit të arrijë në sipërfaqen e Tokës.
-    Ky eklips mund të ndodhë vetëm në fazën e Hënës së re.
+    Eklipsi diellor ndodh kur Hëna vendoset ndërmjet Diellit
+    dhe Tokës dhe pengon një pjesë të dritës së Diellit të arrijë
+    në sipërfaqen e Tokës.
   </p>
+
+  <p>
+    Ky eklips mund të ndodhë vetëm në fazën e
+    <b>Hënës së re</b>.
+  </p>
+
   <h3>Llojet e eklipsit diellor</h3>
+
   <ul>
-    <li><b>Eklips i plotë:</b> për vëzhguesit që ndodhen në zonën e hijes së plotë, Dielli mbulohet plotësisht nga Hëna.</li>
-    <li><b>Eklips i pjesshëm:</b> për vëzhguesit në zonën e gjysmëhijes, mbulohet vetëm një pjesë e diskut diellor.</li>
-    <li><b>Eklips unazor:</b> kur Hëna duket më e vogël se disku i Diellit dhe rreth saj mbetet i dukshëm një unazë drite.</li>
+    <li>
+      <b>Eklips i plotë:</b>
+      Për vëzhguesit që ndodhen në zonën e hijes së plotë,
+      Dielli mbulohet plotësisht nga Hëna.
+    </li>
+
+    <li>
+      <b>Eklips i pjesshëm:</b>
+      Për vëzhguesit në zonën e gjysmëhijes,
+      mbulohet vetëm një pjesë e diskut diellor.
+    </li>
+
+    <li>
+      <b>Eklips unazor:</b>
+      Kur Hëna duket këndorisht më e vogël se Dielli
+      dhe rreth saj mbetet i dukshëm një unazë drite.
+    </li>
   </ul>
+
   <p>
-    Eklipsi i plotë shihet vetëm nga një zonë relativisht e ngushtë e sipërfaqes së Tokës.
-    Në zona të tjera mund të shihet eklips i pjesshëm ose të mos shihet fare.
+    Eklipsi i plotë shihet vetëm nga një zonë relativisht e ngushtë
+    e sipërfaqes së Tokës. Në zona të tjera mund të shihet eklips
+    i pjesshëm ose të mos shihet fare.
   </p>
+
   <div class="warning">
-    <b>Kujdes!</b> Mos e shiko kurrë Diellin drejtpërdrejt, as gjatë eklipsit të pjesshëm.
-    Mos përdor syze të zakonshme, xhama të errët apo filtra të improvizuar.
-    Vëzhgimi i drejtpërdrejtë kërkon syze të posaçme për eklipsin, të certifikuara,
-    ose metodë projeksioni të sigurt nën udhëzimin e mësuesit.
+    <b>Kujdes! Siguria e syve është shumë e rëndësishme.</b>
+
+    <p>
+      Mos e shiko kurrë Diellin drejtpërdrejt, as gjatë eklipsit
+      të pjesshëm. Mos përdor syze të zakonshme, xhama të errët
+      apo filtra të improvizuar.
+    </p>
+
+    <p>
+      Vëzhgimi i drejtpërdrejtë kërkon syze të posaçme për eklipsin,
+      të certifikuara sipas standardit ISO 12312-2, ose metodë
+      projeksioni të sigurt nën udhëzimin e mësuesit.
+    </p>
+
+    <p>
+      Mos shiko Diellin përmes dylbive, teleskopit apo kamerës
+      pa filtër diellor të posaçëm të vendosur përpara pajisjes.
+    </p>
   </div>
 </section>
 
 <section>
   <h2>5. Eklipsi hënor</h2>
+
   <p>
-    Eklipsi hënor ndodh kur Toka vendoset ndërmjet Diellit dhe Hënës dhe hija e Tokës
-    bie mbi Hënë. Ky eklips mund të ndodhë vetëm gjatë fazës së Hënës së plotë.
+    Eklipsi hënor ndodh kur Toka vendoset ndërmjet Diellit
+    dhe Hënës dhe hija e Tokës bie mbi Hënë.
   </p>
+
   <p>
-    Gjatë një eklipsi të plotë hënor, Hëna mund të duket e kuqërremtë.
-    Kjo ndodh sepse atmosfera e Tokës shpërndan më shumë dritën blu, ndërsa një pjesë
-    e dritës së kuqe përthyhet përmes atmosferës dhe arrin deri te Hëna.
+    Ky eklips mund të ndodhë vetëm gjatë fazës së
+    <b>Hënës së plotë</b>.
   </p>
+
   <p>
-    Eklipsi hënor mund të jetë i plotë ose i pjesshëm, në varësi të mënyrës
-    se si Hëna kalon nëpër hijen e Tokës.
+    Gjatë një eklipsi të plotë hënor, Hëna mund të duket
+    e kuqërremtë.
+  </p>
+
+  <p>
+    Kjo ndodh sepse atmosfera e Tokës shpërndan më shumë
+    dritën blu, ndërsa një pjesë e dritës së kuqe përthyhet
+    përmes atmosferës dhe arrin deri te Hëna.
+  </p>
+
+  <div class="intro">
+    <b>Pse quhet Hëna e përgjakur?</b>
+    <p>
+      Ky është një emërtim popullor për pamjen e kuqërremtë
+      të Hënës gjatë një eklipsi të plotë hënor.
+      Hëna nuk prodhon dritë të kuqe; ajo reflekton dritën
+      e Diellit që ka kaluar përmes atmosferës së Tokës.
+    </p>
+  </div>
+
+  <p>
+    Eklipsi hënor mund të jetë i plotë ose i pjesshëm,
+    në varësi të mënyrës se si Hëna kalon nëpër hijen
+    e Tokës.
   </p>
 </section>
 
 <section>
   <h2>6. Pse nuk ndodhin eklipset çdo muaj?</h2>
+
   <p>
-    Mund të mendojmë se duhet të ketë një eklips diellor në çdo Hënë të re
-    dhe një eklips hënor në çdo Hënë të plotë. Por kjo nuk ndodh.
+    Mund të mendojmë se duhet të ketë një eklips diellor
+    në çdo Hënë të re dhe një eklips hënor në çdo Hënë
+    të plotë. Por kjo nuk ndodh.
   </p>
+
   <p>
-    Arsyeja është se orbita e Hënës është e pjerrët rreth 5° në raport me planin
-    e orbitës së Tokës rreth Diellit. Prandaj, në shumicën e muajve, tre trupat
-    qiellorë nuk rreshtohen mjaftueshëm mirë për të formuar një eklips.
+    Arsyeja është se orbita e Hënës është e pjerrët rreth
+    <b>5°</b> në raport me planin e orbitës së Tokës rreth Diellit.
   </p>
+
+  <p>
+    Prandaj, në shumicën e muajve, Hëna kalon pak më lart
+    ose më poshtë se drejtimi i rreshtimit të nevojshëm
+    për një eklips.
+  </p>
+
   <div class="intro">
-    <b>Mbaj mend:</b> Hëna e re dhe Hëna e plotë janë kushte të nevojshme për
-    eklipset përkatëse, por jo çdo Hënë e re ose e plotë shoqërohet me eklips.
+    <b>Mbaj mend:</b>
+    Hëna e re dhe Hëna e plotë janë kushte të nevojshme
+    për eklipset përkatëse, por nuk mjaftojnë vetë.
+    Hëna duhet të jetë edhe pranë pikave ku orbita e saj
+    pret planin e orbitës së Tokës.
   </div>
 </section>
 
 <section>
-  <h2>7. Simulim interaktiv</h2>
+  <h2>7. Simulim interaktiv: Si formohen eklipset?</h2>
+
   <p>
-    Zgjidh llojin e eklipsit dhe vëzhgo vendosjen e trupave qiellorë.
-    Simulimi është skematik dhe jo në përmasa reale.
+    Zgjidh llojin e eklipsit dhe vëzhgo vendosjen e trupave
+    qiellorë. Pastaj shtyp butonin e animacionit për të parë
+    Hënën duke lëvizur drejt pozicionit të rreshtimit.
   </p>
 
   <div class="simulator">
+
     <div class="controls">
-      <button onclick="setMode('solar')">Eklipsi diellor</button>
-      <button onclick="setMode('lunar')">Eklipsi hënor</button>
-      <button class="secondary" onclick="animateScene()">Luaj animacionin</button>
+      <button type="button" id="solarButton"
+              onclick="setMode('solar')">
+        Eklipsi diellor
+      </button>
+
+      <button type="button" id="lunarButton"
+              onclick="setMode('lunar')">
+        Eklipsi hënor
+      </button>
+
+      <button type="button" class="secondary"
+              id="animateButton"
+              onclick="animateScene()">
+        Luaj animacionin
+      </button>
     </div>
-    <canvas id="eclipseCanvas" width="760" height="290"></canvas>
+
+    <canvas id="eclipseCanvas"
+            width="760"
+            height="320"
+            role="img"
+            aria-label="Simulim skematik i eklipsit diellor ose hënor.">
+    </canvas>
+
+    <div class="legend">
+      <span><i class="full"></i> Hija e plotë</span>
+      <span><i class="partial"></i> Gjysmëhija</span>
+    </div>
+
     <div id="simText" aria-live="polite">
       Zgjidh një nga dy llojet e eklipsit për të parë shpjegimin.
     </div>
+
   </div>
 </section>
 
 <section>
   <h2>8. Veprimtari praktike: Modelojmë eklipsin</h2>
+
   <div class="activity">
+
     <h3>Materialet</h3>
+
     <ul>
-      <li>Një llambë tavoline që përfaqëson Diellin.</li>
+      <li>Një llambë tavoline LED që përfaqëson Diellin.</li>
       <li>Një top më i madh që përfaqëson Tokën.</li>
       <li>Një top më i vogël që përfaqëson Hënën.</li>
       <li>Një dhomë ku mund të zvogëlohet ndriçimi.</li>
     </ul>
+
     <h3>Hapat</h3>
+
     <ol>
-      <li>Vendos llambën në një sipërfaqe të qëndrueshme dhe drejtoje nga topat.</li>
-      <li>Për eklipsin diellor, vendos topin e vogël ndërmjet llambës dhe topit të madh.</li>
-      <li>Vëzhgo hijen që krijohet mbi topin e madh.</li>
-      <li>Për eklipsin hënor, vendos topin e madh ndërmjet llambës dhe topit të vogël.</li>
-      <li>Vëzhgo hijen e topit të madh mbi topin e vogël.</li>
+      <li>
+        Vendos llambën në një sipërfaqe të qëndrueshme
+        dhe drejtoje nga topat.
+      </li>
+      <li>
+        Për eklipsin diellor, vendos topin e vogël ndërmjet
+        llambës dhe topit të madh.
+      </li>
+      <li>
+        Vëzhgo hijen që krijohet mbi topin e madh.
+      </li>
+      <li>
+        Për eklipsin hënor, vendos topin e madh ndërmjet
+        llambës dhe topit të vogël.
+      </li>
+      <li>
+        Vëzhgo hijen e topit të madh mbi topin e vogël.
+      </li>
     </ol>
-    <p><b>Pyetje për diskutim:</b> Cili trup qiellor krijon hijen në secilin rast?</p>
-    <p><b>Kujdes:</b> Përdor vetëm llambë të ftohtë LED, mos prek burimin e dritës nëse nxehet dhe mos shiko drejtpërdrejt në llambë.</p>
+
+    <h3>Pyetje për diskutim</h3>
+
+    <ul>
+      <li>Cili trup qiellor krijon hijen në secilin rast?</li>
+      <li>Ku duhet të vendoset Hëna për të krijuar eklips diellor?</li>
+      <li>Ku duhet të vendoset Toka për të krijuar eklips hënor?</li>
+    </ul>
+
+    <p>
+      <b>Përfundim:</b>
+      Eklipset formohen kur Dielli, Toka dhe Hëna rreshtohen
+      në mënyrë të përshtatshme.
+    </p>
+
+    <p>
+      <b>Kujdes:</b>
+      Përdor vetëm llambë LED të ftohtë. Mos prek burimin
+      e dritës nëse nxehet dhe mos shiko drejtpërdrejt
+      në llambë.
+    </p>
+
   </div>
 </section>
 
 <section>
   <h2>9. Sfido njohuritë e tua</h2>
+
   <p>
-    Një nxënës thotë: “Nëse Hëna ndodhet ndërmjet Diellit dhe Tokës,
+    Një nxënës thotë:
+    “Nëse Hëna ndodhet ndërmjet Diellit dhe Tokës,
     atëherë kemi gjithmonë eklips diellor.”
   </p>
+
   <p>
-    A është i saktë ky pohim? Shpjego pse pozicioni i tre trupave dhe pjerrësia
+    A është i saktë ky pohim?
+    Shpjego pse pozicioni i tre trupave dhe pjerrësia
     e orbitës së Hënës janë të rëndësishme.
   </p>
+
+  <div class="intro">
+    <b>Udhëzim:</b>
+    Mendo nëse Hëna mund të jetë në fazën e Hënës së re,
+    por të kalojë pak më lart ose më poshtë se drejtimi
+    i rreshtimit të saktë.
+  </div>
 </section>
 
 <section>
   <h2>10. Testo njohuritë</h2>
+
   <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
 
   <form id="quiz">
+
     <div class="question">
       <b>1. Kur ndodh eklipsi diellor?</b>
-      <label><input type="radio" name="q1" value="a"> Kur Toka ndodhet ndërmjet Diellit dhe Hënës.</label>
-      <label><input type="radio" name="q1" value="b"> Kur Hëna ndodhet ndërmjet Diellit dhe Tokës.</label>
-      <label><input type="radio" name="q1" value="c"> Kur Dielli ndodhet ndërmjet Tokës dhe Hënës.</label>
+
+      <label>
+        <input type="radio" name="q1" value="a">
+        Kur Toka ndodhet ndërmjet Diellit dhe Hënës.
+      </label>
+
+      <label>
+        <input type="radio" name="q1" value="b">
+        Kur Hëna ndodhet ndërmjet Diellit dhe Tokës.
+      </label>
+
+      <label>
+        <input type="radio" name="q1" value="c">
+        Kur Dielli ndodhet ndërmjet Tokës dhe Hënës.
+      </label>
     </div>
 
     <div class="question">
       <b>2. Në cilën fazë mund të ndodhë eklipsi hënor?</b>
-      <label><input type="radio" name="q2" value="a"> Hëna e re.</label>
-      <label><input type="radio" name="q2" value="b"> Hëna e plotë.</label>
-      <label><input type="radio" name="q2" value="c"> Çereku i parë.</label>
+
+      <label>
+        <input type="radio" name="q2" value="a">
+        Hëna e re.
+      </label>
+
+      <label>
+        <input type="radio" name="q2" value="b">
+        Hëna e plotë.
+      </label>
+
+      <label>
+        <input type="radio" name="q2" value="c">
+        Çereku i parë.
+      </label>
     </div>
 
     <div class="question">
       <b>3. Çfarë krijon hijen mbi Hënë gjatë eklipsit hënor?</b>
-      <label><input type="radio" name="q3" value="a"> Hëna.</label>
-      <label><input type="radio" name="q3" value="b"> Dielli.</label>
-      <label><input type="radio" name="q3" value="c"> Toka.</label>
+
+      <label>
+        <input type="radio" name="q3" value="a">
+        Hëna.
+      </label>
+
+      <label>
+        <input type="radio" name="q3" value="b">
+        Dielli.
+      </label>
+
+      <label>
+        <input type="radio" name="q3" value="c">
+        Toka.
+      </label>
     </div>
 
     <div class="question">
       <b>4. Pse nuk ndodh eklips çdo muaj?</b>
-      <label><input type="radio" name="q4" value="a"> Sepse Hëna nuk rrotullohet rreth Tokës.</label>
-      <label><input type="radio" name="q4" value="b"> Sepse orbita e Hënës është e pjerrët ndaj planit të orbitës së Tokës.</label>
-      <label><input type="radio" name="q4" value="c"> Sepse Dielli fiket gjatë natës.</label>
+
+      <label>
+        <input type="radio" name="q4" value="a">
+        Sepse Hëna nuk rrotullohet rreth Tokës.
+      </label>
+
+      <label>
+        <input type="radio" name="q4" value="b">
+        Sepse orbita e Hënës është e pjerrët ndaj planit të orbitës së Tokës.
+      </label>
+
+      <label>
+        <input type="radio" name="q4" value="c">
+        Sepse Dielli fiket gjatë natës.
+      </label>
     </div>
 
     <div class="question">
       <b>5. Çfarë ndodh gjatë eklipsit të plotë diellor?</b>
-      <label><input type="radio" name="q5" value="a"> Hëna mbulon plotësisht diskun e Diellit për vëzhguesit në zonën e hijes së plotë.</label>
-      <label><input type="radio" name="q5" value="b"> Toka mbulon Hënën.</label>
-      <label><input type="radio" name="q5" value="c"> Dielli largohet nga sistemi diellor.</label>
+
+      <label>
+        <input type="radio" name="q5" value="a">
+        Hëna mbulon plotësisht diskun e Diellit për vëzhguesit në zonën e hijes së plotë.
+      </label>
+
+      <label>
+        <input type="radio" name="q5" value="b">
+        Toka mbulon Hënën.
+      </label>
+
+      <label>
+        <input type="radio" name="q5" value="c">
+        Dielli largohet nga sistemi diellor.
+      </label>
     </div>
 
     <button type="submit">Kontrollo përgjigjet</button>
+
+    <button type="reset" class="secondary">
+      Rifillo testin
+    </button>
+
     <div id="quizResult" class="result" aria-live="polite"></div>
+
   </form>
 </section>
 
 <section class="summary">
   <h2>11. Përmbledhje</h2>
+
   <ul>
-    <li>Eklipsi diellor ndodh kur Hëna vendoset ndërmjet Diellit dhe Tokës.</li>
-    <li>Eklipsi hënor ndodh kur Toka vendoset ndërmjet Diellit dhe Hënës.</li>
-    <li>Eklipsi diellor lidhet me fazën e Hënës së re.</li>
-    <li>Eklipsi hënor lidhet me fazën e Hënës së plotë.</li>
-    <li>Pjerrësia e orbitës së Hënës shpjegon pse eklipset nuk ndodhin çdo muaj.</li>
-    <li>Dielli nuk duhet vëzhguar kurrë drejtpërdrejt pa mbrojtje të posaçme të certifikuar.</li>
+    <li>
+      Eklipsi diellor ndodh kur Hëna vendoset ndërmjet Diellit dhe Tokës.
+    </li>
+
+    <li>
+      Eklipsi hënor ndodh kur Toka vendoset ndërmjet Diellit dhe Hënës.
+    </li>
+
+    <li>
+      Eklipsi diellor lidhet me fazën e Hënës së re.
+    </li>
+
+    <li>
+      Eklipsi hënor lidhet me fazën e Hënës së plotë.
+    </li>
+
+    <li>
+      Pjerrësia e orbitës së Hënës shpjegon pse eklipset nuk ndodhin çdo muaj.
+    </li>
+
+    <li>
+      Gjatë një eklipsi të plotë hënor, Hëna mund të duket e kuqërremtë.
+    </li>
+
+    <li>
+      Dielli nuk duhet vëzhguar drejtpërdrejt pa mbrojtje të posaçme të certifikuar.
+    </li>
   </ul>
 </section>
 
@@ -478,31 +899,6 @@ footer{
   </a>
 </div>
 
-<style>
-.back-to-lessons {
-  text-align:center;
-  margin:35px 0 20px;
-}
-
-.back-to-lessons a {
-  display:inline-block;
-  padding:13px 22px;
-  background:linear-gradient(135deg,#1677d2,#0756a5);
-  color:#ffffff;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:bold;
-  border-radius:30px;
-  box-shadow:0 5px 15px rgba(22,119,210,.25);
-  transition:.2s;
-}
-
-.back-to-lessons a:hover {
-  background:#102b50;
-  transform:translateY(-2px);
-}
-</style>
-
 </main>
 
 <footer>
@@ -511,132 +907,363 @@ footer{
 </footer>
 
 <script>
-const canvas=document.getElementById("eclipseCanvas");
-const ctx=canvas.getContext("2d");
-let mode="solar";
-let moonShift=0;
-let animationTimer=null;
+const canvas = document.getElementById("eclipseCanvas");
+const ctx = canvas.getContext("2d");
 
-function circle(x,y,r,color,glow){
+const simText = document.getElementById("simText");
+const solarButton = document.getElementById("solarButton");
+const lunarButton = document.getElementById("lunarButton");
+const animateButton = document.getElementById("animateButton");
+
+let mode = "solar";
+let offsetY = 0;
+let animationTimer = null;
+
+function circle(x,y,r,color,glow=0){
   ctx.save();
-  if(glow){ctx.shadowBlur=glow;ctx.shadowColor=color}
+
+  if(glow){
+    ctx.shadowBlur = glow;
+    ctx.shadowColor = color;
+  }
+
   ctx.beginPath();
   ctx.arc(x,y,r,0,Math.PI*2);
-  ctx.fillStyle=color;
+  ctx.fillStyle = color;
   ctx.fill();
+
   ctx.restore();
 }
 
-function drawScene(){
-  ctx.clearRect(0,0,760,290);
-  ctx.fillStyle="#101f38";
-  ctx.fillRect(0,0,760,290);
+function stars(){
+  ctx.fillStyle = "#b9d6f4";
 
-  for(let i=0;i<35;i++){
-    const x=(i*97)%750;
-    const y=(i*53)%270;
-    circle(x,y,1.3,"#b9d6f4");
+  for(let i=0;i<45;i++){
+    const x = (i*97+23)%750;
+    const y = (i*53+17)%300;
+
+    ctx.beginPath();
+    ctx.arc(x,y,1.2,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function drawSun(x,y){
+  circle(x,y,39,"#ffbd42",22);
+
+  circle(x-10,y-10,10,"#fff0a8");
+}
+
+function drawEarth(x,y,r=34){
+  circle(x,y,r,"#258bd2",7);
+
+  ctx.fillStyle = "#45b88b";
+
+  ctx.beginPath();
+  ctx.ellipse(x-10,y-12,11,8,-.5,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.ellipse(x+12,y+12,9,12,.5,0,Math.PI*2);
+  ctx.fill();
+}
+
+function drawMoon(x,y,r=19){
+  circle(x,y,r,"#cbd5e1",4);
+
+  ctx.fillStyle = "#9ba9ba";
+
+  ctx.beginPath();
+  ctx.arc(x-5,y-5,5,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(x+7,y+6,3,0,Math.PI*2);
+  ctx.fill();
+}
+
+function drawSolar(){
+
+  const sunX = 90;
+  const moonX = 330;
+  const earthX = 570;
+  const centerY = 145;
+  const moonY = centerY + offsetY;
+
+  // Gjysmëhija dhe hija e Hënës.
+  ctx.save();
+
+  ctx.fillStyle = "rgba(160,180,210,.28)";
+  ctx.beginPath();
+  ctx.moveTo(moonX,moonY-19);
+  ctx.lineTo(earthX-30,centerY-75);
+  ctx.lineTo(earthX-30,centerY+75);
+  ctx.lineTo(moonX,moonY+19);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(5,10,25,.85)";
+  ctx.beginPath();
+  ctx.moveTo(moonX,moonY-8);
+  ctx.lineTo(earthX-32,centerY-20);
+  ctx.lineTo(earthX-32,centerY+20);
+  ctx.lineTo(moonX,moonY+8);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+
+  drawSun(sunX,centerY);
+  drawEarth(earthX,centerY);
+  drawMoon(moonX,moonY);
+
+  // Zona e hijes mbi Tokë.
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(earthX,centerY,34,0,Math.PI*2);
+  ctx.clip();
+
+  ctx.fillStyle = "rgba(160,180,210,.55)";
+  ctx.beginPath();
+  ctx.ellipse(earthX-31,centerY,17,31,0,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(5,10,25,.85)";
+  ctx.beginPath();
+  ctx.ellipse(earthX-31,centerY,7,15,0,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.restore();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 13px Arial";
+  ctx.textAlign = "center";
+
+  ctx.fillText("DIELLI",sunX,215);
+  ctx.fillText("HËNA",moonX,moonY+42);
+  ctx.fillText("TOKA",earthX,215);
+
+  ctx.fillStyle = "#dcecff";
+  ctx.font = "12px Arial";
+  ctx.fillText("Hija e Hënës bie mbi Tokë",380,280);
+
+  ctx.textAlign = "left";
+}
+
+function drawLunar(){
+
+  const sunX = 90;
+  const earthX = 370;
+  const moonX = 630;
+  const centerY = 145;
+  const moonY = centerY + offsetY;
+
+  // Gjysmëhija e Tokës.
+  ctx.fillStyle = "rgba(160,180,210,.28)";
+  ctx.beginPath();
+  ctx.moveTo(earthX+35,centerY-28);
+  ctx.lineTo(moonX,centerY-72);
+  ctx.lineTo(moonX,centerY+72);
+  ctx.lineTo(earthX+35,centerY+28);
+  ctx.closePath();
+  ctx.fill();
+
+  // Hija e plotë e Tokës.
+  ctx.fillStyle = "rgba(5,10,25,.88)";
+  ctx.beginPath();
+  ctx.moveTo(earthX+35,centerY-13);
+  ctx.lineTo(moonX,centerY-32);
+  ctx.lineTo(moonX,centerY+32);
+  ctx.lineTo(earthX+35,centerY+13);
+  ctx.closePath();
+  ctx.fill();
+
+  drawSun(sunX,centerY);
+  drawEarth(earthX,centerY);
+  drawMoon(moonX,moonY);
+
+  // Ngjyra e kuqërremtë gjatë kalimit në hijen e plotë.
+  if(Math.abs(offsetY)<8){
+    ctx.save();
+    ctx.globalAlpha=.48;
+    circle(moonX,moonY,19,"#c85c43");
+    ctx.restore();
   }
 
-  const sunX=90, earthX=380, moonX=625+moonShift;
-  const y=140;
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 13px Arial";
+  ctx.textAlign = "center";
 
-  circle(sunX,y,39,"#ffbd42",22);
-  ctx.fillStyle="#fff1b4";
-  ctx.font="bold 14px Arial";
-  ctx.textAlign="center";
-  ctx.fillText("DIELLI",sunX,205);
+  ctx.fillText("DIELLI",sunX,215);
+  ctx.fillText("TOKA",earthX,215);
+  ctx.fillText("HËNA",moonX,moonY+42);
+
+  ctx.fillStyle = "#dcecff";
+  ctx.font = "12px Arial";
+  ctx.fillText("Hëna kalon në hijen e Tokës",380,280);
+
+  ctx.textAlign = "left";
+}
+
+function drawScene(){
+
+  ctx.clearRect(0,0,760,320);
+
+  ctx.fillStyle = "#101f38";
+  ctx.fillRect(0,0,760,320);
+
+  stars();
 
   if(mode==="solar"){
-    ctx.fillStyle="rgba(255,190,66,.12)";
-    ctx.beginPath();
-    ctx.moveTo(sunX+35,y-20);
-    ctx.lineTo(earthX-18,y-58);
-    ctx.lineTo(earthX-18,y+58);
-    ctx.lineTo(sunX+35,y+20);
-    ctx.fill();
-
-    circle(moonX,y,19,"#cbd5e1");
-    circle(earthX,y,34,"#258bd2");
-    circle(earthX-9,y-11,11,"#45b88b");
-    circle(earthX+10,y+12,9,"#45b88b");
-
-    ctx.fillStyle="rgba(5,10,20,.75)";
-    ctx.beginPath();
-    ctx.moveTo(moonX-12,y-14);
-    ctx.lineTo(earthX-33,y-8);
-    ctx.lineTo(earthX-33,y+8);
-    ctx.lineTo(moonX-12,y+14);
-    ctx.fill();
-
-    ctx.fillStyle="#fff";
-    ctx.fillText("HËNA",moonX,y+43);
-    ctx.fillText("TOKA",earthX,y+58);
-    ctx.fillText("Hëna ndodhet mes Diellit dhe Tokës",380,255);
+    drawSolar();
   }else{
-    circle(earthX,y,37,"#258bd2");
-    circle(earthX-10,y-13,12,"#45b88b");
-    circle(earthX+13,y+11,10,"#45b88b");
+    drawLunar();
+  }
+}
 
-    ctx.fillStyle="rgba(15,20,35,.78)";
-    ctx.beginPath();
-    ctx.moveTo(earthX+34,y-22);
-    ctx.lineTo(moonX-18,y-33);
-    ctx.lineTo(moonX-18,y+33);
-    ctx.lineTo(earthX+34,y+22);
-    ctx.fill();
+function stopAnimation(){
 
-    circle(moonX,y,20,"#b9a6a1");
-    ctx.fillStyle="#fff";
-    ctx.fillText("TOKA",earthX,y+60);
-    ctx.fillText("HËNA",moonX,y+45);
-    ctx.fillText("Toka ndodhet mes Diellit dhe Hënës",380,255);
+  if(animationTimer){
+    clearInterval(animationTimer);
+    animationTimer = null;
   }
 
-  ctx.textAlign="left";
+  animateButton.textContent = "Luaj animacionin";
 }
 
 function setMode(newMode){
-  mode=newMode;
-  moonShift=0;
+
+  stopAnimation();
+
+  mode = newMode;
+  offsetY = 0;
+
+  solarButton.classList.toggle("active",mode==="solar");
+  lunarButton.classList.toggle("active",mode==="lunar");
+
+  solarButton.setAttribute("aria-pressed",mode==="solar");
+  lunarButton.setAttribute("aria-pressed",mode==="lunar");
+
   drawScene();
-  document.getElementById("simText").textContent=
-    mode==="solar"
-    ? "Eklipsi diellor: Hëna vendoset ndërmjet Diellit dhe Tokës. Hija e saj bie mbi Tokë."
-    : "Eklipsi hënor: Toka vendoset ndërmjet Diellit dhe Hënës. Hija e Tokës bie mbi Hënë.";
+
+  if(mode==="solar"){
+    simText.textContent =
+      "Eklipsi diellor: Hëna vendoset ndërmjet Diellit dhe Tokës. " +
+      "Hija e saj bie mbi Tokë. Zona e errët përfaqëson hijen e plotë, " +
+      "ndërsa zona më e çelët përfaqëson gjysmëhijen.";
+  }else{
+    simText.textContent =
+      "Eklipsi hënor: Toka vendoset ndërmjet Diellit dhe Hënës. " +
+      "Hija e Tokës bie mbi Hënë. Gjatë një eklipsi të plotë hënor, " +
+      "Hëna mund të marrë një ngjyrë të kuqërremtë.";
+  }
 }
 
 function animateScene(){
-  if(animationTimer){clearInterval(animationTimer);animationTimer=null}
-  moonShift=0;
-  let step=0;
-  animationTimer=setInterval(()=>{
+
+  stopAnimation();
+
+  offsetY = -85;
+
+  let step = 0;
+  const totalSteps = 34;
+
+  animateButton.textContent = "Animacioni në zhvillim...";
+
+  simText.textContent =
+    "Vëzhgo lëvizjen e Hënës drejt pozicionit të rreshtimit. " +
+    "Kur trupat rreshtohen siç duhet, mund të formohet eklipsi.";
+
+  drawScene();
+
+  animationTimer = setInterval(function(){
+
     step++;
-    moonShift=mode==="solar" ? -Math.min(step*3,100) : -Math.min(step*3,100);
+
+    offsetY = -85 + (85*step/totalSteps);
+
     drawScene();
-    if(step>=30){
-      clearInterval(animationTimer);
-      animationTimer=null;
-      document.getElementById("simText").textContent=
-        "Vëzhgo pozicionin e trupave: eklipsi formohet vetëm kur ata rreshtohen në mënyrë të përshtatshme.";
+
+    if(step>=totalSteps){
+
+      stopAnimation();
+
+      offsetY = 0;
+      drawScene();
+
+      simText.textContent =
+        mode==="solar"
+        ? "Hëna është vendosur ndërmjet Diellit dhe Tokës. " +
+          "Hija e saj bie mbi Tokë. Ky është pozicioni skematik i eklipsit diellor."
+        : "Toka është vendosur ndërmjet Diellit dhe Hënës. " +
+          "Hëna ndodhet në hijen e Tokës. Ky është pozicioni skematik i eklipsit hënor.";
     }
+
   },45);
 }
 
-drawScene();
+// Gjendja fillestare.
+setMode("solar");
 
-document.getElementById("quiz").addEventListener("submit",function(e){
-  e.preventDefault();
-  const answers={q1:"b",q2:"b",q3:"c",q4:"b",q5:"a"};
-  let score=0;
+// Testi i vetëvlerësimit.
+const quiz = document.getElementById("quiz");
+const quizResult = document.getElementById("quizResult");
+
+const answers = {
+  q1:"b",
+  q2:"b",
+  q3:"c",
+  q4:"b",
+  q5:"a"
+};
+
+quiz.addEventListener("submit",function(event){
+
+  event.preventDefault();
+
+  let score = 0;
+  let unanswered = 0;
+
   for(const key in answers){
-    const chosen=document.querySelector('input[name="'+key+'"]:checked');
-    if(chosen && chosen.value===answers[key])score++;
+
+    const selected = document.querySelector(
+      'input[name="'+key+'"]:checked'
+    );
+
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[key]){
+      score++;
+    }
   }
-  const result=document.getElementById("quizResult");
-  result.textContent="Rezultati yt: "+score+" / 5. "+
-    (score===5?"Shkëlqyeshëm! I ke kuptuar eklipset.":score>=3?"Mirë! Rishiko pyetjet ku gabove.":"Rilexo shpjegimin dhe provo përsëri.");
+
+  if(unanswered>0){
+
+    quizResult.textContent =
+      "Ke lënë pa përgjigje "+unanswered+
+      " pyetje. Plotësoji të gjitha për të marrë rezultatin përfundimtar.";
+
+    return;
+  }
+
+  let message = "";
+
+  if(score===5){
+    message = "Shkëlqyeshëm! I ke kuptuar eklipset.";
+  }else if(score>=3){
+    message = "Mirë! Rishiko pyetjet ku gabove dhe provo përsëri.";
+  }else{
+    message = "Rilexo shpjegimin dhe provo përsëri.";
+  }
+
+  quizResult.textContent =
+    "Rezultati yt: "+score+" / 5 pikë. "+message;
 });
+
+quiz.addEventListener("reset",function(){
+  quizResult.textContent = "";
+});
+
 </script>
 
 </body>
