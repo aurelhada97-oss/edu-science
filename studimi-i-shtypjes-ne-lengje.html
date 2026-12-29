@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studimi i shtypjes në lëngje | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari praktike për studimin e ndikimit të dendësisë dhe thellësisë në shtypjen hidrostatike.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#eef6ff;--ink:#18324f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900}.brand span{color:var(--cyan)}
+.brand small{display:block;font-size:11px;font-weight:400;letter-spacing:1px;border-left:3px solid var(--cyan);padding-left:8px;margin-top:3px}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
+.hero{padding:48px 7%;background:linear-gradient(125deg,#102b50,#1264ad);color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(29px,4.5vw,44px);line-height:1.2;margin:12px 0}
+.hero p{color:#e4f3ff;font-size:17px}
+.tag{display:inline-block;padding:6px 13px;border-radius:25px;background:#ffffff18;border:1px solid var(--cyan);color:#bafff5;font-size:12px;font-weight:bold}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.card{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 10px 28px #102b5012}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#1264ad}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{background:var(--light);padding:15px;border-radius:12px;border-top:4px solid var(--blue)}
+.outcome b{display:block;color:var(--navy)}
+.callout{background:#e8f8f6;border-left:5px solid var(--cyan);padding:14px 17px;border-radius:10px;margin:15px 0}
+.warning{background:#fff6e7;border-left:5px solid #e6a23c;padding:14px 17px;border-radius:10px;margin:15px 0}
+.formula{background:var(--navy);color:white;text-align:center;padding:17px;border-radius:12px;font-size:25px;font-weight:bold;margin:15px 0}
+.example{border:1px solid #dce8f4;border-radius:12px;padding:15px;margin:12px 0}
+.diagram{background:#f0f6fd;padding:14px;border-radius:14px;text-align:center;margin:15px 0}
+label{display:block;font-weight:bold;margin:8px 0 4px}
+input,select{width:100%;max-width:340px;padding:10px;border:1px solid #b9cce0;border-radius:8px;font-size:16px}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{background:#105da7}
+.result{background:#eaf5ff;padding:13px;border-radius:10px;margin-top:12px;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid #cbd9e8;padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.quiz-q{padding:14px;border:1px solid #dce8f4;border-radius:11px;margin:12px 0}
+.quiz-q label{font-weight:normal;margin:6px 0}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:11px 17px;border-radius:10px;font-weight:bold}
+footer{background:var(--navy);color:#dcecff;text-align:center;padding:24px;margin-top:40px;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:35px 6%}.grid{grid-template-columns:1fr}.card{padding:18px}nav a{margin-left:5px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">EDU <span>SCIENCE</span><small>Shkenca përmes dijes dhe teknologjisë</small></div>
+ <nav><a href="index.html">⌂ Kryefaqja</a><a href="fizike.html">Fizikë</a><a href="klasa-9.html">Klasa 9</a></nav>
+</header>
+<section class="hero">
+ <div>
+  <span class="tag">FIZIKË • KLASA 9 • VEPRIMTARI PRAKTIKE</span>
+  <h1>Çfarë e ndryshon shtypjen në lëngje?</h1>
+  <p>Do të studiojmë me simulime se si ndikon thellësia dhe dendësia e lëngut në shtypjen hidrostatike.</p>
+ </div>
+ <div class="diagram">
+  <svg viewBox="0 0 400 230" width="100%" role="img" aria-label="Dy enë me lëngje me dendësi të ndryshme">
+   <rect x="30" y="35" width="145" height="155" rx="8" fill="#b9e9ff" stroke="#1677d2" stroke-width="4"/>
+   <rect x="225" y="35" width="145" height="155" rx="8" fill="#9cc6e9" stroke="#1677d2" stroke-width="4"/>
+   <path d="M34 80h137v106H34z" fill="#3ab4df" opacity=".6"/>
+   <path d="M229 80h137v106H229z" fill="#426da5" opacity=".7"/>
+   <g fill="#fff" font-size="13" font-weight="bold">
+    <text x="102" y="60" text-anchor="middle">Lëngu A</text>
+    <text x="297" y="60" text-anchor="middle">Lëngu B</text>
+    <text x="102" y="215" text-anchor="middle">Dendësi më e vogël</text>
+    <text x="297" y="215" text-anchor="middle">Dendësi më e madhe</text>
+   </g>
+   <g fill="#e49b25"><circle cx="102" cy="145" r="8"/><circle cx="297" cy="145" r="8"/></g>
+  </svg>
+ </div>
+</section>
+<main>
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<div class="grid">
+ <div class="outcome"><b>Niveli bazë</b>Identifikon thellësinë dhe dendësinë si faktorë që ndikojnë në shtypjen hidrostatike.</div>
+ <div class="outcome"><b>Niveli mesatar</b>Krahason shtypjen në thellësi dhe në lëngje me dendësi të ndryshme.</div>
+ <div class="outcome"><b>Niveli i avancuar</b>Analizon të dhënat, ndërton përfundime dhe përdor formulën p = ρgh për të zgjidhur ushtrime.</div>
+</div>
+</section>
+<section class="card">
+<h2>1. Qëllimi i veprimtarisë</h2>
+<p>Të studiojmë se si ndryshon shtypja hidrostatike kur ndryshojmë:</p>
+<ul>
+ <li>thellësinë, duke mbajtur të pandryshuar dendësinë e lëngut;</li>
+ <li>dendësinë e lëngut, duke mbajtur të pandryshuar thellësinë.</li>
+</ul>
+<div class="callout"><b>Pyetja kërkimore:</b> A ndikon vetëm thellësia në shtypjen hidrostatike, apo ndikon edhe lloji i lëngut?</div>
+</section>
+<section class="card">
+<h2>2. Përgatitja teorike</h2>
+<p>Shtypja hidrostatike shkaktohet nga pesha e lëngut që ndodhet mbi një pikë të caktuar. Ajo llogaritet me formulën:</p>
+<div class="formula">p = ρ · g · h</div>
+<p>Nga formula kuptojmë:</p>
+<ul>
+ <li>Nëse rritet thellësia h, shtypja rritet.</li>
+ <li>Nëse rritet dendësia ρ, shtypja rritet.</li>
+ <li>Nëse thellësia dhe dendësia mbeten konstante, shtypja nuk ndryshon.</li>
+</ul>
+<p>Në këtë veprimtari do të përdorim g = 10 N/kg për t'i thjeshtuar llogaritjet.</p>
+</section>
+<section class="card">
+<h2>3. Eksperimenti A – Ndikimi i thellësisë</h2>
+<p>Supozoni se studiojmë ujin me dendësi 1000 kg/m³. Ndryshojmë vetëm thellësinë dhe mbajmë të pandryshuara madhësitë e tjera.</p>
+<table>
+<thead><tr><th>Thellësia h (m)</th><th>Dendësia ρ (kg/m³)</th><th>Shtypja p (Pa)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1000</td><td>10 000</td></tr>
+<tr><td>2</td><td>1000</td><td>20 000</td></tr>
+<tr><td>3</td><td>1000</td><td>30 000</td></tr>
+<tr><td>4</td><td>1000</td><td>40 000</td></tr>
+<tr><td>5</td><td>1000</td><td>50 000</td></tr>
+</tbody>
+</table>
+<div class="callout"><b>Vëzhgim:</b> Kur thellësia dyfishohet, shtypja hidrostatike dyfishohet. Në këtë rast, shtypja rritet në mënyrë të drejtëpërdrejtë me thellësinë.</div>
+<div class="diagram">
+<svg viewBox="0 0 500 300" width="100%" role="img" aria-label="Grafik linear i shtypjes hidrostatike në varësi të thellësisë">
+<line x1="65" y1="250" x2="465" y2="250" stroke="#18324f" stroke-width="2"/>
+<line x1="65" y1="250" x2="65" y2="30" stroke="#18324f" stroke-width="2"/>
+<g stroke="#d3e0ed">
+<line x1="65" y1="210" x2="465" y2="210"/><line x1="65" y1="170" x2="465" y2="170"/>
+<line x1="65" y1="130" x2="465" y2="130"/><line x1="65" y1="90" x2="465" y2="90"/>
+<line x1="65" y1="50" x2="465" y2="50"/>
+</g>
+<path d="M65 250 L145 210 L225 170 L305 130 L385 90 L465 50" stroke="#1677d2" stroke-width="4" fill="none"/>
+<g fill="#e49b25"><circle cx="145" cy="210" r="6"/><circle cx="225" cy="170" r="6"/><circle cx="305" cy="130" r="6"/><circle cx="385" cy="90" r="6"/><circle cx="465" cy="50" r="6"/></g>
+<g fill="#18324f" font-size="12">
+<text x="50" y="254" text-anchor="end">0</text>
+<text x="50" y="214" text-anchor="end">10</text>
+<text x="50" y="174" text-anchor="end">20</text>
+<text x="50" y="134" text-anchor="end">30</text>
+<text x="50" y="94" text-anchor="end">40</text>
+<text x="50" y="54" text-anchor="end">50</text>
+<text x="145" y="270" text-anchor="middle">1</text><text x="225" y="270" text-anchor="middle">2</text>
+<text x="305" y="270" text-anchor="middle">3</text><text x="385" y="270" text-anchor="middle">4</text><text x="465" y="270" text-anchor="middle">5</text>
+<text x="265" y="294" text-anchor="middle">Thellësia (m)</text>
+<text x="14" y="145" transform="rotate(-90 14 145)" text-anchor="middle">Shtypja (kPa)</text>
+</g>
+</svg>
+</div>
+</section>
+<section class="card">
+<h2>4. Eksperimenti B – Ndikimi i dendësisë</h2>
+<p>Tani mbajmë të pandryshuar thellësinë h = 2 m dhe ndryshojmë dendësinë e lëngut.</p>
+<table>
+<thead><tr><th>Lëngu model</th><th>Dendësia (kg/m³)</th><th>Shtypja (Pa)</th></tr></thead>
+<tbody>
+<tr><td>Lëng A</td><td>800</td><td>16 000</td></tr>
+<tr><td>Lëng B</td><td>1000</td><td>20 000</td></tr>
+<tr><td>Lëng C</td><td>1200</td><td>24 000</td></tr>
+<tr><td>Lëng D</td><td>1400</td><td>28 000</td></tr>
+</tbody>
+</table>
+<div class="callout"><b>Vëzhgim:</b> Në të njëjtën thellësi, shtypja është më e madhe në lëngun me dendësi më të madhe.</div>
+<p>Këto janë vlera model për të krahasuar ndikimin e dendësisë, jo matje të lëngjeve të identifikuara në laborator.</p>
+</section>
+<section class="card">
+<h2>5. Simulimi interaktiv</h2>
+<p>Ndrysho thellësinë dhe dendësinë. Vëzhgo se si ndryshon shtypja hidrostatike.</p>
+<label for="simDepth">Thellësia h: <span id="simDepthText">2 m</span></label>
+<input id="simDepth" type="range" min="1" max="5" step="0.5" value="2">
+<label for="simDensity">Dendësia ρ (kg/m³)</label>
+<select id="simDensity">
+<option value="800">800 kg/m³</option>
+<option value="1000" selected>1000 kg/m³</option>
+<option value="1200">1200 kg/m³</option>
+<option value="1400">1400 kg/m³</option>
+</select>
+<div class="result" id="simResult">Shtypja: 20 000 Pa</div>
+<div class="diagram">
+<svg viewBox="0 0 320 270" width="100%" role="img" aria-label="Pika në një enë me lëng në thellësi të ndryshueshme">
+<rect x="55" y="20" width="210" height="220" rx="8" fill="#d8f2ff" stroke="#1677d2" stroke-width="4"/>
+<path d="M58 60 Q110 50 160 60 T262 60 V237 H58Z" fill="#238fc7" opacity=".55"/>
+<path d="M58 60 Q110 50 160 60 T262 60" fill="none" stroke="#fff" stroke-width="4"/>
+<circle id="simPoint" cx="160" cy="120" r="10" fill="#e49b25" stroke="white" stroke-width="3"/>
+<text x="160" y="260" text-anchor="middle" fill="#18324f" font-size="12">Thellësia e pikës</text>
+</svg>
+</div>
+</section>
+<section class="card">
+<h2>6. Kalkulatori i shtypjes hidrostatike</h2>
+<label for="calcDensity">Dendësia ρ (kg/m³)</label>
+<input type="number" id="calcDensity" value="1000" min="0" step="any">
+<label for="calcDepth">Thellësia h (m)</label>
+<input type="number" id="calcDepth" value="2" min="0" step="any">
+<label for="calcG">g (N/kg)</label>
+<input type="number" id="calcG" value="10" min="0" step="any">
+<button type="button" onclick="calculate()">Llogarit</button>
+<div class="result" id="calcResult">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+<h2>7. Përpunimi i rezultateve</h2>
+<p>Përgjigju pyetjeve duke u mbështetur në të dhënat e tabelave.</p>
+<ol>
+<li>Çfarë ndodhi me shtypjen kur thellësia u rrit nga 1 m në 3 m?</li>
+<li>Çfarë ndodhi me shtypjen kur dendësia u rrit nga 800 kg/m³ në 1200 kg/m³?</li>
+<li>Cila madhësi u mbajt konstante në eksperimentin A?</li>
+<li>Cila madhësi u mbajt konstante në eksperimentin B?</li>
+<li>Pse duhet të ndryshojmë vetëm një madhësi në çdo eksperiment?</li>
+</ol>
+<details>
+<summary style="cursor:pointer;color:#1677d2;font-weight:bold">Shfaq përgjigjet orientuese</summary>
+<ol>
+<li>Shtypja u rrit nga 10 000 Pa në 30 000 Pa, pra u trefishua.</li>
+<li>Shtypja u rrit nga 16 000 Pa në 24 000 Pa.</li>
+<li>Dendësia e lëngut dhe nxitimi i rëndesës.</li>
+<li>Thellësia dhe nxitimi i rëndesës.</li>
+<li>Që të kuptojmë ndikimin e veçantë të madhësisë që po studiojmë.</li>
+</ol>
+</details>
+</section>
+<section class="card">
+<h2>8. Ushtrime</h2>
+<div class="example"><b>1.</b> Gjej shtypjen hidrostatike në ujë në thellësinë 3 m. Përdor ρ = 1000 kg/m³ dhe g = 10 N/kg.</div>
+<div class="example"><b>2.</b> Një lëng ka dendësi 1200 kg/m³. Gjej shtypjen në thellësinë 2 m.</div>
+<div class="example"><b>3.</b> Në çfarë thellësie ndodhet një pikë në ujë, nëse shtypja hidrostatike është 50 000 Pa? Përdor g = 10 N/kg.</div>
+<div class="example"><b>4.</b> Dy lëngje kanë dendësi 900 kg/m³ dhe 1200 kg/m³. Krahaso shtypjet e tyre në thellësinë 4 m.</div>
+<details>
+<summary style="cursor:pointer;color:#1677d2;font-weight:bold">Shfaq zgjidhjet</summary>
+<ol>
+<li>p = 1000 × 10 × 3 = 30 000 Pa.</li>
+<li>p = 1200 × 10 × 2 = 24 000 Pa.</li>
+<li>h = p/(ρg) = 50 000/(1000 × 10) = 5 m.</li>
+<li>p₁ = 36 000 Pa; p₂ = 48 000 Pa. Lëngu i dytë ushtron shtypje më të madhe.</li>
+</ol>
+</details>
+</section>
+<section class="card">
+<h2>9. Testo njohuritë</h2>
+<form id="quiz">
+<div class="quiz-q"><b>1. Çfarë ndodh me shtypjen kur thellësia rritet?</b>
+<label><input type="radio" name="q1" value="a"> Rritet</label>
+<label><input type="radio" name="q1" value="b"> Zvogëlohet</label>
+<label><input type="radio" name="q1" value="c"> Nuk ndryshon</label></div>
+<div class="quiz-q"><b>2. Në të njëjtën thellësi, shtypja më e madhe është në lëngun:</b>
+<label><input type="radio" name="q2" value="a"> Me dendësi më të vogël</label>
+<label><input type="radio" name="q2" value="b"> Me dendësi më të madhe</label>
+<label><input type="radio" name="q2" value="c"> Me ngjyrë më të errët</label></div>
+<div class="quiz-q"><b>3. Cila madhësi duhet të mbetet konstante kur studiojmë ndikimin e thellësisë?</b>
+<label><input type="radio" name="q3" value="a"> Dendësia e lëngut</label>
+<label><input type="radio" name="q3" value="b"> Thellësia</label>
+<label><input type="radio" name="q3" value="c"> Shtypja</label></div>
+<div class="quiz-q"><b>4. Formula e shtypjes hidrostatike është:</b>
+<label><input type="radio" name="q4" value="a"> p = ρgh</label>
+<label><input type="radio" name="q4" value="b"> p = F/S</label>
+<label><input type="radio" name="q4" value="c"> p = m/V</label></div>
+<div class="quiz-q"><b>5. Nëse dendësia dyfishohet dhe thellësia mbetet e njëjtë, shtypja hidrostatike:</b>
+<label><input type="radio" name="q5" value="a"> Përgjysmohet</label>
+<label><input type="radio" name="q5" value="b"> Dyfishohet</label>
+<label><input type="radio" name="q5" value="c"> Nuk ndryshon</label></div>
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+</form>
+<div class="result" id="quizResult" aria-live="polite">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+<h2>📌 Përfundimi i veprimtarisë</h2>
+<p>Nga të dhënat dhe simulimet kuptuam se shtypja hidrostatike rritet kur rritet thellësia dhe kur rritet dendësia e lëngut, nëse madhësitë e tjera mbahen konstante.</p>
+<div class="formula">p = ρ · g · h</div>
+<a class="back" href="klasa-9.html">← Kthehu te temat e klasës 9</a>
+</section>
+</main>
+<footer>EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë.<br>Krijuar dhe zhvilluar nga Aurel Hada.</footer>
+<script>
+const simDepth=document.getElementById("simDepth");
+const simDensity=document.getElementById("simDensity");
+function updateSimulation(){
+ const h=Number(simDepth.value);
+ const rho=Number(simDensity.value);
+ const p=rho*10*h;
+ document.getElementById("simDepthText").textContent=h.toFixed(1).replace(".",",")+" m";
+ document.getElementById("simResult").textContent=
+  "p = "+rho+" × 10 × "+h+" = "+p.toLocaleString("sq-AL")+" Pa ("+(p/1000).toFixed(1).replace(".",",")+" kPa)";
+ document.getElementById("simPoint").setAttribute("cy",65+(h/5)*150);
+}
+simDepth.addEventListener("input",updateSimulation);
+simDensity.addEventListener("change",updateSimulation);
+updateSimulation();
+function calculate(){
+ const rho=Number(document.getElementById("calcDensity").value);
+ const h=Number(document.getElementById("calcDepth").value);
+ const g=Number(document.getElementById("calcG").value);
+ const out=document.getElementById("calcResult");
+ if(!Number.isFinite(rho)||!Number.isFinite(h)||!Number.isFinite(g)||rho<=0||h<0||g<=0){
+  out.textContent="Vendos dendësi dhe g pozitive, si dhe thellësi jo negative.";
+  return;
+ }
+ const p=rho*g*h;
+ out.textContent="p = "+rho+" × "+g+" × "+h+" = "+p.toLocaleString("sq-AL")+" Pa ("+(p/1000).toFixed(3)+" kPa)";
+}
+function checkQuiz(){
+ const correct={q1:"a",q2:"b",q3:"a",q4:"a",q5:"b"};
+ let score=0;
+ for(const q in correct){
+  const chosen=document.querySelector('input[name="'+q+'"]:checked');
+  if(chosen&&chosen.value===correct[q])score++;
+ }
+ document.getElementById("quizResult").textContent=
+  "Rezultati: "+score+" / 5. "+
+  (score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pyetjet ku gabove.":"Rilexo mësimin dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
