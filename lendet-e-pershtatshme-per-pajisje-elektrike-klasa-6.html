@@ -17,51 +17,226 @@
   --orange:#ed9b35;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f7fc;color:var(--ink);line-height:1.65}
-header{background:linear-gradient(120deg,#102b50,#145eaa);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f2f7fc;
+  color:var(--ink);
+  line-height:1.65;
+}
+header{
+  background:linear-gradient(120deg,#102b50,#145eaa);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
 .brand{font-size:21px;font-weight:800;letter-spacing:.5px}
 .brand span{color:var(--cyan)}
-.tagline{font-size:12px;color:#d7eaff;border-left:3px solid var(--cyan);padding-left:10px}
-.back{display:inline-block;text-decoration:none;color:white;background:#ffffff20;border:1px solid #ffffff55;border-radius:22px;padding:9px 15px;font-size:13px;font-weight:bold}
-.hero{background:radial-gradient(circle at 80% 20%,#45d6c533,transparent 30%),linear-gradient(135deg,#102b50,#1269b8);color:white;padding:48px 6% 55px;text-align:center}
+.tagline{
+  font-size:12px;
+  color:#d7eaff;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  background:#ffffff20;
+  border:1px solid #ffffff55;
+  border-radius:22px;
+  padding:9px 15px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero{
+  background:
+    radial-gradient(circle at 80% 20%,#45d6c533,transparent 30%),
+    linear-gradient(135deg,#102b50,#1269b8);
+  color:white;
+  padding:48px 6% 55px;
+  text-align:center;
+}
 .hero .symbol{font-size:48px;margin-bottom:8px}
-.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.2;margin:8px auto 14px;max-width:850px}
+.hero h1{
+  font-size:clamp(26px,5vw,42px);
+  line-height:1.2;
+  margin:8px auto 14px;
+  max-width:850px;
+}
 .hero p{max-width:720px;margin:auto;color:#e1efff;font-size:17px}
-.hero-label{display:inline-block;background:#45d6c522;border:1px solid #45d6c588;padding:6px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+.hero-label{
+  display:inline-block;
+  background:#45d6c522;
+  border:1px solid #45d6c588;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
 main{max-width:1050px;margin:30px auto;padding:0 16px}
-.card{background:white;border-radius:18px;padding:23px;margin:20px 0;box-shadow:0 7px 24px #183c6010;border:1px solid #e3edf7}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:23px;
+  margin:20px 0;
+  box-shadow:0 7px 24px #183c6010;
+  border:1px solid #e3edf7;
+}
 h2{color:var(--navy);font-size:23px;margin:0 0 15px}
 h3{color:#145eaa;margin:15px 0 7px}
 p{margin:9px 0}
-.question{background:#e9f6ff;border-left:5px solid var(--blue);padding:17px;border-radius:12px;font-size:17px}
+.question{
+  background:#e9f6ff;
+  border-left:5px solid var(--blue);
+  padding:17px;
+  border-radius:12px;
+  font-size:17px;
+}
 .outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.outcome{background:#f3f8ff;border-radius:13px;padding:15px;border-top:4px solid var(--blue)}
+.outcome{
+  background:#f3f8ff;
+  border-radius:13px;
+  padding:15px;
+  border-top:4px solid var(--blue);
+}
 .outcome:nth-child(2){border-color:var(--cyan)}
 .outcome:nth-child(3){border-color:var(--orange)}
-.level{font-size:12px;font-weight:bold;color:#1677d2;text-transform:uppercase}
+.level{
+  font-size:12px;
+  font-weight:bold;
+  color:#1677d2;
+  text-transform:uppercase;
+}
 .outcome p{font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.material{border:1px solid #dce8f4;border-radius:14px;padding:16px;background:#fbfdff}
+.material{
+  border:1px solid #dce8f4;
+  border-radius:14px;
+  padding:16px;
+  background:#fbfdff;
+}
 .material .emoji{font-size:36px}
-.material strong{display:block;color:var(--navy);font-size:18px}
-.diagram{background:linear-gradient(135deg,#f2f8ff,#e9f6ff);border-radius:15px;padding:16px;margin:15px 0;text-align:center}
-.good{background:#eaf8f2;border-left:5px solid var(--green);padding:15px;border-radius:10px;margin:15px 0}
-.note{background:#fff7e9;border-left:5px solid var(--orange);padding:15px;border-radius:10px;margin:15px 0}
-.simulator{background:#102b50;color:white;border-radius:16px;padding:20px;margin-top:15px}
+.material strong{
+  display:block;
+  color:var(--navy);
+  font-size:18px;
+}
+.diagram{
+  background:linear-gradient(135deg,#f2f8ff,#e9f6ff);
+  border-radius:15px;
+  padding:16px;
+  margin:15px 0;
+  text-align:center;
+}
+.good{
+  background:#eaf8f2;
+  border-left:5px solid var(--green);
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.note{
+  background:#fff7e9;
+  border-left:5px solid var(--orange);
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.simulator{
+  background:#102b50;
+  color:white;
+  border-radius:16px;
+  padding:20px;
+  margin-top:15px;
+}
 .simulator h3{color:#75e8db;margin-top:0}
-.simulator select{width:100%;max-width:380px;padding:12px;border-radius:9px;border:0;font-size:16px;margin:8px 0}
-.sim-result{background:#ffffff12;border:1px solid #ffffff35;border-radius:12px;padding:15px;margin-top:12px}
-.simulator button,.quiz button{border:0;background:var(--cyan);color:#102b50;padding:11px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:10px}
-.activity-step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
-.number{min-width:30px;height:30px;border-radius:50%;background:#1677d2;color:white;display:grid;place-items:center;font-weight:bold}
-.quiz-question{padding:15px;border:1px solid #dce8f4;border-radius:12px;margin:13px 0;background:#fbfdff}
-.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+.simulator select{
+  width:100%;
+  max-width:400px;
+  padding:12px;
+  border-radius:9px;
+  border:0;
+  font-size:16px;
+  margin:8px 0;
+}
+.sim-result{
+  background:#ffffff12;
+  border:1px solid #ffffff35;
+  border-radius:12px;
+  padding:15px;
+  margin-top:12px;
+}
+.simulator button,.quiz button{
+  border:0;
+  background:var(--cyan);
+  color:#102b50;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px 7px 0 0;
+}
+.activity-step{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin:12px 0;
+}
+.number{
+  min-width:30px;
+  height:30px;
+  border-radius:50%;
+  background:#1677d2;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+}
+.quiz-question{
+  padding:15px;
+  border:1px solid #dce8f4;
+  border-radius:12px;
+  margin:13px 0;
+  background:#fbfdff;
+}
+.quiz-question label{
+  display:block;
+  margin:8px 0;
+  cursor:pointer;
+}
 .quiz input{margin-right:7px}
+.feedback{
+  font-size:14px;
+  font-weight:bold;
+  margin-top:8px;
+}
 #score{font-weight:bold;margin-top:14px}
 .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .summary div{background:#f1f7fd;border-radius:12px;padding:14px}
-footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-top:35px;font-size:13px}
-@media(max-width:650px){.outcomes,.grid,.summary{grid-template-columns:1fr}.hero{padding:35px 5%}.card{padding:18px}header{justify-content:center;text-align:center}}
+footer{
+  text-align:center;
+  background:#102b50;
+  color:#dceaff;
+  padding:22px;
+  margin-top:35px;
+  font-size:13px;
+}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
+  outline:3px solid #ed9b35;
+  outline-offset:3px;
+}
+@media(max-width:650px){
+  .outcomes,.grid,.summary{grid-template-columns:1fr}
+  .hero{padding:35px 5%}
+  .card{padding:18px}
+  header{justify-content:center;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -129,6 +304,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
   <div class="good">
     <b>Mbaj mend:</b> Materialet përçuese përdoren aty ku duhet të kalojë rryma. Materialet izoluese përdoren për të mbrojtur dhe ndarë pjesët përçuese.
   </div>
+  <p>Metalet janë zakonisht përçues të mirë sepse kanë elektrone që mund të lëvizin nëpër material. Materialet izoluese nuk lejojnë lëvizjen e ngarkesave elektrike në të njëjtën mënyrë.</p>
 </section>
 
 <section class="card">
@@ -136,10 +312,9 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
   <p>Një kabllo elektrike zakonisht ka një ose disa përçues metalikë brenda dhe një mbështjellës izolues jashtë.</p>
 
   <div class="diagram">
-    <svg viewBox="0 0 650 250" width="100%" role="img" aria-label="Prerje tërthore e një kablloje elektrike me përçues bakri dhe mbështjellës izolues">
+    <svg viewBox="0 0 650 250" width="100%" role="img" aria-label="Prerje tërthore e një kablloje me përçues bakri në brendësi dhe mbështjellës izolues jashtë">
       <circle cx="185" cy="120" r="91" fill="#263c57"/>
-      <circle cx="185" cy="120" r="70" fill="#e6edf4"/>
-      <circle cx="185" cy="120" r="51" fill="#c87839"/>
+      <circle cx="185" cy="120" r="70" fill="#c87839"/>
       <g fill="#f4c18d" stroke="#8b4c22" stroke-width="1.5">
         <circle cx="185" cy="120" r="9"/>
         <circle cx="185" cy="99" r="8"/>
@@ -150,23 +325,22 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
         <circle cx="167" cy="109" r="8"/>
       </g>
       <g stroke="#102b50" stroke-width="2" fill="none">
-        <path d="M265 55 L355 38 H420"/>
-        <path d="M255 120 H420"/>
-        <path d="M230 166 L355 202 H420"/>
+        <path d="M260 55 L355 38 H420"/>
+        <path d="M185 120 H420"/>
       </g>
       <g font-size="16" fill="#102b50">
-        <text x="430" y="43" font-weight="bold">Mbështjellësi izolues</text>
-        <text x="430" y="125" font-weight="bold">Shtresa mbrojtëse</text>
-        <text x="430" y="208" font-weight="bold">Telat e bakrit</text>
+        <text x="430" y="43" font-weight="bold">Izolimi i jashtëm</text>
+        <text x="430" y="125" font-weight="bold">Përçuesit e bakrit</text>
       </g>
       <text x="185" y="235" text-anchor="middle" font-size="12" fill="#61748b">Pamje e thjeshtuar e prerjes së kabllos</text>
     </svg>
+    <p><small>Ngjyra e errët paraqet mbështjellësin izolues, ndërsa pjesa ngjyrë bakri paraqet përçuesit metalikë.</small></p>
   </div>
 
   <h3>Çfarë bën secila pjesë?</h3>
   <ul>
     <li><b>Bakri:</b> përcjell rrymën elektrike.</li>
-    <li><b>Plastika ose goma:</b> izolon përçuesit dhe ndihmon në mbrojtjen nga kontakti i drejtpërdrejtë.</li>
+    <li><b>Plastika ose goma e përshtatshme:</b> izolon përçuesit dhe ndihmon në mbrojtjen nga kontakti i drejtpërdrejtë.</li>
   </ul>
   <p>Kjo është arsyeja pse kabllot nuk prodhohen vetëm prej metali. Mbështjellësi izolues është pjesë e rëndësishme e sigurisë.</p>
 </section>
@@ -210,21 +384,23 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
   <div class="note">
     <b>Shembull:</b> Një kabllo ka nevojë për një përçues metalik fleksibël dhe për një mbështjellës izolues të qëndrueshëm. Zgjedhja e materialeve varet nga lloji i pajisjes dhe mënyra e përdorimit.
   </div>
+  <p>Edhe materialet izoluese nuk janë të gjitha njësoj. Disa janë më të përshtatshme për nxehtësi, lagështi ose përkulje. Prandaj prodhuesit zgjedhin materiale të posaçme për secilën pajisje.</p>
 </section>
 
 <section class="card">
   <h2>🎮 5. Laboratori interaktiv: Zgjidh materialin!</h2>
-  <p>Zgjidh një pjesë të pajisjes dhe përcakto materialin më të përshtatshëm.</p>
+  <p>Zgjidh një pjesë të pajisjes dhe shiko cili material është më i përshtatshëm për funksionin e saj.</p>
+
   <div class="simulator">
     <h3>🔎 Çfarë pjese po ndërtojmë?</h3>
     <label for="partChoice">Zgjidh pjesën:</label><br>
     <select id="partChoice" onchange="showMaterial()">
       <option value="wire">Përçuesi brenda kabllos</option>
       <option value="cover">Mbështjellësi i kabllos</option>
-      <option value="contact">Kontakti i prizës</option>
+      <option value="contact">Kontakti elektrik</option>
       <option value="handle">Doreza mbrojtëse e veglës</option>
     </select>
-    <div class="sim-result">
+    <div class="sim-result" aria-live="polite">
       <div id="partName" style="font-size:20px;font-weight:bold">Përçuesi brenda kabllos</div>
       <p id="partAnswer">Bakri është një zgjedhje e përshtatshme sepse e përçon mirë rrymën elektrike.</p>
       <div id="partReason">Funksioni: të përcjellë rrymën elektrike.</div>
@@ -235,20 +411,29 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
 <section class="card">
   <h2>🧪 6. Veprimtari: Përçues apo izolues?</h2>
   <p><b>Qëllimi:</b> Të dallojmë materialet që lejojnë kalimin e rrymës nga ato që e pengojnë atë.</p>
+
   <h3>Materialet</h3>
   <ul>
-    <li>Qark demonstrues me bateri me tension të ulët dhe llambë të vogël.</li>
+    <li>Qark demonstrues me bateri me tension të ulët dhe llambë të vogël të përshtatshme për baterinë.</li>
     <li>Mostra të vogla prej bakri, alumini, plastike, gome dhe druri të thatë.</li>
-    <li>Përçues lidhës dhe një vend ku mund të vendoset mostra.</li>
+    <li>Përçues lidhës dhe një hapësirë ku vendoset mostra.</li>
   </ul>
+
   <h3>Hapat</h3>
   <div class="activity-step"><div class="number">1</div><div>Mësuesi përgatit një qark demonstrues me tension të ulët dhe një hapësirë për materialin që do të testohet.</div></div>
   <div class="activity-step"><div class="number">2</div><div>Vendoset një mostër metalike në hapësirën e qarkut dhe vëzhgohet llamba.</div></div>
-  <div class="activity-step"><div class="number">3</div><div>Testohen materialet e tjera një nga një.</div></div>
+  <div class="activity-step"><div class="number">3</div><div>Testohen materialet e tjera një nga një, duke përdorur të njëjtin qark.</div></div>
   <div class="activity-step"><div class="number">4</div><div>Rezultatet shënohen në tabelë dhe materialet ndahen në përçues dhe izolues.</div></div>
 
+  <h3>Çfarë presim të vërejmë?</h3>
+  <ul>
+    <li>Bakri dhe alumini lejojnë kalimin e rrymës në qark.</li>
+    <li>Plastika dhe goma e përshtatshme për izolim nuk lejojnë kalimin e dukshëm të rrymës në këtë provë.</li>
+    <li>Druri i thatë zakonisht sillet si izolues në këto kushte.</li>
+  </ul>
+
   <div class="note">
-    <b>Siguria:</b> Veprimtaria kryhet vetëm nën mbikëqyrjen e mësuesit, me qark me tension të ulët. Mos përdorni kurrë prizën e rrjetit elektrik. Mos testoni lëngje, materiale të lagura ose objekte të panjohura.
+    <b>Siguria:</b> Veprimtaria kryhet vetëm nën mbikëqyrjen e mësuesit, me bateri me tension të ulët. Mos përdorni kurrë prizën e rrjetit elektrik. Mos testoni lëngje, materiale të lagura ose objekte të panjohura. Mos lidhni drejtpërdrejt polet e baterisë me njëri-tjetrin.
   </div>
 </section>
 
@@ -257,7 +442,12 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
   <div class="question">
     Imagjino sikur mbështjellësi i një kablloje elektrike të ishte prej bakri në vend të plastikës. Çfarë problemi mund të krijohej?
   </div>
-  <p><b>Përgjigjja:</b> Bakri është përçues. Nëse do të përdorej si mbështjellës i jashtëm pa izolim, mund të krijonte rrezik kontakti me pjesët që përcjellin rrymën. Prandaj përdoret një material izolues i përshtatshëm.</p>
+  <p><b>Përgjigjja:</b> Bakri është përçues. Nëse përdorej si mbështjellës i jashtëm pa një shtresë izoluese, sipërfaqja e kabllos mund të bëhej përçuese dhe të krijonte rrezik goditjeje elektrike. Prandaj përdoret një material izolues i përshtatshëm.</p>
+
+  <div class="question" style="margin-top:15px">
+    Pse nuk do të ishte e përshtatshme të ndërtohej i gjithë kablloja prej plastike?
+  </div>
+  <p><b>Përgjigjja:</b> Plastika është izolues. Ajo nuk do të përcillte rrymën përgjatë kabllos siç duhet. Për këtë arsye nevojitet një përçues metalik brenda saj.</p>
 </section>
 
 <section class="card quiz">
@@ -269,6 +459,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
     <label><input type="radio" name="q1" value="a"> Goma</label>
     <label><input type="radio" name="q1" value="b"> Bakri</label>
     <label><input type="radio" name="q1" value="c"> Plastika</label>
+    <div class="feedback"></div>
   </div>
 
   <div class="quiz-question" data-answer="a">
@@ -276,6 +467,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
     <label><input type="radio" name="q2" value="a"> Për të izoluar dhe mbrojtur përçuesit.</label>
     <label><input type="radio" name="q2" value="b"> Për të rritur kalimin e rrymës në pjesën e jashtme.</label>
     <label><input type="radio" name="q2" value="c"> Për t'i bërë kabllot metalike.</label>
+    <div class="feedback"></div>
   </div>
 
   <div class="quiz-question" data-answer="c">
@@ -283,6 +475,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
     <label><input type="radio" name="q3" value="a"> Bakri</label>
     <label><input type="radio" name="q3" value="b"> Alumini</label>
     <label><input type="radio" name="q3" value="c"> Goma</label>
+    <div class="feedback"></div>
   </div>
 
   <div class="quiz-question" data-answer="b">
@@ -290,6 +483,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
     <label><input type="radio" name="q4" value="a"> Qelqi</label>
     <label><input type="radio" name="q4" value="b"> Metal përçues</label>
     <label><input type="radio" name="q4" value="c"> Plastika</label>
+    <div class="feedback"></div>
   </div>
 
   <div class="quiz-question" data-answer="a">
@@ -297,9 +491,11 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:22px;margin-to
     <label><input type="radio" name="q5" value="a"> Sepse pjesët kanë funksione të ndryshme.</label>
     <label><input type="radio" name="q5" value="b"> Sepse të gjitha materialet kanë të njëjtat veti.</label>
     <label><input type="radio" name="q5" value="c"> Sepse pajisjet nuk kanë nevojë për izolim.</label>
+    <div class="feedback"></div>
   </div>
 
-  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="button" onclick="resetQuiz()" style="background:#e4edf7">Provo përsëri</button>
   <div id="score" aria-live="polite"></div>
 </section>
 
@@ -336,7 +532,7 @@ const parts={
     reason:"Funksioni: të izolojë dhe të ndihmojë në parandalimin e kontaktit të drejtpërdrejtë."
   },
   contact:{
-    name:"Kontakti i prizës",
+    name:"Kontakti elektrik",
     answer:"Përdoret metal përçues, sepse duhet të mundësojë lidhjen elektrike.",
     reason:"Funksioni: të përcjellë rrymën në pikën e kontaktit."
   },
@@ -360,28 +556,61 @@ function checkQuiz(){
   let unanswered=0;
 
   questions.forEach((question,index)=>{
-    const selected=document.querySelector('input[name="q'+(index+1)+'"]:checked');
+    const selected=document.querySelector(
+      'input[name="q'+(index+1)+'"]:checked'
+    );
+    const feedback=question.querySelector(".feedback");
+
     if(!selected){
       unanswered++;
+      feedback.textContent="Nuk ke zgjedhur përgjigje.";
+      feedback.style.color="#c47b18";
       return;
     }
-    if(selected.value===question.dataset.answer) correct++;
+
+    if(selected.value===question.dataset.answer){
+      correct++;
+      feedback.textContent="✓ Saktë!";
+      feedback.style.color="#15966b";
+    }else{
+      feedback.textContent="✗ Jo e saktë. Provo ta gjesh përgjigjen e duhur.";
+      feedback.style.color="#c33d3d";
+    }
   });
 
   const score=document.getElementById("score");
+
   if(unanswered>0){
-    score.textContent="Ke ende "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha!";
-    score.style.color="#df5656";
+    score.textContent="Ke edhe "+unanswered+" pyetje pa përgjigje. Plotësoji të gjitha për të marrë rezultatin.";
+    score.style.color="#c47b18";
     return;
   }
 
   let message="";
-  if(correct===5) message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
-  else if(correct>=3) message="Punë e mirë! Rishiko pyetjet ku gabove.";
-  else message="Rilexo mësimin dhe provo përsëri.";
+  if(correct===5){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(correct>=3){
+    message="Punë e mirë! Rishiko pyetjet ku gabove.";
+  }else{
+    message="Rilexo mësimin dhe provo përsëri.";
+  }
 
   score.textContent="Rezultati: "+correct+" / 5. "+message;
-  score.style.color=correct>=3?"#15966b":"#df5656";
+  score.style.color=correct>=3?"#15966b":"#c33d3d";
+}
+
+function resetQuiz(){
+  document.querySelectorAll('.quiz input[type="radio"]').forEach(input=>{
+    input.checked=false;
+  });
+
+  document.querySelectorAll(".feedback").forEach(feedback=>{
+    feedback.textContent="";
+  });
+
+  const score=document.getElementById("score");
+  score.textContent="Testi u rivendos. Mund të fillosh përsëri.";
+  score.style.color="#1677d2";
 }
 </script>
 
