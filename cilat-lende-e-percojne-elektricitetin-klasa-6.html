@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cilat lëndë e përçojnë elektricitetin? | Fizikë Klasa 6 – EDU SCIENCE</title>
-<meta name="description" content="Mëso dallimin midis materialeve përçuese dhe izoluese të elektricitetit me shembuj dhe simulim interaktiv.">
+<meta name="description" content="Mëso dallimin midis materialeve përçuese dhe izoluese të elektricitetit me shembuj, veprimtari dhe simulim interaktiv.">
+
 <style>
 :root{
   --navy:#102b50;
@@ -16,57 +17,235 @@
   --shadow:0 10px 30px rgba(16,43,80,.10);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f4f8fd;line-height:1.65}
-header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#f4f8fd;
+  line-height:1.65
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap
+}
 .brand{font-size:22px;font-weight:800}
 .brand span{color:var(--cyan)}
 .header-sub{font-size:12px;color:#d5e7fa}
-.hero{background:linear-gradient(125deg,#102b50,#1267ad 75%,#1598c7);color:white;padding:52px 6%;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:260px;height:260px;right:-60px;top:-100px;border:2px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.03)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1267ad 75%,#1598c7);
+  color:white;
+  padding:52px 6%;
+  position:relative;
+  overflow:hidden
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  right:-60px;
+  top:-100px;
+  border:2px solid rgba(255,255,255,.15);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(255,255,255,.04),
+             0 0 0 70px rgba(255,255,255,.03)
+}
 .hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1}
-.eyebrow{display:inline-block;background:rgba(69,214,197,.16);color:#a9fff2;border-radius:30px;padding:6px 13px;font-size:13px;font-weight:bold}
+.eyebrow{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#a9fff2;
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:13px;
+  font-weight:bold
+}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:15px 0}
 .hero p{max-width:720px;color:#e3f1ff;font-size:17px}
 main{max-width:1050px;margin:30px auto;padding:0 18px}
-.section{background:white;padding:25px;border-radius:18px;box-shadow:var(--shadow);margin-bottom:22px}
+.section{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  margin-bottom:22px
+}
 h2{color:var(--navy);font-size:24px;margin:0 0 14px}
 h3{color:#155d9e;margin:18px 0 8px}
-.intro{background:#effbfa;border-left:5px solid var(--cyan);padding:16px 18px;border-radius:10px}
+.intro{
+  background:#effbfa;
+  border-left:5px solid var(--cyan);
+  padding:16px 18px;
+  border-radius:10px
+}
 .outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.outcome{background:#f2f7ff;border:1px solid #dceaff;padding:16px;border-radius:13px}
+.outcome{
+  background:#f2f7ff;
+  border:1px solid #dceaff;
+  padding:16px;
+  border-radius:13px
+}
 .outcome strong{display:block;color:#1267ad;margin-bottom:5px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{padding:18px;border-radius:14px;border:1px solid #e0eaf5;background:#f8fbff}
+.card{
+  padding:18px;
+  border-radius:14px;
+  border:1px solid #e0eaf5;
+  background:#f8fbff
+}
 .card .symbol{font-size:34px}
 .conductors{border-top:5px solid #21a477}
 .insulators{border-top:5px solid #e0a12c}
-.info,.note{padding:14px 17px;border-radius:9px;margin:15px 0}
+.info,.note{
+  padding:14px 17px;
+  border-radius:9px;
+  margin:15px 0
+}
 .info{background:#eef8ff;border-left:5px solid var(--blue)}
 .note{background:#fff8e8;border-left:5px solid #e9ad35}
-.diagram{background:linear-gradient(145deg,#f0f8ff,#e9f5ff);border-radius:15px;padding:12px;overflow:hidden}
+.diagram{
+  background:linear-gradient(145deg,#f0f8ff,#e9f5ff);
+  border-radius:15px;
+  padding:12px;
+  overflow:hidden
+}
 .diagram svg{width:100%;height:auto;display:block}
-.activity{background:#f0fbf8;border:1px solid #c9eee5;padding:18px;border-radius:14px}
+.activity{
+  background:#f0fbf8;
+  border:1px solid #c9eee5;
+  padding:18px;
+  border-radius:14px
+}
 .simulator{background:#f3f8ff;border-radius:14px;padding:17px}
-.sim-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
-.part{background:white;border:2px solid #c9d9eb;border-radius:12px;padding:14px;text-align:center;min-width:90px}
+.sim-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:18px 0
+}
+.part{
+  background:white;
+  border:2px solid #c9d9eb;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+  min-width:90px
+}
 .part .emoji{font-size:28px}
 .wire{height:5px;width:35px;background:#8299b2;border-radius:10px}
-#bulb{font-size:40px}
-#simResult{padding:14px;background:white;border-radius:10px;margin-top:12px;font-weight:bold}
-select{padding:11px;border:1px solid #bdcfe2;border-radius:9px;font-size:15px;background:white;max-width:100%}
-button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:14px;margin:5px 4px 5px 0}
+#bulb{
+  font-size:42px;
+  display:block;
+  filter:grayscale(1);
+  opacity:.45;
+  transition:.25s
+}
+#bulb.lit{
+  filter:none;
+  opacity:1;
+  text-shadow:0 0 15px #ffd84d,0 0 30px #ffb300
+}
+#simResult{
+  padding:14px;
+  background:white;
+  border-radius:10px;
+  margin-top:12px;
+  font-weight:bold
+}
+select{
+  padding:11px;
+  border:1px solid #bdcfe2;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+  max-width:100%
+}
+button{
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+  margin:5px 4px 5px 0
+}
 button:hover{filter:brightness(.93)}
 button.secondary{background:#e7f0fa;color:#174b7c}
-.quiz-question{padding:15px;border:1px solid #e1eaf4;border-radius:12px;margin:13px 0;background:#fbfdff}
+.quiz-question{
+  padding:15px;
+  border:1px solid #e1eaf4;
+  border-radius:12px;
+  margin:13px 0;
+  background:#fbfdff
+}
 .quiz-question label{display:block;margin:7px 0;cursor:pointer}
 #quizResult{font-weight:bold;margin-top:12px}
-.summary{background:linear-gradient(120deg,#eaf7ff,#effcf9);padding:20px;border-radius:14px}
-.back{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:12px 19px;border-radius:10px;font-weight:bold}
+.quiz-feedback{
+  margin-top:10px;
+  padding:10px;
+  border-radius:8px;
+  font-size:14px
+}
+.correct{background:#e8f8ef;color:#17643a}
+.incorrect{background:#fff2e8;color:#934b16}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  background:white
+}
+th,td{
+  border:1px solid #cbdbea;
+  padding:10px;
+  text-align:left;
+  vertical-align:top
+}
+th{background:#e8f2fc;color:#164d7c}
+td input{
+  width:100%;
+  min-width:70px;
+  border:1px solid #cbdbea;
+  border-radius:6px;
+  padding:8px
+}
+.summary{
+  background:linear-gradient(120deg,#eaf7ff,#effcf9);
+  padding:20px;
+  border-radius:14px
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:12px 19px;
+  border-radius:10px;
+  font-weight:bold
+}
 footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
-@media(max-width:700px){.outcomes,.cards{grid-template-columns:1fr}.section{padding:19px}.hero{padding:42px 6%}.wire{width:18px}}
+@media(max-width:700px){
+  .outcomes,.cards{grid-template-columns:1fr}
+  .section{padding:19px}
+  .hero{padding:42px 6%}
+  .wire{width:18px}
+  table{font-size:13px}
+  th,td{padding:7px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div>
     <div class="brand">⚛ EDU <span>SCIENCE</span></div>
@@ -79,11 +258,12 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
   <div class="hero-inner">
     <span class="eyebrow">TEMA 4 • ELEKTRICITETI</span>
     <h1>Cilat lëndë e përçojnë elektricitetin?</h1>
-    <p>Pse një tel metalik mund të përcjellë rrymën elektrike, ndërsa një copë plastike jo? Zbulo cilat materiale e lejojnë rrymën të kalojë dhe cilat na mbrojnë prej saj!</p>
+    <p>Pse një tel metalik mund të përcjellë rrymën elektrike, ndërsa një copë plastike jo? Zbulo cilat materiale e lejojnë rrymën të kalojë dhe cilat na ndihmojnë të mbrohemi prej saj!</p>
   </div>
 </section>
 
 <main>
+
 <section class="section">
   <h2>🔎 Situatë nga jeta e përditshme</h2>
   <div class="intro">
@@ -96,15 +276,25 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
 <section class="section">
   <h2>🎯 Rezultatet e të nxënit</h2>
   <div class="outcomes">
-    <div class="outcome"><strong>Niveli bazë</strong>Identifikon disa materiale që përçojnë elektricitetin dhe disa që nuk e përçojnë lehtë.</div>
-    <div class="outcome"><strong>Niveli mesatar</strong>Dallon materialet përçuese nga materialet izoluese, duke dhënë shembuj.</div>
-    <div class="outcome"><strong>Niveli i avancuar</strong>Shpjegon pse telat elektrikë kanë bërthamë metalike dhe mbështjellës izolues.</div>
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      Identifikon të paktën dy materiale përçuese dhe dy materiale izoluese.
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      Klasifikon materiale të ndryshme sipas aftësisë së tyre për të përcjellë rrymën elektrike.
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      Shpjegon rolin e përçuesit metalik dhe të mbështjellësit izolues në një kabllo elektrike.
+    </div>
   </div>
 </section>
 
 <section class="section">
   <h2>💡 Dy grupe materialesh</h2>
   <p>Materialet nuk e përcjellin elektricitetin njësoj. Disa lejojnë kalimin e rrymës elektrike më lehtë, ndërsa të tjera e pengojnë shumë kalimin e saj.</p>
+
   <div class="cards">
     <div class="card conductors">
       <div class="symbol">🔩</div>
@@ -118,6 +308,7 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
       </ul>
       <p><strong>Shembull:</strong> Telat e bakrit përdoren shpesh në instalimet elektrike.</p>
     </div>
+
     <div class="card insulators">
       <div class="symbol">🧤</div>
       <h3>Materialet izoluese</h3>
@@ -132,14 +323,16 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
       <p><strong>Shembull:</strong> Mbështjellësi plastik i kabllos ndihmon në izolimin e telit.</p>
     </div>
   </div>
+
   <div class="note">
-    <strong>Kujdes:</strong> Këto janë përshkrime të përgjithshme. Lagështia, papastërtitë dhe kushtet e materialit mund të ndryshojnë sjelljen e tij. Uji i zakonshëm mund të përcjellë elektricitet për shkak të substancave të tretura në të.
+    <strong>Kujdes!</strong> Këto janë përshkrime të përgjithshme. Lagështia, papastërtitë dhe kushtet e materialit mund të ndikojnë në përçueshmërinë e tij. Uji i zakonshëm mund të përcjellë elektricitet për shkak të substancave të tretura në të.
   </div>
 </section>
 
 <section class="section">
   <h2>🔬 Pse metalet e përçojnë rrymën?</h2>
-  <p>Në metalet gjenden elektrone që mund të lëvizin nëpër material. Kur lidhet një qark elektrik dhe krijohet kushti i duhur, këto elektrone mundësojnë kalimin e rrymës elektrike.</p>
+  <p>Në metalet gjenden elektrone që mund të lëvizin nëpër material. Kur lidhet një qark elektrik dhe krijohen kushtet e duhura, lëvizja e organizuar e këtyre elektroneve mundëson kalimin e rrymës elektrike.</p>
+
   <div class="diagram">
     <svg viewBox="0 0 700 220" role="img" aria-label="Ilustrim i thjeshtuar i elektroneve në një përçues metalik">
       <rect x="30" y="45" width="640" height="125" rx="20" fill="#dcecff" stroke="#4285bd" stroke-width="3"/>
@@ -160,8 +353,10 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
         <text x="540" y="145">+</text><text x="610" y="145">+</text>
       </g>
       <g fill="#f3a51c" stroke="#9a6500" stroke-width="1">
-        <circle cx="155" cy="112" r="8"/><circle cx="275" cy="112" r="8"/>
-        <circle cx="390" cy="112" r="8"/><circle cx="500" cy="112" r="8"/>
+        <circle cx="155" cy="112" r="8"/>
+        <circle cx="275" cy="112" r="8"/>
+        <circle cx="390" cy="112" r="8"/>
+        <circle cx="500" cy="112" r="8"/>
       </g>
       <g fill="#183b60" font-size="15">
         <text x="30" y="25">Model i thjeshtuar i një materiali metalik</text>
@@ -169,7 +364,7 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
       </g>
     </svg>
   </div>
-  <p><small>Ilustrimi është model i thjeshtuar për të kuptuar idenë, jo paraqitje e saktë e strukturës së metalit.</small></p>
+  <p><small>Ilustrimi është një model i thjeshtuar për të kuptuar idenë, jo paraqitje e saktë e strukturës së metalit.</small></p>
 </section>
 
 <section class="section">
@@ -193,8 +388,10 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
 <section class="section">
   <h2>🎮 Laboratori virtual: A e përçon materiali elektricitetin?</h2>
   <p>Zgjidh një material dhe provoje në qarkun e thjeshtuar. Nëse materiali është përçues, llamba ndizet në simulim.</p>
+
   <div class="simulator">
     <label for="material"><strong>Zgjidh materialin:</strong></label><br><br>
+
     <select id="material">
       <option value="copper">Bakër</option>
       <option value="aluminum">Alumin</option>
@@ -205,86 +402,153 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
       <option value="glass">Qelq</option>
       <option value="drywood">Dru i thatë</option>
     </select>
+
     <div class="sim-row">
-      <div class="part"><div class="emoji">🔋</div>Bateria</div>
+      <div class="part">
+        <div class="emoji">🔋</div>
+        Bateria
+      </div>
       <div class="wire"></div>
-      <div class="part"><div class="emoji">🧩</div><strong id="materialName">Bakër</strong></div>
+      <div class="part">
+        <div class="emoji">🧩</div>
+        <strong id="materialName">Bakër</strong>
+      </div>
       <div class="wire"></div>
-      <div class="part"><div id="bulb">💡</div>Llamba</div>
+      <div class="part">
+        <span id="bulb">💡</span>
+        Llamba
+      </div>
     </div>
-    <button onclick="testMaterial()">Provo materialin</button>
-    <div id="simResult" aria-live="polite">Zgjidh një material dhe shtyp “Provo materialin”.</div>
-    <div class="note">Ky është model mësimor i thjeshtuar. Nuk paraqet një qark real dhe nuk duhet përdorur për të testuar materiale në priza apo instalime elektrike.</div>
+
+    <button type="button" onclick="testMaterial()">Provo materialin</button>
+
+    <div id="simResult" aria-live="polite">
+      Zgjidh një material dhe shtyp “Provo materialin”.
+    </div>
+
+    <div class="note">
+      Ky është model mësimor i thjeshtuar dhe jo qark real. Mos provo kurrë materiale në priza apo instalime elektrike.
+    </div>
   </div>
 </section>
 
 <section class="section">
   <h2>🧪 Veprimtari praktike: Klasifikojmë materialet</h2>
+
   <div class="activity">
+    <h3>Qëllimi</h3>
+    <p>Të vëzhgojmë se cilat materiale lejojnë kalimin e rrymës elektrike në një qark me tension të ulët.</p>
+
     <h3>Materialet</h3>
     <ul>
-      <li>Një bateri e vogël me tension të ulët</li>
-      <li>Një llambë e përshtatshme për baterinë ose një LED me qark të përgatitur nga mësuesi</li>
-      <li>Tela lidhës të izoluar</li>
-      <li>Objekte prej metali, plastike, gome dhe druri të thatë</li>
+      <li>Një bateri e vogël me tension të ulët.</li>
+      <li>Një llambë e përshtatshme për baterinë ose LED me rezistencë të përshtatshme.</li>
+      <li>Tela lidhës të izoluar.</li>
+      <li>Objekte prej metali, plastike, gome dhe druri të thatë.</li>
     </ul>
+
     <h3>Si zhvillohet veprimtaria?</h3>
     <ol>
-      <li>Mësuesi përgatit një qark të thjeshtë me bateri dhe llambë, duke lënë një hapësirë të vogël ku mund të vendoset materiali.</li>
-      <li>Vendoset një objekt metalik në hapësirën e qarkut.</li>
+      <li>Qarku përgatitet paraprakisht nga mësuesi, duke lënë një hapësirë të vogël ku vendoset materiali që do të testohet.</li>
+      <li>Para provës, parashikohet nëse materiali do ta ndezë llambën.</li>
+      <li>Vendoset objekti në hapësirën e qarkut.</li>
       <li>Vëzhgohet nëse llamba ndizet.</li>
       <li>Provohen materiale të tjera, një nga një.</li>
-      <li>Rezultatet shënohen në një tabelë.</li>
+      <li>Krahasohen parashikimet me rezultatet e vëzhguara.</li>
     </ol>
-    <div class="note"><strong>Siguria:</strong> Përdoret vetëm bateri me tension të ulët. Kurrë mos përdor prizë, kabllo të lidhura me rrjetin elektrik ose burime të tjera të tensionit të lartë. Eksperimenti kryhet nën mbikëqyrjen e mësuesit.</div>
+
+    <div class="note">
+      <strong>Siguria:</strong> Përdoret vetëm bateri me tension të ulët. Kurrë mos përdor prizë, kabllo të lidhura me rrjetin elektrik ose burime të tensionit të lartë. LED-i duhet të ketë rezistencë të përshtatshme ose të përdoret në një qark të përgatitur nga mësuesi. Veprimtaria kryhet nën mbikëqyrjen e mësuesit.
+    </div>
+
     <h3>Tabela e vëzhgimeve</h3>
-    <p>Plotëso tabelën duke shënuar parashikimin tënd dhe rezultatin e vëzhgimit.</p>
-    <ul>
-      <li>Monedhë metalike: përçues apo izolues?</li>
-      <li>Copë plastike: përçues apo izolues?</li>
-      <li>Copë gome: përçues apo izolues?</li>
-      <li>Grafit lapsi: përçues apo izolues?</li>
-    </ul>
+    <p>Plotëso tabelën me parashikimin dhe rezultatin e provës.</p>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Materiali</th>
+            <th>Parashikimi</th>
+            <th>Rezultati i provës</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Monedhë metalike</td>
+            <td><input type="text" aria-label="Parashikimi për monedhën"></td>
+            <td><input type="text" aria-label="Rezultati për monedhën"></td>
+          </tr>
+          <tr>
+            <td>Copë plastike</td>
+            <td><input type="text" aria-label="Parashikimi për plastikën"></td>
+            <td><input type="text" aria-label="Rezultati për plastikën"></td>
+          </tr>
+          <tr>
+            <td>Copë gome</td>
+            <td><input type="text" aria-label="Parashikimi për gomën"></td>
+            <td><input type="text" aria-label="Rezultati për gomën"></td>
+          </tr>
+          <tr>
+            <td>Grafit lapsi</td>
+            <td><input type="text" aria-label="Parashikimi për grafitin"></td>
+            <td><input type="text" aria-label="Rezultati për grafitin"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <h2>🧠 Mendo dhe shpjego</h2>
   <p>Pse dorezat e disa veglave elektrike janë të veshura me materiale izoluese, ndërsa pjesët e tjera mund të jenë metalike?</p>
-  <button class="secondary" onclick="document.getElementById('thinkingAnswer').style.display='block'">Shfaq shpjegimin</button>
-  <div id="thinkingAnswer" class="info" style="display:none">
-    Pjesa metalike mund të përdoret për punën që duhet kryer, ndërsa materiali izolues në dorezë ndihmon në zvogëlimin e rrezikut të kalimit të rrymës te personi. Veglat duhet të jenë të përshtatshme dhe të certifikuara për punën elektrike; izolimi nuk e bën të sigurt prekjen e çdo pajisjeje.
+
+  <button class="secondary" type="button" onclick="toggleThinking()">Shfaq shpjegimin</button>
+
+  <div id="thinkingAnswer" class="info" hidden>
+    Pjesa metalike mund të përdoret për punën që duhet kryer, ndërsa materiali izolues në dorezë ndihmon në zvogëlimin e rrezikut të kalimit të rrymës te personi. Veglat duhet të jenë të përshtatshme dhe të certifikuara për punën elektrike. Izolimi i dorezës nuk e bën të sigurt prekjen e çdo pajisjeje elektrike.
   </div>
 </section>
 
 <section class="section">
   <h2>📝 Testo njohuritë</h2>
-  <div class="quiz-question">
+
+  <div class="quiz-question" data-question="q1">
     <strong>1. Cili nga materialet e mëposhtme është përçues i mirë?</strong>
     <label><input type="radio" name="q1" value="a"> Plastikë</label>
     <label><input type="radio" name="q1" value="b"> Bakër</label>
     <label><input type="radio" name="q1" value="c"> Gomë</label>
+    <div class="quiz-feedback" hidden></div>
   </div>
-  <div class="quiz-question">
+
+  <div class="quiz-question" data-question="q2">
     <strong>2. Cili material përdoret shpesh si izolues në kabllot elektrike?</strong>
     <label><input type="radio" name="q2" value="a"> Bakër</label>
     <label><input type="radio" name="q2" value="b"> Alumin</label>
     <label><input type="radio" name="q2" value="c"> Plastikë</label>
+    <div class="quiz-feedback" hidden></div>
   </div>
-  <div class="quiz-question">
+
+  <div class="quiz-question" data-question="q3">
     <strong>3. Cili material mund të përçojë elektricitetin edhe pse nuk është metal?</strong>
     <label><input type="radio" name="q3" value="a"> Grafiti</label>
     <label><input type="radio" name="q3" value="b"> Goma</label>
     <label><input type="radio" name="q3" value="c"> Qelqi i thatë</label>
+    <div class="quiz-feedback" hidden></div>
   </div>
-  <div class="quiz-question">
+
+  <div class="quiz-question" data-question="q4">
     <strong>4. Pse përdoret një mbështjellës izolues rreth telit metalik?</strong>
     <label><input type="radio" name="q4" value="a"> Që teli të bëhet më i rëndë</label>
     <label><input type="radio" name="q4" value="b"> Për të ndihmuar në parandalimin e kontaktit me përçuesin</label>
     <label><input type="radio" name="q4" value="c"> Që rryma të kalojë më shpejt në ajër</label>
+    <div class="quiz-feedback" hidden></div>
   </div>
-  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
-  <button class="secondary" onclick="resetQuiz()">Provo përsëri</button>
+
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button class="secondary" type="button" onclick="resetQuiz()">Provo përsëri</button>
+
   <div id="quizResult" aria-live="polite"></div>
 </section>
 
@@ -307,6 +571,7 @@ footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
   <p>Tani mund të dallosh materialet që përçojnë elektricitetin nga ato që e izolojnë atë. Kujto: elektriciteti kërkon gjithmonë kujdes!</p>
   <a class="back" href="klasa-6.html">← Kthehu te temat e Fizikës – Klasa 6</a>
 </section>
+
 </main>
 
 <footer>EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë</footer>
@@ -326,31 +591,69 @@ const materialData={
 function testMaterial(){
   const key=document.getElementById("material").value;
   const item=materialData[key];
-  document.getElementById("materialName").textContent=item.name;
   const bulb=document.getElementById("bulb");
   const result=document.getElementById("simResult");
 
+  document.getElementById("materialName").textContent=item.name;
+
   if(item.conducts){
-    bulb.textContent="💡";
+    bulb.classList.add("lit");
     result.textContent="⚡ Llamba ndizet në simulim! "+item.name+" paraqitet si material përçues.";
   }else{
-    bulb.textContent="🌑";
+    bulb.classList.remove("lit");
     result.textContent="Llamba nuk ndizet në simulim. "+item.name+" paraqitet si material izolues në kushte të zakonshme.";
   }
 }
-const materialSelect=document.getElementById("material");
-materialSelect.addEventListener("change",()=>{
+
+document.getElementById("material").addEventListener("change",function(){
   document.getElementById("materialName").textContent=
-    materialData[materialSelect.value].name;
+    materialData[this.value].name;
+
+  document.getElementById("bulb").classList.remove("lit");
+  document.getElementById("simResult").textContent=
+    "Shtyp “Provo materialin” për të parë rezultatin.";
 });
 
+function toggleThinking(){
+  const answer=document.getElementById("thinkingAnswer");
+  answer.hidden=!answer.hidden;
+}
+
 function checkQuiz(){
-  const answers={q1:"b",q2:"c",q3:"a",q4:"b"};
+  const answers={
+    q1:"b",
+    q2:"c",
+    q3:"a",
+    q4:"b"
+  };
+
+  const explanations={
+    q1:"Bakri është metal dhe përçon mirë rrymën elektrike.",
+    q2:"Plastika është material izolues dhe përdoret si mbështjellës i kabllove.",
+    q3:"Grafiti përçon elektricitetin, megjithëse nuk është metal.",
+    q4:"Mbështjellësi izolues ndihmon në parandalimin e kontaktit të drejtpërdrejtë me përçuesin."
+  };
+
   let score=0;
+
   for(const q in answers){
+    const question=document.querySelector('[data-question="'+q+'"]');
     const selected=document.querySelector('input[name="'+q+'"]:checked');
-    if(selected&&selected.value===answers[q])score++;
+    const feedback=question.querySelector(".quiz-feedback");
+
+    feedback.hidden=false;
+
+    if(selected && selected.value===answers[q]){
+      score++;
+      feedback.className="quiz-feedback correct";
+      feedback.textContent="✓ Saktë! "+explanations[q];
+    }else{
+      feedback.className="quiz-feedback incorrect";
+      feedback.textContent="✗ Përgjigjja e saktë është: "+
+        answers[q].toUpperCase()+". "+explanations[q];
+    }
   }
+
   const messages=[
     "Lexo përsëri mësimin dhe provo edhe një herë.",
     "Mirë! Vazhdo të ushtrohesh.",
@@ -358,13 +661,24 @@ function checkQuiz(){
     "Shumë mirë! Ke kuptuar pothuajse gjithçka.",
     "Shkëlqyeshëm! I ke kuptuar të gjitha!"
   ];
+
   document.getElementById("quizResult").textContent=
-    "Rezultati: "+score+"/4. "+messages[score];
+    "Rezultati yt: "+score+"/4. "+messages[score];
 }
+
 function resetQuiz(){
-  document.querySelectorAll('input[type="radio"]').forEach(el=>el.checked=false);
+  document.querySelectorAll('.quiz-question input[type="radio"]').forEach(el=>{
+    el.checked=false;
+  });
+
+  document.querySelectorAll(".quiz-feedback").forEach(el=>{
+    el.hidden=true;
+    el.textContent="";
+  });
+
   document.getElementById("quizResult").textContent="";
 }
 </script>
+
 </body>
 </html>
