@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lëvizja e planetëve | Fizikë Klasa 7 – EDU SCIENCE</title>
+<meta name="description" content="Mëso si lëvizin planetët rreth Diellit, çfarë janë orbitat dhe si ndryshon kohëzgjatja e vitit në planetë të ndryshëm.">
+
+<style>
+:root{
+ --navy:#102747;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --text:#26384d;
+ --border:#dce8f4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;color:var(--text);line-height:1.7;
+}
+header{
+ background:#0b1d3a;color:white;padding:15px 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:15px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c7d9ee;border-left:2px solid var(--cyan);padding-left:10px;margin-top:3px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(130deg,#07142d,#123568,#1767aa);
+ color:white;padding:55px 7%;
+ display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;
+}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:10px 0 15px}
+.hero p{color:#dceaff;font-size:17px;max-width:600px}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold;letter-spacing:1.5px}
+.space-art{
+ height:280px;border-radius:18px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at center,#172d55,#050d20 75%);
+ border:1px solid #48658e;
+}
+.space-art:before{
+ content:"";position:absolute;width:105px;height:105px;
+ border-radius:50%;background:radial-gradient(circle,#fff3a3,#ffb52b 70%,#e87817);
+ left:calc(50% - 52px);top:calc(50% - 52px);
+ box-shadow:0 0 40px #ffbd43;
+}
+.orbit{
+ position:absolute;left:50%;top:50%;border:1px solid #6384ad;
+ border-radius:50%;transform:translate(-50%,-50%);
+}
+.orbit.one{width:170px;height:105px}
+.orbit.two{width:245px;height:165px}
+.orbit.three{width:320px;height:225px}
+.planet{
+ position:absolute;width:13px;height:13px;border-radius:50%;
+ background:#65c7f4;box-shadow:0 0 10px #65c7f4;
+}
+.planet.p1{left:calc(50% + 75px);top:calc(50% - 8px)}
+.planet.p2{left:calc(50% - 115px);top:calc(50% - 72px);background:#e3ad71}
+.planet.p3{left:calc(50% + 140px);top:calc(50% + 60px);background:#7bc5a4}
+.container{max-width:1150px;margin:auto;padding:30px 5%}
+.card{
+ background:white;border:1px solid var(--border);border-radius:17px;
+ padding:24px;margin-bottom:22px;box-shadow:0 8px 25px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);font-size:25px;margin:0 0 15px}
+h3{color:#145b9e;margin:18px 0 8px}
+.intro{background:#eaf8fb;border-left:5px solid var(--cyan);padding:17px 20px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.info{background:#f3f8fd;border:1px solid var(--border);border-radius:12px;padding:17px}
+.info strong{color:#145b9e}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{background:#f2f7fd;border:1px solid var(--border);padding:16px;border-radius:12px}
+.level strong{color:#1269b2}
+.highlight{background:#fff8e6;border-left:4px solid #e9ad32;padding:15px 18px;border-radius:9px;margin:15px 0}
+.diagram{background:#07142d;color:white;padding:20px;border-radius:15px;text-align:center;overflow:hidden}
+.diagram svg{width:100%;max-width:700px;height:auto}
+.diagram p{color:#d6e8ff;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
+th,td{padding:11px 9px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#eaf3fc;color:#123b65}
+tr:nth-child(even){background:#f8fbff}
+.model{
+ background:linear-gradient(135deg,#07142d,#123568);
+ color:white;border-radius:16px;padding:22px;text-align:center;
+}
+.model h2{color:white}
+.model p{color:#d6e8ff}
+.model svg{width:100%;max-width:650px;height:auto}
+.model-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{
+ border:0;border-radius:9px;padding:12px 18px;
+ background:var(--cyan);color:#082a42;font-weight:bold;
+ cursor:pointer;font-size:14px;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:white;color:var(--navy)}
+.model-status{color:#a8f4e7;font-weight:bold;margin-top:12px}
+.question{padding:15px 0;border-bottom:1px solid var(--border)}
+.question:last-child{border-bottom:0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.result{display:none;background:#e9f8f4;padding:14px;border-radius:10px;margin-top:15px;font-weight:bold}
+footer{background:#0b1d3a;color:#d5e4f4;text-align:center;padding:25px 15px;font-size:13px}
+footer strong{color:var(--cyan)}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;text-align:center;padding:40px 6%}
+ .hero p{margin-left:auto;margin-right:auto}
+ .grid,.outcomes{grid-template-columns:1fr}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .tagline{border:0;padding:0}
+ .card{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">⚛ Fizikë</a>
+  <a href="klasa-7.html">← Klasa 7</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <div class="eyebrow">FIZIKË • KLASA 7 • TEMA 17</div>
+  <h1>Lëvizja e planetëve</h1>
+  <p>Planetët nuk qëndrojnë të palëvizshëm në hapësirë. Ata udhëtojnë rreth Diellit në orbita të caktuara. Zbulo si funksionon kjo lëvizje!</p>
+ </div>
+ <div class="space-art" role="img" aria-label="Ilustrim i Diellit dhe planetëve në orbita">
+  <div class="orbit one"></div>
+  <div class="orbit two"></div>
+  <div class="orbit three"></div>
+  <div class="planet p1"></div>
+  <div class="planet p2"></div>
+  <div class="planet p3"></div>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="level">
+   <strong>Niveli bazë</strong>
+   <p>Të emërtosh tetë planetët e Sistemit Diellor dhe të dallosh Diellin si yll.</p>
+  </div>
+  <div class="level">
+   <strong>Niveli mesatar</strong>
+   <p>Të shpjegosh lëvizjen e planetëve rreth Diellit dhe kuptimin e orbitës.</p>
+  </div>
+  <div class="level">
+   <strong>Niveli i avancuar</strong>
+   <p>Të krahasosh kohëzgjatjen e orbitimit të planetëve dhe të shpjegosh pse ajo ndryshon.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🌍 Situata e të nxënit</h2>
+ <div class="intro">
+  Imagjino sikur je në një anije kozmike dhe vëzhgon planetët nga larg. Vëren se ata nuk qëndrojnë në të njëjtin vend, por lëvizin rreth Diellit. Pse nuk largohen në hapësirë dhe çfarë i mban në këto trajektore?
+ </div>
+</section>
+
+<section class="card">
+ <h2>1. Sistemi Diellor</h2>
+ <p><strong>Sistemi Diellor</strong> përbëhet nga Dielli dhe të gjithë trupat qiellorë që lidhen me të nga forca gravitacionale, përfshirë planetët, planetët xhuxhë, satelitët natyrorë, asteroidët dhe kometat.</p>
+ <p>Dielli ndodhet në qendër të Sistemit Diellor dhe është një yll. Rreth tij lëvizin tetë planetë.</p>
+ <div class="grid">
+  <div class="info">
+   <strong>Dielli</strong>
+   <p>Yll që prodhon dritë dhe nxehtësi. Ai përmban pjesën dërrmuese të masës së Sistemit Diellor.</p>
+  </div>
+  <div class="info">
+   <strong>Planetët</strong>
+   <p>Trupa qiellorë që rrotullohen rreth Diellit në orbita të caktuara.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Tetë planetët e Sistemit Diellor</h2>
+ <p>Duke u nisur nga Dielli, planetët renditen në këtë mënyrë:</p>
+
+ <div class="diagram">
+  <svg viewBox="0 0 700 180" role="img" aria-label="Renditja e tetë planetëve sipas largësisë nga Dielli">
+   <circle cx="42" cy="83" r="28" fill="#ffc13c"/>
+   <circle cx="105" cy="83" r="7" fill="#a9a9a9"/>
+   <circle cx="170" cy="83" r="11" fill="#d7a36c"/>
+   <circle cx="240" cy="83" r="12" fill="#398dd0"/>
+   <circle cx="310" cy="83" r="9" fill="#b65d43"/>
+   <circle cx="405" cy="83" r="25" fill="#d5ad78"/>
+   <circle cx="505" cy="83" r="22" fill="#e4ce8a"/>
+   <circle cx="595" cy="83" r="17" fill="#78c9d5"/>
+   <circle cx="665" cy="83" r="16" fill="#4774ba"/>
+   <g fill="#fff" font-size="12" text-anchor="middle">
+    <text x="42" y="135">Dielli</text>
+    <text x="105" y="112">M</text>
+    <text x="170" y="112">V</text>
+    <text x="240" y="112">T</text>
+    <text x="310" y="112">M</text>
+    <text x="405" y="128">J</text>
+    <text x="505" y="128">S</text>
+    <text x="595" y="112">U</text>
+    <text x="665" y="112">N</text>
+   </g>
+  </svg>
+  <p>Skemë e thjeshtuar. Madhësitë dhe largësitë nuk janë në shkallë reale.</p>
+ </div>
+
+ <table>
+  <thead>
+   <tr><th>Renditja</th><th>Planeti</th><th>Tipi</th></tr>
+  </thead>
+  <tbody>
+   <tr><td>1</td><td>Mërkuri</td><td>Shkëmbor</td></tr>
+   <tr><td>2</td><td>Venusi</td><td>Shkëmbor</td></tr>
+   <tr><td>3</td><td>Toka</td><td>Shkëmbor</td></tr>
+   <tr><td>4</td><td>Marsi</td><td>Shkëmbor</td></tr>
+   <tr><td>5</td><td>Jupiteri</td><td>Gjigant gazor</td></tr>
+   <tr><td>6</td><td>Saturni</td><td>Gjigant gazor</td></tr>
+   <tr><td>7</td><td>Urani</td><td>Gjigant akullor</td></tr>
+   <tr><td>8</td><td>Neptuni</td><td>Gjigant akullor</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section class="card">
+ <h2>3. Çfarë është orbita?</h2>
+ <p><strong>Orbita</strong> është trajektorja që ndjek një trup qiellor gjatë lëvizjes rreth një trupi tjetër nën veprimin e gravitetit.</p>
+ <p>Planetët lëvizin rreth Diellit në orbita eliptike, të cilat në shumë raste janë afër formës së një rrethi.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 650 280" role="img" aria-label="Orbitë eliptike e një planeti rreth Diellit">
+   <ellipse cx="325" cy="140" rx="250" ry="85" fill="none" stroke="#65d8d0" stroke-width="3" stroke-dasharray="8 6"/>
+   <circle cx="225" cy="140" r="29" fill="#ffc13c"/>
+   <circle cx="575" cy="140" r="13" fill="#4a9de1"/>
+   <path d="M475 70 Q530 50 565 95" fill="none" stroke="#fff" stroke-width="3"/>
+   <path d="M551 91 L568 99 L565 80" fill="none" stroke="#fff" stroke-width="3"/>
+   <text x="225" y="190" fill="#ffe7a0" font-size="16" text-anchor="middle">Dielli</text>
+   <text x="575" y="180" fill="#bce5ff" font-size="15" text-anchor="middle">Planeti</text>
+  </svg>
+  <p>Orbita është eliptike. Dielli ndodhet në njërën nga vatrat e elipsit.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Pse planetët lëvizin rreth Diellit?</h2>
+ <p>Planetët tërhiqen nga Dielli për shkak të <strong>forcës së gravitetit</strong>. Në të njëjtën kohë, ata kanë shpejtësi anësore. Bashkëveprimi i këtyre dy faktorëve bën që planetët të ndjekin orbita rreth Diellit.</p>
+ <div class="highlight">
+  <strong>Mbaj mend:</strong> Graviteti i Diellit i tërheq planetët, ndërsa lëvizja e tyre bën që ata të mos bien drejtpërdrejt në Diell, por të vazhdojnë të lëvizin në orbita.
+ </div>
+ <p>Sa më afër Diellit të jetë një planet, aq më e shkurtër është zakonisht koha që i duhet për të përfunduar një orbitë.</p>
+</section>
+
+<section class="card">
+ <h2>5. Sa zgjat një vit në planetë të ndryshëm?</h2>
+ <p>Një vit planetar është koha që i duhet një planeti për të përfunduar një rrotullim të plotë rreth Diellit.</p>
+ <table>
+  <thead><tr><th>Planeti</th><th>Kohëzgjatja afërsisht</th></tr></thead>
+  <tbody>
+   <tr><td>Mërkuri</td><td>88 ditë tokësore</td></tr>
+   <tr><td>Venusi</td><td>225 ditë tokësore</td></tr>
+   <tr><td>Toka</td><td>365,25 ditë</td></tr>
+   <tr><td>Marsi</td><td>687 ditë tokësore</td></tr>
+   <tr><td>Jupiteri</td><td>11,86 vite tokësore</td></tr>
+   <tr><td>Saturni</td><td>29,4 vite tokësore</td></tr>
+   <tr><td>Urani</td><td>84 vite tokësore</td></tr>
+   <tr><td>Neptuni</td><td>164,8 vite tokësore</td></tr>
+  </tbody>
+ </table>
+ <div class="fact" style="background:#eef6ff;border-left:4px solid #1677d2;padding:14px;border-radius:8px;margin-top:15px">
+  <strong>Vërejtje:</strong> Sa më larg Diellit të jetë planeti, aq më e madhe është zakonisht orbita e tij dhe aq më shumë kohë i duhet për ta përshkuar atë.
+ </div>
+</section>
+
+<section class="model">
+ <h2>🔬 Model interaktiv: Planetët rreth Diellit</h2>
+ <p>Shtyp butonin për të vëzhguar një model të thjeshtuar të lëvizjes së planetëve.</p>
+ <svg viewBox="0 0 650 390" role="img" aria-label="Model skematik i planetëve që rrotullohen rreth Diellit">
+  <defs>
+   <radialGradient id="sunGradient">
+    <stop offset="0%" stop-color="#fff9b8"/>
+    <stop offset="70%" stop-color="#ffbd38"/>
+    <stop offset="100%" stop-color="#ed7d19"/>
+   </radialGradient>
+  </defs>
+  <g fill="none" stroke="#6685ac" stroke-width="1.2">
+   <ellipse cx="325" cy="195" rx="65" ry="42"/>
+   <ellipse cx="325" cy="195" rx="100" ry="65"/>
+   <ellipse cx="325" cy="195" rx="140" ry="92"/>
+   <ellipse cx="325" cy="195" rx="180" ry="120"/>
+   <ellipse cx="325" cy="195" rx="225" ry="150"/>
+  </g>
+  <circle cx="325" cy="195" r="27" fill="url(#sunGradient)"/>
+  <g id="movingPlanets">
+   <circle id="planet1" cx="390" cy="195" r="5" fill="#b5b5b5"/>
+   <circle id="planet2" cx="425" cy="195" r="7" fill="#dba66d"/>
+   <circle id="planet3" cx="465" cy="195" r="8" fill="#398dd0"/>
+   <circle id="planet4" cx="505" cy="195" r="6" fill="#c66a4d"/>
+   <circle id="planet5" cx="550" cy="195" r="12" fill="#d7ae7b"/>
+  </g>
+  <text x="325" y="245" fill="#ffe7a0" text-anchor="middle" font-size="13">DIELLI</text>
+ </svg>
+ <div class="model-controls">
+  <button onclick="toggleMotion()" id="motionButton">▶ Fillo lëvizjen</button>
+  <button class="secondary" onclick="resetMotion()">Rivendos</button>
+ </div>
+ <div class="model-status" id="modelStatus">Modeli është i ndalur.</div>
+ <p style="font-size:12px">Model demonstrues: shpejtësitë, madhësitë dhe orbitat nuk paraqiten në shkallë reale.</p>
+</section>
+
+<section class="card">
+ <h2>6. Rrotullimi dhe orbitimi nuk janë e njëjta gjë</h2>
+ <div class="grid">
+  <div class="info">
+   <h3>Rrotullimi rreth boshtit</h3>
+   <p>Planeti rrotullohet rreth vetes. Kjo lëvizje lidhet me ndërrimin e ditës dhe natës.</p>
+  </div>
+  <div class="info">
+   <h3>Orbitimi rreth Diellit</h3>
+   <p>Planeti lëviz rreth Diellit. Një orbitim i plotë përcakton gjatësinë e vitit të tij.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🧪 Veprimtari praktike: Ndërto modelin e Sistemit Diellor</h2>
+ <p><strong>Materialet:</strong> fletë e madhe, lapsa me ngjyra dhe tetë rrathë të vegjël prej letre.</p>
+ <ol>
+  <li>Vizato Diellin në qendër të fletës.</li>
+  <li>Vizato tetë orbita rreth tij.</li>
+  <li>Vendos planetët sipas rendit të tyre.</li>
+  <li>Shëno emrin e secilit planet.</li>
+  <li>Me shigjeta trego drejtimin e lëvizjes së tyre rreth Diellit.</li>
+ </ol>
+ <div class="highlight">
+  <strong>Pyetje për diskutim:</strong> Pse Neptunit i duhet shumë më tepër kohë se Tokës për të përfunduar një orbitë rreth Diellit?
+ </div>
+</section>
+
+<section class="card">
+ <h2>🧠 Kontrollo njohuritë</h2>
+ <form id="quiz">
+  <div class="question">
+   <strong>1. Sa planetë ka Sistemi Diellor?</strong>
+   <label><input type="radio" name="q1" value="a"> 7</label>
+   <label><input type="radio" name="q1" value="b"> 8</label>
+   <label><input type="radio" name="q1" value="c"> 9</label>
+  </div>
+  <div class="question">
+   <strong>2. Çfarë është orbita?</strong>
+   <label><input type="radio" name="q2" value="a"> Trajektorja e lëvizjes së një trupi qiellor rreth një trupi tjetër</label>
+   <label><input type="radio" name="q2" value="b"> Sipërfaqja e një planeti</label>
+   <label><input type="radio" name="q2" value="c"> Drita e Diellit</label>
+  </div>
+  <div class="question">
+   <strong>3. Cila forcë ndihmon në mbajtjen e planetëve në orbita rreth Diellit?</strong>
+   <label><input type="radio" name="q3" value="a"> Forca magnetike</label>
+   <label><input type="radio" name="q3" value="b"> Forca e fërkimit</label>
+   <label><input type="radio" name="q3" value="c"> Forca gravitacionale</label>
+  </div>
+  <div class="question">
+   <strong>4. Cili planet është më afër Diellit?</strong>
+   <label><input type="radio" name="q4" value="a"> Toka</label>
+   <label><input type="radio" name="q4" value="b"> Mërkuri</label>
+   <label><input type="radio" name="q4" value="c"> Marsi</label>
+  </div>
+  <div class="question">
+   <strong>5. Çfarë përcakton gjatësinë e vitit të një planeti?</strong>
+   <label><input type="radio" name="q5" value="a"> Një rrotullim rreth boshtit</label>
+   <label><input type="radio" name="q5" value="b"> Një rrotullim i plotë rreth Diellit</label>
+   <label><input type="radio" name="q5" value="c"> Një rrotullim i Hënës</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo kuizin</button>
+  <div class="result" id="quizResult"></div>
+ </form>
+</section>
+
+<section class="card">
+ <h2>📌 Përmbledhje</h2>
+ <ul>
+  <li>Sistemi Diellor ka Diellin dhe tetë planetë.</li>
+  <li>Planetët lëvizin rreth Diellit në orbita eliptike.</li>
+  <li>Graviteti i Diellit luan rol kryesor në lëvizjen orbitale të planetëve.</li>
+  <li>Një vit planetar është koha e nevojshme për një orbitim të plotë rreth Diellit.</li>
+  <li>Planetët më larg Diellit kanë zakonisht vite më të gjata.</li>
+  <li>Rrotullimi rreth boshtit dhe orbitimi rreth Diellit janë dy lëvizje të ndryshme.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>✍️ Detyrë shtëpie</h2>
+ <ol>
+  <li>Shkruaj emrat e tetë planetëve sipas rendit nga Dielli.</li>
+  <li>Shpjego me fjalët e tua çfarë është orbita.</li>
+  <li>Çfarë roli ka graviteti në lëvizjen e planetëve?</li>
+  <li>Pse një vit në Mars zgjat më shumë se një vit në Tokë?</li>
+  <li><strong>Sfidë:</strong> Shpjego dallimin midis rrotullimit të Tokës rreth boshtit të saj dhe orbitimit të saj rreth Diellit.</li>
+ </ol>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a href="klasa-7.html" style="display:inline-block;background:#1677d2;color:white;text-decoration:none;padding:13px 23px;border-radius:10px;font-weight:bold">← Kthehu te temat e klasës 7</a>
+</div>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ © 2026 EDU SCIENCE
+</footer>
+
+<script>
+let animationFrame=null;
+let angle=0;
+let running=false;
+
+const planetData=[
+ {id:"planet1",rx:65,ry:42,speed:0.045},
+ {id:"planet2",rx:100,ry:65,speed:0.032},
+ {id:"planet3",rx:140,ry:92,speed:0.023},
+ {id:"planet4",rx:180,ry:120,speed:0.017},
+ {id:"planet5",rx:225,ry:150,speed:0.011}
+];
+
+function drawPlanets(){
+ planetData.forEach((p,index)=>{
+  const a=angle*p.speed*(index+1);
+  const x=325+p.rx*Math.cos(a);
+  const y=195+p.ry*Math.sin(a);
+  const el=document.getElementById(p.id);
+  el.setAttribute("cx",x);
+  el.setAttribute("cy",y);
+ });
+}
+
+function animate(){
+ if(!running)return;
+ angle+=1;
+ drawPlanets();
+ animationFrame=requestAnimationFrame(animate);
+}
+
+function toggleMotion(){
+ running=!running;
+ const button=document.getElementById("motionButton");
+ if(running){
+  button.textContent="⏸ Ndalo lëvizjen";
+  document.getElementById("modelStatus").textContent="Planetët po lëvizin në model.";
+  animate();
+ }else{
+  button.textContent="▶ Vazhdo lëvizjen";
+  document.getElementById("modelStatus").textContent="Lëvizja është ndalur.";
+  cancelAnimationFrame(animationFrame);
+ }
+}
+
+function resetMotion(){
+ running=false;
+ cancelAnimationFrame(animationFrame);
+ angle=0;
+ drawPlanets();
+ document.getElementById("motionButton").textContent="▶ Fillo lëvizjen";
+ document.getElementById("modelStatus").textContent="Modeli është rivendosur.";
+}
+
+drawPlanets();
+
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c",q4:"b",q5:"b"};
+ let score=0;
+ let unanswered=false;
+
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)unanswered=true;
+  else if(selected.value===answers[q])score++;
+ }
+
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+
+ if(unanswered){
+  result.textContent="Plotëso të gjitha pyetjet përpara kontrollit.";
+  return;
+ }
+
+ let message="";
+ if(score===5)message="Shkëlqyeshëm! I ke kuptuar konceptet.";
+ else if(score>=3)message="Mirë! Rishiko shpjegimet dhe provo përsëri.";
+ else message="Lexo përsëri temën dhe provo edhe një herë.";
+
+ result.textContent="Rezultati: "+score+" nga 5. "+message;
+}
+
+function resetQuiz(){
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+ result.textContent="";
+}
+</script>
+
+</body>
+</html>
