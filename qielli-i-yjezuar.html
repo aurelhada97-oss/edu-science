@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qielli i yjëzuar | Fizikë Klasa 7 – EDU SCIENCE</title>
+<meta name="description" content="Mëso për yjet, yjësitë dhe qiellin e natës. Shpjegime, vëzhgime dhe kuiz interaktiv për nxënësit e klasës së 7-të.">
+
+<style>
+:root{
+ --navy:#0b1d3a;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --text:#26384d;
+ --muted:#65778c;
+ --border:#dce8f4;
+ --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:#0b1d3a;
+ color:white;
+ padding:15px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+ font-size:12px;color:#c7d9ee;
+ border-left:2px solid var(--cyan);
+ padding-left:10px;margin-top:3px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(130deg,#07142d,#122c5c,#24558c);
+ color:white;
+ padding:55px 7%;
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:30px;
+ align-items:center;
+}
+.hero h1{
+ font-size:clamp(30px,5vw,48px);
+ line-height:1.15;margin:10px 0 15px;
+}
+.hero p{color:#dceaff;font-size:17px;max-width:590px}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold;letter-spacing:1.5px}
+.sky{
+ height:260px;
+ border-radius:18px;
+ position:relative;
+ overflow:hidden;
+ background:radial-gradient(circle at 50% 100%,#254e85,#07142d 70%);
+ border:1px solid #5275a5;
+ box-shadow:0 12px 35px #061126;
+}
+.star{
+ position:absolute;
+ width:4px;height:4px;border-radius:50%;
+ background:white;
+ box-shadow:0 0 8px white;
+}
+.constellation-line{
+ position:absolute;height:2px;background:#75d8e2;
+ transform-origin:left center;opacity:.8;
+}
+.moon{
+ position:absolute;right:35px;top:35px;
+ width:62px;height:62px;border-radius:50%;
+ background:#f7f1d2;
+ box-shadow:0 0 25px #f7f1d2;
+}
+.moon:after{
+ content:"";position:absolute;left:17px;top:-5px;
+ width:60px;height:60px;border-radius:50%;
+ background:#132d59;
+}
+.container{max-width:1150px;margin:auto;padding:30px 5%}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;padding:24px;margin-bottom:22px;
+ box-shadow:0 8px 25px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);font-size:25px;margin:0 0 15px}
+h3{color:#145b9e;margin:18px 0 8px}
+.intro{
+ background:#eaf8fb;border-left:5px solid var(--cyan);
+ padding:17px 20px;border-radius:10px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.info{
+ background:#f3f8fd;border:1px solid var(--border);
+ border-radius:12px;padding:17px;
+}
+.info strong{color:#145b9e}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{
+ background:#f2f7fd;border:1px solid var(--border);
+ padding:16px;border-radius:12px;
+}
+.level strong{color:#1269b2}
+.highlight{
+ background:#fff8e6;border-left:4px solid #e9ad32;
+ padding:15px 18px;border-radius:9px;margin:15px 0;
+}
+ul,ol{padding-left:23px}
+li{margin:7px 0}
+.night-panel{
+ background:#07142d;color:white;
+ border-radius:15px;padding:20px;
+}
+.night-panel h3{color:#8ce9ed}
+.night-panel p{color:#d7e5fb}
+.sky-map{
+ position:relative;
+ height:270px;
+ background:radial-gradient(circle at center,#163665,#061329 80%);
+ border:1px solid #41628b;
+ border-radius:13px;
+ overflow:hidden;
+ margin-top:15px;
+}
+.sky-map .star{cursor:pointer}
+.star-label{
+ position:absolute;color:#d8f5ff;font-size:12px;
+ font-weight:bold;white-space:nowrap;
+}
+.fact{
+ border-left:4px solid var(--blue);
+ background:#eef6ff;
+ padding:14px 17px;
+ border-radius:8px;margin:15px 0;
+}
+.quiz-question{padding:15px 0;border-bottom:1px solid var(--border)}
+.quiz-question:last-child{border-bottom:0}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+button{
+ border:0;border-radius:9px;padding:12px 18px;
+ background:var(--cyan);color:#082a42;
+ font-weight:bold;cursor:pointer;font-size:14px;
+}
+button:hover{filter:brightness(1.08)}
+.secondary{background:#e8eff8;color:var(--navy)}
+.result{
+ display:none;background:#e9f8f4;
+ border-radius:10px;padding:14px;margin-top:15px;
+ font-weight:bold;
+}
+footer{
+ background:#0b1d3a;color:#d5e4f4;
+ text-align:center;padding:25px 15px;font-size:13px;
+}
+footer strong{color:var(--cyan)}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;text-align:center;padding:40px 6%}
+ .hero p{margin-left:auto;margin-right:auto}
+ .grid,.outcomes{grid-template-columns:1fr}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .tagline{border:0;padding:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">⚛ Fizikë</a>
+  <a href="klasa-7.html">← Klasa 7</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <div class="eyebrow">FIZIKË • KLASA 7 • TEMA 16</div>
+  <h1>Qielli i yjëzuar</h1>
+  <p>Çfarë shohim kur ngremë sytë drejt qiellit të natës? Zbulo botën e yjeve, yjësive dhe objekteve të largëta në hapësirë.</p>
+ </div>
+ <div class="sky" aria-label="Ilustrim i qiellit të natës me yje dhe Hënë">
+  <div class="moon"></div>
+  <span class="star" style="left:12%;top:18%"></span>
+  <span class="star" style="left:28%;top:30%;width:5px;height:5px"></span>
+  <span class="star" style="left:45%;top:12%"></span>
+  <span class="star" style="left:62%;top:26%;width:5px;height:5px"></span>
+  <span class="star" style="left:80%;top:18%"></span>
+  <span class="star" style="left:18%;top:65%;width:5px;height:5px"></span>
+  <span class="star" style="left:39%;top:76%"></span>
+  <span class="star" style="left:58%;top:65%"></span>
+  <span class="star" style="left:76%;top:77%;width:5px;height:5px"></span>
+  <span class="star" style="left:91%;top:52%"></span>
+  <span class="star" style="left:9%;top:43%"></span>
+  <span class="star" style="left:52%;top:44%"></span>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="level">
+   <strong>Niveli bazë</strong>
+   <p>Të përkufizosh yjet dhe të dallosh disa objekte që shihen në qiellin e natës.</p>
+  </div>
+  <div class="level">
+   <strong>Niveli mesatar</strong>
+   <p>Të shpjegosh pse yjet duken si pika të vogla ndriçuese dhe çfarë janë yjësitë.</p>
+  </div>
+  <div class="level">
+   <strong>Niveli i avancuar</strong>
+   <p>Të krahasosh yjet me planetët dhe të shpjegosh pse pamja e qiellit ndryshon gjatë natës dhe stinëve.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🌌 Situata e të nxënit</h2>
+ <div class="intro">
+  Në një natë të kthjellët, larg dritave të qytetit, mund të shohim shumë pika ndriçuese në qiell. Disa duken më të ndritshme, disa më të zbehta. A janë të gjitha të njëjta? A janë të gjitha yje?
+ </div>
+ <p>Vëzhgo qiellin dhe mendo: çfarë mund të na tregojë drita që vjen nga këto objekte të largëta?</p>
+</section>
+
+<section class="card">
+ <h2>1. Çfarë janë yjet?</h2>
+ <p><strong>Yjet</strong> janë trupa qiellorë shumë të mëdhenj, të përbërë kryesisht nga gaze të nxehta. Në brendësi të tyre zhvillohen procese bërthamore që çlirojnë energji. Kjo energji përhapet në hapësirë në formën e dritës dhe nxehtësisë.</p>
+ <p>Dielli është gjithashtu një yll. Ai na duket shumë më i madh dhe më i ndritshëm se yjet e tjerë sepse është shumë më afër Tokës.</p>
+ <div class="grid">
+  <div class="info">
+   <strong>Yjet prodhojnë dritë</strong>
+   <p>Yjet janë burime drite. Ata lëshojnë vetë energji në hapësirë.</p>
+  </div>
+  <div class="info">
+   <strong>Yjet kanë largësi të ndryshme</strong>
+   <p>Yjet që shohim natën ndodhen në largësi shumë të mëdha nga Toka.</p>
+  </div>
+ </div>
+ <div class="fact">
+  <strong>Fakt shkencor:</strong> Drita e Diellit arrin në Tokë për rreth 8 minuta e 20 sekonda. Drita e yjeve të tjerë mund të udhëtojë për vite, qindra apo mijëra vjet përpara se të arrijë tek ne.
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Yjësitë – figurat që dallojmë në qiell</h2>
+ <p><strong>Yjësitë</strong> janë grupe yjesh që, kur vëzhgohen nga Toka, duken sikur formojnë figura ose modele të caktuara.</p>
+ <p>Njerëzit që në lashtësi kanë lidhur yjet me vija imagjinare dhe u kanë dhënë emra sipas figurave që u kanë kujtuar.</p>
+ <div class="night-panel">
+  <h3>Shembull: Arusha e Madhe</h3>
+  <p>Një grup i njohur yjesh që në shumë tradita lidhet me figurën e një ariu. Pjesa e saj më e dallueshme njihet si “Qerre e Madhe” ose “Luga e Madhe”.</p>
+  <div class="sky-map">
+   <span class="star" style="left:15%;top:55%;width:7px;height:7px"></span>
+   <span class="star" style="left:29%;top:40%;width:7px;height:7px"></span>
+   <span class="star" style="left:43%;top:48%;width:7px;height:7px"></span>
+   <span class="star" style="left:57%;top:32%;width:7px;height:7px"></span>
+   <span class="star" style="left:70%;top:40%;width:7px;height:7px"></span>
+   <span class="star" style="left:80%;top:59%;width:7px;height:7px"></span>
+   <span class="star" style="left:90%;top:72%;width:7px;height:7px"></span>
+   <svg viewBox="0 0 500 270" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+    <polyline points="75,149 145,108 215,130 285,86 350,108 400,159 450,194" fill="none" stroke="#78e2eb" stroke-width="2.5" stroke-dasharray="5 5"/>
+   </svg>
+   <span class="star-label" style="left:12%;top:64%">Ylli 1</span>
+   <span class="star-label" style="left:82%;top:78%">Ylli 7</span>
+  </div>
+  <p style="font-size:12px">Skemë ilustruese e një modeli yjor, jo hartë e saktë e pozicioneve astronomike.</p>
+ </div>
+ <div class="highlight">
+  Yjet e një yjësie mund të duken pranë njëri-tjetrit në qiell, por në hapësirë mund të jenë në largësi shumë të ndryshme nga Toka dhe nga njëri-tjetri.
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Yjet dhe planetët – a janë të njëjtë?</h2>
+ <p>Jo. Edhe pse disa planetë mund të duken si pika të ndritshme në qiell, ata ndryshojnë nga yjet.</p>
+ <div class="grid">
+  <div class="info">
+   <h3>⭐ Yjet</h3>
+   <ul>
+    <li>Prodhojnë vetë dritë dhe energji.</li>
+    <li>Janë trupa shumë të nxehtë.</li>
+    <li>Dielli është një yll.</li>
+   </ul>
+  </div>
+  <div class="info">
+   <h3>🪐 Planetët</h3>
+   <ul>
+    <li>Nuk prodhojnë dritë të dukshme si yjet.</li>
+    <li>Reflektojnë dritën e yjeve pranë të cilëve ndodhen.</li>
+    <li>Rrotullohen rreth yjeve.</li>
+   </ul>
+  </div>
+ </div>
+ <p>Prandaj, një planet që shohim në qiell mund të duket si një yll i ndritshëm, por drita që shohim prej tij është kryesisht dritë e reflektuar.</p>
+</section>
+
+<section class="card">
+ <h2>4. Pse qielli duket i errët gjatë natës?</h2>
+ <p>Gjatë ditës, drita e Diellit shpërndahet nga atmosfera e Tokës dhe e bën qiellin të duket i ndritshëm. Gjatë natës, pjesa ku ndodhemi është e kthyer larg Diellit, ndaj qielli duket shumë më i errët dhe mund të dallojmë yjet.</p>
+ <p>Megjithatë, në qytete dritat artificiale e ndriçojnë qiellin dhe e bëjnë më të vështirë vëzhgimin e yjeve. Ky fenomen quhet <strong>ndotje nga drita</strong>.</p>
+ <div class="fact">
+  Për të vëzhguar më shumë yje, zgjidh një vend të sigurt, larg ndriçimit të fortë të qytetit dhe me qiell të kthjellët.
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Si ndryshon pamja e qiellit?</h2>
+ <p>Për shkak të rrotullimit të Tokës, yjet duken sikur ndryshojnë pozicion gjatë natës. Gjithashtu, gjatë vitit, në orare të njëjta mund të shohim grupe të ndryshme yjesh, sepse Toka lëviz rreth Diellit.</p>
+ <p>Pra, pamja e qiellit nuk është e njëjtë në çdo orë dhe në çdo stinë.</p>
+</section>
+
+<section class="card">
+ <h2>🔭 Veprimtari: Vëzhgo qiellin e natës</h2>
+ <p><strong>Materialet:</strong> një fletore, laps dhe një vend i sigurt për vëzhgim.</p>
+ <ol>
+  <li>Zgjidh një natë me qiell të kthjellët.</li>
+  <li>Vëzhgo qiellin nga një vend larg dritave të forta.</li>
+  <li>Shëno sa yje mund të dallosh në një zonë të vogël të qiellit.</li>
+  <li>Vëre nëse disa pika duken më të ndritshme se të tjerat.</li>
+  <li>Përsërite vëzhgimin pas disa orësh, nëse është e mundur dhe e sigurt.</li>
+ </ol>
+ <div class="highlight">
+  <strong>Pyetje:</strong> A kanë ndryshuar pozicionet e dukshme të yjeve? Çfarë lëvizjeje të Tokës mund ta shpjegojë këtë?
+ </div>
+</section>
+
+<section class="card">
+ <h2>🧠 Kontrollo njohuritë</h2>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Çfarë janë yjet?</strong>
+   <label><input type="radio" name="q1" value="a"> Trupa qiellorë që prodhojnë vetë dritë dhe energji</label>
+   <label><input type="radio" name="q1" value="b"> Trupa që nuk kanë energji</label>
+   <label><input type="radio" name="q1" value="c"> Satelitë artificialë</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Çfarë është Dielli?</strong>
+   <label><input type="radio" name="q2" value="a"> Planet</label>
+   <label><input type="radio" name="q2" value="b"> Yll</label>
+   <label><input type="radio" name="q2" value="c"> Hënë</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Çfarë janë yjësitë?</strong>
+   <label><input type="radio" name="q3" value="a"> Grupe yjesh që duken sikur formojnë modele në qiell</label>
+   <label><input type="radio" name="q3" value="b"> Grupe planetësh që përplasen</label>
+   <label><input type="radio" name="q3" value="c"> Re të atmosferës</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Pse planetët duken të ndritshëm në qiell?</strong>
+   <label><input type="radio" name="q4" value="a"> Sepse prodhojnë dritë si Dielli</label>
+   <label><input type="radio" name="q4" value="b"> Sepse reflektojnë dritën e yjeve</label>
+   <label><input type="radio" name="q4" value="c"> Sepse janë llamba</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Çfarë e vështirëson vëzhgimin e yjeve në qytete?</strong>
+   <label><input type="radio" name="q5" value="a"> Ndotja nga drita</label>
+   <label><input type="radio" name="q5" value="b"> Rrotullimi i Hënës</label>
+   <label><input type="radio" name="q5" value="c"> Ngjyra e reve</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo kuizin</button>
+  <div class="result" id="quizResult"></div>
+ </form>
+</section>
+
+<section class="card">
+ <h2>📌 Përmbledhje</h2>
+ <ul>
+  <li>Yjet janë trupa qiellorë që prodhojnë vetë dritë dhe energji.</li>
+  <li>Dielli është ylli më i afërt me Tokën.</li>
+  <li>Yjësitë janë modele të dukshme të krijuara nga pozicionet e yjeve në qiell.</li>
+  <li>Planetët reflektojnë dritën e yjeve.</li>
+  <li>Ndotja nga drita e vështirëson vëzhgimin e qiellit të natës.</li>
+  <li>Pamja e qiellit ndryshon gjatë natës dhe gjatë vitit.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>✍️ Detyrë shtëpie</h2>
+ <ol>
+  <li>Shpjego me fjalët e tua çfarë janë yjet.</li>
+  <li>Shkruaj tri dallime midis yjeve dhe planetëve.</li>
+  <li>Çfarë është një yjësi? Jep një shembull.</li>
+  <li>Shpjego pse në qytete shihen më pak yje se në vende larg ndriçimit artificial.</li>
+  <li><strong>Sfidë:</strong> Pse yjet duken si pika të vogla, edhe pse shumë prej tyre janë shumë më të mëdhenj se Toka?</li>
+ </ol>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a href="klasa-7.html" style="display:inline-block;background:#1677d2;color:white;text-decoration:none;padding:13px 23px;border-radius:10px;font-weight:bold">← Kthehu te temat e klasës 7</a>
+</div>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ © 2026 EDU SCIENCE
+</footer>
+
+<script>
+function checkQuiz(){
+ const answers={q1:"a",q2:"b",q3:"a",q4:"b",q5:"a"};
+ let score=0;
+ let unanswered=false;
+
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected) unanswered=true;
+  else if(selected.value===answers[q]) score++;
+ }
+
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+
+ if(unanswered){
+  result.textContent="Plotëso të gjitha pyetjet përpara se të kontrollosh përgjigjet.";
+  return;
+ }
+
+ let message="";
+ if(score===5) message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+ else if(score>=3) message="Mirë! Rishiko pjesët ku ke pasur vështirësi dhe provo përsëri.";
+ else message="Lexo edhe një herë shpjegimin dhe provo përsëri.";
+
+ result.textContent="Rezultati: "+score+" nga 5. "+message;
+}
+
+function resetQuiz(){
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+ result.textContent="";
+}
+</script>
+
+</body>
+</html>
