@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vizitë në servis makinash – Sistemet dhe presioni | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari mësimore për klasën e 9-të: analizimi i sistemeve të frenimit, presionit të gomave dhe ajrit të kompresuar në një servis makinash.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f2f7fc;--ink:#24364b;--muted:#60748a;
+ --white:#fff;--green:#16865c;--orange:#e88b27;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#102b50,#145a9e);color:white;padding:24px 18px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d7e9fb;border-left:3px solid var(--cyan);padding-left:10px;margin-top:5px}
+.hero{max-width:1100px;margin:28px auto 0;padding:20px 0}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:0 0 12px}
+.hero p{max-width:760px;color:#e1efff;margin:0}
+main{max-width:1100px;margin:24px auto;padding:0 15px}
+.card{background:white;border-radius:17px;padding:22px;margin:18px 0;box-shadow:0 5px 22px #102b5010;border:1px solid #e3edf6}
+h2{color:var(--navy);font-size:23px;margin:0 0 14px}
+h3{color:#145a9e;margin:18px 0 8px}
+.tag{display:inline-block;background:#e4f6f4;color:#08796e;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:#f3f8fd;border:1px solid #dce9f5;border-radius:13px;padding:15px}
+.tile strong{display:block;color:var(--navy);margin-bottom:5px}
+.visual{background:linear-gradient(135deg,#e9f5ff,#f1fbfa);border-radius:15px;padding:15px;text-align:center;margin:15px 0}
+.visual svg{max-width:100%;height:auto}
+.note{border-left:4px solid var(--cyan);background:#eefaf9;padding:13px 15px;border-radius:8px;margin:15px 0}
+.warning{border-left:4px solid var(--orange);background:#fff6e9;padding:13px 15px;border-radius:8px;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d8e4ef;padding:10px;text-align:left}
+th{background:#eaf3fb;color:var(--navy)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9e7;border-radius:9px;font-size:15px;margin:5px 0 12px;background:white}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 16px;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
+button:hover{filter:brightness(.93)}
+.result{background:#edf8f5;border-radius:10px;padding:12px;margin-top:10px;font-weight:bold;min-height:42px}
+.question{padding:13px;border:1px solid #e0eaf3;border-radius:12px;margin:12px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.score{font-size:19px;font-weight:bold;color:var(--green)}
+.back{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:12px 18px;border-radius:10px;font-weight:bold}
+footer{text-align:center;background:var(--navy);color:#d9e8f7;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:600px){.card{padding:17px}table{font-size:12px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="brand">EDU <span>SCIENCE</span></div>
+   <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div>FIZIKË · KLASA 9</div>
+ </div>
+ <div class="hero">
+  <div class="tag">TEMA 14 · VEPRIMTARI STUDIMORE</div>
+  <h1>Vizitë në një servis makinash</h1>
+  <p>Si përdoren ligjet e fizikës në sistemet e frenimit, kontrollin e gomave dhe pajisjet që punojnë me ajër të kompresuar?</p>
+ </div>
+</header>
+
+<main>
+
+<section class="card">
+ <h2>1. Situatë nga jeta e përditshme</h2>
+ <p>Një automjet duhet të ndalojë në mënyrë të sigurt, të ruajë kontaktin e duhur me rrugën dhe të ketë goma me presionin e përshtatshëm. Në servis, mekanikët kontrollojnë këto sisteme duke përdorur pajisje matëse dhe mjete të posaçme.</p>
+ <div class="visual">
+  <svg viewBox="0 0 650 220" role="img" aria-label="Ilustrim i një automjeti në servis">
+   <rect x="35" y="165" width="580" height="8" rx="4" fill="#9bb2c8"/>
+   <path d="M120 135 L155 88 Q165 75 190 75 H390 Q410 75 430 95 L470 135 Z" fill="#1677d2"/>
+   <path d="M185 85 H275 V125 H155 Z M290 85 H385 Q400 87 415 125 H290 Z" fill="#bfe9f5" stroke="#fff" stroke-width="4"/>
+   <rect x="105" y="125" width="385" height="40" rx="12" fill="#145a9e"/>
+   <circle cx="190" cy="163" r="27" fill="#26384a"/><circle cx="190" cy="163" r="12" fill="#c5d5e3"/>
+   <circle cx="420" cy="163" r="27" fill="#26384a"/><circle cx="420" cy="163" r="12" fill="#c5d5e3"/>
+   <path d="M510 50 L550 50 L550 135 L510 135" fill="none" stroke="#45b8a9" stroke-width="8" stroke-linecap="round"/>
+   <text x="530" y="35" font-size="14" fill="#08796e" text-anchor="middle">Kontroll</text>
+  </svg>
+  <strong>Pyetja kryesore:</strong> Si e ndihmon fizika mekanikun të kontrollojë sigurinë e automjetit?
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="tile"><strong>Niveli bazë</strong>Identifikon sistemet kryesore të automjetit ku përdoret presioni.</div>
+  <div class="tile"><strong>Niveli mesatar</strong>Shpjegon rolin e presionit në frenim dhe në gomat e automjetit.</div>
+  <div class="tile"><strong>Niveli i avancuar</strong>Zbaton formulën e presionit në situata të thjeshta dhe interpreton të dhëna matëse.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Çfarë duhet të studiojmë gjatë vizitës?</h2>
+
+ <h3>A. Sistemi hidraulik i frenimit</h3>
+ <p>Në shumë automjete, frenimi përdor një sistem hidraulik. Kur drejtuesi shtyp pedalin, krijohet presion në lëngun e frenave. Ky presion përcillet nëpër sistem dhe ndihmon në veprimin e mekanizmave që ngadalësojnë rrotat.</p>
+ <div class="visual">
+  <svg viewBox="0 0 650 185" role="img" aria-label="Skemë e thjeshtuar e sistemit hidraulik të frenimit">
+   <rect x="35" y="45" width="125" height="85" rx="10" fill="#d8eaff" stroke="#1677d2" stroke-width="3"/>
+   <rect x="50" y="58" width="95" height="50" rx="5" fill="#7fc8e8"/>
+   <text x="97" y="25" text-anchor="middle" font-size="14" fill="#102b50">Cilindri kryesor</text>
+   <path d="M160 88 H475" stroke="#1677d2" stroke-width="12" stroke-linecap="round"/>
+   <path d="M160 88 H475" stroke="#9be2d9" stroke-width="5" stroke-linecap="round"/>
+   <path d="M475 88 H515" stroke="#1677d2" stroke-width="12" stroke-linecap="round"/>
+   <rect x="515" y="48" width="95" height="80" rx="12" fill="#d8eaff" stroke="#1677d2" stroke-width="3"/>
+   <circle cx="563" cy="88" r="22" fill="#45d6c5" stroke="#08796e" stroke-width="3"/>
+   <text x="562" y="25" text-anchor="middle" font-size="14" fill="#102b50">Frena e rrotës</text>
+   <text x="320" y="120" text-anchor="middle" font-size="13" fill="#08796e">Lëngu i frenave</text>
+   <text x="97" y="157" text-anchor="middle" font-size="12" fill="#60748a">Skemë e thjeshtuar</text>
+  </svg>
+ </div>
+ <p><strong>Lidhja me fizikën:</strong> Parimi i Paskalit thotë se ndryshimi i presionit në një lëng të mbyllur përcillet në të gjithë lëngun.</p>
+
+ <h3>B. Presioni i ajrit në goma</h3>
+ <p>Ajri brenda gomës ushtron presion mbi faqet e saj. Presioni i duhur ndihmon që goma të punojë sipas kushteve të përcaktuara nga prodhuesi i automjetit.</p>
+ <div class="note">Presioni i rekomanduar ndryshon sipas automjetit dhe ngarkesës. Ai duhet kontrolluar sipas udhëzimeve të prodhuesit, jo me një vlerë të përgjithshme për të gjitha makinat.</div>
+
+ <h3>C. Kompresori i ajrit</h3>
+ <p>Kompresori rrit presionin e ajrit dhe e ruan atë në një depozitë ose e dërgon në pajisje të përshtatshme. Në servis mund të përdoret për fryrjen e gomave dhe për pajisje të tjera pneumatike.</p>
+</section>
+
+<section class="card">
+ <h2>4. Vëzhgimi dhe mbledhja e të dhënave</h2>
+ <p>Gjatë vizitës, plotëso tabelën me të dhëna që mund t'i marrësh nga mekaniku. Mos prek pajisjet dhe mos kryej matje pa mbikëqyrjen e tij.</p>
+ <table>
+  <tr><th>Çfarë vëzhgohet?</th><th>Çfarë duhet të shënojmë?</th></tr>
+  <tr><td>Sistemi i frenimit</td><td>Si përcillet presioni i lëngut?</td></tr>
+  <tr><td>Gomat</td><td>Ku gjendet vlera e rekomanduar e presionit?</td></tr>
+  <tr><td>Matësi i presionit</td><td>Në çfarë njësie paraqitet matja?</td></tr>
+  <tr><td>Kompresori</td><td>Si rritet presioni i ajrit?</td></tr>
+ </table>
+
+ <h3>Fletë e shkurtër e vëzhgimit</h3>
+ <label>Presioni i rekomanduar i gomës, sipas të dhënave të automjetit:</label>
+ <input id="tire" placeholder="Shkruaj vlerën dhe njësinë, p.sh. ...">
+ <label>Njësia që përdor matësi:</label>
+ <select id="unit">
+  <option value="">Zgjidh njësinë</option>
+  <option>bar</option><option>kPa</option><option>psi</option>
+ </select>
+ <label>Çfarë pajisjeje të re vëzhgove?</label>
+ <textarea id="device" rows="2" placeholder="Përshkruaj pajisjen..."></textarea>
+ <button onclick="saveObservation()">Ruaj përmbledhjen në faqe</button>
+ <div class="result" id="obsResult">Përmbledhja do të shfaqet këtu.</div>
+</section>
+
+<section class="card">
+ <h2>5. Llogaritje fizike: presioni</h2>
+ <p>Presioni përcaktohet nga raporti i forcës pingule me sipërfaqen:</p>
+ <div class="visual"><strong style="font-size:25px;color:#145a9e">p = F / S</strong><br>p – presioni (Pa), F – forca (N), S – sipërfaqja (m²)</div>
+ <p><strong>Shembull:</strong> Një forcë prej 600 N vepron pingul mbi një sipërfaqe prej 0,03 m².</p>
+ <p>p = 600 / 0,03 = 20 000 Pa = 20 kPa.</p>
+
+ <h3>Kalkulatori i presionit</h3>
+ <label>Forca F (N)</label>
+ <input id="force" type="number" min="0" step="any" placeholder="p.sh. 600">
+ <label>Sipërfaqja S (m²)</label>
+ <input id="area" type="number" min="0.000001" step="any" placeholder="p.sh. 0.03">
+ <button onclick="calculatePressure()">Llogarit presionin</button>
+ <div class="result" id="calcResult">Rezultati do të shfaqet këtu.</div>
+ <div class="note">Ky kalkulator përdor formulën e presionit p = F/S. Nuk është matës i presionit të gomave dhe nuk zëvendëson pajisjet e servisit.</div>
+</section>
+
+<section class="card">
+ <h2>6. Pyetje për mekanikun</h2>
+ <ol>
+  <li>Pse është e rëndësishme të kontrollohet presioni i gomave?</li>
+  <li>Çfarë mund të ndodhë nëse presioni i gomës është shumë i ulët ose shumë i lartë?</li>
+  <li>Pse përdoret lëng në sistemin hidraulik të frenimit?</li>
+  <li>Çfarë ndryshimi ka midis një sistemi hidraulik dhe një sistemi pneumatik?</li>
+  <li>Si e kontrollon mekaniku nëse sistemi i frenimit funksionon siç duhet?</li>
+ </ol>
+ <div class="warning"><strong>Kujdes:</strong> Nxënësit qëndrojnë në zonën e caktuar për vizitorët. Nuk prekin automjetet, frenat, kompresorin apo pajisjet e punës. Nuk afrohen poshtë automjeteve të ngritura.</div>
+</section>
+
+<section class="card">
+ <h2>7. Ushtrime për përforcim</h2>
+
+ <div class="question">
+  <strong>1. Një forcë prej 900 N vepron mbi sipërfaqen 0,03 m². Gjej presionin.</strong>
+  <p>p = 900 / 0,03 = ?</p>
+  <button onclick="showAnswer('a1','30 000 Pa ose 30 kPa.')">Shfaq përgjigjen</button>
+  <div class="result" id="a1">Përgjigjja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>2. Nëse forca mbetet e njëjtë dhe sipërfaqja zvogëlohet përgjysmë, çfarë ndodh me presionin?</strong>
+  <button onclick="showAnswer('a2','Presioni dyfishohet, sepse p = F/S.')">Shfaq përgjigjen</button>
+  <div class="result" id="a2">Përgjigjja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>3. Shpjego pse presioni i ajrit në goma nuk duhet të kontrollohet me hamendësim.</strong>
+  <button onclick="showAnswer('a3','Duhet të krahasohet me vlerën e rekomanduar nga prodhuesi, sepse vlera e përshtatshme ndryshon sipas automjetit dhe ngarkesës.')">Shfaq përgjigjen</button>
+  <div class="result" id="a3">Përgjigjja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>4. Cili është ndryshimi kryesor midis sistemit hidraulik dhe atij pneumatik?</strong>
+  <button onclick="showAnswer('a4','Sistemi hidraulik përdor lëng, ndërsa sistemi pneumatik përdor gaz, zakonisht ajër të kompresuar.')">Shfaq përgjigjen</button>
+  <div class="result" id="a4">Përgjigjja është e fshehur.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Sfida e arsyetimit</h2>
+ <p>Dy sipërfaqe kanë të njëjtën madhësi. Mbi të parën vepron një forcë prej 400 N, ndërsa mbi të dytën një forcë prej 800 N.</p>
+ <p><strong>Pyetje:</strong> Cila sipërfaqe përjeton presion më të madh dhe sa herë më të madh është ai?</p>
+ <button onclick="showAnswer('challenge','Sipërfaqja e dytë. Meqë sipërfaqet janë të barabarta dhe forca është dyfish, presioni është dyfish.')">Shfaq zgjidhjen</button>
+ <div class="result" id="challenge">Zgjidhja është e fshehur.</div>
+</section>
+
+<section class="card">
+ <h2>9. Testo njohuritë</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="question">
+   <strong>1. Çfarë përcillet në një sistem hidraulik të mbyllur?</strong>
+   <label><input type="radio" name="q1" value="a"> Vetëm forca</label>
+   <label><input type="radio" name="q1" value="b"> Ndryshimi i presionit</label>
+   <label><input type="radio" name="q1" value="c"> Vetëm temperatura</label>
+  </div>
+  <div class="question">
+   <strong>2. Cila formulë shpreh presionin?</strong>
+   <label><input type="radio" name="q2" value="a"> p = F/S</label>
+   <label><input type="radio" name="q2" value="b"> p = F·S</label>
+   <label><input type="radio" name="q2" value="c"> p = S/F</label>
+  </div>
+  <div class="question">
+   <strong>3. Çfarë përdor një sistem pneumatik?</strong>
+   <label><input type="radio" name="q3" value="a"> Vetëm ujë</label>
+   <label><input type="radio" name="q3" value="b"> Ajër ose gaz</label>
+   <label><input type="radio" name="q3" value="c"> Metal të ngurtë</label>
+  </div>
+  <div class="question">
+   <strong>4. Si duhet të përcaktohet presioni i përshtatshëm i gomës?</strong>
+   <label><input type="radio" name="q4" value="a"> Me hamendësim</label>
+   <label><input type="radio" name="q4" value="b"> Sipas rekomandimit të prodhuesit</label>
+   <label><input type="radio" name="q4" value="c"> Njësoj për çdo automjet</label>
+  </div>
+  <div class="question">
+   <strong>5. Cila është njësia SI e presionit?</strong>
+   <label><input type="radio" name="q5" value="a"> Njuton (N)</label>
+   <label><input type="radio" name="q5" value="b"> Xhaul (J)</label>
+   <label><input type="radio" name="q5" value="c"> Paskal (Pa)</label>
+  </div>
+  <button type="button" onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo testin</button>
+ </form>
+ <div class="result" id="quizResult">Rezultati do të shfaqet këtu.</div>
+</section>
+
+<section class="card">
+ <h2>10. Përmbledhje</h2>
+ <ul>
+  <li>Sistemi hidraulik i frenimit përdor lëngun për të përcjellë ndryshimin e presionit.</li>
+  <li>Presioni i gomave duhet të kontrollohet sipas rekomandimeve të prodhuesit.</li>
+  <li>Kompresori rrit presionin e ajrit dhe mundëson përdorimin e pajisjeve pneumatike.</li>
+  <li>Formula p = F/S na ndihmon të llogarisim presionin kur njohim forcën dhe sipërfaqen.</li>
+  <li>Njohuritë e fizikës ndihmojnë në kuptimin e funksionimit dhe sigurisë së automjeteve.</li>
+ </ul>
+ <div class="note"><strong>Mendo:</strong> Ku tjetër në jetën e përditshme përdoren sistemet hidraulike dhe pneumatike?</div>
+</section>
+
+<a class="back" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+
+</main>
+
+<footer>
+ ED U SCIENCE · Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function saveObservation(){
+ const tire=document.getElementById('tire').value.trim();
+ const unit=document.getElementById('unit').value;
+ const device=document.getElementById('device').value.trim();
+ if(!tire || !unit || !device){
+  document.getElementById('obsResult').textContent='Plotëso të tria fushat për të krijuar përmbledhjen.';
+  return;
+ }
+ document.getElementById('obsResult').textContent=
+ 'Presioni i shënuar: '+tire+'; njësia: '+unit+'; pajisja e vëzhguar: '+device+'.';
+}
+function calculatePressure(){
+ const F=Number(document.getElementById('force').value);
+ const S=Number(document.getElementById('area').value);
+ const out=document.getElementById('calcResult');
+ if(document.getElementById('force').value==='' || document.getElementById('area').value==='' || F<0 || S<=0){
+  out.textContent='Vendos forcë jo negative dhe sipërfaqe më të madhe se zero.';
+  return;
+ }
+ const p=F/S;
+ out.textContent='Presioni: '+p.toLocaleString('sq-AL',{maximumFractionDigits:2})+' Pa ('+(p/1000).toLocaleString('sq-AL',{maximumFractionDigits:3})+' kPa).';
+}
+function showAnswer(id,text){
+ document.getElementById(id).textContent=text;
+}
+function gradeQuiz(){
+ const answers={q1:'b',q2:'a',q3:'b',q4:'b',q5:'c'};
+ let score=0,missing=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected) missing++;
+  else if(selected.value===answers[q]) score++;
+ }
+ const out=document.getElementById('quizResult');
+ out.innerHTML='<span class="score">Rezultati: '+score+'/5</span><br>'+
+ (missing?'Ke lënë pa përgjigje '+missing+' pyetje. ':'')+
+ (score===5?'Shkëlqyeshëm! I ke kuptuar konceptet.':
+ score>=3?'Mirë! Rishiko pyetjet ku ke gabuar.':
+ 'Rilexo shpjegimin dhe provo përsëri.');
+}
+</script>
+</body>
+</html>
