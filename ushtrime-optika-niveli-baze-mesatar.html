@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ushtrime I – Optika | EDU SCIENCE</title>
 <meta name="description" content="Ushtrime fizike për klasën e 8-të mbi dritën, hijen, pasqyrimin, përthyerjen dhe pasqyrimin e plotë të brendshëm.">
+
 <style>
 :root{
   --navy:#102b50;
@@ -16,48 +18,233 @@
   --shadow:0 12px 35px rgba(16,43,80,.10);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:var(--text);line-height:1.65}
-header{background:linear-gradient(120deg,#102b50,#145a9c);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65
+}
+header{
+  background:linear-gradient(120deg,#102b50,#145a9c);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap
+}
 .brand{font-size:22px;font-weight:800;letter-spacing:.5px}
 .brand span{color:var(--cyan)}
-.tagline{font-size:12px;color:#d5eaff;border-left:3px solid var(--cyan);padding-left:10px}
-nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
-.hero{padding:48px 6%;background:radial-gradient(circle at 80% 30%,rgba(69,214,197,.2),transparent 28%),linear-gradient(120deg,#102b50,#1767ad);color:white}
-.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 15px}
+.tagline{
+  font-size:12px;
+  color:#d5eaff;
+  border-left:3px solid var(--cyan);
+  padding-left:10px
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+  font-weight:bold
+}
+nav a:hover{text-decoration:underline}
+.hero{
+  padding:48px 6%;
+  background:
+    radial-gradient(circle at 80% 30%,rgba(69,214,197,.2),transparent 28%),
+    linear-gradient(120deg,#102b50,#1767ad);
+  color:white
+}
+.hero-inner{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+  align-items:center
+}
+.hero h1{
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.15;
+  margin:0 0 15px
+}
 .hero p{color:#e0efff;font-size:17px}
-.hero-art{min-height:190px;border:1px solid #ffffff40;border-radius:22px;background:#ffffff12;display:flex;align-items:center;justify-content:center;font-size:75px}
+.hero-art{
+  min-height:190px;
+  border:1px solid #ffffff40;
+  border-radius:22px;
+  background:#ffffff12;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:75px
+}
 .container{max-width:1100px;margin:30px auto;padding:0 18px}
-.card{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow)
+}
 h2{color:var(--navy);margin-top:0;font-size:25px}
 h3{color:#145a9c;margin-bottom:8px}
-.badge{display:inline-block;background:#e1f8f5;color:#087c70;padding:5px 12px;border-radius:30px;font-size:12px;font-weight:bold}
-.situation{border-left:5px solid var(--cyan);background:#eaf8f7;padding:17px;border-radius:10px}
-.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.outcome{background:#f1f7ff;border:1px solid #dceafa;border-radius:13px;padding:15px}
+.badge{
+  display:inline-block;
+  background:#e1f8f5;
+  color:#087c70;
+  padding:5px 12px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold
+}
+.situation{
+  border-left:5px solid var(--cyan);
+  background:#eaf8f7;
+  padding:17px;
+  border-radius:10px
+}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px
+}
+.outcome{
+  background:#f1f7ff;
+  border:1px solid #dceafa;
+  border-radius:13px;
+  padding:15px
+}
 .outcome strong{color:#145a9c;display:block}
-.topic{border:1px solid #dceafa;background:#f8fbff;padding:14px;border-radius:12px;margin:10px 0}
+.topic{
+  border:1px solid #dceafa;
+  background:#f8fbff;
+  padding:14px;
+  border-radius:12px;
+  margin:10px 0
+}
 .topic strong{color:#145a9c}
-.example{background:#f1f7ff;border-left:4px solid #1677d2;padding:16px;border-radius:10px;margin:13px 0}
-.answer{background:#eaf8f7;border-left:4px solid #22b8a8;padding:13px;border-radius:9px;margin-top:10px}
+.example{
+  background:#f1f7ff;
+  border-left:4px solid #1677d2;
+  padding:16px;
+  border-radius:10px;
+  margin:13px 0
+}
+.answer{
+  background:#eaf8f7;
+  border-left:4px solid #22b8a8;
+  padding:13px;
+  border-radius:9px;
+  margin-top:10px
+}
 details{margin-top:10px}
 summary{cursor:pointer;color:#1264aa;font-weight:bold}
-.exercise{border:1px solid #e0eaf5;background:#fbfdff;border-radius:12px;padding:15px;margin:12px 0}
+.exercise{
+  border:1px solid #e0eaf5;
+  background:#fbfdff;
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0
+}
 .exercise p{margin:5px 0}
-.level{display:inline-block;background:#e8effa;color:#145a9c;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:7px}
-.note{background:#fff7e8;border-left:4px solid #efa92d;padding:14px;border-radius:9px;margin:15px 0}
-.key{background:#eaf8f7;border-left:4px solid #22b8a8;padding:14px;border-radius:9px;margin:15px 0}
-.quiz-question{padding:14px 0;border-bottom:1px solid #e5edf5}
-.quiz-question label{display:block;margin:6px 0;cursor:pointer}
-button{border:0;border-radius:9px;background:#1677d2;color:white;padding:11px 16px;font-weight:bold;cursor:pointer}
+.level{
+  display:inline-block;
+  background:#e8effa;
+  color:#145a9c;
+  padding:3px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:7px
+}
+.note{
+  background:#fff7e8;
+  border-left:4px solid #efa92d;
+  padding:14px;
+  border-radius:9px;
+  margin:15px 0
+}
+.key{
+  background:#eaf8f7;
+  border-left:4px solid #22b8a8;
+  padding:14px;
+  border-radius:9px;
+  margin:15px 0
+}
+.quiz-question{
+  padding:14px 0;
+  border-bottom:1px solid #e5edf5
+}
+.quiz-question label{
+  display:block;
+  margin:6px 0;
+  cursor:pointer
+}
+.quiz-question input{margin-right:7px}
+button{
+  border:0;
+  border-radius:9px;
+  background:#1677d2;
+  color:white;
+  padding:11px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 6px 0 0
+}
 button:hover{background:#105da8}
-#quizResult{font-weight:bold;margin-top:15px}
-footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-top:35px;font-size:13px}
-.back{display:inline-block;text-decoration:none;background:#102b50;color:white;padding:12px 18px;border-radius:10px;font-weight:bold}
-@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.outcomes{grid-template-columns:1fr}nav a{margin-left:0;margin-right:12px}.card{padding:18px}}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible{
+  outline:3px solid #efa92d;
+  outline-offset:3px
+}
+#quizResult{
+  font-weight:bold;
+  margin-top:15px;
+  padding:12px;
+  border-radius:9px
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:#102b50;
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:bold
+}
+.back:hover{background:#145a9c}
+footer{
+  text-align:center;
+  background:#102b50;
+  color:#dceaff;
+  padding:25px;
+  margin-top:35px;
+  font-size:13px
+}
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr}
+  .outcomes{grid-template-columns:1fr}
+  nav a{margin-left:0;margin-right:12px}
+  .card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div>
     <div class="brand">EDU <span>SCIENCE</span></div>
@@ -68,6 +255,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     <a href="klasa-8.html">Fizikë – Klasa 8</a>
   </nav>
 </header>
+
 <section class="hero">
   <div class="hero-inner">
     <div>
@@ -75,10 +263,12 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       <h1>Ushtrime I – Drita dhe dukuritë optike</h1>
       <p>Testo njohuritë, zgjidh situata nga jeta e përditshme dhe përforco konceptet kryesore të optikës.</p>
     </div>
-    <div class="hero-art">🔦 ◉</div>
+    <div class="hero-art" aria-hidden="true">🔦 ◉</div>
   </div>
 </section>
+
 <main class="container">
+
 <section class="card">
   <h2>1. Situatë nga jeta e përditshme</h2>
   <div class="situation">
@@ -89,6 +279,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     <strong>Detyra:</strong> Përdor njohuritë e marra për të shpjeguar dukuritë dhe për të zgjidhur ushtrimet e mëposhtme.
   </div>
 </section>
+
 <section class="card">
   <h2>2. Rezultatet e të nxënit</h2>
   <div class="outcomes">
@@ -106,55 +297,69 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     </div>
   </div>
 </section>
+
 <section class="card">
   <h2>3. Përmbledhje e shkurtër teorike</h2>
+
   <div class="topic">
     <strong>1. Drita dhe përhapja e saj</strong>
     <p>Drita është një formë energjie që mundëson shikimin. Në një mjedis homogjen dhe transparent, ajo përhapet në vijë të drejtë.</p>
   </div>
+
   <div class="topic">
     <strong>2. Lënda dhe drita</strong>
-    <p>Materialet mund të jenë transparente, tejdukshme pjesërisht (translucente) ose të patejdukshme. Drita mund të përthithet, të pasqyrohet ose të kalojë nëpër material.</p>
+    <p>Materialet mund të jenë transparente, translucente (lejojnë kalimin e dritës, por nuk japin pamje të qartë) ose të patejdukshme. Drita mund të përthithet, të pasqyrohet ose të kalojë nëpër material.</p>
   </div>
+
   <div class="topic">
     <strong>3. Hija dhe shëmbëllimet</strong>
-    <p>Hija formohet kur një trup pengon përhapjen e dritës. Në pasqyrën e rrafshët, shëmbëllimi është virtual, i drejtë dhe me madhësi të njëjtë me trupin.</p>
+    <p>Hija formohet kur një trup pengon përhapjen e dritës. Në pasqyrën e rrafshët, shëmbëllimi është virtual, i drejtë dhe me madhësi të njëjtë me objektin.</p>
   </div>
+
   <div class="topic">
     <strong>4. Eklipset</strong>
     <p>Eklipsi i Diellit ndodh kur Hëna vendoset ndërmjet Diellit dhe Tokës. Eklipsi i Hënës ndodh kur Toka vendoset ndërmjet Diellit dhe Hënës.</p>
   </div>
+
   <div class="topic">
     <strong>5. Dhoma e errët</strong>
     <p>Në një kuti të errët me një vrimë të vogël, drita formon një shëmbëllim të përmbysur të objektit në faqen përballë vrimës.</p>
   </div>
+
   <div class="topic">
     <strong>6. Aparati fotografik dhe syri</strong>
-    <p>Lentet e aparatit dhe të syrit përqendrojnë dritën për të formuar shëmbëllimin. Në retinën e syrit formohet një shëmbëllim i përmbysur.</p>
+    <p>Lentet e aparatit dhe të syrit përqendrojnë dritën për të formuar shëmbëllimin. Në retinën e syrit formohet një shëmbëllim i përmbysur. Retina është shtresa që ndien dritën dhe ku formohet shëmbëllimi.</p>
   </div>
+
   <div class="topic">
     <strong>7. Pasqyrimi i dritës</strong>
     <p>Këndi i rënies është i barabartë me këndin e pasqyrimit. Të dy këndet maten nga pingulja me sipërfaqen.</p>
   </div>
+
   <div class="topic">
     <strong>8. Pasqyrimi në pasqyrën e rrafshët</strong>
     <p>Shëmbëllimi formohet në të njëjtën largësi prapa pasqyrës sa largësia e objektit përpara saj.</p>
   </div>
+
   <div class="topic">
     <strong>9–10. Periskopi</strong>
     <p>Periskopi përdor pasqyrimin e dritës nga dy pasqyra të vendosura zakonisht paralelisht, për të parë objekte që nuk janë në vijën e drejtpërdrejtë të shikimit.</p>
   </div>
+
   <div class="topic">
     <strong>11. Përthyerja e dritës</strong>
-    <p>Përthyerja është ndryshimi i drejtimit të dritës kur ajo kalon nga një mjedis në një tjetër, për shkak të ndryshimit të shpejtësisë së saj.</p>
+    <p>Përthyerja ndodh kur drita kalon nga një mjedis në një tjetër dhe ndryshon shpejtësinë. Kur rrezja bie pjerrtas në kufirin ndërmjet mjediseve, zakonisht ndryshon edhe drejtimin e përhapjes.</p>
   </div>
+
   <div class="topic">
     <strong>12. Pasqyrimi i plotë i brendshëm</strong>
-    <p>Ndodh kur drita shkon nga një mjedis optikisht më i dendur drejt një mjedisi optikisht më pak të dendur dhe këndi i rënies është më i madh se këndi kritik.</p>
+    <p>Ndodh kur drita kalon nga një mjedis optikisht më i dendur drejt një mjedisi optikisht më pak të dendur dhe këndi i rënies është më i madh se këndi kritik.</p>
   </div>
 </section>
+
 <section class="card">
   <h2>4. Shembuj të zgjidhur</h2>
+
   <div class="example">
     <span class="level">NIVELI BAZË</span>
     <h3>Shembulli 1 – Klasifikimi i materialeve</h3>
@@ -170,6 +375,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">NIVELI BAZË</span>
     <h3>Shembulli 2 – Formimi i hijes</h3>
@@ -181,6 +387,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">NIVELI BAZË</span>
     <h3>Shembulli 3 – Shëmbëllimi në pasqyrë</h3>
@@ -192,6 +399,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">NIVELI MESATAR</span>
     <h3>Shembulli 4 – Ligji i pasqyrimit</h3>
@@ -205,6 +413,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">NIVELI MESATAR</span>
     <h3>Shembulli 5 – Këndi me sipërfaqen</h3>
@@ -217,6 +426,7 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">NIVELI MESATAR</span>
     <h3>Shembulli 6 – Përthyerja</h3>
@@ -228,17 +438,19 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">NIVELI MESATAR</span>
     <h3>Shembulli 7 – Këndi kritik</h3>
-    <p>Një rreze kalon nga uji në ajër. Këndi kritik është afërsisht 49°. Çfarë ndodh kur këndi i rënies është 60°?</p>
+    <p>Një rreze kalon nga uji në ajër. Këndi kritik është afërsisht 48,8°. Çfarë ndodh kur këndi i rënies është 60°?</p>
     <details>
       <summary>Shfaq zgjidhjen</summary>
       <div class="answer">
-        60° është më i madh se 49°. Prandaj ndodh pasqyrimi i plotë i brendshëm dhe drita kthehet në ujë.
+        60° është më i madh se 48,8°. Prandaj ndodh pasqyrimi i plotë i brendshëm dhe drita kthehet në ujë.
       </div>
     </details>
   </div>
+
   <div class="example">
     <span class="level">NIVELI MESATAR</span>
     <h3>Shembulli 8 – Eklipset</h3>
@@ -251,9 +463,11 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     </details>
   </div>
 </section>
+
 <section class="card">
   <h2>5. Ushtrime të pazgjidhura – Niveli bazë</h2>
   <p>Zgjidhi në fletore. Përpiqu të shpjegosh përgjigjen, jo vetëm të shkruash një fjalë.</p>
+
   <div class="exercise"><span class="level">1</span><p>Çfarë është drita dhe pse është e nevojshme për të parë objektet?</p></div>
   <div class="exercise"><span class="level">2</span><p>Shkruaj dy burime natyrore dhe dy burime artificiale të dritës.</p></div>
   <div class="exercise"><span class="level">3</span><p>Çfarë kuptojmë me përhapjen drejtvizore të dritës?</p></div>
@@ -265,13 +479,13 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
   <div class="exercise"><span class="level">9</span><p>Përmend dy veti të shëmbëllimit në pasqyrën e rrafshët.</p></div>
   <div class="exercise"><span class="level">10</span><p>Çfarë roli ka vrima e vogël në dhomën e errët?</p></div>
   <div class="exercise"><span class="level">11</span><p>Pse shëmbëllimi në dhomën e errët formohet i përmbysur?</p></div>
-  <div class="exercise"><span class="level">12</span><p>Cila pjesë e syrit e ndien dritën dhe merr shëmbëllimin?</p></div>
+  <div class="exercise"><span class="level">12</span><p>Cila pjesë e syrit e ndien dritën dhe ku formohet shëmbëllimi?</p></div>
   <div class="exercise"><span class="level">13</span><p>Cili është funksioni i lentes në aparatin fotografik?</p></div>
   <div class="exercise"><span class="level">14</span><p>Çfarë është pasqyrimi i dritës?</p></div>
   <div class="exercise"><span class="level">15</span><p>Çfarë dallimi ka pasqyrimi i rregullt nga pasqyrimi i çrregullt?</p></div>
   <div class="exercise"><span class="level">16</span><p>Si quhet vija pingule me sipërfaqen në pikën ku bie rrezja?</p></div>
   <div class="exercise"><span class="level">17</span><p>Pse përdoren dy pasqyra në një periskop të thjeshtë?</p></div>
-  <div class="exercise"><span class="level">18</span><p>Çfarë ndodh me drejtimin e dritës kur ajo kalon nga ajri në ujë?</p></div>
+  <div class="exercise"><span class="level">18</span><p>Çfarë ndodh me drejtimin e dritës kur ajo kalon pjerrtas nga ajri në ujë?</p></div>
   <div class="exercise"><span class="level">19</span><p>Shpjego me fjalët e tua çfarë është përthyerja e dritës.</p></div>
   <div class="exercise"><span class="level">20</span><p>Çfarë është këndi kritik?</p></div>
   <div class="exercise"><span class="level">21</span><p>Në çfarë kushtesh ndodh pasqyrimi i plotë i brendshëm?</p></div>
@@ -279,132 +493,119 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
   <div class="exercise"><span class="level">23</span><p>Rendit trupat në një eklips të Diellit dhe në një eklips të Hënës.</p></div>
   <div class="exercise"><span class="level">24</span><p>Përmend një përdorim të pasqyrimit të plotë të brendshëm në teknologji.</p></div>
 </section>
+
 <section class="card">
   <h2>6. Ushtrime të pazgjidhura – Niveli mesatar</h2>
-  <div class="exercise">
-    <span class="level">25</span>
-    <p>Një rreze drite bie mbi një pasqyrë me kënd rënieje 42°. Gjej këndin e pasqyrimit.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">26</span>
-    <p>Këndi ndërmjet rrezes rënëse dhe rrezes së pasqyruar është 80°. Gjej këndin e rënies.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">27</span>
-    <p>Një rreze formon kënd 38° me sipërfaqen e pasqyrës. Gjej këndin e rënies dhe këndin e pasqyrimit.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">28</span>
-    <p>Një nxënës qëndron 1,5 m përpara një pasqyre të rrafshët. Sa larg është shëmbëllimi nga pasqyra? Sa është largësia ndërmjet nxënësit dhe shëmbëllimit?</p>
-  </div>
-  <div class="exercise">
-    <span class="level">29</span>
-    <p>Një objekt afrohet 40 cm drejt një pasqyre të rrafshët. Sa ndryshon largësia ndërmjet objektit dhe shëmbëllimit?</p>
-  </div>
-  <div class="exercise">
-    <span class="level">30</span>
-    <p>Një trup vendoset ndërmjet një burimi drite dhe një ekrani. Shpjego çfarë ndodh me hijen kur trupi afrohet te burimi i dritës.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">31</span>
-    <p>Në një dhomë të errët, një objekt ndodhet përballë vrimës së vogël. Çfarë ndryshimi pëson shëmbëllimi nëse objekti ngrihet më lart?</p>
-  </div>
-  <div class="exercise">
-    <span class="level">32</span>
-    <p>Një rreze drite kalon nga ajri në ujë. Shpjego pse ndryshon drejtim dhe çfarë ndodh me shpejtësinë e saj.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">33</span>
-    <p>Një laps duket i përkulur në një gotë me ujë. Shpjego këtë dukuri duke përdorur fjalën përthyerje.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">34</span>
-    <p>Një rreze kalon nga uji në ajër. Këndi kritik është afërsisht 49°. Çfarë ndodh kur këndi i rënies është 35°?</p>
-  </div>
-  <div class="exercise">
-    <span class="level">35</span>
-    <p>Në të njëjtat kushte si ushtrimi i mëparshëm, çfarë ndodh kur këndi i rënies është 55°? Arsyeto përgjigjen.</p>
-  </div>
+
+  <div class="exercise"><span class="level">25</span><p>Një rreze drite bie mbi një pasqyrë me kënd rënieje 42°. Gjej këndin e pasqyrimit.</p></div>
+
+  <div class="exercise"><span class="level">26</span><p>Këndi ndërmjet rrezes rënëse dhe rrezes së pasqyruar është 80°. Gjej këndin e rënies.</p></div>
+
+  <div class="exercise"><span class="level">27</span><p>Një rreze formon kënd 38° me sipërfaqen e pasqyrës. Gjej këndin e rënies dhe këndin e pasqyrimit.</p></div>
+
+  <div class="exercise"><span class="level">28</span><p>Një nxënës qëndron 1,5 m përpara një pasqyre të rrafshët. Sa larg është shëmbëllimi nga pasqyra? Sa është largësia ndërmjet nxënësit dhe shëmbëllimit?</p></div>
+
+  <div class="exercise"><span class="level">29</span><p>Një objekt afrohet 40 cm drejt një pasqyre të rrafshët. Sa ndryshon largësia ndërmjet objektit dhe shëmbëllimit?</p></div>
+
+  <div class="exercise"><span class="level">30</span><p>Një trup vendoset ndërmjet një burimi drite dhe një ekrani. Shpjego çfarë ndodh me hijen kur trupi afrohet te burimi i dritës.</p></div>
+
+  <div class="exercise"><span class="level">31</span><p>Në një dhomë të errët, një objekt ndodhet përballë vrimës së vogël. Çfarë ndryshimi pëson shëmbëllimi nëse objekti ngrihet më lart, ndërsa vrima dhe ekrani mbeten të palëvizshëm?</p></div>
+
+  <div class="exercise"><span class="level">32</span><p>Një rreze drite kalon nga ajri në ujë. Shpjego pse ndryshon drejtim dhe çfarë ndodh me shpejtësinë e saj.</p></div>
+
+  <div class="exercise"><span class="level">33</span><p>Një laps duket i përkulur në një gotë me ujë. Shpjego këtë dukuri duke përdorur fjalën përthyerje.</p></div>
+
+  <div class="exercise"><span class="level">34</span><p>Një rreze kalon nga uji në ajër. Këndi kritik është afërsisht 48,8°. Çfarë ndodh kur këndi i rënies është 35°?</p></div>
+
+  <div class="exercise"><span class="level">35</span><p>Në të njëjtat kushte si ushtrimi i mëparshëm, çfarë ndodh kur këndi i rënies është 55°? Arsyeto përgjigjen.</p></div>
+
   <div class="exercise">
     <span class="level">36</span>
-    <p>Një rreze bie në kufirin ujë–ajër me kënd 49°. Përshkruaj drejtimin e rrezes së përthyer.</p>
+    <p>Një rreze bie në kufirin ujë–ajër me kënd rënieje 49°. Duke marrë këndin kritik rreth 48,8°, përcakto nëse rrezja përthyhet në ajër apo pasqyrohet plotësisht në ujë.</p>
   </div>
-  <div class="exercise">
-    <span class="level">37</span>
-    <p>Pse pasqyrimi i plotë i brendshëm nuk mund të ndodhë kur drita kalon nga ajri drejt ujit?</p>
-  </div>
-  <div class="exercise">
-    <span class="level">38</span>
-    <p>Shpjego si mundëson fibra optike përhapjen e dritës përgjatë saj.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">39</span>
-    <p>Një rreze drite bie mbi një pasqyrë me kënd 25° ndaj pingules. Vizato skemën dhe shëno këndet.</p>
-  </div>
-  <div class="exercise">
-    <span class="level">40</span>
-    <p>Një periskop ka dy pasqyra të rrafshëta paralele. Përshkruaj rrugën e dritës nga objekti deri te syri i vëzhguesit.</p>
-  </div>
+
+  <div class="exercise"><span class="level">37</span><p>Pse pasqyrimi i plotë i brendshëm nuk mund të ndodhë kur drita kalon nga ajri drejt ujit?</p></div>
+
+  <div class="exercise"><span class="level">38</span><p>Shpjego si mundëson fibra optike përhapjen e dritës përgjatë saj.</p></div>
+
+  <div class="exercise"><span class="level">39</span><p>Një rreze drite bie mbi një pasqyrë me kënd 25° ndaj pingules. Vizato skemën dhe shëno këndet.</p></div>
+
+  <div class="exercise"><span class="level">40</span><p>Një periskop ka dy pasqyra të rrafshëta paralele. Përshkruaj rrugën e dritës nga objekti deri te syri i vëzhguesit.</p></div>
 </section>
+
 <section class="card">
   <h2>7. Ushtrime me alternativa</h2>
   <p>Zgjidh vetëm një përgjigje për secilën pyetje.</p>
+
   <form id="quiz">
+
     <div class="quiz-question">
       <strong>1. Drita në një mjedis homogjen dhe transparent përhapet:</strong>
       <label><input type="radio" name="q1" value="a"> Në vijë të drejtë.</label>
       <label><input type="radio" name="q1" value="b"> Gjithmonë në rreth.</label>
       <label><input type="radio" name="q1" value="c"> Vetëm në zigzag.</label>
     </div>
+
     <div class="quiz-question">
       <strong>2. Cili material është zakonisht transparent?</strong>
       <label><input type="radio" name="q2" value="a"> Dërrasa.</label>
       <label><input type="radio" name="q2" value="b"> Xhami i pastër.</label>
       <label><input type="radio" name="q2" value="c"> Kartoni.</label>
     </div>
+
     <div class="quiz-question">
       <strong>3. Në pasqyrën e rrafshët, shëmbëllimi është:</strong>
       <label><input type="radio" name="q3" value="a"> Gjithmonë më i madh.</label>
       <label><input type="radio" name="q3" value="b"> I përmbysur.</label>
       <label><input type="radio" name="q3" value="c"> I drejtë dhe me madhësi të njëjtë.</label>
     </div>
+
     <div class="quiz-question">
       <strong>4. Nëse këndi i rënies është 50°, këndi i pasqyrimit është:</strong>
       <label><input type="radio" name="q4" value="a"> 25°.</label>
       <label><input type="radio" name="q4" value="b"> 50°.</label>
       <label><input type="radio" name="q4" value="c"> 100°.</label>
     </div>
+
     <div class="quiz-question">
-      <strong>5. Përthyerja ndodh kur drita:</strong>
-      <label><input type="radio" name="q5" value="a"> Kalon nga një mjedis në një tjetër dhe ndryshon drejtim.</label>
+      <strong>5. Kur drita kalon pjerrtas nga ajri në ujë:</strong>
+      <label><input type="radio" name="q5" value="a"> Shpejtësia e saj zvogëlohet dhe drejtimi ndryshon.</label>
       <label><input type="radio" name="q5" value="b"> Përthithet plotësisht.</label>
-      <label><input type="radio" name="q5" value="c"> Nuk ndeshet me asnjë sipërfaqe.</label>
+      <label><input type="radio" name="q5" value="c"> Shpejtësia e saj rritet.</label>
     </div>
+
     <div class="quiz-question">
       <strong>6. Pasqyrimi i plotë i brendshëm ndodh kur këndi i rënies është:</strong>
       <label><input type="radio" name="q6" value="a"> Më i vogël se këndi kritik.</label>
       <label><input type="radio" name="q6" value="b"> Më i madh se këndi kritik.</label>
       <label><input type="radio" name="q6" value="c"> Gjithmonë zero.</label>
     </div>
+
     <div class="quiz-question">
       <strong>7. Në eklipsin e Diellit, ndërmjet Diellit dhe Tokës ndodhet:</strong>
       <label><input type="radio" name="q7" value="a"> Hëna.</label>
       <label><input type="radio" name="q7" value="b"> Marsi.</label>
       <label><input type="radio" name="q7" value="c"> Jupiteri.</label>
     </div>
+
     <div class="quiz-question">
       <strong>8. Në një periskop të thjeshtë përdoren:</strong>
       <label><input type="radio" name="q8" value="a"> Dy pasqyra.</label>
       <label><input type="radio" name="q8" value="b"> Dy llamba.</label>
       <label><input type="radio" name="q8" value="c"> Dy ekrane.</label>
     </div>
+
     <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
-    <div id="quizResult"></div>
+    <button type="button" onclick="resetQuiz()">Rivendos testin</button>
+
+    <div id="quizResult" aria-live="polite"></div>
   </form>
 </section>
+
 <section class="card">
   <h2>8. Vetëvlerësimi</h2>
   <p>Shëno nëse mund t'i realizosh këto detyra pa ndihmë.</p>
+
   <div class="exercise">
     <label><input type="checkbox"> Mund të shpjegoj përhapjen drejtvizore të dritës.</label><br>
     <label><input type="checkbox"> Mund të dalloj materialet transparente, translucente dhe të patejdukshme.</label><br>
@@ -414,53 +615,99 @@ footer{text-align:center;background:#102b50;color:#dceaff;padding:25px;margin-to
     <label><input type="checkbox"> Mund të dalloj kushtet e pasqyrimit të plotë të brendshëm.</label>
   </div>
 </section>
+
 <section class="card">
   <h2>9. Përmbledhje dhe detyrë përforcuese</h2>
+
   <div class="key">
     Për të zgjidhur ushtrimet e optikës, kujto:
     <ul>
       <li>Drita përhapet në vijë të drejtë në një mjedis homogjen dhe transparent.</li>
       <li>Këndi i rënies është i barabartë me këndin e pasqyrimit.</li>
       <li>Këndet në pasqyrim maten nga pingulja.</li>
-      <li>Pasqyrimi i plotë i brendshëm kërkon kalimin nga mjedisi optikisht më i dendur drejt atij më pak të dendur dhe kënd mbi këndin kritik.</li>
+      <li>Pasqyrimi i plotë i brendshëm kërkon kalimin nga mjedisi optikisht më i dendur drejt atij më pak të dendur dhe kënd më të madh se këndi kritik.</li>
     </ul>
   </div>
+
   <h3>Detyrë për në shtëpi</h3>
   <p>Zgjidh ushtrimet 25–40 në fletore. Për secilin ushtrim që kërkon kënde, ndërto një skemë të thjeshtë dhe shëno pingulen.</p>
 </section>
+
 <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+
 </main>
+
 <footer>
   EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
   Krijuar dhe zhvilluar nga Aurel Hada.
 </footer>
+
 <script>
 function checkQuiz(){
+
   const answers={
-    q1:"a",q2:"b",q3:"c",q4:"b",
-    q5:"a",q6:"b",q7:"a",q8:"a"
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"b",
+    q5:"a",
+    q6:"b",
+    q7:"a",
+    q8:"a"
   };
+
   let score=0;
   let answered=0;
+
   for(const q in answers){
     const selected=document.querySelector('input[name="'+q+'"]:checked');
+
     if(selected){
       answered++;
-      if(selected.value===answers[q])score++;
+
+      if(selected.value===answers[q]){
+        score++;
+      }
     }
   }
+
   const result=document.getElementById("quizResult");
+
   if(answered<8){
+    result.style.background="#fff7e8";
+    result.style.color="#805400";
     result.textContent="Ke plotësuar "+answered+" nga 8 pyetje. Përfundoji të gjitha për të marrë rezultatin.";
     return;
   }
+
   let message="";
-  if(score===8)message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
-  else if(score>=6)message="Shumë mirë! Rishiko vetëm disa koncepte.";
-  else if(score>=4)message="Ke bërë përparim, por duhet të përsërisësh disa pjesë.";
-  else message="Rilexo përmbledhjen teorike dhe provo përsëri.";
+
+  if(score===8){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=6){
+    message="Shumë mirë! Rishiko vetëm disa koncepte.";
+  }else if(score>=4){
+    message="Ke bërë përparim, por duhet të përsërisësh disa pjesë.";
+  }else{
+    message="Rilexo përmbledhjen teorike dhe provo përsëri.";
+  }
+
+  result.style.background="#eaf8f7";
+  result.style.color="#087c70";
   result.textContent="Rezultati: "+score+"/8. "+message;
 }
+
+function resetQuiz(){
+
+  document.getElementById("quiz").reset();
+
+  const result=document.getElementById("quizResult");
+
+  result.textContent="";
+  result.style.background="transparent";
+  result.style.color="inherit";
+}
 </script>
+
 </body>
 </html>
