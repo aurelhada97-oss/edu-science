@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veprimtari praktike – Studimi i dendësisë | EDU SCIENCE</title>
+<meta name="description" content="Veprimtari praktike për klasën e 9-të: matja e masës dhe vëllimit dhe përcaktimi i dendësisë së trupave të ngurtë dhe lëngjeve.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f2f7fc;--ink:#26384b;--muted:#63778b;
+ --green:#16865c;--orange:#e88b27;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(125deg,#102b50,#1265ad);color:white;padding:22px 17px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800}.brand span{color:var(--cyan)}
+.tagline{font-size:12px;border-left:3px solid var(--cyan);padding-left:10px;color:#dcecff}
+.hero{max-width:1100px;margin:30px auto 10px}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:10px 0}
+.hero p{max-width:780px;color:#e0efff}
+.tag{display:inline-block;background:#dff7f3;color:#08796e;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
+.card{background:white;border:1px solid #e1ebf4;border-radius:17px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #102b500d}
+h2{color:var(--navy);font-size:23px;margin:0 0 13px}
+h3{color:#145a9e;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:#f1f7fd;border:1px solid #dce9f5;border-radius:13px;padding:15px}
+.tile strong{display:block;color:var(--navy);margin-bottom:5px}
+.visual{background:linear-gradient(135deg,#e9f5ff,#effbf9);border-radius:15px;padding:15px;text-align:center;margin:15px 0}
+.visual svg{max-width:100%;height:auto}
+.formula{font-size:27px;color:#145a9e;font-weight:bold}
+.note{background:#eefaf8;border-left:4px solid var(--cyan);padding:13px;border-radius:8px;margin:14px 0}
+.warning{background:#fff6e9;border-left:4px solid var(--orange);padding:13px;border-radius:8px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d9e4ef;padding:10px;text-align:center}
+th{background:#eaf3fb;color:var(--navy)}
+label{display:block;font-weight:bold;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9e7;border-radius:9px;font-size:15px;margin:4px 0 10px;background:white}
+button{background:var(--blue);color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
+button:hover{filter:brightness(.94)}
+.result{background:#edf8f5;border-radius:10px;padding:12px;margin-top:10px;min-height:42px;font-weight:bold}
+.question{border:1px solid #e0eaf3;border-radius:12px;padding:13px;margin:12px 0}
+.question label{font-weight:normal}
+.calcbox{background:#f2f7fc;border:1px solid #dce8f3;padding:17px;border-radius:14px}
+.score{color:var(--green);font-size:19px}
+.back{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:12px 18px;border-radius:10px;font-weight:bold}
+footer{background:var(--navy);color:#dce9f7;text-align:center;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="brand">EDU <span>SCIENCE</span></div>
+   <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <strong>FIZIKË · KLASA 9</strong>
+ </div>
+ <div class="hero">
+  <span class="tag">TEMA 16 · VEPRIMTARI PRAKTIKE</span>
+  <h1>Studimi i dendësisë së trupave të ngurtë dhe lëngjeve</h1>
+  <p>Si mund ta përcaktojmë dendësinë e një trupi ose të një lëngu duke matur masën dhe vëllimin e tyre?</p>
+ </div>
+</header>
+
+<main>
+
+<section class="card">
+ <h2>1. Situatë nga jeta e përditshme</h2>
+ <p>Mendo sikur ke dy trupa me madhësi pothuajse të njëjtë, por njëri është prej druri dhe tjetri prej metali. A kanë të njëjtën masë? Zakonisht jo. Për të kuptuar ndryshimin, duhet të krahasojmë masën e tyre me vëllimin që zënë.</p>
+ <div class="visual">
+  <svg viewBox="0 0 620 220" role="img" aria-label="Krahasimi i një kubi druri me një kub metali">
+   <polygon points="100,85 160,50 220,85 160,120" fill="#dca66b" stroke="#87552a" stroke-width="2"/>
+   <polygon points="100,85 160,120 160,190 100,155" fill="#b77b43" stroke="#87552a" stroke-width="2"/>
+   <polygon points="160,120 220,85 220,155 160,190" fill="#98602f" stroke="#87552a" stroke-width="2"/>
+   <polygon points="370,85 430,50 490,85 430,120" fill="#c5d3df" stroke="#60748a" stroke-width="2"/>
+   <polygon points="370,85 430,120 430,190 370,155" fill="#8499aa" stroke="#60748a" stroke-width="2"/>
+   <polygon points="430,120 490,85 490,155 430,190" fill="#a6b8c7" stroke="#60748a" stroke-width="2"/>
+   <text x="160" y="210" text-anchor="middle" font-size="15" fill="#87552a" font-weight="bold">Dru</text>
+   <text x="430" y="210" text-anchor="middle" font-size="15" fill="#43586d" font-weight="bold">Metal</text>
+  </svg>
+  <strong>Pyetja:</strong> Si mund ta provojmë me matje se cili material ka dendësi më të madhe?
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="tile"><strong>Niveli bazë</strong>Identifikon mjetet për matjen e masës dhe vëllimit.</div>
+  <div class="tile"><strong>Niveli mesatar</strong>Përcakton dendësinë e një trupi të ngurtë dhe të një lëngu duke përdorur matjet.</div>
+  <div class="tile"><strong>Niveli i avancuar</strong>Analizon rezultatet eksperimentale, krahason dendësitë dhe vlerëson burimet e pasaktësisë në matje.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Teoria që na nevojitet</h2>
+ <p>Dendësia tregon masën e një lënde për njësi vëllimi.</p>
+ <div class="visual"><div class="formula">ρ = m / V</div>
+  <p>ρ – dendësia, m – masa, V – vëllimi</p>
+ </div>
+ <p>Nga kjo formulë mund të nxjerrim:</p>
+ <div class="grid">
+  <div class="tile"><strong>Për dendësinë</strong>ρ = m / V</div>
+  <div class="tile"><strong>Për masën</strong>m = ρ · V</div>
+  <div class="tile"><strong>Për vëllimin</strong>V = m / ρ</div>
+ </div>
+ <p>Njësia SI e dendësisë është kg/m³. Në laborator përdoret shpesh edhe g/cm³.</p>
+ <div class="note"><strong>Kujto:</strong> 1 g/cm³ = 1000 kg/m³. Para se të përdorësh formulën, sigurohu që njësitë janë të përshtatshme dhe të njëtrajtshme.</div>
+</section>
+
+<section class="card">
+ <h2>4. Mjetet dhe materialet</h2>
+ <div class="grid">
+  <div class="tile"><strong><span>⚖️</span> Peshore</strong>Për matjen e masës së trupit ose lëngut.</div>
+  <div class="tile"><strong>📏 Vizore</strong>Për matjen e përmasave të trupave të rregullt.</div>
+  <div class="tile"><strong>🧪 Cilindër i shkallëzuar</strong>Për matjen e vëllimit të lëngjeve dhe zhvendosjes së ujit.</div>
+  <div class="tile"><strong>💧 Ujë</strong>Për matjen e vëllimit të trupit me zhytje.</div>
+  <div class="tile"><strong>🧊 Trup i ngurtë</strong>Një objekt i vogël, i sigurt dhe që nuk tretet në ujë.</div>
+  <div class="tile"><strong>🥛 Lëng</strong>Ujë ose një lëng tjetër i përshtatshëm për matje.</div>
+ </div>
+ <div class="warning">Përdor vetëm objekte të pastra, të sigurta dhe që nuk treten ose reagojnë me ujin. Mos përdor objekte elektrike, bateri, substanca të panjohura ose enë të brishta pa mbikëqyrje.</div>
+</section>
+
+<section class="card">
+ <h2>5. Pjesa A – Përcaktimi i dendësisë së një trupi të ngurtë</h2>
+ <h3>Metoda 1: Trup me formë të rregullt</h3>
+ <p>Nëse trupi ka formë kubi ose paralelepipedi, mund të matim përmasat dhe të llogarisim vëllimin.</p>
+ <div class="visual">
+  <svg viewBox="0 0 570 210" role="img" aria-label="Paralelepiped me përmasat gjatësi, gjerësi dhe lartësi">
+   <polygon points="150,70 280,35 410,70 280,105" fill="#9bd9e9" stroke="#1677d2" stroke-width="2"/>
+   <polygon points="150,70 280,105 280,175 150,140" fill="#5caed4" stroke="#1677d2" stroke-width="2"/>
+   <polygon points="280,105 410,70 410,140 280,175" fill="#2d83b9" stroke="#1677d2" stroke-width="2"/>
+   <path d="M150 155 L280 190" stroke="#e88b27" stroke-width="2"/>
+   <text x="215" y="197" fill="#a35c0d" font-size="13" text-anchor="middle">Gjatësia</text>
+   <text x="420" y="110" fill="#145a9e" font-size="13">Lartësia</text>
+   <text x="325" y="28" fill="#145a9e" font-size="13">Gjerësia</text>
+  </svg>
+ </div>
+ <p>Vëllimi i paralelepipedës llogaritet me formulën:</p>
+ <div class="visual"><div class="formula">V = a · b · h</div></div>
+ <ol>
+  <li>Mat masën e trupit me peshore.</li>
+  <li>Mat gjatësinë, gjerësinë dhe lartësinë.</li>
+  <li>Llogarit vëllimin duke shumëzuar tri përmasat.</li>
+  <li>Llogarit dendësinë me formulën ρ = m/V.</li>
+ </ol>
+
+ <h3>Shembull</h3>
+ <p>Një trup ka masë 240 g dhe përmasa 4 cm, 3 cm dhe 2 cm.</p>
+ <p>V = 4 · 3 · 2 = 24 cm³</p>
+ <p>ρ = 240 / 24 = <strong>10 g/cm³</strong>.</p>
+
+ <h3>Metoda 2: Trup me formë të parregullt</h3>
+ <p>Për një trup që nuk ka formë të rregullt, vëllimi mund të përcaktohet me metodën e zhvendosjes së ujit.</p>
+ <div class="visual">
+  <svg viewBox="0 0 620 240" role="img" aria-label="Matja e vëllimit me zhvendosjen e ujit në cilindër të shkallëzuar">
+   <rect x="95" y="35" width="135" height="170" rx="10" fill="#fff" stroke="#55718a" stroke-width="4"/>
+   <rect x="101" y="105" width="123" height="94" fill="#72c7eb"/>
+   <path d="M101 105 H224" stroke="#1677d2" stroke-width="3"/>
+   <text x="162" y="23" text-anchor="middle" font-size="14" fill="#102b50">Fillimisht</text>
+   <text x="162" y="224" text-anchor="middle" font-size="13" fill="#60748a">V₁ = 50 ml</text>
+   <rect x="385" y="35" width="135" height="170" rx="10" fill="#fff" stroke="#55718a" stroke-width="4"/>
+   <rect x="391" y="75" width="123" height="124" fill="#72c7eb"/>
+   <path d="M391 75 H514" stroke="#1677d2" stroke-width="3"/>
+   <ellipse cx="455" cy="145" rx="24" ry="18" fill="#9aabb9" stroke="#526879" stroke-width="2"/>
+   <text x="452" y="23" text-anchor="middle" font-size="14" fill="#102b50">Pas zhytjes</text>
+   <text x="452" y="224" text-anchor="middle" font-size="13" fill="#60748a">V₂ = 70 ml</text>
+   <path d="M250 120 H350" stroke="#45b8a9" stroke-width="4" stroke-linecap="round"/>
+   <path d="M338 110 L350 120 L338 130" fill="none" stroke="#45b8a9" stroke-width="4"/>
+   <text x="300" y="103" text-anchor="middle" font-size="13" fill="#08796e">Zhytja</text>
+  </svg>
+ </div>
+ <ol>
+  <li>Hidh ujë në cilindrin e shkallëzuar dhe lexo vëllimin fillestar V₁.</li>
+  <li>Vendos me kujdes trupin në ujë, në mënyrë që të zhytet plotësisht.</li>
+  <li>Lexo vëllimin e ri V₂.</li>
+  <li>Llogarit vëllimin e trupit: V = V₂ − V₁.</li>
+  <li>Mat masën e trupit dhe llogarit dendësinë.</li>
+ </ol>
+ <div class="note"><strong>Shembull:</strong> V₁ = 50 ml dhe V₂ = 70 ml. Vëllimi i trupit është 70 − 50 = 20 ml = 20 cm³.</div>
+</section>
+
+<section class="card">
+ <h2>6. Pjesa B – Përcaktimi i dendësisë së një lëngu</h2>
+ <p>Për të gjetur dendësinë e një lëngu, duhet të njohim masën dhe vëllimin e tij.</p>
+ <ol>
+  <li>Mat masën e një ene të pastër dhe të thatë.</li>
+  <li>Hidh në enë një vëllim të njohur lëngu.</li>
+  <li>Mat masën e enës bashkë me lëngun.</li>
+  <li>Gjej masën e lëngut duke zbritur masën e enës bosh.</li>
+  <li>Llogarit dendësinë duke pjesëtuar masën e lëngut me vëllimin e tij.</li>
+ </ol>
+ <div class="visual">
+  <svg viewBox="0 0 580 190" role="img" aria-label="Enë me lëng mbi peshore">
+   <rect x="205" y="20" width="170" height="115" rx="12" fill="#fff" stroke="#52718c" stroke-width="4"/>
+   <path d="M210 75 H370 V130 H210 Z" fill="#70c5e9"/>
+   <path d="M210 75 H370" stroke="#1677d2" stroke-width="3"/>
+   <rect x="175" y="139" width="230" height="25" rx="8" fill="#9aabb9"/>
+   <rect x="245" y="164" width="90" height="10" rx="4" fill="#526879"/>
+   <text x="290" y="53" text-anchor="middle" font-size="16" fill="#145a9e" font-weight="bold">Lëngu</text>
+   <text x="290" y="184" text-anchor="middle" font-size="12" fill="#60748a">Skemë ilustruese e matjes së masës</text>
+  </svg>
+ </div>
+ <h3>Shembull</h3>
+ <p>Masa e enës bosh është 100 g. Masa e enës me 100 ml lëng është 190 g.</p>
+ <p>Masa e lëngut = 190 − 100 = 90 g.</p>
+ <p>ρ = 90 g / 100 cm³ = <strong>0,9 g/cm³</strong>.</p>
+ <div class="warning">Për të lexuar saktë vëllimin në cilindër të shkallëzuar, vendosi sytë në nivelin e sipërfaqes së lëngut. Për ujë dhe shumicën e lëngjeve të zakonshme, lexo pjesën e poshtme të meniskut.</div>
+</section>
+
+<section class="card">
+ <h2>7. Tabela e rezultateve eksperimentale</h2>
+ <p>Plotëso tabelat me matjet e tua. Vlerat e mëposhtme janë vetëm shembuj orientues, jo rezultate që duhet t'i kopjosh si matje reale.</p>
+
+ <h3>Trupi i ngurtë</h3>
+ <table>
+  <tr><th>Madhësia</th><th>Matja shembull</th><th>Matja ime</th></tr>
+  <tr><td>Masa</td><td>240 g</td><td><input id="solidMass" placeholder="g"></td></tr>
+  <tr><td>Gjatësia</td><td>4 cm</td><td><input id="solidLength" placeholder="cm"></td></tr>
+  <tr><td>Gjerësia</td><td>3 cm</td><td><input id="solidWidth" placeholder="cm"></td></tr>
+  <tr><td>Lartësia</td><td>2 cm</td><td><input id="solidHeight" placeholder="cm"></td></tr>
+ </table>
+ <button onclick="calculateSolid()">Llogarit dendësinë e trupit</button>
+ <div class="result" id="solidResult">Rezultati do të shfaqet këtu.</div>
+
+ <h3>Lëngu</h3>
+ <table>
+  <tr><th>Madhësia</th><th>Matja ime</th></tr>
+  <tr><td>Masa e enës bosh (g)</td><td><input id="emptyMass" type="number" step="any"></td></tr>
+  <tr><td>Masa e enës me lëng (g)</td><td><input id="fullMass" type="number" step="any"></td></tr>
+  <tr><td>Vëllimi i lëngut (ml)</td><td><input id="liquidVolume" type="number" step="any"></td></tr>
+ </table>
+ <button onclick="calculateLiquid()">Llogarit dendësinë e lëngut</button>
+ <div class="result" id="liquidResult">Rezultati do të shfaqet këtu.</div>
+</section>
+
+<section class="card">
+ <h2>8. Kalkulatori i dendësisë</h2>
+ <p>Përdore për të llogaritur dendësinë, masën ose vëllimin. Për të shmangur gabimet, zgjidh njësitë e duhura dhe përdor të njëjtin sistem njësish.</p>
+ <div class="calcbox">
+  <label for="calcMode">Zgjidh madhësinë që kërkon:</label>
+  <select id="calcMode" onchange="updateCalc()">
+   <option value="density">Dendësinë (ρ)</option>
+   <option value="mass">Masën (m)</option>
+   <option value="volume">Vëllimin (V)</option>
+  </select>
+  <div id="calcFields"></div>
+  <button onclick="calculateDensity()">Llogarit</button>
+  <button onclick="clearDensity()">Pastro</button>
+  <div class="result" id="densityResult">Rezultati do të shfaqet këtu.</div>
+ </div>
+ <div class="note">Kalkulatori përdor kg për masën, m³ për vëllimin dhe kg/m³ për dendësinë. Për matjet në g dhe cm³, mund të përdorësh llogaritjet e veçanta në tabelat e mësipërme.</div>
+</section>
+
+<section class="card">
+ <h2>9. Analizimi i rezultateve</h2>
+ <ol>
+  <li>Pse duhet të matim masën dhe vëllimin për të përcaktuar dendësinë?</li>
+  <li>Pse përdorim zhvendosjen e ujit për trupat me formë të parregullt?</li>
+  <li>Çfarë ndodh me rezultatin nëse lexojmë gabim nivelin e ujit?</li>
+  <li>Pse duhet të zbresim masën e enës bosh kur përcaktojmë masën e lëngut?</li>
+  <li>Si mund të ndikojë saktësia e peshores në rezultatin përfundimtar?</li>
+ </ol>
+ <div class="note"><strong>Mbaj mend:</strong> Matjet laboratorike kanë gjithmonë një pasiguri të caktuar. Përsëritja e matjeve dhe përdorimi i mjeteve të përshtatshme ndihmojnë në përmirësimin e rezultateve.</div>
+</section>
+
+<section class="card">
+ <h2>10. Ushtrime për përforcim</h2>
+
+ <div class="question">
+  <strong>1. Një trup ka masën 150 g dhe vëllimin 50 cm³. Gjej dendësinë.</strong>
+  <button onclick="showAnswer('ex1','ρ = 150 / 50 = 3 g/cm³.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex1">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>2. Vëllimi fillestar i ujit është 40 ml. Pas zhytjes së një trupi bëhet 65 ml. Sa është vëllimi i trupit?</strong>
+  <button onclick="showAnswer('ex2','V = 65 − 40 = 25 ml = 25 cm³.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex2">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>3. Masa e enës bosh është 80 g, ndërsa me lëng është 230 g. Vëllimi i lëngut është 150 ml. Gjej dendësinë.</strong>
+  <button onclick="showAnswer('ex3','Masa e lëngut = 230 − 80 = 150 g. ρ = 150 / 150 = 1 g/cm³.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex3">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>4. Një trup ka dendësi 2,5 g/cm³ dhe vëllim 20 cm³. Gjej masën.</strong>
+  <button onclick="showAnswer('ex4','m = ρ · V = 2,5 · 20 = 50 g.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex4">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>5. Një trup ka masën 600 g dhe dendësinë 3 g/cm³. Gjej vëllimin.</strong>
+  <button onclick="showAnswer('ex5','V = m / ρ = 600 / 3 = 200 cm³.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex5">Zgjidhja është e fshehur.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>11. Sfida e arsyetimit</h2>
+ <p>Dy trupa A dhe B kanë vëllim të njëjtë prej 30 cm³. Trupi A ka masë 90 g, ndërsa trupi B ka masë 240 g.</p>
+ <p><strong>Pyetje:</strong> Llogarit dendësinë e secilit trup. Cili ka dendësi më të madhe dhe sa herë më e madhe është ajo?</p>
+ <button onclick="showAnswer('challenge','ρA = 90/30 = 3 g/cm³. ρB = 240/30 = 8 g/cm³. Trupi B ka dendësi 8/3 ≈ 2,67 herë më të madhe.')">Shfaq zgjidhjen</button>
+ <div class="result" id="challenge">Zgjidhja është e fshehur.</div>
+</section>
+
+<section class="card">
+ <h2>12. Testo njohuritë</h2>
+ <form id="quiz">
+  <div class="question">
+   <strong>1. Cila formulë përdoret për dendësinë?</strong>
+   <label><input type="radio" name="q1" value="a"> ρ = m/V</label>
+   <label><input type="radio" name="q1" value="b"> ρ = V/m</label>
+   <label><input type="radio" name="q1" value="c"> ρ = m · V</label>
+  </div>
+  <div class="question">
+   <strong>2. Si përcaktohet vëllimi i një trupi me formë të parregullt?</strong>
+   <label><input type="radio" name="q2" value="a"> Duke matur vetëm gjatësinë</label>
+   <label><input type="radio" name="q2" value="b"> Me metodën e zhvendosjes së lëngut</label>
+   <label><input type="radio" name="q2" value="c"> Duke matur temperaturën</label>
+  </div>
+  <div class="question">
+   <strong>3. Pse matet masa e enës bosh?</strong>
+   <label><input type="radio" name="q3" value="a"> Për të gjetur masën e vetë lëngut me zbritje</label>
+   <label><input type="radio" name="q3" value="b"> Për të rritur vëllimin</label>
+   <label><input type="radio" name="q3" value="c"> Për të ndryshuar dendësinë e lëngut</label>
+  </div>
+  <div class="question">
+   <strong>4. Një trup ka masën 100 g dhe vëllimin 20 cm³. Dendësia është:</strong>
+   <label><input type="radio" name="q4" value="a"> 2 g/cm³</label>
+   <label><input type="radio" name="q4" value="b"> 5 g/cm³</label>
+   <label><input type="radio" name="q4" value="c"> 20 g/cm³</label>
+  </div>
+  <div class="question">
+   <strong>5. Cila veprimtari ndihmon në përmirësimin e saktësisë së matjes?</strong>
+   <label><input type="radio" name="q5" value="a"> Të hamendësojmë vlerat</label>
+   <label><input type="radio" name="q5" value="b"> Të shmangim përdorimin e peshores</label>
+   <label><input type="radio" name="q5" value="c"> Të përsërisim matjet dhe t'i krahasojmë</label>
+  </div>
+  <button type="button" onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" onclick="document.getElementById('quizResult').textContent='Rezultati do të shfaqet këtu.'">Rifillo testin</button>
+ </form>
+ <div class="result" id="quizResult">Rezultati do të shfaqet këtu.</div>
+</section>
+
+<section class="card">
+ <h2>13. Përfundimi i veprimtarisë</h2>
+ <p>Në këtë veprimtari mësuam se dendësia mund të përcaktohet duke matur masën dhe vëllimin e një lënde.</p>
+ <ul>
+  <li>Për trupat me formë të rregullt, vëllimi mund të llogaritet nga përmasat.</li>
+  <li>Për trupat me formë të parregullt, vëllimi mund të gjendet me zhvendosjen e ujit.</li>
+  <li>Për lëngjet, masa e lëngut gjendet duke zbritur masën e enës bosh nga masa e enës me lëng.</li>
+  <li>Dendësia llogaritet me formulën ρ = m/V.</li>
+  <li>Matjet e kujdesshme ndihmojnë në marrjen e rezultateve më të besueshme.</li>
+ </ul>
+ <div class="note"><strong>Pyetja përfundimtare:</strong> Nëse dy trupa kanë të njëjtën masë, por vëllime të ndryshme, cili ka dendësi më të madhe? Shpjego përgjigjen.</div>
+</section>
+
+<a class="back" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+
+</main>
+
+<footer>
+ EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function calculateSolid(){
+ const m=Number(document.getElementById('solidMass').value);
+ const a=Number(document.getElementById('solidLength').value);
+ const b=Number(document.getElementById('solidWidth').value);
+ const h=Number(document.getElementById('solidHeight').value);
+ const out=document.getElementById('solidResult');
+ const ids=['solidMass','solidLength','solidWidth','solidHeight'];
+ if(ids.some(id=>document.getElementById(id).value==='')||m<=0||a<=0||b<=0||h<=0){
+  out.textContent='Vendos vlera pozitive për masën dhe të tria përmasat.';
+  return;
+ }
+ const V=a*b*h;
+ const rho=m/V;
+ out.textContent='Vëllimi = '+V.toLocaleString('sq-AL')+' cm³. Dendësia = '+rho.toLocaleString('sq-AL',{maximumFractionDigits:4})+' g/cm³.';
+}
+function calculateLiquid(){
+ const e=document.getElementById('emptyMass').value;
+ const f=document.getElementById('fullMass').value;
+ const v=document.getElementById('liquidVolume').value;
+ const out=document.getElementById('liquidResult');
+ if(e===''||f===''||v===''||Number(e)<0||Number(f)<=Number(e)||Number(v)<=0){
+  out.textContent='Kontrollo të dhënat: masa me lëng duhet të jetë më e madhe se masa e enës bosh dhe vëllimi duhet të jetë pozitiv.';
+  return;
+ }
+ const m=Number(f)-Number(e);
+ const rho=m/Number(v);
+ out.textContent='Masa e lëngut = '+m.toLocaleString('sq-AL')+' g. Dendësia = '+rho.toLocaleString('sq-AL',{maximumFractionDigits:4})+' g/cm³.';
+}
+function updateCalc(){
+ const mode=document.getElementById('calcMode').value;
+ const fields=document.getElementById('calcFields');
+ if(mode==='density'){
+  fields.innerHTML='<label>Masa m (kg)</label><input id="massInput" type="number" min="0" step="any" placeholder="p.sh. 2">'+
+  '<label>Vëllimi V (m³)</label><input id="volumeInput" type="number" min="0" step="any" placeholder="p.sh. 0.002">';
+ }else if(mode==='mass'){
+  fields.innerHTML='<label>Dendësia ρ (kg/m³)</label><input id="rhoInput" type="number" min="0" step="any" placeholder="p.sh. 1000">'+
+  '<label>Vëllimi V (m³)</label><input id="volumeInput" type="number" min="0" step="any" placeholder="p.sh. 0.002">';
+ }else{
+  fields.innerHTML='<label>Masa m (kg)</label><input id="massInput" type="number" min="0" step="any" placeholder="p.sh. 2">'+
+  '<label>Dendësia ρ (kg/m³)</label><input id="rhoInput" type="number" min="0" step="any" placeholder="p.sh. 1000">';
+ }
+ document.getElementById('densityResult').textContent='Rezultati do të shfaqet këtu.';
+}
+function calculateDensity(){
+ const mode=document.getElementById('calcMode').value;
+ const out=document.getElementById('densityResult');
+ let result;
+ if(mode==='density'){
+  const m=document.getElementById('massInput').value;
+  const v=document.getElementById('volumeInput').value;
+  if(m===''||v===''||Number(m)<=0||Number(v)<=0){out.textContent='Vendos masë dhe vëllim më të mëdhenj se zero.';return;}
+  result=Number(m)/Number(v);
+  out.textContent='Dendësia ρ = '+result.toLocaleString('sq-AL',{maximumFractionDigits:6})+' kg/m³';
+ }else if(mode==='mass'){
+  const r=document.getElementById('rhoInput').value;
+  const v=document.getElementById('volumeInput').value;
+  if(r===''||v===''||Number(r)<=0||Number(v)<=0){out.textContent='Vendos dendësi dhe vëllim më të mëdhenj se zero.';return;}
+  result=Number(r)*Number(v);
+  out.textContent='Masa m = '+result.toLocaleString('sq-AL',{maximumFractionDigits:6})+' kg';
+ }else{
+  const m=document.getElementById('massInput').value;
+  const r=document.getElementById('rhoInput').value;
+  if(m===''||r===''||Number(m)<=0||Number(r)<=0){out.textContent='Vendos masë dhe dendësi më të mëdha se zero.';return;}
+  result=Number(m)/Number(r);
+  out.textContent='Vëllimi V = '+result.toLocaleString('sq-AL',{maximumFractionDigits:6})+' m³';
+ }
+}
+function clearDensity(){updateCalc();}
+function showAnswer(id,answer){document.getElementById(id).textContent=answer;}
+function gradeQuiz(){
+ const answers={q1:'a',q2:'b',q3:'a',q4:'b',q5:'c'};
+ let score=0,missing=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)missing++;
+  else if(selected.value===answers[q])score++;
+ }
+ document.getElementById('quizResult').innerHTML=
+ '<span class="score">Rezultati: '+score+'/5</span><br>'+
+ (missing?'Pyetje pa përgjigje: '+missing+'. ':'')+
+ (score===5?'Shkëlqyeshëm!':score>=3?'Mirë! Rishiko përgjigjet e gabuara.':'Rilexo mësimin dhe provo përsëri.');
+}
+updateCalc();
+</script>
+</body>
+</html>
