@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A e përçon uji elektricitetin? | Fizikë Klasa 6 – EDU SCIENCE</title>
+<meta name="description" content="Mëso pse uji i zakonshëm mund të përçojë elektricitetin dhe si ndikojnë substancat e tretura në të.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --ink:#20334d;--shadow:0 10px 30px rgba(16,43,80,.10)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f4f8fd;line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800}.brand span{color:var(--cyan)}
+.header-sub{font-size:12px;color:#d5e7fa}
+.hero{background:linear-gradient(125deg,#102b50,#1267ad 75%,#1598c7);color:white;padding:52px 6%;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;right:-60px;top:-100px;border:2px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.03)}
+.hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:rgba(69,214,197,.16);color:#a9fff2;border-radius:30px;padding:6px 13px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:15px 0}
+.hero p{max-width:720px;color:#e3f1ff;font-size:17px}
+main{max-width:1050px;margin:30px auto;padding:0 18px}
+.section{background:white;padding:25px;border-radius:18px;box-shadow:var(--shadow);margin-bottom:22px}
+h2{color:var(--navy);font-size:24px;margin:0 0 14px}
+h3{color:#155d9e;margin:18px 0 8px}
+.intro{background:#effbfa;border-left:5px solid var(--cyan);padding:16px 18px;border-radius:10px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f2f7ff;border:1px solid #dceaff;padding:16px;border-radius:13px}
+.outcome strong{display:block;color:#1267ad;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{padding:18px;border-radius:14px;border:1px solid #e0eaf5;background:#f8fbff}
+.card .emoji{font-size:34px}
+.info,.note{padding:14px 17px;border-radius:9px;margin:15px 0}
+.info{background:#eef8ff;border-left:5px solid var(--blue)}
+.note{background:#fff8e8;border-left:5px solid #e9ad35}
+.diagram{background:linear-gradient(145deg,#f0f8ff,#e9f5ff);border-radius:15px;padding:12px;overflow:hidden}
+.diagram svg{width:100%;height:auto;display:block}
+.activity{background:#f0fbf8;border:1px solid #c9eee5;padding:18px;border-radius:14px}
+.simulator{background:#f3f8ff;border-radius:14px;padding:17px}
+select{padding:11px;border:1px solid #bdcfe2;border-radius:9px;font-size:15px;background:white;max-width:100%;width:100%}
+.sim-visual{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.part{background:white;border:2px solid #c9d9eb;border-radius:12px;padding:13px;text-align:center;min-width:85px}
+.part .emoji{font-size:30px}
+.wire{height:5px;width:32px;background:#8299b2;border-radius:10px}
+#lamp{font-size:38px}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:14px;margin:5px 4px 5px 0}
+button:hover{filter:brightness(.93)}
+button.secondary{background:#e7f0fa;color:#174b7c}
+.quiz-question{padding:15px;border:1px solid #e1eaf4;border-radius:12px;margin:13px 0;background:#fbfdff}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:12px}
+.summary{background:linear-gradient(120deg,#eaf7ff,#effcf9);padding:20px;border-radius:14px}
+.back{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:12px 19px;border-radius:10px;font-weight:bold}
+footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
+@media(max-width:700px){.outcomes,.cards{grid-template-columns:1fr}.section{padding:19px}.hero{padding:42px 6%}.wire{width:15px}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="brand">⚛ EDU <span>SCIENCE</span></div>
+  <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <div style="font-size:13px;color:#dcecff">FIZIKË • KLASA 6</div>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <span class="eyebrow">TEMA 5 • ELEKTRICITETI</span>
+  <h1>A e përçon uji elektricitetin?</h1>
+  <p>Uji është i domosdoshëm për jetën, por çfarë ndodh kur ai bie në kontakt me elektricitetin? Zbulo pse uji i zakonshëm mund të jetë përçues dhe pse duhet të tregohemi shumë të kujdesshëm!</p>
+ </div>
+</section>
+
+<main>
+<section class="section">
+ <h2>🔎 Situatë nga jeta e përditshme</h2>
+ <div class="intro">
+  Imagjino se në kuzhinë derdhet ujë pranë një pajisjeje elektrike. A është e sigurt ta prekësh pajisjen ose ta fshish ujin menjëherë?
+  <br><strong>Jo! Uji mund të krijojë rrezik nga goditja elektrike.</strong>
+ </div>
+ <p>Pse ndodh kjo? Për ta kuptuar, duhet të mësojmë se çfarë përmban uji dhe si mund të përcjellë rrymën elektrike.</p>
+</section>
+
+<section class="section">
+ <h2>🎯 Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="outcome"><strong>Niveli bazë</strong>Identifikon se uji i zakonshëm mund të përçojë elektricitetin.</div>
+  <div class="outcome"><strong>Niveli mesatar</strong>Shpjegon rolin e kripërave dhe mineraleve të tretura në përcjelljen e rrymës.</div>
+  <div class="outcome"><strong>Niveli i avancuar</strong>Dallon ujin e pastër shumë të pastruar nga uji i zakonshëm dhe shpjegon rreziqet e kontaktit të ujit me pajisjet elektrike.</div>
+ </div>
+</section>
+
+<section class="section">
+ <h2>💧 A e përçon uji elektricitetin?</h2>
+ <p>Përgjigjja është: <strong>uji i zakonshëm mund ta përçojë elektricitetin.</strong> Kjo ndodh sepse në të gjenden zakonisht substanca të tretura, si kripëra dhe minerale.</p>
+ <p>Kur këto substanca treten në ujë, një pjesë e tyre formojnë grimca të vogla me ngarkesë elektrike, të quajtura <strong>jone</strong>. Jonet mund të lëvizin në ujë dhe të ndihmojnë në përcjelljen e rrymës elektrike.</p>
+ <div class="info">
+  <strong>Mbaj mend:</strong> Në ujin e zakonshëm mund të ketë jone të tretura. Sa më shumë jone të lëvizshme të ketë, aq më mirë mund të përçojë ai elektricitetin, në kushte të krahasueshme.
+ </div>
+ <h3>Çfarë është joni?</h3>
+ <p>Joni është një atom ose grup atomesh që ka ngarkesë elektrike. Për shembull, kur kripa e kuzhinës tretet në ujë, ajo ndahet në jone natriumi dhe kloruri.</p>
+ <div class="diagram">
+  <svg viewBox="0 0 700 260" role="img" aria-label="Ilustrim i joneve në ujë">
+   <rect x="30" y="35" width="640" height="190" rx="18" fill="#bce8fa" stroke="#4d9cc9" stroke-width="3"/>
+   <g fill="#fff" stroke="#4d9cc9" stroke-width="2">
+    <circle cx="110" cy="90" r="24"/><circle cx="250" cy="165" r="24"/>
+    <circle cx="390" cy="90" r="24"/><circle cx="550" cy="160" r="24"/>
+   </g>
+   <g fill="#176fc1" font-size="17" text-anchor="middle">
+    <text x="110" y="96">H₂O</text><text x="250" y="171">H₂O</text>
+    <text x="390" y="96">H₂O</text><text x="550" y="166">H₂O</text>
+   </g>
+   <circle cx="180" cy="115" r="18" fill="#e9a22a"/><text x="180" y="121" font-size="16" fill="#fff" text-anchor="middle">+</text>
+   <circle cx="320" cy="175" r="18" fill="#7756ba"/><text x="320" y="181" font-size="16" fill="#fff" text-anchor="middle">−</text>
+   <circle cx="480" cy="90" r="18" fill="#e9a22a"/><text x="480" y="96" font-size="16" fill="#fff" text-anchor="middle">+</text>
+   <text x="45" y="250" font-size="13" fill="#183b60">Model ilustrues: uji me jone të tretura.</text>
+  </svg>
+ </div>
+ <p><small>Skemë e thjeshtuar. Ngjyrat dhe pozicionet nuk paraqesin madhësinë apo largësinë reale të grimcave.</small></p>
+</section>
+
+<section class="section">
+ <h2>🧪 A janë të gjitha llojet e ujit njësoj përçues?</h2>
+ <div class="cards">
+  <div class="card">
+   <div class="emoji">🚰</div>
+   <h3>Uji i rubinetit</h3>
+   <p>Zakonisht përmban minerale dhe jone të tretura, prandaj mund të përcjellë rrymën elektrike.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🌊</div>
+   <h3>Uji i detit</h3>
+   <p>Përmban shumë kripëra të tretura dhe është përçues i mirë krahasuar me ujin e pastër shumë të pastruar.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🧂</div>
+   <h3>Uji me kripë</h3>
+   <p>Kripa tretet dhe formon jone që ndihmojnë në përcjelljen e rrymës elektrike.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🧴</div>
+   <h3>Uji i distiluar</h3>
+   <p>Kur është shumë i pastër, përmban shumë pak jone dhe e përçon elektricitetin shumë më dobët se uji i zakonshëm.</p>
+  </div>
+ </div>
+ <div class="note">
+  <strong>Kujdes:</strong> Uji i distiluar nuk është domosdoshmërisht izolues i përsosur. Ai mund të marrë papastërti dhe jone nga ajri ose nga ena ku ruhet.
+ </div>
+</section>
+
+<section class="section">
+ <h2>🎮 Laboratori virtual: Krahaso llojet e ujit</h2>
+ <p>Zgjidh një lloj uji dhe vëzhgo modelin mësimor të përcjelljes së elektricitetit.</p>
+ <div class="simulator">
+  <label for="waterType"><strong>Zgjidh llojin e ujit:</strong></label><br><br>
+  <select id="waterType">
+   <option value="tap">Ujë rubineti</option>
+   <option value="sea">Ujë deti</option>
+   <option value="salt">Ujë me kripë</option>
+   <option value="distilled">Ujë i distiluar shumë i pastër</option>
+  </select>
+  <div class="sim-visual">
+   <div class="part"><div class="emoji">🔋</div>Bateria</div>
+   <div class="wire"></div>
+   <div class="part"><div class="emoji">💧</div><strong id="waterLabel">Ujë rubineti</strong></div>
+   <div class="wire"></div>
+   <div class="part"><div id="lamp">💡</div>Llamba</div>
+  </div>
+  <button onclick="testWater()">Provo në simulim</button>
+  <div id="simResult" class="info" aria-live="polite">Zgjidh një lloj uji dhe shtyp butonin.</div>
+  <div class="note">Simulimi paraqet vetëm krahasimin e përgjithshëm. Nuk mat përçueshmërinë reale dhe nuk është udhëzim për të ndërtuar një qark me ujë.</div>
+ </div>
+</section>
+
+<section class="section">
+ <h2>⚠️ Pse uji dhe elektriciteti janë të rrezikshëm?</h2>
+ <p>Uji i zakonshëm mund të përçojë rrymën elektrike. Nëse prekim një pajisje elektrike me duar të lagura ose nëse uji bie mbi një pajisje të lidhur me rrjetin, mund të rrezikohemi nga goditja elektrike.</p>
+ <div class="note">
+  <strong>Rregulla të rëndësishme sigurie:</strong>
+  <ul>
+   <li>Mos prek kurrë priza ose pajisje elektrike me duar të lagura.</li>
+   <li>Mos përdor pajisje elektrike pranë ujit.</li>
+   <li>Mos prek një pajisje elektrike që ka rënë në ujë.</li>
+   <li>Nëse një pajisje bie në ujë, mos u përpiq ta nxjerrësh duke e prekur. Largohu dhe njofto menjëherë një të rritur.</li>
+   <li>Nëse ka ujë pranë instalimeve elektrike, mos e prek dhe mos provo ta pastrosh para se zona të jetë bërë e sigurt nga një person i kualifikuar.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="section">
+ <h2>🧠 Mendo dhe shpjego</h2>
+ <p>Dy gota përmbajnë ujë. Në njërën ka ujë të distiluar shumë të pastër, ndërsa në tjetrën ujë me kripë. Cila prej tyre pritet të përçojë më mirë elektricitetin? Pse?</p>
+ <button class="secondary" onclick="document.getElementById('thinkingAnswer').style.display='block'">Shfaq shpjegimin</button>
+ <div id="thinkingAnswer" class="info" style="display:none">
+  Uji me kripë pritet të përçojë më mirë, sepse kripa e tretur formon jone të lëvizshme. Uji i distiluar shumë i pastër ka shumë pak jone.
+ </div>
+</section>
+
+<section class="section">
+ <h2>📝 Testo njohuritë</h2>
+ <div class="quiz-question">
+  <strong>1. Pse uji i zakonshëm mund të përçojë elektricitetin?</strong>
+  <label><input type="radio" name="q1" value="a"> Sepse përmban jone të tretura</label>
+  <label><input type="radio" name="q1" value="b"> Sepse është gjithmonë i nxehtë</label>
+  <label><input type="radio" name="q1" value="c"> Sepse nuk ka grimca</label>
+ </div>
+ <div class="quiz-question">
+  <strong>2. Cili ujë zakonisht përçon më mirë?</strong>
+  <label><input type="radio" name="q2" value="a"> Uji i distiluar shumë i pastër</label>
+  <label><input type="radio" name="q2" value="b"> Uji me kripë</label>
+  <label><input type="radio" name="q2" value="c"> Të dy përçojnë gjithmonë njësoj</label>
+ </div>
+ <div class="quiz-question">
+  <strong>3. Si quhen grimcat me ngarkesë elektrike që mund të lëvizin në ujë?</strong>
+  <label><input type="radio" name="q3" value="a"> Hije</label>
+  <label><input type="radio" name="q3" value="b"> Jone</label>
+  <label><input type="radio" name="q3" value="c"> Rreze drite</label>
+ </div>
+ <div class="quiz-question">
+  <strong>4. Çfarë duhet të bësh nëse një pajisje elektrike bie në ujë?</strong>
+  <label><input type="radio" name="q4" value="a"> Ta nxjerrësh menjëherë me dorë</label>
+  <label><input type="radio" name="q4" value="b"> Ta prekësh me duar të lagura</label>
+  <label><input type="radio" name="q4" value="c"> Të largohesh dhe të njoftosh një të rritur</label>
+ </div>
+ <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+ <button class="secondary" onclick="resetQuiz()">Provo përsëri</button>
+ <div id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="section">
+ <h2>📌 Përmbledhje</h2>
+ <div class="summary">
+  <ul>
+   <li>Uji i zakonshëm mund të përçojë elektricitetin sepse përmban jone të tretura.</li>
+   <li>Kripërat dhe mineralet e tretura ndihmojnë në përcjelljen e rrymës.</li>
+   <li>Uji i detit dhe uji me kripë zakonisht përçojnë më mirë se uji i distiluar shumë i pastër.</li>
+   <li>Uji i distiluar shumë i pastër e përçon elektricitetin shumë më dobët, por nuk duhet konsideruar izolues i sigurt.</li>
+   <li>Uji pranë pajisjeve elektrike mund të shkaktojë rrezik serioz.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="section" style="text-align:center">
+ <h2>🏁 Urime!</h2>
+ <p>Tani e kupton pse uji i zakonshëm mund të përçojë elektricitetin dhe pse duhet të mbajmë gjithmonë distancë nga pajisjet elektrike kur jemi të lagur.</p>
+ <a class="back" href="klasa-6.html">← Kthehu te temat e Fizikës – Klasa 6</a>
+</section>
+</main>
+
+<footer>EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë</footer>
+
+<script>
+const waterData={
+ tap:{
+  name:"Ujë rubineti",
+  result:"Uji i rubinetit zakonisht përmban jone të tretura dhe mund të përçojë elektricitetin."
+ },
+ sea:{
+  name:"Ujë deti",
+  result:"Uji i detit përmban shumë kripëra të tretura dhe zakonisht është përçues më i mirë se uji i rubinetit."
+ },
+ salt:{
+  name:"Ujë me kripë",
+  result:"Kripa e tretur formon jone të lëvizshme, prandaj uji me kripë mund të përçojë elektricitetin."
+ },
+ distilled:{
+  name:"Ujë i distiluar shumë i pastër",
+  result:"Uji i distiluar shumë i pastër përçon shumë dobët, sepse përmban shumë pak jone."
+ }
+};
+
+function testWater(){
+ const key=document.getElementById("waterType").value;
+ const item=waterData[key];
+ document.getElementById("waterLabel").textContent=item.name;
+ document.getElementById("lamp").textContent=key==="distilled"?"🌑":"💡";
+ document.getElementById("simResult").textContent=item.result;
+}
+document.getElementById("waterType").addEventListener("change",()=>{
+ document.getElementById("waterLabel").textContent=
+ waterData[document.getElementById("waterType").value].name;
+});
+
+function checkQuiz(){
+ const answers={q1:"a",q2:"b",q3:"b",q4:"c"};
+ let score=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected&&selected.value===answers[q])score++;
+ }
+ const messages=[
+  "Lexo edhe një herë mësimin dhe provo përsëri.",
+  "Mirë! Vazhdo të ushtrohesh.",
+  "Punë e mirë! Po i kupton konceptet.",
+  "Shumë mirë! Ke kuptuar pothuajse gjithçka.",
+  "Shkëlqyeshëm! I ke kuptuar të gjitha!"
+ ];
+ document.getElementById("quizResult").textContent=
+ "Rezultati: "+score+"/4. "+messages[score];
+}
+function resetQuiz(){
+ document.querySelectorAll('input[type="radio"]').forEach(el=>el.checked=false);
+ document.getElementById("quizResult").textContent="";
+}
+</script>
+</body>
+</html>
