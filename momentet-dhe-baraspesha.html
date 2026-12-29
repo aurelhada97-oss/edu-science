@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentet dhe baraspesha | Fizikë 9 - EDU SCIENCE</title>
+<meta name="description" content="Mëso baraspeshën e momenteve të forcave me shpjegime, eksperimente virtuale dhe ushtrime për Fizikën 9.">
+
+<style>
+:root{
+--navy:#102b50;
+--blue:#1677d2;
+--cyan:#45d6c5;
+--light:#eef6ff;
+--text:#263b52;
+--green:#159879;
+--red:#d94b4b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#f3f7fc;
+color:var(--text);
+line-height:1.65
+}
+header{
+background:var(--navy);
+color:white;
+padding:15px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+font-size:12px;color:#c9dcef;
+border-left:3px solid var(--cyan);
+padding-left:10px
+}
+nav a{
+color:white;text-decoration:none;
+margin-left:13px;font-size:14px;font-weight:bold
+}
+.hero{
+background:linear-gradient(120deg,#102b50,#176bb5);
+color:white;padding:55px 7%;
+position:relative;overflow:hidden
+}
+.hero:after{
+content:"M₁ = M₂";
+position:absolute;right:4%;top:25px;
+font-size:clamp(35px,8vw,85px);
+font-weight:900;color:rgba(255,255,255,.08);
+transform:rotate(-8deg)
+}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,5vw,47px);margin:10px 0}
+.hero p{max-width:720px;color:#e1efff;font-size:17px}
+.tag{
+display:inline-block;padding:6px 13px;
+border-radius:30px;background:#ffffff1c;
+border:1px solid #ffffff55;color:#a8f4e9;
+font-size:13px;font-weight:bold
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{
+background:white;padding:25px;border-radius:18px;
+margin:22px 0;box-shadow:0 8px 25px #102b5010;
+border:1px solid #e4edf7
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#145b9e}
+.lead{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mini{
+background:#f4f8fd;border:1px solid #e0eaf5;
+border-radius:13px;padding:17px
+}
+.mini h3{margin-top:0}
+.callout{
+background:#eaf5ff;border-left:5px solid var(--blue);
+padding:15px;border-radius:10px;margin:18px 0
+}
+.green{
+background:#eafaf5;border-left:5px solid var(--green);
+padding:15px;border-radius:10px;margin:18px 0
+}
+.formula{
+background:linear-gradient(120deg,#102b50,#176bb5);
+color:white;padding:24px;border-radius:15px;
+text-align:center;margin:20px 0
+}
+.formula strong{display:block;font-size:clamp(27px,5vw,42px)}
+.formula small{color:#d5eaff}
+.diagram{
+background:#f2f8ff;padding:15px;
+border-radius:14px;text-align:center;margin:18px 0;
+overflow:hidden
+}
+.diagram svg{max-width:100%;height:auto}
+.example{
+border:1px solid #dce8f5;background:#fbfdff;
+padding:17px;border-radius:12px;margin:15px 0
+}
+.step{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #dce6f1;padding:10px;text-align:center}
+th{background:#eaf3fd;color:var(--navy)}
+label{font-weight:bold;display:block;color:var(--navy);margin-top:8px}
+input[type=number]{
+width:100%;padding:11px;border:1px solid #bdcddd;
+border-radius:9px;font-size:16px;margin:5px 0 12px
+}
+button{
+background:var(--blue);color:white;border:0;
+padding:11px 17px;border-radius:9px;
+font-weight:bold;cursor:pointer;margin:5px 3px
+}
+button:hover{filter:brightness(.92)}
+.result{
+background:#eafaf5;color:#075d4e;
+padding:14px;border-radius:10px;
+margin-top:12px;font-weight:bold;min-height:45px
+}
+.question{
+border:1px solid #dce8f5;border-radius:12px;
+padding:15px;margin:14px 0;background:#fbfdff
+}
+.question p{font-weight:bold;margin-top:0}
+.question label{font-weight:normal;color:var(--text)}
+footer{
+background:var(--navy);color:#d8e8f8;
+text-align:center;padding:25px 12px;margin-top:40px;font-size:13px
+}
+.back{
+display:inline-block;background:#e7f1fc;color:#145b9e;
+padding:11px 17px;border-radius:10px;
+text-decoration:none;font-weight:bold
+}
+@media(max-width:700px){
+header{justify-content:center;text-align:center}
+nav{width:100%;text-align:center}
+nav a{display:inline-block;margin:5px}
+.grid{grid-template-columns:1fr}
+.card{padding:18px}
+.hero{padding:40px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="logo">EDU <span>SCIENCE</span></div>
+<div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+</div>
+<nav>
+<a href="index.html">⌂ Kryefaqja</a>
+<a href="fizike.html">Fizikë</a>
+<a href="klasa-9.html">Klasa 9</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+<span class="tag">FIZIKË · KLASA 9 · TEMA 3</span>
+<h1>Momentet dhe baraspesha</h1>
+<p>
+Si mund të qëndrojnë dy persona në baraspeshë në një luhatëse,
+edhe kur kanë masa të ndryshme? Zbulo lidhjen ndërmjet forcës,
+largësisë nga boshti dhe momentit të forcës.
+</p>
+</div>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="mini">
+<h3>Niveli bazë</h3>
+<p>Shpjegon kuptimin e baraspeshës së momenteve dhe dallon dy drejtimet e rrotullimit.</p>
+</div>
+<div class="mini">
+<h3>Niveli mesatar</h3>
+<p>Zbaton kushtin e baraspeshës së momenteve për të gjetur forcën ose largësinë e panjohur.</p>
+</div>
+<div class="mini">
+<h3>Niveli i avancuar</h3>
+<p>Analizon situata me disa forca dhe argumenton nëse një sistem është në baraspeshë rrotulluese.</p>
+</div>
+<div class="mini">
+<h3>Zbatim praktik</h3>
+<p>Lidh baraspeshën e momenteve me luhatësen, levën dhe pajisjet e përditshme.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🔎 Situata e të nxënit</h2>
+<p class="lead">
+Në një park, dy fëmijë ulen në anët e kundërta të një luhatëseje.
+Njëri është më i rëndë se tjetri, por luhatësja mund të qëndrojë horizontale.
+Si është e mundur kjo?
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 650 280" role="img" aria-label="Luhatëse me dy fëmijë në largësi të ndryshme nga pika e mbështetjes">
+<line x1="90" y1="115" x2="560" y2="115" stroke="#1677d2" stroke-width="10" stroke-linecap="round"/>
+<path d="M300 120 L250 225 L350 225 Z" fill="#f2b84b" stroke="#a46b12" stroke-width="3"/>
+<circle cx="150" cy="72" r="19" fill="#f2bd8b"/>
+<path d="M150 92 L150 115" stroke="#145b9e" stroke-width="7"/>
+<circle cx="500" cy="72" r="19" fill="#d9a276"/>
+<path d="M500 92 L500 115" stroke="#145b9e" stroke-width="7"/>
+<path d="M150 125 L150 190 M500 125 L500 190" stroke="#20ad8d" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="150" y="210" text-anchor="middle" font-size="15" fill="#102b50">F₁</text>
+<text x="500" y="210" text-anchor="middle" font-size="15" fill="#102b50">F₂</text>
+<text x="225" y="145" text-anchor="middle" font-size="15" fill="#087b65">d₁</text>
+<text x="405" y="145" text-anchor="middle" font-size="15" fill="#087b65">d₂</text>
+<text x="300" y="255" text-anchor="middle" font-size="14" fill="#102b50">Pika e mbështetjes</text>
+</svg>
+</div>
+<div class="callout">
+<b>Mendo:</b> A duhet të kenë të dy fëmijët të njëjtën masë që luhatësja të jetë horizontale?
+Pse mund të ndihmojë largësia nga pika e mbështetjes?
+</div>
+</section>
+
+<section class="card">
+<h2>1. Kur themi se momentet janë në baraspeshë?</h2>
+<p>
+Kur forcat veprojnë në anë të kundërta të një boshti,
+ato mund të krijojnë momente në drejtime të kundërta.
+Nëse momentet që rrotullojnë trupin në njërin drejtim
+janë të barabarta me momentet që e rrotullojnë në drejtimin tjetër,
+efekti i tyre rrotullues balancohet.
+</p>
+
+<div class="grid">
+<div class="mini">
+<h3>↻ Momenti i parë</h3>
+<p>Ka prirje ta rrotullojë trupin në drejtim të akrepave të orës.</p>
+</div>
+<div class="mini">
+<h3>↺ Momenti i dytë</h3>
+<p>Ka prirje ta rrotullojë trupin në drejtim të kundërt të akrepave të orës.</p>
+</div>
+</div>
+
+<div class="formula">
+<strong>M₁ = M₂</strong>
+<small>Kur kemi dy momente të kundërta në baraspeshë</small>
+</div>
+
+<p>
+Meqë momenti llogaritet me M = F · d, kushti mund të shkruhet:
+</p>
+
+<div class="formula">
+<strong>F₁ · d₁ = F₂ · d₂</strong>
+<small>Forca × krahu në njërën anë = Forca × krahu në anën tjetër</small>
+</div>
+
+<div class="green">
+<b>Kujdes:</b> Kjo formulë përdoret për rastin e thjeshtë me dy momente të kundërta.
+Kur veprojnë disa forca, shuma e momenteve në një drejtim duhet të jetë e barabartë me shumën e momenteve në drejtimin tjetër.
+</div>
+</section>
+
+<section class="card">
+<h2>2. Shembull: Luhatësja në baraspeshë</h2>
+<p>
+Një fëmijë ushtron forcë 300 N në largësi 2 m nga pika e mbështetjes.
+Në anën tjetër, një fëmijë tjetër ushtron forcë 200 N.
+Sa larg pikës së mbështetjes duhet të ulet fëmija i dytë që luhatësja të jetë në baraspeshë?
+</p>
+
+<div class="example">
+<div class="step"><b>Të dhënat:</b> F₁ = 300 N; d₁ = 2 m; F₂ = 200 N</div>
+<div class="step"><b>Kërkohet:</b> d₂ = ?</div>
+<div class="step"><b>Kushti:</b> F₁ · d₁ = F₂ · d₂</div>
+<div class="step"><b>Zëvendësimi:</b> 300 · 2 = 200 · d₂</div>
+<div class="step"><b>Veprimi:</b> d₂ = 600 / 200</div>
+<div class="step"><b>Përgjigjja:</b> d₂ = 3 m</div>
+</div>
+
+<div class="callout">
+Fëmija që ushtron forcë më të vogël duhet të ulet më larg boshtit,
+që momenti i tij të jetë i barabartë me momentin e fëmijës tjetër.
+</div>
+</section>
+
+<section class="card">
+<h2>3. Si mund të ndryshojmë baraspeshën?</h2>
+<div class="grid">
+<div class="mini">
+<h3>Ndryshimi i forcës</h3>
+<p>Nëse rritet forca në njërën anë, rritet edhe momenti i saj. Sistemi mund të fillojë të rrotullohet në atë drejtim.</p>
+</div>
+<div class="mini">
+<h3>Ndryshimi i largësisë</h3>
+<p>Edhe kur forca mbetet e njëjtë, ndryshimi i largësisë nga boshti ndryshon momentin.</p>
+</div>
+</div>
+
+<table>
+<tr><th>Forca</th><th>Krahu</th><th>Momenti</th></tr>
+<tr><td>100 N</td><td>2 m</td><td>200 N·m</td></tr>
+<tr><td>200 N</td><td>1 m</td><td>200 N·m</td></tr>
+<tr><td>100 N</td><td>3 m</td><td>300 N·m</td></tr>
+</table>
+
+<p>
+Dy rastet e para krijojnë të njëjtin moment. Nëse veprojnë në drejtime të kundërta,
+ato mund të baraspeshojnë njëra-tjetrën.
+</p>
+</section>
+
+<section class="card">
+<h2>4. Simulim interaktiv – Gjej baraspeshën</h2>
+<p>
+Vendos forcat dhe largësinë e forcës së parë. Ndrysho largësinë e forcës së dytë
+derisa dy momentet të bëhen të barabarta.
+</p>
+
+<div class="grid">
+<div>
+<label for="f1">Forca e parë (N)</label>
+<input id="f1" type="number" min="1" max="10000" value="300">
+<label for="d1">Krahu i parë (m)</label>
+<input id="d1" type="number" min="0.1" max="100" step="0.1" value="2">
+</div>
+<div>
+<label for="f2">Forca e dytë (N)</label>
+<input id="f2" type="number" min="1" max="10000" value="200">
+<label for="d2">Krahu i dytë (m)</label>
+<input id="d2" type="number" min="0.1" max="100" step="0.1" value="3">
+</div>
+</div>
+
+<button onclick="calculateBalance()">Kontrollo baraspeshën</button>
+<button onclick="setBalance()" style="background:#60758d">Rivendos</button>
+<div class="result" id="balanceResult" aria-live="polite">
+M₁ = 600 N·m | M₂ = 600 N·m – Sistemi është në baraspeshë rrotulluese.
+</div>
+
+<div class="diagram">
+<svg viewBox="0 0 600 220" role="img" aria-label="Luhatëse interaktive me dy forca në anët e kundërta">
+<line x1="65" y1="95" x2="535" y2="95" stroke="#1677d2" stroke-width="9" stroke-linecap="round"/>
+<path d="M300 100 L250 195 L350 195 Z" fill="#e8b54b" stroke="#a46b12" stroke-width="3"/>
+<path d="M150 35 L150 85 M138 50 L150 30 L162 50" stroke="#159879" stroke-width="5" fill="none"/>
+<path d="M450 35 L450 85 M438 50 L450 30 L462 50" stroke="#d94b4b" stroke-width="5" fill="none"/>
+<text x="150" y="20" text-anchor="middle" fill="#087b65" font-size="15">F₁</text>
+<text x="450" y="20" text-anchor="middle" fill="#c0392b" font-size="15">F₂</text>
+<text x="300" y="215" text-anchor="middle" fill="#102b50" font-size="14">Boshti i rrotullimit</text>
+</svg>
+</div>
+<p id="balanceExplanation" class="callout">
+Nëse momentet janë të barabarta, efekti rrotullues i tyre balancohet.
+</p>
+</section>
+
+<section class="card">
+<h2>5. Ushtrime të zgjidhura</h2>
+
+<div class="example">
+<h3>Shembulli 1 – Gjetja e forcës së panjohur</h3>
+<p>
+Një forcë 120 N vepron në largësi 1,5 m nga boshti.
+Në anën tjetër, një forcë vepron në largësi 3 m.
+Gjej forcën e panjohur për baraspeshë.
+</p>
+<div class="step"><b>F₁ · d₁ = F₂ · d₂</b></div>
+<div class="step">120 · 1,5 = F₂ · 3</div>
+<div class="step">180 = 3F₂</div>
+<div class="step"><b>F₂ = 60 N</b></div>
+</div>
+
+<div class="example">
+<h3>Shembulli 2 – A është sistemi në baraspeshë?</h3>
+<p>
+Në njërën anë vepron forca 80 N në largësi 2 m.
+Në anën tjetër vepron forca 100 N në largësi 1,5 m.
+</p>
+<div class="step">M₁ = 80 · 2 = 160 N·m</div>
+<div class="step">M₂ = 100 · 1,5 = 150 N·m</div>
+<div class="step"><b>160 N·m ≠ 150 N·m</b></div>
+<p>Sistemi nuk është në baraspeshë rrotulluese. Momenti i parë është më i madh.</p>
+</div>
+
+<div class="example">
+<h3>Shembulli 3 – Gjetja e largësisë</h3>
+<p>
+Një trup është në baraspeshë. Në njërën anë vepron forca 50 N në largësi 2,4 m.
+Në anën tjetër vepron forca 80 N. Gjej largësinë e saj.
+</p>
+<div class="step">50 · 2,4 = 80 · d₂</div>
+<div class="step">120 = 80 · d₂</div>
+<div class="step"><b>d₂ = 1,5 m</b></div>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Ushtrime për nxënësit</h2>
+
+<div class="example">
+<h3>Niveli bazë</h3>
+<ol>
+<li>Çfarë kuptojmë me baraspeshë të momenteve?</li>
+<li>Një forcë 40 N vepron në largësi 2 m. Llogarit momentin.</li>
+<li>Një forcë 100 N vepron në largësi 0,5 m. Sa është momenti?</li>
+</ol>
+</div>
+
+<div class="example">
+<h3>Niveli mesatar</h3>
+<ol start="4">
+<li>Një forcë 200 N vepron në largësi 1,5 m. Çfarë force duhet të veprojë në largësi 3 m në anën tjetër për të krijuar baraspeshë?</li>
+<li>Në njërën anë të një luhatëseje vepron forca 150 N në largësi 2 m. Në anën tjetër vepron forca 100 N. Gjej largësinë që nevojitet për baraspeshë.</li>
+<li>Dy momente janë përkatësisht 240 N·m dhe 180 N·m. Sa duhet të rritet momenti më i vogël që të arrihet baraspesha?</li>
+</ol>
+</div>
+
+<div class="example">
+<h3>Niveli i avancuar ⭐</h3>
+<ol start="7">
+<li>Një shufër është e mbështetur në mes. Në anën e majtë vepron një forcë 180 N në largësi 1,2 m. Në anën e djathtë vepron një forcë 120 N. Gjej largësinë e forcës së dytë për baraspeshë.</li>
+<li>Një sistem ka moment 360 N·m në drejtim të akrepave të orës dhe dy momente në drejtim të kundërt, përkatësisht 140 N·m dhe 160 N·m. A është sistemi në baraspeshë? Sa duhet të jetë momenti shtesë që të arrihet baraspesha?</li>
+<li>Një nxënës thotë se dy forca të barabarta në anë të kundërta garantojnë gjithmonë baraspeshën. Shpjego pse kjo nuk është e saktë nëse largësitë nga boshti janë të ndryshme.</li>
+<li>Një forcë 250 N vepron në largësi 0,8 m. Në anën tjetër vepron një forcë 160 N. Gjej largësinë e saj për baraspeshë dhe shpjego pse dy forcat nuk duhet të jenë të barabarta.</li>
+</ol>
+</div>
+
+<div class="green">
+<b>Sfidë:</b> A mund të baraspeshohen dy forca me madhësi të ndryshme?
+Jep një shembull numerik dhe argumento përgjigjen.
+</div>
+</section>
+
+<section class="card">
+<h2>7. Testo njohuritë</h2>
+<p>Zgjidh përgjigjen e saktë.</p>
+
+<form id="quiz">
+<div class="question">
+<p>1. Kur janë dy momente të kundërta në baraspeshë?</p>
+<label><input type="radio" name="q1" value="a"> Kur janë të barabarta</label>
+<label><input type="radio" name="q1" value="b"> Kur njëri është gjithmonë më i madh</label>
+<label><input type="radio" name="q1" value="c"> Kur të dy janë zero në çdo rast</label>
+</div>
+
+<div class="question">
+<p>2. Cila është formula e baraspeshës për dy momente të kundërta?</p>
+<label><input type="radio" name="q2" value="a"> F₁ + F₂ = 0</label>
+<label><input type="radio" name="q2" value="b"> F₁ · d₁ = F₂ · d₂</label>
+<label><input type="radio" name="q2" value="c"> d₁ + d₂ = 0</label>
+</div>
+
+<div class="question">
+<p>3. Një forcë 100 N vepron në largësi 2 m. Momenti është:</p>
+<label><input type="radio" name="q3" value="a"> 50 N·m</label>
+<label><input type="radio" name="q3" value="b"> 100 N·m</label>
+<label><input type="radio" name="q3" value="c"> 200 N·m</label>
+</div>
+
+<div class="question">
+<p>4. Nëse momentet janë 80 N·m dhe 80 N·m në drejtime të kundërta:</p>
+<label><input type="radio" name="q4" value="a"> Janë në baraspeshë rrotulluese</label>
+<label><input type="radio" name="q4" value="b"> Momenti i parë është më i madh</label>
+<label><input type="radio" name="q4" value="c"> Nuk mund të krahasohen</label>
+</div>
+
+<div class="question">
+<p>5. Forca 60 N vepron në krahun 2 m. Sa duhet të jetë forca në krahun 3 m në anën tjetër?</p>
+<label><input type="radio" name="q5" value="a"> 20 N</label>
+<label><input type="radio" name="q5" value="b"> 40 N</label>
+<label><input type="radio" name="q5" value="c"> 90 N</label>
+</div>
+
+<div class="question">
+<p>6. Dy forca të barabarta në anë të kundërta kanë krahë të ndryshëm. Çfarë mund të ndodhë?</p>
+<label><input type="radio" name="q6" value="a"> Momentet janë patjetër të barabarta</label>
+<label><input type="radio" name="q6" value="b"> Momentet mund të jenë të ndryshme</label>
+<label><input type="radio" name="q6" value="c"> Nuk krijojnë momente</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" style="background:#60758d" onclick="document.getElementById('quizResult').textContent='';document.querySelectorAll('.feedback').forEach(x=>x.remove())">Rivendos testin</button>
+</form>
+<div id="quizResult" class="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>8. Veprimtari praktike – Ndërto një luhatëse të vogël</h2>
+<h3>Qëllimi</h3>
+<p>Të vëzhgojmë se si forca dhe largësia nga pika e mbështetjes ndikojnë në baraspeshën e momenteve.</p>
+
+<h3>Materialet</h3>
+<ul>
+<li>Një vizore e fortë.</li>
+<li>Një gomë si pikë mbështetëse.</li>
+<li>Disa objekte të vogla me masa të përafërta ose të njohura.</li>
+</ul>
+
+<h3>Hapat e punës</h3>
+<ol>
+<li>Vendos vizoren mbi gomë, në mënyrë që të mund të rrotullohet.</li>
+<li>Vendos një objekt në njërën anë.</li>
+<li>Vendos një objekt tjetër në anën e kundërt.</li>
+<li>Ndrysho largësitë derisa vizorja të qëndrojë afërsisht horizontale.</li>
+<li>Shëno largësitë dhe krahaso rezultatet.</li>
+</ol>
+
+<div class="callout">
+<b>Kujdes:</b> Përdor vetëm objekte të lehta dhe një mbështetje të qëndrueshme.
+Mos përdor objekte të rënda, të mprehta ose materiale që mund të bien e të shkaktojnë dëmtime.
+</div>
+
+<h3>Pyetje për përfundimin</h3>
+<ol>
+<li>A kishin objektet e vendosura në të dy anët të njëjtën masë?</li>
+<li>Çfarë ndodhi kur ndryshove largësinë e njërit objekt?</li>
+<li>Çfarë kushti vërejte kur vizorja qëndroi horizontale?</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>9. Përmbledhje</h2>
+<ul>
+<li>Momentet e forcave mund të veprojnë në drejtime të kundërta.</li>
+<li>Kur momentet e kundërta janë të barabarta, efekti i tyre rrotullues baraspeshohet.</li>
+<li>Për dy momente të kundërta në baraspeshë: F₁ · d₁ = F₂ · d₂.</li>
+<li>Një forcë më e vogël mund të krijojë moment të njëjtë nëse vepron në krah më të gjatë.</li>
+<li>Baraspesha e momenteve përdoret në luhatëse, leva dhe shumë mekanizma.</li>
+</ul>
+
+<div class="formula">
+<strong>F₁ · d₁ = F₂ · d₂</strong>
+<small>Kushti i baraspeshës së dy momenteve të kundërta</small>
+</div>
+
+<p class="lead">
+Mendo: Ku mund të përdorësh këtë parim për të ngritur ose lëvizur një objekt me më pak forcë?
+</p>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+<a href="klasa-9.html" class="back">← Kthehu te temat e Fizikës 9</a>
+</div>
+
+</main>
+
+<footer>
+EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function calculateBalance(){
+const f1=Number(document.getElementById("f1").value);
+const d1=Number(document.getElementById("d1").value);
+const f2=Number(document.getElementById("f2").value);
+const d2=Number(document.getElementById("d2").value);
+
+const fields=["f1","d1","f2","d2"];
+const invalid=fields.some(id=>{
+const el=document.getElementById(id);
+return el.value==="" || !Number.isFinite(Number(el.value)) || Number(el.value)<=0;
+});
+
+const result=document.getElementById("balanceResult");
+const explanation=document.getElementById("balanceExplanation");
+
+if(invalid){
+result.textContent="Vendos vlera pozitive dhe të vlefshme në të gjitha fushat.";
+explanation.textContent="Të gjitha vlerat duhet të jenë më të mëdha se zero.";
+return;
+}
+
+const m1=f1*d1;
+const m2=f2*d2;
+const diff=Math.abs(m1-m2);
+const tolerance=Math.max(m1,m2)*0.001;
+
+result.textContent=
+"M₁ = "+m1.toFixed(2)+" N·m | M₂ = "+m2.toFixed(2)+" N·m";
+
+if(diff<=tolerance){
+result.textContent+=" – Sistemi është në baraspeshë rrotulluese.";
+explanation.textContent="Momenti në njërën anë është i barabartë me momentin në anën tjetër.";
+}else if(m1>m2){
+result.textContent+=" – Momenti i parë është më i madh.";
+explanation.textContent="Efekti rrotullues është më i madh në anën e parë.";
+}else{
+result.textContent+=" – Momenti i dytë është më i madh.";
+explanation.textContent="Efekti rrotullues është më i madh në anën e dytë.";
+}
+}
+
+function setBalance(){
+document.getElementById("f1").value=300;
+document.getElementById("d1").value=2;
+document.getElementById("f2").value=200;
+document.getElementById("d2").value=3;
+calculateBalance();
+}
+
+function checkQuiz(){
+const answers={q1:"a",q2:"b",q3:"c",q4:"a",q5:"b",q6:"b"};
+let score=0;
+let unanswered=0;
+
+Object.keys(answers).forEach((q,i)=>{
+const selected=document.querySelector('input[name="'+q+'"]:checked');
+const question=document.querySelectorAll(".question")[i];
+let feedback=question.querySelector(".feedback");
+
+if(!feedback){
+feedback=document.createElement("div");
+feedback.className="feedback";
+question.appendChild(feedback);
+}
+
+if(!selected){
+unanswered++;
+feedback.textContent="Nuk është zgjedhur përgjigje.";
+feedback.style.color="#b36b00";
+}else if(selected.value===answers[q]){
+score++;
+feedback.textContent="✓ Saktë!";
+feedback.style.color="#087b65";
+}else{
+feedback.textContent="✗ Përgjigjja nuk është e saktë.";
+feedback.style.color="#c0392b";
+}
+});
+
+const result=document.getElementById("quizResult");
+if(unanswered){
+result.textContent="Ke lënë pa përgjigje "+unanswered+" pyetje. Rezultati aktual: "+score+"/6.";
+}else{
+result.textContent="Rezultati: "+score+"/6. "+
+(score===6?"Shkëlqyeshëm!":score>=4?"Punë e mirë! Rishiko përgjigjet e gabuara.":"Rilexo temën dhe provo përsëri.");
+}
+}
+</script>
+
+<script src="kalkulator.js"></script>
+</body>
+</html>
