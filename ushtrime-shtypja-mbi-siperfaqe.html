@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ushtrime – Shtypja mbi sipërfaqe | Fizikë 9</title>
+<meta name="description" content="Ushtrime të zgjidhura dhe të pazgjidhura për shtypjen mbi sipërfaqe. Fizikë 9 – EDU SCIENCE.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --bg:#f3f7fc;--ink:#20334b;--muted:#61748b;
+ --border:#dce8f4;--green:#16845b;--orange:#e99a32;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}.brand span{color:var(--cyan)}
+header small{display:block;color:#c8d9ec;font-size:12px}
+.back{display:inline-block;color:white;text-decoration:none;border:1px solid #7896b6;padding:9px 14px;border-radius:9px;font-size:13px}
+.back:hover{background:#24476d}
+.hero{background:linear-gradient(125deg,#102b50,#1269b5);color:white;padding:48px 6%}
+.hero-inner{max-width:1050px;margin:auto}
+.eyebrow{display:inline-block;background:#ffffff1c;border:1px solid #ffffff55;padding:5px 12px;border-radius:25px;color:#a7f5e8;font-size:12px;font-weight:bold}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.2;margin:15px 0}
+.hero p{max-width:720px;color:#e2efff;font-size:17px}
+main{max-width:1050px;margin:28px auto;padding:0 17px}
+section{background:white;border:1px solid var(--border);border-radius:16px;padding:23px;margin-bottom:20px;box-shadow:0 5px 18px #183b5e08}
+h2{color:var(--navy);margin:0 0 14px;font-size:23px}
+h3{color:#155b9a;margin:18px 0 8px}
+.tag{display:inline-block;background:#e8f4ff;color:#1269a7;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:bold;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:#f2f7fc;border:1px solid var(--border);padding:14px;border-radius:12px}
+.tile strong{display:block;color:var(--blue)}
+.formula{background:var(--navy);color:white;text-align:center;padding:18px;border-radius:12px;margin:15px 0}
+.formula strong{font-size:34px}
+.info{background:#eef7ff;border-left:4px solid var(--blue);padding:13px 15px;border-radius:8px;margin:13px 0}
+.warning{background:#fff7e9;border-left:4px solid var(--orange);padding:13px 15px;border-radius:8px;margin:13px 0}
+.example{background:#f7fafc;border:1px solid var(--border);padding:15px;border-radius:11px;margin:12px 0}
+.solution{color:#31506e}
+.answer{color:var(--green);font-weight:bold}
+.exercise{border:1px solid var(--border);border-radius:11px;padding:14px;margin:11px 0;background:#fff}
+.exercise p{margin:5px 0}
+.level{font-size:12px;color:#1677a8;font-weight:bold}
+details{margin-top:10px;background:#f1f7fc;padding:10px 13px;border-radius:8px}
+summary{cursor:pointer;color:#145b94;font-weight:bold}
+input,select{border:1px solid #c6d7e8;border-radius:8px;padding:10px;font-size:15px;max-width:230px;width:100%}
+label{display:block;font-weight:bold;margin:10px 0 5px}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
+button:hover{filter:brightness(.93)}
+.secondary{background:#e8f1fa;color:var(--navy)}
+.result{background:#eaf8f3;color:#116b4b;padding:12px;border-radius:9px;margin-top:12px;min-height:43px;font-weight:bold}
+.quizq{padding:13px;border:1px solid var(--border);border-radius:10px;margin:12px 0}
+.quizq label{display:flex;gap:8px;font-weight:normal;align-items:flex-start}
+.quizq input{width:auto;margin-top:5px}
+footer{background:var(--navy);color:#c8d9ec;text-align:center;padding:23px 12px;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}section{padding:18px}.hero{padding:38px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="brand">EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë.</small>
+ </div>
+ <a class="back" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+</header>
+
+<div class="hero">
+ <div class="hero-inner">
+  <span class="eyebrow">FIZIKË • KLASA 9 • TEMA 6</span>
+  <h1>Ushtrime – Shtypja mbi sipërfaqe</h1>
+  <p>Përforco njohuritë për forcën, sipërfaqen dhe shtypjen. Zgjidh shembuj, ushtrohu në tri nivele dhe kontrollo sa ke mësuar.</p>
+ </div>
+</div>
+
+<main>
+
+<section>
+ <span class="tag">SITUATA E TË NXËNIT</span>
+ <h2>Pse duhet të dimë të llogarisim shtypjen?</h2>
+ <p>Një makinë e rëndë lëviz mbi asfalt, ndërsa një traktor punon në tokë të butë. Pse gomat e traktorëve janë shpesh më të gjera? Si mund të llogarisim shtypjen që ushtrojnë mbi tokë?</p>
+ <div class="info"><strong>Detyra jonë:</strong> Të përdorim formulën e shtypjes për të zgjidhur situata të ndryshme dhe për të shpjeguar rezultatet.</div>
+</section>
+
+<section>
+ <span class="tag">REZULTATET E TË NXËNIT</span>
+ <h2>Çfarë do të arrish?</h2>
+ <div class="grid">
+  <div class="tile"><strong>Niveli bazë</strong>Identifikon madhësitë dhe njësitë në formulën e shtypjes.</div>
+  <div class="tile"><strong>Niveli mesatar</strong>Zgjidh ushtrime duke përdorur formulën dhe duke kthyer njësitë.</div>
+  <div class="tile"><strong>Niveli i avancuar</strong>Analizon situata problemore dhe krahason shtypjen në raste të ndryshme.</div>
+ </div>
+</section>
+
+<section>
+ <span class="tag">PËRSËRITJE TEORIKE</span>
+ <h2>Konceptet që duhet të njohësh</h2>
+ <p><strong>Shtypja</strong> tregon forcën pingule që vepron mbi njësinë e sipërfaqes së kontaktit.</p>
+ <div class="formula"><strong>p = F / S</strong><br>p – shtypja; F – forca pingule; S – sipërfaqja</div>
+ <div class="grid">
+  <div class="tile"><strong>p – Pascal (Pa)</strong>Njësia matëse e shtypjes.</div>
+  <div class="tile"><strong>F – Newton (N)</strong>Forca pingule me sipërfaqen.</div>
+  <div class="tile"><strong>S – metër katror (m²)</strong>Sipërfaqja e kontaktit.</div>
+ </div>
+ <h3>Tri forma të formulës</h3>
+ <div class="formula">
+  p = F/S<br>
+  F = p · S<br>
+  S = F/p
+ </div>
+ <h3>Si ndryshon shtypja?</h3>
+ <ul>
+  <li>Nëse forca rritet dhe sipërfaqja mbetet e njëjtë, shtypja rritet.</li>
+  <li>Nëse sipërfaqja rritet dhe forca mbetet e njëjtë, shtypja zvogëlohet.</li>
+  <li>Nëse forca dhe sipërfaqja ndryshojnë, duhet të llogarisim raportin F/S.</li>
+ </ul>
+ <div class="warning">
+  <strong>Konvertimi i sipërfaqes:</strong><br>
+  1 m² = 10 000 cm²<br>
+  1 cm² = 0,0001 m²<br>
+  500 cm² = 0,05 m²
+ </div>
+</section>
+
+<section>
+ <span class="tag">SHEMBUJ TË ZGJIDHUR</span>
+ <h2>Mëso nga zgjidhjet</h2>
+
+ <div class="example">
+  <h3>Shembulli 1 – Gjetja e shtypjes</h3>
+  <p>Një forcë prej 240 N vepron mbi një sipërfaqe prej 0,8 m². Gjej shtypjen.</p>
+  <div class="solution">
+   Të dhënat: F = 240 N; S = 0,8 m²<br>
+   p = F/S = 240/0,8<br>
+   <span class="answer">p = 300 Pa</span>
+  </div>
+ </div>
+
+ <div class="example">
+  <h3>Shembulli 2 – Gjetja e forcës</h3>
+  <p>Shtypja është 1500 Pa dhe sipërfaqja 0,2 m². Gjej forcën.</p>
+  <div class="solution">
+   F = p · S = 1500 · 0,2<br>
+   <span class="answer">F = 300 N</span>
+  </div>
+ </div>
+
+ <div class="example">
+  <h3>Shembulli 3 – Gjetja e sipërfaqes</h3>
+  <p>Një forcë prej 800 N krijon shtypje 4000 Pa. Gjej sipërfaqen.</p>
+  <div class="solution">
+   S = F/p = 800/4000<br>
+   <span class="answer">S = 0,2 m²</span>
+  </div>
+ </div>
+
+ <div class="example">
+  <h3>Shembulli 4 – Kthimi i njësive</h3>
+  <p>Një kuti ushtron forcë 500 N mbi sipërfaqen 250 cm². Gjej shtypjen.</p>
+  <div class="solution">
+   S = 250/10 000 = 0,025 m²<br>
+   p = 500/0,025<br>
+   <span class="answer">p = 20 000 Pa</span>
+  </div>
+ </div>
+</section>
+
+<section>
+ <span class="tag">NIVELI BAZË</span>
+ <h2>Ushtrime për të gjithë</h2>
+ <p>Zgjidhi duke shkruar të dhënat, formulën, zëvendësimin dhe përgjigjen me njësi.</p>
+
+ <div class="exercise"><strong>1.</strong> Një forcë prej 100 N vepron mbi sipërfaqen 2 m². Gjej shtypjen.</div>
+ <div class="exercise"><strong>2.</strong> Një trup ushtron forcë 360 N mbi sipërfaqen 3 m². Sa është shtypja?</div>
+ <div class="exercise"><strong>3.</strong> Një shtypje prej 700 Pa vepron mbi sipërfaqen 0,5 m². Gjej forcën.</div>
+ <div class="exercise"><strong>4.</strong> Një forcë prej 150 N krijon shtypje 500 Pa. Gjej sipërfaqen.</div>
+ <div class="exercise"><strong>5.</strong> Çfarë ndodh me shtypjen nëse forca trefishohet dhe sipërfaqja nuk ndryshon?</div>
+ <div class="exercise"><strong>6.</strong> Çfarë ndodh me shtypjen nëse sipërfaqja katërfishohet dhe forca mbetet e njëjtë?</div>
+ <div class="exercise"><strong>7.</strong> Kthe 400 cm² në m².</div>
+ <div class="exercise"><strong>8.</strong> Një forcë 200 N vepron mbi sipërfaqen 400 cm². Gjej shtypjen në Pascal.</div>
+
+ <details>
+  <summary>Shfaq përgjigjet e nivelit bazë</summary>
+  <ol>
+   <li>p = 100/2 = 50 Pa.</li>
+   <li>p = 360/3 = 120 Pa.</li>
+   <li>F = 700 · 0,5 = 350 N.</li>
+   <li>S = 150/500 = 0,3 m².</li>
+   <li>Shtypja trefishohet.</li>
+   <li>Shtypja bëhet katër herë më e vogël.</li>
+   <li>400 cm² = 0,04 m².</li>
+   <li>S = 0,04 m²; p = 200/0,04 = 5000 Pa.</li>
+  </ol>
+ </details>
+</section>
+
+<section>
+ <span class="tag">NIVELI MESATAR</span>
+ <h2>Ushtrime me disa hapa</h2>
+
+ <div class="exercise"><strong>9.</strong> Një trup me peshë 600 N mbështetet mbi sipërfaqen 0,12 m². Llogarit shtypjen.</div>
+ <div class="exercise"><strong>10.</strong> Një shtypje prej 2500 Pa krijohet mbi sipërfaqen 0,16 m². Gjej forcën.</div>
+ <div class="exercise"><strong>11.</strong> Një trup ushtron forcë 900 N dhe shtypje 3000 Pa. Gjej sipërfaqen.</div>
+ <div class="exercise"><strong>12.</strong> Një kuti mbështetet mbi një bazë me gjatësi 40 cm dhe gjerësi 25 cm. Forca e saj është 500 N. Gjej shtypjen.</div>
+ <div class="exercise"><strong>13.</strong> Një trup ushtron forcë 800 N mbi sipërfaqen 0,4 m². Nëse forca zvogëlohet në gjysmën e saj, sa bëhet shtypja?</div>
+ <div class="exercise"><strong>14.</strong> Dy trupa ushtrojnë të njëjtën forcë 300 N. Sipërfaqet e kontaktit janë 0,05 m² dhe 0,15 m². Llogarit shtypjen e secilit.</div>
+ <div class="exercise"><strong>15.</strong> Një trup ushtron shtypje 6000 Pa mbi sipërfaqen 200 cm². Gjej forcën.</div>
+ <div class="exercise"><strong>16.</strong> Një forcë 1200 N shpërndahet mbi sipërfaqen 0,6 m². Sa duhet të bëhet sipërfaqja që shtypja të përgjysmohet?</div>
+
+ <details>
+  <summary>Shfaq përgjigjet e nivelit mesatar</summary>
+  <ol start="9">
+   <li>p = 600/0,12 = 5000 Pa.</li>
+   <li>F = 2500 · 0,16 = 400 N.</li>
+   <li>S = 900/3000 = 0,3 m².</li>
+   <li>S = 0,4 · 0,25 = 0,1 m²; p = 500/0,1 = 5000 Pa.</li>
+   <li>F e re = 400 N; p = 400/0,4 = 1000 Pa.</li>
+   <li>p₁ = 6000 Pa; p₂ = 2000 Pa.</li>
+   <li>200 cm² = 0,02 m²; F = 6000 · 0,02 = 120 N.</li>
+   <li>Shtypja fillestare është 2000 Pa. Për ta përgjysmuar në 1000 Pa, S = 1200/1000 = 1,2 m².</li>
+  </ol>
+ </details>
+</section>
+
+<section>
+ <span class="tag">NIVELI I AVANCUAR</span>
+ <h2>Probleme për mendim dhe zbatim</h2>
+
+ <div class="exercise"><strong>17.</strong> Një makinë ushtron forcë 12 000 N mbi tokë. Sipërfaqja e përgjithshme e kontaktit të gomave me tokën është 0,08 m². Llogarit shtypjen mesatare.</div>
+ <div class="exercise"><strong>18.</strong> Një trup ushtron shtypje 5000 Pa mbi një sipërfaqe 0,06 m². Nëse forca rritet me 50%, ndërsa sipërfaqja zvogëlohet në gjysmën e saj, sa bëhet shtypja e re?</div>
+ <div class="exercise"><strong>19.</strong> Një kuti me peshë 900 N ka tri pozicione mbështetjeje:
+  <ul>
+   <li>A: 0,3 m²</li>
+   <li>B: 0,15 m²</li>
+   <li>C: 0,1 m²</li>
+  </ul>
+  Llogarit shtypjen në secilin pozicion dhe renditi nga shtypja më e vogël te më e madhja.</div>
+ <div class="exercise"><strong>20.</strong> Një forcë 1500 N duhet të ushtrojë shtypje jo më të madhe se 2500 Pa. Sa duhet të jetë sipërfaqja minimale e kontaktit?</div>
+ <div class="exercise"><strong>21.</strong> Dy trupa kanë shtypje të barabartë. Trupi A ushtron forcë 400 N mbi sipërfaqen 0,2 m². Trupi B ka sipërfaqe 0,5 m². Gjej forcën e trupit B.</div>
+ <div class="exercise"><strong>22.</strong> Një nxënës pohon se shtypja rritet gjithmonë kur rritet pesha e trupit. Shpjego pse ky pohim nuk është gjithmonë i saktë.</div>
+ <div class="exercise"><strong>23.</strong> Një trup ushtron shtypje 8000 Pa mbi sipërfaqen 0,025 m². Sipërfaqja rritet 3 herë, ndërsa forca zvogëlohet në gjysmën e saj. Gjej shtypjen e re.</div>
+ <div class="exercise"><strong>24.</strong> Një pajisje ushtron forcë 2400 N. Sipërfaqja e kontaktit është 600 cm². Llogarit shtypjen dhe shpjego pse është e rëndësishme të kthesh njësinë e sipërfaqes.</div>
+
+ <details>
+  <summary>Shfaq përgjigjet e nivelit të avancuar</summary>
+  <ol start="17">
+   <li>p = 12 000/0,08 = 150 000 Pa.</li>
+   <li>Forca e re = 1,5F; sipërfaqja e re = S/2. Shtypja e re = 3 herë shtypja fillestare = 15 000 Pa.</li>
+   <li>A: 3000 Pa; B: 6000 Pa; C: 9000 Pa. Renditja: A, B, C.</li>
+   <li>S = F/p = 1500/2500 = 0,6 m². Duhet të jetë të paktën 0,6 m².</li>
+   <li>pA = 400/0,2 = 2000 Pa. FB = 2000 · 0,5 = 1000 N.</li>
+   <li>Sepse shtypja varet edhe nga sipërfaqja. Një trup më i rëndë mund të ushtrojë shtypje më të vogël nëse ka sipërfaqe kontakti mjaftueshëm më të madhe.</li>
+   <li>Shtypja fillestare 8000 Pa. Forca bëhet F/2 dhe sipërfaqja 3S, prandaj p e re = 8000/6 = 1333,33 Pa.</li>
+   <li>600 cm² = 0,06 m²; p = 2400/0,06 = 40 000 Pa.</li>
+  </ol>
+ </details>
+</section>
+
+<section>
+ <span class="tag">KONTROLL I SHPEJTË</span>
+ <h2>Kontrollo llogaritjet me kalkulator</h2>
+ <p>Shkruaj forcën dhe sipërfaqen për të gjetur shtypjen.</p>
+ <label for="force">Forca (N)</label>
+ <input type="number" id="force" min="0" step="any" placeholder="p.sh. 500">
+ <label for="area">Sipërfaqja (m²)</label>
+ <input type="number" id="area" min="0" step="any" placeholder="p.sh. 0.2">
+ <br>
+ <button onclick="calculate()">Llogarit shtypjen</button>
+ <button class="secondary" onclick="clearCalc()">Pastro</button>
+ <div class="result" id="calcResult">Rezultati do të shfaqet këtu.</div>
+</section>
+
+<section>
+ <span class="tag">TEST PËRFUNDIMTAR</span>
+ <h2>Sa ke mësuar?</h2>
+ <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="quizq">
+   <strong>1. Formula e shtypjes është:</strong>
+   <label><input type="radio" name="q1" value="a"> p = F · S</label>
+   <label><input type="radio" name="q1" value="b"> p = F/S</label>
+   <label><input type="radio" name="q1" value="c"> p = S/F</label>
+  </div>
+  <div class="quizq">
+   <strong>2. Njësia SI e shtypjes është:</strong>
+   <label><input type="radio" name="q2" value="a"> N</label>
+   <label><input type="radio" name="q2" value="b"> m²</label>
+   <label><input type="radio" name="q2" value="c"> Pa</label>
+  </div>
+  <div class="quizq">
+   <strong>3. Forca është 400 N dhe sipërfaqja 0,2 m². Shtypja është:</strong>
+   <label><input type="radio" name="q3" value="a"> 200 Pa</label>
+   <label><input type="radio" name="q3" value="b"> 2000 Pa</label>
+   <label><input type="radio" name="q3" value="c"> 800 Pa</label>
+  </div>
+  <div class="quizq">
+   <strong>4. Sa është 300 cm² në m²?</strong>
+   <label><input type="radio" name="q4" value="a"> 0,03 m²</label>
+   <label><input type="radio" name="q4" value="b"> 3 m²</label>
+   <label><input type="radio" name="q4" value="c"> 0,3 m²</label>
+  </div>
+  <div class="quizq">
+   <strong>5. Nëse forca mbetet e njëjtë dhe sipërfaqja dyfishohet:</strong>
+   <label><input type="radio" name="q5" value="a"> Shtypja dyfishohet</label>
+   <label><input type="radio" name="q5" value="b"> Shtypja përgjysmohet</label>
+   <label><input type="radio" name="q5" value="c"> Shtypja nuk ndryshon</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo testin</button>
+  <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo</button>
+ </form>
+ <div class="result" id="quizResult">Rezultati do të shfaqet këtu.</div>
+</section>
+
+<section>
+ <span class="tag">PËRMBLEDHJE</span>
+ <h2>Para se të përfundosh</h2>
+ <ul>
+  <li>Shkruaj të dhënat dhe njësitë para se të llogaritësh.</li>
+  <li>Zgjidh formulën e përshtatshme: p = F/S, F = p·S ose S = F/p.</li>
+  <li>Kthe sipërfaqen në m² kur përdor njësinë Pascal.</li>
+  <li>Kontrollo nëse përgjigjja ka kuptim fizik.</li>
+  <li>Mos harro: shtypja varet nga raporti i forcës me sipërfaqen.</li>
+ </ul>
+ <div class="info"><strong>Detyrë për në shtëpi:</strong> Gjej tri shembuj nga jeta e përditshme ku ndryshimi i sipërfaqes së kontaktit ndikon në shtypje. Shpjego secilin me 2–3 fjali.</div>
+</section>
+
+<div style="text-align:center;margin:25px 0">
+ <a class="back" style="background:#102b50" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+</div>
+
+</main>
+
+<footer>
+ EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function calculate(){
+ const F=Number(document.getElementById("force").value);
+ const S=Number(document.getElementById("area").value);
+ const out=document.getElementById("calcResult");
+ if(document.getElementById("force").value==="" ||
+    document.getElementById("area").value==="" ||
+    !Number.isFinite(F)||!Number.isFinite(S)||F<0||S<=0){
+   out.textContent="Vendos një forcë jo negative dhe një sipërfaqe më të madhe se zero.";
+   return;
+ }
+ out.textContent="p = F/S = "+F+" / "+S+" = "+(F/S).toFixed(2)+" Pa";
+}
+function clearCalc(){
+ document.getElementById("force").value="";
+ document.getElementById("area").value="";
+ document.getElementById("calcResult").textContent="Rezultati do të shfaqet këtu.";
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"c",q3:"b",q4:"a",q5:"b"};
+ let score=0,missing=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)missing++;
+  else if(selected.value===answers[q])score++;
+ }
+ const out=document.getElementById("quizResult");
+ if(missing){
+  out.textContent="Ke lënë pa përgjigje "+missing+" pyetje. Plotëso të gjitha pyetjet.";
+  return;
+ }
+ let message=score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko përgjigjet e gabuara.":"Rilexo temën dhe provo përsëri.";
+ out.textContent="Rezultati: "+score+"/5. "+message;
+}
+function resetQuiz(){
+ document.getElementById("quizResult").textContent="Rezultati do të shfaqet këtu.";
+}
+</script>
+  
+<!-- KALKULATORI SHKENCOR EDU SCIENCE -->
+<style>
+#edu-scientific{
+ position:fixed;
+ right:15px;
+ bottom:15px;
+ z-index:9999;
+ width:310px;
+ max-width:calc(100vw - 30px);
+ background:#102b50;
+ color:white;
+ border:1px solid #3c668e;
+ border-radius:18px;
+ box-shadow:0 10px 35px #061a3280;
+ overflow:hidden;
+ font-family:Arial,sans-serif;
+}
+#edu-calc-head{
+ padding:12px 15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#17416e;
+ font-weight:bold;
+}
+#edu-calc-head small{color:#9df6e9;font-size:11px}
+#edu-calc-toggle{
+ background:#45d6c5;
+ color:#102b50;
+ border:0;
+ border-radius:8px;
+ padding:6px 10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+#edu-calc-body{padding:13px}
+#edu-calc-display{
+ background:#f0f7ff;
+ color:#102b50;
+ border-radius:10px;
+ padding:12px;
+ min-height:65px;
+ margin-bottom:10px;
+ text-align:right;
+ overflow:hidden;
+}
+#edu-calc-expression{
+ font-size:12px;
+ color:#61748b;
+ min-height:18px;
+ overflow-wrap:anywhere;
+}
+#edu-calc-screen{
+ font-size:25px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+#edu-calc-buttons{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+}
+#edu-calc-buttons button{
+ margin:0;
+ padding:12px 3px;
+ border:0;
+ border-radius:9px;
+ background:#eaf3fc;
+ color:#102b50;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+#edu-calc-buttons button:hover{background:#c9e4fb}
+#edu-calc-buttons button.operator{
+ background:#d9edff;color:#075da5;
+}
+#edu-calc-buttons button.action{
+ background:#45d6c5;color:#102b50;
+}
+#edu-calc-buttons button.equal{
+ background:#1677d2;color:white;
+}
+#edu-calc-note{
+ font-size:10px;
+ color:#c6d9eb;
+ margin-top:9px;
+ text-align:center;
+}
+@media(max-width:380px){
+ #edu-scientific{right:10px;bottom:10px}
+ #edu-calc-buttons{gap:5px}
+ #edu-calc-buttons button{padding:11px 2px}
+}
+</style>
+
+<div id="edu-scientific">
+ <div id="edu-calc-head">
+  <div>🧮 Kalkulatori shkencor<br>
+   <small>EDU SCIENCE</small>
+  </div>
+  <button id="edu-calc-toggle" onclick="eduToggleCalc()">Minimizo −</button>
+ </div>
+
+ <div id="edu-calc-body">
+  <div id="edu-calc-display">
+   <div id="edu-calc-expression">Gati për llogaritje</div>
+   <div id="edu-calc-screen">0</div>
+  </div>
+
+  <div id="edu-calc-buttons">
+   <button class="action" onclick="eduClear()">AC</button>
+   <button class="action" onclick="eduBack()">⌫</button>
+   <button class="operator" onclick="eduAdd('%')">%</button>
+   <button class="operator" onclick="eduAdd('/')">÷</button>
+
+   <button onclick="eduAdd('7')">7</button>
+   <button onclick="eduAdd('8')">8</button>
+   <button onclick="eduAdd('9')">9</button>
+   <button class="operator" onclick="eduAdd('*')">×</button>
+
+   <button onclick="eduAdd('4')">4</button>
+   <button onclick="eduAdd('5')">5</button>
+   <button onclick="eduAdd('6')">6</button>
+   <button class="operator" onclick="eduAdd('-')">−</button>
+
+   <button onclick="eduAdd('1')">1</button>
+   <button onclick="eduAdd('2')">2</button>
+   <button onclick="eduAdd('3')">3</button>
+   <button class="operator" onclick="eduAdd('+')">+</button>
+
+   <button onclick="eduAdd('0')">0</button>
+   <button onclick="eduAdd('.')">.</button>
+   <button class="operator" onclick="eduSquare()">x²</button>
+   <button class="operator" onclick="eduSqrt()">√</button>
+
+   <button class="operator" onclick="eduAdd('(')">(</button>
+   <button class="operator" onclick="eduAdd(')')">)</button>
+   <button class="operator" onclick="eduAdd('**')">xʸ</button>
+   <button class="equal" onclick="eduCalculate()">=</button>
+  </div>
+  <div id="edu-calc-note">
+   Përdor pikën për numrat dhjetorë. Përqindja: 50% = 0,5.
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+ let expression="";
+ let finished=false;
+
+ const screen=document.getElementById("edu-calc-screen");
+ const history=document.getElementById("edu-calc-expression");
+ const body=document.getElementById("edu-calc-body");
+ const toggle=document.getElementById("edu-calc-toggle");
+
+ function display(){
+  screen.textContent=expression || "0";
+ }
+
+ window.eduAdd=function(value){
+  if(finished && /[0-9.(]/.test(value)){
+   expression="";
+  }
+  finished=false;
+  expression+=value;
+  display();
+ };
+
+ window.eduClear=function(){
+  expression="";
+  finished=false;
+  history.textContent="Gati për llogaritje";
+  display();
+ };
+
+ window.eduBack=function(){
+  expression=expression.slice(0,-1);
+  finished=false;
+  display();
+ };
+
+ function safeCalculate(source){
+  if(!source || !/^[0-9+\-*/().%\s]+$/.test(source)){
+   throw new Error("Shprehje e pavlefshme");
+  }
+
+  if(source.includes("**")){
+   source=source.replace(/\*\*/g,"^");
+  }
+
+  if(!/^[0-9+\-*/().^%\s]+$/.test(source)){
+   throw new Error("Shprehje e pavlefshme");
+  }
+
+  const tokens=source.match(/(?:\d+\.?\d*|\.\d+|[+\-*/^()%])/g);
+  if(!tokens || tokens.join("")!==source.replace(/\s/g,"")){
+   throw new Error("Shprehje e pavlefshme");
+  }
+
+  let index=0;
+
+  function primary(){
+   const token=tokens[index];
+
+   if(token==="+"){
+    index++;
+    return primary();
+   }
+   if(token==="-"){
+    index++;
+    return -primary();
+   }
+   if(token==="("){
+    index++;
+    const value=addSub();
+    if(tokens[index]!==")")throw new Error("Mungon kllapa");
+    index++;
+    return value;
+   }
+   if(token==="%" ){
+    throw new Error("Përqindje e pavlefshme");
+   }
+
+   if(token===undefined || !/^(\d+\.?\d*|\.\d+)$/.test(token)){
+    throw new Error("Numër i pavlefshëm");
+   }
+   index++;
+   return Number(token);
+  }
+
+  function power(){
+   let value=primary();
+   if(tokens[index]==="^"){
+    index++;
+    value=Math.pow(value,power());
+   }
+   return value;
+  }
+
+  function multiply(){
+   let value=power();
+   while(tokens[index]==="*" || tokens[index]==="/"){
+    const op=tokens[index++];
+    const next=power();
+    if(op==="*" )value*=next;
+    else{
+     if(next===0)throw new Error("Pjesëtimi me zero nuk lejohet");
+     value/=next;
+    }
+   }
+   return value;
+  }
+
+  function addSub(){
+   let value=multiply();
+   while(tokens[index]==="+" || tokens[index]==="-"){
+    const op=tokens[index++];
+    const next=multiply();
+    value=op==="+" ? value+next : value-next;
+   }
+   return value;
+  }
+
+  const result=addSub();
+  if(index!==tokens.length || !Number.isFinite(result)){
+   throw new Error("Llogaritje e pavlefshme");
+  }
+  return result;
+ }
+
+ window.eduCalculate=function(){
+  try{
+   let source=expression;
+
+   if(source.endsWith("%")){
+    source=source.slice(0,-1)+"/100";
+   }
+
+   const result=safeCalculate(source);
+   history.textContent=expression+" =";
+   expression=String(Number(result.toPrecision(12)));
+   finished=true;
+   display();
+  }catch(error){
+   history.textContent=error.message;
+   expression="";
+   screen.textContent="Gabim";
+   finished=false;
+  }
+ };
+
+ window.eduSquare=function(){
+  if(!expression)return;
+  expression="("+expression+")^2";
+  finished=false;
+  display();
+ };
+
+ window.eduSqrt=function(){
+  if(!expression)return;
+  try{
+   const value=safeCalculate(expression);
+   if(value<0)throw new Error("Rrënja e numrit negativ nuk lejohet");
+   history.textContent="√("+expression+")";
+   expression=String(Number(Math.sqrt(value).toPrecision(12)));
+   finished=true;
+   display();
+  }catch(error){
+   history.textContent=error.message;
+   expression="";
+   screen.textContent="Gabim";
+  }
+ };
+
+ window.eduToggleCalc=function(){
+  const hidden=body.style.display==="none";
+  body.style.display=hidden?"block":"none";
+  toggle.textContent=hidden?"Minimizo −":"Hap +";
+ };
+})();
+</script>
+
+</body>
+</html>
