@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ushtrime – Levat, Momenti dhe Baraspesha | Fizikë 9</title>
+<meta name="description" content="Ushtrime të fizikës për klasën e nëntë: levat, puna, momenti i forcës dhe baraspesha e momenteve.">
+<style>
+:root{
+--navy:#102b50;
+--blue:#1677d2;
+--cyan:#45d6c5;
+--text:#263b52;
+--green:#159879;
+--red:#d94b4b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;font-family:Arial,Helvetica,sans-serif;
+background:#f3f7fc;color:var(--text);line-height:1.65
+}
+header{
+background:var(--navy);color:white;padding:15px 6%;
+display:flex;justify-content:space-between;align-items:center;
+gap:15px;flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c9dcef;border-left:3px solid var(--cyan);padding-left:10px}
+nav a{color:white;text-decoration:none;margin-left:13px;font-size:14px;font-weight:bold}
+.hero{
+background:linear-gradient(120deg,#102b50,#176bb5);
+color:white;padding:50px 7%;position:relative;overflow:hidden
+}
+.hero:after{
+content:"F · d = M";
+position:absolute;right:3%;top:25px;
+font-size:clamp(35px,8vw,80px);font-weight:900;
+color:#ffffff12;transform:rotate(-8deg)
+}
+.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:10px 0}
+.hero p{max-width:750px;color:#e1efff;font-size:17px}
+.tag{display:inline-block;padding:6px 13px;border-radius:30px;background:#ffffff1c;border:1px solid #ffffff55;color:#a8f4e9;font-size:13px;font-weight:bold}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{background:white;padding:25px;border-radius:18px;margin:22px 0;box-shadow:0 8px 25px #102b5010;border:1px solid #e4edf7}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#145b9e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mini{background:#f4f8fd;border:1px solid #e0eaf5;border-radius:13px;padding:17px}
+.mini h3{margin-top:0}
+.callout{background:#eaf5ff;border-left:5px solid var(--blue);padding:15px;border-radius:10px;margin:18px 0}
+.green{background:#eafaf5;border-left:5px solid var(--green);padding:15px;border-radius:10px;margin:18px 0}
+.formula{background:linear-gradient(120deg,#102b50,#176bb5);color:white;padding:20px;border-radius:14px;text-align:center;margin:15px 0}
+.formula strong{display:block;font-size:clamp(25px,5vw,38px)}
+.formula small{color:#d5eaff}
+.example{border:1px solid #dce8f5;background:#fbfdff;padding:17px;border-radius:12px;margin:15px 0}
+.step{margin:7px 0}
+.exercise{padding:15px;border-bottom:1px solid #e5edf5}
+.exercise:last-child{border-bottom:0}
+.exercise p{margin:4px 0}
+.level{display:inline-block;font-size:12px;font-weight:bold;padding:4px 9px;border-radius:20px;background:#e8f2ff;color:#145b9e}
+.level.advanced{background:#fff0df;color:#9b5711}
+.level.middle{background:#e9f8f3;color:#08765b}
+label{display:block;font-weight:bold;color:var(--navy);margin-top:8px}
+input[type=number]{width:100%;padding:11px;border:1px solid #bdcddd;border-radius:9px;font-size:16px;margin:5px 0 12px}
+button{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{filter:brightness(.92)}
+.result{background:#eafaf5;color:#075d4e;padding:14px;border-radius:10px;margin-top:12px;font-weight:bold;min-height:42px}
+.question{border:1px solid #dce8f5;border-radius:12px;padding:15px;margin:14px 0;background:#fbfdff}
+.question p{font-weight:bold;margin-top:0}
+.question label{font-weight:normal;color:var(--text)}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #dce6f1;padding:10px;text-align:center}
+th{background:#eaf3fd;color:var(--navy)}
+footer{background:var(--navy);color:#d8e8f8;text-align:center;padding:25px 12px;margin-top:40px;font-size:13px}
+.back{display:inline-block;background:#e7f1fc;color:#145b9e;padding:11px 17px;border-radius:10px;text-decoration:none;font-weight:bold}
+@media(max-width:700px){
+header{justify-content:center;text-align:center}
+nav{width:100%;text-align:center}
+nav a{display:inline-block;margin:5px}
+.grid{grid-template-columns:1fr}
+.card{padding:18px}
+.hero{padding:40px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="logo">EDU <span>SCIENCE</span></div>
+<div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+</div>
+<nav>
+<a href="index.html">⌂ Kryefaqja</a>
+<a href="fizike.html">Fizikë</a>
+<a href="klasa-9.html">Klasa 9</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+<span class="tag">FIZIKË · KLASA 9 · TEMA 4</span>
+<h1>Ushtrime: Levat, momenti dhe baraspesha</h1>
+<p>
+Përdor njohuritë e fituara për të zgjidhur probleme nga jeta e përditshme.
+Fillo me konceptet bazë dhe përparoi drejt sfidave më të vështira!
+</p>
+</div>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="mini">
+<h3>Niveli bazë</h3>
+<p>Identifikon madhësitë fizike dhe zgjedh formulën e përshtatshme për ushtrimet e levave dhe momenteve.</p>
+</div>
+<div class="mini">
+<h3>Niveli mesatar</h3>
+<p>Zgjidh ushtrime me disa hapa për momentin, punën mekanike dhe baraspeshën e momenteve.</p>
+</div>
+<div class="mini">
+<h3>Niveli i avancuar</h3>
+<p>Analizon probleme të kombinuara dhe argumenton zgjidhjet duke përdorur ligjet përkatëse fizike.</p>
+</div>
+<div class="mini">
+<h3>Vetëvlerësim</h3>
+<p>Kontrollon saktësinë e zgjidhjeve dhe identifikon konceptet që duhet të përsërisë.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. Rikujtojmë konceptet kryesore</h2>
+
+<div class="example">
+<h3>Leva</h3>
+<p>Leva është një trup i ngurtë që mund të rrotullohet rreth një pike mbështetëse.</p>
+<ul>
+<li><b>Pika e mbështetjes:</b> pika rreth së cilës rrotullohet leva.</li>
+<li><b>Forca vepruese:</b> forca që ushtrojmë për të lëvizur levën.</li>
+<li><b>Ngarkesa:</b> forca që duhet të mposhtim ose të zhvendosim.</li>
+</ul>
+</div>
+
+<div class="example">
+<h3>Momenti i forcës</h3>
+<div class="formula"><strong>M = F · d</strong><small>Kur forca vepron pingul me krahun</small></div>
+<p>M është momenti në N·m, F është forca në N dhe d është krahu në metra.</p>
+</div>
+
+<div class="example">
+<h3>Baraspesha e momenteve</h3>
+<div class="formula"><strong>F₁ · d₁ = F₂ · d₂</strong><small>Dy momente të kundërta në baraspeshë</small></div>
+<p>Shuma e momenteve në njërin drejtim duhet të jetë e barabartë me shumën e momenteve në drejtimin tjetër.</p>
+</div>
+
+<div class="example">
+<h3>Puna mekanike</h3>
+<div class="formula"><strong>W = F · s</strong><small>Kur forca dhe zhvendosja kanë të njëjtin drejtim</small></div>
+<p>W është puna në xhaul (J), F është forca në njuton (N), s është zhvendosja në metra (m).</p>
+</div>
+
+<div class="callout">
+<b>Kujdes me njësitë:</b>
+1 kN = 1000 N; 1 m = 100 cm; 1 J = 1 N·m.
+Para llogaritjes, ktheji të gjitha madhësitë në njësitë e duhura.
+</div>
+</section>
+
+<section class="card">
+<h2>2. Shembuj të zgjidhur</h2>
+
+<div class="example">
+<h3>Shembulli 1 – Momenti i forcës</h3>
+<p>Një forcë 35 N vepron pingul në një krah 0,4 m. Gjej momentin.</p>
+<div class="step"><b>Të dhënat:</b> F = 35 N; d = 0,4 m</div>
+<div class="step"><b>Formula:</b> M = F · d</div>
+<div class="step"><b>Zëvendësimi:</b> M = 35 · 0,4</div>
+<div class="step"><b>Përgjigjja:</b> M = 14 N·m</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 2 – Gjetja e forcës</h3>
+<p>Një moment 48 N·m krijohet në krahun 0,8 m. Gjej forcën.</p>
+<div class="step">F = M / d</div>
+<div class="step">F = 48 / 0,8</div>
+<div class="step"><b>F = 60 N</b></div>
+</div>
+
+<div class="example">
+<h3>Shembulli 3 – Baraspesha e momenteve</h3>
+<p>Një forcë 160 N vepron në largësi 1,5 m. Në anën tjetër vepron një forcë 120 N. Gjej largësinë për baraspeshë.</p>
+<div class="step">F₁ · d₁ = F₂ · d₂</div>
+<div class="step">160 · 1,5 = 120 · d₂</div>
+<div class="step">240 = 120 · d₂</div>
+<div class="step"><b>d₂ = 2 m</b></div>
+</div>
+
+<div class="example">
+<h3>Shembulli 4 – Puna mekanike</h3>
+<p>Një forcë 75 N zhvendos një trup 4 m në drejtimin e forcës. Gjej punën.</p>
+<div class="step">W = F · s</div>
+<div class="step">W = 75 · 4</div>
+<div class="step"><b>W = 300 J</b></div>
+</div>
+
+<div class="example">
+<h3>Shembulli 5 – Shndërrimi i njësive</h3>
+<p>Një forcë 2 kN vepron në krahun 30 cm. Gjej momentin.</p>
+<div class="step">F = 2000 N</div>
+<div class="step">d = 0,30 m</div>
+<div class="step">M = 2000 · 0,30</div>
+<div class="step"><b>M = 600 N·m</b></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Ushtrime – Niveli bazë</h2>
+<span class="level">NIVELI I PARË</span>
+<p>Zgjidhi pa përdorur ndihmë. Shkruaj të dhënat, formulën dhe përgjigjen.</p>
+
+<div class="exercise"><b>1.</b> Një forcë 20 N vepron pingul në krahun 0,5 m. Llogarit momentin.</div>
+<div class="exercise"><b>2.</b> Një forcë 45 N vepron në krahun 0,2 m. Sa është momenti?</div>
+<div class="exercise"><b>3.</b> Një moment prej 30 N·m krijohet në krahun 0,6 m. Gjej forcën.</div>
+<div class="exercise"><b>4.</b> Një forcë 80 N krijon moment 24 N·m. Gjej krahun.</div>
+<div class="exercise"><b>5.</b> Një forcë 50 N zhvendos një trup 3 m në drejtimin e saj. Llogarit punën.</div>
+<div class="exercise"><b>6.</b> Një trup zhvendoset 5 m nga një forcë 120 N në të njëjtin drejtim. Sa punë kryhet?</div>
+<div class="exercise"><b>7.</b> Shndërro 250 cm në metra dhe 3,5 kN në njuton.</div>
+<div class="exercise"><b>8.</b> Një forcë 100 N vepron në largësi 2 m. Sa është momenti?</div>
+
+<div class="green">
+<b>Kontroll i shpejtë:</b> Për ushtrimet 1–8, rezultatet përkatësisht janë:
+10 N·m; 9 N·m; 50 N; 0,3 m; 150 J; 600 J; 2,5 m dhe 3500 N; 200 N·m.
+</div>
+</section>
+
+<section class="card">
+<h2>4. Ushtrime – Niveli mesatar</h2>
+<span class="level middle">NIVELI I DYTË</span>
+
+<div class="exercise"><b>9.</b> Një levë ka krahun e forcës 0,8 m dhe krahun e ngarkesës 0,2 m. Nëse ngarkesa ushtron forcë 400 N, sa forcë duhet të ushtrojmë për baraspeshë? Supozo se forcat veprojnë pingul.</div>
+
+<div class="exercise"><b>10.</b> Një forcë 250 N vepron në largësi 1,2 m. Në anën tjetër vepron forca 150 N. Gjej largësinë e forcës së dytë për baraspeshë.</div>
+
+<div class="exercise"><b>11.</b> Një çelës ka krah 0,35 m. Nëse ushtrojmë forcë 80 N pingul me të, sa është momenti? Çfarë ndodh me momentin nëse forca rritet në 120 N?</div>
+
+<div class="exercise"><b>12.</b> Një trup ngrihet me një forcë 600 N në një lartësi 1,5 m. Llogarit punën e kryer nga forca ngritëse.</div>
+
+<div class="exercise"><b>13.</b> Një moment 180 N·m baraspeshohet nga një forcë 60 N. Sa duhet të jetë krahu i saj?</div>
+
+<div class="exercise"><b>14.</b> Një levë ka krahun e forcës 1,2 m dhe krahun e ngarkesës 0,3 m. Forca vepruese është 100 N. Sa është ngarkesa në baraspeshë?</div>
+
+<div class="exercise"><b>15.</b> Një trup zhvendoset 8 m dhe kryhet punë 960 J nga një forcë në drejtimin e zhvendosjes. Gjej forcën.</div>
+
+<div class="exercise"><b>16.</b> Në njërën anë të një boshti vepron forcë 90 N në largësi 2 m. Në anën tjetër vepron forcë 120 N në largësi 1,5 m. A janë momentet në baraspeshë? Argumento.</div>
+
+<div class="green">
+<b>Kontroll i shpejtë:</b>
+9) 100 N; 10) 2 m; 11) 28 N·m dhe 42 N·m; 12) 900 J;
+13) 3 m; 14) 400 N; 15) 120 N; 16) Po, të dy momentet janë 180 N·m.
+</div>
+</section>
+
+<section class="card">
+<h2>5. Ushtrime – Niveli i avancuar</h2>
+<span class="level advanced">NIVELI I TRETË ⭐</span>
+<p>Këto probleme kërkojnë arsyetim, kombinim të njohurive dhe disa hapa llogaritjeje.</p>
+
+<div class="exercise">
+<b>17.</b>
+Një levë është në baraspeshë. Një ngarkesë 600 N ndodhet 0,25 m nga boshti.
+Forca vepruese ushtrohet në krahun 1,5 m.
+Gjej forcën e nevojshme. Sa herë më e vogël është ajo se ngarkesa?
+</div>
+
+<div class="exercise">
+<b>18.</b>
+Një shufër ka gjatësi 4 m dhe mbështetet në pikën e mesit.
+Në njërën anë vendoset një ngarkesë 300 N në skaj.
+Në çfarë largësie nga boshti duhet të vendoset një ngarkesë 200 N në anën tjetër për baraspeshë?
+A mund të vendoset ajo në skajin e shufrës?
+</div>
+
+<div class="exercise">
+<b>19.</b>
+Një sistem ka dy momente në drejtim të akrepave të orës: 120 N·m dhe 80 N·m.
+Në drejtim të kundërt vepron një moment 150 N·m.
+Sa është momenti shtesë që duhet të veprojë në drejtim të kundërt për baraspeshë?
+</div>
+
+<div class="exercise">
+<b>20.</b>
+Një forcë 200 N vepron në krahun 0,6 m.
+Forca rritet me 25%, ndërsa krahu zvogëlohet me 20%.
+Llogarit momentin fillestar dhe atë të ri. A ndryshon momenti?
+</div>
+
+<div class="exercise">
+<b>21.</b>
+Një makinë ngre një ngarkesë me forcë 1500 N në lartësinë 2,5 m.
+Gjatë procesit, një forcë kundërshtuese prej 200 N vepron poshtë.
+Llogarit punën e forcës ngritëse, punën e forcës kundërshtuese dhe punën rezultante.
+</div>
+
+<div class="exercise">
+<b>22.</b>
+Një nxënës thotë: “Nëse momenti i forcës është i njëjtë, atëherë forca duhet të jetë e njëjtë.”
+Vlerëso pohimin me dy shembuj numerikë.
+</div>
+
+<div class="exercise">
+<b>23.</b>
+Një levë ka krahun e forcës 1,8 m dhe krahun e ngarkesës 0,3 m.
+Nëse ngarkesa është 900 N, gjej forcën vepruese.
+Pastaj llogarit sa do të bëhej forca e nevojshme nëse krahu i forcës zvogëlohej në 1,2 m.
+</div>
+
+<div class="exercise">
+<b>24.</b>
+Një shufër është në baraspeshë rrotulluese.
+Në të veprojnë dy momente në drejtim të akrepave të orës, 240 N·m dhe 160 N·m.
+Në drejtimin e kundërt vepron një forcë 200 N në largësi të panjohur.
+Gjej largësinë që duhet të ketë kjo forcë nga boshti.
+</div>
+
+<div class="callout">
+<b>Udhëzim:</b> Mos u nxito të vendosësh numrat në formulë.
+Së pari identifiko nëse problemi kërkon moment, baraspeshë, forcë apo punë.
+Pastaj shkruaj formulën dhe kontrollo njësitë.
+</div>
+
+<div class="green">
+<b>Përgjigjet për kontroll:</b><br>
+17) 100 N; 6 herë më e vogël.<br>
+18) 1,5 m; po, sepse skaji është 2 m larg boshtit.<br>
+19) 50 N·m.<br>
+20) M fillestar = 120 N·m; M i ri = 120 N·m.<br>
+21) 3750 J; −500 J; 3250 J.<br>
+22) Shembull: 20 N × 2 m = 40 N·m dhe 40 N × 1 m = 40 N·m.<br>
+23) 150 N; 225 N.<br>
+24) 2 m.
+</div>
+</section>
+
+<section class="card">
+<h2>6. Kalkulo dhe kontrollo rezultatet</h2>
+<p>
+Përdor këtë llogaritës për të kontrolluar disa nga ushtrimet e temës.
+Ai llogarit momentin, forcën, krahun dhe punën mekanike.
+</p>
+
+<div class="grid">
+<div class="mini">
+<h3>Momenti i forcës</h3>
+<label for="calcF">Forca (N)</label>
+<input id="calcF" type="number" min="0" value="50">
+<label for="calcD">Krahu (m)</label>
+<input id="calcD" type="number" min="0" step="0.1" value="0.4">
+<button onclick="calcMoment()">Llogarit M</button>
+<div id="momentOut" class="result">Rezultati shfaqet këtu.</div>
+</div>
+
+<div class="mini">
+<h3>Puna mekanike</h3>
+<label for="workF">Forca (N)</label>
+<input id="workF" type="number" min="0" value="100">
+<label for="workS">Zhvendosja (m)</label>
+<input id="workS" type="number" min="0" step="0.1" value="3">
+<button onclick="calcWork()">Llogarit W</button>
+<div id="workOut" class="result">Rezultati shfaqet këtu.</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Test për vetëvlerësim</h2>
+<p>Zgjidh alternativën e saktë. Në fund kontrollo rezultatin.</p>
+
+<form id="quiz">
+
+<div class="question">
+<p>1. Cila është formula e momentit kur forca vepron pingul me krahun?</p>
+<label><input type="radio" name="q1" value="a"> M = F · d</label>
+<label><input type="radio" name="q1" value="b"> M = F + d</label>
+<label><input type="radio" name="q1" value="c"> M = F / d</label>
+</div>
+
+<div class="question">
+<p>2. Një forcë 40 N vepron në krahun 0,5 m. Momenti është:</p>
+<label><input type="radio" name="q2" value="a"> 80 N·m</label>
+<label><input type="radio" name="q2" value="b"> 20 N·m</label>
+<label><input type="radio" name="q2" value="c"> 40,5 N·m</label>
+</div>
+
+<div class="question">
+<p>3. Cila është njësia matëse e punës mekanike?</p>
+<label><input type="radio" name="q3" value="a"> N</label>
+<label><input type="radio" name="q3" value="b"> N·m vetëm si moment</label>
+<label><input type="radio" name="q3" value="c"> J</label>
+</div>
+
+<div class="question">
+<p>4. Dy momente të kundërta janë 120 N·m dhe 120 N·m. Sistemi është:</p>
+<label><input type="radio" name="q4" value="a"> Në baraspeshë rrotulluese</label>
+<label><input type="radio" name="q4" value="b"> Gjithmonë në lëvizje të përshpejtuar</label>
+<label><input type="radio" name="q4" value="c"> Pa forca</label>
+</div>
+
+<div class="question">
+<p>5. Një forcë 100 N vepron në largësi 2 m. Momenti është:</p>
+<label><input type="radio" name="q5" value="a"> 50 N·m</label>
+<label><input type="radio" name="q5" value="b"> 200 N·m</label>
+<label><input type="radio" name="q5" value="c"> 102 N·m</label>
+</div>
+
+<div class="question">
+<p>6. Një forcë 80 N zhvendos një trup 5 m në drejtimin e saj. Puna është:</p>
+<label><input type="radio" name="q6" value="a"> 16 J</label>
+<label><input type="radio" name="q6" value="b"> 85 J</label>
+<label><input type="radio" name="q6" value="c"> 400 J</label>
+</div>
+
+<div class="question">
+<p>7. Nëse dyfishohet krahu dhe forca mbetet e njëjtë, momenti:</p>
+<label><input type="radio" name="q7" value="a"> Dyfishohet</label>
+<label><input type="radio" name="q7" value="b"> Përgjysmohet</label>
+<label><input type="radio" name="q7" value="c"> Nuk ndryshon</label>
+</div>
+
+<div class="question">
+<p>8. Një forcë 200 N vepron në krahun 1 m. Sa duhet të jetë forca tjetër në krahun 2 m për baraspeshë?</p>
+<label><input type="radio" name="q8" value="a"> 400 N</label>
+<label><input type="radio" name="q8" value="b"> 100 N</label>
+<label><input type="radio" name="q8" value="c"> 200 N</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" style="background:#60758d" onclick="document.getElementById('quizResult').textContent='';document.querySelectorAll('.feedback').forEach(x=>x.remove())">Rivendos</button>
+</form>
+
+<div id="quizResult" class="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>8. Përmbledhje dhe këshilla</h2>
+<ul>
+<li>Identifiko të dhënat dhe madhësinë që kërkohet.</li>
+<li>Ktheji njësitë në N dhe m për momentin, ose N dhe m për punën.</li>
+<li>Përdor M = F · d për momentin, kur forca vepron pingul me krahun.</li>
+<li>Përdor F₁ · d₁ = F₂ · d₂ për dy momente të kundërta në baraspeshë.</li>
+<li>Përdor W = F · s kur forca dhe zhvendosja janë në të njëjtin drejtim.</li>
+<li>Kontrollo nëse përgjigjja ka kuptim fizik dhe nëse njësia është e saktë.</li>
+</ul>
+<div class="formula">
+<strong>M = F · d</strong>
+<strong>F₁ · d₁ = F₂ · d₂</strong>
+<strong>W = F · s</strong>
+<small>Tri lidhjet kryesore të ushtrimeve të kësaj faqeje</small>
+</div>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+<a href="klasa-9.html" class="back">← Kthehu te temat e Fizikës 9</a>
+</div>
+
+</main>
+
+<footer>
+EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function validPositive(ids){
+return ids.every(id=>{
+const el=document.getElementById(id);
+return el.value!=="" && Number.isFinite(Number(el.value)) && Number(el.value)>=0;
+});
+}
+
+function calcMoment(){
+if(!validPositive(["calcF","calcD"])){
+document.getElementById("momentOut").textContent="Vendos vlera të vlefshme.";
+return;
+}
+const F=Number(document.getElementById("calcF").value);
+const d=Number(document.getElementById("calcD").value);
+document.getElementById("momentOut").textContent=
+"M = "+Number((F*d).toFixed(4))+" N·m";
+}
+
+function calcWork(){
+if(!validPositive(["workF","workS"])){
+document.getElementById("workOut").textContent="Vendos vlera të vlefshme.";
+return;
+}
+const F=Number(document.getElementById("workF").value);
+const s=Number(document.getElementById("workS").value);
+document.getElementById("workOut").textContent=
+"W = "+Number((F*s).toFixed(4))+" J";
+}
+
+function checkQuiz(){
+const answers={q1:"a",q2:"b",q3:"c",q4:"a",q5:"b",q6:"c",q7:"a",q8:"b"};
+let score=0;
+let unanswered=0;
+
+Object.keys(answers).forEach((q,i)=>{
+const selected=document.querySelector('input[name="'+q+'"]:checked');
+const question=document.querySelectorAll(".question")[i];
+let feedback=question.querySelector(".feedback");
+
+if(!feedback){
+feedback=document.createElement("div");
+feedback.className="feedback";
+question.appendChild(feedback);
+}
+
+if(!selected){
+unanswered++;
+feedback.textContent="Nuk është zgjedhur përgjigje.";
+feedback.style.color="#b36b00";
+}else if(selected.value===answers[q]){
+score++;
+feedback.textContent="✓ Saktë!";
+feedback.style.color="#087b65";
+}else{
+feedback.textContent="✗ Përgjigjja nuk është e saktë.";
+feedback.style.color="#c0392b";
+}
+});
+
+const result=document.getElementById("quizResult");
+if(unanswered){
+result.textContent="Ke lënë pa përgjigje "+unanswered+" pyetje. Rezultati aktual: "+score+"/8.";
+}else{
+result.textContent="Rezultati yt: "+score+"/8. "+
+(score===8?"Shkëlqyeshëm!":score>=6?"Shumë mirë!":score>=4?"Punë e mirë, por përsërit konceptet.":"Rilexo teorinë dhe provo përsëri.");
+}
+}
+</script>
+
+<script src="kalkulator.js"></script>
+</body>
+</html>
