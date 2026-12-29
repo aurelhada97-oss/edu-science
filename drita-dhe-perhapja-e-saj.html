@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mëso si përhapet drita, burimet e saj dhe përhapjen drejtvizore përmes shpjegimeve, veprimtarive dhe simulimeve interaktive.">
+<meta name="description" content="Mëso çfarë është drita, cilat janë burimet e saj dhe si përhapet në vijë të drejtë. Shpjegime, veprimtari praktike dhe simulim interaktiv për Fizikën 8.">
 <title>Drita dhe përhapja e saj | EDU SCIENCE</title>
+
 <style>
 :root{
   --navy:#102b50;
@@ -14,8 +16,10 @@
   --text:#26364b;
   --white:#fff;
   --gold:#ffd166;
+  --green:#16866f;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -35,7 +39,12 @@ header{
 }
 .logo{font-size:23px;font-weight:800;letter-spacing:1px}
 .logo span{color:var(--cyan)}
-.tagline{font-size:12px;color:#cbdcf0;border-left:3px solid var(--cyan);padding-left:10px}
+.tagline{
+  font-size:12px;
+  color:#cbdcf0;
+  border-left:3px solid var(--cyan);
+  padding-left:10px
+}
 .hero{
   background:linear-gradient(120deg,#071a35,#124c86,#1677d2);
   color:white;
@@ -46,125 +55,279 @@ header{
   align-items:center;
   overflow:hidden;
 }
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 15px}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.15;
+  margin:0 0 15px
+}
 .hero p{max-width:650px;color:#e1efff}
 .hero-art{
   min-height:220px;
   display:flex;
   justify-content:center;
-  align-items:center;
+  align-items:center
 }
 .light-icon{
-  width:180px;height:180px;border-radius:50%;
+  width:180px;
+  height:180px;
+  border-radius:50%;
   background:radial-gradient(circle,#fff 0 5%,#ffe68b 6% 12%,#45d6c5 13% 18%,#1677d2 50%,transparent 70%);
   box-shadow:0 0 55px #45d6c5;
-  display:flex;align-items:center;justify-content:center;
-  font-size:65px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px
 }
 .container{max-width:1100px;margin:30px auto;padding:0 18px}
 .card{
-  background:white;border-radius:18px;padding:24px;
-  margin-bottom:22px;box-shadow:0 7px 22px #102b5010;
-  border:1px solid #e1eaf5;
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 7px 22px #102b5010;
+  border:1px solid #e1eaf5
 }
 h2{color:var(--navy);margin-top:0;font-size:25px}
 h3{color:#145c9c}
 .tag{
-  display:inline-block;background:#e1f7f5;color:#087d75;
-  padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;
+  display:inline-block;
+  background:#e1f7f5;
+  color:#087d75;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
   margin-bottom:10px
 }
 .question{
-  background:#fff8e8;border-left:5px solid #f2b544;
-  padding:17px;border-radius:10px
+  background:#fff8e8;
+  border-left:5px solid #f2b544;
+  padding:17px;
+  border-radius:10px
 }
-.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.outcome{background:#f3f8ff;border-radius:13px;padding:16px;border-top:4px solid var(--blue)}
-.outcome strong{color:var(--navy);display:block;margin-bottom:7px}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px
+}
+.outcome{
+  background:#f3f8ff;
+  border-radius:13px;
+  padding:16px;
+  border-top:4px solid var(--blue)
+}
+.outcome strong{
+  color:var(--navy);
+  display:block;
+  margin-bottom:7px
+}
 .diagram{
-  background:#071a35;border-radius:15px;padding:20px;
-  color:white;text-align:center;margin:18px 0;overflow:hidden
+  background:#071a35;
+  border-radius:15px;
+  padding:20px;
+  color:white;
+  text-align:center;
+  margin:18px 0;
+  overflow:hidden
 }
 .diagram svg{width:100%;max-width:700px;height:auto}
-.note{background:#eaf7ff;border-left:4px solid var(--blue);padding:14px;border-radius:9px}
-.example{background:#f1fbf8;border-left:4px solid #24a88e;padding:14px;border-radius:9px}
-.activity{background:#fff8e8;border:1px solid #f3dfad;padding:18px;border-radius:13px}
+.note{
+  background:#eaf7ff;
+  border-left:4px solid var(--blue);
+  padding:14px;
+  border-radius:9px
+}
+.example{
+  background:#f1fbf8;
+  border-left:4px solid #24a88e;
+  padding:14px;
+  border-radius:9px
+}
+.activity{
+  background:#fff8e8;
+  border:1px solid #f3dfad;
+  padding:18px;
+  border-radius:13px
+}
 .simulator{
-  background:#071a35;color:white;padding:20px;border-radius:15px;
+  background:#071a35;
+  color:white;
+  padding:20px;
+  border-radius:15px
 }
 .simulator canvas{
-  width:100%;height:220px;background:#0d294c;
-  border-radius:10px;display:block;margin:12px 0
+  width:100%;
+  height:auto;
+  aspect-ratio:700 / 220;
+  background:#0d294c;
+  border-radius:10px;
+  display:block;
+  margin:12px 0
 }
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center
+}
+.controls label{font-weight:bold}
 button{
-  border:0;border-radius:9px;padding:11px 16px;
-  background:var(--blue);color:white;font-weight:bold;cursor:pointer
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px
 }
 button:hover{filter:brightness(1.1)}
-button.secondary{background:#526b87}
-input[type=range]{width:150px}
-.exercise{
-  border:1px solid #dce7f3;border-radius:12px;padding:15px;margin:12px 0
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px
 }
-.exercise label{display:block;margin:7px 0;cursor:pointer}
-.feedback{font-weight:bold;margin-top:8px}
-.score{font-size:20px;font-weight:bold;color:var(--navy)}
-footer{text-align:center;padding:25px;background:var(--navy);color:#dcecff}
-.back{display:inline-block;text-decoration:none;background:white;color:var(--navy);padding:10px 15px;border-radius:9px;font-weight:bold}
+button.secondary{background:#526b87}
+input[type=range]{width:150px;max-width:100%}
+.exercise{
+  border:1px solid #dce7f3;
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0
+}
+.exercise label{
+  display:block;
+  margin:7px 0;
+  cursor:pointer
+}
+.exercise input{margin-right:7px}
+.feedback{
+  font-weight:bold;
+  margin-top:12px;
+  white-space:pre-line
+}
+.score{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--navy)
+}
+.correct{color:#087d57}
+.incorrect{color:#b42318}
+footer{
+  text-align:center;
+  padding:25px;
+  background:var(--navy);
+  color:#dcecff
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:white;
+  color:var(--navy);
+  padding:10px 15px;
+  border-radius:9px;
+  font-weight:bold;
+  border:1px solid #dce7f3
+}
+ul,ol{padding-left:24px}
+li{margin-bottom:6px}
 @media(max-width:700px){
- .hero{grid-template-columns:1fr;padding:38px 6%}
- .hero-art{min-height:150px}
- .light-icon{width:135px;height:135px;font-size:48px}
- .outcomes{grid-template-columns:1fr}
- .card{padding:18px}
+  .hero{grid-template-columns:1fr;padding:38px 6%}
+  .hero-art{min-height:150px}
+  .light-icon{width:135px;height:135px;font-size:48px}
+  .outcomes{grid-template-columns:1fr}
+  .card{padding:18px}
+  .controls{align-items:flex-start}
+  .controls label{width:100%}
+  input[type=range]{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="logo">EDU <span>SCIENCE</span></div>
   <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
 </header>
+
 <section class="hero">
   <div>
     <div class="tag">FIZIKË • KLASA 8</div>
     <h1>Drita dhe përhapja e saj</h1>
-    <p>Si arrin drita nga burimi deri te sytë tanë? Pse shohim hijen e një objekti? Zbulo vetitë e dritës përmes shpjegimeve dhe simulimit interaktiv.</p>
+    <p>
+      Si arrin drita nga burimi deri te sytë tanë?
+      Pse shohim hijen e një objekti?
+      Zbulo vetitë e dritës përmes shpjegimeve,
+      veprimtarive dhe simulimit interaktiv.
+    </p>
   </div>
-  <div class="hero-art"><div class="light-icon">☀</div></div>
+  <div class="hero-art">
+    <div class="light-icon" aria-hidden="true">☀</div>
+  </div>
 </section>
+
 <main class="container">
+
 <section class="card">
   <div class="tag">NISIM NGA JETA E PËRDITSHME</div>
   <h2>Situatë problemore</h2>
   <div class="question">
-    Imagjino se je në një dhomë të errët dhe ndez një elektrik dore. Drita ndriçon objektet përpara tij. 
-    <strong>Si përhapet drita nga elektrik dore dhe pse mund të shohim një rreze drite kur ajo kalon nëpër mjegull?</strong>
+    Imagjino se je në një dhomë të errët dhe ndez një elektrik dore.
+    Drita ndriçon objektet përpara tij.
+
+    <strong>
+      Si përhapet drita nga elektrik dore dhe pse mund të shohim
+      një rreze drite kur ajo kalon nëpër mjegull?
+    </strong>
   </div>
-  <p>Mendo për pyetjen përpara se të vazhdosh. Në fund të mësimit do të mund ta shpjegosh dukurinë duke përdorur njohuritë e tua.</p>
+  <p>
+    Mendo për pyetjen përpara se të vazhdosh. Në fund të mësimit
+    do të mund ta shpjegosh dukurinë duke përdorur njohuritë e tua.
+  </p>
 </section>
+
 <section class="card">
   <h2>Rezultatet e të nxënit</h2>
   <div class="outcomes">
     <div class="outcome">
       <strong>Niveli bazë</strong>
-      Identifikon burime të ndryshme drite dhe dallon burimet natyrore nga ato artificiale.
+      Identifikon burime të ndryshme drite dhe dallon burimet
+      natyrore nga ato artificiale.
     </div>
     <div class="outcome">
       <strong>Niveli mesatar</strong>
-      Shpjegon se drita përhapet në vijë të drejtë në një mjedis homogjen dhe transparent.
+      Shpjegon se drita përhapet në vijë të drejtë në një
+      mjedis homogjen dhe transparent.
     </div>
     <div class="outcome">
       <strong>Niveli i lartë</strong>
-      Argumenton me shembuj nga jeta e përditshme përhapjen drejtvizore të dritës dhe formimin e hijes.
+      Argumenton me shembuj nga jeta e përditshme përhapjen
+      drejtvizore të dritës dhe formimin e hijes.
     </div>
   </div>
 </section>
+
 <section class="card">
   <h2>1. Çfarë është drita?</h2>
-  <p>Drita është një formë energjie që mundëson shikimin e objekteve. Ajo emetohet nga burime që prodhojnë dritë vetë ose reflektohet nga objekte të ndriçuara.</p>
+
+  <p>
+    Drita është rrezatim elektromagnetik. Pjesa e këtij rrezatimi
+    që mund të perceptohet nga syri i njeriut quhet dritë e dukshme.
+    Drita bart energji dhe na mundëson të shohim objektet.
+  </p>
+
+  <p>
+    Disa trupa prodhojnë vetë dritë, ndërsa të tjerët bëhen të
+    dukshëm sepse pasqyrojnë ose shpërndajnë dritën që bie mbi ta.
+  </p>
+
   <h3>Burimet e dritës</h3>
+
   <div class="outcomes">
     <div class="outcome">
       <strong>Burime natyrore</strong>
@@ -172,255 +335,621 @@ footer{text-align:center;padding:25px;background:var(--navy);color:#dcecff}
     </div>
     <div class="outcome">
       <strong>Burime artificiale</strong>
-      Llamba, elektrik dore dhe ekrane që emetojnë dritë.
+      Llamba elektrike, elektrik dore dhe ekranet që emetojnë dritë.
     </div>
     <div class="outcome">
       <strong>Objekte të ndriçuara</strong>
-      Hëna dhe objektet e tjera që shohim sepse reflektojnë dritën.
+      Hëna dhe objektet e tjera që shohim sepse reflektojnë
+      ose shpërndajnë dritën që bie mbi to.
     </div>
   </div>
+
   <div class="note">
-    <strong>Kujdes:</strong> Hëna nuk prodhon dritë të dukshme si Dielli. Ajo shihet sepse reflekton dritën e Diellit.
+    <strong>Kujdes:</strong>
+    Hëna nuk prodhon dritë të dukshme si Dielli.
+    Ajo shihet sepse reflekton dritën e Diellit.
   </div>
 </section>
+
 <section class="card">
   <h2>2. Si përhapet drita?</h2>
-  <p>Në një mjedis homogjen dhe transparent, si ajri i pastër ose qelqi i njëtrajtshëm, drita përhapet në vijë të drejtë.</p>
+
+  <p>
+    Në një mjedis homogjen dhe transparent, drita përhapet
+    në vijë të drejtë. Mjedis homogjen quajmë një mjedis
+    që ka të njëjtat veti në të gjitha pjesët e tij.
+  </p>
+
+  <p>
+    Për shembull, në ajër të pastër dhe pa ndryshime të
+    rëndësishme të vetive të tij, drita përhapet në vijë të drejtë.
+  </p>
+
   <div class="diagram">
     <h3 style="color:#fff">Përhapja drejtvizore e dritës</h3>
-    <svg viewBox="0 0 700 220" role="img" aria-label="Rrezet e dritës përhapen në vija të drejta nga burimi">
+
+    <svg viewBox="0 0 700 220" role="img"
+      aria-label="Burimi i dritës dhe tri rreze të drejta që tregojnë drejtimin e përhapjes së dritës">
+
       <circle cx="85" cy="110" r="30" fill="#ffd166"/>
+
       <g stroke="#ffd166" stroke-width="4" stroke-linecap="round">
         <path d="M125 75 L620 75"/>
         <path d="M125 110 L620 110"/>
         <path d="M125 145 L620 145"/>
       </g>
+
       <g fill="#fff" font-size="18">
         <text x="45" y="175">Burimi</text>
         <text x="500" y="48">Rrezet e dritës</text>
       </g>
-      <path d="M620 65 L640 75 L620 85" fill="none" stroke="#45d6c5" stroke-width="3"/>
-      <path d="M620 100 L640 110 L620 120" fill="none" stroke="#45d6c5" stroke-width="3"/>
-      <path d="M620 135 L640 145 L620 155" fill="none" stroke="#45d6c5" stroke-width="3"/>
+
+      <path d="M620 65 L640 75 L620 85"
+        fill="none" stroke="#45d6c5" stroke-width="3"/>
+      <path d="M620 100 L640 110 L620 120"
+        fill="none" stroke="#45d6c5" stroke-width="3"/>
+      <path d="M620 135 L640 145 L620 155"
+        fill="none" stroke="#45d6c5" stroke-width="3"/>
     </svg>
-    <p style="color:#dcecff">Rrezet paraqesin drejtimin e përhapjes së dritës.</p>
+
+    <p style="color:#dcecff">
+      Shigjetat tregojnë drejtimin e përhapjes së dritës.
+    </p>
   </div>
+
   <h3>Çfarë quajmë rreze drite?</h3>
-  <p>Rrezja e dritës është një vijë imagjinare që përdoret për të paraqitur drejtimin në të cilin përhapet drita.</p>
+
+  <p>
+    Rrezja e dritës është një vijë imagjinare që përdoret
+    në fizikë për të paraqitur drejtimin në të cilin përhapet drita.
+  </p>
+
+  <div class="note">
+    <strong>E rëndësishme:</strong>
+    Rrezja është një model për paraqitjen e dritës.
+    Ajo nuk është një vijë fizike që mund të shihet drejtpërdrejt
+    në ajër të pastër.
+  </div>
+
+  <h3>Shembuj nga jeta e përditshme</h3>
   <div class="example">
-    <strong>Shembuj nga jeta:</strong>
     <ul>
       <li>Drita e një elektrik dore që drejtohet në një korridor.</li>
       <li>Rrezet e Diellit që hyjnë nga një hapje e vogël.</li>
-      <li>Hija që krijohet pas një objekti të vendosur përpara burimit të dritës.</li>
+      <li>Rrezet e dritës që kalojnë nëpër një tub të drejtë.</li>
     </ul>
   </div>
 </section>
+
 <section class="card">
   <h2>3. Mjediset dhe përhapja e dritës</h2>
-  <p>Drita nuk kalon njësoj nëpër të gjitha materialet.</p>
+
+  <p>
+    Drita nuk kalon njësoj nëpër të gjitha materialet.
+    Në varësi të mënyrës se si e lejojnë dritën të kalojë,
+    materialet mund të ndahen në tri grupe.
+  </p>
+
   <div class="outcomes">
     <div class="outcome">
       <strong>Transparent</strong>
-      Lejon kalimin e dritës dhe mundëson të shohim qartë përmes tij. Shembull: qelqi i pastër.
+      Lejon kalimin e dritës dhe mundëson të shohim qartë
+      përmes tij. Shembull: qelqi i pastër.
     </div>
     <div class="outcome">
       <strong>Gjysmëtransparent</strong>
-      Lejon kalimin e një pjese të dritës, por pamjet nuk dallohen qartë. Shembull: xhami i mjegulluar.
+      Lejon kalimin e një pjese të dritës, por pamjet
+      nuk dallohen qartë. Shembull: xhami i mjegulluar.
     </div>
     <div class="outcome">
       <strong>I patejdukshëm</strong>
-      Nuk lejon kalimin e dritës. Shembull: muri ose një copë druri.
+      Nuk lejon kalimin e dritës në mënyrë të dallueshme.
+      Shembull: muri ose një copë druri.
     </div>
   </div>
+
+  <div class="example">
+    <strong>Provo të mendosh:</strong>
+    Pse mund të shohim qartë përmes një dritareje të pastër,
+    por jo përmes një muri?
+  </div>
 </section>
+
 <section class="card">
-  <h2>4. Simulim interaktiv: Si përhapet drita?</h2>
-  <p>Ndrysho pozicionin e burimit dhe të pengesës. Vëzhgo se si rrezet e dritës udhëtojnë në vijë të drejtë dhe si pengesa krijon hije.</p>
+  <h2>4. Pse formohet hija?</h2>
+
+  <p>
+    Kur një trup i patejdukshëm vendoset përpara një burimi drite,
+    ai pengon kalimin e dritës në disa drejtime.
+    Pas trupit krijohet një zonë ku arrin pak ose aspak dritë.
+    Kjo zonë quhet hije.
+  </p>
+
+  <div class="diagram">
+    <h3 style="color:#fff">Formimi i hijes</h3>
+
+    <svg viewBox="0 0 700 260" role="img"
+      aria-label="Një burim drite, një pengesë e patejdukshme dhe zona e hijes pas pengesës">
+
+      <circle cx="85" cy="130" r="23" fill="#ffd166"/>
+      <path d="M110 130 L320 70 L320 190 Z"
+        fill="#ffd166" opacity=".12"/>
+
+      <path d="M110 130 L320 70 L650 10 L650 250 L320 190 Z"
+        fill="#536b88" opacity=".4"/>
+
+      <g stroke="#ffd166" stroke-width="3" fill="none">
+        <path d="M110 130 L320 70 L650 10"/>
+        <path d="M110 130 L320 190 L650 250"/>
+      </g>
+
+      <rect x="320" y="70" width="18" height="120"
+        fill="#b9c7d8" stroke="#fff" stroke-width="2"/>
+
+      <g fill="#fff" font-size="17">
+        <text x="38" y="178">Burimi</text>
+        <text x="275" y="55">Pengesa</text>
+        <text x="470" y="135">Hija</text>
+      </g>
+    </svg>
+
+    <p style="color:#dcecff">
+      Pengesa bllokon dritën dhe krijon një zonë hijeje pas saj.
+    </p>
+  </div>
+
+  <h3>Pse e shohim rrezen në mjegull ose në pluhur?</h3>
+
+  <p>
+    Në ajër shumë të pastër, zakonisht nuk e shohim vetë rrugën
+    e dritës që kalon pranë nesh. Kur në ajër ka grimca pluhuri,
+    pika uji ose mjegull, një pjesë e dritës shpërndahet prej tyre
+    në drejtime të ndryshme. Një pjesë e kësaj drite mund të arrijë
+    te sytë tanë, prandaj duket sikur shohim rrezen.
+  </p>
+
+  <div class="note">
+    <strong>Mbaje mend:</strong>
+    Përhapja e dritës në vijë të drejtë dhe shpërndarja e saj
+    nga grimcat janë dy dukuri të ndryshme.
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Simulim interaktiv: Si përhapet drita?</h2>
+
+  <p>
+    Ndrysho pozicionin e burimit dhe të pengesës.
+    Vëzhgo si ndryshon zona e hijes kur pengesa lëviz
+    ose kur ndryshon largësia e saj nga burimi.
+  </p>
+
   <div class="simulator">
     <strong>Laboratori virtual i dritës</strong>
-    <canvas id="lightCanvas" width="700" height="220"></canvas>
+
+    <canvas id="lightCanvas" width="700" height="220"
+      role="img"
+      aria-label="Simulim i përhapjes së dritës nga një burim drejt një pengese dhe krijimit të hijes">
+    </canvas>
+
     <div class="controls">
-      <label for="sourcePos">Burimi:</label>
-      <input id="sourcePos" type="range" min="30" max="180" value="80">
-      <label for="objectPos">Pengesa:</label>
-      <input id="objectPos" type="range" min="250" max="560" value="400">
-      <button id="toggleRays" type="button">Fshih rrezet</button>
+      <label for="sourcePos">Pozicioni i burimit:</label>
+      <input id="sourcePos" type="range"
+        min="30" max="180" value="80"
+        aria-label="Ndrysho pozicionin e burimit të dritës">
+
+      <label for="objectPos">Pozicioni i pengesës:</label>
+      <input id="objectPos" type="range"
+        min="250" max="560" value="400"
+        aria-label="Ndrysho pozicionin e pengesës">
+
+      <button id="toggleRays" type="button">
+        Fshih rrezet
+      </button>
     </div>
-    <p id="simText" aria-live="polite">Vëzhgo rrezet që nisen nga burimi dhe pengesën që krijon hijen.</p>
+
+    <p id="simText" aria-live="polite">
+      Vëzhgo rrezet që nisen nga burimi dhe zonën e hijes pas pengesës.
+    </p>
+  </div>
+
+  <div class="example">
+    <strong>Pyetje për vëzhgim:</strong>
+    <ol>
+      <li>Çfarë ndodh me hijen kur pengesa afrohet te burimi?</li>
+      <li>Çfarë ndodh kur pengesa largohet nga burimi?</li>
+      <li>Pse drita nuk kalon përmes pengesës?</li>
+    </ol>
   </div>
 </section>
+
 <section class="card">
-  <h2>5. Veprimtari praktike: A përhapet drita në vijë të drejtë?</h2>
+  <h2>6. Veprimtari praktike: A përhapet drita në vijë të drejtë?</h2>
+
   <div class="activity">
+    <h3>Qëllimi</h3>
+    <p>
+      Të vëzhgojmë përhapjen drejtvizore të dritës në ajër
+      përmes tri hapjeve të vendosura në një vijë.
+    </p>
+
     <h3>Materialet</h3>
     <ul>
       <li>Një elektrik dore i vogël.</li>
       <li>Tri fletë kartoni me nga një vrimë të vogël në secilën.</li>
+      <li>Mbajtëse ose libra për të mbajtur kartonat drejt.</li>
       <li>Një sipërfaqe ku mund të vërehet drita.</li>
     </ul>
+
     <h3>Hapat e veprimtarisë</h3>
     <ol>
-      <li>Vendos tri kartonat në një vijë, në mënyrë që vrimat të jenë në të njëjtën lartësi.</li>
-      <li>Ndize elektrik dorën dhe drejtoje nga vrima e kartonit të parë.</li>
-      <li>Vëzhgo nëse drita kalon nëpër të tri vrimat.</li>
-      <li>Zhvendos pak kartonin e mesit dhe përsërit vëzhgimin.</li>
+      <li>
+        Vendos tri kartonat vertikalisht, në një vijë të drejtë.
+        Sigurohu që vrimat të jenë në të njëjtën lartësi.
+      </li>
+      <li>
+        Vendos elektrik dorën përpara vrimës së kartonit të parë.
+      </li>
+      <li>
+        Ndize elektrik dorën dhe drejtoje nga vrimat.
+      </li>
+      <li>
+        Vëzhgo nëse drita kalon nëpër të tria vrimat.
+      </li>
+      <li>
+        Zhvendos pak kartonin e mesit dhe përsërit vëzhgimin.
+      </li>
     </ol>
+
     <h3>Çfarë vëren?</h3>
-    <p>Kur vrimat janë të rreshtuara, drita mund të kalojë nëpër to. Kur njëra zhvendoset, rruga e dritës pengohet.</p>
-    <div class="note"><strong>Përfundim:</strong> Veprimtaria tregon se drita përhapet në vijë të drejtë në ajër, në kushte të përshtatshme.</div>
-    <p><strong>Kujdes:</strong> Mos drejto elektrik dorën ose burime të tjera drite drejt syve.</p>
+    <p>
+      Kur vrimat janë të rreshtuara, drita mund të kalojë
+      nëpër to. Kur kartoni i mesit zhvendoset, drita pengohet
+      të kalojë nëpër të tria vrimat.
+    </p>
+
+    <h3>Përfundimi</h3>
+    <div class="note">
+      Veprimtaria tregon se drita përhapet në vijë të drejtë
+      në ajër, në kushte të përshtatshme.
+    </div>
+
+    <p>
+      <strong>Kujdes:</strong>
+      Mos drejto elektrik dorën ose burime të tjera drite drejt syve.
+      Mos përdor lazer për këtë veprimtari.
+    </p>
   </div>
 </section>
+
 <section class="card">
-  <h2>6. Sfido mendimin tënd</h2>
+  <h2>7. Sfido mendimin tënd</h2>
+
   <div class="question">
-    Pse mund të shohim një rreze drite që kalon nëpër një dhomë me pluhur, ndërsa në ajër të pastër zakonisht nuk e shohim vetë rrugën e saj?
+    Pse mund të shohim një rreze drite që kalon nëpër një dhomë
+    me pluhur, ndërsa në ajër të pastër zakonisht nuk e shohim
+    vetë rrugën e saj?
   </div>
-  <p><strong>Udhëzim:</strong> Mendo se çfarë ndodh kur drita bie mbi grimcat e pluhurit dhe një pjesë e saj shpërndahet drejt syve tanë.</p>
+
+  <p>
+    <strong>Udhëzim:</strong>
+    Mendo se çfarë ndodh kur drita bie mbi grimcat e pluhurit
+    dhe një pjesë e saj shpërndahet drejt syve tanë.
+  </p>
+
+  <div class="example">
+    <strong>Përgjigjja e pritshme:</strong>
+    Grimcat e pluhurit shpërndajnë një pjesë të dritës
+    në drejtime të ndryshme. Një pjesë e saj arrin te sytë tanë,
+    duke bërë të dukshme rrugën e rrezes.
+  </div>
 </section>
+
 <section class="card">
-  <h2>7. Ushtrime për të kontrolluar njohuritë</h2>
-  <p>Zgjidh përgjigjen e saktë për secilën pyetje dhe pastaj kontrollo rezultatin.</p>
+  <h2>8. Ushtrime për të kontrolluar njohuritë</h2>
+
+  <p>
+    Zgjidh përgjigjen e saktë për secilën pyetje
+    dhe pastaj kontrollo rezultatin.
+  </p>
+
   <form id="quiz">
+
     <div class="exercise">
       <strong>1. Cili prej këtyre është burim natyror i dritës?</strong>
       <label><input type="radio" name="q1" value="a"> Llamba</label>
       <label><input type="radio" name="q1" value="b"> Dielli</label>
       <label><input type="radio" name="q1" value="c"> Pasqyra</label>
     </div>
+
     <div class="exercise">
       <strong>2. Si përhapet drita në një mjedis homogjen dhe transparent?</strong>
       <label><input type="radio" name="q2" value="a"> Në vijë të drejtë</label>
       <label><input type="radio" name="q2" value="b"> Gjithmonë në formë rrethi</label>
       <label><input type="radio" name="q2" value="c"> Vetëm në zigzag</label>
     </div>
+
     <div class="exercise">
       <strong>3. Cili material është transparent?</strong>
       <label><input type="radio" name="q3" value="a"> Druri</label>
       <label><input type="radio" name="q3" value="b"> Qelqi i pastër</label>
       <label><input type="radio" name="q3" value="c"> Guri</label>
     </div>
+
     <div class="exercise">
       <strong>4. Pse Hëna duket e ndriçuar?</strong>
       <label><input type="radio" name="q4" value="a"> Sepse prodhon dritë si Dielli</label>
       <label><input type="radio" name="q4" value="b"> Sepse reflekton dritën e Diellit</label>
       <label><input type="radio" name="q4" value="c"> Sepse është transparente</label>
     </div>
+
     <div class="exercise">
       <strong>5. Çfarë ndodh kur një karton zhvendoset dhe vrimat nuk janë më në një vijë?</strong>
       <label><input type="radio" name="q5" value="a"> Drita kalon gjithmonë</label>
       <label><input type="radio" name="q5" value="b"> Drita pengohet të kalojë nëpër të gjitha vrimat</label>
       <label><input type="radio" name="q5" value="c"> Drita zhduket përgjithmonë</label>
     </div>
-    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
-    <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+
+    <div class="exercise">
+      <strong>6. Pse mund të shohim rrezen e dritës në një dhomë me pluhur?</strong>
+      <label><input type="radio" name="q6" value="a"> Sepse pluhuri prodhon dritë</label>
+      <label><input type="radio" name="q6" value="b"> Sepse grimcat shpërndajnë një pjesë të dritës</label>
+      <label><input type="radio" name="q6" value="c"> Sepse drita ndalon së përhapuri</label>
+    </div>
+
+    <button type="button" id="checkQuiz">
+      Kontrollo përgjigjet
+    </button>
+
+    <button type="reset" class="secondary">
+      Rifillo testin
+    </button>
+
   </form>
+
   <div id="result" class="feedback" aria-live="polite"></div>
 </section>
+
 <section class="card">
-  <h2>8. Përmbledhje e mësimit</h2>
+  <h2>9. Përmbledhje e mësimit</h2>
+
   <ul>
-    <li>Drita është një formë energjie që mundëson shikimin.</li>
-    <li>Burimet e dritës mund të jenë natyrore ose artificiale.</li>
-    <li>Në një mjedis homogjen dhe transparent, drita përhapet në vijë të drejtë.</li>
-    <li>Rrezja e dritës paraqet drejtimin e përhapjes së saj.</li>
-    <li>Materialet mund të jenë transparente, gjysmëtransparente ose të patejdukshme.</li>
+    <li>
+      Drita është rrezatim elektromagnetik dhe bart energji.
+    </li>
+    <li>
+      Burimet e dritës mund të jenë natyrore ose artificiale.
+    </li>
+    <li>
+      Disa objekte, si Hëna, bëhen të dukshme duke reflektuar dritën.
+    </li>
+    <li>
+      Në një mjedis homogjen dhe transparent, drita përhapet në vijë të drejtë.
+    </li>
+    <li>
+      Rrezja e dritës është një model që paraqet drejtimin e përhapjes së saj.
+    </li>
+    <li>
+      Materialet mund të jenë transparente, gjysmëtransparente ose të patejdukshme.
+    </li>
+    <li>
+      Një trup i patejdukshëm mund të krijojë hije duke penguar kalimin e dritës.
+    </li>
+    <li>
+      Grimcat e pluhurit dhe pikat e ujit mund të shpërndajnë dritën.
+    </li>
   </ul>
 </section>
+
 <div style="text-align:center;margin:30px 0">
-  <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+  <a class="back" href="klasa-8.html">
+    ← Kthehu te Fizika – Klasa 8
+  </a>
 </div>
+
 </main>
+
 <footer>
   <strong>EDU SCIENCE</strong><br>
   Shkenca përmes dijes dhe teknologjisë.<br>
   Krijuar dhe zhvilluar nga Aurel Hada.
 </footer>
+
 <script>
-const canvas=document.getElementById("lightCanvas");
-const ctx=canvas.getContext("2d");
-const source=document.getElementById("sourcePos");
-const obstacle=document.getElementById("objectPos");
-const toggle=document.getElementById("toggleRays");
-let showRays=true;
+const canvas = document.getElementById("lightCanvas");
+const ctx = canvas.getContext("2d");
+
+const source = document.getElementById("sourcePos");
+const obstacle = document.getElementById("objectPos");
+const toggle = document.getElementById("toggleRays");
+const simText = document.getElementById("simText");
+
+let showRays = true;
+
 function draw(){
-  const sx=Number(source.value);
-  const ox=Number(obstacle.value);
-  const cy=110;
+
+  if(!ctx) return;
+
+  const sx = Number(source.value);
+  const ox = Number(obstacle.value);
+
+  const cy = 110;
+  const top = 65;
+  const bottom = 155;
+  const right = 700;
+
   ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Përcakto kufijtë e zonës së hijes
+  const upperY = cy + ((top-cy)/(ox-sx))*(right-sx);
+  const lowerY = cy + ((bottom-cy)/(ox-sx))*(right-sx);
+
+  // Zona e hijes
+  ctx.fillStyle = "rgba(0,0,0,.48)";
+  ctx.beginPath();
+  ctx.moveTo(ox+18,top);
+  ctx.lineTo(right,upperY);
+  ctx.lineTo(right,lowerY);
+  ctx.lineTo(ox+18,bottom);
+  ctx.closePath();
+  ctx.fill();
+
+  // Rrezet e dritës
+  if(showRays){
+
+    ctx.strokeStyle = "#ffe27a";
+    ctx.lineWidth = 2.5;
+
+    // Rrezja kufizuese e sipërme
+    ctx.beginPath();
+    ctx.moveTo(sx+15,cy);
+    ctx.lineTo(ox,top);
+    ctx.lineTo(right,upperY);
+    ctx.stroke();
+
+    // Rrezja kufizuese e poshtme
+    ctx.beginPath();
+    ctx.moveTo(sx+15,cy);
+    ctx.lineTo(ox,bottom);
+    ctx.lineTo(right,lowerY);
+    ctx.stroke();
+
+    // Rrezja që godet pengesën në qendër
+    ctx.beginPath();
+    ctx.moveTo(sx+15,cy);
+    ctx.lineTo(ox,cy);
+    ctx.stroke();
+  }
+
   // Burimi i dritës
   ctx.beginPath();
   ctx.arc(sx,cy,15,0,Math.PI*2);
-  ctx.fillStyle="#ffd166";
-  ctx.shadowColor="#ffd166";
-  ctx.shadowBlur=18;
+  ctx.fillStyle = "#ffd166";
+  ctx.shadowColor = "#ffd166";
+  ctx.shadowBlur = 18;
   ctx.fill();
-  ctx.shadowBlur=0;
-  // Pengesa
-  ctx.fillStyle="#9aaec5";
-  ctx.fillRect(ox,55,18,110);
-  // Rrezet
-  if(showRays){
-    ctx.strokeStyle="#ffe27a";
-    ctx.lineWidth=2;
-    for(let y=-35;y<=35;y+=35){
-      ctx.beginPath();
-      ctx.moveTo(sx+16,cy);
-      ctx.lineTo(ox,cy+y);
-      ctx.stroke();
-      if(y!==0){
-        ctx.beginPath();
-        ctx.moveTo(ox,cy+y);
-        ctx.lineTo(680,cy+y*1.8);
-        ctx.strokeStyle="#55718f";
-        ctx.stroke();
-        ctx.strokeStyle="#ffe27a";
-      }
-    }
-  }
-  // Zona e hijes
-  ctx.fillStyle="rgba(0,0,0,.35)";
-  ctx.beginPath();
-  ctx.moveTo(ox+18,55);
-  ctx.lineTo(700,15);
-  ctx.lineTo(700,205);
-  ctx.lineTo(ox+18,165);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle="#fff";
-  ctx.font="13px Arial";
+  ctx.shadowBlur = 0;
+
+  // Pengesa e patejdukshme
+  ctx.fillStyle = "#9aaec5";
+  ctx.fillRect(ox,top,18,bottom-top);
+
+  // Etiketat
+  ctx.fillStyle = "#fff";
+  ctx.font = "13px Arial";
+
   ctx.fillText("Burimi",Math.max(5,sx-20),cy+34);
-  ctx.fillText("Pengesa",ox-10,45);
+  ctx.fillText("Pengesa",Math.max(5,ox-10),45);
   ctx.fillText("Zona e hijes",Math.min(ox+35,590),195);
-  document.getElementById("simText").textContent=
-    "Burimi ndodhet në pozicionin "+sx+
-    " dhe pengesa në pozicionin "+ox+
-    ". Vëzhgo si pengesa bllokon përhapjen e dritës.";
+
+  simText.textContent =
+    "Burimi ndodhet në pozicionin " + sx +
+    " dhe pengesa në pozicionin " + ox +
+    ". Vëzhgo zonën e hijes pas pengesës.";
 }
+
 source.addEventListener("input",draw);
 obstacle.addEventListener("input",draw);
-toggle.addEventListener("click",()=>{
-  showRays=!showRays;
-  toggle.textContent=showRays?"Fshih rrezet":"Shfaq rrezet";
+
+toggle.addEventListener("click",function(){
+
+  showRays = !showRays;
+
+  toggle.textContent = showRays
+    ? "Fshih rrezet"
+    : "Shfaq rrezet";
+
   draw();
 });
+
 draw();
+
+// TESTI INTERAKTIV
+
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+const checkButton = document.getElementById("checkQuiz");
+
+const answers = {
+  q1:"b",
+  q2:"a",
+  q3:"b",
+  q4:"b",
+  q5:"b",
+  q6:"b"
+};
+
+const explanations = {
+  q1:"Dielli është burim natyror i dritës.",
+  q2:"Në një mjedis homogjen dhe transparent, drita përhapet në vijë të drejtë.",
+  q3:"Qelqi i pastër lejon kalimin e dritës dhe shikimin e qartë përmes tij.",
+  q4:"Hëna reflekton dritën që merr nga Dielli.",
+  q5:"Kur vrimat nuk janë të rreshtuara, kartoni pengon kalimin e dritës.",
+  q6:"Grimcat e pluhurit shpërndajnë një pjesë të dritës drejt syve tanë."
+};
+
 function checkQuiz(){
-  const answers={q1:"b",q2:"a",q3:"b",q4:"b",q5:"b"};
-  let score=0;
-  for(const q in answers){
-    const selected=document.querySelector('input[name="'+q+'"]:checked');
-    if(selected && selected.value===answers[q]) score++;
+
+  let score = 0;
+  let unanswered = 0;
+  let feedback = [];
+
+  for(let i=1;i<=6;i++){
+
+    const question = "q"+i;
+    const selected = quiz.querySelector(
+      'input[name="'+question+'"]:checked'
+    );
+
+    if(!selected){
+      unanswered++;
+      feedback.push(
+        "Pyetja "+i+": Nuk është dhënë përgjigje. "+explanations[question]
+      );
+    }
+    else if(selected.value === answers[question]){
+      score++;
+      feedback.push(
+        "✓ Pyetja "+i+": Saktë! "+explanations[question]
+      );
+    }
+    else{
+      feedback.push(
+        "✗ Pyetja "+i+": Përgjigjja e saktë është "+
+        answers[question].toUpperCase()+". "+explanations[question]
+      );
+    }
   }
-  const result=document.getElementById("result");
-  result.innerHTML="Rezultati yt: <span class='score'>"+score+"/5</span><br>"+
-    (score===5?"Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.": 
-    score>=3?"Mirë! Rishiko pyetjet ku ke pasiguri.":"Rilexo shpjegimin dhe provo përsëri.");
+
+  let message = "Rezultati yt: "+score+"/6\n\n";
+
+  if(score===6){
+    message += "Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }
+  else if(score>=4){
+    message += "Mirë! Rishiko pyetjet ku ke pasiguri.";
+  }
+  else{
+    message += "Rilexo shpjegimin dhe provo përsëri.";
+  }
+
+  if(unanswered>0){
+    message += "\nKe lënë pa përgjigje "+unanswered+" pyetje.";
+  }
+
+  message += "\n\nShpjegimet:\n"+feedback.join("\n");
+
+  result.textContent = message;
+  result.className = "feedback";
 }
-function resetQuiz(){
-  document.getElementById("result").textContent="";
-}
+
+checkButton.addEventListener("click",checkQuiz);
+
+quiz.addEventListener("reset",function(){
+  result.textContent = "";
+});
+
 </script>
+
 </body>
 </html>
