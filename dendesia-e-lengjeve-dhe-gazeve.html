@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dendësia e lëngjeve dhe gazeve | EDU SCIENCE</title>
+<meta name="description" content="Mësim interaktiv për dendësinë e lëngjeve dhe gazeve për klasën e 9-të.">
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f2f7fc;--ink:#26384b;--muted:#63778b;
+ --green:#16865c;--orange:#e88b27;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(125deg,#102b50,#1265ad);color:white;padding:22px 17px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800}.brand span{color:var(--cyan)}
+.tagline{font-size:12px;border-left:3px solid var(--cyan);padding-left:10px;color:#dcecff}
+.hero{max-width:1100px;margin:30px auto 10px}
+.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.15;margin:8px 0}
+.hero p{max-width:760px;color:#e0efff}
+.tag{display:inline-block;background:#dff7f3;color:#08796e;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
+.card{background:white;border:1px solid #e1ebf4;border-radius:17px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #102b500d}
+h2{color:var(--navy);font-size:23px;margin:0 0 13px}
+h3{color:#145a9e;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:#f1f7fd;border:1px solid #dce9f5;border-radius:13px;padding:15px}
+.tile strong{display:block;color:var(--navy);margin-bottom:5px}
+.visual{background:linear-gradient(135deg,#e9f5ff,#effbf9);border-radius:15px;padding:15px;text-align:center;margin:15px 0}
+.visual svg{max-width:100%;height:auto}
+.formula{font-size:27px;color:#145a9e;font-weight:bold}
+.note{background:#eefaf8;border-left:4px solid var(--cyan);padding:13px;border-radius:8px;margin:14px 0}
+.warning{background:#fff6e9;border-left:4px solid var(--orange);padding:13px;border-radius:8px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d9e4ef;padding:10px;text-align:center}
+th{background:#eaf3fb;color:var(--navy)}
+label{display:block;font-weight:bold;margin:8px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid #cbd9e7;border-radius:9px;font-size:15px;margin:4px 0 10px;background:white}
+button{background:var(--blue);color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
+button:hover{filter:brightness(.94)}
+.result{background:#edf8f5;border-radius:10px;padding:12px;margin-top:10px;min-height:42px;font-weight:bold}
+.question{border:1px solid #e0eaf3;border-radius:12px;padding:13px;margin:12px 0}
+.question label{font-weight:normal}
+.score{color:var(--green);font-size:19px}
+.calcbox{background:#f2f7fc;border:1px solid #dce8f3;padding:17px;border-radius:14px}
+.back{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:12px 18px;border-radius:10px;font-weight:bold}
+footer{background:var(--navy);color:#dce9f7;text-align:center;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:600px){.card{padding:16px}table{font-size:12px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="brand">EDU <span>SCIENCE</span></div>
+   <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <strong>FIZIKË · KLASA 9</strong>
+ </div>
+ <div class="hero">
+  <span class="tag">TEMA 15 · MËSOJMË DHE EKSPLOROJMË</span>
+  <h1>Dendësia e lëngjeve dhe gazeve</h1>
+  <p>Pse disa lëngje qëndrojnë mbi të tjerat? Pse një tullumbace e mbushur me ajër ka masë? Le të zbulojmë çfarë na tregon dendësia!</p>
+ </div>
+</header>
+
+<main>
+
+<section class="card">
+ <h2>1. Një dukuri që e shohim çdo ditë</h2>
+ <p>Nëse hedhim me kujdes pak vaj mbi ujë, vërejmë se vaji zakonisht qëndron në shtresën e sipërme. Kjo ndodh sepse dendësia e vajit është më e vogël se dendësia e ujit.</p>
+ <div class="visual">
+  <svg viewBox="0 0 600 250" role="img" aria-label="Enë me shtresë vaji mbi ujë">
+   <path d="M175 35 L190 215 Q300 235 410 215 L425 35" fill="#fff" stroke="#45627c" stroke-width="5"/>
+   <path d="M187 100 L195 208 Q300 225 405 208 L413 100 Z" fill="#65bce8"/>
+   <path d="M184 72 L187 100 L413 100 L416 72 Z" fill="#f5cf62"/>
+   <text x="300" y="88" text-anchor="middle" font-size="17" fill="#70520b" font-weight="bold">VAJ</text>
+   <text x="300" y="160" text-anchor="middle" font-size="18" fill="#083e68" font-weight="bold">UJË</text>
+   <text x="300" y="244" text-anchor="middle" font-size="13" fill="#60748a">Ilustrim i dy lëngjeve që nuk përzihen</text>
+  </svg>
+  <strong>Pyetja:</strong> Si mund ta krahasojmë dendësinë e dy lëngjeve?
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="tile"><strong>Niveli bazë</strong>Përkufizon dendësinë dhe njeh njësitë e saj matëse.</div>
+  <div class="tile"><strong>Niveli mesatar</strong>Llogarit dendësinë e një lëngu ose gazi kur njeh masën dhe vëllimin.</div>
+  <div class="tile"><strong>Niveli i avancuar</strong>Krahason dendësitë e lëndëve dhe zgjidh problema me masën, vëllimin dhe dendësinë.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Çfarë është dendësia?</h2>
+ <p>Dendësia tregon sa masë ka një lëndë në një njësi vëllimi. Ajo na ndihmon të kuptojmë sa e përqendruar është masa e një lënde në hapësirën që zë.</p>
+ <div class="visual">
+  <div class="formula">ρ = m / V</div>
+  <p>ρ – dendësia</p>
+  <p>m – masa</p>
+  <p>V – vëllimi</p>
+ </div>
+ <p>Nëse njohim dendësinë dhe vëllimin, mund të gjejmë masën:</p>
+ <div class="visual"><strong>m = ρ · V</strong></div>
+ <p>Nëse njohim masën dhe dendësinë, mund të gjejmë vëllimin:</p>
+ <div class="visual"><strong>V = m / ρ</strong></div>
+</section>
+
+<section class="card">
+ <h2>4. Njësitë matëse të dendësisë</h2>
+ <p>Në Sistemin Ndërkombëtar të Njësive, dendësia matet me kilogram për metër kub (kg/m³).</p>
+ <table>
+  <tr><th>Madhësia</th><th>Njësia</th><th>Simboli</th></tr>
+  <tr><td>Dendësia</td><td>Kilogram për metër kub</td><td>kg/m³</td></tr>
+  <tr><td>Masa</td><td>Kilogram</td><td>kg</td></tr>
+  <tr><td>Vëllimi</td><td>Metër kub</td><td>m³</td></tr>
+ </table>
+ <div class="note">
+  <strong>Një lidhje e rëndësishme:</strong><br>
+  1 g/cm³ = 1000 kg/m³<br>
+  1 kg/m³ = 0,001 g/cm³
+ </div>
+ <p>Për shembull, dendësia e ujit të pastër në kushte të zakonshme është afërsisht 1000 kg/m³ ose 1 g/cm³. Vlera ndryshon pak me temperaturën.</p>
+</section>
+
+<section class="card">
+ <h2>5. Dendësia e lëngjeve</h2>
+ <p>Lëngjet kanë dendësi të ndryshme. Për të njëjtin vëllim, lëngu me dendësi më të madhe ka masë më të madhe.</p>
+ <table>
+  <tr><th>Lëngu</th><th>Dendësia e përafërt</th></tr>
+  <tr><td>Ujë i pastër</td><td>1000 kg/m³</td></tr>
+  <tr><td>Vaj gatimi</td><td>rreth 900 kg/m³</td></tr>
+  <tr><td>Alkool etilik</td><td>rreth 790 kg/m³</td></tr>
+  <tr><td>Ujë deti</td><td>rreth 1025 kg/m³</td></tr>
+ </table>
+ <p>Vlerat janë të përafërta dhe varen nga përbërja dhe temperatura e lëngut.</p>
+ <div class="visual">
+  <svg viewBox="0 0 620 220" role="img" aria-label="Krahasim i dendësisë së ujit dhe vajit">
+   <rect x="75" y="40" width="180" height="145" rx="14" fill="#d9f1fb" stroke="#1677d2" stroke-width="3"/>
+   <rect x="75" y="40" width="180" height="145" rx="14" fill="#62bce8" opacity=".7"/>
+   <text x="165" y="110" text-anchor="middle" font-size="20" fill="#083e68" font-weight="bold">Ujë</text>
+   <text x="165" y="140" text-anchor="middle" font-size="16" fill="#083e68">≈ 1000 kg/m³</text>
+   <rect x="365" y="40" width="180" height="145" rx="14" fill="#f5d878" stroke="#c69b27" stroke-width="3"/>
+   <text x="455" y="110" text-anchor="middle" font-size="20" fill="#70520b" font-weight="bold">Vaj</text>
+   <text x="455" y="140" text-anchor="middle" font-size="16" fill="#70520b">≈ 900 kg/m³</text>
+   <text x="310" y="210" text-anchor="middle" font-size="13" fill="#60748a">Krahasim ilustrues i vlerave të dendësisë</text>
+  </svg>
+ </div>
+ <div class="note">Kur dy lëngje nuk përzihen, lëngu me dendësi më të vogël zakonisht qëndron sipër atij me dendësi më të madhe. Kjo nuk do të thotë se çdo dy lëngje formojnë shtresa: disa përzihen plotësisht.</div>
+</section>
+
+<section class="card">
+ <h2>6. Dendësia e gazeve</h2>
+ <p>Edhe gazet kanë masë dhe zënë vëllim. Prandaj edhe ato kanë dendësi.</p>
+ <p>Në përgjithësi, në të njëjtat kushte temperature dhe presioni, gazet kanë dendësi shumë më të vogël se lëngjet.</p>
+ <table>
+  <tr><th>Gazi</th><th>Dendësia e përafërt në kushte pranë temperaturës 0°C dhe presionit 1 atm</th></tr>
+  <tr><td>Ajër i thatë</td><td>1,29 kg/m³</td></tr>
+  <tr><td>Oksigjen</td><td>1,43 kg/m³</td></tr>
+  <tr><td>Dioksid karboni</td><td>1,98 kg/m³</td></tr>
+  <tr><td>Hidrogjen</td><td>0,090 kg/m³</td></tr>
+ </table>
+ <p>Këto janë vlera të përafërta. Dendësia e gazeve ndryshon ndjeshëm me temperaturën dhe presionin.</p>
+ <div class="visual">
+  <svg viewBox="0 0 600 190" role="img" aria-label="Grimcat e gazit në një enë">
+   <rect x="100" y="20" width="400" height="145" rx="15" fill="#e7f5ff" stroke="#1677d2" stroke-width="4"/>
+   <g fill="#1677d2">
+    <circle cx="145" cy="55" r="7"/><circle cx="220" cy="95" r="7"/>
+    <circle cx="300" cy="45" r="7"/><circle cx="390" cy="110" r="7"/>
+    <circle cx="455" cy="55" r="7"/><circle cx="175" cy="135" r="7"/>
+    <circle cx="340" cy="135" r="7"/><circle cx="440" cy="145" r="7"/>
+    <circle cx="265" cy="75" r="7"/><circle cx="365" cy="75" r="7"/>
+   </g>
+   <g stroke="#45b8a9" stroke-width="2" stroke-linecap="round">
+    <path d="M145 55 l20 -10 M220 95 l20 10 M300 45 l-15 -12 M390 110 l18 -12 M455 55 l-18 -10"/>
+   </g>
+   <text x="300" y="185" text-anchor="middle" font-size="13" fill="#60748a">Model i thjeshtuar i shpërndarjes së grimcave të gazit</text>
+  </svg>
+ </div>
+ <h3>Pse ndryshon dendësia e gazit?</h3>
+ <ul>
+  <li>Kur gazi ngjeshet, e njëjta masë zë vëllim më të vogël dhe dendësia rritet.</li>
+  <li>Kur gazi zgjerohet, vëllimi rritet dhe dendësia zvogëlohet, nëse masa mbetet e njëjtë.</li>
+  <li>Temperatura dhe presioni ndikojnë në dendësinë e gazit.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>7. Shembuj të zgjidhur</h2>
+ <h3>Shembulli 1 – Dendësia e një lëngu</h3>
+ <p>Një lëng ka masën 2 kg dhe vëllimin 0,002 m³. Gjej dendësinë.</p>
+ <p>ρ = m/V = 2/0,002 = <strong>1000 kg/m³</strong>.</p>
+
+ <h3>Shembulli 2 – Masa e një gazi</h3>
+ <p>Një sasi ajri ka dendësi 1,2 kg/m³ dhe vëllim 3 m³. Gjej masën.</p>
+ <p>m = ρ · V = 1,2 · 3 = <strong>3,6 kg</strong>.</p>
+
+ <h3>Shembulli 3 – Gjetja e vëllimit</h3>
+ <p>Një lëng ka masë 5 kg dhe dendësi 1000 kg/m³.</p>
+ <p>V = m/ρ = 5/1000 = <strong>0,005 m³</strong>.</p>
+</section>
+
+<section class="card">
+ <h2>8. Eksperiment i sigurt: Krahasimi i lëngjeve</h2>
+ <p><strong>Materialet:</strong> gotë transparente, ujë, pak vaj gatimi dhe lugë.</p>
+ <ol>
+  <li>Hidh ujë në gotë.</li>
+  <li>Shto me kujdes pak vaj gatimi.</li>
+  <li>Vëzhgo pozicionin e vajit dhe ujit.</li>
+  <li>Shëno cili lëng qëndron sipër.</li>
+  <li>Shpjego vëzhgimin duke përdorur fjalën dendësi.</li>
+ </ol>
+ <div class="warning">Mos e pi përzierjen dhe mos e përdor gotën më pas për të pirë. Pastro derdhjet menjëherë, sepse vaji mund ta bëjë sipërfaqen të rrëshqitshme.</div>
+ <h3>Pyetje për eksperimentin</h3>
+ <ol>
+  <li>Cili lëng qëndroi sipër?</li>
+  <li>Cili prej tyre ka dendësi më të vogël?</li>
+  <li>A do të ndodhte e njëjta gjë me çdo çift lëngjesh?</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>9. Kalkulatori i dendësisë</h2>
+ <p>Zgjidh madhësinë që dëshiron të llogaritësh. Vendos dy të dhënat e njohura dhe kalkulatori do të gjejë të tretën.</p>
+ <div class="calcbox">
+  <label for="calcMode">Çfarë dëshiron të llogaritësh?</label>
+  <select id="calcMode" onchange="updateCalc()">
+   <option value="density">Dendësinë (ρ)</option>
+   <option value="mass">Masën (m)</option>
+   <option value="volume">Vëllimin (V)</option>
+  </select>
+  <div id="calcFields"></div>
+  <button onclick="calculateDensity()">Llogarit</button>
+  <button onclick="clearDensity()">Pastro</button>
+  <div class="result" id="densityResult">Rezultati do të shfaqet këtu.</div>
+ </div>
+ <div class="note">
+  <strong>Kujdes me njësitë:</strong> Për këtë kalkulator përdor masën në kg, vëllimin në m³ dhe dendësinë në kg/m³. Nëse ke të dhëna në gram ose cm³, ktheji fillimisht në njësitë përkatëse.
+ </div>
+</section>
+
+<section class="card">
+ <h2>10. Ushtrime për përforcim</h2>
+
+ <div class="question">
+  <strong>1. Një lëng ka masën 3 kg dhe vëllimin 0,003 m³. Gjej dendësinë.</strong>
+  <button onclick="showAnswer('ex1','ρ = 3 / 0,003 = 1000 kg/m³.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex1">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>2. Një gaz ka dendësi 1,5 kg/m³ dhe vëllim 4 m³. Gjej masën.</strong>
+  <button onclick="showAnswer('ex2','m = 1,5 · 4 = 6 kg.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex2">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>3. Një lëng ka masë 8 kg dhe dendësi 800 kg/m³. Gjej vëllimin.</strong>
+  <button onclick="showAnswer('ex3','V = 8 / 800 = 0,01 m³.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex3">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>4. Kthe 1,2 g/cm³ në kg/m³.</strong>
+  <button onclick="showAnswer('ex4','1,2 · 1000 = 1200 kg/m³.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex4">Zgjidhja është e fshehur.</div>
+ </div>
+
+ <div class="question">
+  <strong>5. Dy lëngje kanë të njëjtin vëllim. Lëngu A ka masë 900 g, ndërsa lëngu B ka masë 1100 g. Cili ka dendësi më të madhe?</strong>
+  <button onclick="showAnswer('ex5','Lëngu B, sepse për të njëjtin vëllim ka masë më të madhe.')">Shfaq zgjidhjen</button>
+  <div class="result" id="ex5">Zgjidhja është e fshehur.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>11. Sfida e arsyetimit</h2>
+ <p>Një enë përmban 2 litra gaz. Gazi ngjeshet në një hapësirë prej 1 litri, ndërsa masa e tij nuk ndryshon.</p>
+ <p><strong>Pyetje:</strong> Si ndryshon dendësia e gazit? Shpjego duke përdorur formulën ρ = m/V.</p>
+ <button onclick="showAnswer('challenge','Vëllimi përgjysmohet, ndërsa masa mbetet e njëjtë. Prandaj dendësia dyfishohet.')">Shfaq përgjigjen</button>
+ <div class="result" id="challenge">Përgjigjja është e fshehur.</div>
+</section>
+
+<section class="card">
+ <h2>12. Testo njohuritë</h2>
+ <form id="quiz">
+  <div class="question">
+   <strong>1. Çfarë tregon dendësia?</strong>
+   <label><input type="radio" name="q1" value="a"> Masën në njësi vëllimi</label>
+   <label><input type="radio" name="q1" value="b"> Vetëm vëllimin e trupit</label>
+   <label><input type="radio" name="q1" value="c"> Temperaturën e lëndës</label>
+  </div>
+  <div class="question">
+   <strong>2. Cila është formula e dendësisë?</strong>
+   <label><input type="radio" name="q2" value="a"> ρ = V/m</label>
+   <label><input type="radio" name="q2" value="b"> ρ = m/V</label>
+   <label><input type="radio" name="q2" value="c"> ρ = m·V</label>
+  </div>
+  <div class="question">
+   <strong>3. Cila është njësia SI e dendësisë?</strong>
+   <label><input type="radio" name="q3" value="a"> kg/m³</label>
+   <label><input type="radio" name="q3" value="b"> N/m²</label>
+   <label><input type="radio" name="q3" value="c"> kg·m</label>
+  </div>
+  <div class="question">
+   <strong>4. Nëse masa mbetet e njëjtë dhe vëllimi përgjysmohet, dendësia:</strong>
+   <label><input type="radio" name="q4" value="a"> Përgjysmohet</label>
+   <label><input type="radio" name="q4" value="b"> Dyfishohet</label>
+   <label><input type="radio" name="q4" value="c"> Mbetet e njëjtë</label>
+  </div>
+  <div class="question">
+   <strong>5. Cila fjali është e saktë?</strong>
+   <label><input type="radio" name="q5" value="a"> Gazet nuk kanë masë.</label>
+   <label><input type="radio" name="q5" value="b"> Vetëm trupat e ngurtë kanë dendësi.</label>
+   <label><input type="radio" name="q5" value="c"> Lëngjet dhe gazet kanë dendësi.</label>
+  </div>
+  <button type="button" onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" onclick="document.getElementById('quizResult').textContent='Rezultati do të shfaqet këtu.'">Rifillo testin</button>
+ </form>
+ <div class="result" id="quizResult">Rezultati do të shfaqet këtu.</div>
+</section>
+
+<section class="card">
+ <h2>13. Përmbledhje</h2>
+ <ul>
+  <li>Dendësia tregon masën që gjendet në njësi vëllimi.</li>
+  <li>Formula e dendësisë është ρ = m/V.</li>
+  <li>Njësia SI e dendësisë është kg/m³.</li>
+  <li>Lëngjet dhe gazet kanë dendësi të ndryshme.</li>
+  <li>Dendësia e gazeve ndryshon me temperaturën dhe presionin.</li>
+  <li>Nëse masa mbetet e njëjtë dhe vëllimi zvogëlohet, dendësia rritet.</li>
+ </ul>
+ <div class="note"><strong>Mendo:</strong> Pse një tullumbace e mbushur me helium mund të ngrihet në ajër? Çfarë roli luan dendësia e gazit brenda saj krahasuar me ajrin përreth?</div>
+</section>
+
+<a class="back" href="klasa-9.html">← Kthehu te temat e Fizikës 9</a>
+
+</main>
+
+<footer>
+ EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function updateCalc(){
+ const mode=document.getElementById('calcMode').value;
+ const fields=document.getElementById('calcFields');
+ if(mode==='density'){
+  fields.innerHTML='<label>Masa m (kg)</label><input id="massInput" type="number" min="0" step="any" placeholder="p.sh. 2">'+
+  '<label>Vëllimi V (m³)</label><input id="volumeInput" type="number" min="0" step="any" placeholder="p.sh. 0.002">';
+ }else if(mode==='mass'){
+  fields.innerHTML='<label>Dendësia ρ (kg/m³)</label><input id="rhoInput" type="number" min="0" step="any" placeholder="p.sh. 1000">'+
+  '<label>Vëllimi V (m³)</label><input id="volumeInput" type="number" min="0" step="any" placeholder="p.sh. 0.002">';
+ }else{
+  fields.innerHTML='<label>Masa m (kg)</label><input id="massInput" type="number" min="0" step="any" placeholder="p.sh. 2">'+
+  '<label>Dendësia ρ (kg/m³)</label><input id="rhoInput" type="number" min="0" step="any" placeholder="p.sh. 1000">';
+ }
+ document.getElementById('densityResult').textContent='Rezultati do të shfaqet këtu.';
+}
+function calculateDensity(){
+ const mode=document.getElementById('calcMode').value;
+ const out=document.getElementById('densityResult');
+ let a,b,result,label;
+ if(mode==='density'){
+  const m=document.getElementById('massInput').value;
+  const v=document.getElementById('volumeInput').value;
+  if(m===''||v===''||Number(m)<0||Number(v)<=0){out.textContent='Vendos masë jo negative dhe vëllim më të madh se zero.';return;}
+  result=Number(m)/Number(v);label='Dendësia ρ';
+  out.textContent=label+' = '+result.toLocaleString('sq-AL',{maximumFractionDigits:5})+' kg/m³';
+ }else if(mode==='mass'){
+  const r=document.getElementById('rhoInput').value;
+  const v=document.getElementById('volumeInput').value;
+  if(r===''||v===''||Number(r)<0||Number(v)<0){out.textContent='Vendos vlera jo negative.';return;}
+  result=Number(r)*Number(v);label='Masa m';
+  out.textContent=label+' = '+result.toLocaleString('sq-AL',{maximumFractionDigits:5})+' kg';
+ }else{
+  const m=document.getElementById('massInput').value;
+  const r=document.getElementById('rhoInput').value;
+  if(m===''||r===''||Number(m)<0||Number(r)<=0){out.textContent='Vendos masë jo negative dhe dendësi më të madhe se zero.';return;}
+  result=Number(m)/Number(r);label='Vëllimi V';
+  out.textContent=label+' = '+result.toLocaleString('sq-AL',{maximumFractionDigits:6})+' m³';
+ }
+}
+function clearDensity(){
+ updateCalc();
+}
+function showAnswer(id,answer){
+ document.getElementById(id).textContent=answer;
+}
+function gradeQuiz(){
+ const answers={q1:'a',q2:'b',q3:'a',q4:'b',q5:'c'};
+ let score=0,missing=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)missing++;
+  else if(selected.value===answers[q])score++;
+ }
+ document.getElementById('quizResult').innerHTML=
+ '<span class="score">Rezultati: '+score+'/5</span><br>'+
+ (missing?'Pyetje pa përgjigje: '+missing+'. ':'')+
+ (score===5?'Shkëlqyeshëm!':score>=3?'Mirë! Rishiko përgjigjet e gabuara.':'Rilexo mësimin dhe provo përsëri.');
+}
+updateCalc();
+</script>
+</body>
+</html>
