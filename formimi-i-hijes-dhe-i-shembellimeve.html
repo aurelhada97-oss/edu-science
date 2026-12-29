@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -5,301 +6,825 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Mëso formimin e hijes dhe të shëmbëllimeve përmes shpjegimeve, shembujve dhe simulimeve interaktive.">
 <title>Formimi i hijes dhe i shëmbëllimeve | EDU SCIENCE</title>
+
 <style>
-:root{--navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;--light:#edf4fc;--text:#26364b}
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#edf4fc;
+  --text:#26364b;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.65}
-header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}.logo span{color:var(--cyan)}
-.tagline{font-size:12px;color:#cbdcf0;border-left:3px solid var(--cyan);padding-left:10px}
-.hero{background:linear-gradient(120deg,#071a35,#124c86,#1677d2);color:white;padding:48px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 15px}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#cbdcf0;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+.hero{
+  background:linear-gradient(120deg,#071a35,#124c86,#1677d2);
+  color:white;
+  padding:48px 7%;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:25px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.15;
+  margin:0 0 15px;
+}
 .hero p{color:#e1efff}
-.hero-art{display:flex;justify-content:center;align-items:center;min-height:190px}
-.shadow-art{width:190px;height:140px;position:relative}
-.shadow-art:before{content:"";position:absolute;left:10px;top:48px;width:42px;height:42px;border-radius:50%;background:#ffd166;box-shadow:0 0 35px #ffd166}
-.shadow-art:after{content:"";position:absolute;left:78px;top:28px;width:35px;height:85px;background:#d9efff;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.shadow-art span{position:absolute;left:120px;top:45px;width:65px;height:55px;background:#071426;clip-path:polygon(0 0,100% 15%,100% 85%,0 100%);opacity:.9}
-.container{max-width:1100px;margin:30px auto;padding:0 18px}
-.card{background:white;border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 7px 22px #102b5010;border:1px solid #e1eaf5}
-h2{color:var(--navy);margin-top:0;font-size:25px}h3{color:#145c9c}
-.tag{display:inline-block;background:#e1f7f5;color:#087d75;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
-.question{background:#fff8e8;border-left:5px solid #f2b544;padding:17px;border-radius:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.item{background:#f3f8ff;border-radius:13px;padding:16px;border-top:4px solid var(--blue)}
-.item strong{color:var(--navy);display:block;margin-bottom:7px}
-.note{background:#eaf7ff;border-left:4px solid var(--blue);padding:14px;border-radius:9px}
-.example{background:#f1fbf8;border-left:4px solid #24a88e;padding:14px;border-radius:9px}
-.diagram{background:#071a35;border-radius:15px;padding:20px;color:white;text-align:center;margin:18px 0;overflow:hidden}
-.diagram svg{width:100%;max-width:700px;height:auto}
-.simulator{background:#071a35;color:white;padding:20px;border-radius:15px}
-.simulator canvas{width:100%;height:250px;background:#0d294c;border-radius:10px;display:block;margin:12px 0}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+.hero-art{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:190px;
+}
+.shadow-art{
+  width:190px;
+  height:140px;
+  position:relative;
+}
+.shadow-art:before{
+  content:"";
+  position:absolute;
+  left:10px;
+  top:48px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#ffd166;
+  box-shadow:0 0 35px #ffd166;
+}
+.shadow-art:after{
+  content:"";
+  position:absolute;
+  left:78px;
+  top:28px;
+  width:35px;
+  height:85px;
+  background:#d9efff;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.shadow-art span{
+  position:absolute;
+  left:120px;
+  top:45px;
+  width:65px;
+  height:55px;
+  background:#071426;
+  clip-path:polygon(0 0,100% 15%,100% 85%,0 100%);
+  opacity:.9;
+}
+.container{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 18px;
+}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 7px 22px #102b5010;
+  border:1px solid #e1eaf5;
+}
+h2{
+  color:var(--navy);
+  margin-top:0;
+  font-size:25px;
+}
+h3{color:#145c9c}
+.tag{
+  display:inline-block;
+  background:#e1f7f5;
+  color:#087d75;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.question{
+  background:#fff8e8;
+  border-left:5px solid #f2b544;
+  padding:17px;
+  border-radius:10px;
+}
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.item{
+  background:#f3f8ff;
+  border-radius:13px;
+  padding:16px;
+  border-top:4px solid var(--blue);
+}
+.item strong{
+  color:var(--navy);
+  display:block;
+  margin-bottom:7px;
+}
+.note{
+  background:#eaf7ff;
+  border-left:4px solid var(--blue);
+  padding:14px;
+  border-radius:9px;
+}
+.example{
+  background:#f1fbf8;
+  border-left:4px solid #24a88e;
+  padding:14px;
+  border-radius:9px;
+}
+.diagram{
+  background:#071a35;
+  border-radius:15px;
+  padding:20px;
+  color:white;
+  text-align:center;
+  margin:18px 0;
+  overflow:hidden;
+}
+.diagram svg{
+  width:100%;
+  max-width:700px;
+  height:auto;
+}
+.diagram p{color:#dcecff}
+.simulator{
+  background:#071a35;
+  color:white;
+  padding:20px;
+  border-radius:15px;
+}
+.simulator canvas{
+  width:100%;
+  height:auto;
+  aspect-ratio:700/250;
+  background:#0d294c;
+  border-radius:10px;
+  display:block;
+  margin:12px 0;
+}
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+button{
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
 button.secondary{background:#526b87}
-input[type=range]{width:145px}
-.activity{background:#fff8e8;border:1px solid #f3dfad;padding:18px;border-radius:13px}
-.exercise{border:1px solid #dce7f3;border-radius:12px;padding:15px;margin:12px 0}
-.exercise label{display:block;margin:7px 0;cursor:pointer}
-.score{font-size:20px;font-weight:bold;color:var(--navy)}
-.back{display:inline-block;text-decoration:none;background:white;color:var(--navy);padding:10px 15px;border-radius:9px;font-weight:bold}
-footer{text-align:center;padding:25px;background:var(--navy);color:#dcecff}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding:38px 6%}.grid3{grid-template-columns:1fr}.card{padding:18px}}
+button:hover{filter:brightness(1.1)}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible{
+  outline:3px solid #f2b544;
+  outline-offset:3px;
+}
+input[type=range]{width:min(250px,100%)}
+.activity{
+  background:#fff8e8;
+  border:1px solid #f3dfad;
+  padding:18px;
+  border-radius:13px;
+}
+.exercise{
+  border:1px solid #dce7f3;
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0;
+}
+.exercise label{
+  display:block;
+  margin:9px 0;
+  cursor:pointer;
+}
+.exercise input{margin-right:7px}
+.score{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.feedback{
+  background:#eaf7ff;
+  border-radius:10px;
+  padding:13px;
+  margin-top:15px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:white;
+  color:var(--navy);
+  padding:10px 15px;
+  border-radius:9px;
+  font-weight:bold;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:var(--navy);
+  color:#dcecff;
+}
+@media(max-width:700px){
+  .hero{
+    grid-template-columns:1fr;
+    padding:38px 6%;
+  }
+  .grid3{grid-template-columns:1fr}
+  .card{padding:18px}
+  .hero-art{min-height:145px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">EDU <span>SCIENCE</span></div>
-<div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
 </header>
+
 <section class="hero">
-<div>
-<div class="tag">FIZIKË • KLASA 8</div>
-<h1>Formimi i hijes dhe i shëmbëllimeve</h1>
-<p>Pse krijohet hija? Si formohet shëmbëllimi në pasqyrë? Eksploro rolin e dritës, pengesave dhe pasqyrave në dukuritë që vërejmë çdo ditë.</p>
-</div>
-<div class="hero-art"><div class="shadow-art"><span></span></div></div>
+  <div>
+    <div class="tag">FIZIKË • KLASA 8</div>
+    <h1>Formimi i hijes dhe i shëmbëllimeve</h1>
+    <p>
+      Pse krijohet hija? Si formohet shëmbëllimi në pasqyrë?
+      Eksploro rolin e dritës, pengesave dhe pasqyrave në
+      dukuritë që vërejmë çdo ditë.
+    </p>
+  </div>
+  <div class="hero-art">
+    <div class="shadow-art"><span></span></div>
+  </div>
 </section>
+
 <main class="container">
+
 <section class="card">
-<div class="tag">NISIM NGA JETA E PËRDITSHME</div>
-<h2>Situatë problemore</h2>
-<div class="question">
-Në një ditë me diell, hija jote në mëngjes është e gjatë, ndërsa në mesditë është më e shkurtër. Kur shikon veten në pasqyrë, sheh një shëmbëllim tëndin.
-<strong>Pse formohet hija dhe si arrin pasqyra të krijojë shëmbëllimin?</strong>
-</div>
+  <div class="tag">NISIM NGA JETA E PËRDITSHME</div>
+  <h2>Situatë problemore</h2>
+  <div class="question">
+    Në një ditë me diell, hija jote në mëngjes është e gjatë,
+    ndërsa rreth mesditës është më e shkurtër.
+    Kur shikon veten në pasqyrë, sheh një shëmbëllim tëndin.
+
+    <strong>
+      Pse formohet hija dhe si arrin pasqyra të krijojë shëmbëllimin?
+    </strong>
+  </div>
 </section>
+
 <section class="card">
-<h2>Rezultatet e të nxënit</h2>
-<div class="grid3">
-<div class="item"><strong>Niveli bazë</strong>Identifikon burimin e dritës, objektin dhe hijen në një situatë të thjeshtë.</div>
-<div class="item"><strong>Niveli mesatar</strong>Shpjegon formimin e hijes dhe të shëmbëllimit në pasqyrën e rrafshët.</div>
-<div class="item"><strong>Niveli i lartë</strong>Analizon si ndryshon hija kur ndryshon pozicioni i burimit të dritës ose i objektit.</div>
-</div>
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="grid3">
+    <div class="item">
+      <strong>Niveli bazë</strong>
+      Identifikon burimin e dritës, objektin dhe hijen në një situatë të thjeshtë.
+    </div>
+    <div class="item">
+      <strong>Niveli mesatar</strong>
+      Shpjegon formimin e hijes, gjysmëhijes dhe shëmbëllimit në pasqyrën e rrafshët.
+    </div>
+    <div class="item">
+      <strong>Niveli i lartë</strong>
+      Analizon si ndryshon hija kur ndryshon pozicioni i burimit të dritës ose i objektit.
+    </div>
+  </div>
 </section>
+
 <section class="card">
-<h2>1. Si formohet hija?</h2>
-<p>Hija formohet kur një objekt i patejdukshëm vendoset në rrugën e dritës dhe pengon kalimin e saj. Pas objektit krijohet një zonë ku arrin pak ose aspak dritë.</p>
-<div class="diagram">
-<h3 style="color:white">Formimi i hijes</h3>
-<svg viewBox="0 0 700 250" role="img" aria-label="Burimi i dritës, objekti i patejdukshëm dhe hija e formuar pas tij">
-<circle cx="75" cy="120" r="27" fill="#ffd166"/>
-<path d="M105 95 L330 45 L330 195 L105 145Z" fill="#ffd166" opacity=".18"/>
-<path d="M105 95 L330 45 M105 145 L330 195" stroke="#ffd166" stroke-width="3"/>
-<rect x="320" y="75" width="30" height="90" rx="5" fill="#45d6c5"/>
-<path d="M350 75 L650 15 L650 235 L350 165Z" fill="#000" opacity=".55"/>
-<g fill="white" font-size="16">
-<text x="35" y="175">Burimi</text>
-<text x="285" y="60">Objekti</text>
-<text x="475" y="130">Hija</text>
-</g>
-</svg>
-<p style="color:#dcecff">Skemë ilustruese e krijimit të hijes pas një objekti të patejdukshëm.</p>
-</div>
-<h3>Çfarë ndikon në madhësinë e hijes?</h3>
-<ul>
-<li>Distanca ndërmjet burimit të dritës dhe objektit.</li>
-<li>Distanca ndërmjet objektit dhe sipërfaqes ku bie hija.</li>
-<li>Madhësia e objektit dhe përmasat e burimit të dritës.</li>
-</ul>
-<div class="note">Kur burimi i dritës është i vogël dhe mund të trajtohet si pikësor, hija ka kufij më të qartë. Burimet e zgjeruara mund të krijojnë edhe gjysmëhije.</div>
+  <h2>1. Si formohet hija?</h2>
+
+  <p>
+    Drita përhapet në vijë të drejtë në një mjedis homogjen.
+    Kur një objekt i patejdukshëm vendoset në rrugën e dritës,
+    ai pengon kalimin e saj. Pas objektit krijohet një zonë ku
+    drita nuk arrin ose arrin vetëm pjesërisht.
+    Kjo zonë shfaqet si hije.
+  </p>
+
+  <div class="diagram">
+    <h3 style="color:white">Formimi i hijes</h3>
+
+    <svg viewBox="0 0 700 250" role="img"
+         aria-label="Burimi i dritës ndriçon një objekt të patejdukshëm. Pas objektit krijohet zona e hijes.">
+
+      <circle cx="75" cy="120" r="27" fill="#ffd166"/>
+
+      <path d="M105 95 L330 45 L330 195 L105 145Z"
+            fill="#ffd166" opacity=".18"/>
+
+      <path d="M105 95 L320 75"
+            stroke="#ffd166" stroke-width="3"/>
+
+      <path d="M105 145 L320 165"
+            stroke="#ffd166" stroke-width="3"/>
+
+      <rect x="320" y="75" width="30" height="90"
+            rx="5" fill="#45d6c5"/>
+
+      <path d="M350 75 L650 15 L650 235 L350 165Z"
+            fill="#000" opacity=".55"/>
+
+      <g fill="white" font-size="16">
+        <text x="35" y="175">Burimi</text>
+        <text x="280" y="60">Objekti</text>
+        <text x="475" y="130">Hija</text>
+      </g>
+    </svg>
+
+    <p>
+      Skemë ilustruese e krijimit të hijes pas një objekti të patejdukshëm.
+    </p>
+  </div>
+
+  <h3>Çfarë ndikon në madhësinë e hijes?</h3>
+  <ul>
+    <li>Distanca ndërmjet burimit të dritës dhe objektit.</li>
+    <li>Distanca ndërmjet objektit dhe sipërfaqes ku bie hija.</li>
+    <li>Madhësia e objektit.</li>
+    <li>Përmasat e burimit të dritës.</li>
+  </ul>
+
+  <div class="note">
+    Kur burimi i dritës është shumë i vogël dhe mund të trajtohet
+    si pikësor, hija ka kufij më të qartë. Kur burimi ka përmasa
+    të dukshme, mund të krijohen edhe zona gjysmëhije.
+  </div>
 </section>
+
 <section class="card">
-<h2>2. Hija dhe gjysmëhija</h2>
-<p>Kur burimi i dritës ka përmasa të dukshme, pas objektit mund të krijohen dy zona:</p>
-<div class="grid3">
-<div class="item"><strong>Hija e plotë</strong>Zona ku burimi i dritës bllokohet plotësisht nga objekti.</div>
-<div class="item"><strong>Gjysmëhija</strong>Zona ku bllokohet vetëm një pjesë e burimit të dritës.</div>
-<div class="item"><strong>Zona e ndriçuar</strong>Zona ku drita arrin pa u penguar nga objekti.</div>
-</div>
-<div class="example"><strong>Shembull:</strong> Gjatë një eklipsi, hija dhe gjysmëhija luajnë rol në mënyrën se si vëzhgohet dukuria nga vende të ndryshme në Tokë.</div>
+  <h2>2. Hija dhe gjysmëhija</h2>
+
+  <p>
+    Kur burimi i dritës ka përmasa të dukshme, pas një objekti
+    të patejdukshëm mund të krijohen tri zona:
+  </p>
+
+  <div class="grid3">
+    <div class="item">
+      <strong>Hija e plotë</strong>
+      Zona ku objekti bllokon të gjithë dritën që vjen nga burimi.
+    </div>
+
+    <div class="item">
+      <strong>Gjysmëhija</strong>
+      Zona ku objekti bllokon vetëm një pjesë të dritës së burimit.
+    </div>
+
+    <div class="item">
+      <strong>Zona e ndriçuar</strong>
+      Zona ku drita e burimit arrin pa u penguar nga objekti.
+    </div>
+  </div>
+
+  <div class="example">
+    <strong>Shembull:</strong>
+    Gjatë eklipseve, hija dhe gjysmëhija luajnë rol në mënyrën
+    se si vëzhgohet dukuria nga vende të ndryshme në Tokë.
+  </div>
 </section>
+
 <section class="card">
-<h2>3. Si formohet shëmbëllimi në pasqyrë?</h2>
-<p>Kur drita bie mbi një pasqyrë të rrafshët, ajo reflektohet. Rrezet e reflektuara arrijnë në sytë tanë dhe truri i percepton sikur vijnë nga prapa pasqyrës. Kështu shohim një shëmbëllim virtual.</p>
-<div class="diagram">
-<h3 style="color:white">Shëmbëllimi në pasqyrën e rrafshët</h3>
-<svg viewBox="0 0 700 260" role="img" aria-label="Objekti përpara pasqyrës dhe shëmbëllimi virtual prapa saj">
-<line x1="350" y1="20" x2="350" y2="235" stroke="#45d6c5" stroke-width="6"/>
-<rect x="150" y="90" width="45" height="90" rx="7" fill="#ffd166"/>
-<rect x="505" y="90" width="45" height="90" rx="7" fill="#ffd166" opacity=".45" stroke="#ffd166" stroke-dasharray="6 5"/>
-<path d="M195 110 L350 55 L505 110" stroke="#ffd166" stroke-width="2.5" fill="none"/>
-<path d="M195 160 L350 205 L505 160" stroke="#45d6c5" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
-<g fill="white" font-size="16">
-<text x="130" y="205">Objekti</text>
-<text x="480" y="205">Shëmbëllimi</text>
-<text x="320" y="250">Pasqyra</text>
-</g>
-</svg>
-<p style="color:#dcecff">Skemë ilustruese: shëmbëllimi duket prapa pasqyrës, por nuk mund të projektohet mbi një ekran.</p>
-</div>
-<h3>Karakteristikat e shëmbëllimit në pasqyrën e rrafshët</h3>
-<ul>
-<li>Është virtual: duket sikur ndodhet prapa pasqyrës.</li>
-<li>Ka të njëjtën madhësi me objektin.</li>
-<li>Ndodhet në të njëjtën largësi prapa pasqyrës sa objekti përpara saj.</li>
-<li>Është i drejtë, por ka përmbysje anësore.</li>
-</ul>
-<div class="note"><strong>Kujdes:</strong> Shëmbëllimi virtual nuk mund të kapet në një ekran, sepse rrezet e dritës nuk bashkohen realisht prapa pasqyrës.</div>
+  <h2>3. Si formohet shëmbëllimi në pasqyrë?</h2>
+
+  <p>
+    Kur drita bie mbi një pasqyrë të rrafshët, ajo reflektohet.
+    Rrezet e reflektuara mund të arrijnë në sytë tanë.
+    Truri i percepton sikur vijnë nga prapa pasqyrës.
+    Prandaj shohim një shëmbëllim virtual.
+  </p>
+
+  <div class="diagram">
+    <h3 style="color:white">Shëmbëllimi në pasqyrën e rrafshët</h3>
+
+    <svg viewBox="0 0 700 260" role="img"
+         aria-label="Objekti ndodhet para pasqyrës. Pasqyrimi i rrezeve krijon përshtypjen se ato vijnë nga shëmbëllimi virtual prapa pasqyrës.">
+
+      <!-- Pasqyra -->
+      <line x1="350" y1="20" x2="350" y2="230"
+            stroke="#45d6c5" stroke-width="7"/>
+
+      <!-- Objekti -->
+      <rect x="150" y="85" width="42" height="110"
+            rx="6" fill="#ffd166"/>
+      <path d="M171 85 L160 103 L182 103Z" fill="#ffd166"/>
+
+      <!-- Shëmbëllimi virtual -->
+      <rect x="508" y="85" width="42" height="110"
+            rx="6" fill="#ffd166" opacity=".35"
+            stroke="#ffd166" stroke-width="2"
+            stroke-dasharray="6 5"/>
+
+      <!-- Rrezet rënëse -->
+      <path d="M171 85 L350 105"
+            stroke="#ffd166" stroke-width="2.5" fill="none"/>
+      <path d="M171 85 L350 175"
+            stroke="#ffd166" stroke-width="2.5" fill="none"/>
+
+      <!-- Rrezet e reflektuara -->
+      <path d="M350 105 L105 78"
+            stroke="#45d6c5" stroke-width="2.5" fill="none"/>
+      <path d="M350 175 L105 32"
+            stroke="#45d6c5" stroke-width="2.5" fill="none"/>
+
+      <!-- Zgjatimet virtuale -->
+      <path d="M350 105 L530 85"
+            stroke="#ffd166" stroke-width="2"
+            stroke-dasharray="7 6" fill="none"/>
+      <path d="M350 175 L530 85"
+            stroke="#ffd166" stroke-width="2"
+            stroke-dasharray="7 6" fill="none"/>
+
+      <g fill="white" font-size="16">
+        <text x="125" y="220">Objekti</text>
+        <text x="475" y="220">Shëmbëllimi</text>
+        <text x="310" y="250">Pasqyra</text>
+      </g>
+    </svg>
+
+    <p>
+      Skemë ilustruese: shëmbëllimi duket prapa pasqyrës,
+      por nuk mund të projektohet mbi një ekran.
+    </p>
+  </div>
+
+  <h3>Karakteristikat e shëmbëllimit në pasqyrën e rrafshët</h3>
+
+  <ul>
+    <li>
+      Është virtual: duket sikur ndodhet prapa pasqyrës.
+    </li>
+    <li>
+      Ka të njëjtën madhësi me objektin.
+    </li>
+    <li>
+      Ndodhet në të njëjtën largësi prapa pasqyrës sa objekti përpara saj.
+    </li>
+    <li>
+      Është i drejtë dhe paraqet përmbysje anësore.
+    </li>
+  </ul>
+
+  <div class="note">
+    <strong>Kujdes:</strong>
+    Shëmbëllimi virtual nuk mund të kapet në një ekran,
+    sepse rrezet e dritës nuk bashkohen realisht prapa pasqyrës.
+    Aty takohen vetëm zgjatimet e tyre të imagjinuara.
+  </div>
 </section>
+
 <section class="card">
-<h2>4. Simulim interaktiv: Ndrysho pozicionin e objektit</h2>
-<p>Lëviz objektin dhe vëzhgo si ndryshon hija. Simulimi paraqet një burim të vogël drite, një objekt dhe një ekran.</p>
-<div class="simulator">
-<strong>Laboratori virtual i hijes</strong>
-<canvas id="shadowCanvas" width="700" height="250"></canvas>
-<div class="controls">
-<label for="objectDistance">Pozicioni i objektit:</label>
-<input type="range" id="objectDistance" min="150" max="480" value="300">
-</div>
-<p id="shadowInfo" aria-live="polite"></p>
-</div>
+  <h2>4. Simulim interaktiv: Ndrysho pozicionin e objektit</h2>
+
+  <p>
+    Lëviz objektin dhe vëzhgo si ndryshon hija.
+    Simulimi paraqet një burim të vogël drite, një objekt
+    dhe një ekran.
+  </p>
+
+  <div class="simulator">
+    <strong>Laboratori virtual i hijes</strong>
+
+    <canvas id="shadowCanvas" width="700" height="250"
+            role="img"
+            aria-label="Simulim i hijes së një objekti ndërmjet një burimi pikësor drite dhe një ekrani.">
+    </canvas>
+
+    <div class="controls">
+      <label for="objectDistance">Pozicioni i objektit:</label>
+      <input type="range" id="objectDistance"
+             min="180" max="500" value="300">
+      <strong id="distanceValue">300</strong>
+    </div>
+
+    <p id="shadowInfo" aria-live="polite"></p>
+  </div>
 </section>
+
 <section class="card">
-<h2>5. Veprimtari praktike: Eksplorojmë hijen</h2>
-<div class="activity">
-<h3>Materialet</h3>
-<ul>
-<li>Elektrik dore.</li>
-<li>Një objekt i vogël i patejdukshëm, si lodër ose kuti.</li>
-<li>Një fletë e bardhë ose mur i bardhë.</li>
-</ul>
-<h3>Hapat</h3>
-<ol>
-<li>Vendos fletën e bardhë përballë elektrik dorës.</li>
-<li>Vendos objektin ndërmjet burimit dhe fletës.</li>
-<li>Afroje objektin drejt burimit dhe vëzhgo hijen.</li>
-<li>Largoje objektin nga burimi dhe afroje drejt fletës.</li>
-<li>Krahaso madhësinë e hijes në të dyja rastet.</li>
-</ol>
-<h3>Pyetje për vëzhgim</h3>
-<ul>
-<li>Kur hija bëhet më e madhe?</li>
-<li>Kur hija bëhet më e vogël?</li>
-<li>Çfarë ndodh kur objekti largohet nga rruga e dritës?</li>
-</ul>
-<div class="note"><strong>Përfundim:</strong> Pozicioni i objektit në raport me burimin dhe ekranin ndikon në madhësinë e hijes.</div>
-<p><strong>Kujdes:</strong> Mos drejto dritën drejt syve. Mos përdor burime të nxehta drite.</p>
-</div>
+  <h2>5. Veprimtari praktike: Eksplorojmë hijen</h2>
+
+  <div class="activity">
+    <h3>Materialet</h3>
+    <ul>
+      <li>Elektrik dore.</li>
+      <li>Një objekt i vogël i patejdukshëm, si lodër ose kuti.</li>
+      <li>Një fletë e bardhë ose mur i bardhë.</li>
+    </ul>
+
+    <h3>Hapat</h3>
+    <ol>
+      <li>Vendos fletën e bardhë përballë elektrik dorës.</li>
+      <li>Vendos objektin ndërmjet burimit dhe fletës.</li>
+      <li>Afroje objektin drejt burimit dhe vëzhgo hijen.</li>
+      <li>Largoje objektin nga burimi dhe afroje drejt fletës.</li>
+      <li>Krahaso madhësinë e hijes në të dyja rastet.</li>
+    </ol>
+
+    <h3>Pyetje për vëzhgim</h3>
+    <ul>
+      <li>Kur hija bëhet më e madhe?</li>
+      <li>Kur hija bëhet më e vogël?</li>
+      <li>Çfarë ndodh kur objekti largohet nga rruga e dritës?</li>
+    </ul>
+
+    <div class="note">
+      <strong>Përfundim:</strong>
+      Për të njëjtin burim dhe ekran, kur objekti afrohet te burimi
+      i vogël i dritës, hija zakonisht bëhet më e madhe.
+      Kur objekti afrohet te ekrani, hija bëhet më e vogël.
+    </div>
+
+    <p>
+      <strong>Kujdes:</strong>
+      Mos drejto dritën drejt syve. Mos përdor burime të nxehta drite.
+    </p>
+  </div>
 </section>
+
 <section class="card">
-<h2>6. Sfido mendimin tënd</h2>
-<div class="question">
-Pse hija e një shtylle ndryshon gjatë ditës, edhe pse shtylla nuk ndryshon vend?
-</div>
-<p>Shpjego duke marrë parasysh ndryshimin e pozicionit të dukshëm të Diellit në qiell.</p>
+  <h2>6. Sfido mendimin tënd</h2>
+
+  <div class="question">
+    Pse hija e një shtylle ndryshon gjatë ditës,
+    edhe pse shtylla nuk ndryshon vend?
+  </div>
+
+  <p>
+    Shpjego duke marrë parasysh ndryshimin e pozicionit të dukshëm
+    të Diellit në qiell.
+  </p>
+
+  <div class="example">
+    <strong>Mendo:</strong>
+    Kur Dielli duket më lart në qiell, rrezet bien më pjerrët
+    ndaj sipërfaqes së Tokës dhe hija e një objekti vertikal
+    zakonisht është më e shkurtër.
+  </div>
 </section>
+
 <section class="card">
-<h2>7. Test vetëvlerësimi</h2>
-<p>Çdo pyetje vlen 1 pikë. Zgjidh përgjigjen e saktë.</p>
-<form id="quiz">
-<div class="exercise">
-<strong>1. Si formohet hija?</strong>
-<label><input type="radio" name="q1" value="a"> Kur objekti prodhon dritë</label>
-<label><input type="radio" name="q1" value="b"> Kur objekti pengon kalimin e dritës</label>
-<label><input type="radio" name="q1" value="c"> Kur drita zhduket</label>
-</div>
-<div class="exercise">
-<strong>2. Çfarë është gjysmëhija?</strong>
-<label><input type="radio" name="q2" value="a"> Zona ku bllokohet vetëm një pjesë e burimit</label>
-<label><input type="radio" name="q2" value="b"> Zona ku nuk ka fare dritë nga asnjë burim</label>
-<label><input type="radio" name="q2" value="c"> Vetë burimi i dritës</label>
-</div>
-<div class="exercise">
-<strong>3. Si është madhësia e shëmbëllimit në pasqyrën e rrafshët?</strong>
-<label><input type="radio" name="q3" value="a"> Gjithmonë më e madhe</label>
-<label><input type="radio" name="q3" value="b"> Gjithmonë më e vogël</label>
-<label><input type="radio" name="q3" value="c"> E njëjtë me madhësinë e objektit</label>
-</div>
-<div class="exercise">
-<strong>4. Ku duket se ndodhet shëmbëllimi në pasqyrën e rrafshët?</strong>
-<label><input type="radio" name="q4" value="a"> Përpara pasqyrës</label>
-<label><input type="radio" name="q4" value="b"> Prapa pasqyrës</label>
-<label><input type="radio" name="q4" value="c"> Brenda objektit</label>
-</div>
-<div class="exercise">
-<strong>5. Çfarë ndodh me hijen kur objekti afrohet te burimi i vogël i dritës, ndërsa ekrani mbetet në vend?</strong>
-<label><input type="radio" name="q5" value="a"> Zakonisht bëhet më e madhe</label>
-<label><input type="radio" name="q5" value="b"> Gjithmonë zhduket</label>
-<label><input type="radio" name="q5" value="c"> Nuk ndryshon kurrë</label>
-</div>
-<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
-<button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
-</form>
-<div id="result" aria-live="polite"></div>
+  <h2>7. Test vetëvlerësimi</h2>
+  <p>Çdo pyetje vlen 1 pikë. Zgjidh përgjigjen e saktë.</p>
+
+  <form id="quiz">
+
+    <div class="exercise">
+      <strong>1. Si formohet hija?</strong>
+      <label><input type="radio" name="q1" value="a"> Kur objekti prodhon dritë</label>
+      <label><input type="radio" name="q1" value="b"> Kur objekti pengon kalimin e dritës</label>
+      <label><input type="radio" name="q1" value="c"> Kur drita zhduket</label>
+    </div>
+
+    <div class="exercise">
+      <strong>2. Çfarë është gjysmëhija?</strong>
+      <label><input type="radio" name="q2" value="a"> Zona ku bllokohet vetëm një pjesë e burimit</label>
+      <label><input type="radio" name="q2" value="b"> Zona ku nuk ka fare dritë nga asnjë burim</label>
+      <label><input type="radio" name="q2" value="c"> Vetë burimi i dritës</label>
+    </div>
+
+    <div class="exercise">
+      <strong>3. Si është madhësia e shëmbëllimit në pasqyrën e rrafshët?</strong>
+      <label><input type="radio" name="q3" value="a"> Gjithmonë më e madhe</label>
+      <label><input type="radio" name="q3" value="b"> Gjithmonë më e vogël</label>
+      <label><input type="radio" name="q3" value="c"> E njëjtë me madhësinë e objektit</label>
+    </div>
+
+    <div class="exercise">
+      <strong>4. Ku duket se ndodhet shëmbëllimi në pasqyrën e rrafshët?</strong>
+      <label><input type="radio" name="q4" value="a"> Përpara pasqyrës</label>
+      <label><input type="radio" name="q4" value="b"> Prapa pasqyrës</label>
+      <label><input type="radio" name="q4" value="c"> Brenda objektit</label>
+    </div>
+
+    <div class="exercise">
+      <strong>5. Çfarë ndodh me hijen kur objekti afrohet te burimi i vogël i dritës, ndërsa ekrani mbetet në vend?</strong>
+      <label><input type="radio" name="q5" value="a"> Zakonisht bëhet më e madhe</label>
+      <label><input type="radio" name="q5" value="b"> Gjithmonë zhduket</label>
+      <label><input type="radio" name="q5" value="c"> Nuk ndryshon kurrë</label>
+    </div>
+
+    <button type="button" id="checkButton">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary">Rifillo testin</button>
+
+  </form>
+
+  <div id="result" class="feedback" aria-live="polite"></div>
 </section>
+
 <section class="card">
-<h2>8. Përmbledhje</h2>
-<ul>
-<li>Hija formohet kur një objekt i patejdukshëm pengon përhapjen e dritës.</li>
-<li>Burimet e zgjeruara mund të krijojnë hije të plotë dhe gjysmëhije.</li>
-<li>Madhësia e hijes varet nga pozicioni i burimit, objektit dhe ekranit.</li>
-<li>Pasqyra e rrafshët krijon shëmbëllim virtual, të drejtë dhe me madhësi sa objekti.</li>
-<li>Shëmbëllimi në pasqyrën e rrafshët duket në largësi të barabartë prapa pasqyrës.</li>
-</ul>
+  <h2>8. Përmbledhje</h2>
+
+  <ul>
+    <li>Hija formohet kur një objekt i patejdukshëm pengon përhapjen e dritës.</li>
+    <li>Burimet e zgjeruara mund të krijojnë hije të plotë dhe gjysmëhije.</li>
+    <li>Madhësia e hijes varet nga pozicioni i burimit, objektit dhe ekranit.</li>
+    <li>Pasqyra e rrafshët krijon shëmbëllim virtual, të drejtë dhe me madhësi sa objekti.</li>
+    <li>Shëmbëllimi duket në të njëjtën largësi prapa pasqyrës sa objekti përpara saj.</li>
+  </ul>
 </section>
+
 <div style="text-align:center;margin:30px 0">
-<a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
+  <a class="back" href="klasa-8.html">← Kthehu te Fizika – Klasa 8</a>
 </div>
+
 </main>
+
 <footer>
-<strong>EDU SCIENCE</strong><br>
-Shkenca përmes dijes dhe teknologjisë.<br>
-Krijuar dhe zhvilluar nga Aurel Hada.
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
 </footer>
+
 <script>
-const canvas=document.getElementById("shadowCanvas");
-const ctx=canvas.getContext("2d");
-const slider=document.getElementById("objectDistance");
+const canvas = document.getElementById("shadowCanvas");
+const ctx = canvas.getContext("2d");
+const slider = document.getElementById("objectDistance");
+const shadowInfo = document.getElementById("shadowInfo");
+const distanceValue = document.getElementById("distanceValue");
+
 function drawShadow(){
- const sx=65;
- const ox=Number(slider.value);
- const screen=650;
- const objectHalf=22;
- const scale=(screen-sx)/(ox-sx);
- const shadowHalf=objectHalf*scale;
- ctx.clearRect(0,0,700,250);
- // Burimi
- ctx.fillStyle="#ffd166";
- ctx.beginPath();ctx.arc(sx,125,13,0,Math.PI*2);ctx.fill();
- ctx.shadowColor="#ffd166";ctx.shadowBlur=15;ctx.fill();ctx.shadowBlur=0;
- // Rrezet kufizuese
- ctx.strokeStyle="#ffd166";ctx.lineWidth=2;
- ctx.beginPath();ctx.moveTo(sx,125-objectHalf);ctx.lineTo(screen,125-shadowHalf);ctx.stroke();
- ctx.beginPath();ctx.moveTo(sx,125+objectHalf);ctx.lineTo(screen,125+shadowHalf);ctx.stroke();
- // Objekti
- ctx.fillStyle="#45d6c5";
- ctx.fillRect(ox-9,103,18,44);
- // Ekrani
- ctx.fillStyle="#dcecff";
- ctx.fillRect(screen,25,9,200);
- // Hija e projektuar
- ctx.fillStyle="rgba(0,0,0,.75)";
- ctx.fillRect(screen-2,Math.max(25,125-shadowHalf),13,
- Math.min(200,shadowHalf*2));
- ctx.fillStyle="#fff";ctx.font="13px Arial";
- ctx.fillText("Burimi",35,160);
- ctx.fillText("Objekti",ox-22,90);
- ctx.fillText("Ekrani",625,18);
- ctx.fillText("Hija",615,Math.min(220,125+shadowHalf+18));
- document.getElementById("shadowInfo").textContent=
- "Objekti ndodhet në pozicionin "+ox+
- ". Në këtë model, sa më afër burimit të vendoset objekti, aq më e madhe bëhet hija.";
+
+  const sourceX = 65;
+  const objectX = Number(slider.value);
+  const screenX = 650;
+  const objectHalf = 22;
+
+  // Përmasat e hijes sipas gjeometrisë së rrezeve.
+  const scale = (screenX - sourceX) / (objectX - sourceX);
+  const shadowHalf = objectHalf * scale;
+
+  ctx.clearRect(0,0,700,250);
+
+  // Zona e ndriçuar.
+  ctx.fillStyle = "#0d294c";
+  ctx.fillRect(0,0,700,250);
+
+  // Rrezet kufizuese.
+  ctx.strokeStyle = "#ffd166";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(sourceX,125);
+  ctx.lineTo(screenX,125-shadowHalf);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(sourceX,125);
+  ctx.lineTo(screenX,125+shadowHalf);
+  ctx.stroke();
+
+  // Burimi i dritës.
+  ctx.fillStyle = "#ffd166";
+  ctx.beginPath();
+  ctx.arc(sourceX,125,13,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.shadowColor = "#ffd166";
+  ctx.shadowBlur = 15;
+  ctx.beginPath();
+  ctx.arc(sourceX,125,13,0,Math.PI*2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Objekti.
+  ctx.fillStyle = "#45d6c5";
+  ctx.fillRect(objectX-9,103,18,44);
+
+  // Ekrani.
+  ctx.fillStyle = "#dcecff";
+  ctx.fillRect(screenX,25,10,200);
+
+  // Hija e projektuar në ekran.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(screenX,25,10,200);
+  ctx.clip();
+
+  ctx.fillStyle = "#17243a";
+  ctx.fillRect(
+    screenX,
+    Math.max(25,125-shadowHalf),
+    10,
+    Math.min(200,shadowHalf*2)
+  );
+  ctx.restore();
+
+  // Etiketat.
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "13px Arial";
+  ctx.fillText("Burimi",35,160);
+  ctx.fillText("Objekti",objectX-25,90);
+  ctx.fillText("Ekrani",620,18);
+  ctx.fillText("Hija",615,Math.min(220,125+shadowHalf+18));
+
+  distanceValue.textContent = objectX;
+
+  shadowInfo.textContent =
+    "Objekti ndodhet në pozicionin " + objectX +
+    ". Sa më afër burimit të dritës të vendoset objekti, " +
+    "aq më e madhe bëhet hija në ekran.";
 }
+
 slider.addEventListener("input",drawShadow);
 drawShadow();
-function checkQuiz(){
- const answers={q1:"b",q2:"a",q3:"c",q4:"b",q5:"a"};
- let score=0;
- for(const q in answers){
-  const selected=document.querySelector('input[name="'+q+'"]:checked');
-  if(selected&&selected.value===answers[q])score++;
- }
- document.getElementById("result").innerHTML=
- "<p class='score'>Rezultati: "+score+"/5 pikë</p>"+
- (score===5?"Shkëlqyeshëm! I ke kuptuar konceptet.":score>=3?"Mirë! Rishiko pjesët ku ke pasiguri.":"Rilexo shpjegimin dhe provo përsëri.");
-}
-function resetQuiz(){document.getElementById("result").textContent="";}
+
+// Testi i vetëvlerësimit.
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+const checkButton = document.getElementById("checkButton");
+
+const answers = {
+  q1:"b",
+  q2:"a",
+  q3:"c",
+  q4:"b",
+  q5:"a"
+};
+
+checkButton.addEventListener("click",function(){
+
+  let score = 0;
+  let unanswered = 0;
+
+  for(const question in answers){
+
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if(!selected){
+      unanswered++;
+    }else if(selected.value === answers[question]){
+      score++;
+    }
+  }
+
+  if(unanswered > 0){
+    result.textContent =
+      "Ke lënë pa përgjigje " + unanswered +
+      " pyetje. Plotësoji të gjitha për të marrë rezultatin përfundimtar.";
+    return;
+  }
+
+  let message = "";
+
+  if(score === 5){
+    message = "Shkëlqyeshëm! I ke kuptuar të gjitha konceptet.";
+  }else if(score >= 3){
+    message = "Mirë! Rishiko pjesët ku ke pasiguri dhe provo përsëri.";
+  }else{
+    message = "Rilexo shpjegimin dhe provo përsëri. Mund t'ia dalësh!";
+  }
+
+  result.textContent = "Rezultati: " + score + "/5 pikë. " + message;
+});
+
+quiz.addEventListener("reset",function(){
+  result.textContent = "";
+});
 </script>
+
 </body>
 </html>
