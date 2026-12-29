@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Përthyerja e dritës | Fizikë Klasa 6 – EDU SCIENCE</title>
+<meta name="description" content="Mëso për përthyerjen e dritës përmes shembujve, ilustrimeve dhe veprimtarive interaktive.">
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --ink:#20334d;
+  --muted:#63758a;
+  --light:#eff6ff;
+  --shadow:0 10px 30px rgba(16,43,80,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#f4f8fd;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand{font-size:22px;font-weight:800}
+.brand span{color:var(--cyan)}
+.header-sub{font-size:12px;color:#d5e7fa}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1267ad 75%,#1598c7);
+  color:white;
+  padding:52px 6%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  right:-60px;top:-100px;
+  border:2px solid rgba(255,255,255,.15);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.03);
+}
+.hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#a9fff2;
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:13px;font-weight:bold;
+}
+h1{font-size:clamp(31px,5vw,47px);line-height:1.15;margin:15px 0}
+.hero p{max-width:720px;color:#e3f1ff;font-size:17px}
+main{max-width:1050px;margin:30px auto;padding:0 18px}
+.section{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 14px}
+h3{color:#155d9e;margin:18px 0 8px}
+.intro{
+  background:#effbfa;
+  border-left:5px solid var(--cyan);
+  padding:16px 18px;border-radius:10px;
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{
+  background:#f2f7ff;
+  border:1px solid #dceaff;
+  padding:16px;border-radius:13px;
+}
+.outcome strong{display:block;color:#1267ad;margin-bottom:5px}
+.diagram{
+  background:linear-gradient(145deg,#f0f8ff,#e9f5ff);
+  border-radius:15px;padding:12px;overflow:hidden;
+}
+.diagram svg{width:100%;height:auto;display:block}
+.note,.info{
+  padding:14px 17px;border-radius:9px;margin:15px 0;
+}
+.note{background:#fff8e8;border-left:5px solid #e9ad35}
+.info{background:#eef8ff;border-left:5px solid var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.example{
+  background:#f5f9ff;border:1px solid #e0eaf5;
+  padding:15px;border-radius:12px;
+}
+.example .emoji{font-size:30px}
+.activity{
+  background:#f0fbf8;border:1px solid #c9eee5;
+  padding:18px;border-radius:14px;
+}
+button{
+  border:0;border-radius:9px;padding:11px 16px;
+  background:var(--blue);color:white;
+  font-weight:bold;cursor:pointer;font-size:14px;
+  margin:5px 4px 5px 0;
+}
+button:hover{filter:brightness(.93)}
+button.secondary{background:#e7f0fa;color:#174b7c}
+button:focus,input:focus{outline:3px solid #9dece2;outline-offset:2px}
+.simulator{
+  background:#f3f8ff;border-radius:14px;padding:16px;
+}
+.simulator canvas{
+  width:100%;max-width:100%;height:auto;
+  display:block;background:white;border-radius:10px;
+  border:1px solid #d6e5f5;
+}
+.control{margin:15px 0}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.quiz-question{
+  padding:15px;border:1px solid #e1eaf4;
+  border-radius:12px;margin:13px 0;background:#fbfdff;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:12px}
+.summary{
+  background:linear-gradient(120deg,#eaf7ff,#effcf9);
+  padding:20px;border-radius:14px;
+}
+.back{
+  display:inline-block;text-decoration:none;
+  background:var(--navy);color:white;
+  padding:12px 19px;border-radius:10px;font-weight:bold;
+}
+footer{text-align:center;padding:25px 15px;color:#718096;font-size:13px}
+@media(max-width:700px){
+  .outcomes,.cards{grid-template-columns:1fr}
+  .section{padding:19px}
+  .hero{padding:42px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">⚛ EDU <span>SCIENCE</span></div>
+    <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <div style="font-size:13px;color:#dcecff">FIZIKË • KLASA 6</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">TEMA 3 • OPTIKA</span>
+    <h1>Përthyerja e dritës</h1>
+    <p>Pse duket sikur luga thyhet kur e vendosim në një gotë me ujë? A ndryshon vërtet forma e saj? Zbulo një nga dukuritë më interesante të dritës!</p>
+  </div>
+</section>
+
+<main>
+
+<section class="section">
+  <h2>🔎 Situatë nga jeta e përditshme</h2>
+  <div class="intro">
+    Vendos një laps ose lugë në një gotë transparente me ujë. Shikoje nga anash. Pjesa që ndodhet brenda ujit mund të duket sikur është zhvendosur ose përkulur.
+    <br><strong>Pse ndodh kjo? A është luga vërtet e përthyer?</strong>
+  </div>
+  <p>Jo! Luga mbetet e drejtë. Ajo që ndryshon është drejtimi i dritës kur kalon nga uji në ajër. Kjo dukuri quhet <strong>përthyerja e dritës</strong>.</p>
+</section>
+
+<section class="section">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      Përkufizon përthyerjen e dritës me fjalë të thjeshta.
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      Përshkruan ndryshimin e drejtimit të dritës kur kalon nga ajri në ujë.
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      Shpjegon me shembuj nga jeta e përditshme dukurinë e përthyerjes së dritës.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>💡 Çfarë është përthyerja e dritës?</h2>
+  <p>Drita përhapet në vijë të drejtë kur kalon nëpër të njëjtin mjedis të tejdukshëm dhe të njëtrajtshëm.</p>
+  <p>Kur drita kalon nga një mjedis në një tjetër, për shembull nga ajri në ujë ose nga ajri në qelq, shpejtësia e saj ndryshon. Nëse rrezja bie pjerrtas mbi kufirin ndërmjet dy mjediseve, ndryshon edhe drejtimi i saj.</p>
+  <div class="info">
+    <strong>Përthyerja e dritës</strong> është ndryshimi i drejtimit të përhapjes së dritës kur ajo kalon pjerrtas nga një mjedis i tejdukshëm në një tjetër.
+  </div>
+
+  <h3>Si ndryshon drejtimi i dritës?</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 390" role="img" aria-label="Rrezja e dritës përthyhet kur kalon nga ajri në ujë">
+      <defs>
+        <marker id="rayArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0 0 L0 6 L8 3 Z" fill="#e89b18"/>
+        </marker>
+      </defs>
+      <rect x="30" y="35" width="640" height="150" fill="#eaf6ff"/>
+      <rect x="30" y="185" width="640" height="170" fill="#b9e5f7"/>
+      <line x1="30" y1="185" x2="670" y2="185" stroke="#247bb8" stroke-width="3"/>
+      <line x1="350" y1="35" x2="350" y2="355" stroke="#74869b" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M180 55 L350 185" stroke="#e89b18" stroke-width="5" fill="none" marker-end="url(#rayArrow)"/>
+      <path d="M350 185 L445 330" stroke="#e89b18" stroke-width="5" fill="none" marker-end="url(#rayArrow)"/>
+      <circle cx="350" cy="185" r="6" fill="#e89b18"/>
+      <text x="55" y="65" fill="#183b60" font-size="19" font-weight="bold">AJRI</text>
+      <text x="55" y="225" fill="#155d9e" font-size="19" font-weight="bold">UJI</text>
+      <text x="370" y="55" fill="#52677e" font-size="14">Vija pingule</text>
+      <text x="440" y="335" fill="#183b60" font-size="15">Rrezja e përthyer</text>
+      <text x="80" y="145" fill="#183b60" font-size="15">Rrezja rënëse</text>
+      <text x="370" y="174" fill="#183b60" font-size="13">Kufiri i dy mjediseve</text>
+    </svg>
+  </div>
+  <p><strong>Vëre:</strong> Kur drita kalon nga ajri në ujë, ajo përthyhet duke iu afruar vijës pingule me sipërfaqen, në rastin kur bie pjerrtas.</p>
+  <div class="note">
+    Nëse drita bie pingul mbi sipërfaqen ndarëse, drejtimi i saj nuk ndryshon, edhe pse shpejtësia ndryshon.
+  </div>
+</section>
+
+<section class="section">
+  <h2>🌍 Shembuj nga jeta e përditshme</h2>
+  <div class="cards">
+    <div class="example">
+      <div class="emoji">🥤</div>
+      <h3>Luga në ujë</h3>
+      <p>Luga duket sikur është e përthyer në sipërfaqen e ujit, sepse drita ndryshon drejtim kur del nga uji në ajër.</p>
+    </div>
+    <div class="example">
+      <div class="emoji">🐟</div>
+      <h3>Peshku në ujë</h3>
+      <p>Një peshk në ujë mund të duket sikur ndodhet në një pozicion tjetër nga ai real.</p>
+    </div>
+    <div class="example">
+      <div class="emoji">🔍</div>
+      <h3>Lentet</h3>
+      <p>Lentet e syzeve dhe lupat përdorin përthyerjen e dritës për të ndryshuar mënyrën si formohen shëmbëllimet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🎮 Simulo përthyerjen e dritës</h2>
+  <p>Ndrysho këndin e rënies dhe vëzhgo si ndryshon drejtimi i rrezes kur kalon nga ajri në ujë.</p>
+  <div class="simulator">
+    <canvas id="refractionCanvas" width="700" height="390" aria-label="Simulim i rrezes së dritës që përthyhet nga ajri në ujë"></canvas>
+    <div class="control">
+      <label for="angle"><strong>Këndi i rënies:</strong> <span id="angleValue">45°</span></label>
+      <input type="range" id="angle" min="0" max="75" value="45">
+    </div>
+    <div id="angleInfo" class="info" aria-live="polite"></div>
+    <button onclick="drawRefraction()">Rifresko simulimin</button>
+  </div>
+  <p><small>Simulim i thjeshtuar. Përdoret modeli i përthyerjes së dritës nga ajri në ujë, me tregues thyerjeje afërsisht 1,00 dhe 1,33.</small></p>
+</section>
+
+<section class="section">
+  <h2>🧪 Veprimtari praktike: Luga që duket e përthyer</h2>
+  <div class="activity">
+    <h3>Materialet</h3>
+    <ul>
+      <li>Një gotë transparente</li>
+      <li>Ujë</li>
+      <li>Një lugë ose laps</li>
+    </ul>
+    <h3>Hapat</h3>
+    <ol>
+      <li>Mbush gotën rreth dy të tretat me ujë.</li>
+      <li>Vendos lugën në gotë në mënyrë të pjerrët.</li>
+      <li>Shikoje nga anash, në nivelin e syve.</li>
+      <li>Vëzhgo pjesën e lugës që ndodhet në ujë dhe pjesën që ndodhet në ajër.</li>
+      <li>Hiqe lugën dhe kontrollo nëse është vërtet e përthyer.</li>
+    </ol>
+    <div class="note"><strong>Kujdes:</strong> Përdor gotë të qëndrueshme dhe mos përdor enë qelqi të dëmtuara.</div>
+    <h3>Pyetje për vëzhgim</h3>
+    <p>1. Si duket luga kur ndodhet në ujë?</p>
+    <p>2. A ndryshon forma e vërtetë e lugës?</p>
+    <p>3. Çfarë ndodh me dritën në kufirin ujë–ajër?</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🧠 Mendo dhe shpjego</h2>
+  <p>Një fëmijë dëshiron të kapë një gur që duket në fund të një ene me ujë. Ai e sheh gurin, por pozicioni i dukshëm i tij nuk është i njëjtë me pozicionin real.</p>
+  <p><strong>Pse duhet të jetë i kujdesshëm kur përpiqet ta kapë?</strong></p>
+  <button class="secondary" onclick="document.getElementById('thinkingAnswer').style.display='block'">Shfaq një shpjegim</button>
+  <div id="thinkingAnswer" class="info" style="display:none">
+    Për shkak të përthyerjes, drita që vjen nga guri ndryshon drejtim kur kalon nga uji në ajër. Prandaj guri mund të duket më afër sipërfaqes sesa ndodhet në të vërtetë.
+  </div>
+</section>
+
+<section class="section">
+  <h2>📝 Testo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë.</p>
+  <div class="quiz-question">
+    <strong>1. Si quhet dukuria kur drita ndryshon drejtim duke kaluar nga një mjedis në tjetrin?</strong>
+    <label><input type="radio" name="q1" value="a"> Pasqyrim</label>
+    <label><input type="radio" name="q1" value="b"> Përthyerje</label>
+    <label><input type="radio" name="q1" value="c"> Hijezim</label>
+  </div>
+  <div class="quiz-question">
+    <strong>2. Pse luga duket sikur është e përthyer në ujë?</strong>
+    <label><input type="radio" name="q2" value="a"> Sepse drita përthyhet</label>
+    <label><input type="radio" name="q2" value="b"> Sepse luga ndryshon formë</label>
+    <label><input type="radio" name="q2" value="c"> Sepse uji e zmadhon lugën</label>
+  </div>
+  <div class="quiz-question">
+    <strong>3. Çfarë ndodh kur drita kalon pjerrtas nga ajri në ujë?</strong>
+    <label><input type="radio" name="q3" value="a"> Ndryshon drejtim</label>
+    <label><input type="radio" name="q3" value="b"> Zhduket</label>
+    <label><input type="radio" name="q3" value="c"> Kthehet në tingull</label>
+  </div>
+  <div class="quiz-question">
+    <strong>4. A ndryshon drejtimi i rrezes kur ajo bie pingul mbi sipërfaqen ndarëse?</strong>
+    <label><input type="radio" name="q4" value="a"> Po, gjithmonë</label>
+    <label><input type="radio" name="q4" value="b"> Jo, drejtimi nuk ndryshon</label>
+    <label><input type="radio" name="q4" value="c"> Drita ndalon</label>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button class="secondary" onclick="resetQuiz()">Provo përsëri</button>
+  <div id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="section">
+  <h2>📌 Përmbledhje</h2>
+  <div class="summary">
+    <ul>
+      <li>Përthyerja është ndryshimi i drejtimit të dritës kur ajo kalon pjerrtas nga një mjedis në një tjetër.</li>
+      <li>Ajo ndodh sepse shpejtësia e dritës ndryshon në mjedise të ndryshme.</li>
+      <li>Kur drita kalon nga ajri në ujë, ajo përthyhet drejt vijës pingule.</li>
+      <li>Luga në ujë dhe peshku që duket në një pozicion tjetër janë shembuj të përthyerjes.</li>
+      <li>Kur drita bie pingul mbi kufirin e dy mjediseve, drejtimi i saj nuk ndryshon.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" style="text-align:center">
+  <h2>🏁 Urime!</h2>
+  <p>Tani e di pse luga duket e përthyer në ujë dhe si ndryshon drejtimi i dritës kur kalon në mjedise të ndryshme.</p>
+  <a class="back" href="klasa-6.html">← Kthehu te temat e Fizikës – Klasa 6</a>
+</section>
+
+</main>
+
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë
+</footer>
+
+<script>
+const canvas=document.getElementById("refractionCanvas");
+const ctx=canvas.getContext("2d");
+const angleSlider=document.getElementById("angle");
+
+function drawRefraction(){
+  const angle=Number(angleSlider.value);
+  document.getElementById("angleValue").textContent=angle+"°";
+
+  const W=canvas.width,H=canvas.height;
+  const boundary=195;
+  const cx=350;
+  const cy=boundary;
+  const n1=1.00,n2=1.33;
+  const rad=angle*Math.PI/180;
+  const refracted=Math.asin((n1/n2)*Math.sin(rad));
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#eaf6ff";
+  ctx.fillRect(0,0,W,boundary);
+  ctx.fillStyle="#b9e5f7";
+  ctx.fillRect(0,boundary,W,H-boundary);
+
+  ctx.strokeStyle="#247bb8";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(0,boundary);
+  ctx.lineTo(W,boundary);
+  ctx.stroke();
+
+  ctx.strokeStyle="#75879b";
+  ctx.setLineDash([8,7]);
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(cx,25);
+  ctx.lineTo(cx,H-15);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  function arrow(x1,y1,x2,y2,color){
+    const dx=x2-x1,dy=y2-y1;
+    const len=Math.hypot(dx,dy);
+    const ux=dx/len,uy=dy/len;
+    ctx.strokeStyle=color;
+    ctx.fillStyle=color;
+    ctx.lineWidth=5;
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-ux*15-uy*7,y2-uy*15+ux*7);
+    ctx.lineTo(x2-ux*15+uy*7,y2-uy*15-ux*7);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  const L=180;
+  const x1=cx-L*Math.sin(rad);
+  const y1=cy-L*Math.cos(rad);
+  arrow(x1,y1,cx,cy,"#e89b18");
+
+  const x2=cx+L*Math.sin(refracted);
+  const y2=cy+L*Math.cos(refracted);
+  arrow(cx,cy,x2,y2,"#e89b18");
+
+  ctx.fillStyle="#183b60";
+  ctx.font="bold 20px Arial";
+  ctx.fillText("AJRI",35,45);
+  ctx.fillText("UJI",35,235);
+  ctx.font="15px Arial";
+  ctx.fillText("Rrezja rënëse",x1-10,y1-12);
+  ctx.fillText("Rrezja e përthyer",x2+8,y2);
+  ctx.fillText("Vija pingule",cx+12,45);
+  ctx.fillText("Kufiri ajër–ujë",470,boundary-12);
+
+  document.getElementById("angleInfo").textContent=
+    "Këndi i rënies: "+angle+"°. Këndi i përthyerjes: "+
+    (refracted*180/Math.PI).toFixed(1)+"°. Rrezja në ujë përthyhet drejt vijës pingule.";
+}
+angleSlider.addEventListener("input",drawRefraction);
+drawRefraction();
+
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"a",q4:"b"};
+  let score=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected && selected.value===answers[q])score++;
+  }
+  const messages=[
+    "Lexo edhe një herë mësimin dhe provo përsëri.",
+    "Mirë! Vazhdo të ushtrohesh.",
+    "Punë e mirë! Po e kupton dukurinë.",
+    "Shumë mirë! Ke kuptuar pothuajse gjithçka.",
+    "Shkëlqyeshëm! I ke kuptuar të gjitha!"
+  ];
+  document.getElementById("quizResult").textContent=
+    "Rezultati: "+score+"/4. "+messages[score];
+}
+function resetQuiz(){
+  document.querySelectorAll('input[type="radio"]').forEach(el=>el.checked=false);
+  document.getElementById("quizResult").textContent="";
+}
+</script>
+</body>
+</html>
