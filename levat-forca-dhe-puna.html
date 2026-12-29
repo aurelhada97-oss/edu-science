@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levat, forca dhe puna | Fizikë 9 - EDU SCIENCE</title>
+<meta name="description" content="Mëso levat, momentin e forcës dhe punën mekanike. Shpjegime, shembuj të zgjidhur, simulime dhe ushtrime për klasën e 9-të.">
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --ink:#18324f;
+  --muted:#60758e;
+  --white:#fff;
+  --shadow:0 12px 35px rgba(16,43,80,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#f4f8fd;
+  line-height:1.65;
+}
+header{
+  background:rgba(10,31,59,.97);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 5px 20px #061b3540;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.header-small{font-size:12px;color:#c4d7ed}
+nav a{
+  color:#e8f5ff;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:13px;
+  font-weight:bold;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:65px 7% 75px;
+  color:white;
+  background:
+    radial-gradient(circle at 82% 30%,#2588d866,transparent 25%),
+    radial-gradient(circle at 10% 90%,#45d6c522,transparent 30%),
+    linear-gradient(125deg,#081d39,#123d70 65%,#075d91);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:330px;height:330px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  right:-100px;bottom:-190px;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05;
+}
+.hero-content{max-width:1100px;margin:auto;position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;
+  padding:7px 13px;
+  border:1px solid #ffffff40;
+  border-radius:30px;
+  color:#aef7ed;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.hero h1{
+  font-size:clamp(32px,5vw,55px);
+  line-height:1.12;
+  max-width:760px;
+  margin:20px 0;
+}
+.hero p{max-width:680px;color:#dcecff;font-size:17px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.hero-tags span{
+  background:#ffffff16;
+  border:1px solid #ffffff25;
+  padding:8px 13px;
+  border-radius:25px;
+  font-size:13px;
+}
+.container{max-width:1100px;margin:auto;padding:35px 5%}
+.section{margin-bottom:30px}
+.section-title{
+  color:var(--navy);
+  font-size:25px;
+  margin:0 0 15px;
+}
+.section-sub{color:var(--muted);margin-top:-8px}
+.card{
+  background:white;
+  border:1px solid #e3edf7;
+  border-radius:18px;
+  padding:23px;
+  box-shadow:var(--shadow);
+  margin:18px 0;
+}
+.callout{
+  background:#e8f7ff;
+  border-left:5px solid var(--blue);
+  border-radius:12px;
+  padding:17px 20px;
+  margin:18px 0;
+}
+.warning{
+  background:#fff5e6;
+  border-left:5px solid #ed9a24;
+  border-radius:12px;
+  padding:15px 18px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.mini{
+  background:#f1f7fd;
+  border-radius:14px;
+  padding:17px;
+  border:1px solid #e0ebf6;
+}
+.mini h3{margin:0 0 7px;color:#125b9b;font-size:17px}
+.formula{
+  background:#102b50;
+  color:white;
+  border-radius:13px;
+  padding:16px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  margin:15px 0;
+  letter-spacing:.4px;
+}
+.formula small{display:block;color:#b8d8f4;font-size:12px;font-weight:normal;margin-top:5px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid #dce7f1;padding:11px;text-align:left}
+th{background:#eaf3fc;color:#123f6b}
+.diagram{
+  background:linear-gradient(135deg,#eff7ff,#e7f6f7);
+  border-radius:15px;
+  padding:15px;
+  margin:15px 0;
+  text-align:center;
+}
+.diagram svg{max-width:100%;height:auto}
+.caption{font-size:12px;color:var(--muted);margin-top:5px}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:14px;
+}
+button:hover{background:#075da9}
+button.secondary{background:#e8f2fc;color:#164f82}
+input,select{
+  width:100%;
+  padding:11px;
+  border:1px solid #cbdbea;
+  border-radius:9px;
+  font-size:15px;
+  margin:5px 0 12px;
+  background:white;
+}
+label{font-size:13px;font-weight:bold;color:#31516e}
+.result{
+  background:#eaf8f4;
+  border:1px solid #c7eee2;
+  border-radius:10px;
+  padding:13px;
+  margin-top:12px;
+  font-weight:bold;
+  min-height:45px;
+}
+.exercise{
+  border:1px solid #dce8f4;
+  border-radius:13px;
+  padding:17px;
+  margin:13px 0;
+  background:#fbfdff;
+}
+.level{
+  font-size:11px;
+  font-weight:bold;
+  color:#087b71;
+  background:#e2f8f3;
+  padding:5px 9px;
+  border-radius:20px;
+}
+.answer{display:none;background:#edf6ff;padding:12px;border-radius:9px;margin-top:10px}
+.answer.show{display:block}
+.quiz-question{padding:14px 0;border-bottom:1px solid #e2eaf2}
+.quiz-question p{font-weight:bold}
+.quiz-question label{display:block;font-weight:normal;margin:7px 0;cursor:pointer}
+footer{
+  background:#0a203d;color:#c5d8eb;
+  padding:27px 5%;text-align:center;font-size:13px
+}
+footer strong{color:white}
+@media(max-width:750px){
+  header{align-items:flex-start;flex-direction:column}
+  nav{display:flex;flex-wrap:wrap;gap:10px}
+  nav a{margin:0}
+  .grid,.three{grid-template-columns:1fr}
+  .hero{padding:48px 6%}
+  .container{padding:25px 5%}
+  .card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="header-small">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="klasa-9.html">Fizikë 9</a>
+    <a href="#mesimi">Mësimi</a>
+    <a href="#ushtrime">Ushtrimet</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">FIZIKË · KLASA 9 · TEMA 01</span>
+    <h1>Levat, forca dhe puna</h1>
+    <p>
+      Si mund të ngremë një trup të rëndë me një forcë më të vogël?
+      Si lidhen forca, largësia, momenti dhe puna mekanike?
+      Zbulo parimet që qëndrojnë pas levave dhe makinave të thjeshta.
+    </p>
+    <div class="hero-tags">
+      <span>⚙️ Makinat e thjeshta</span>
+      <span>📐 Momenti i forcës</span>
+      <span>💪 Puna mekanike</span>
+      <span>🧠 Arsyetim fizik</span>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="mesimi">
+
+<section class="section card">
+  <h2 class="section-title">🎯 Rezultatet e të nxënit</h2>
+  <div class="three">
+    <div class="mini">
+      <h3>Niveli bazë</h3>
+      <p>Përkufizon levën, pikën e mbështetjes, krahun e forcës dhe punën mekanike.</p>
+    </div>
+    <div class="mini">
+      <h3>Niveli mesatar</h3>
+      <p>Zbaton ligjin e momenteve dhe formulën e punës në situata numerike.</p>
+    </div>
+    <div class="mini">
+      <h3>Niveli i avancuar</h3>
+      <p>Analizon sisteme levash, krahë forcash dhe efikasitetin e një makine të thjeshtë.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">🔎 Situatë nga jeta e përditshme</h2>
+  <p>
+    Një punëtor duhet të ngrejë një gur të rëndë. Ai vendos një shufër të fortë
+    poshtë gurit dhe një mbështetëse pranë tij. Duke shtypur skajin tjetër të
+    shufrës, arrin ta ngrejë gurin me një forcë shumë më të vogël se pesha e tij.
+  </p>
+  <div class="diagram">
+    <svg viewBox="0 0 650 230" role="img" aria-label="Ilustrim i një leve që ngre një gur">
+      <line x1="65" y1="170" x2="585" y2="170" stroke="#9bb0c5" stroke-width="3"/>
+      <polygon points="270,165 320,165 295,105" fill="#1677d2"/>
+      <line x1="90" y1="145" x2="540" y2="65" stroke="#b76b2b" stroke-width="13" stroke-linecap="round"/>
+      <path d="M475 48 Q500 12 535 42 L550 75 L520 91 L480 82Z" fill="#7b8794" stroke="#526273" stroke-width="3"/>
+      <path d="M120 145 L120 70" stroke="#168b76" stroke-width="4"/>
+      <polygon points="110,82 120,60 130,82" fill="#168b76"/>
+      <text x="75" y="48" font-size="16" fill="#087b71" font-weight="bold">Forca</text>
+      <text x="270" y="195" font-size="14" fill="#164b7c">Mbështetësja</text>
+      <text x="490" y="115" font-size="14" fill="#44566b">Guri</text>
+    </svg>
+    <div class="caption">Leva mundëson ndryshimin e madhësisë dhe drejtimit të forcës.</div>
+  </div>
+  <div class="callout">
+    <strong>Pyetja kryesore:</strong> Pse është më e lehtë të ushtrojmë forcën
+    larg pikës së mbështetjes sesa pranë saj?
+  </div>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">1. Çfarë është leva?</h2>
+  <p>
+    <strong>Leva</strong> është një trup i ngurtë që mund të rrotullohet rreth
+    një pike ose boshti të fiksuar, të quajtur <strong>pikë mbështetjeje</strong>.
+    Ajo është një nga makinat më të thjeshta.
+  </p>
+  <p>Elementet kryesore të levës janë:</p>
+  <ul>
+    <li><strong>Pika e mbështetjes:</strong> pika rreth së cilës rrotullohet leva.</li>
+    <li><strong>Forca vepruese:</strong> forca që ushtrojmë mbi levë.</li>
+    <li><strong>Forca rezistuese:</strong> forca që duhet të mposhtim, për shembull pesha e ngarkesës.</li>
+    <li><strong>Krahu i forcës:</strong> largësia pingule nga pika e mbështetjes deri te vija e veprimit të forcës.</li>
+  </ul>
+
+  <div class="diagram">
+    <svg viewBox="0 0 650 250" role="img" aria-label="Leva me dy forca dhe krahët e tyre">
+      <line x1="75" y1="160" x2="575" y2="160" stroke="#b8c9d9" stroke-width="2"/>
+      <line x1="95" y1="115" x2="555" y2="115" stroke="#a7652c" stroke-width="12" stroke-linecap="round"/>
+      <polygon points="290,115 350,115 320,177" fill="#1677d2"/>
+      <line x1="145" y1="110" x2="145" y2="35" stroke="#167b69" stroke-width="4"/>
+      <polygon points="135,48 145,25 155,48" fill="#167b69"/>
+      <line x1="500" y1="110" x2="500" y2="35" stroke="#d15b45" stroke-width="4"/>
+      <polygon points="490,48 500,25 510,48" fill="#d15b45"/>
+      <line x1="145" y1="195" x2="320" y2="195" stroke="#167b69" stroke-width="2"/>
+      <line x1="320" y1="195" x2="500" y2="195" stroke="#d15b45" stroke-width="2"/>
+      <text x="95" y="20" font-size="15" fill="#167b69">F₁</text>
+      <text x="510" y="20" font-size="15" fill="#d15b45">F₂</text>
+      <text x="210" y="218" font-size="14" fill="#167b69">d₁</text>
+      <text x="395" y="218" font-size="14" fill="#d15b45">d₂</text>
+      <text x="295" y="238" font-size="13" fill="#164b7c">Pika e mbështetjes</text>
+    </svg>
+    <div class="caption">Skemë e thjeshtuar e levës. d₁ dhe d₂ paraqesin krahët e forcave.</div>
+  </div>
+
+  <h3>Klasifikimi i levave</h3>
+  <div class="three">
+    <div class="mini">
+      <h3>Leva e llojit të parë</h3>
+      <p>Pika e mbështetjes ndodhet midis forcës vepruese dhe ngarkesës.</p>
+      <strong>Shembuj:</strong> gërshërët, luhatësja.
+    </div>
+    <div class="mini">
+      <h3>Leva e llojit të dytë</h3>
+      <p>Ngarkesa ndodhet midis pikës së mbështetjes dhe forcës vepruese.</p>
+      <strong>Shembuj:</strong> karroca e dorës, hapësja e arrave.
+    </div>
+    <div class="mini">
+      <h3>Leva e llojit të tretë</h3>
+      <p>Forca vepruese ndodhet midis pikës së mbështetjes dhe ngarkesës.</p>
+      <strong>Shembuj:</strong> piskatorja, parakrahu gjatë ngritjes së një peshe.
+    </div>
+  </div>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">2. Momenti i forcës</h2>
+  <p>
+    Një forcë mund të shkaktojë rrotullimin e një trupi rreth një boshti.
+    Aftësia e forcës për të shkaktuar rrotullim përshkruhet me
+    <strong>momentin e forcës</strong>.
+  </p>
+  <div class="formula">
+    M = F · d
+    <small>Momenti i forcës</small>
+  </div>
+  <p>Ku:</p>
+  <ul>
+    <li><strong>M</strong> – momenti i forcës, në njutonmetër (N·m);</li>
+    <li><strong>F</strong> – madhësia e forcës, në njuton (N);</li>
+    <li><strong>d</strong> – krahu i forcës, në metër (m).</li>
+  </ul>
+  <div class="callout">
+    Krahu i forcës është largësia pingule nga pika e mbështetjes deri te vija
+    e veprimit të forcës. Sa më i madh të jetë krahu, aq më i madh është
+    momenti i forcës, nëse forca mbetet e njëjtë.
+  </div>
+  <h3>Ligji i momenteve dhe baraspesha</h3>
+  <p>
+    Kur leva është në baraspeshë rrotulluese, momentet në njërin kah janë
+    të barabarta me momentet në kahun e kundërt.
+  </p>
+  <div class="formula">
+    F₁ · d₁ = F₂ · d₂
+    <small>Baraspesha e momenteve për një levë me dy forca</small>
+  </div>
+  <p>
+    Kjo do të thotë se një forcë më e vogël mund të baraspeshojë një forcë
+    më të madhe, nëse vepron në një krah më të gjatë.
+  </p>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">3. Simulimi: provo të baraspeshosh levën</h2>
+  <p>Ndrysho forcat dhe krahët. Krahaso momentet në të dy anët.</p>
+  <div class="grid">
+    <div>
+      <label>Forca e parë F₁ (N)</label>
+      <input id="f1" type="number" min="1" max="1000" value="20">
+      <label>Krahu i parë d₁ (m)</label>
+      <input id="d1" type="number" min="0.01" max="10" step="0.01" value="2">
+    </div>
+    <div>
+      <label>Forca e dytë F₂ (N)</label>
+      <input id="f2" type="number" min="1" max="1000" value="40">
+      <label>Krahu i dytë d₂ (m)</label>
+      <input id="d2" type="number" min="0.01" max="10" step="0.01" value="1">
+    </div>
+  </div>
+  <button onclick="balance()">Llogarit momentet</button>
+  <div class="diagram">
+    <svg viewBox="0 0 600 190" role="img" aria-label="Leva në simulim">
+      <line x1="50" y1="85" x2="550" y2="85" stroke="#a7652c" stroke-width="12" stroke-linecap="round"/>
+      <polygon points="280,85 320,85 300,140" fill="#1677d2"/>
+      <line x1="120" y1="80" x2="120" y2="20" stroke="#168b76" stroke-width="4"/>
+      <polygon points="110,32 120,10 130,32" fill="#168b76"/>
+      <line x1="480" y1="80" x2="480" y2="20" stroke="#d15b45" stroke-width="4"/>
+      <polygon points="470,32 480,10 490,32" fill="#d15b45"/>
+      <text x="90" y="165" fill="#168b76" font-size="15">Ana e majtë</text>
+      <text x="410" y="165" fill="#d15b45" font-size="15">Ana e djathtë</text>
+    </svg>
+  </div>
+  <div id="balanceResult" class="result">Vendos vlerat dhe shtyp butonin.</div>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">4. Puna mekanike</h2>
+  <p>
+    Në fizikë, puna mekanike kryhet kur një forcë shkakton zhvendosjen e trupit.
+    Nuk mjafton vetëm të ushtrohet forcë: duhet të ketë edhe zhvendosje.
+  </p>
+  <p>
+    Kur forca vepron në të njëjtin drejtim me zhvendosjen, puna llogaritet
+    me formulën:
+  </p>
+  <div class="formula">
+    W = F · s
+    <small>Puna mekanike kur forca dhe zhvendosja kanë të njëjtin drejtim</small>
+  </div>
+  <p>Ku:</p>
+  <ul>
+    <li><strong>W</strong> – puna mekanike, në xhaul (J);</li>
+    <li><strong>F</strong> – forca, në njuton (N);</li>
+    <li><strong>s</strong> – zhvendosja, në metër (m).</li>
+  </ul>
+
+  <div class="grid">
+    <div class="mini">
+      <h3>Kur trupi zhvendoset</h3>
+      <p>Nëse forca vepron në drejtimin e zhvendosjes, ajo kryen punë mekanike.</p>
+    </div>
+    <div class="mini">
+      <h3>Kur trupi nuk zhvendoset</h3>
+      <p>Edhe nëse ushtrojmë forcë, puna mekanike mbi trupin është zero kur zhvendosja është zero.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Kujdes:</strong> Nëse një person mban një çantë të palëvizshme,
+    ai ushtron forcë, por puna mekanike e forcës së tij mbi çantën është zero,
+    sepse çanta nuk zhvendoset.
+  </div>
+
+  <h3>Puna në një levë ideale</h3>
+  <p>
+    Një levë mund të zvogëlojë forcën e nevojshme, por zakonisht kërkon
+    zhvendosje më të madhe të pikës ku ushtrohet forca. Në një makinë ideale,
+    pa fërkim dhe pa humbje energjie, puna hyrëse është e barabartë me punën dalëse.
+  </p>
+  <div class="formula">W hyrëse = W dalëse</div>
+  <p>
+    Kjo është arsyeja pse leva nuk krijon energji: ajo ndryshon raportin
+    ndërmjet forcës dhe zhvendosjes.
+  </p>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">5. Shembuj të zgjidhur</h2>
+
+  <div class="exercise">
+    <span class="level">SHEMBULL 1 · MOMENTI</span>
+    <p><strong>Problem:</strong> Një forcë prej 35 N vepron në një krah leve 0,8 m. Gjej momentin e forcës.</p>
+    <p><strong>Zgjidhja:</strong></p>
+    <p>M = F · d = 35 N · 0,8 m</p>
+    <p><strong>M = 28 N·m</strong></p>
+    <p>Momenti i forcës është 28 N·m.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level">SHEMBULL 2 · BARASPESHA E LEVËS</span>
+    <p><strong>Problem:</strong> Në njërën anë të levës vepron një forcë 150 N në largësinë 0,4 m nga pika e mbështetjes. Në anën tjetër, forca vepron në largësinë 1,2 m. Sa duhet të jetë forca e dytë që leva të jetë në baraspeshë?</p>
+    <p><strong>Zgjidhja:</strong></p>
+    <p>F₁ · d₁ = F₂ · d₂</p>
+    <p>150 · 0,4 = F₂ · 1,2</p>
+    <p>60 = 1,2F₂</p>
+    <p><strong>F₂ = 50 N</strong></p>
+    <p>Forca më e vogël baraspeshon forcën më të madhe sepse vepron në krah më të gjatë.</p>
+  </div>
+
+  <div class="exercise">
+    <span class="level">SHEMBULL 3 · PUNA ME FORCË PARALELE</span>
+    <p><strong>Problem:</strong> Një trup tërhiqet me forcë 60 N për një largësi 5 m. Forca dhe zhvendosja kanë të njëjtin drejtim. Gjej punën e kryer.</p>
+    <p><strong>Zgjidhja:</strong></p>
+    <p>W = F · s</p>
+    <p>W = 60 · 5</p>
+    <p><strong>W = 300 J</strong></p>
+  </div>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">6. Laboratori virtual i llogaritjeve</h2>
+  <p>Përdor mjetin për të kontrolluar rezultatet e problemeve të tua.</p>
+  <label>Zgjidh madhësinë që do të llogaritësh</label>
+  <select id="calcType" onchange="changeCalc()">
+    <option value="moment">Momenti i forcës (M = F · d)</option>
+    <option value="force">Forca e panjohur në levë</option>
+    <option value="work">Puna mekanike (W = F · s)</option>
+  </select>
+  <div id="calcInputs"></div>
+  <button onclick="calculate()">Llogarit</button>
+  <div id="calcResult" class="result">Rezultati do të shfaqet këtu.</div>
+</section>
+
+<section class="section card" id="ushtrime">
+  <h2 class="section-title">🧠 Ushtrime për mendje analitike</h2>
+  <p class="section-sub">Ushtrime të nivelit të klasës së 9-të, nga zbatimi i formulave deri te analiza e situatave fizike.</p>
+
+  <div class="exercise">
+    <span class="level">NIVELI MESATAR</span>
+    <p><strong>1.</strong> Një levë është në baraspeshë. Në njërën anë vepron një forcë 80 N në largësinë 0,6 m nga pika e mbështetjes. Në anën tjetër krahu është 1,5 m. Llogarit forcën e nevojshme për baraspeshë.</p>
+    <button class="secondary" onclick="toggle('a1')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a1">F₁d₁ = F₂d₂ → 80·0,6 = F₂·1,5 → F₂ = 48/1,5 = <strong>32 N</strong>.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">NIVELI I AVANCUAR</span>
+    <p><strong>2.</strong> Një punëtor përdor një levë 2,4 m të gjatë. Pika e mbështetjes ndodhet 0,4 m larg ngarkesës. Nëse ngarkesa ushtron forcë 600 N, sa forcë duhet të ushtrojë punëtori në skajin tjetër, duke neglizhuar peshën e levës dhe fërkimin?</p>
+    <button class="secondary" onclick="toggle('a2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a2">
+      Krahu i ngarkesës: 0,4 m. Krahu i forcës vepruese: 2,4 − 0,4 = 2,0 m.<br>
+      F · 2,0 = 600 · 0,4<br>
+      F = 240/2,0 = <strong>120 N</strong>.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">NIVELI I AVANCUAR · DY HAPA</span>
+    <p><strong>3.</strong> Një forcë 45 N vepron në një levë me krah 0,8 m. Leva është në baraspeshë me një ngarkesë që ndodhet 0,3 m nga pika e mbështetjes. Gjej forcën rezistuese dhe momentin e secilës forcë.</p>
+    <button class="secondary" onclick="toggle('a3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a3">
+      M₁ = 45·0,8 = <strong>36 N·m</strong>.<br>
+      Në baraspeshë, M₂ = 36 N·m.<br>
+      F₂ = 36/0,3 = <strong>120 N</strong>.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">NIVELI I AVANCUAR · PUNA</span>
+    <p><strong>4.</strong> Një trup tërhiqet me forcë 100 N për 12 m. Forca vepron në të njëjtin drejtim me zhvendosjen. Llogarit punën e kryer.</p>
+    <button class="secondary" onclick="toggle('a4')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a4">
+      W = F·s = 100·12 = <strong>1200 J</strong>.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">ARSYETIM FIZIK</span>
+    <p><strong>5.</strong> Dy nxënës përdorin leva për të ngritur të njëjtën ngarkesë. Nxënësi A ushtron forcë më të vogël, por skaji i levës së tij zhvendoset më shumë. A do të thotë kjo se ai kryen domosdoshmërisht më pak punë? Arsyeto përgjigjen duke përdorur parimin e ruajtjes së punës në një levë ideale.</p>
+    <button class="secondary" onclick="toggle('a5')">Shfaq përgjigjen</button>
+    <div class="answer" id="a5">
+      Jo. Në levën ideale, puna hyrëse është e barabartë me punën dalëse.
+      Një forcë më e vogël mund të kërkojë zhvendosje më të madhe.
+      Prandaj, zvogëlimi i forcës kompensohet nga rritja e zhvendosjes.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">SFIDË · ANALIZË KRITIKE</span>
+    <p><strong>6.</strong> Një nxënës pohon: “Nëse dy leva krijojnë të njëjtin moment, atëherë ato duhet të kenë patjetër të njëjtën forcë.” A është i saktë pohimi? Jep një kundërshembull numerik.</p>
+    <button class="secondary" onclick="toggle('a6')">Shfaq përgjigjen</button>
+    <div class="answer" id="a6">
+      Pohimi është i pasaktë. Për shembull, 20 N që vepron në krahun 2 m
+      krijon moment 40 N·m. Edhe 40 N që vepron në krahun 1 m krijon
+      moment 40 N·m. Momentet janë të barabarta, por forcat janë të ndryshme.
+    </div>
+  </div>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">7. Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje dhe kontrollo rezultatin.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <p>1. Cila është njësia matëse e momentit të forcës?</p>
+      <label><input type="radio" name="q1" value="a"> N</label>
+      <label><input type="radio" name="q1" value="b"> N·m</label>
+      <label><input type="radio" name="q1" value="c"> J/s</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Një forcë 30 N vepron në krahun 0,5 m. Momenti është:</p>
+      <label><input type="radio" name="q2" value="a"> 15 N·m</label>
+      <label><input type="radio" name="q2" value="b"> 60 N·m</label>
+      <label><input type="radio" name="q2" value="c"> 30 N·m</label>
+    </div>
+    <div class="quiz-question">
+      <p>3. Në baraspeshë rrotulluese:</p>
+      <label><input type="radio" name="q3" value="a"> Forcat duhet të jenë gjithmonë të barabarta</label>
+      <label><input type="radio" name="q3" value="b"> Momentet në kahe të kundërta janë të barabarta</label>
+      <label><input type="radio" name="q3" value="c"> Krahu më i gjatë krijon gjithmonë forcë më të madhe</label>
+    </div>
+    <div class="quiz-question">
+      <p>4. Nëse një trup nuk zhvendoset, puna mekanike e forcës mbi të është:</p>
+      <label><input type="radio" name="q4" value="a"> Zero</label>
+      <label><input type="radio" name="q4" value="b"> Gjithmonë 100 J</label>
+      <label><input type="radio" name="q4" value="c"> Gjithmonë negative</label>
+    </div>
+    <div class="quiz-question">
+      <p>5. Në një levë ideale, kur zvogëlohet forca hyrëse:</p>
+      <label><input type="radio" name="q5" value="a"> Zakonisht rritet zhvendosja e pikës ku ushtrohet forca</label>
+      <label><input type="radio" name="q5" value="b"> Krijohet energji e re</label>
+      <label><input type="radio" name="q5" value="c"> Puna dalëse bëhet gjithmonë zero</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  </form>
+  <div id="quizResult" class="result">Rezultati yt do të shfaqet këtu.</div>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">🧪 Veprimtari praktike: Ndërto një levë të thjeshtë</h2>
+  <p><strong>Qëllimi:</strong> Të vëzhgosh si ndryshon forca e nevojshme kur ndryshon krahu i levës.</p>
+  <p><strong>Materialet:</strong> Një vizore e fortë, një laps ose mbështetëse e qëndrueshme dhe disa objekte të vogla me masë të njohur.</p>
+  <ol>
+    <li>Vendos vizoren mbi mbështetëse për të krijuar një levë.</li>
+    <li>Vendos një objekt në njërën anë të mbështetëses.</li>
+    <li>Ushtro forcë në anën tjetër, duke ndryshuar largësinë nga mbështetësja.</li>
+    <li>Vëzhgo si ndryshon forca e nevojshme për të arritur baraspeshën.</li>
+    <li>Shëno largësitë dhe krahaso momentet.</li>
+  </ol>
+  <div class="warning">
+    Përdor vetëm objekte të lehta dhe mbështetëse të qëndrueshme. Mos përdor pesha të rënda,
+    mjete të mprehta apo leva të gjata që mund të rrëshqasin ose të godasin dikë.
+  </div>
+  <p><strong>Pyetje për diskutim:</strong> Çfarë ndodh me forcën e nevojshme kur dyfishohet krahu i forcës, ndërsa momenti i kërkuar mbetet i njëjtë?</p>
+</section>
+
+<section class="section card">
+  <h2 class="section-title">📌 Përmbledhje e mësimit</h2>
+  <ul>
+    <li>Leva është një makinë e thjeshtë që rrotullohet rreth një pike mbështetjeje.</li>
+    <li>Momenti i forcës varet nga forca dhe krahu i saj.</li>
+    <li>Në baraspeshë, momentet në kahe të kundërta janë të barabarta.</li>
+    <li>Puna mekanike varet nga forca dhe zhvendosja në drejtimin e forcës.</li>
+    <li>Një levë ideale nuk krijon energji; ajo shkëmben forcën me zhvendosjen.</li>
+  </ul>
+  <div class="formula">
+    M = F · d
+    <small>Momenti i forcës</small>
+  </div>
+  <div class="formula">
+    W = F · s
+    <small>Puna mekanike kur forca dhe zhvendosja kanë të njëjtin drejtim</small>
+  </div>
+</section>
+
+<div style="text-align:center;margin:35px 0">
+  <a href="klasa-9.html" style="display:inline-block;background:#102b50;color:white;text-decoration:none;padding:14px 23px;border-radius:12px;font-weight:bold">← Kthehu te temat e Fizikës 9</a>
+</div>
+
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar dhe zhvilluar nga Aurel Hada.
+</footer>
+
+<script>
+function toggle(id){
+  document.getElementById(id).classList.toggle("show");
+}
+
+function balance(){
+  const f1=Number(document.getElementById("f1").value);
+  const d1=Number(document.getElementById("d1").value);
+  const f2=Number(document.getElementById("f2").value);
+  const d2=Number(document.getElementById("d2").value);
+  const out=document.getElementById("balanceResult");
+
+  if(![f1,d1,f2,d2].every(Number.isFinite)||f1<=0||f2<=0||d1<=0||d2<=0){
+    out.textContent="Vendos vlera pozitive dhe të vlefshme për të gjitha madhësitë.";
+    return;
+  }
+  const m1=f1*d1,m2=f2*d2;
+  const diff=Math.abs(m1-m2);
+  out.innerHTML="Momenti i parë: <strong>"+m1.toFixed(2)+" N·m</strong><br>"+
+    "Momenti i dytë: <strong>"+m2.toFixed(2)+" N·m</strong><br>"+
+    (diff<0.01?"<strong>Leva është në baraspeshë rrotulluese.</strong>":
+    "Leva nuk është në baraspeshë. Diferenca e momenteve është "+diff.toFixed(2)+" N·m.");
+}
+
+function changeCalc(){
+  const type=document.getElementById("calcType").value;
+  const box=document.getElementById("calcInputs");
+  if(type==="moment"){
+    box.innerHTML='<label>Forca F (N)</label><input id="v1" type="number" min="0" step="any" value="30"><label>Krahu d (m)</label><input id="v2" type="number" min="0" step="any" value="0.5">';
+  }else if(type==="force"){
+    box.innerHTML='<label>Forca F₁ (N)</label><input id="v1" type="number" min="0" step="any" value="100"><label>Krahu d₁ (m)</label><input id="v2" type="number" min="0" step="any" value="0.4"><label>Krahu d₂ (m)</label><input id="v3" type="number" min="0" step="any" value="1.2">';
+  }else{
+    box.innerHTML='<label>Forca F (N)</label><input id="v1" type="number" min="0" step="any" value="50"><label>Zhvendosja s (m)</label><input id="v2" type="number" min="0" step="any" value="4">';
+  }
+  document.getElementById("calcResult").textContent="Plotëso madhësitë dhe llogarit.";
+}
+
+function calculate(){
+  const type=document.getElementById("calcType").value;
+  const a=Number(document.getElementById("v1").value);
+  const b=Number(document.getElementById("v2").value);
+  const out=document.getElementById("calcResult");
+
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){
+    out.textContent="Kontrollo vlerat e futura.";
+    return;
+  }
+
+  if(type==="moment"){
+    out.innerHTML="M = F·d = "+a+"·"+b+" = <strong>"+(a*b).toFixed(3)+" N·m</strong>";
+  }else if(type==="force"){
+    const c=Number(document.getElementById("v3").value);
+    if(!Number.isFinite(c)||b<=0||c<=0){
+      out.textContent="Krahët duhet të jenë më të mëdhenj se zero.";
+      return;
+    }
+    out.innerHTML="F₂ = F₁·d₁/d₂ = <strong>"+(a*b/c).toFixed(3)+" N</strong>";
+  }else{
+    out.innerHTML="W = F·s = "+a+"·"+b+" = <strong>"+(a*b).toFixed(3)+" J</strong>";
+  }
+}
+
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"b",q4:"a",q5:"a"};
+  let score=0,missing=0;
+  for(const q in answers){
+    const chosen=document.querySelector('input[name="'+q+'"]:checked');
+    if(!chosen)missing++;
+    else if(chosen.value===answers[q])score++;
+  }
+  const out=document.getElementById("quizResult");
+  if(missing){
+    out.textContent="Ke lënë pa përgjigje "+missing+" pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+    return;
+  }
+  let message=score===5?"Shkëlqyeshëm! I ke kuptuar konceptet kryesore.":
+    score>=3?"Mirë! Rishiko pyetjet ku ke gabuar dhe provo përsëri.":
+    "Duhet të rikthehesh te shpjegimet dhe shembujt e zgjidhur.";
+  out.innerHTML="Rezultati: <strong>"+score+"/5</strong> · "+message;
+}
+
+changeCalc();
+</script>
+
+</body>
+</html>
