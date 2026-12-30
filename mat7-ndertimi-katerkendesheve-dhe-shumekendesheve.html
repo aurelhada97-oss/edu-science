@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso ndërtimin e katërkëndëshave dhe shumëkëndëshave në Matematikën 7 përmes shpjegimeve, shembujve, simulimeve interaktive dhe ushtrimeve.">
+<title>Ndërtimi i katërkëndëshave dhe shumëkëndëshave | Matematikë 7 – EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce7f1;
+  --green:#15966b;
+  --red:#d94b4b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.brand small{
+  display:block;
+  font-size:11px;
+  font-weight:400;
+  color:#c7d8eb;
+  letter-spacing:0;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1264ad);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"□ △ ◇ ⬡";
+  position:absolute;
+  right:4%;
+  top:20px;
+  font-size:65px;
+  color:rgba(255,255,255,.12);
+  letter-spacing:12px;
+  transform:rotate(-12deg);
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 14px}
+.hero p{font-size:17px;max-width:700px;color:#e0edfa}
+.hero-tag{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#8ff5e7;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:13px;
+  margin-bottom:14px;
+}
+.container{
+  max-width:1200px;
+  margin:25px auto;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:245px 1fr;
+  gap:22px;
+  align-items:start;
+}
+.sidebar{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  position:sticky;
+  top:15px;
+}
+.sidebar h3{color:var(--navy);margin:0 0 12px}
+.sidebar a{
+  display:block;
+  padding:9px 10px;
+  color:#38516c;
+  text-decoration:none;
+  border-radius:7px;
+  font-size:13px;
+  margin:3px 0;
+}
+.sidebar a:hover{background:#eaf4ff;color:var(--blue)}
+.content{min-width:0}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  background:var(--blue);
+  padding:11px 17px;
+  border-radius:8px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+.back:hover{background:var(--navy)}
+section.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px rgba(16,43,80,.04);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#175b9d}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  padding:13px 16px;
+  border-radius:7px;
+  margin:14px 0;
+  font-weight:600;
+}
+.note{
+  background:#eafaf6;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:7px;
+  margin:14px 0;
+}
+.example{
+  background:#f7faff;
+  border:1px solid #dceafa;
+  border-radius:10px;
+  padding:15px;
+  margin:13px 0;
+}
+.example strong{color:var(--blue)}
+ul,ol{padding-left:23px}
+li{margin:6px 0}
+.diagram{
+  display:block;
+  width:100%;
+  max-width:520px;
+  height:auto;
+  margin:15px auto;
+  background:#fbfdff;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.simulation{
+  border:1px solid #cbddec;
+  background:#f8fbff;
+  border-radius:12px;
+  padding:16px;
+  margin:18px 0;
+}
+.simulation h3{margin-top:0}
+.sim-controls{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.sim-control{
+  flex:1 1 180px;
+  min-width:0;
+}
+.sim-control label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  color:#34516f;
+  margin-bottom:5px;
+}
+.sim-control input{width:100%;accent-color:var(--blue)}
+.sim-control select{
+  width:100%;
+  padding:8px;
+  border:1px solid #cbddec;
+  border-radius:7px;
+  background:white;
+}
+.sim-canvas{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+}
+.sim-canvas svg{width:100%;height:auto;display:block}
+.sim-status{
+  background:#eaf4ff;
+  padding:10px;
+  border-radius:7px;
+  margin-top:10px;
+  font-size:14px;
+}
+.sim-legend{font-size:12px;color:var(--muted);margin-top:7px}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 15px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+  border-bottom:1px solid var(--border);
+  padding:13px 0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.quiz-result{
+  margin-top:15px;
+  padding:13px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+.exercise-level{
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:bold;
+}
+.basic{background:#e5f5ec;color:#16764e}
+.medium{background:#fff3d9;color:#94610b}
+.advanced{background:#fce8e8;color:#a52d2d}
+.answer{
+  background:#f3f7fb;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+.answer summary{cursor:pointer;font-weight:bold;color:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#d4e4f5;
+  text-align:center;
+  padding:24px 15px;
+  margin-top:30px;
+  font-size:13px;
+}
+@media(max-width:850px){
+  .container{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .sidebar a{display:inline-block}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">EDU <span>SCIENCE</span>
+    <small>Shkenca përmes dijes dhe teknologjisë.</small>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">MATEMATIKË • KLASA 7</div>
+    <h1>Të ndërtojmë katërkëndësha dhe shumëkëndësha</h1>
+    <p>Mëso si të ndërtosh katrorë, drejtkëndësha, paralelograme, rombe, trapezë dhe shumëkëndësha të rregullt duke përdorur vizoren, kompasin dhe raportorin.</p>
+  </div>
+</div>
+
+<div class="container">
+
+<aside class="sidebar">
+  <h3>Në këtë mësim</h3>
+  <a href="#hyrje">Çfarë janë shumëkëndëshat?</a>
+  <a href="#katerkendesha">Llojet e katërkëndëshave</a>
+  <a href="#ndertimi">Ndërtimi hap pas hapi</a>
+  <a href="#simulimet">Simulimet interaktive</a>
+  <a href="#shembuj">Shembuj të zgjidhur</a>
+  <a href="#jeta">Lidhja me jetën</a>
+  <a href="#ushtrime">Ushtrime</a>
+  <a href="#test">Test kontrolli</a>
+  <a href="#permbledhje">Përmbledhje</a>
+</aside>
+
+<main class="content">
+
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+
+<section class="card" id="hyrje">
+<h2>1. Çfarë janë shumëkëndëshat?</h2>
+<p>Një <strong>shumëkëndësh</strong> është një figurë e rrafshët e mbyllur, e formuar nga segmente të drejtëza që bashkohen në skaje.</p>
+<p>Segmentet quhen <strong>brinjë</strong>, pikat ku bashkohen quhen <strong>kulme</strong>, ndërsa këndet që formohen quhen <strong>kënde të brendshme</strong>.</p>
+
+<svg class="diagram" viewBox="0 0 500 230" role="img" aria-label="Trekëndësh, katërkëndësh dhe pesëkëndësh">
+  <polygon points="75,150 125,45 175,150" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+  <text x="125" y="190" text-anchor="middle" font-size="15" fill="#102b50">Trekëndësh</text>
+  <polygon points="220,65 330,65 330,155 220,155" fill="#dff8f3" stroke="#15966b" stroke-width="3"/>
+  <text x="275" y="190" text-anchor="middle" font-size="15" fill="#102b50">Katërkëndësh</text>
+  <polygon points="405,48 460,88 440,150 370,150 350,88" fill="#fff0d9" stroke="#d58a19" stroke-width="3"/>
+  <text x="405" y="190" text-anchor="middle" font-size="15" fill="#102b50">Pesëkëndësh</text>
+</svg>
+
+<div class="formula">
+  Shuma e këndeve të brendshme të një shumëkëndëshi:
+  <br>
+  S = (n − 2) × 180°
+</div>
+<p><strong>n</strong> është numri i brinjëve të shumëkëndëshit.</p>
+
+<div class="example">
+<strong>Shembull:</strong> Sa është shuma e këndeve të brendshme të një pesëkëndëshi?
+<p>Pesëkëndëshi ka n = 5 brinjë.</p>
+<p>S = (5 − 2) × 180° = 3 × 180° = <strong>540°</strong>.</p>
+</div>
+
+<div class="note">
+<strong>Kujdes:</strong> Formula llogarit shumën e këndeve të brendshme. Ajo nuk do të thotë se çdo kënd ka të njëjtën masë.
+</div>
+</section>
+
+<section class="card" id="katerkendesha">
+<h2>2. Llojet kryesore të katërkëndëshave</h2>
+<p>Katërkëndëshi është shumëkëndësh me katër brinjë dhe katër kulme. Shuma e këndeve të tij të brendshme është gjithmonë 360°.</p>
+
+<h3>Katrori</h3>
+<p>Katrori ka katër brinjë të barabarta dhe katër kënde të drejta, secili 90°.</p>
+<svg class="diagram" viewBox="0 0 420 210">
+  <rect x="145" y="30" width="130" height="130" fill="#e1f1ff" stroke="#1677d2" stroke-width="3"/>
+  <text x="210" y="20" text-anchor="middle" font-size="14" fill="#102b50">a</text>
+  <text x="210" y="185" text-anchor="middle" font-size="14" fill="#102b50">Të gjitha brinjët janë të barabarta</text>
+  <path d="M145 145 L160 145 L160 160" fill="none" stroke="#1677d2" stroke-width="2"/>
+</svg>
+
+<h3>Drejtkëndëshi</h3>
+<p>Drejtkëndëshi ka dy çifte brinjësh përballë të barabarta dhe katër kënde të drejta.</p>
+<svg class="diagram" viewBox="0 0 420 210">
+  <rect x="85" y="55" width="250" height="95" fill="#e1f1ff" stroke="#1677d2" stroke-width="3"/>
+  <text x="210" y="42" text-anchor="middle" font-size="14" fill="#102b50">Gjatësia</text>
+  <text x="210" y="175" text-anchor="middle" font-size="14" fill="#102b50">Gjerësia</text>
+</svg>
+
+<h3>Paralelogrami</h3>
+<p>Paralelogrami ka brinjët përballë paralele dhe të barabarta. Këndet përballë janë të barabarta.</p>
+<svg class="diagram" viewBox="0 0 420 210">
+  <polygon points="120,150 185,45 340,45 275,150" fill="#e1f7f3" stroke="#15966b" stroke-width="3"/>
+  <text x="210" y="185" text-anchor="middle" font-size="14" fill="#102b50">Brinjët përballë janë paralele</text>
+</svg>
+
+<h3>Rombi</h3>
+<p>Rombi ka katër brinjë të barabarta. Këndet përballë janë të barabarta, por jo domosdoshmërisht 90°.</p>
+<svg class="diagram" viewBox="0 0 420 210">
+  <polygon points="210,25 325,105 210,185 95,105" fill="#f1e9ff" stroke="#8055bd" stroke-width="3"/>
+  <text x="210" y="205" text-anchor="middle" font-size="14" fill="#102b50">Katër brinjë të barabarta</text>
+</svg>
+
+<h3>Trapezi</h3>
+<p>Në këtë mësim përdorim përkufizimin sipas të cilit trapezi ka një çift brinjësh përballë paralele.</p>
+<svg class="diagram" viewBox="0 0 420 210">
+  <polygon points="115,55 300,55 345,150 70,150" fill="#fff0d9" stroke="#d58a19" stroke-width="3"/>
+  <text x="210" y="185" text-anchor="middle" font-size="14" fill="#102b50">Një çift brinjësh paralele</text>
+</svg>
+
+<div class="note">
+<strong>Mbaj mend:</strong> Katrori është njëkohësisht edhe drejtkëndësh, edhe romb, sepse plotëson vetitë e të dy figurave.
+</div>
+</section>
+
+<section class="card" id="ndertimi">
+<h2>3. Si ndërtohen katërkëndëshat?</h2>
+<p>Për ndërtimet gjeometrike përdorim vizore, kompas dhe raportor. Është e rëndësishme që matjet të jenë të sakta dhe vijat të vizatohen me kujdes.</p>
+
+<h3>A. Ndërtimi i katrorit</h3>
+<ol>
+<li>Vizato segmentin AB me gjatësinë e dhënë.</li>
+<li>Në pikat A dhe B ndërto drejtëza pingule me AB, në të njëjtën anë.</li>
+<li>Me kompas shëno AD = AB dhe BC = AB.</li>
+<li>Bashko pikat C dhe D.</li>
+</ol>
+
+<h3>B. Ndërtimi i drejtkëndëshit</h3>
+<ol>
+<li>Vizato segmentin AB sipas gjatësisë së dhënë.</li>
+<li>Në A dhe B ndërto pingule me AB.</li>
+<li>Shëno në të dy pingulat gjerësinë e dhënë.</li>
+<li>Bashko skajet e segmenteve për të formuar drejtkëndëshin.</li>
+</ol>
+
+<h3>C. Ndërtimi i paralelogramit</h3>
+<ol>
+<li>Vizato brinjën AB.</li>
+<li>Në A ndërto këndin e dhënë dhe shëno AD.</li>
+<li>Nga B ndërto një drejtëz paralele me AD.</li>
+<li>Nga D ndërto një drejtëz paralele me AB.</li>
+<li>Pika e prerjes së tyre është C.</li>
+</ol>
+
+<h3>D. Ndërtimi i rombit</h3>
+<ol>
+<li>Vizato brinjën AB.</li>
+<li>Në A ndërto këndin e dhënë.</li>
+<li>Shëno AD me gjatësi të barabartë me AB.</li>
+<li>Me kompas, me qendër në B dhe D, vizato harqe me rreze sa AB.</li>
+<li>Prerja e harqeve përcakton kulmin C.</li>
+<li>Bashko BC dhe CD.</li>
+</ol>
+
+<h3>E. Ndërtimi i trapezit</h3>
+<ol>
+<li>Vizato bazën e poshtme AB.</li>
+<li>Ndërto bazën e sipërme CD paralele me AB.</li>
+<li>Përcakto pozicionin e pikave C dhe D sipas përmasave të kërkuara.</li>
+<li>Bashko A me D dhe B me C.</li>
+</ol>
+
+<div class="note">
+Për një ndërtim të saktë të trapezit duhet të jepen të dhëna të mjaftueshme, si bazat, lartësia dhe/ose brinjët anësore.
+</div>
+</section>
+
+<section class="card" id="simulimet">
+<h2>4. Laboratori interaktiv – Ndërto vetë!</h2>
+<p>Përdor kontrollet për të ndryshuar përmasat dhe këndet. Vëzhgo si ndryshon figura gjeometrike.</p>
+
+<div class="simulation">
+<h3>Simulimi 1 – Ndërtimi i katrorit</h3>
+<p>Ndrysho gjatësinë e brinjës. Të katër brinjët mbeten të barabarta dhe këndet 90°.</p>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Gjatësia e brinjës: <span id="sqVal">100</span> njësi</label>
+<input type="range" id="sqSize" min="50" max="150" value="100">
+</div>
+</div>
+<div class="sim-canvas"><svg id="sqSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="sqStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 2 – Ndërtimi i drejtkëndëshit</h3>
+<p>Ndrysho gjatësinë dhe gjerësinë. Vëzhgo se si ndryshon forma.</p>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Gjatësia: <span id="rectLVal">180</span></label>
+<input type="range" id="rectL" min="100" max="250" value="180">
+</div>
+<div class="sim-control">
+<label>Gjerësia: <span id="rectWVal">90</span></label>
+<input type="range" id="rectW" min="50" max="140" value="90">
+</div>
+</div>
+<div class="sim-canvas"><svg id="rectSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="rectStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 3 – Ndërtimi i paralelogramit</h3>
+<p>Ndrysho këndin dhe lartësinë. Brinjët përballë mbeten paralele.</p>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Këndi: <span id="paraAngVal">55</span>°</label>
+<input type="range" id="paraAng" min="30" max="150" value="55">
+</div>
+<div class="sim-control">
+<label>Lartësia: <span id="paraHVal">100</span></label>
+<input type="range" id="paraH" min="55" max="130" value="100">
+</div>
+</div>
+<div class="sim-canvas"><svg id="paraSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="paraStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 4 – Ndërtimi i rombit</h3>
+<p>Ndrysho këndin e rombit. Të katër brinjët kanë gjatësi të njëjtë.</p>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Këndi: <span id="rhAngVal">65</span>°</label>
+<input type="range" id="rhAng" min="30" max="150" value="65">
+</div>
+<div class="sim-control">
+<label>Gjatësia e brinjës: <span id="rhSideVal">110</span></label>
+<input type="range" id="rhSide" min="65" max="125" value="110">
+</div>
+</div>
+<div class="sim-canvas"><svg id="rhSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="rhStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 5 – Ndërtimi i trapezit</h3>
+<p>Ndrysho gjatësinë e bazave dhe lartësinë. Bazat mbeten paralele.</p>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Baza e poshtme: <span id="trapBVal">220</span></label>
+<input type="range" id="trapB" min="150" max="260" value="220">
+</div>
+<div class="sim-control">
+<label>Baza e sipërme: <span id="trapTVal">120</span></label>
+<input type="range" id="trapT" min="70" max="190" value="120">
+</div>
+<div class="sim-control">
+<label>Lartësia: <span id="trapHVal">90</span></label>
+<input type="range" id="trapH" min="50" max="125" value="90">
+</div>
+</div>
+<div class="sim-canvas"><svg id="trapSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="trapStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 6 – Shumëkëndëshat e rregullt</h3>
+<p>Zgjidh numrin e brinjëve dhe vëzhgo figurën. Në një shumëkëndësh të rregullt, të gjitha brinjët dhe të gjitha këndet e brendshme janë të barabarta.</p>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Numri i brinjëve</label>
+<select id="polyN">
+<option value="3">3 – Trekëndësh</option>
+<option value="4">4 – Katror</option>
+<option value="5" selected>5 – Pesëkëndësh</option>
+<option value="6">6 – Gjashtëkëndësh</option>
+<option value="7">7 – Shtatëkëndësh</option>
+<option value="8">8 – Tetëkëndësh</option>
+<option value="9">9 – Nëntëkëndësh</option>
+<option value="10">10 – Dhjetëkëndësh</option>
+<option value="12">12 – Dymbëdhjetëkëndësh</option>
+</select>
+</div>
+</div>
+<div class="sim-canvas"><svg id="polySvg" viewBox="0 0 360 240"></svg></div>
+<div class="sim-status" id="polyStatus"></div>
+</div>
+</section>
+
+<section class="card" id="shembuj">
+<h2>5. Shembuj të zgjidhur</h2>
+
+<div class="example">
+<strong>Shembulli 1 – Ndërtimi i katrorit</strong>
+<p>Ndërto një katror me brinjë 5 cm.</p>
+<p><strong>Zgjidhja:</strong></p>
+<ol>
+<li>Vizato AB = 5 cm.</li>
+<li>Ndërto pingule në A dhe B.</li>
+<li>Shëno AD = 5 cm dhe BC = 5 cm.</li>
+<li>Bashko C me D.</li>
+</ol>
+<p>Përfundimi: AB = BC = CD = DA = 5 cm.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 2 – Perimetri i drejtkëndëshit</strong>
+<p>Një drejtkëndësh ka gjatësi 8 cm dhe gjerësi 5 cm. Gjej perimetrin.</p>
+<p>P = 2 × (8 + 5) = 2 × 13 = <strong>26 cm</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 3 – Shuma e këndeve të katërkëndëshit</strong>
+<p>Tre kënde të një katërkëndëshi janë 80°, 100° dhe 90°. Gjej këndin e katërt.</p>
+<p>Shuma është 360°.</p>
+<p>x = 360° − (80° + 100° + 90°)</p>
+<p>x = 360° − 270° = <strong>90°</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 4 – Këndi i shumëkëndëshit të rregullt</strong>
+<p>Gjej masën e një këndi të brendshëm të një gjashtëkëndëshi të rregullt.</p>
+<p>S = (6 − 2) × 180° = 720°.</p>
+<p>Meqë gjashtë këndet janë të barabarta:</p>
+<p>720° : 6 = <strong>120°</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 5 – Perimetri i rombit</strong>
+<p>Një romb ka brinjën 7 cm. Gjej perimetrin.</p>
+<p>P = 4 × 7 = <strong>28 cm</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 6 – Shuma e këndeve të tetëkëndëshit</strong>
+<p>S = (8 − 2) × 180° = 6 × 180° = <strong>1080°</strong>.</p>
+</div>
+</section>
+
+<section class="card" id="jeta">
+<h2>6. Matematikë në jetën e përditshme</h2>
+<p>Katërkëndëshat dhe shumëkëndëshat gjenden kudo rreth nesh.</p>
+<ul>
+<li><strong>Katrori:</strong> pllakat e dyshemesë, disa tabela dhe modele dekorative.</li>
+<li><strong>Drejtkëndëshi:</strong> dyert, dritaret, librat dhe ekranet.</li>
+<li><strong>Paralelogrami:</strong> disa modele pllakash dhe ornamente.</li>
+<li><strong>Rombi:</strong> motive dekorative dhe sinjale rrugore.</li>
+<li><strong>Trapezi:</strong> disa forma çatie dhe pjesë arkitekturore.</li>
+<li><strong>Gjashtëkëndëshi:</strong> qelizat e hojeve të bletëve dhe disa bulona.</li>
+</ul>
+
+<div class="example">
+<strong>Situatë praktike:</strong>
+<p>Një kopsht ka formë drejtkëndëshi me gjatësi 12 m dhe gjerësi 7 m. Sa metra gardh duhen për ta rrethuar?</p>
+<p>P = 2 × (12 + 7) = 38 m.</p>
+<p>Pra, duhen <strong>38 metra gardh</strong>, nëse nuk llogarisim hapësirën e portës.</p>
+</div>
+</section>
+
+<section class="card" id="ushtrime">
+<h2>7. Ushtrime për përforcim</h2>
+<p>Zgjidhi fillimisht vetë. Pastaj hap zgjidhjen për të kontrolluar përgjigjen.</p>
+
+<h3><span class="exercise-level basic">Niveli 1 – Bazë</span></h3>
+<ol>
+<li>Sa brinjë ka një gjashtëkëndësh?</li>
+<li>Sa është shuma e këndeve të brendshme të një katërkëndëshi?</li>
+<li>Një katror ka brinjën 6 cm. Gjej perimetrin.</li>
+<li>Sa kënde të drejta ka një drejtkëndësh?</li>
+<li>Sa është shuma e këndeve të brendshme të një pesëkëndëshi?</li>
+</ol>
+
+<details class="answer">
+<summary>Shfaq zgjidhjet e nivelit bazë</summary>
+<ol>
+<li>6 brinjë.</li>
+<li>360°.</li>
+<li>P = 4 × 6 = 24 cm.</li>
+<li>4 kënde të drejta.</li>
+<li>S = (5 − 2) × 180° = 540°.</li>
+</ol>
+</details>
+
+<h3><span class="exercise-level medium">Niveli 2 – Mesatar</span></h3>
+<ol start="6">
+<li>Një drejtkëndësh ka gjatësi 11 cm dhe gjerësi 4 cm. Gjej perimetrin.</li>
+<li>Tre kënde të një katërkëndëshi janë 75°, 95° dhe 110°. Gjej këndin e katërt.</li>
+<li>Gjej masën e një këndi të brendshëm të një pesëkëndëshi të rregullt.</li>
+<li>Një romb ka brinjën 9 cm. Sa është perimetri?</li>
+<li>Sa është shuma e këndeve të brendshme të një shtatëkëndëshi?</li>
+</ol>
+
+<details class="answer">
+<summary>Shfaq zgjidhjet e nivelit mesatar</summary>
+<ol start="6">
+<li>P = 2 × (11 + 4) = 30 cm.</li>
+<li>x = 360° − (75° + 95° + 110°) = 80°.</li>
+<li>S = 540°. Një kënd = 540° : 5 = 108°.</li>
+<li>P = 4 × 9 = 36 cm.</li>
+<li>S = (7 − 2) × 180° = 900°.</li>
+</ol>
+</details>
+
+<h3><span class="exercise-level advanced">Niveli 3 – I avancuar</span></h3>
+<ol start="11">
+<li>Një shumëkëndësh ka shumën e këndeve të brendshme 1260°. Sa brinjë ka?</li>
+<li>Një drejtkëndësh ka perimetrin 50 cm dhe gjatësinë 15 cm. Gjej gjerësinë.</li>
+<li>Një shumëkëndësh i rregullt ka kënd të brendshëm 150°. Sa brinjë ka?</li>
+<li>Një kopsht në formë katrori ka perimetrin 64 m. Gjej gjatësinë e brinjës dhe sipërfaqen.</li>
+<li>Një trapez ka bazat 14 cm dhe 8 cm. Lartësia është 5 cm. Gjej sipërfaqen.</li>
+</ol>
+
+<details class="answer">
+<summary>Shfaq zgjidhjet e nivelit të avancuar</summary>
+<ol start="11">
+<li>(n − 2) × 180° = 1260°. Pra n − 2 = 7 dhe n = 9. Ka 9 brinjë.</li>
+<li>50 = 2 × (15 + g). 25 = 15 + g. Pra g = 10 cm.</li>
+<li>Këndi i jashtëm është 180° − 150° = 30°. Numri i brinjëve është 360° : 30° = 12.</li>
+<li>a = 64 : 4 = 16 m. S = 16 × 16 = 256 m².</li>
+<li>S = ((14 + 8) × 5) : 2 = 55 cm².</li>
+</ol>
+</details>
+</section>
+
+<section class="card" id="test">
+<h2>8. Test kontrolli</h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje dhe në fund kontrollo rezultatin.</p>
+
+<form id="quizForm">
+<div class="quiz-question">
+<strong>1. Sa është shuma e këndeve të brendshme të një katërkëndëshi?</strong>
+<label><input type="radio" name="q1" value="a"> 180°</label>
+<label><input type="radio" name="q1" value="b"> 360°</label>
+<label><input type="radio" name="q1" value="c"> 540°</label>
+</div>
+
+<div class="quiz-question">
+<strong>2. Cila figurë ka katër brinjë të barabarta dhe katër kënde të drejta?</strong>
+<label><input type="radio" name="q2" value="a"> Rombi</label>
+<label><input type="radio" name="q2" value="b"> Trapezi</label>
+<label><input type="radio" name="q2" value="c"> Katrori</label>
+</div>
+
+<div class="quiz-question">
+<strong>3. Sa është shuma e këndeve të një gjashtëkëndëshi?</strong>
+<label><input type="radio" name="q3" value="a"> 540°</label>
+<label><input type="radio" name="q3" value="b"> 720°</label>
+<label><input type="radio" name="q3" value="c"> 900°</label>
+</div>
+
+<div class="quiz-question">
+<strong>4. Sa është perimetri i një rombi me brinjë 8 cm?</strong>
+<label><input type="radio" name="q4" value="a"> 16 cm</label>
+<label><input type="radio" name="q4" value="b"> 24 cm</label>
+<label><input type="radio" name="q4" value="c"> 32 cm</label>
+</div>
+
+<div class="quiz-question">
+<strong>5. Sa është masa e një këndi të brendshëm të një katrori?</strong>
+<label><input type="radio" name="q5" value="a"> 90°</label>
+<label><input type="radio" name="q5" value="b"> 120°</label>
+<label><input type="radio" name="q5" value="c"> 60°</label>
+</div>
+
+<div class="quiz-question">
+<strong>6. Cila është shuma e këndeve të brendshme të një tetëkëndëshi?</strong>
+<label><input type="radio" name="q6" value="a"> 900°</label>
+<label><input type="radio" name="q6" value="b"> 1080°</label>
+<label><input type="radio" name="q6" value="c"> 1260°</label>
+</div>
+
+<div class="quiz-question">
+<strong>7. Cilat brinjë janë paralele në një paralelogram?</strong>
+<label><input type="radio" name="q7" value="a"> Brinjët fqinje</label>
+<label><input type="radio" name="q7" value="b"> Brinjët përballë</label>
+<label><input type="radio" name="q7" value="c"> Asnjëra</label>
+</div>
+
+<div class="quiz-question">
+<strong>8. Sa brinjë ka një shumëkëndësh me shumën e këndeve 900°?</strong>
+<label><input type="radio" name="q8" value="a"> 6</label>
+<label><input type="radio" name="q8" value="b"> 7</label>
+<label><input type="radio" name="q8" value="c"> 8</label>
+</div>
+
+<button type="button" id="checkQuiz">Kontrollo përgjigjet</button>
+<button type="reset" style="background:#64748b">Rifillo testin</button>
+<div id="quizResult" class="quiz-result" aria-live="polite"></div>
+</form>
+</section>
+
+<section class="card" id="permbledhje">
+<h2>9. Përmbledhje e mësimit</h2>
+<ul>
+<li>Shumëkëndëshi është figurë e mbyllur e formuar nga segmente.</li>
+<li>Katërkëndëshi ka katër brinjë dhe shumën e këndeve 360°.</li>
+<li>Katrori ka katër brinjë të barabarta dhe katër kënde të drejta.</li>
+<li>Drejtkëndëshi ka katër kënde të drejta dhe brinjët përballë të barabarta.</li>
+<li>Paralelogrami ka brinjët përballë paralele dhe të barabarta.</li>
+<li>Rombi ka katër brinjë të barabarta.</li>
+<li>Trapezi, sipas përkufizimit të përdorur këtu, ka një çift brinjësh paralele.</li>
+<li>Shuma e këndeve të brendshme të një shumëkëndëshi është S = (n − 2) × 180°.</li>
+</ul>
+<div class="formula">
+Për një shumëkëndësh të rregullt:
+<br>
+Këndi i brendshëm = ((n − 2) × 180°) : n
+</div>
+<p><strong>Detyrë praktike:</strong> Zgjidh një objekt përreth teje që ka formën e një shumëkëndëshi. Vizatoje në fletore, shëno brinjët dhe kulmet dhe përcakto llojin e tij.</p>
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  Matematikë – Klasa 7
+</footer>
+
+<script>
+/* Vizatim i figurave në simulime */
+function svgShape(points, color="#1677d2"){
+  return `<polygon points="${points}" fill="#e5f3ff" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`;
+}
+function label(x,y,t){
+  return `<text x="${x}" y="${y}" fill="#102b50" font-size="12" font-weight="bold">${t}</text>`;
+}
+function updateSquare(){
+  const s=+document.getElementById("sqSize").value;
+  document.getElementById("sqVal").textContent=s;
+  const x=(360-s)/2, y=(200-s)/2;
+  document.getElementById("sqSvg").innerHTML=
+    svgShape(`${x},${y} ${x+s},${y} ${x+s},${y+s} ${x},${y+s}`)+
+    label(x-15,y-5,"A")+label(x+s+5,y-5,"B")+
+    label(x+s+5,y+s+15,"C")+label(x-15,y+s+15,"D")+
+    label(170,210,"Të katër këndet = 90°");
+  document.getElementById("sqStatus").textContent=
+    `Brinja = ${s} njësi. Perimetri = ${4*s} njësi.`;
+}
+function updateRect(){
+  const l=+document.getElementById("rectL").value;
+  const w=+document.getElementById("rectW").value;
+  document.getElementById("rectLVal").textContent=l;
+  document.getElementById("rectWVal").textContent=w;
+  const x=(360-l)/2,y=(200-w)/2;
+  document.getElementById("rectSvg").innerHTML=
+    svgShape(`${x},${y} ${x+l},${y} ${x+l},${y+w} ${x},${y+w}`)+
+    label(x-14,y-5,"A")+label(x+l+5,y-5,"B")+
+    label(x+l+5,y+w+15,"C")+label(x-14,y+w+15,"D");
+  document.getElementById("rectStatus").textContent=
+    `Gjatësia = ${l}, gjerësia = ${w}. Perimetri = ${2*(l+w)} njësi.`;
+}
+function updatePara(){
+  const a=+document.getElementById("paraAng").value;
+  const h=+document.getElementById("paraH").value;
+  document.getElementById("paraAngVal").textContent=a;
+  document.getElementById("paraHVal").textContent=h;
+  const rad=a*Math.PI/180, base=150, dx=h/Math.tan(rad);
+  const x=180-base/2,y=170;
+  const pts=`${x},${y} ${x+base},${y} ${x+base+dx},${y-h} ${x+dx},${y-h}`;
+  document.getElementById("paraSvg").innerHTML=
+    svgShape(pts,"#15966b")+
+    label(x-13,y+5,"A")+label(x+base+4,y+5,"B")+
+    label(x+base+dx+4,y-h,"C")+label(x+dx-15,y-h,"D");
+  document.getElementById("paraStatus").textContent=
+    `Këndi i poshtëm majtas = ${a}°. Lartësia = ${h} njësi. Këndet fqinje plotësojnë 180°.`;
+}
+function updateRhombus(){
+  const a=+document.getElementById("rhAng").value;
+  const s=+document.getElementById("rhSide").value;
+  document.getElementById("rhAngVal").textContent=a;
+  document.getElementById("rhSideVal").textContent=s;
+  const rad=a*Math.PI/180;
+  const base=120, dx=s*Math.cos(rad), dy=s*Math.sin(rad);
+  const x=180-base/2,y=175;
+  const pts=`${x},${y} ${x+base},${y} ${x+base+dx},${y-dy} ${x+dx},${y-dy}`;
+  document.getElementById("rhSvg").innerHTML=
+    svgShape(pts,"#8055bd")+
+    label(x-12,y+5,"A")+label(x+base+5,y+5,"B")+
+    label(x+base+dx+4,y-dy,"C")+label(x+dx-15,y-dy,"D");
+  document.getElementById("rhStatus").textContent=
+    `Të katër brinjët janë ${s} njësi. Këndi i brendshëm A = ${a}°.`;
+}
+function updateTrap(){
+  const b=+document.getElementById("trapB").value;
+  const t=+document.getElementById("trapT").value;
+  const h=+document.getElementById("trapH").value;
+  document.getElementById("trapBVal").textContent=b;
+  document.getElementById("trapTVal").textContent=t;
+  document.getElementById("trapHVal").textContent=h;
+  const x=(360-b)/2, topX=(360-t)/2;
+  const y=175, topY=y-h;
+  document.getElementById("trapSvg").innerHTML=
+    svgShape(`${x},${y} ${x+b},${y} ${topX+t},${topY} ${topX},${topY}`,"#d58a19")+
+    label(x-14,y+5,"A")+label(x+b+5,y+5,"B")+
+    label(topX+t+5,topY,"C")+label(topX-14,topY,"D");
+  const area=(b+t)*h/2;
+  document.getElementById("trapStatus").textContent=
+    `Bazat = ${b} dhe ${t} njësi. Lartësia = ${h}. Sipërfaqja = ${area} njësi katrore.`;
+}
+function updatePolygon(){
+  const n=+document.getElementById("polyN").value;
+  const cx=180,cy=115,r=85;
+  const pts=[];
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+2*Math.PI*i/n;
+    pts.push(`${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`);
+  }
+  document.getElementById("polySvg").innerHTML=
+    svgShape(pts.join(" "),"#1677d2")+
+    `<circle cx="${cx}" cy="${cy}" r="3" fill="#d94b4b"/>`;
+  const sum=(n-2)*180;
+  const angle=sum/n;
+  document.getElementById("polyStatus").textContent=
+    `${n} brinjë. Shuma e këndeve të brendshme = ${sum}°. Çdo kënd i brendshëm = ${angle.toFixed(2)}°.`;
+}
+
+/* Lidhja e kontrolleve me simulimet */
+[
+  ["sqSize",updateSquare],
+  ["rectL",updateRect],["rectW",updateRect],
+  ["paraAng",updatePara],["paraH",updatePara],
+  ["rhAng",updateRhombus],["rhSide",updateRhombus],
+  ["trapB",updateTrap],["trapT",updateTrap],["trapH",updateTrap],
+  ["polyN",updatePolygon]
+].forEach(([id,fn])=>{
+  document.getElementById(id).addEventListener("input",fn);
+  document.getElementById(id).addEventListener("change",fn);
+});
+
+/* Testi */
+document.getElementById("checkQuiz").addEventListener("click",()=>{
+  const answers={
+    q1:"b",q2:"c",q3:"b",q4:"c",
+    q5:"a",q6:"b",q7:"b",q8:"b"
+  };
+  let score=0,unanswered=0;
+  for(const [q,correct] of Object.entries(answers)){
+    const selected=document.querySelector(`input[name="${q}"]:checked`);
+    if(!selected) unanswered++;
+    else if(selected.value===correct) score++;
+  }
+  const result=document.getElementById("quizResult");
+  if(unanswered>0){
+    result.style.background="#fff3d9";
+    result.style.color="#94610b";
+    result.textContent=`Ke lënë pa përgjigje ${unanswered} pyetje. Plotëso të gjitha pyetjet dhe kontrollo përsëri.`;
+    return;
+  }
+  result.style.background=score>=6?"#e5f5ec":"#fce8e8";
+  result.style.color=score>=6?"#16764e":"#a52d2d";
+  result.textContent=`Rezultati yt: ${score} nga 8 pikë. `+
+    (score===8?"Shkëlqyeshëm!":score>=6?"Punë e mirë!":"Rishiko mësimin dhe provo përsëri.");
+});
+
+document.getElementById("quizForm").addEventListener("reset",()=>{
+  document.getElementById("quizResult").textContent="";
+});
+
+/* Paraqitja fillestare */
+updateSquare();
+updateRect();
+updatePara();
+updateRhombus();
+updateTrap();
+updatePolygon();
+</script>
+
+</body>
+</html>
