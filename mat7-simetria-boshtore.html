@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Simetria boshtore për Matematikën 7. Shpjegime, shembuj të zgjidhur, simulim interaktiv, ushtrime dhe test.">
+<title>Simetria boshtore | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --white:#fff;
+  --text:#26374b;
+  --muted:#64748b;
+  --green:#15966a;
+  --orange:#f0a43b;
+  --red:#dc5656;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--cyan)}
+header small{
+  display:block;
+  color:#c5d8ec;
+  font-size:11px;
+  letter-spacing:1px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#145da4);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"↔  △  ◇  ╱";
+  position:absolute;
+  right:4%;
+  top:30px;
+  font-size:65px;
+  color:rgba(255,255,255,.12);
+  transform:rotate(-12deg);
+}
+.hero h1{font-size:clamp(28px,5vw,43px);margin:5px 0}
+.hero p{max-width:680px;color:#dcecff}
+.tag{
+  display:inline-block;
+  background:rgba(69,214,197,.18);
+  border:1px solid var(--cyan);
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:12px;
+}
+.container{max-width:1050px;margin:auto;padding:30px 18px}
+.card{
+  background:white;
+  border-radius:15px;
+  padding:25px;
+  margin-bottom:23px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:#155c9e;margin-top:20px}
+p{margin:10px 0}
+.info{
+  background:#eaf4ff;
+  border-left:4px solid var(--blue);
+  padding:15px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.tip{
+  background:#e9f8f3;
+  border-left:4px solid var(--green);
+  padding:14px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.example{
+  background:#f5f8fc;
+  padding:15px;
+  border-radius:10px;
+  margin:13px 0;
+}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.level{
+  border:1px solid #dce7f3;
+  padding:17px;
+  border-radius:11px;
+}
+.level b{color:var(--blue)}
+svg{
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:auto;
+}
+.simulator{
+  background:#f5f9ff;
+  border:1px solid #dce8f5;
+  padding:17px;
+  border-radius:12px;
+}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:15px 0;
+}
+.controls label{font-size:13px;flex:1;min-width:160px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+button{
+  background:var(--blue);
+  color:white;
+  border:none;
+  border-radius:8px;
+  padding:11px 17px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:var(--navy)}
+.answer{
+  background:#f1f6fc;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+details{
+  margin:12px 0;
+  border:1px solid #dce7f3;
+  border-radius:9px;
+  padding:13px;
+  background:#fff;
+}
+summary{cursor:pointer;font-weight:bold;color:#155c9e}
+.question{padding:13px 0;border-bottom:1px solid #e5edf5}
+.question label{display:block;cursor:pointer}
+.result{font-weight:bold;margin-top:15px}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+}
+@media(max-width:600px){
+ header{padding:15px}
+ nav{gap:10px}
+ .hero{padding:38px 20px}
+ .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span>
+  <small>SHKENCA PËRMES DIJES DHE TEKNOLOGJISË</small>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-7.html">Klasa 7</a>
+ </nav>
+</header>
+<section class="hero">
+ <span class="tag">MATEMATIKË • KLASA 7</span>
+ <h1>Simetria boshtore</h1>
+ <p>
+  Zbulo si pasqyrohen figurat gjeometrike ndaj një drejtëze,
+  si përcaktohet figura simetrike dhe ku e hasim simetrinë në jetën e përditshme.
+ </p>
+</section>
+<main class="container">
+<section class="card">
+<h2>1. Situatë problemore</h2>
+<p>
+Arta po vizaton një flutur në fletoren e saj. Ajo vizaton njërin krah
+dhe dëshiron që krahu tjetër të jetë plotësisht i njëjtë, sikur të
+ishte pasqyruar në një pasqyrë.
+</p>
+<p>
+Si mund ta ndërtojë ajo krahun e dytë në mënyrë që të dy krahët
+të jenë simetrikë?
+</p>
+<svg viewBox="0 0 500 210" role="img" aria-label="Flutur me dy krahë simetrikë ndaj boshtit vertikal">
+<line x1="250" y1="15" x2="250" y2="190" stroke="#1677d2" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M250 105 C210 10 80 20 120 95 C145 125 205 125 250 105
+C290 10 420 20 380 95 C355 125 295 125 250 105"
+fill="#45d6c5" stroke="#1677d2" stroke-width="2"/>
+<path d="M250 105 C220 130 180 180 205 190 C230 190 245 155 250 105
+C280 130 320 180 295 190 C270 190 255 155 250 105"
+fill="#9ecbff" stroke="#1677d2" stroke-width="2"/>
+<line x1="250" y1="75" x2="250" y2="145" stroke="#102b50" stroke-width="5" stroke-linecap="round"/>
+<text x="260" y="20" fill="#1677d2" font-size="13">Boshti i simetrisë</text>
+</svg>
+<div class="info">
+<b>Mendo:</b> Çfarë ndodh nëse figura paloset përgjatë vijës
+që kalon në mes të saj? A përputhen të dyja anët?
+</div>
+</section>
+<section class="card">
+<h2>2. Rezultatet e të nxënit</h2>
+<div class="levels">
+ <div class="level">
+  <b>Niveli I – Njohja</b>
+  <p>Përkufizon simetrinë boshtore dhe identifikon boshtin e simetrisë në figura të thjeshta.</p>
+ </div>
+ <div class="level">
+  <b>Niveli II – Zbatimi</b>
+  <p>Ndërton figurën simetrike të një pike ose figure ndaj një boshti të dhënë.</p>
+ </div>
+ <div class="level">
+  <b>Niveli III – Arsyetimi</b>
+  <p>Zgjidh situata problemore duke përdorur vetitë e simetrisë boshtore dhe argumenton zgjidhjen.</p>
+ </div>
+</div>
+</section>
+<section class="card">
+<h2>3. Çfarë është simetria boshtore?</h2>
+<p>
+Simetria boshtore është një transformim gjeometrik në të cilin
+një figurë pasqyrohet ndaj një drejtëze të quajtur
+<b>boshti i simetrisë</b>.
+</p>
+<p>
+Figura e përftuar quhet <b>figura simetrike</b> e figurës fillestare.
+Ajo ka të njëjtën formë dhe madhësi, por ndodhet në anën tjetër të boshtit.
+</p>
+<h3>Elementet kryesore</h3>
+<ul>
+ <li><b>Boshti i simetrisë:</b> drejtëza ndaj së cilës bëhet pasqyrimi.</li>
+ <li><b>Pika fillestare:</b> pika që pasqyrohet.</li>
+ <li><b>Pika simetrike:</b> pika e përftuar pas pasqyrimit.</li>
+ <li><b>Distanca nga boshti:</b> largësia pingule e pikës nga boshti.</li>
+</ul>
+<h3>Vetitë e simetrisë boshtore</h3>
+<ol>
+ <li>Pika dhe pika e saj simetrike ndodhen në anë të kundërta të boshtit.</li>
+ <li>Segmenti që bashkon dy pikat është pingul me boshtin e simetrisë.</li>
+ <li>Boshti i simetrisë e ndan segmentin që bashkon dy pikat në dy pjesë të barabarta.</li>
+ <li>Distancat nga boshti janë të barabarta.</li>
+ <li>Ruhet gjatësia e segmenteve, madhësia e këndeve dhe forma e figurës.</li>
+</ol>
+<div class="tip">
+<b>Kujdes!</b> Pika që ndodhet mbi boshtin e simetrisë nuk ndryshon
+pozicion gjatë pasqyrimit.
+</div>
+</section>
+<section class="card">
+<h2>4. Si ndërtohet pika simetrike?</h2>
+<p>
+Marrim një pikë A dhe një drejtëz d. Për të ndërtuar pikën A',
+simetrike të A-së ndaj drejtëzës d, veprojmë kështu:
+</p>
+<ol>
+ <li>Vizatojmë pingulen nga pika A te drejtëza d.</li>
+ <li>Gjejmë pikën e prerjes H.</li>
+ <li>Matim largësinë AH.</li>
+ <li>Në anën tjetër të drejtëzës shënojmë pikën A', në mënyrë që HA' = AH.</li>
+</ol>
+<svg viewBox="0 0 500 245" role="img" aria-label="Ndërtimi i pikës simetrike A prime ndaj boshtit d">
+<line x1="35" y1="125" x2="465" y2="125" stroke="#1677d2" stroke-width="3"/>
+<text x="445" y="112" fill="#1677d2" font-size="15">d</text>
+<line x1="250" y1="35" x2="250" y2="215" stroke="#102b50" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="250" y1="55" x2="250" y2="195" stroke="#15966a" stroke-width="2"/>
+<circle cx="250" cy="55" r="5" fill="#1677d2"/>
+<circle cx="250" cy="195" r="5" fill="#1677d2"/>
+<circle cx="250" cy="125" r="4" fill="#102b50"/>
+<text x="264" y="53" font-size="15" fill="#102b50">A</text>
+<text x="264" y="205" font-size="15" fill="#102b50">A'</text>
+<text x="263" y="120" font-size="14" fill="#102b50">H</text>
+<text x="265" y="83" font-size="12" fill="#15966a">AH</text>
+<text x="265" y="174" font-size="12" fill="#15966a">HA'</text>
+</svg>
+<div class="info">
+AH = HA' dhe AH është pingul me boshtin d.
+</div>
+<h3>Shembull i zgjidhur 1</h3>
+<div class="example">
+<p>Një pikë A ndodhet 4 cm larg boshtit të simetrisë.</p>
+<p><b>Pyetje:</b> Sa larg boshtit do të jetë pika A'?</p>
+<p><b>Zgjidhje:</b> Në simetrinë boshtore, largësitë e pikës dhe pikës simetrike nga boshti janë të barabarta.</p>
+<p>Pra, HA' = HA = 4 cm.</p>
+<b>Përgjigje: 4 cm.</b>
+</div>
+</section>
+<section class="card">
+<h2>5. Simetria boshtore në sistemin koordinativ</h2>
+<p>
+Në planin koordinativ, pasqyrimi i pikave mund të përcaktohet
+duke përdorur koordinatat.
+</p>
+<table style="width:100%;border-collapse:collapse;text-align:center">
+<tr style="background:#eaf4ff">
+<th style="padding:9px;border:1px solid #d6e3f1">Boshti</th>
+<th style="padding:9px;border:1px solid #d6e3f1">Pika A(x,y)</th>
+<th style="padding:9px;border:1px solid #d6e3f1">Pika A'</th>
+</tr>
+<tr><td style="padding:9px;border:1px solid #d6e3f1">Boshti x</td><td style="border:1px solid #d6e3f1">(x,y)</td><td style="border:1px solid #d6e3f1">(x,-y)</td></tr>
+<tr><td style="padding:9px;border:1px solid #d6e3f1">Boshti y</td><td style="border:1px solid #d6e3f1">(x,y)</td><td style="border:1px solid #d6e3f1">(-x,y)</td></tr>
+</table>
+<h3>Shembull i zgjidhur 2</h3>
+<div class="example">
+<p>Jepet pika A(3,2). Gjej pikën simetrike ndaj boshtit y.</p>
+<p>Ndryshon shenja e koordinatës x, ndërsa koordinata y mbetet e njëjtë.</p>
+<p>A(3,2) → A'(-3,2)</p>
+<b>Përgjigje: A'(-3,2).</b>
+</div>
+<h3>Shembull i zgjidhur 3</h3>
+<div class="example">
+<p>Jepet pika B(-4,3). Gjej pikën simetrike ndaj boshtit x.</p>
+<p>Ndryshon shenja e koordinatës y.</p>
+<p>B(-4,3) → B'(-4,-3)</p>
+<b>Përgjigje: B'(-4,-3).</b>
+</div>
+</section>
+<section class="card">
+<h2>6. Simulator interaktiv – Pasqyrimi i pikës</h2>
+<p>
+Ndrysho pozicionin e pikës A dhe largësinë e saj nga boshti.
+Vëzhgo se si ndryshon pozicioni i pikës simetrike A'.
+</p>
+<div class="simulator">
+ <div class="controls">
+  <label>Koordinata x:
+   <input type="range" id="sx" min="-5" max="5" value="2" step="1">
+   <b id="xval">2</b>
+  </label>
+  <label>Koordinata y:
+   <input type="range" id="sy" min="1" max="5" value="3" step="1">
+   <b id="yval">3</b>
+  </label>
+  <label>Boshti i pasqyrimit:
+   <select id="axis" style="width:100%;padding:9px;border:1px solid #ccd8e6;border-radius:7px">
+    <option value="x">Boshti x</option>
+    <option value="y">Boshti y</option>
+   </select>
+  </label>
+ </div>
+ <svg id="coordinateSvg" viewBox="0 0 440 350" role="img" aria-label="Plan koordinativ me pikën A dhe pikën e pasqyruar A prime">
+  <defs>
+   <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+    <path d="M25 0H0V25" fill="none" stroke="#dce6f1" stroke-width="1"/>
+   </pattern>
+  </defs>
+  <rect x="20" y="10" width="400" height="325" fill="url(#grid)"/>
+  <line x1="20" y1="172" x2="420" y2="172" stroke="#102b50" stroke-width="2"/>
+  <line x1="220" y1="10" x2="220" y2="335" stroke="#102b50" stroke-width="2"/>
+  <g id="points"></g>
+ </svg>
+ <div class="answer" id="simResult" aria-live="polite"></div>
+</div>
+</section>
+<section class="card">
+<h2>7. Ushtrime të zgjidhura</h2>
+<div class="example">
+<b>Ushtrimi 1.</b>
+<p>Një pikë ndodhet 7 cm larg boshtit. Sa është largësia e pikës simetrike nga boshti?</p>
+<p><b>Zgjidhje:</b> Largësitë janë të barabarta.</p>
+<p><b>Përgjigje: 7 cm.</b></p>
+</div>
+<div class="example">
+<b>Ushtrimi 2.</b>
+<p>Një segment ka gjatësi 8 cm. Sa është gjatësia e segmentit simetrik?</p>
+<p><b>Zgjidhje:</b> Simetria boshtore ruan gjatësinë e segmenteve.</p>
+<p><b>Përgjigje: 8 cm.</b></p>
+</div>
+<div class="example">
+<b>Ushtrimi 3.</b>
+<p>Gjej pasqyrimin e pikës C(5,-2) ndaj boshtit y.</p>
+<p><b>Zgjidhje:</b> Ndryshon shenja e koordinatës x.</p>
+<p>C(5,-2) → C'(-5,-2).</p>
+<b>Përgjigje: C'(-5,-2).</b>
+</div>
+</section>
+<section class="card">
+<h2>8. Ushtrime për nxënësit</h2>
+<h3>Niveli I – Njohja</h3>
+<details>
+<summary>Ushtrimi 1</summary>
+<p>Plotëso fjalinë: Drejtëza ndaj së cilës pasqyrohet figura quhet __________.</p>
+<p><b>Përgjigje:</b> Boshti i simetrisë.</p>
+</details>
+<details>
+<summary>Ushtrimi 2</summary>
+<p>Një pikë është 6 cm larg boshtit. Sa larg është pika simetrike?</p>
+<p><b>Përgjigje:</b> 6 cm.</p>
+</details>
+<details>
+<summary>Ushtrimi 3</summary>
+<p>A ndryshon madhësia e figurës gjatë pasqyrimit?</p>
+<p><b>Përgjigje:</b> Jo, figura ruan formën dhe madhësinë.</p>
+</details>
+<h3>Niveli II – Zbatimi</h3>
+<details>
+<summary>Ushtrimi 4</summary>
+<p>Gjej pikën simetrike të A(4,3) ndaj boshtit x.</p>
+<p><b>Përgjigje:</b> A'(4,-3).</p>
+</details>
+<details>
+<summary>Ushtrimi 5</summary>
+<p>Gjej pikën simetrike të B(-2,5) ndaj boshtit y.</p>
+<p><b>Përgjigje:</b> B'(2,5).</p>
+</details>
+<details>
+<summary>Ushtrimi 6</summary>
+<p>Një pikë dhe pasqyrimi i saj janë 12 cm larg njëra-tjetrës. Sa larg boshtit ndodhet secila pikë?</p>
+<p><b>Zgjidhje:</b> Boshti kalon në mes të segmentit. 12 : 2 = 6 cm.</p>
+<p><b>Përgjigje:</b> 6 cm.</p>
+</details>
+<h3>Niveli III – Arsyetimi</h3>
+<details>
+<summary>Ushtrimi 7</summary>
+<p>Një trekëndësh ka kulmet A(1,1), B(4,1), C(2,3). Gjej kulmet e trekëndëshit simetrik ndaj boshtit y.</p>
+<p><b>Zgjidhje:</b> Ndryshojmë shenjën e koordinatës x.</p>
+<p>A'(-1,1), B'(-4,1), C'(-2,3).</p>
+</details>
+<details>
+<summary>Ushtrimi 8</summary>
+<p>Dy pika simetrike janë 18 cm larg njëra-tjetrës. Sa është largësia e secilës nga boshti? Shpjego pse.</p>
+<p><b>Përgjigje:</b> 9 cm, sepse boshti e ndan segmentin në dy pjesë të barabarta.</p>
+</details>
+<details>
+<summary>Ushtrimi 9 – Nga jeta reale</summary>
+<p>Një dizajner krijon një logo me dy pjesë simetrike. Pjesa e majtë është 5 cm larg vijës qendrore. Ku duhet vendosur pjesa përkatëse në të djathtë?</p>
+<p><b>Përgjigje:</b> 5 cm në anën e djathtë të vijës qendrore, në të njëjtën largësi pingule.</p>
+</details>
+</section>
+<section class="card">
+<h2>9. Test përmbledhës</h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+<form id="quiz">
+<div class="question">
+<b>1. Çfarë është boshti i simetrisë?</b>
+<label><input type="radio" name="q1" value="a"> Një segment i figurës</label>
+<label><input type="radio" name="q1" value="b"> Drejtëza ndaj së cilës bëhet pasqyrimi</label>
+<label><input type="radio" name="q1" value="c"> Një pikë e figurës</label>
+</div>
+<div class="question">
+<b>2. Një pikë është 3 cm larg boshtit. Sa larg është pika simetrike?</b>
+<label><input type="radio" name="q2" value="a"> 6 cm</label>
+<label><input type="radio" name="q2" value="b"> 1 cm</label>
+<label><input type="radio" name="q2" value="c"> 3 cm</label>
+</div>
+<div class="question">
+<b>3. Pasqyrimi ndaj boshtit x i pikës A(2,4) është:</b>
+<label><input type="radio" name="q3" value="a"> (2,-4)</label>
+<label><input type="radio" name="q3" value="b"> (-2,4)</label>
+<label><input type="radio" name="q3" value="c"> (-2,-4)</label>
+</div>
+<div class="question">
+<b>4. Pasqyrimi ndaj boshtit y i pikës B(-3,2) është:</b>
+<label><input type="radio" name="q4" value="a"> (-3,-2)</label>
+<label><input type="radio" name="q4" value="b"> (3,2)</label>
+<label><input type="radio" name="q4" value="c"> (3,-2)</label>
+</div>
+<div class="question">
+<b>5. Cila veti është e saktë?</b>
+<label><input type="radio" name="q5" value="a"> Figura simetrike është gjithmonë më e madhe</label>
+<label><input type="radio" name="q5" value="b"> Gjatësitë e segmenteve nuk ruhen</label>
+<label><input type="radio" name="q5" value="c"> Figura ruan formën dhe madhësinë</label>
+</div>
+<div class="question">
+<b>6. Pika ndodhet mbi boshtin e simetrisë. Çfarë ndodh me të?</b>
+<label><input type="radio" name="q6" value="a"> Nuk ndryshon pozicion</label>
+<label><input type="radio" name="q6" value="b"> Zhvendoset 2 cm</label>
+<label><input type="radio" name="q6" value="c"> Zhduket</label>
+</div>
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo testin</button>
+<div class="result" id="quizResult" aria-live="polite"></div>
+</form>
+</section>
+<section class="card">
+<h2>10. Përmbledhje</h2>
+<ul>
+<li>Simetria boshtore është një pasqyrim ndaj një drejtëze.</li>
+<li>Boshti i simetrisë është pingul përgjysmor i segmentit që bashkon një pikë me pikën e saj simetrike.</li>
+<li>Pikat simetrike kanë largësi të barabarta nga boshti.</li>
+<li>Simetria ruan gjatësitë, këndet, formën dhe madhësinë.</li>
+<li>Pikat mbi boshtin e simetrisë mbeten të pandryshuara.</li>
+</ul>
+<div class="tip">
+<b>Detyrë praktike:</b> Vizato një flutur, një gjethe ose një figurë tjetër
+simetrike. Shëno boshtin e simetrisë dhe kontrollo nëse të dyja anët
+përputhen kur e palos fletën.
+</div>
+</section>
+</main>
+<footer>
+<b>EDU SCIENCE</b><br>
+Shkenca përmes dijes dhe teknologjisë.<br>
+Matematikë 7 • Simetria boshtore
+</footer>
+<script>
+const sx=document.getElementById("sx");
+const sy=document.getElementById("sy");
+const axis=document.getElementById("axis");
+function updateSimulator(){
+ const x=Number(sx.value);
+ const y=Number(sy.value);
+ const a=axis.value;
+ document.getElementById("xval").textContent=x;
+ document.getElementById("yval").textContent=y;
+ // Shkalla: 25 px për njësi.
+ const originX=220;
+ const originY=172;
+ const scale=25;
+ const px=originX+x*scale;
+ const py=originY-y*scale;
+ let qx=px,qy=py;
+ if(a==="x") qy=originY+y*scale;
+ else qx=originX-x*scale;
+ const points=document.getElementById("points");
+ points.innerHTML=`
+ <line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}"
+ stroke="#15966a" stroke-width="2" stroke-dasharray="5 4"/>
+ <circle cx="${px}" cy="${py}" r="6" fill="#1677d2"/>
+ <circle cx="${qx}" cy="${qy}" r="6" fill="#dc5656"/>
+ <text x="${px+9}" y="${py-9}" fill="#1677d2" font-size="14">A</text>
+ <text x="${qx+9}" y="${qy-9}" fill="#dc5656" font-size="14">A'</text>
+ <text x="230" y="190" fill="#102b50" font-size="11">0</text>
+ <text x="405" y="165" fill="#102b50" font-size="11">x</text>
+ <text x="230" y="20" fill="#102b50" font-size="11">y</text>
+ `;
+ const original=`A(${x},${y})`;
+ const reflected=a==="x"?`A'(${x},${-y})`:`A'(${-x},${y})`;
+ document.getElementById("simResult").innerHTML=
+ `<b>Rezultati i pasqyrimit:</b><br>
+ ${original} → ${reflected}<br>
+ <small>Distanca e dy pikave nga boshti është e barabartë.</small>`;
+}
+sx.addEventListener("input",updateSimulator);
+sy.addEventListener("input",updateSimulator);
+axis.addEventListener("change",updateSimulator);
+updateSimulator();
+function checkQuiz(){
+ const answers={q1:"b",q2:"c",q3:"a",q4:"b",q5:"c",q6:"a"};
+ let score=0;
+ let unanswered=0;
+ for(let i=1;i<=6;i++){
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!selected) unanswered++;
+  else if(selected.value===answers["q"+i]) score++;
+ }
+ const percent=Math.round(score/6*100);
+ let message="";
+ if(score===6) message="Shkëlqyeshëm! I ke kuptuar të gjitha konceptet.";
+ else if(score>=4) message="Punë e mirë! Përsërit pyetjet ku ke gabuar.";
+ else message="Duhet të përsërisësh shpjegimin dhe shembujt.";
+ document.getElementById("quizResult").innerHTML=
+ `Rezultati: ${score}/6 (${percent}%).<br>${message}`+
+ (unanswered?`<br>Pyetje pa përgjigje: ${unanswered}.`:"");
+}
+</script>
+</body>
+</html>
