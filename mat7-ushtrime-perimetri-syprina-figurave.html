@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime të zgjidhura dhe interaktive mbi perimetrin dhe syprinën e katrorit, drejtkëndëshit, trekëndëshit dhe figurave të përbëra. Matematikë 7.">
+<title>Ushtrime mbi perimetrin dhe syprinën | Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f7fc;
+  --text:#26384d;
+  --border:#dce7f1;
+  --green:#15966b;
+  --orange:#f0a33a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f5f8fc;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c6d8ed;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav{
+  background:#173c68;
+  padding:11px 5%;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1265ad);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border:2px solid rgba(69,214,197,.25);
+  border-radius:50%;
+  right:7%;top:-65px;
+  box-shadow:0 0 0 30px rgba(69,214,197,.05),
+             0 0 0 65px rgba(69,214,197,.04);
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 12px}
+.hero p{max-width:720px;color:#dceeff;font-size:17px}
+.hero-symbols{color:var(--cyan);font-size:28px;font-weight:bold;margin-top:18px;letter-spacing:14px}
+.container{width:min(1100px,92%);margin:25px auto 60px}
+.back{
+  display:inline-block;background:white;color:var(--blue);
+  text-decoration:none;padding:11px 17px;border-radius:10px;
+  border:1px solid var(--border);font-weight:bold;margin-bottom:22px;
+}
+section{
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:25px;margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:9px 0}
+.formula{
+  background:#eaf5ff;border-left:5px solid var(--blue);
+  padding:15px 18px;border-radius:9px;margin:13px 0;font-size:17px;
+}
+.note{
+  background:#eafaf6;border-left:5px solid var(--cyan);
+  padding:13px 16px;border-radius:9px;margin:14px 0;
+}
+.warning{
+  background:#fff6e8;border-left:5px solid var(--orange);
+  padding:13px 16px;border-radius:9px;margin:14px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:var(--light);border:1px solid var(--border);border-radius:12px;padding:17px}
+.card h3{margin-top:0}
+.level{
+  display:inline-block;background:#dceeff;color:#145a9d;
+  padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px;
+}
+.example{border:1px solid var(--border);border-radius:11px;padding:16px;margin:13px 0;background:#fcfdff}
+.step{margin:7px 0;padding-left:12px;border-left:3px solid var(--cyan)}
+.simulator{background:#f2f8fd;border:1px solid #d7e6f4;border-radius:13px;padding:18px;margin-top:15px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+label{font-weight:bold;font-size:14px}
+input,select{
+  width:100%;padding:10px;margin-top:5px;
+  border:1px solid #b9cddd;border-radius:8px;font-size:16px;background:white;
+}
+button{
+  border:0;background:var(--blue);color:white;padding:11px 17px;
+  border-radius:8px;cursor:pointer;font-weight:bold;font-size:14px;margin:5px 4px 5px 0;
+}
+button:hover{background:var(--navy)}
+.result{background:#e4f8f2;color:#075e43;border-radius:9px;padding:13px;font-weight:bold;margin-top:12px}
+svg{display:block;max-width:100%;margin:12px auto}
+.question{border-bottom:1px solid var(--border);padding:13px 0}
+.question label{display:block;font-weight:normal;margin:6px 0;cursor:pointer}
+.question input{width:auto;margin-right:7px}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:#c0392b;font-weight:bold}
+footer{text-align:center;padding:25px;background:var(--navy);color:#d7e5f5;font-size:13px}
+@media(max-width:600px){
+  section{padding:18px}
+  .hero{padding:35px 6%}
+  nav{gap:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div>📐 Matematikë 7</div>
+</header>
+<nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">⚛ Fizikë</a>
+  <a href="matematike.html">▦ Matematikë</a>
+  <a href="matematike-klasa-7.html">Klasa 7</a>
+</nav>
+<div class="hero">
+  <div class="hero-content">
+    <h1>Ushtrime mbi perimetrin dhe syprinën e figurave</h1>
+    <p>
+      Përforco njohuritë duke zgjidhur problema me katrorë,
+      drejtkëndësha, trekëndësha dhe figura të përbëra.
+      Arsyeto, llogarit dhe zbato matematikën në situata reale.
+    </p>
+    <div class="hero-symbols">□ ▱ △ ◇</div>
+  </div>
+</div>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section>
+  <h2>🎯 Situata problemore</h2>
+  <p>
+    Një familje dëshiron të rregullojë oborrin e shtëpisë.
+    Oborri ka formën e një drejtkëndëshi me gjatësi 12 m
+    dhe gjerësi 8 m. Përreth do të vendoset gardh, ndërsa
+    brenda do të shtrohet me pllaka.
+  </p>
+  <p>
+    Në një cep të oborrit ndodhet një lulishte drejtkëndore
+    me përmasa 3 m × 2 m, e cila nuk do të shtrohet.
+  </p>
+  <div class="grid">
+    <div class="card">
+      <h3>Pyetja 1</h3>
+      Sa metra gardh duhen për të rrethuar oborrin?
+    </div>
+    <div class="card">
+      <h3>Pyetja 2</h3>
+      Sa metra katrorë pllaka nevojiten për pjesën që do të shtrohet?
+    </div>
+  </div>
+</section>
+<section>
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="level">Niveli bazë</span>
+      <p>Të përdorë formulat për gjetjen e perimetrit dhe syprinës së figurave të thjeshta.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli mesatar</span>
+      <p>Të zgjidhë ushtrime me përmasa të panjohura dhe figura të përbëra.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli i avancuar</span>
+      <p>Të analizojë problema praktike dhe të zgjedhë mënyrën e përshtatshme të zgjidhjes.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>1. Rikujto formulat kryesore</h2>
+  <table>
+    <tr>
+      <th>Figura</th>
+      <th>Perimetri</th>
+      <th>Syprina</th>
+    </tr>
+    <tr>
+      <td>Katrori</td>
+      <td>P = 4 · a</td>
+      <td>S = a · a</td>
+    </tr>
+    <tr>
+      <td>Drejtkëndëshi</td>
+      <td>P = 2 · (a + b)</td>
+      <td>S = a · b</td>
+    </tr>
+    <tr>
+      <td>Trekëndëshi</td>
+      <td>P = a + b + c</td>
+      <td>S = (b · h) : 2</td>
+    </tr>
+  </table>
+  <div class="note">
+    Perimetri shprehet me njësi gjatësie, ndërsa syprina
+    me njësi katrore. Mos i ngatërro cm me cm² ose m me m².
+  </div>
+</section>
+<section>
+  <h2>2. Ushtrime të zgjidhura hap pas hapi</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Gjej perimetrin dhe syprinën e katrorit</h3>
+    <p>Një katror ka brinjën 9 cm.</p>
+    <div class="step">P = 4 · 9 = 36 cm</div>
+    <div class="step">S = 9 · 9 = 81 cm²</div>
+    <div class="step"><b>Përgjigje:</b> P = 36 cm dhe S = 81 cm².</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Gjej përmasat e drejtkëndëshit</h3>
+    <p>
+      Një drejtkëndësh ka perimetrin 34 cm dhe gjatësinë 10 cm.
+      Gjej gjerësinë.
+    </p>
+    <div class="step">P = 2 · (a + b)</div>
+    <div class="step">34 = 2 · (10 + b)</div>
+    <div class="step">34 : 2 = 10 + b</div>
+    <div class="step">17 = 10 + b</div>
+    <div class="step"><b>b = 7 cm</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Gjej syprinën e trekëndëshit</h3>
+    <p>
+      Një trekëndësh ka bazën 14 cm dhe lartësinë përkatëse 8 cm.
+    </p>
+    <div class="step">S = (b · h) : 2</div>
+    <div class="step">S = (14 · 8) : 2</div>
+    <div class="step">S = 112 : 2</div>
+    <div class="step"><b>S = 56 cm²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Figura e përbërë</h3>
+    <p>
+      Një figurë përbëhet nga dy drejtkëndësha që nuk mbivendosen.
+      I pari ka përmasa 8 cm × 5 cm dhe i dyti 4 cm × 3 cm.
+    </p>
+    <div class="step">S₁ = 8 · 5 = 40 cm²</div>
+    <div class="step">S₂ = 4 · 3 = 12 cm²</div>
+    <div class="step">S = 40 + 12</div>
+    <div class="step"><b>S = 52 cm²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 5 – Pjesa që mbetet</h3>
+    <p>
+      Një dhomë ka syprinën 48 m². Një hapësirë 6 m²
+      përdoret për një dollap të ndërtuar brenda saj.
+      Sa është syprina e mbetur?
+    </p>
+    <div class="step">S = 48 − 6</div>
+    <div class="step"><b>S = 42 m²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 6 – Krahasimi i dy figurave</h3>
+    <p>
+      Një katror ka brinjën 6 cm. Një drejtkëndësh ka
+      përmasa 8 cm × 4 cm. Krahaso syprinat dhe perimetrat.
+    </p>
+    <div class="step">Katrori: P = 4 · 6 = 24 cm</div>
+    <div class="step">Katrori: S = 6 · 6 = 36 cm²</div>
+    <div class="step">Drejtkëndëshi: P = 2 · (8 + 4) = 24 cm</div>
+    <div class="step">Drejtkëndëshi: S = 8 · 4 = 32 cm²</div>
+    <div class="step">
+      <b>Përfundim:</b> Të dyja figurat kanë perimetër të
+      njëjtë, por katrori ka syprinë 4 cm² më të madhe.
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 7 – Problem me gardhin</h3>
+    <p>
+      Një kopsht drejtkëndor ka gjatësi 15 m dhe gjerësi 7 m.
+      Sa metra gardh nevojiten?
+    </p>
+    <div class="step">P = 2 · (15 + 7)</div>
+    <div class="step">P = 2 · 22</div>
+    <div class="step"><b>P = 44 m</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 8 – Problem me pllakat</h3>
+    <p>
+      Një dysheme ka gjatësi 8 m dhe gjerësi 5 m.
+      Çdo paketë mbulon 2 m². Sa paketa duhen,
+      nëse nuk llogarisim humbje?
+    </p>
+    <div class="step">S = 8 · 5 = 40 m²</div>
+    <div class="step">Numri i paketave = 40 : 2</div>
+    <div class="step"><b>20 paketa</b></div>
+  </div>
+</section>
+<section>
+  <h2>3. Simulimi 1 – Perimetri dhe syprina e drejtkëndëshit</h2>
+  <p>
+    Ndrysho përmasat dhe vëzhgo se si ndryshojnë rezultatet.
+  </p>
+  <div class="simulator">
+    <div class="controls">
+      <div>
+        <label for="gjatesia">Gjatësia (cm)</label>
+        <input type="range" id="gjatesia" min="1" max="15" value="8">
+        <b id="vleraG">8 cm</b>
+      </div>
+      <div>
+        <label for="gjeresia">Gjerësia (cm)</label>
+        <input type="range" id="gjeresia" min="1" max="12" value="4">
+        <b id="vleraB">4 cm</b>
+      </div>
+    </div>
+    <svg viewBox="0 0 330 210">
+      <rect id="drejtkendesh" x="35" y="30" width="240" height="120"
+      fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+      <text id="etiketaG" x="155" y="20" text-anchor="middle"
+      fill="#102b50" font-size="14">8 cm</text>
+      <text id="etiketaB" x="290" y="95" text-anchor="middle"
+      fill="#102b50" font-size="14">4 cm</text>
+    </svg>
+    <div class="result" id="rezDrejtkendesh"></div>
+  </div>
+</section>
+<section>
+  <h2>4. Simulimi 2 – Figura e përbërë</h2>
+  <p>
+    Llogarit syprinën e një drejtkëndëshi të madh duke hequr
+    një drejtkëndësh të vogël nga cepi i tij.
+  </p>
+  <div class="simulator">
+    <div class="controls">
+      <div>
+        <label for="A">Gjatësia e jashtme (cm)</label>
+        <input type="number" id="A" min="4" max="20" value="12">
+      </div>
+      <div>
+        <label for="B">Gjerësia e jashtme (cm)</label>
+        <input type="number" id="B" min="4" max="15" value="8">
+      </div>
+      <div>
+        <label for="C">Gjatësia e pjesës së hequr (cm)</label>
+        <input type="number" id="C" min="1" max="10" value="4">
+      </div>
+      <div>
+        <label for="D">Gjerësia e pjesës së hequr (cm)</label>
+        <input type="number" id="D" min="1" max="10" value="3">
+      </div>
+    </div>
+    <svg viewBox="0 0 330 220">
+      <path id="figuraPerbere" d="M35 25 H275 V185 H35 Z"
+      fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+      <rect id="pjesaZbritur" x="195" y="25" width="80" height="60"
+      fill="white" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+    </svg>
+    <div class="result" id="rezPerbere"></div>
+  </div>
+</section>
+<section>
+  <h2>5. Probleme nga jeta e përditshme</h2>
+  <div class="example">
+    <h3>Problemi 1 – Oborri i shkollës</h3>
+    <p>
+      Oborri është drejtkëndor, me gjatësi 20 m dhe gjerësi 12 m.
+      Në të ndodhet një lulishte 5 m × 4 m.
+      Gjej syprinën që mbetet për aktivitete.
+    </p>
+    <div class="step">S oborrit = 20 · 12 = 240 m²</div>
+    <div class="step">S lulishtes = 5 · 4 = 20 m²</div>
+    <div class="step"><b>S e mbetur = 240 − 20 = 220 m²</b></div>
+  </div>
+  <div class="example">
+    <h3>Problemi 2 – Korniza e fotografisë</h3>
+    <p>
+      Një kornizë ka përmasa të jashtme 30 cm × 20 cm.
+      Hapësira e fotografisë ka përmasa 24 cm × 14 cm.
+      Gjej syprinën e pjesës së kornizës.
+    </p>
+    <div class="step">S jashtme = 30 · 20 = 600 cm²</div>
+    <div class="step">S fotografisë = 24 · 14 = 336 cm²</div>
+    <div class="step"><b>S kornizës = 600 − 336 = 264 cm²</b></div>
+  </div>
+  <div class="example">
+    <h3>Problemi 3 – Pista e ecjes</h3>
+    <p>
+      Një hapësirë drejtkëndore ka përmasa 18 m × 10 m.
+      Përreth saj vendoset një vijë kufizuese.
+      Sa metra vijë nevojiten?
+    </p>
+    <div class="step">P = 2 · (18 + 10)</div>
+    <div class="step"><b>P = 56 m</b></div>
+  </div>
+</section>
+<section>
+  <h2>6. Ushtrime për punë të pavarur</h2>
+  <h3><span class="level">Niveli bazë</span></h3>
+  <ol>
+    <li>Gjej perimetrin e katrorit me brinjë 8 cm.</li>
+    <li>Gjej syprinën e katrorit me brinjë 9 cm.</li>
+    <li>Gjej perimetrin e drejtkëndëshit me gjatësi 10 cm dhe gjerësi 4 cm.</li>
+    <li>Gjej syprinën e drejtkëndëshit me gjatësi 12 cm dhe gjerësi 5 cm.</li>
+    <li>Një trekëndësh ka brinjët 6 cm, 7 cm dhe 8 cm. Gjej perimetrin.</li>
+  </ol>
+  <h3><span class="level">Niveli mesatar</span></h3>
+  <ol start="6">
+    <li>Një katror ka perimetrin 52 cm. Gjej brinjën dhe syprinën.</li>
+    <li>Një drejtkëndësh ka syprinën 72 cm² dhe gjerësinë 8 cm. Gjej gjatësinë.</li>
+    <li>Një trekëndësh ka bazën 15 cm dhe lartësinë 6 cm. Gjej syprinën.</li>
+    <li>Një figurë përbëhet nga dy drejtkëndësha me syprina 35 cm² dhe 24 cm². Gjej syprinën e përgjithshme.</li>
+    <li>Një drejtkëndësh me syprinë 90 cm² ka një pjesë të hequr me syprinë 18 cm². Sa mbetet?</li>
+  </ol>
+  <h3><span class="level">Niveli i avancuar</span></h3>
+  <ol start="11">
+    <li>
+      Një oborr ka përmasa 18 m × 12 m. Përreth tij vendoset gardh,
+      por lihet një hyrje 2 m e gjerë. Sa metra gardh nevojiten?
+    </li>
+    <li>
+      Një dysheme ka përmasa 9 m × 6 m. Në të ka një hapësirë
+      drejtkëndore 2 m × 1,5 m që nuk shtrohet. Gjej syprinën
+      që do të shtrohet.
+    </li>
+    <li>
+      Një figurë përbëhet nga një drejtkëndësh me syprinë 48 cm²
+      dhe një trekëndësh me bazë 8 cm e lartësi 5 cm.
+      Gjej syprinën e përgjithshme.
+    </li>
+    <li>
+      Një katror dhe një drejtkëndësh kanë të njëjtin perimetër
+      prej 40 cm. Drejtkëndëshi ka gjatësi 12 cm.
+      Gjej syprinën e të dy figurave dhe krahasoji.
+    </li>
+    <li>
+      Një kopsht ka syprinë 120 m². Gjatësia është 15 m.
+      Gjej gjerësinë dhe perimetrin e tij.
+    </li>
+  </ol>
+</section>
+<section>
+  <h2>7. Test për përforcimin e njohurive</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <form id="testi">
+    <div class="question">
+      <b>1. Një katror ka brinjën 7 cm. Sa është perimetri?</b>
+      <label><input type="radio" name="q1" value="a"> 14 cm</label>
+      <label><input type="radio" name="q1" value="b"> 28 cm</label>
+      <label><input type="radio" name="q1" value="c"> 49 cm</label>
+    </div>
+    <div class="question">
+      <b>2. Një drejtkëndësh ka përmasa 9 cm dhe 5 cm. Sa është syprina?</b>
+      <label><input type="radio" name="q2" value="a"> 28 cm²</label>
+      <label><input type="radio" name="q2" value="b"> 45 cm²</label>
+      <label><input type="radio" name="q2" value="c"> 14 cm²</label>
+    </div>
+    <div class="question">
+      <b>3. Një trekëndësh ka bazën 10 cm dhe lartësinë 6 cm. Sa është syprina?</b>
+      <label><input type="radio" name="q3" value="a"> 60 cm²</label>
+      <label><input type="radio" name="q3" value="b"> 16 cm²</label>
+      <label><input type="radio" name="q3" value="c"> 30 cm²</label>
+    </div>
+    <div class="question">
+      <b>4. Një figurë përbëhet nga dy pjesë me syprina 20 cm² dhe 15 cm². Sa është syprina e përgjithshme?</b>
+      <label><input type="radio" name="q4" value="a"> 35 cm²</label>
+      <label><input type="radio" name="q4" value="b"> 5 cm²</label>
+      <label><input type="radio" name="q4" value="c"> 300 cm²</label>
+    </div>
+    <div class="question">
+      <b>5. Një figurë ka syprinën 80 cm². Hiqet një pjesë 18 cm². Sa mbetet?</b>
+      <label><input type="radio" name="q5" value="a"> 98 cm²</label>
+      <label><input type="radio" name="q5" value="b"> 62 cm²</label>
+      <label><input type="radio" name="q5" value="c"> 72 cm²</label>
+    </div>
+    <div class="question">
+      <b>6. Një drejtkëndësh ka perimetrin 30 cm dhe gjatësinë 9 cm. Sa është gjerësia?</b>
+      <label><input type="radio" name="q6" value="a"> 6 cm</label>
+      <label><input type="radio" name="q6" value="b"> 12 cm</label>
+      <label><input type="radio" name="q6" value="c"> 21 cm</label>
+    </div>
+    <div class="question">
+      <b>7. Cila njësi përdoret për matjen e syprinës?</b>
+      <label><input type="radio" name="q7" value="a"> m</label>
+      <label><input type="radio" name="q7" value="b"> m²</label>
+      <label><input type="radio" name="q7" value="c"> cm</label>
+    </div>
+    <div class="question">
+      <b>8. Një kopsht ka gjatësi 12 m dhe gjerësi 8 m. Sa metra gardh duhen për ta rrethuar plotësisht?</b>
+      <label><input type="radio" name="q8" value="a"> 20 m</label>
+      <label><input type="radio" name="q8" value="b"> 40 m</label>
+      <label><input type="radio" name="q8" value="c"> 96 m</label>
+    </div>
+    <button type="button" onclick="kontrolloTestin()">Përfundo testin</button>
+    <button type="reset" onclick="document.getElementById('rezultatiTestit').innerHTML=''">Rifillo</button>
+  </form>
+  <div id="rezultatiTestit" class="result" aria-live="polite"></div>
+</section>
+<section>
+  <h2>8. Përmbledhje</h2>
+  <ul>
+    <li>Perimetri është gjatësia e kufirit të figurës.</li>
+    <li>Syprina tregon madhësinë e sipërfaqes së figurës.</li>
+    <li>Për figurat e përbëra, i ndajmë ato në figura më të thjeshta.</li>
+    <li>Kur bashkojmë pjesë pa mbivendosje, mbledhim syprinat.</li>
+    <li>Kur heqim një pjesë, zbresim syprinën e saj nga syprina e përgjithshme.</li>
+    <li>Gjithmonë kontrollojmë njësitë e matjes.</li>
+  </ul>
+  <div class="note">
+    <b>Këshillë:</b> Mos u nxito të zgjedhësh formulën.
+    Së pari kupto çfarë kërkon problemi, pastaj përcakto
+    të dhënat dhe veprimin që duhet të kryesh.
+  </div>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+  <br>Matematikë 7
+</footer>
+<script>
+function vlera(id,min,max){
+  const n=Number(document.getElementById(id).value);
+  return Number.isFinite(n) && n>=min && n<=max ? n : null;
+}
+function perditesoDrejtkendesh(){
+  const a=Number(document.getElementById("gjatesia").value);
+  const b=Number(document.getElementById("gjeresia").value);
+  document.getElementById("vleraG").textContent=a+" cm";
+  document.getElementById("vleraB").textContent=b+" cm";
+  const scale=Math.min(240/a,120/b);
+  const w=a*scale;
+  const h=b*scale;
+  const x=(330-w)/2;
+  const y=(180-h)/2;
+  const figura=document.getElementById("drejtkendesh");
+  figura.setAttribute("x",x);
+  figura.setAttribute("y",y);
+  figura.setAttribute("width",w);
+  figura.setAttribute("height",h);
+  document.getElementById("etiketaG").setAttribute("x",165);
+  document.getElementById("etiketaG").setAttribute("y",Math.max(15,y-8));
+  document.getElementById("etiketaG").textContent=a+" cm";
+  document.getElementById("etiketaB").setAttribute("x",Math.min(315,x+w+15));
+  document.getElementById("etiketaB").setAttribute("y",y+h/2);
+  document.getElementById("etiketaB").textContent=b+" cm";
+  document.getElementById("rezDrejtkendesh").textContent=
+    "Perimetri: "+(2*(a+b))+" cm | Syprina: "+(a*b)+" cm²";
+}
+["gjatesia","gjeresia"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",perditesoDrejtkendesh);
+});
+function perditesoPerbere(){
+  const a=vlera("A",4,20);
+  const b=vlera("B",4,15);
+  const c=vlera("C",1,10);
+  const d=vlera("D",1,10);
+  const rez=document.getElementById("rezPerbere");
+  if(a===null || b===null || c===null || d===null || c>=a || d>=b){
+    rez.textContent="Përmasat e pjesës së hequr duhet të jenë më të vogla se përmasat e figurës së jashtme.";
+    return;
+  }
+  const Sjashtme=a*b;
+  const Shequr=c*d;
+  const S=Sjashtme-Shequr;
+  const scale=Math.min(220/a,150/b);
+  const w=a*scale;
+  const h=b*scale;
+  const x=(330-w)/2;
+  const y=(200-h)/2;
+  const cw=c*scale;
+  const ch=d*scale;
+  document.getElementById("figuraPerbere").setAttribute(
+    "d",`M${x} ${y} H${x+w} V${y+h} H${x} Z`
+  );
+  const pj=document.getElementById("pjesaZbritur");
+  pj.setAttribute("x",x+w-cw);
+  pj.setAttribute("y",y);
+  pj.setAttribute("width",cw);
+  pj.setAttribute("height",ch);
+  rez.textContent=
+    "Syprina e jashtme: "+Sjashtme+" cm² | "+
+    "Syprina e hequr: "+Shequr+" cm² | "+
+    "Syprina që mbetet: "+S+" cm²";
+}
+["A","B","C","D"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",perditesoPerbere);
+});
+function kontrolloTestin(){
+  const sakte={
+    q1:"b",
+    q2:"b",
+    q3:"c",
+    q4:"a",
+    q5:"b",
+    q6:"a",
+    q7:"b",
+    q8:"b"
+  };
+  let piket=0;
+  let plotesuara=0;
+  let detaje="";
+  for(let i=1;i<=8;i++){
+    const zgjedhur=document.querySelector('input[name="q'+i+'"]:checked');
+    if(zgjedhur){
+      plotesuara++;
+      if(zgjedhur.value===sakte["q"+i]){
+        piket++;
+        detaje+='<p class="correct">Pyetja '+i+': Saktë ✓</p>';
+      }else{
+        detaje+='<p class="incorrect">Pyetja '+i+': Gabim. Kontrollo formulën dhe llogaritjen.</p>';
+      }
+    }else{
+      detaje+='<p class="incorrect">Pyetja '+i+': Pa përgjigje.</p>';
+    }
+  }
+  document.getElementById("rezultatiTestit").innerHTML=
+    "<h3>Rezultati: "+piket+" / 8</h3>"+
+    "<p>Pyetje të plotësuara: "+plotesuara+" nga 8.</p>"+
+    detaje;
+}
+perditesoDrejtkendesh();
+perditesoPerbere();
+</script>
+</body>
+</html>
