@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si të llogarisësh syprinën e figurave të përbëra duke i ndarë në figura të thjeshta. Shembuj, simulime dhe ushtrime për Matematikën 7.">
+<title>Syprina e figurave të përbëra | Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f7fc;
+  --white:#fff;
+  --text:#26384d;
+  --muted:#64758a;
+  --border:#dce7f1;
+  --green:#15966b;
+  --orange:#f0a33a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f5f8fc;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c6d8ed;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav{
+  background:#173c68;
+  padding:11px 5%;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1265ad);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border:2px solid rgba(69,214,197,.25);
+  border-radius:50%;
+  right:7%;top:-65px;
+  box-shadow:0 0 0 30px rgba(69,214,197,.05),
+             0 0 0 65px rgba(69,214,197,.04);
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 12px}
+.hero p{max-width:700px;color:#dceeff;font-size:17px}
+.hero-symbols{color:var(--cyan);font-size:28px;font-weight:bold;margin-top:18px;letter-spacing:14px}
+.container{width:min(1100px,92%);margin:25px auto 60px}
+.back{
+  display:inline-block;background:white;color:var(--blue);
+  text-decoration:none;padding:11px 17px;border-radius:10px;
+  border:1px solid var(--border);font-weight:bold;margin-bottom:22px;
+}
+section{
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:25px;margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:9px 0}
+.formula{
+  background:#eaf5ff;border-left:5px solid var(--blue);
+  padding:15px 18px;border-radius:9px;margin:13px 0;font-size:17px;
+}
+.note{
+  background:#eafaf6;border-left:5px solid var(--cyan);
+  padding:13px 16px;border-radius:9px;margin:14px 0;
+}
+.warning{
+  background:#fff6e8;border-left:5px solid var(--orange);
+  padding:13px 16px;border-radius:9px;margin:14px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:var(--light);border:1px solid var(--border);border-radius:12px;padding:17px}
+.card h3{margin-top:0}
+.level{
+  display:inline-block;background:#dceeff;color:#145a9d;
+  padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px;
+}
+.example{border:1px solid var(--border);border-radius:11px;padding:16px;margin:13px 0;background:#fcfdff}
+.step{margin:7px 0;padding-left:12px;border-left:3px solid var(--cyan)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.simulator{background:#f2f8fd;border:1px solid #d7e6f4;border-radius:13px;padding:18px;margin-top:15px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+label{font-weight:bold;font-size:14px}
+input,select{
+  width:100%;padding:10px;margin-top:5px;
+  border:1px solid #b9cddd;border-radius:8px;font-size:16px;background:white;
+}
+button{
+  border:0;background:var(--blue);color:white;padding:11px 17px;
+  border-radius:8px;cursor:pointer;font-weight:bold;font-size:14px;margin:5px 4px 5px 0;
+}
+button:hover{background:var(--navy)}
+.result{background:#e4f8f2;color:#075e43;border-radius:9px;padding:13px;font-weight:bold;margin-top:12px}
+svg{display:block;max-width:100%;margin:12px auto}
+.question{border-bottom:1px solid var(--border);padding:13px 0}
+.question label{display:block;font-weight:normal;margin:6px 0;cursor:pointer}
+.question input{width:auto;margin-right:7px}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:#c0392b;font-weight:bold}
+footer{text-align:center;padding:25px;background:var(--navy);color:#d7e5f5;font-size:13px}
+@media(max-width:600px){
+  section{padding:18px}
+  .hero{padding:35px 6%}
+  nav{gap:12px}
+  th,td{padding:7px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div>📐 Matematikë 7</div>
+</header>
+<nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">⚛ Fizikë</a>
+  <a href="matematike.html">▦ Matematikë</a>
+  <a href="matematike-klasa-7.html">Klasa 7</a>
+</nav>
+<div class="hero">
+  <div class="hero-content">
+    <h1>Syprina e figurave të përbëra</h1>
+    <p>
+      Si mund të llogarisim syprinën e një figure që nuk është
+      katror apo drejtkëndësh i thjeshtë? Mëso ta ndash figurën
+      në pjesë më të vogla dhe të gjesh syprinën e saj.
+    </p>
+    <div class="hero-symbols">▰ ▱ ◢ □</div>
+  </div>
+</div>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section>
+  <h2>🎯 Situata problemore</h2>
+  <p>
+    Një shkollë dëshiron të shtrojë me pllaka një hapësirë
+    në oborr. Hapësira ka formën e shkronjës L dhe përbëhet
+    nga dy drejtkëndësha.
+  </p>
+  <p>
+    Drejtkëndëshi i madh ka përmasa 10 m dhe 6 m.
+    Në një cep të tij ndodhet një pjesë që nuk do të shtrohet,
+    me përmasa 4 m dhe 2 m.
+  </p>
+  <div class="note">
+    Si mund të gjejmë syprinën që duhet shtruar?
+    A mund ta llogarisim duke përdorur syprinën e drejtkëndëshit
+    të madh dhe duke hequr pjesën që mungon?
+  </div>
+</section>
+<section>
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="level">Niveli bazë</span>
+      <p>Të identifikojë figurat e thjeshta që përbëjnë një figurë të përbërë.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli mesatar</span>
+      <p>Të llogarisë syprinën e figurave të përbëra duke i ndarë në drejtkëndësha ose katrorë.</p>
+    </div>
+    <div class="card">
+      <span class="level">Niveli i avancuar</span>
+      <p>Të zgjidhë problema praktike me figura të përbëra duke përdorur mbledhjen ose zbritjen e syprinave.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>1. Çfarë është figura e përbërë?</h2>
+  <p>
+    Një <b>figurë e përbërë</b> është një figurë që mund të
+    ndahet në dy ose më shumë figura më të thjeshta.
+    Për shembull, ajo mund të përbëhet nga drejtkëndësha,
+    katrorë ose trekëndësha.
+  </p>
+  <svg viewBox="0 0 340 220" width="100%">
+    <path d="M45 35 H285 V95 H185 V185 H45 Z"
+    fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+    <path d="M185 35 V185" stroke="#15966b" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M45 95 H285" stroke="#15966b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="115" y="75" text-anchor="middle" font-size="14" fill="#102b50">A</text>
+    <text x="235" y="75" text-anchor="middle" font-size="14" fill="#102b50">B</text>
+    <text x="115" y="145" text-anchor="middle" font-size="14" fill="#102b50">C</text>
+  </svg>
+  <p>
+    Për të gjetur syprinën e figurës së përbërë, mund të
+    përdorim dy mënyra:
+  </p>
+  <div class="grid">
+    <div class="card">
+      <h3>Mënyra 1 – Mbledhja</h3>
+      <p>
+        E ndajmë figurën në pjesë që nuk mbivendosen,
+        llogarisim syprinën e secilës dhe i mbledhim.
+      </p>
+      <div class="formula">S = S₁ + S₂ + S₃</div>
+    </div>
+    <div class="card">
+      <h3>Mënyra 2 – Zbritja</h3>
+      <p>
+        Marrim një figurë më të madhe dhe heqim syprinën
+        e pjesës që mungon.
+      </p>
+      <div class="formula">S = S e madhe − S e hequr</div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>2. Si veprojmë për të gjetur syprinën?</h2>
+  <ol>
+    <li>Vëzhgojmë figurën dhe përmasat e saj.</li>
+    <li>E ndajmë në figura më të thjeshta ose plotësojmë pjesën që mungon.</li>
+    <li>Shënojmë përmasat e nevojshme.</li>
+    <li>Llogarisim syprinën e secilës pjesë.</li>
+    <li>Mbledhim ose zbresim syprinat, sipas mënyrës së zgjedhur.</li>
+    <li>Shkruajmë përgjigjen me njësi katrore.</li>
+  </ol>
+  <div class="warning">
+    <b>Kujdes:</b> Pjesët që mbledhim duhet të mbulojnë
+    figurën pa lënë boshllëqe dhe pa numëruar dy herë
+    të njëjtën sipërfaqe.
+  </div>
+</section>
+<section>
+  <h2>3. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Figurë në formë L</h3>
+    <p>
+      Një figurë përbëhet nga dy drejtkëndësha që nuk
+      mbivendosen. I pari ka përmasa 8 cm × 4 cm,
+      ndërsa i dyti 3 cm × 4 cm.
+      Gjej syprinën e përgjithshme.
+    </p>
+    <svg viewBox="0 0 330 190" width="100%">
+      <rect x="35" y="25" width="180" height="90"
+      fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+      <rect x="215" y="25" width="68" height="90"
+      fill="#dff8f3" stroke="#15966b" stroke-width="3"/>
+      <text x="125" y="72" text-anchor="middle" font-size="14">8 × 4</text>
+      <text x="249" y="72" text-anchor="middle" font-size="13">3 × 4</text>
+    </svg>
+    <div class="step">S₁ = 8 · 4 = 32 cm²</div>
+    <div class="step">S₂ = 3 · 4 = 12 cm²</div>
+    <div class="step">S = S₁ + S₂ = 32 + 12</div>
+    <div class="step"><b>S = 44 cm²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Heqim një pjesë</h3>
+    <p>
+      Një drejtkëndësh ka përmasa 10 cm × 7 cm.
+      Nga ai hiqet një drejtkëndësh i vogël me përmasa
+      3 cm × 2 cm. Gjej syprinën e pjesës që mbetet.
+    </p>
+    <div class="step">S e madhe = 10 · 7 = 70 cm²</div>
+    <div class="step">S e hequr = 3 · 2 = 6 cm²</div>
+    <div class="step">S = 70 − 6</div>
+    <div class="step"><b>S = 64 cm²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Figurë e përbërë nga tre drejtkëndësha</h3>
+    <p>
+      Një figurë përbëhet nga tri pjesë drejtkëndore me
+      syprina 12 cm², 15 cm² dhe 8 cm².
+      Gjej syprinën e përgjithshme.
+    </p>
+    <div class="step">S₁ = 12 cm²</div>
+    <div class="step">S₂ = 15 cm²</div>
+    <div class="step">S₃ = 8 cm²</div>
+    <div class="step">S = 12 + 15 + 8</div>
+    <div class="step"><b>S = 35 cm²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Oborri në formë L</h3>
+    <p>
+      Një oborr ka formën e shkronjës L. Ai mund të shihet
+      si një drejtkëndësh 10 m × 6 m, nga i cili hiqet
+      një pjesë 4 m × 2 m.
+    </p>
+    <div class="step">S e madhe = 10 · 6 = 60 m²</div>
+    <div class="step">S e hequr = 4 · 2 = 8 m²</div>
+    <div class="step">S e oborrit = 60 − 8</div>
+    <div class="step"><b>S = 52 m²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 5 – Figurë me trekëndësh</h3>
+    <p>
+      Një figurë përbëhet nga një drejtkëndësh me përmasa
+      8 cm × 5 cm dhe një trekëndësh me bazë 8 cm dhe
+      lartësi 3 cm, të vendosur pa mbivendosje.
+      Gjej syprinën.
+    </p>
+    <div class="step">S drejtkëndëshit = 8 · 5 = 40 cm²</div>
+    <div class="step">S trekëndëshit = (8 · 3) : 2 = 12 cm²</div>
+    <div class="step">S e përgjithshme = 40 + 12</div>
+    <div class="step"><b>S = 52 cm²</b></div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 6 – Gjetja e një përmase që mungon</h3>
+    <p>
+      Një figurë përbëhet nga dy drejtkëndësha.
+      I pari ka syprinën 24 cm² dhe i dyti 18 cm².
+      Gjej syprinën e përgjithshme.
+    </p>
+    <div class="step">S = 24 + 18</div>
+    <div class="step"><b>S = 42 cm²</b></div>
+    <p>
+      Nuk është e nevojshme të njohim të gjitha brinjët,
+      nëse syprinat e pjesëve janë dhënë.
+    </p>
+  </div>
+</section>
+<section>
+  <h2>4. Simulimi 1 – Ndërto figurën në formë L</h2>
+  <p>
+    Ndrysho përmasat e drejtkëndëshit të madh dhe të pjesës
+    që hiqet. Simulimi llogarit syprinën që mbetet.
+  </p>
+  <div class="simulator">
+    <div class="controls">
+      <div>
+        <label for="gjatesiaMadhe">Gjatësia e jashtme (cm)</label>
+        <input type="number" id="gjatesiaMadhe" min="2" max="20" value="10">
+      </div>
+      <div>
+        <label for="lartesiaMadhe">Lartësia e jashtme (cm)</label>
+        <input type="number" id="lartesiaMadhe" min="2" max="15" value="8">
+      </div>
+      <div>
+        <label for="gjatesiaHequr">Gjatësia e pjesës së hequr (cm)</label>
+        <input type="number" id="gjatesiaHequr" min="1" max="10" value="4">
+      </div>
+      <div>
+        <label for="lartesiaHequr">Lartësia e pjesës së hequr (cm)</label>
+        <input type="number" id="lartesiaHequr" min="1" max="8" value="3">
+      </div>
+    </div>
+    <svg id="figuraL" viewBox="0 0 340 240">
+      <path id="formaL" d="M45 30 H245 V190 H45 Z"
+      fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+      <rect id="pjesaHequr" x="165" y="30" width="80" height="60"
+      fill="white" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="145" y="220" text-anchor="middle" font-size="12" fill="#102b50">
+        Pjesa blu mbetet
+      </text>
+    </svg>
+    <div class="result" id="rezultatiL"></div>
+  </div>
+</section>
+<section>
+  <h2>5. Simulimi 2 – Ndaj figurën në dy drejtkëndësha</h2>
+  <p>
+    Ndrysho përmasat e dy drejtkëndëshave. Vëzhgo syprinën
+    e secilës pjesë dhe shumën e tyre.
+  </p>
+  <div class="simulator">
+    <div class="controls">
+      <div>
+        <label for="a1">Gjatësia e pjesës së parë</label>
+        <input type="number" id="a1" min="1" max="15" value="6">
+      </div>
+      <div>
+        <label for="b1">Gjerësia e pjesës së parë</label>
+        <input type="number" id="b1" min="1" max="10" value="4">
+      </div>
+      <div>
+        <label for="a2">Gjatësia e pjesës së dytë</label>
+        <input type="number" id="a2" min="1" max="15" value="3">
+      </div>
+      <div>
+        <label for="b2">Gjerësia e pjesës së dytë</label>
+        <input type="number" id="b2" min="1" max="10" value="4">
+      </div>
+    </div>
+    <svg viewBox="0 0 340 190" width="100%">
+      <rect x="25" y="35" width="180" height="100"
+      fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+      <rect x="205" y="35" width="90" height="100"
+      fill="#dff8f3" stroke="#15966b" stroke-width="3"/>
+      <text x="115" y="88" text-anchor="middle" font-size="14">Pjesa 1</text>
+      <text x="250" y="88" text-anchor="middle" font-size="14">Pjesa 2</text>
+    </svg>
+    <div class="result" id="rezultatiDyPjeset"></div>
+  </div>
+</section>
+<section>
+  <h2>6. Probleme nga jeta e përditshme</h2>
+  <div class="example">
+    <h3>Problemi 1 – Tarraca e shtëpisë</h3>
+    <p>
+      Një tarracë përbëhet nga një drejtkëndësh 7 m × 5 m
+      dhe një pjesë tjetër drejtkëndore 3 m × 2 m.
+      Sa është syprina e përgjithshme?
+    </p>
+    <div class="step">S₁ = 7 · 5 = 35 m²</div>
+    <div class="step">S₂ = 3 · 2 = 6 m²</div>
+    <div class="step"><b>S = 35 + 6 = 41 m²</b></div>
+  </div>
+  <div class="example">
+    <h3>Problemi 2 – Muri që do të lyhet</h3>
+    <p>
+      Një mur drejtkëndor ka përmasa 8 m × 3 m.
+      Në të ndodhet një dritare me përmasa 2 m × 1,5 m.
+      Sa është syprina e murit që do të lyhet, duke mos
+      llogaritur hapësirën e dritares?
+    </p>
+    <div class="step">S muri = 8 · 3 = 24 m²</div>
+    <div class="step">S dritares = 2 · 1,5 = 3 m²</div>
+    <div class="step"><b>S që lyhet = 24 − 3 = 21 m²</b></div>
+  </div>
+  <div class="example">
+    <h3>Problemi 3 – Këndi i lojërave</h3>
+    <p>
+      Një hapësirë lojërash përbëhet nga dy pjesë:
+      një drejtkëndësh 9 m × 6 m dhe një trekëndësh
+      me bazë 6 m dhe lartësi 4 m.
+      Gjej syprinën e përgjithshme.
+    </p>
+    <div class="step">S₁ = 9 · 6 = 54 m²</div>
+    <div class="step">S₂ = (6 · 4) : 2 = 12 m²</div>
+    <div class="step"><b>S = 54 + 12 = 66 m²</b></div>
+  </div>
+</section>
+<section>
+  <h2>7. Ushtrime</h2>
+  <h3><span class="level">Niveli bazë</span></h3>
+  <ol>
+    <li>Një figurë përbëhet nga dy drejtkëndësha me syprina 12 cm² dhe 8 cm². Gjej syprinën e përgjithshme.</li>
+    <li>Një drejtkëndësh ka syprinën 60 cm². Nga ai hiqet një pjesë me syprinë 10 cm². Sa mbetet?</li>
+    <li>Një figurë përbëhet nga një katror me brinjë 4 cm dhe një drejtkëndësh me përmasa 5 cm × 3 cm. Gjej syprinën e përgjithshme, nëse pjesët nuk mbivendosen.</li>
+    <li>Një drejtkëndësh me përmasa 9 cm × 6 cm ka një hapësirë të hequr me përmasa 2 cm × 3 cm. Gjej syprinën që mbetet.</li>
+  </ol>
+  <h3><span class="level">Niveli mesatar</span></h3>
+  <ol start="5">
+    <li>Një figurë përbëhet nga dy drejtkëndësha me përmasa 8 cm × 3 cm dhe 4 cm × 5 cm. Gjej syprinën e përgjithshme.</li>
+    <li>Një figurë e madhe ka syprinën 96 cm². Nga ajo hiqet një katror me brinjë 4 cm. Gjej syprinën që mbetet.</li>
+    <li>Një figurë përbëhet nga një drejtkëndësh 10 cm × 4 cm dhe një trekëndësh me bazë 10 cm e lartësi 3 cm. Gjej syprinën e përgjithshme.</li>
+    <li>Një oborr në formë L mund të paraqitet si drejtkëndësh 12 m × 8 m, nga i cili hiqet një pjesë 5 m × 3 m. Gjej syprinën e oborrit.</li>
+  </ol>
+  <h3><span class="level">Niveli i avancuar</span></h3>
+  <ol start="9">
+    <li>
+      Një mur ka përmasa 9 m × 4 m. Në të ka dy dritare,
+      secila me përmasa 1,5 m × 1 m. Gjej syprinën që
+      duhet lyer.
+    </li>
+    <li>
+      Një hapësirë përbëhet nga dy drejtkëndësha.
+      I pari ka përmasa 12 m × 5 m dhe i dyti 4 m × 3 m.
+      Gjej syprinën e përgjithshme dhe shpjego pse duhet
+      të sigurohemi që pjesët nuk mbivendosen.
+    </li>
+    <li>
+      Një figurë ka syprinën 84 cm². Ajo përbëhet nga
+      një drejtkëndësh me syprinë 60 cm² dhe një trekëndësh.
+      Baza e trekëndëshit është 8 cm. Gjej lartësinë e tij.
+    </li>
+    <li>
+      Një kopsht ka formën e një drejtkëndëshi 14 m × 10 m.
+      Në mes të tij ndodhet një shteg drejtkëndor me përmasa
+      14 m × 2 m. Sa është syprina e pjesës së kopshtit
+      jashtë shtegut?
+    </li>
+  </ol>
+</section>
+<section>
+  <h2>8. Testo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+  <form id="testi">
+    <div class="question">
+      <b>1. Si mund ta gjejmë syprinën e një figure të përbërë nga dy drejtkëndësha që nuk mbivendosen?</b>
+      <label><input type="radio" name="q1" value="a"> Duke zbritur syprinat</label>
+      <label><input type="radio" name="q1" value="b"> Duke mbledhur syprinat</label>
+      <label><input type="radio" name="q1" value="c"> Duke shumëzuar perimetrat</label>
+    </div>
+    <div class="question">
+      <b>2. Një figurë ka syprinën 50 cm². Hiqet një pjesë me syprinë 12 cm². Sa mbetet?</b>
+      <label><input type="radio" name="q2" value="a"> 62 cm²</label>
+      <label><input type="radio" name="q2" value="b"> 38 cm²</label>
+      <label><input type="radio" name="q2" value="c"> 40 cm²</label>
+    </div>
+    <div class="question">
+      <b>3. Një figurë përbëhet nga dy drejtkëndësha me syprina 20 cm² dhe 15 cm². Sa është syprina e përgjithshme?</b>
+      <label><input type="radio" name="q3" value="a"> 5 cm²</label>
+      <label><input type="radio" name="q3" value="b"> 35 cm²</label>
+      <label><input type="radio" name="q3" value="c"> 300 cm²</label>
+    </div>
+    <div class="question">
+      <b>4. Një drejtkëndësh ka përmasa 8 cm × 6 cm. Sa është syprina?</b>
+      <label><input type="radio" name="q4" value="a"> 14 cm²</label>
+      <label><input type="radio" name="q4" value="b"> 28 cm²</label>
+      <label><input type="radio" name="q4" value="c"> 48 cm²</label>
+    </div>
+    <div class="question">
+      <b>5. Një trekëndësh ka bazën 6 cm dhe lartësinë 4 cm. Sa është syprina?</b>
+      <label><input type="radio" name="q5" value="a"> 24 cm²</label>
+      <label><input type="radio" name="q5" value="b"> 12 cm²</label>
+      <label><input type="radio" name="q5" value="c"> 10 cm²</label>
+    </div>
+    <div class="question">
+      <b>6. Pse e ndajmë figurën e përbërë në figura më të thjeshta?</b>
+      <label><input type="radio" name="q6" value="a"> Për ta bërë më të lehtë llogaritjen e syprinës</label>
+      <label><input type="radio" name="q6" value="b"> Për të ndryshuar formën e saj</label>
+      <label><input type="radio" name="q6" value="c"> Për të gjetur vetëm perimetrin</label>
+    </div>
+    <button type="button" onclick="kontrolloTestin()">Përfundo testin</button>
+    <button type="reset" onclick="document.getElementById('rezultatiTestit').innerHTML=''">Rifillo</button>
+  </form>
+  <div id="rezultatiTestit" class="result" aria-live="polite"></div>
+</section>
+<section>
+  <h2>9. Përmbledhje</h2>
+  <ul>
+    <li>Figura e përbërë ndahet në figura më të thjeshta.</li>
+    <li>Llogarisim syprinën e secilës pjesë.</li>
+    <li>Nëse pjesët bashkohen, i mbledhim syprinat.</li>
+    <li>Nëse heqim një pjesë nga figura e madhe, e zbresim syprinën e saj.</li>
+    <li>Rezultatin e shprehim me njësi katrore, si cm² ose m².</li>
+  </ul>
+  <div class="note">
+    <b>Mbaj mend:</b> Para se të fillosh llogaritjet,
+    shiko me kujdes figurën, përcakto pjesët përbërëse
+    dhe kontrollo nëse ato mbivendosen.
+  </div>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+  <br>Matematikë 7
+</footer>
+<script>
+function lexo(id,min,max){
+  const v=Number(document.getElementById(id).value);
+  if(!Number.isFinite(v) || v<min || v>max) return null;
+  return v;
+}
+function perditesoL(){
+  const a=lexo("gjatesiaMadhe",2,20);
+  const b=lexo("lartesiaMadhe",2,15);
+  const c=lexo("gjatesiaHequr",1,10);
+  const d=lexo("lartesiaHequr",1,8);
+  const rez=document.getElementById("rezultatiL");
+  if(a===null || b===null || c===null || d===null || c>=a || d>=b){
+    rez.textContent="Kontrollo përmasat. Pjesa e hequr duhet të jetë më e vogël se figura e jashtme.";
+    return;
+  }
+  const S1=a*b;
+  const S2=c*d;
+  const S=S1-S2;
+  const scale=Math.min(210/a,150/b);
+  const w=a*scale;
+  const h=b*scale;
+  const x=(340-w)/2;
+  const y=(205-h)/2;
+  const cw=c*scale;
+  const ch=d*scale;
+  document.getElementById("formaL").setAttribute(
+    "d",`M${x} ${y} H${x+w} V${y+h} H${x} Z`
+  );
+  const cutX=x+w-cw;
+  const cutY=y;
+  document.getElementById("pjesaHequr").setAttribute("x",cutX);
+  document.getElementById("pjesaHequr").setAttribute("y",cutY);
+  document.getElementById("pjesaHequr").setAttribute("width",cw);
+  document.getElementById("pjesaHequr").setAttribute("height",ch);
+  rez.textContent=
+    "Syprina e jashtme: "+S1+" cm² | Pjesa e hequr: "+
+    S2+" cm² | Syprina që mbetet: "+S+" cm²";
+}
+["gjatesiaMadhe","lartesiaMadhe","gjatesiaHequr","lartesiaHequr"]
+.forEach(id=>document.getElementById(id).addEventListener("input",perditesoL));
+function perditesoDyPjeset(){
+  const a=lexo("a1",1,15);
+  const b=lexo("b1",1,10);
+  const c=lexo("a2",1,15);
+  const d=lexo("b2",1,10);
+  const rez=document.getElementById("rezultatiDyPjeset");
+  if(a===null || b===null || c===null || d===null){
+    rez.textContent="Vendos vlera brenda kufijve të lejuar.";
+    return;
+  }
+  const s1=a*b;
+  const s2=c*d;
+  rez.textContent=
+    "Syprina e pjesës së parë: "+s1+
+    " cm² | Syprina e pjesës së dytë: "+s2+
+    " cm² | Syprina e përgjithshme: "+(s1+s2)+" cm²";
+}
+["a1","b1","a2","b2"]
+.forEach(id=>document.getElementById(id).addEventListener("input",perditesoDyPjeset));
+function kontrolloTestin(){
+  const sakte={
+    q1:"b",
+    q2:"b",
+    q3:"b",
+    q4:"c",
+    q5:"b",
+    q6:"a"
+  };
+  let piket=0;
+  let tePlotesuara=0;
+  let detaje="";
+  for(let i=1;i<=6;i++){
+    const zgjedhur=document.querySelector('input[name="q'+i+'"]:checked');
+    if(zgjedhur){
+      tePlotesuara++;
+      if(zgjedhur.value===sakte["q"+i]){
+        piket++;
+        detaje+='<p class="correct">Pyetja '+i+': Saktë ✓</p>';
+      }else{
+        detaje+='<p class="incorrect">Pyetja '+i+': Gabim. Provo përsëri duke kontrolluar veprimet.</p>';
+      }
+    }else{
+      detaje+='<p class="incorrect">Pyetja '+i+': Pa përgjigje.</p>';
+    }
+  }
+  document.getElementById("rezultatiTestit").innerHTML=
+    "<h3>Rezultati: "+piket+" / 6</h3>"+
+    "<p>Përgjigje të dhëna: "+tePlotesuara+" nga 6.</p>"+
+    detaje;
+}
+perditesoL();
+perditesoDyPjeset();
+</script>
+</body>
+</html>
