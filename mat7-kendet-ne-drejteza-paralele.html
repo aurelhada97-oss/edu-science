@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso këndet që formohen kur një prerëse pret dy drejtëza paralele. Teori, shembuj, ushtrime dhe test për Matematikën 7.">
+<title>Këndet në drejtëza paralele | Matematikë 7 – EDU SCIENCE</title>
+
+<style>
+:root {
+    --navy:#102b50;
+    --blue:#1677d2;
+    --cyan:#45d6c5;
+    --light:#edf4fc;
+    --text:#26364b;
+    --muted:#718096;
+    --white:#fff;
+    --green:#16845b;
+    --orange:#e99b25;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:Arial,sans-serif;
+    background:#f2f6fc;
+    color:var(--text);
+    line-height:1.65;
+}
+
+header {
+    background:var(--navy);
+    color:white;
+    padding:16px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo {
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.brand h1 {
+    font-size:21px;
+    letter-spacing:1px;
+}
+
+.brand p {
+    font-size:12px;
+    color:#c6d9ee;
+}
+
+nav a {
+    color:white;
+    text-decoration:none;
+    margin-left:18px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover {
+    color:var(--cyan);
+}
+
+.hero {
+    background:linear-gradient(120deg,#102b50,#14518b 70%,#1677d2);
+    color:white;
+    padding:48px 7%;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::after {
+    content:"∠";
+    position:absolute;
+    right:8%;
+    top:-55px;
+    font-size:270px;
+    color:rgba(255,255,255,.07);
+    font-weight:bold;
+}
+
+.hero-content {
+    max-width:800px;
+    position:relative;
+    z-index:1;
+}
+
+.tag {
+    display:inline-block;
+    padding:7px 13px;
+    border:1px solid rgba(69,214,197,.5);
+    background:rgba(69,214,197,.15);
+    color:#8af4e5;
+    border-radius:25px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.hero h2 {
+    font-size:34px;
+    line-height:1.25;
+    margin-bottom:14px;
+}
+
+.hero p {
+    color:#d8e8f8;
+    max-width:700px;
+}
+
+.back {
+    max-width:1150px;
+    margin:20px auto 0;
+    padding:0 18px;
+}
+
+.back a {
+    display:inline-block;
+    background:var(--navy);
+    color:white;
+    padding:11px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back a:hover {
+    background:var(--blue);
+}
+
+.container {
+    max-width:1150px;
+    margin:25px auto 45px;
+    padding:0 18px;
+}
+
+.panel {
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 5px 20px rgba(16,43,80,.07);
+    margin-bottom:22px;
+}
+
+h2.section-title {
+    color:var(--navy);
+    font-size:23px;
+    margin-bottom:17px;
+    border-left:5px solid var(--cyan);
+    padding-left:12px;
+}
+
+h3 {
+    color:var(--navy);
+    margin:17px 0 9px;
+    font-size:18px;
+}
+
+p {
+    margin-bottom:11px;
+}
+
+ul,ol {
+    padding-left:23px;
+    margin:10px 0 15px;
+}
+
+li {
+    margin-bottom:7px;
+}
+
+.definition {
+    background:#edf8fa;
+    border-left:5px solid var(--cyan);
+    padding:17px;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+.formula {
+    background:#eaf3ff;
+    border:1px solid #cfe2fa;
+    color:var(--navy);
+    padding:14px;
+    border-radius:10px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    margin:13px 0;
+}
+
+.example {
+    border:1px solid #e2eaf3;
+    border-radius:12px;
+    padding:17px;
+    margin:13px 0;
+    background:#fbfdff;
+}
+
+.example strong {
+    color:var(--blue);
+}
+
+.solution {
+    background:#f0f8f4;
+    border-left:4px solid var(--green);
+    padding:12px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.figure {
+    background:#f7faff;
+    border:1px solid #dce8f5;
+    border-radius:13px;
+    padding:15px;
+    margin:18px 0;
+    text-align:center;
+}
+
+.figure svg {
+    width:100%;
+    max-width:650px;
+    height:auto;
+}
+
+.figure-caption {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:8px;
+}
+
+.note {
+    background:#fff7e8;
+    border-left:5px solid var(--orange);
+    padding:15px;
+    border-radius:9px;
+    margin:15px 0;
+}
+
+.exercise {
+    background:#f8fafd;
+    border:1px solid #e3eaf2;
+    padding:15px;
+    border-radius:10px;
+    margin:12px 0;
+}
+
+.level {
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.basic {
+    background:#e4f5ec;
+    color:#16734b;
+}
+
+.medium {
+    background:#e8f1ff;
+    color:#175ca8;
+}
+
+.advanced {
+    background:#fff0df;
+    color:#a45c0a;
+}
+
+details {
+    margin-top:10px;
+    background:#edf4fc;
+    border-radius:8px;
+    padding:10px 13px;
+}
+
+summary {
+    color:var(--blue);
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.answer {
+    margin-top:8px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.tool {
+    background:#f5f9fd;
+    border:1px solid #e1eaf4;
+    border-radius:12px;
+    padding:17px;
+}
+
+.tool input {
+    width:100%;
+    padding:11px;
+    border:1px solid #cbd8e6;
+    border-radius:8px;
+    margin:7px 0;
+    font-size:16px;
+}
+
+button {
+    border:none;
+    border-radius:8px;
+    background:var(--blue);
+    color:white;
+    padding:11px 16px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+
+button:hover {
+    background:var(--navy);
+}
+
+.result {
+    margin-top:10px;
+    font-weight:bold;
+    color:var(--navy);
+}
+
+.question {
+    border:1px solid #e1eaf4;
+    border-radius:11px;
+    padding:16px;
+    margin:13px 0;
+}
+
+.question p {
+    font-weight:bold;
+}
+
+.question label {
+    display:block;
+    margin:8px 0;
+    cursor:pointer;
+}
+
+.question input {
+    margin-right:7px;
+}
+
+#test-result {
+    margin-top:17px;
+    padding:15px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+footer {
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+}
+
+footer p {
+    color:#d2e4f5;
+    font-size:13px;
+    margin-top:7px;
+}
+
+@media(max-width:650px) {
+    header {
+        justify-content:center;
+        text-align:center;
+    }
+
+    nav {
+        width:100%;
+    }
+
+    nav a {
+        margin:0 7px;
+    }
+
+    .hero {
+        padding:35px 20px;
+        text-align:center;
+    }
+
+    .hero h2 {
+        font-size:27px;
+    }
+
+    .panel {
+        padding:17px;
+    }
+
+    h2.section-title {
+        font-size:20px;
+    }
+
+    .grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">∠</div>
+        <div>
+            <h1>EDU SCIENCE</h1>
+            <p>Shkenca përmes dijes dhe teknologjisë.</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Kryefaqja</a>
+        <a href="matematike.html">Matematika</a>
+        <a href="matematike-klasa-7.html">Matematikë 7</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">MATEMATIKË • KLASA E 7-TË</span>
+        <h2>Këndet në drejtëza paralele të prera nga një prerëse</h2>
+        <p>
+            Zbulo lidhjen ndërmjet këndeve që formohen kur një drejtëz
+            pret dy drejtëza paralele. Mëso t'i dallosh dhe t'i llogaritësh
+            këndet duke përdorur vetitë e tyre.
+        </p>
+    </div>
+</section>
+
+<div class="back">
+    <a href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+</div>
+
+<main class="container">
+
+<section class="panel">
+    <h2 class="section-title">1. Çfarë do të mësojmë?</h2>
+
+    <p>Në këtë mësim do të mësojmë:</p>
+    <ul>
+        <li>Çfarë janë drejtëzat paralele dhe prerësja.</li>
+        <li>Si formohen këndet kur një prerëse pret dy drejtëza paralele.</li>
+        <li>Si dallohen këndet përkatëse dhe këndet e ndërruara.</li>
+        <li>Si përdoren vetitë e këndeve për të gjetur masat e panjohura.</li>
+        <li>Si zgjidhen problema të thjeshta nga jeta e përditshme.</li>
+    </ul>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">2. Njohuri teorike</h2>
+
+    <h3>Drejtëzat paralele</h3>
+    <p>
+        Dy drejtëza janë paralele kur ndodhen në të njëjtin plan
+        dhe nuk takohen kurrë, edhe nëse zgjaten pafundësisht.
+    </p>
+
+    <div class="formula">a ∥ b</div>
+
+    <p>
+        Shenja ∥ lexohet "paralele me". Për shembull, a ∥ b
+        do të thotë se drejtëza a është paralele me drejtëzën b.
+    </p>
+
+    <h3>Prerësja</h3>
+    <p>
+        Drejtëza që pret dy drejtëza të tjera quhet prerëse.
+        Kur prerësja pret dy drejtëza paralele, formohen tetë kënde.
+    </p>
+
+    <div class="figure">
+        <svg viewBox="0 0 620 310" role="img" aria-label="Dy drejtëza paralele a dhe b të prera nga një prerëse. Tetë këndet janë të shënuara në pozicionet e tyre.">
+
+            <!-- Dy drejtëzat paralele -->
+            <line x1="45" y1="85" x2="575" y2="85"
+                  stroke="#1677d2" stroke-width="4"/>
+
+            <line x1="45" y1="225" x2="575" y2="225"
+                  stroke="#1677d2" stroke-width="4"/>
+
+            <!-- Prerësja e vetme që kalon në të dyja pikat e prerjes -->
+            <line x1="190" y1="285" x2="410" y2="20"
+                  stroke="#e99b25" stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <!-- Emërtimet e drejtëzave -->
+            <text x="55" y="70" font-size="18"
+                  font-weight="bold" fill="#102b50">a</text>
+
+            <text x="55" y="210" font-size="18"
+                  font-weight="bold" fill="#102b50">b</text>
+
+            <text x="420" y="35" font-size="16"
+                  font-weight="bold" fill="#a45c0a">Prerësja</text>
+
+            <!-- Pika e parë e prerjes: (356,85) -->
+            <circle cx="356" cy="85" r="4" fill="#102b50"/>
+
+            <!-- Këndet 1–4, të vendosura rreth prerjes së parë -->
+            <g font-size="17" font-weight="bold" fill="#102b50">
+                <text x="320" y="65">1</text>
+                <text x="375" y="65">2</text>
+                <text x="320" y="112">3</text>
+                <text x="375" y="112">4</text>
+            </g>
+
+            <!-- Pika e dytë e prerjes: (240,225) -->
+            <circle cx="240" cy="225" r="4" fill="#102b50"/>
+
+            <!-- Këndet 5–8, në të njëjtat pozicione relative -->
+            <g font-size="17" font-weight="bold" fill="#102b50">
+                <text x="204" y="205">5</text>
+                <text x="259" y="205">6</text>
+                <text x="204" y="252">7</text>
+                <text x="259" y="252">8</text>
+            </g>
+
+        </svg>
+
+        <p class="figure-caption">
+            Drejtëzat a dhe b janë paralele. Drejtëza e pjerrët është prerësja.
+            Numrat tregojnë pozicionet e tetë këndeve që formohen.
+        </p>
+    </div>
+
+    <h3>Këndet përkatëse</h3>
+    <p>
+        Këndet përkatëse ndodhen në të njëjtin pozicion
+        në dy pikat ku prerësja pret drejtëzat paralele.
+    </p>
+
+    <div class="definition">
+        <strong>Veti:</strong> Kur dy drejtëza paralele priten nga një prerëse,
+        këndet përkatëse janë të barabarta.
+    </div>
+
+    <p>Çiftet e këndeve përkatëse në figurë janë:</p>
+    <ul>
+        <li>∠1 dhe ∠5</li>
+        <li>∠2 dhe ∠6</li>
+        <li>∠3 dhe ∠7</li>
+        <li>∠4 dhe ∠8</li>
+    </ul>
+
+    <h3>Këndet e ndërruara të brendshme</h3>
+    <p>
+        Këndet e ndërruara të brendshme ndodhen midis dy drejtëzave paralele,
+        por në anë të kundërta të prerëses.
+    </p>
+
+    <div class="definition">
+        <strong>Veti:</strong> Këndet e ndërruara të brendshme janë të barabarta.
+    </div>
+
+    <p>Çiftet e këndeve të ndërruara të brendshme në figurë janë:</p>
+    <ul>
+        <li>∠3 dhe ∠6</li>
+        <li>∠4 dhe ∠5</li>
+    </ul>
+
+    <h3>Këndet e ndërruara të jashtme</h3>
+    <p>
+        Këndet e ndërruara të jashtme ndodhen jashtë dy drejtëzave paralele
+        dhe në anë të kundërta të prerëses.
+    </p>
+
+    <div class="definition">
+        <strong>Veti:</strong> Këndet e ndërruara të jashtme janë të barabarta.
+    </div>
+
+    <p>Çiftet e këndeve të ndërruara të jashtme në figurë janë:</p>
+    <ul>
+        <li>∠1 dhe ∠8</li>
+        <li>∠2 dhe ∠7</li>
+    </ul>
+
+    <h3>Këndet e brendshme në të njëjtën anë të prerëses</h3>
+    <p>
+        Këto kënde ndodhen midis drejtëzave paralele dhe
+        në të njëjtën anë të prerëses.
+    </p>
+
+    <div class="formula">Shuma e tyre = 180°</div>
+
+    <p>
+        Pra, nëse njëri kënd është 110°, tjetri është:
+        180° − 110° = 70°.
+    </p>
+
+    <div class="note">
+        <strong>Kujdes:</strong> Këndet përkatëse dhe këndet e ndërruara
+        janë të barabarta. Këndet e brendshme në të njëjtën anë të
+        prerëses kanë shumën 180°.
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">3. Shembuj të zgjidhur</h2>
+
+    <div class="example">
+        <strong>Shembulli 1 – Kënde përkatëse</strong>
+        <p>
+            Dy drejtëza paralele priten nga një prerëse.
+            Njëri prej këndeve është 65°. Gjej këndin përkatës.
+        </p>
+        <div class="solution">
+            Këndet përkatëse janë të barabarta.
+            <br>
+            Prandaj këndi i kërkuar është <strong>65°</strong>.
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Shembulli 2 – Kënde të ndërruara të brendshme</strong>
+        <p>
+            Njëri kënd i ndërruar i brendshëm është 120°.
+            Sa është masa e këndit tjetër?
+        </p>
+        <div class="solution">
+            Këndet e ndërruara të brendshme janë të barabarta.
+            <br>
+            Këndi tjetër = <strong>120°</strong>.
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Shembulli 3 – Kënde në të njëjtën anë</strong>
+        <p>
+            Njëri prej këndeve të brendshme është 75°.
+            Gjej këndin tjetër në të njëjtën anë të prerëses.
+        </p>
+        <div class="solution">
+            Shuma e tyre është 180°.
+            <br>
+            180° − 75° = 105°.
+            <br>
+            Përgjigjja: <strong>105°</strong>.
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Shembulli 4 – Gjetja e këndit me ndryshore</strong>
+        <p>
+            Dy kënde përkatëse kanë masat 3x + 10° dhe 100°.
+            Gjej vlerën e x.
+        </p>
+        <div class="solution">
+            Këndet përkatëse janë të barabarta:
+            <br>
+            3x + 10 = 100
+            <br>
+            3x = 100 − 10
+            <br>
+            3x = 90
+            <br>
+            x = 90 : 3
+            <br>
+            <strong>x = 30</strong>
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Shembulli 5 – Kënde plotësuese</strong>
+        <p>
+            Njëri prej këndeve të brendshme në të njëjtën anë
+            të prerëses është 132°. Gjej tjetrin.
+        </p>
+        <div class="solution">
+            180° − 132° = 48°.
+            <br>
+            Përgjigjja: <strong>48°</strong>.
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Shembulli 6 – Problem praktik</strong>
+        <p>
+            Dy rrugë paralele priten nga një rrugë e tretë.
+            Në kryqëzim, një kënd përkatës matet 68°.
+            Sa është këndi përkatës në kryqëzimin tjetër?
+        </p>
+        <div class="solution">
+            Meqë rrugët janë paralele, këndet përkatëse janë të barabarta.
+            <br>
+            Përgjigjja: <strong>68°</strong>.
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Shembulli 7 – Zgjidhje me ekuacion</strong>
+        <p>
+            Dy kënde të brendshme në të njëjtën anë kanë masat
+            x + 20° dhe 2x + 10°. Gjej x.
+        </p>
+        <div class="solution">
+            Shuma e këndeve është 180°:
+            <br>
+            x + 20 + 2x + 10 = 180
+            <br>
+            3x + 30 = 180
+            <br>
+            3x = 150
+            <br>
+            <strong>x = 50</strong>
+            <br><br>
+            Këndet janë:
+            <br>
+            x + 20 = 70°
+            <br>
+            2x + 10 = 110°
+            <br>
+            Kontroll: 70° + 110° = 180°.
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">4. Ushtrime për punë të pavarur</h2>
+
+    <h3>Niveli bazë</h3>
+
+    <div class="exercise">
+        <span class="level basic">Niveli I</span>
+        <p>1. Një kënd është 45°. Sa është këndi i tij përkatës?</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">45°, sepse këndet përkatëse janë të barabarta.</p>
+        </details>
+    </div>
+
+    <div class="exercise">
+        <span class="level basic">Niveli I</span>
+        <p>2. Një kënd është 125°. Sa është këndi i ndërruar i brendshëm?</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">125°, sepse këndet e ndërruara të brendshme janë të barabarta.</p>
+        </details>
+    </div>
+
+    <div class="exercise">
+        <span class="level basic">Niveli I</span>
+        <p>3. Njëri kënd i brendshëm është 80°. Gjej këndin tjetër në të njëjtën anë të prerëses.</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">180° − 80° = 100°.</p>
+        </details>
+    </div>
+
+    <h3>Niveli mesatar</h3>
+
+    <div class="exercise">
+        <span class="level medium">Niveli II</span>
+        <p>4. Një kënd përkatës ka masën 4x + 10°, ndërsa tjetri 90°. Gjej x.</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">
+                4x + 10 = 90<br>
+                4x = 80<br>
+                x = 20.
+            </p>
+        </details>
+    </div>
+
+    <div class="exercise">
+        <span class="level medium">Niveli II</span>
+        <p>5. Dy kënde të brendshme në të njëjtën anë kanë masat 2x + 20° dhe x + 40°. Gjej x.</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">
+                2x + 20 + x + 40 = 180<br>
+                3x + 60 = 180<br>
+                3x = 120<br>
+                x = 40.
+            </p>
+        </details>
+    </div>
+
+    <div class="exercise">
+        <span class="level medium">Niveli II</span>
+        <p>6. Njëri kënd është 115°. Gjej këndin ngjitur me të në të njëjtën pikë prerjeje.</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">180° − 115° = 65°.</p>
+        </details>
+    </div>
+
+    <h3>Niveli i avancuar</h3>
+
+    <div class="exercise">
+        <span class="level advanced">Niveli III</span>
+        <p>7. Dy kënde përkatëse kanë masat 5x − 15° dhe 3x + 25°. Gjej x dhe masën e këndeve.</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">
+                5x − 15 = 3x + 25<br>
+                2x = 40<br>
+                x = 20.<br>
+                Këndi = 5 · 20 − 15 = 85°.
+            </p>
+        </details>
+    </div>
+
+    <div class="exercise">
+        <span class="level advanced">Niveli III</span>
+        <p>8. Dy kënde të brendshme në të njëjtën anë janë në raportin 2 : 3. Gjej masat e tyre.</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">
+                2 pjesë + 3 pjesë = 5 pjesë.<br>
+                180° : 5 = 36°.<br>
+                Këndet janë 2 · 36° = 72° dhe 3 · 36° = 108°.
+            </p>
+        </details>
+    </div>
+
+    <div class="exercise">
+        <span class="level advanced">Niveli III</span>
+        <p>9. Një kënd është 3 herë më i madh se këndi i tij ngjitur. Gjej të dy këndet.</p>
+        <details>
+            <summary>Shiko zgjidhjen</summary>
+            <p class="answer">
+                Le të jetë x këndi më i vogël.<br>
+                x + 3x = 180°<br>
+                4x = 180°<br>
+                x = 45°.<br>
+                Këndi tjetër = 135°.
+            </p>
+        </details>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">5. Matematika në jetën e përditshme</h2>
+
+    <p>
+        Drejtëzat paralele dhe prerëset mund t'i dallojmë
+        në shumë situata të zakonshme:
+    </p>
+
+    <ul>
+        <li>Dy shinat paralele të trenit dhe një rrugë që i pret.</li>
+        <li>Vijat paralele të një fletoreje dhe një vijë e pjerrët që i pret.</li>
+        <li>Vijat e një fushe sportive dhe shenjat që i kryqëzojnë.</li>
+        <li>Dy rrugë paralele që kryqëzohen nga një rrugë tjetër.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Situatë praktike</strong>
+        <p>
+            Në një plan të thjeshtë urbanistik, dy rrugë janë paralele.
+            Një rrugë tjetër i pret ato dhe formon një kënd 72°.
+            Sa është këndi përkatës në kryqëzimin e dytë?
+        </p>
+        <div class="solution">
+            Përgjigjja është 72°, sepse këndet përkatëse janë të barabarta.
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">6. Kalkulator i thjeshtë</h2>
+
+    <div class="tool">
+        <p>Vendos dy numra dhe zgjidh veprimin matematikor.</p>
+
+        <input type="number" id="num1" placeholder="Numri i parë">
+        <input type="number" id="num2" placeholder="Numri i dytë">
+
+        <select id="operation" style="width:100%;padding:11px;border:1px solid #cbd8e6;border-radius:8px;margin:7px 0;">
+            <option value="+">Mbledhje (+)</option>
+            <option value="-">Zbritje (−)</option>
+            <option value="*">Shumëzim (×)</option>
+            <option value="/">Pjesëtim (÷)</option>
+        </select>
+
+        <button onclick="calculate()">Llogarit</button>
+        <div class="result" id="calc-result"></div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">7. Testo njohuritë</h2>
+
+    <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+
+    <form id="quiz">
+
+        <div class="question">
+            <p>1. Sa janë këndet përkatëse kur dy drejtëza paralele priten nga një prerëse?</p>
+            <label><input type="radio" name="q1" value="a"> Plotësuese</label>
+            <label><input type="radio" name="q1" value="b"> Të barabarta</label>
+            <label><input type="radio" name="q1" value="c"> Gjithmonë 90°</label>
+        </div>
+
+        <div class="question">
+            <p>2. Sa është këndi përkatës me një kënd 72°?</p>
+            <label><input type="radio" name="q2" value="a"> 108°</label>
+            <label><input type="radio" name="q2" value="b"> 72°</label>
+            <label><input type="radio" name="q2" value="c"> 90°</label>
+        </div>
+
+        <div class="question">
+            <p>3. Sa është shuma e këndeve të brendshme në të njëjtën anë të prerëses?</p>
+            <label><input type="radio" name="q3" value="a"> 90°</label>
+            <label><input type="radio" name="q3" value="b"> 360°</label>
+            <label><input type="radio" name="q3" value="c"> 180°</label>
+        </div>
+
+        <div class="question">
+            <p>4. Njëri kënd është 130°. Sa është këndi tjetër në të njëjtën anë të prerëses?</p>
+            <label><input type="radio" name="q4" value="a"> 50°</label>
+            <label><input type="radio" name="q4" value="b"> 130°</label>
+            <label><input type="radio" name="q4" value="c"> 60°</label>
+        </div>
+
+        <div class="question">
+            <p>5. Këndet e ndërruara të brendshme janë:</p>
+            <label><input type="radio" name="q5" value="a"> Të barabarta</label>
+            <label><input type="radio" name="q5" value="b"> Gjithmonë plotësuese</label>
+            <label><input type="radio" name="q5" value="c"> Gjithmonë kënde të drejta</label>
+        </div>
+
+        <div class="question">
+            <p>6. Nëse 3x + 15 = 90, sa është x?</p>
+            <label><input type="radio" name="q6" value="a"> 20</label>
+            <label><input type="radio" name="q6" value="b"> 25</label>
+            <label><input type="radio" name="q6" value="c"> 30</label>
+        </div>
+
+        <div class="question">
+            <p>7. Nëse dy kënde përkatëse janë 4x dhe 100°, sa është x?</p>
+            <label><input type="radio" name="q7" value="a"> 20</label>
+            <label><input type="radio" name="q7" value="b"> 25</label>
+            <label><input type="radio" name="q7" value="c"> 30</label>
+        </div>
+
+        <div class="question">
+            <p>8. Dy kënde të brendshme në të njëjtën anë janë 65° dhe:</p>
+            <label><input type="radio" name="q8" value="a"> 65°</label>
+            <label><input type="radio" name="q8" value="b"> 105°</label>
+            <label><input type="radio" name="q8" value="c"> 115°</label>
+        </div>
+
+        <div class="question">
+            <p>9. Sa kënde formohen kur një prerëse pret dy drejtëza paralele?</p>
+            <label><input type="radio" name="q9" value="a"> 4</label>
+            <label><input type="radio" name="q9" value="b"> 6</label>
+            <label><input type="radio" name="q9" value="c"> 8</label>
+        </div>
+
+        <div class="question">
+            <p>10. Nëse dy kënde të brendshme në të njëjtën anë kanë masat x dhe 2x, sa është x?</p>
+            <label><input type="radio" name="q10" value="a"> 60°</label>
+            <label><input type="radio" name="q10" value="b"> 90°</label>
+            <label><input type="radio" name="q10" value="c"> 120°</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+        <button type="reset" onclick="resetQuiz()" style="background:#718096;margin-left:7px;">Rifillo testin</button>
+
+        <div id="test-result"></div>
+    </form>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">8. Përmbledhje</h2>
+
+    <ul>
+        <li>Këndet përkatëse janë të barabarta.</li>
+        <li>Këndet e ndërruara të brendshme janë të barabarta.</li>
+        <li>Këndet e ndërruara të jashtme janë të barabarta.</li>
+        <li>Këndet e brendshme në të njëjtën anë kanë shumën 180°.</li>
+        <li>Këndet ngjitur që formojnë një kënd të shtrirë kanë shumën 180°.</li>
+    </ul>
+
+    <div class="definition">
+        <strong>Mbaj mend:</strong> Para se të llogaritësh një kënd,
+        përcakto marrëdhënien e tij me këndin e njohur.
+        Kjo të ndihmon të zgjedhësh vetinë e duhur.
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h3>EDU SCIENCE</h3>
+    <p>Shkenca përmes dijes dhe teknologjisë.</p>
+    <p>Matematikë – Klasa 7</p>
+    <p>© 2026 EDU SCIENCE</p>
+</footer>
+
+<script>
+function calculate() {
+    const a = Number(document.getElementById("num1").value);
+    const b = Number(document.getElementById("num2").value);
+    const op = document.getElementById("operation").value;
+    const result = document.getElementById("calc-result");
+
+    if (
+        document.getElementById("num1").value === "" ||
+        document.getElementById("num2").value === ""
+    ) {
+        result.textContent = "Plotëso të dy numrat.";
+        return;
+    }
+
+    let answer;
+
+    if (op === "+") answer = a + b;
+    if (op === "-") answer = a - b;
+    if (op === "*") answer = a * b;
+
+    if (op === "/") {
+        if (b === 0) {
+            result.textContent = "Pjesëtimi me zero nuk lejohet.";
+            return;
+        }
+        answer = a / b;
+    }
+
+    result.textContent = "Rezultati: " + answer;
+}
+
+function checkQuiz() {
+    const answers = {
+        q1:"b",
+        q2:"b",
+        q3:"c",
+        q4:"a",
+        q5:"a",
+        q6:"b",
+        q7:"b",
+        q8:"c",
+        q9:"c",
+        q10:"a"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (let i = 1; i <= 10; i++) {
+        const selected = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers["q" + i]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("test-result");
+
+    if (unanswered > 0) {
+        result.style.background = "#fff7e8";
+        result.style.color = "#8a5b0b";
+        result.textContent =
+            "Ke lënë pa përgjigje " + unanswered +
+            " pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+        return;
+    }
+
+    let message = "";
+
+    if (score >= 9) {
+        message = "Shkëlqyeshëm! I ke kuptuar shumë mirë këto njohuri.";
+    } else if (score >= 7) {
+        message = "Shumë mirë! Vazhdo të ushtrohesh.";
+    } else if (score >= 5) {
+        message = "Rezultat i mirë, por duhet të përsërisësh disa koncepte.";
+    } else {
+        message = "Rishiko teorinë dhe shembujt, pastaj provo përsëri.";
+    }
+
+    result.style.background = "#eaf6ef";
+    result.style.color = "#176b45";
+    result.textContent =
+        "Rezultati: " + score + " nga 10. " + message;
+}
+
+function resetQuiz() {
+    const result = document.getElementById("test-result");
+    result.textContent = "";
+    result.style.background = "transparent";
+}
+</script>
+
+</body>
+</html>
