@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si të zgjidhësh problema me ekuacione në Matematikë 7. Shembuj të zgjidhur, problema nga jeta, ushtrime me nivele dhe test interaktiv.">
+<title>Problema që zgjidhen me ekuacione | Matematikë 7 – EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f3f7fc;
+  --text:#24364b;
+  --border:#dce6f1;
+  --green:#16865b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1769ad);
+  color:white;
+  padding:60px 8%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-content{max-width:760px;position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2}
+.hero p{font-size:17px;max-width:680px}
+.hero:after{
+  content:"x + 12 = 30";
+  position:absolute;
+  right:5%;
+  top:40%;
+  color:rgba(255,255,255,.12);
+  font-size:clamp(30px,5vw,60px);
+  font-weight:bold;
+  transform:rotate(-8deg);
+}
+.tag{
+  display:inline-block;
+  background:rgba(69,214,197,.17);
+  color:#8ff8e9;
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:13px;
+}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+  margin-bottom:24px;
+  box-shadow:0 5px 20px rgba(16,43,80,.06);
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:#1769ad}
+.formula{
+  background:#eaf4ff;
+  border-left:5px solid var(--blue);
+  padding:17px;
+  border-radius:9px;
+  margin:15px 0;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--navy);
+  text-align:center;
+  line-height:1.9;
+}
+.example{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:17px;
+  margin:17px 0;
+}
+.step{display:block;padding:4px 0;font-size:17px}
+.answer{color:var(--green);font-weight:bold}
+.tip{
+  background:#fff8e8;
+  border-left:5px solid #e6a23c;
+  padding:15px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.level{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#e8f2ff;
+  color:#145da0;
+  font-size:12px;
+  font-weight:bold;
+}
+.exercise{padding:12px 0;border-bottom:1px solid var(--border)}
+.exercise:last-child{border-bottom:0}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
+button:hover{background:var(--navy)}
+.calc{
+  background:var(--navy);
+  color:white;
+  border-radius:13px;
+  padding:20px;
+  max-width:420px;
+}
+.calc h3{color:white}
+.calc input{
+  width:100%;
+  max-width:none;
+  padding:13px;
+  font-size:21px;
+  text-align:right;
+  border:0;
+  border-radius:7px;
+}
+.calc select{
+  padding:10px;
+  border-radius:7px;
+  border:0;
+  font-size:17px;
+  margin-top:10px;
+}
+.calc-result{
+  background:white;
+  color:var(--navy);
+  padding:12px;
+  border-radius:7px;
+  margin-top:12px;
+  min-height:45px;
+  font-weight:bold;
+}
+.question{padding:15px 0;border-bottom:1px solid var(--border)}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.feedback{font-weight:bold;margin-top:12px}
+details{
+  background:#f4f8fd;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+summary{cursor:pointer;color:var(--blue);font-weight:bold}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+}
+@media(max-width:650px){
+  header{align-items:flex-start}
+  nav{width:100%}
+  nav a{margin:0 10px 0 0}
+  .hero{padding:45px 7%}
+  .hero:after{top:75%;right:0;font-size:25px}
+  .card{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="matematike-klasa-7.html">Klasa 7</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">MATEMATIKË · KLASA 7</span>
+    <h1>Problema që zgjidhen duke përdorur ekuacionet</h1>
+    <p>
+      Kalo nga një problem me fjalë te një ekuacion matematikor.
+      Mëso të dallosh të panjohurën, të ndërtosh barazinë dhe
+      të gjesh zgjidhjen hap pas hapi.
+    </p>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>Çfarë do të mësosh?</h2>
+<ul>
+<li>Të kuptosh çfarë kërkon një problem matematikor.</li>
+<li>Të dallosh të dhënat dhe madhësinë e panjohur.</li>
+<li>Të shprehësh të panjohurën me shkronjën x.</li>
+<li>Të ndërtosh një ekuacion nga përshkrimi me fjalë.</li>
+<li>Të zgjidhësh ekuacionin dhe të kontrollosh rezultatin.</li>
+<li>Të përdorësh ekuacionet në situata të jetës së përditshme.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>1. Si e kthejmë një problem në ekuacion?</h2>
+<p>
+Një problem matematikor shpesh përshkruan një situatë me fjalë.
+Për ta zgjidhur me ekuacion, duhet të përcaktojmë fillimisht
+çfarë nuk dimë.
+</p>
+
+<h3>Pesë hapa për zgjidhjen e një problemi</h3>
+<ol>
+<li><strong>Lexo problemin:</strong> kupto çfarë po ndodh dhe çfarë kërkohet.</li>
+<li><strong>Gjej të panjohurën:</strong> cakto një shkronjë, zakonisht x.</li>
+<li><strong>Ndërto ekuacionin:</strong> shpreh me veprime lidhjen mes të dhënave.</li>
+<li><strong>Zgjidh ekuacionin:</strong> gjej vlerën e x-it.</li>
+<li><strong>Kontrollo përgjigjen:</strong> zëvendëso vlerën në situatën fillestare.</li>
+</ol>
+
+<div class="tip">
+<strong>Mbaj mend:</strong> Mos fillo menjëherë të bësh veprime
+me numrat. Së pari kupto çfarë përfaqëson e panjohura dhe si
+lidhen të dhënat me njëra-tjetrën.
+</div>
+</section>
+
+<section class="card">
+<h2>2. Fjalë që na ndihmojnë të ndërtojmë ekuacionin</h2>
+<p>Disa shprehje në problem na tregojnë veprimin që duhet të përdorim.</p>
+<table style="width:100%;border-collapse:collapse">
+<tr style="background:#eaf4ff">
+<th style="padding:10px;text-align:left">Shprehja</th>
+<th style="padding:10px;text-align:left">Veprimi</th>
+<th style="padding:10px;text-align:left">Shembulli</th>
+</tr>
+<tr><td style="padding:9px;border-bottom:1px solid #ddd">Më shumë se</td><td style="padding:9px;border-bottom:1px solid #ddd">Mbledhje</td><td style="padding:9px;border-bottom:1px solid #ddd">x + 5</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid #ddd">Më pak se</td><td style="padding:9px;border-bottom:1px solid #ddd">Zbritje</td><td style="padding:9px;border-bottom:1px solid #ddd">x − 5</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid #ddd">Dyfishi i</td><td style="padding:9px;border-bottom:1px solid #ddd">Shumëzim me 2</td><td style="padding:9px;border-bottom:1px solid #ddd">2x</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid #ddd">Trefishi i</td><td style="padding:9px;border-bottom:1px solid #ddd">Shumëzim me 3</td><td style="padding:9px;border-bottom:1px solid #ddd">3x</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid #ddd">Gjysma e</td><td style="padding:9px;border-bottom:1px solid #ddd">Pjesëtim me 2</td><td style="padding:9px;border-bottom:1px solid #ddd">x : 2</td></tr>
+<tr><td style="padding:9px">Shuma është</td><td style="padding:9px">Barazi</td><td style="padding:9px">... = ...</td></tr>
+</table>
+<div class="tip">
+Kujdes me shprehjen “5 më pak se një numër”. Ajo shkruhet
+<strong>x − 5</strong>, jo 5 − x.
+</div>
+</section>
+
+<section class="card">
+<h2>3. Shembuj të zgjidhur hap pas hapi</h2>
+
+<div class="example">
+<span class="level">NIVELI BAZË</span>
+<h3>Shembulli 1 – Gjetja e një numri</h3>
+<p>
+Shuma e një numri dhe 8 është 23. Cili është numri?
+</p>
+<p><strong>Hapi 1:</strong> Shënojmë numrin e panjohur me x.</p>
+<p><strong>Hapi 2:</strong> Shuma e numrit dhe 8 është 23.</p>
+<div class="formula">x + 8 = 23</div>
+<p><strong>Hapi 3:</strong> Zgjidhim ekuacionin.</p>
+<div class="formula">
+x = 23 − 8<br>
+<span class="answer">x = 15</span>
+</div>
+<p><strong>Hapi 4 – Kontrolli:</strong> 15 + 8 = 23.</p>
+<p>Përgjigjja: Numri është 15.</p>
+</div>
+
+<div class="example">
+<span class="level">NIVELI BAZË</span>
+<h3>Shembulli 2 – Dyfishi i një numri</h3>
+<p>
+Dyfishi i një numri është 36. Gjej numrin.
+</p>
+<p>Le të jetë x numri i kërkuar.</p>
+<div class="formula">
+2x = 36<br>
+x = 36 : 2<br>
+<span class="answer">x = 18</span>
+</div>
+<p><strong>Kontrolli:</strong> 2 · 18 = 36.</p>
+<p>Përgjigjja: Numri është 18.</p>
+</div>
+
+<div class="example">
+<span class="level">NIVELI MESATAR</span>
+<h3>Shembulli 3 – Mosha</h3>
+<p>
+Ana është 5 vjet më e madhe se vëllai i saj.
+Së bashku kanë 25 vjet. Sa vjeç është secili?
+</p>
+<p>Le të jetë x mosha e vëllait.</p>
+<p>Atëherë mosha e Anës është x + 5.</p>
+<div class="formula">
+x + (x + 5) = 25<br>
+2x + 5 = 25<br>
+2x = 20<br>
+<span class="answer">x = 10</span>
+</div>
+<p>
+Vëllai është 10 vjeç. Ana është 10 + 5 = 15 vjeç.
+</p>
+<p><strong>Kontrolli:</strong> 10 + 15 = 25.</p>
+</div>
+
+<div class="example">
+<span class="level">NIVELI MESATAR</span>
+<h3>Shembulli 4 – Blerja në dyqan</h3>
+<p>
+Një nxënës blen 4 fletore me të njëjtin çmim dhe një stilolaps
+që kushton 2 euro. Gjithsej paguan 18 euro.
+Sa kushton një fletore?
+</p>
+<p>Le të jetë x çmimi i një fletoreje.</p>
+<div class="formula">
+4x + 2 = 18<br>
+4x = 18 − 2<br>
+4x = 16<br>
+<span class="answer">x = 4 euro</span>
+</div>
+<p><strong>Kontrolli:</strong> 4 · 4 + 2 = 18 euro.</p>
+</div>
+
+<div class="example">
+<span class="level">NIVELI I AVANCUAR</span>
+<h3>Shembulli 5 – Dy numra radhazi</h3>
+<p>
+Shuma e dy numrave natyrorë radhazi është 41.
+Gjej numrat.
+</p>
+<p>
+Le të jetë x numri i parë. Numri pasues është x + 1.
+</p>
+<div class="formula">
+x + (x + 1) = 41<br>
+2x + 1 = 41<br>
+2x = 40<br>
+<span class="answer">x = 20</span>
+</div>
+<p>
+Numrat janë 20 dhe 21.
+</p>
+<p><strong>Kontrolli:</strong> 20 + 21 = 41.</p>
+</div>
+
+<div class="example">
+<span class="level">NIVELI I AVANCUAR</span>
+<h3>Shembulli 6 – Numri dhe një pjesë e tij</h3>
+<p>
+Gjysma e një numri, e shtuar me 7, është 19.
+Gjej numrin.
+</p>
+<p>Le të jetë x numri i panjohur.</p>
+<div class="formula">
+x : 2 + 7 = 19<br>
+x : 2 = 19 − 7<br>
+x : 2 = 12<br>
+<span class="answer">x = 24</span>
+</div>
+<p><strong>Kontrolli:</strong> 24 : 2 + 7 = 12 + 7 = 19.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Problema nga jeta e përditshme</h2>
+
+<div class="example">
+<h3>Problemi 1 – Kursimi</h3>
+<p>
+Elira ka kursyer 15 euro. Çdo javë shton nga 5 euro.
+Sa javë i duhen që të ketë 50 euro?
+</p>
+<p>Le të jetë x numri i javëve.</p>
+<div class="formula">
+15 + 5x = 50<br>
+5x = 35<br>
+<span class="answer">x = 7 javë</span>
+</div>
+</div>
+
+<div class="example">
+<h3>Problemi 2 – Udhëtimi</h3>
+<p>
+Një biçiklist përshkon 12 km në ditë. Sa ditë i duhen
+për të përshkuar 84 km, nëse çdo ditë përshkon të njëjtën distancë?
+</p>
+<div class="formula">
+12x = 84<br>
+<span class="answer">x = 7 ditë</span>
+</div>
+</div>
+
+<div class="example">
+<h3>Problemi 3 – Biletat</h3>
+<p>
+Një familje blen 3 bileta me çmim të njëjtë dhe paguan
+gjithsej 24 euro. Sa kushton një biletë?
+</p>
+<div class="formula">
+3x = 24<br>
+<span class="answer">x = 8 euro</span>
+</div>
+</div>
+
+<div class="example">
+<h3>Problemi 4 – Gjatësia</h3>
+<p>
+Një drejtkëndësh ka gjerësi 5 cm dhe gjatësi x cm.
+Perimetri i tij është 26 cm. Gjej gjatësinë.
+</p>
+<p>Perimetri i drejtkëndëshit është dyfishi i shumës së gjatësisë dhe gjerësisë.</p>
+<div class="formula">
+2(x + 5) = 26<br>
+x + 5 = 13<br>
+<span class="answer">x = 8 cm</span>
+</div>
+<p>
+Kontrolli: 2(8 + 5) = 26 cm.
+</p>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Ushtrime për praktikë</h2>
+<p>Zgjidhi ushtrimet duke shkruar fillimisht ekuacionin.</p>
+
+<span class="level">NIVELI BAZË</span>
+<div class="exercise">1. Një numri i shtojmë 9 dhe marrim 24. Gjej numrin.</div>
+<div class="exercise">2. Katërfishi i një numri është 32. Gjej numrin.</div>
+<div class="exercise">3. Një numër i zvogëluar me 7 është 18. Gjej numrin.</div>
+<div class="exercise">4. Gjysma e një numri është 14. Gjej numrin.</div>
+<div class="exercise">5. Shuma e një numri dhe 16 është 40. Gjej numrin.</div>
+
+<details>
+<summary>Shiko përgjigjet e nivelit bazë</summary>
+<ol>
+<li>x = 15</li>
+<li>x = 8</li>
+<li>x = 25</li>
+<li>x = 28</li>
+<li>x = 24</li>
+</ol>
+</details>
+
+<br>
+<span class="level">NIVELI MESATAR</span>
+<div class="exercise">6. Dyfishi i një numri, i shtuar me 5, është 29.</div>
+<div class="exercise">7. Trefishi i një numri, i zvogëluar me 4, është 23.</div>
+<div class="exercise">8. Shuma e dy numrave të barabartë është 46. Gjej numrin.</div>
+<div class="exercise">9. Një numër pjesëtohet me 3 dhe rezultatit i shtohen 4. Përfundimi është 12. Gjej numrin.</div>
+<div class="exercise">10. Një numri i shtohet 6 dhe shuma shumëzohet me 2. Rezultati është 30. Gjej numrin.</div>
+
+<details>
+<summary>Shiko përgjigjet e nivelit mesatar</summary>
+<ol>
+<li>x = 12</li>
+<li>x = 9</li>
+<li>x = 23</li>
+<li>x = 24</li>
+<li>x = 9</li>
+</ol>
+</details>
+
+<br>
+<span class="level">NIVELI I AVANCUAR</span>
+<div class="exercise">11. Shuma e dy numrave natyrorë radhazi është 57. Gjej numrat.</div>
+<div class="exercise">12. Një numër është 8 më i madh se një numër tjetër. Shuma e tyre është 42. Gjej të dy numrat.</div>
+<div class="exercise">13. Mosha e babait është trefishi i moshës së djalit. Së bashku kanë 48 vjet. Gjej moshat.</div>
+<div class="exercise">14. Një drejtkëndësh ka gjatësi 3 cm më të madhe se gjerësia. Perimetri është 30 cm. Gjej përmasat.</div>
+<div class="exercise">15. Dyfishi i një numri, i shtuar me 7, është i barabartë me trefishin e numrit të zvogëluar me 5. Gjej numrin.</div>
+
+<details>
+<summary>Shiko përgjigjet e nivelit të avancuar</summary>
+<ol>
+<li>28 dhe 29</li>
+<li>17 dhe 25</li>
+<li>Djali 12 vjeç, babai 36 vjeç</li>
+<li>Gjerësia 6 cm, gjatësia 9 cm</li>
+<li>x = 12</li>
+</ol>
+</details>
+</section>
+
+<section class="card">
+<h2>6. Problema për t'i zgjidhur vetë</h2>
+<p>
+Këto problema kërkojnë që të mendosh, të zgjedhësh të panjohurën
+dhe të ndërtosh vetë ekuacionin.
+</p>
+
+<div class="exercise">
+<strong>1. Në bibliotekë:</strong>
+Në një raft ka 18 libra. Në një raft tjetër ka disa libra më shumë.
+Në të dy raftet së bashku janë 45 libra. Sa libra ka rafti i dytë?
+</div>
+
+<div class="exercise">
+<strong>2. Në dyqan:</strong>
+Një nxënës blen 5 fletore dhe paguan edhe 3 euro për një dosje.
+Gjithsej paguan 23 euro. Sa kushton një fletore?
+</div>
+
+<div class="exercise">
+<strong>3. Në sport:</strong>
+Një ekip shënon 4 pikë më shumë se dyfishi i pikëve të një ekipi tjetër.
+Nëse ekipi i parë ka 22 pikë, sa pikë ka ekipi i dytë?
+</div>
+
+<div class="exercise">
+<strong>4. Në kopsht:</strong>
+Një kopsht drejtkëndor ka gjatësi 4 m më të madhe se gjerësia.
+Perimetri është 32 m. Gjej gjatësinë dhe gjerësinë.
+</div>
+
+<div class="exercise">
+<strong>5. Kursimi:</strong>
+Një nxënës ka 20 euro dhe kursen çdo javë nga 6 euro.
+Pas sa javësh do të ketë 62 euro?
+</div>
+
+<details>
+<summary>Shiko përgjigjet</summary>
+<ol>
+<li>27 libra</li>
+<li>4 euro</li>
+<li>9 pikë</li>
+<li>Gjerësia 6 m, gjatësia 10 m</li>
+<li>7 javë</li>
+</ol>
+</details>
+</section>
+
+<section class="card">
+<h2>7. Kalkulator i thjeshtë</h2>
+<p>
+Përdore për veprimet bazë që të nevojiten gjatë zgjidhjes
+së problemeve.
+</p>
+
+<div class="calc">
+<h3>Kalkulatori EDU SCIENCE</h3>
+<input type="number" id="num1" placeholder="Numri i parë">
+<select id="operation" aria-label="Zgjidh veprimin">
+<option value="+">Mbledhje (+)</option>
+<option value="-">Zbritje (−)</option>
+<option value="*">Shumëzim (×)</option>
+<option value="/">Pjesëtim (÷)</option>
+</select>
+<br><br>
+<input type="number" id="num2" placeholder="Numri i dytë">
+<br><br>
+<button type="button" onclick="calculate()">Llogarit</button>
+<div class="calc-result" id="calcResult" aria-live="polite">
+Rezultati shfaqet këtu.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Test përfundimtar</h2>
+<p>Zgjidh alternativën e saktë. Testi ka 10 pyetje.</p>
+
+<form id="quiz">
+
+<div class="question">
+<strong>1. Një numri i shtojmë 7 dhe marrim 19. Sa është numri?</strong>
+<label><input type="radio" name="q1" value="a"> 10</label>
+<label><input type="radio" name="q1" value="b"> 12</label>
+<label><input type="radio" name="q1" value="c"> 14</label>
+</div>
+
+<div class="question">
+<strong>2. Dyfishi i një numri është 30. Sa është numri?</strong>
+<label><input type="radio" name="q2" value="a"> 15</label>
+<label><input type="radio" name="q2" value="b"> 20</label>
+<label><input type="radio" name="q2" value="c"> 12</label>
+</div>
+
+<div class="question">
+<strong>3. Cili ekuacion përshkruan këtë problem: trefishi i një numri është 27?</strong>
+<label><input type="radio" name="q3" value="a"> x + 3 = 27</label>
+<label><input type="radio" name="q3" value="b"> x : 3 = 27</label>
+<label><input type="radio" name="q3" value="c"> 3x = 27</label>
+</div>
+
+<div class="question">
+<strong>4. Një numri i shtojmë 5 dhe marrim 21. Sa është numri?</strong>
+<label><input type="radio" name="q4" value="a"> 15</label>
+<label><input type="radio" name="q4" value="b"> 16</label>
+<label><input type="radio" name="q4" value="c"> 17</label>
+</div>
+
+<div class="question">
+<strong>5. Tre fletore kushtojnë 12 euro. Sa kushton një fletore?</strong>
+<label><input type="radio" name="q5" value="a"> 3 euro</label>
+<label><input type="radio" name="q5" value="b"> 4 euro</label>
+<label><input type="radio" name="q5" value="c"> 6 euro</label>
+</div>
+
+<div class="question">
+<strong>6. Shuma e dy numrave radhazi është 25. Cilat janë numrat?</strong>
+<label><input type="radio" name="q6" value="a"> 11 dhe 14</label>
+<label><input type="radio" name="q6" value="b"> 12 dhe 13</label>
+<label><input type="radio" name="q6" value="c"> 10 dhe 15</label>
+</div>
+
+<div class="question">
+<strong>7. Një drejtkëndësh ka gjerësi 4 cm dhe perimetër 20 cm. Sa është gjatësia?</strong>
+<label><input type="radio" name="q7" value="a"> 6 cm</label>
+<label><input type="radio" name="q7" value="b"> 8 cm</label>
+<label><input type="radio" name="q7" value="c"> 5 cm</label>
+</div>
+
+<div class="question">
+<strong>8. Mosha e një prindi është trefishi i moshës së fëmijës.
+Së bashku kanë 40 vjet. Sa vjeç është fëmija?</strong>
+<label><input type="radio" name="q8" value="a"> 10 vjeç</label>
+<label><input type="radio" name="q8" value="b"> 12 vjeç</label>
+<label><input type="radio" name="q8" value="c"> 15 vjeç</label>
+</div>
+
+<div class="question">
+<strong>9. Cili është ekuacioni për problemin:
+një numër i zvogëluar me 8 është 17?</strong>
+<label><input type="radio" name="q9" value="a"> x + 8 = 17</label>
+<label><input type="radio" name="q9" value="b"> x − 8 = 17</label>
+<label><input type="radio" name="q9" value="c"> 8 − x = 17</label>
+</div>
+
+<div class="question">
+<strong>10. Një nxënës ka 10 euro dhe kursen nga 5 euro çdo javë.
+Pas sa javësh do të ketë 35 euro?</strong>
+<label><input type="radio" name="q10" value="a"> 4 javë</label>
+<label><input type="radio" name="q10" value="b"> 5 javë</label>
+<label><input type="radio" name="q10" value="c"> 6 javë</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kontrollo testin</button>
+<button type="reset" onclick="resetQuiz()" style="background:#64748b">Rifillo</button>
+<div id="quizResult" class="feedback" aria-live="polite"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>9. Përmbledhje</h2>
+<ul>
+<li>Lexojmë me kujdes problemin dhe kuptojmë çfarë kërkohet.</li>
+<li>Përcaktojmë të panjohurën dhe e shënojmë me x.</li>
+<li>Shprehim me ekuacion lidhjen midis të dhënave.</li>
+<li>Zgjidhim ekuacionin duke përdorur veprimet e kundërta.</li>
+<li>Kontrollojmë nëse përgjigjja plotëson kushtet e problemit.</li>
+<li>Shkruajmë përgjigjen me fjalë dhe me njësinë përkatëse, kur nevojitet.</li>
+</ul>
+<div class="formula">
+Problemi → Ekuacioni → Zgjidhja → Kontrolli → Përgjigjja
+</div>
+</section>
+
+</main>
+
+<footer>
+<p><strong>EDU SCIENCE</strong></p>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>Matematikë – Klasa 7</p>
+</footer>
+
+<script>
+function calculate(){
+  const aText=document.getElementById("num1").value;
+  const bText=document.getElementById("num2").value;
+  const result=document.getElementById("calcResult");
+  const op=document.getElementById("operation").value;
+
+  if(aText.trim()==="" || bText.trim()===""){
+    result.textContent="Plotëso të dy numrat.";
+    return;
+  }
+
+  const a=Number(aText);
+  const b=Number(bText);
+
+  if(!Number.isFinite(a)||!Number.isFinite(b)){
+    result.textContent="Vendos numra të vlefshëm.";
+    return;
+  }
+
+  if(op==="/" && b===0){
+    result.textContent="Pjesëtimi me zero nuk lejohet.";
+    return;
+  }
+
+  let answer;
+  if(op==="+") answer=a+b;
+  if(op==="-") answer=a-b;
+  if(op==="*") answer=a*b;
+  if(op==="/") answer=a/b;
+
+  result.textContent="Rezultati: "+answer;
+}
+
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"a",
+    q3:"c",
+    q4:"b",
+    q5:"b",
+    q6:"b",
+    q7:"a",
+    q8:"a",
+    q9:"b",
+    q10:"b"
+  };
+
+  let score=0;
+  let unanswered=0;
+
+  for(const question in answers){
+    const selected=document.querySelector('input[name="'+question+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[question]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(unanswered>0){
+    result.textContent="Ke lënë pa përgjigje "+unanswered+
+      " pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin.";
+    result.style.color="#b45309";
+    return;
+  }
+
+  let message="";
+  if(score===10) message="Shkëlqyeshëm! I ke zotëruar shumë mirë problemet me ekuacione.";
+  else if(score>=8) message="Shumë mirë! Ke kuptuar mënyrën e zgjidhjes.";
+  else if(score>=5) message="Rezultat i kënaqshëm. Rishiko shembujt dhe ushtrohu përsëri.";
+  else message="Duhet më shumë praktikë. Kthehu te shpjegimet dhe provo përsëri.";
+
+  result.textContent="Rezultati: "+score+" nga 10. "+message;
+  result.style.color=score>=8?"#16865b":"#b45309";
+}
+
+function resetQuiz(){
+  document.getElementById("quizResult").textContent="";
+}
+</script>
+
+</body>
+</html>
