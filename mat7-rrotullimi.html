@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rrotullimi në Matematikën 7. Shpjegime, shembuj të zgjidhur, simulator interaktiv, ushtrime dhe test.">
+<title>Rrotullimi | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef5fc;
+ --text:#26374b;
+ --green:#15966a;
+ --red:#dc5656;
+ --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--cyan)}
+header small{
+ display:block;
+ color:#c5d8ec;
+ font-size:11px;
+ letter-spacing:1px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#145da4);
+ color:white;
+ padding:55px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"↻  ⟳  ∠  △";
+ position:absolute;
+ right:4%;
+ top:30px;
+ font-size:65px;
+ color:rgba(255,255,255,.12);
+}
+.hero h1{font-size:clamp(28px,5vw,43px);margin:5px 0}
+.hero p{max-width:680px;color:#dcecff}
+.tag{
+ display:inline-block;
+ background:rgba(69,214,197,.18);
+ border:1px solid var(--cyan);
+ padding:5px 13px;
+ border-radius:20px;
+ font-size:12px;
+}
+.container{max-width:1050px;margin:auto;padding:30px 18px}
+.card{
+ background:white;
+ border-radius:15px;
+ padding:25px;
+ margin-bottom:23px;
+ box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:#155c9e;margin-top:20px}
+p{margin:10px 0}
+.info{
+ background:#eaf4ff;
+ border-left:4px solid var(--blue);
+ padding:15px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.tip{
+ background:#e9f8f3;
+ border-left:4px solid var(--green);
+ padding:14px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.example{
+ background:#f5f8fc;
+ padding:15px;
+ border-radius:10px;
+ margin:13px 0;
+}
+.levels{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+}
+.level{
+ border:1px solid #dce7f3;
+ padding:17px;
+ border-radius:11px;
+}
+.level b{color:var(--blue)}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.simulator{
+ background:#f5f9ff;
+ border:1px solid #dce8f5;
+ padding:17px;
+ border-radius:12px;
+}
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:15px 0;
+}
+.controls label{font-size:13px;flex:1;min-width:160px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select{
+ width:100%;
+ padding:9px;
+ border:1px solid #ccd8e6;
+ border-radius:7px;
+}
+button{
+ background:var(--blue);
+ color:white;
+ border:none;
+ border-radius:8px;
+ padding:11px 17px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{background:var(--navy)}
+.answer{
+ background:#f1f6fc;
+ padding:12px;
+ border-radius:8px;
+ margin-top:10px;
+}
+details{
+ margin:12px 0;
+ border:1px solid #dce7f3;
+ border-radius:9px;
+ padding:13px;
+ background:#fff;
+}
+summary{cursor:pointer;font-weight:bold;color:#155c9e}
+.question{padding:13px 0;border-bottom:1px solid #e5edf5}
+.question label{display:block;cursor:pointer}
+.result{font-weight:bold;margin-top:15px}
+footer{
+ background:var(--navy);
+ color:white;
+ text-align:center;
+ padding:25px;
+ font-size:13px;
+}
+@media(max-width:600px){
+ header{padding:15px}
+ nav{gap:10px}
+ .hero{padding:38px 20px}
+ .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span>
+  <small>SHKENCA PËRMES DIJES DHE TEKNOLOGJISË</small>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-7.html">Klasa 7</a>
+ </nav>
+</header>
+<section class="hero">
+ <span class="tag">MATEMATIKË • KLASA 7</span>
+ <h1>Rrotullimi</h1>
+ <p>
+  Mëso si rrotullohen figurat gjeometrike rreth një pike,
+  si përcaktohet këndi i rrotullimit dhe si ndryshon pozicioni
+  i një figure pa ndryshuar formën dhe madhësinë e saj.
+ </p>
+</section>
+<main class="container">
+<section class="card">
+<h2>1. Situatë problemore</h2>
+<p>
+Një akrep i orës lëviz rreth qendrës së orës. Gjatë lëvizjes,
+ai ndryshon drejtimin, por pika ku është i fiksuar mbetet e njëjtë.
+</p>
+<p>
+Nëse akrepi lëviz nga numri 12 te numri 3, sa gradë është rrotulluar?
+Po nëse lëviz nga 12 te 6?
+</p>
+<svg viewBox="0 0 500 250" role="img" aria-label="Dy pamje të rrotullimit të akrepit të orës">
+<circle cx="130" cy="120" r="85" fill="#f5f9ff" stroke="#1677d2" stroke-width="3"/>
+<circle cx="130" cy="120" r="5" fill="#102b50"/>
+<line x1="130" y1="120" x2="130" y2="48" stroke="#1677d2" stroke-width="6" stroke-linecap="round"/>
+<line x1="130" y1="120" x2="200" y2="120" stroke="#15966a" stroke-width="5" stroke-linecap="round"/>
+<path d="M130 68 A52 52 0 0 1 182 120" fill="none" stroke="#f0a43b" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="115" y="27" fill="#102b50" font-size="14">12</text>
+<text x="210" y="125" fill="#102b50" font-size="14">3</text>
+<text x="130" y="230" fill="#155c9e" text-anchor="middle" font-size="14">90°</text>
+<circle cx="365" cy="120" r="85" fill="#f5f9ff" stroke="#1677d2" stroke-width="3"/>
+<circle cx="365" cy="120" r="5" fill="#102b50"/>
+<line x1="365" y1="120" x2="365" y2="48" stroke="#1677d2" stroke-width="6" stroke-linecap="round"/>
+<line x1="365" y1="120" x2="365" y2="192" stroke="#15966a" stroke-width="5" stroke-linecap="round"/>
+<path d="M365 68 A52 52 0 0 1 365 172" fill="none" stroke="#f0a43b" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="350" y="27" fill="#102b50" font-size="14">12</text>
+<text x="350" y="225" fill="#102b50" font-size="14">6</text>
+<text x="365" y="245" fill="#155c9e" text-anchor="middle" font-size="14">180°</text>
+</svg>
+<div class="info">
+<b>Mendo:</b> Çfarë kanë të përbashkët të gjitha pozicionet
+e akrepit të orës? Cila është pika rreth së cilës ai rrotullohet?
+</div>
+</section>
+<section class="card">
+<h2>2. Rezultatet e të nxënit</h2>
+<div class="levels">
+ <div class="level">
+  <b>Niveli I – Njohja</b>
+  <p>Përkufizon rrotullimin dhe identifikon qendrën, këndin dhe drejtimin e rrotullimit.</p>
+ </div>
+ <div class="level">
+  <b>Niveli II – Zbatimi</b>
+  <p>Përcakton pozicionin e figurës pas një rrotullimi me kënd të dhënë.</p>
+ </div>
+ <div class="level">
+  <b>Niveli III – Arsyetimi</b>
+  <p>Zgjidh problema që përfshijnë rrotullimin dhe argumenton vetitë e figurës së rrotulluar.</p>
+ </div>
+</div>
+</section>
+<section class="card">
+<h2>3. Çfarë është rrotullimi?</h2>
+<p>
+Rrotullimi është një transformim gjeometrik gjatë të cilit një figurë
+ndryshon pozicion duke u kthyer rreth një pike të caktuar,
+e quajtur <b>qendra e rrotullimit</b>.
+</p>
+<p>Rrotullimi përcaktohet nga tri elemente:</p>
+<ul>
+<li><b>Qendra e rrotullimit (O):</b> pika fikse rreth së cilës rrotullohet figura.</li>
+<li><b>Këndi i rrotullimit:</b> madhësia e kthimit, e shprehur në gradë.</li>
+<li><b>Drejtimi:</b> orar ose kundërorar.</li>
+</ul>
+<h3>Këndet e rëndësishme të rrotullimit</h3>
+<div class="example">
+<ul>
+<li>90° – një çerek rrotullimi.</li>
+<li>180° – një gjysmë rrotullimi.</li>
+<li>270° – tre çerekë rrotullimi.</li>
+<li>360° – një rrotullim i plotë.</li>
+</ul>
+</div>
+<h3>Shembull ilustrues</h3>
+<svg viewBox="0 0 500 260" role="img" aria-label="Rrotullimi i një trekëndëshi rreth pikës O">
+<circle cx="250" cy="130" r="4" fill="#102b50"/>
+<text x="260" y="143" fill="#102b50" font-size="15">O</text>
+<path d="M250 130 L250 45 L305 105 Z" fill="#1677d2" fill-opacity=".3" stroke="#1677d2" stroke-width="3"/>
+<path d="M250 130 L335 130 L275 185 Z" fill="#15966a" fill-opacity=".3" stroke="#15966a" stroke-width="3"/>
+<path d="M250 35 A95 95 0 0 1 345 130" fill="none" stroke="#f0a43b" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="315" y="53" fill="#f0a43b" font-size="16">90°</text>
+<text x="250" y="240" text-anchor="middle" fill="#64748b" font-size="13">Pozicioni fillestar dhe ai i rrotulluar</text>
+</svg>
+<div class="tip">
+Rrotullimi nuk e ndryshon madhësinë dhe formën e figurës.
+Çdo pikë ruan të njëjtën largësi nga qendra e rrotullimit.
+</div>
+</section>
+<section class="card">
+<h2>4. Vetitë e rrotullimit</h2>
+<ol>
+<li>Qendra e rrotullimit mbetet e pandryshuar.</li>
+<li>Largësia e çdo pike nga qendra ruhet.</li>
+<li>Gjatësitë e segmenteve nuk ndryshojnë.</li>
+<li>Madhësitë e këndeve ruhen.</li>
+<li>Figura ruan formën dhe madhësinë.</li>
+<li>Orientimi i figurës ruhet gjatë rrotullimit.</li>
+</ol>
+<h3>Shembull i zgjidhur 1</h3>
+<div class="example">
+<p>Një pikë A ndodhet 5 cm larg qendrës O. Ajo rrotullohet me kënd 90°.</p>
+<p><b>Pyetje:</b> Sa do të jetë largësia e pikës së re A' nga O?</p>
+<p><b>Zgjidhje:</b> Rrotullimi ruan largësinë nga qendra.</p>
+<p>OA = OA' = 5 cm.</p>
+<b>Përgjigje: 5 cm.</b>
+</div>
+<h3>Shembull i zgjidhur 2</h3>
+<div class="example">
+<p>Një figurë rrotullohet 90° në drejtim orar dhe më pas 90° në drejtim orar përsëri.</p>
+<p><b>Zgjidhje:</b> Këndet mblidhen:</p>
+<p>90° + 90° = 180°.</p>
+<b>Përgjigje: Rrotullimi i përgjithshëm është 180°.</b>
+</div>
+<h3>Shembull i zgjidhur 3</h3>
+<div class="example">
+<p>Një figurë rrotullohet 270° kundërorar. Sa gradë është rrotullimi përkatës në drejtim orar?</p>
+<p><b>Zgjidhje:</b> Një rrotullim i plotë është 360°.</p>
+<p>360° - 270° = 90°.</p>
+<b>Përgjigje: 90° në drejtim orar.</b>
+</div>
+</section>
+<section class="card">
+<h2>5. Rrotullimi në sistemin koordinativ</h2>
+<p>
+Kur rrotullojmë një pikë rreth origjinës O(0,0), koordinatat
+e saj ndryshojnë sipas këndit dhe drejtimit të rrotullimit.
+</p>
+<table style="width:100%;border-collapse:collapse;text-align:center">
+<tr style="background:#eaf4ff">
+<th style="padding:9px;border:1px solid #d6e3f1">Rrotullimi</th>
+<th style="padding:9px;border:1px solid #d6e3f1">Pika A(x,y)</th>
+<th style="padding:9px;border:1px solid #d6e3f1">Pika A'</th>
+</tr>
+<tr><td style="padding:9px;border:1px solid #d6e3f1">90° kundërorar</td><td style="border:1px solid #d6e3f1">(x,y)</td><td style="border:1px solid #d6e3f1">(-y,x)</td></tr>
+<tr><td style="padding:9px;border:1px solid #d6e3f1">90° orar</td><td style="border:1px solid #d6e3f1">(x,y)</td><td style="border:1px solid #d6e3f1">(y,-x)</td></tr>
+<tr><td style="padding:9px;border:1px solid #d6e3f1">180°</td><td style="border:1px solid #d6e3f1">(x,y)</td><td style="border:1px solid #d6e3f1">(-x,-y)</td></tr>
+</table>
+<h3>Shembull i zgjidhur 4</h3>
+<div class="example">
+<p>Jepet A(2,3). Gjej pozicionin pas rrotullimit 90° kundërorar rreth origjinës.</p>
+<p>Rregulli: (x,y) → (-y,x).</p>
+<p>A(2,3) → A'(-3,2).</p>
+<b>Përgjigje: A'(-3,2).</b>
+</div>
+<h3>Shembull i zgjidhur 5</h3>
+<div class="example">
+<p>Jepet B(4,2). Rrotulloje 180° rreth origjinës.</p>
+<p>Rregulli: (x,y) → (-x,-y).</p>
+<p>B(4,2) → B'(-4,-2).</p>
+<b>Përgjigje: B'(-4,-2).</b>
+</div>
+</section>
+<section class="card">
+<h2>6. Simulator interaktiv – Rrotullimi i figurës</h2>
+<p>
+Ndrysho këndin dhe drejtimin e rrotullimit.
+Vëzhgo si ndryshon pozicioni i trekëndëshit rreth qendrës O.
+</p>
+<div class="simulator">
+ <div class="controls">
+  <label>Këndi i rrotullimit:
+   <input type="range" id="angle" min="0" max="360" value="90" step="15">
+   <b id="angleValue">90°</b>
+  </label>
+  <label>Drejtimi:
+   <select id="direction">
+    <option value="1">Kundërorar</option>
+    <option value="-1">Orar</option>
+   </select>
+  </label>
+ </div>
+ <svg viewBox="0 0 440 340" role="img" aria-label="Simulator grafik i rrotullimit të trekëndëshit">
+  <defs>
+   <pattern id="rotGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+    <path d="M25 0H0V25" fill="none" stroke="#e0e9f3" stroke-width="1"/>
+   </pattern>
+  </defs>
+  <rect x="15" y="10" width="410" height="310" fill="url(#rotGrid)"/>
+  <line x1="15" y1="165" x2="425" y2="165" stroke="#9aabc0" stroke-width="1"/>
+  <line x1="220" y1="10" x2="220" y2="320" stroke="#9aabc0" stroke-width="1"/>
+  <circle cx="220" cy="165" r="4" fill="#102b50"/>
+  <text x="231" y="180" font-size="12" fill="#102b50">O</text>
+  <path d="M220 165 L220 65 L300 165 Z"
+   fill="#1677d2" fill-opacity=".14"
+   stroke="#1677d2" stroke-width="2"
+   stroke-dasharray="5 4"/>
+  <polygon id="rotTriangle" points="220,165 220,65 300,165"
+   fill="#45d6c5" fill-opacity=".45"
+   stroke="#15966a" stroke-width="3"/>
+  <path id="rotArc" d="" fill="none" stroke="#f0a43b" stroke-width="3"/>
+ </svg>
+ <div class="answer" id="rotResult" aria-live="polite"></div>
+ <button type="button" id="resetRotation">Rivendos rrotullimin</button>
+</div>
+</section>
+<section class="card">
+<h2>7. Ushtrime të zgjidhura</h2>
+<div class="example">
+<b>Ushtrimi 1.</b>
+<p>Një pikë ndodhet 8 cm larg qendrës së rrotullimit. Sa është largësia pas rrotullimit?</p>
+<p><b>Zgjidhje:</b> Largësia ruhet.</p>
+<b>Përgjigje: 8 cm.</b>
+</div>
+<div class="example">
+<b>Ushtrimi 2.</b>
+<p>Një figurë rrotullohet 90° kundërorar dhe më pas 180° kundërorar. Gjej këndin e përgjithshëm.</p>
+<p>90° + 180° = 270°.</p>
+<b>Përgjigje: 270° kundërorar.</b>
+</div>
+<div class="example">
+<b>Ushtrimi 3.</b>
+<p>Gjej pikën simetrike të rrotulluar 90° orar të pikës C(3,2) rreth origjinës.</p>
+<p>Rregulli: (x,y) → (y,-x).</p>
+<p>C(3,2) → C'(2,-3).</p>
+<b>Përgjigje: C'(2,-3).</b>
+</div>
+</section>
+<section class="card">
+<h2>8. Ushtrime për nxënësit</h2>
+<h3>Niveli I – Njohja</h3>
+<details>
+<summary>Ushtrimi 1</summary>
+<p>Si quhet pika rreth së cilës rrotullohet figura?</p>
+<p><b>Përgjigje:</b> Qendra e rrotullimit.</p>
+</details>
+<details>
+<summary>Ushtrimi 2</summary>
+<p>Sa gradë ka një gjysmë rrotullimi?</p>
+<p><b>Përgjigje:</b> 180°.</p>
+</details>
+<details>
+<summary>Ushtrimi 3</summary>
+<p>A ndryshon madhësia e figurës gjatë rrotullimit?</p>
+<p><b>Përgjigje:</b> Jo.</p>
+</details>
+<h3>Niveli II – Zbatimi</h3>
+<details>
+<summary>Ushtrimi 4</summary>
+<p>Gjej pasqyrimin rrotullues 90° kundërorar të pikës A(3,1).</p>
+<p><b>Përgjigje:</b> A'(-1,3).</p>
+</details>
+<details>
+<summary>Ushtrimi 5</summary>
+<p>Gjej rrotullimin 180° të pikës B(-2,4).</p>
+<p><b>Përgjigje:</b> B'(2,-4).</p>
+</details>
+<details>
+<summary>Ushtrimi 6</summary>
+<p>Një figurë rrotullohet 90° orar dhe më pas 90° kundërorar. Ku përfundon?</p>
+<p><b>Përgjigje:</b> Në pozicionin fillestar, sepse rrotullimet kanë kënde të barabarta dhe drejtime të kundërta.</p>
+</details>
+<h3>Niveli III – Arsyetimi</h3>
+<details>
+<summary>Ushtrimi 7</summary>
+<p>Një pikë A ndodhet në koordinatat (2,5). Ajo rrotullohet 90° kundërorar dhe pastaj 180° rreth origjinës. Gjej pozicionin përfundimtar.</p>
+<p><b>Zgjidhje:</b></p>
+<p>Pas 90°: (2,5) → (-5,2).</p>
+<p>Pas 180°: (-5,2) → (5,-2).</p>
+<p><b>Përgjigje: (5,-2).</b></p>
+</details>
+<details>
+<summary>Ushtrimi 8</summary>
+<p>Një rrotë ka një shenjë në një pikë të buzës së saj. Rrezja është 20 cm. Sa është largësia e shenjës nga qendra pasi rrota rrotullohet 270°?</p>
+<p><b>Përgjigje:</b> 20 cm. Rrotullimi ruan largësinë nga qendra.</p>
+</details>
+<details>
+<summary>Ushtrimi 9 – Nga jeta reale</summary>
+<p>Një ventilator ka tri fletëza të vendosura në mënyrë të barabartë rreth qendrës. Sa gradë duhet të rrotullohet që një fletëz të zërë pozicionin e fletëzës tjetër fqinje?</p>
+<p><b>Zgjidhje:</b> 360° : 3 = 120°.</p>
+<p><b>Përgjigje:</b> 120°.</p>
+</details>
+</section>
+<section class="card">
+<h2>9. Test përmbledhës</h2>
+<p>Zgjidh alternativën e saktë.</p>
+<form id="quiz">
+<div class="question">
+<b>1. Rrotullimi përcaktohet nga:</b>
+<label><input type="radio" name="q1" value="a"> Qendra, këndi dhe drejtimi</label>
+<label><input type="radio" name="q1" value="b"> Vetëm gjatësia</label>
+<label><input type="radio" name="q1" value="c"> Vetëm forma</label>
+</div>
+<div class="question">
+<b>2. Një gjysmë rrotullimi është:</b>
+<label><input type="radio" name="q2" value="a"> 90°</label>
+<label><input type="radio" name="q2" value="b"> 180°</label>
+<label><input type="radio" name="q2" value="c"> 360°</label>
+</div>
+<div class="question">
+<b>3. Rrotullimi 90° kundërorar i A(2,3) është:</b>
+<label><input type="radio" name="q3" value="a"> (3,-2)</label>
+<label><input type="radio" name="q3" value="b"> (-2,-3)</label>
+<label><input type="radio" name="q3" value="c"> (-3,2)</label>
+</div>
+<div class="question">
+<b>4. Rrotullimi 180° i B(3,-4) është:</b>
+<label><input type="radio" name="q4" value="a"> (-3,4)</label>
+<label><input type="radio" name="q4" value="b"> (3,4)</label>
+<label><input type="radio" name="q4" value="c"> (-3,-4)</label>
+</div>
+<div class="question">
+<b>5. Çfarë ndodh me largësinë nga qendra?</b>
+<label><input type="radio" name="q5" value="a"> Dyfishohet</label>
+<label><input type="radio" name="q5" value="b"> Ruhet</label>
+<label><input type="radio" name="q5" value="c"> Zvogëlohet</label>
+</div>
+<div class="question">
+<b>6. Një figurë rrotullohet 270° kundërorar. Rrotullimi përkatës orar është:</b>
+<label><input type="radio" name="q6" value="a"> 180°</label>
+<label><input type="radio" name="q6" value="b"> 270°</label>
+<label><input type="radio" name="q6" value="c"> 90°</label>
+</div>
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo testin</button>
+<div class="result" id="quizResult" aria-live="polite"></div>
+</form>
+</section>
+<section class="card">
+<h2>10. Përmbledhje</h2>
+<ul>
+<li>Rrotullimi është transformim rreth një qendre fikse.</li>
+<li>Përcaktohet nga qendra, këndi dhe drejtimi.</li>
+<li>Një rrotullim i plotë është 360°.</li>
+<li>Rrotullimi ruan largësitë nga qendra.</li>
+<li>Ruhet forma dhe madhësia e figurës.</li>
+<li>Rrotullimet e njëpasnjëshme në të njëjtin drejtim kanë kënd të përgjithshëm sa shuma e këndeve.</li>
+</ul>
+<div class="tip">
+<b>Detyrë praktike:</b> Vizato një trekëndësh në letër.
+Shëno një pikë si qendër rrotullimi dhe ndërto pozicionin e ri
+pas një rrotullimi 90° dhe pastaj 180°. Krahaso pozicionet.
+</div>
+</section>
+</main>
+<footer>
+<b>EDU SCIENCE</b><br>
+Shkenca përmes dijes dhe teknologjisë.<br>
+Matematikë 7 • Rrotullimi
+</footer>
+<script>
+const angleInput=document.getElementById("angle");
+const directionInput=document.getElementById("direction");
+function updateRotation(){
+ const angle=Number(angleInput.value);
+ const direction=Number(directionInput.value);
+ const signed=angle*direction;
+ const rad=signed*Math.PI/180;
+ document.getElementById("angleValue").textContent=angle+"°";
+ const cx=220,cy=165;
+ const original=[
+  [0,-100],
+  [80,0],
+  [0,0]
+ ];
+ const rotated=original.map(([x,y])=>{
+  return [
+   cx+x*Math.cos(rad)-y*Math.sin(rad),
+   cy+x*Math.sin(rad)+y*Math.cos(rad)
+  ];
+ });
+ document.getElementById("rotTriangle").setAttribute(
+  "points",rotated.map(p=>p.join(",")).join(" ")
+ );
+ const start=-Math.PI/2;
+ const end=start+rad;
+ const radius=65;
+ const x1=cx+radius*Math.cos(start);
+ const y1=cy+radius*Math.sin(start);
+ const x2=cx+radius*Math.cos(end);
+ const y2=cy+radius*Math.sin(end);
+ const large=Math.abs(signed)>180?1:0;
+ const sweep=signed>=0?1:0;
+ document.getElementById("rotArc").setAttribute(
+  "d",angle===0?"":`M ${x1} ${y1} A ${radius} ${radius} 0 ${large} ${sweep} ${x2} ${y2}`
+ );
+ const directionText=direction===1?"kundërorar":"orar";
+ document.getElementById("rotResult").innerHTML=
+ `<b>Rrotullimi:</b> ${angle}° ${directionText}.<br>
+ <b>Këndi:</b> ${signed}°.<br>
+ <small>Vëzhgo ndryshimin e pozicionit të trekëndëshit.
+ Forma dhe madhësia mbeten të pandryshuara.</small>`;
+}
+angleInput.addEventListener("input",updateRotation);
+directionInput.addEventListener("change",updateRotation);
+document.getElementById("resetRotation").addEventListener("click",()=>{
+ angleInput.value=90;
+ directionInput.value=1;
+ updateRotation();
+});
+updateRotation();
+function checkQuiz(){
+ const answers={
+  q1:"a",q2:"b",q3:"c",
+  q4:"a",q5:"b",q6:"c"
+ };
+ let score=0;
+ let unanswered=0;
+ for(let i=1;i<=6;i++){
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!selected)unanswered++;
+  else if(selected.value===answers["q"+i])score++;
+ }
+ const percent=Math.round(score/6*100);
+ let message=score===6?
+ "Shkëlqyeshëm! I ke kuptuar të gjitha konceptet.":
+ score>=4?
+ "Punë e mirë! Përsërit pyetjet ku ke gabuar.":
+ "Përsërit shpjegimet dhe shembujt përpara se të provosh përsëri.";
+ document.getElementById("quizResult").innerHTML=
+ `Rezultati: ${score}/6 (${percent}%).<br>${message}`+
+ (unanswered?`<br>Pyetje pa përgjigje: ${unanswered}.`:"");
+}
+</script>
+</body>
+</html>
