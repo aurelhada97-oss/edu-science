@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso paraqitjen e të dhënave me diagram rrethor në Matematikën 7 përmes shembujve, simulimeve dhe ushtrimeve.">
+<title>Diagrami rrethor | Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26364a;
+  --muted:#65758b;
+  --border:#dce7f2;
+  --green:#16845b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--cyan)}
+nav a{color:white;text-decoration:none;margin-left:17px;font-size:14px}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1677d2);
+  color:white;
+  padding:48px 7%;
+  text-align:center;
+}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{max-width:750px;margin:auto;color:#e1efff}
+.hero-icon{font-size:48px;margin-bottom:8px}
+.container{max-width:1050px;margin:25px auto;padding:0 16px}
+.back{
+  display:inline-block;
+  background:white;
+  color:var(--blue);
+  padding:11px 17px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  border:1px solid var(--border);
+  margin-bottom:20px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:0 4px 14px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+.tag{
+  display:inline-block;
+  background:#e5f5ff;
+  color:#1265ae;
+  padding:5px 11px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.situation{
+  border-left:5px solid var(--cyan);
+  background:#effbf9;
+  padding:17px;
+  border-radius:9px;
+}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.result{
+  background:#f4f8fd;
+  border-radius:12px;
+  padding:15px;
+  border-top:4px solid var(--blue);
+}
+.result strong{display:block;color:var(--navy);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--border);padding:11px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.key{
+  background:#fff8e9;
+  border:1px solid #f1d9a8;
+  border-radius:10px;
+  padding:13px;
+  margin:13px 0;
+}
+.example{background:#f4f8fd;padding:15px;border-radius:10px;margin:12px 0}
+.formula{
+  background:#eaf7ff;
+  color:var(--navy);
+  padding:13px;
+  border-radius:9px;
+  text-align:center;
+  font-weight:bold;
+  font-size:18px;
+  margin:12px 0;
+}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.chart-wrap{display:flex;justify-content:center;align-items:center;min-height:270px}
+svg{max-width:100%;height:auto}
+.legend{display:grid;gap:9px}
+.legend div{display:flex;align-items:center;gap:9px}
+.dot{width:15px;height:15px;border-radius:4px;display:inline-block;flex-shrink:0}
+.exercise{padding:14px 0;border-bottom:1px solid var(--border)}
+.level{
+  color:white;background:var(--blue);display:inline-block;
+  padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold;
+}
+button{
+  border:0;background:var(--blue);color:white;
+  padding:11px 17px;border-radius:9px;font-weight:bold;
+  cursor:pointer;margin:6px 4px 6px 0;
+}
+button:hover{background:var(--navy)}
+input[type=number]{
+  width:85px;padding:9px;border:1px solid var(--border);
+  border-radius:7px;font-size:15px;
+}
+select{
+  padding:9px;border:1px solid var(--border);border-radius:7px;
+  background:white;font-size:15px;
+}
+.answer{
+  display:none;background:#effbf5;border-left:4px solid var(--green);
+  padding:12px;margin-top:9px;border-radius:7px;
+}
+.quiz-question{padding:14px 0;border-bottom:1px solid var(--border)}
+.quiz-question label{display:block;margin:5px 0;cursor:pointer}
+#resultTest,#simResult{
+  font-weight:bold;margin-top:15px;padding:13px;border-radius:9px;
+}
+footer{background:var(--navy);color:white;text-align:center;padding:22px;margin-top:35px}
+@media(max-width:700px){
+  .results{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr}
+  .hero h1{font-size:27px}
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px}
+  .card{padding:17px}
+  table{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-7.html">Matematikë 7</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-icon">📊 ◔</div>
+  <h1>Paraqitja e të dhënave me diagram rrethor</h1>
+  <p>Mëso si të paraqesësh të dhënat në një rreth të ndarë në sektorë dhe si të krahasosh pjesët e një tërësie.</p>
+</section>
+
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+
+<section class="card">
+  <span class="tag">1. Situatë nga jeta e përditshme</span>
+  <h2>Si e kalojnë kohën e lirë nxënësit?</h2>
+  <div class="situation">
+    Në një klasë të shtatë u pyetën 40 nxënës se cili aktivitet u pëlqen më shumë në kohën e lirë. Përgjigjet ishin:
+    <ul>
+      <li>Sport: 16 nxënës</li>
+      <li>Lexim: 8 nxënës</li>
+      <li>Muzikë: 10 nxënës</li>
+      <li>Vizatim: 6 nxënës</li>
+    </ul>
+    Si mund t'i paraqesim këto të dhëna në një diagram të vetëm, në mënyrë që të shohim lehtë pjesën që zë secili aktivitet?
+  </div>
+  <p>Për këtë përdorim <strong>diagramin rrethor</strong>.</p>
+</section>
+
+<section class="card" id="rezultatet">
+  <span class="tag">2. Rezultatet e të nxënit</span>
+  <h2>Në fund të mësimit, nxënësi:</h2>
+  <div class="results">
+    <div class="result">
+      <strong>Niveli bazë</strong>
+      Identifikon diagramin rrethor dhe dallon sektorët e tij.
+    </div>
+    <div class="result">
+      <strong>Niveli mesatar</strong>
+      Llogarit këndet e sektorëve dhe ndërton një diagram rrethor nga të dhënat.
+    </div>
+    <div class="result">
+      <strong>Niveli i lartë</strong>
+      Interpreton, krahason dhe nxjerr përfundime nga të dhënat e paraqitura në diagram rrethor.
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="tag">3. Shpjegimi i mësimit</span>
+  <h2>Çfarë është diagrami rrethor?</h2>
+  <p><strong>Diagrami rrethor</strong> është një paraqitje grafike e të dhënave me anë të një rrethi të ndarë në sektorë. Çdo sektor paraqet një pjesë të tërësisë.</p>
+  <p>Një rreth i plotë ka këndin 360°. Prandaj, shuma e këndeve të të gjithë sektorëve është gjithmonë 360°.</p>
+
+  <div class="formula">Këndi i sektorit = (Vlera e kategorisë ÷ Shuma e të dhënave) × 360°</div>
+
+  <h3>Hapat për ndërtimin e diagramit rrethor</h3>
+  <ol>
+    <li>Gjejmë shumën e të gjitha të dhënave.</li>
+    <li>Llogarisim këndin që përfaqëson secila kategori.</li>
+    <li>Vizatojmë një rreth me kompas.</li>
+    <li>Me këndmatës ndërtojmë sektorët sipas këndeve të llogaritura.</li>
+    <li>Vendosim ngjyra, emërtime dhe titullin e diagramit.</li>
+  </ol>
+
+  <div class="key">
+    <strong>Kujto:</strong> Të gjitha këndet e sektorëve së bashku duhet të japin 360°.
+  </div>
+</section>
+
+<section class="card">
+  <span class="tag">4. Shembull i zgjidhur</span>
+  <h2>Ndërtojmë diagramin e aktiviteteve</h2>
+  <p>Nga anketa me 40 nxënës kemi këto të dhëna:</p>
+  <table>
+    <tr><th>Aktiviteti</th><th>Numri i nxënësve</th><th>Këndi i sektorit</th></tr>
+    <tr><td>Sport</td><td>16</td><td>144°</td></tr>
+    <tr><td>Lexim</td><td>8</td><td>72°</td></tr>
+    <tr><td>Muzikë</td><td>10</td><td>90°</td></tr>
+    <tr><td>Vizatim</td><td>6</td><td>54°</td></tr>
+    <tr><th>Gjithsej</th><th>40</th><th>360°</th></tr>
+  </table>
+
+  <h3>Si llogaritet këndi për sportin?</h3>
+  <div class="example">
+    Kemi 16 nxënës nga 40 gjithsej.
+    <p>16 ÷ 40 × 360° = 0,4 × 360° = <strong>144°</strong></p>
+  </div>
+
+  <h3>Diagrami rrethor</h3>
+  <div class="results-grid">
+    <div class="chart-wrap">
+      <svg viewBox="0 0 260 260" width="260" role="img" aria-label="Diagram rrethor i aktiviteteve të preferuara">
+        <path d="M130 130 L130 20 A110 110 0 0 1 194.66 219.0 Z" fill="#1677d2" stroke="white" stroke-width="2"/>
+        <path d="M130 130 L194.66 219.0 A110 110 0 0 1 59.3 214.3 Z" fill="#45b89f" stroke="white" stroke-width="2"/>
+        <path d="M130 130 L59.3 214.3 A110 110 0 0 1 25.4 101.5 Z" fill="#f1b94b" stroke="white" stroke-width="2"/>
+        <path d="M130 130 L25.4 101.5 A110 110 0 0 1 130 20 Z" fill="#9274d8" stroke="white" stroke-width="2"/>
+        <circle cx="130" cy="130" r="3" fill="white"/>
+      </svg>
+    </div>
+    <div class="legend">
+      <div><span class="dot" style="background:#1677d2"></span> Sport – 16 nxënës (144°)</div>
+      <div><span class="dot" style="background:#45b89f"></span> Lexim – 8 nxënës (72°)</div>
+      <div><span class="dot" style="background:#f1b94b"></span> Muzikë – 10 nxënës (90°)</div>
+      <div><span class="dot" style="background:#9274d8"></span> Vizatim – 6 nxënës (54°)</div>
+    </div>
+  </div>
+
+  <div class="example">
+    <strong>Kontrollojmë:</strong><br>
+    144° + 72° + 90° + 54° = <strong>360°</strong>.<br>
+    Pra, llogaritjet janë të sakta.
+  </div>
+</section>
+
+<section class="card">
+  <span class="tag">5. Shembuj të tjerë të zgjidhur</span>
+  <h2>Ushtrime me zgjidhje hap pas hapi</h2>
+
+  <div class="example">
+    <h3>Shembulli 1 – Lëndët e preferuara</h3>
+    Në një klasë me 30 nxënës, 10 pëlqejnë matematikën, 5 fizikën dhe 15 biologjinë.
+    <p><strong>Zgjidhja:</strong></p>
+    <ul>
+      <li>Matematikë: 10 ÷ 30 × 360° = 120°.</li>
+      <li>Fizikë: 5 ÷ 30 × 360° = 60°.</li>
+      <li>Biologji: 15 ÷ 30 × 360° = 180°.</li>
+    </ul>
+    Kontrolli: 120° + 60° + 180° = 360°.
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 2 – Shpenzimet mujore</h3>
+    Një familje shpenzon 600 euro në muaj:
+    <ul>
+      <li>Ushqime: 300 euro</li>
+      <li>Transport: 150 euro</li>
+      <li>Fatura: 90 euro</li>
+      <li>Të tjera: 60 euro</li>
+    </ul>
+    <p><strong>Zgjidhja:</strong></p>
+    <ul>
+      <li>Ushqime: 300 ÷ 600 × 360° = 180°.</li>
+      <li>Transport: 150 ÷ 600 × 360° = 90°.</li>
+      <li>Fatura: 90 ÷ 600 × 360° = 54°.</li>
+      <li>Të tjera: 60 ÷ 600 × 360° = 36°.</li>
+    </ul>
+    Kategoria më e madhe është ushqimi.
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 3 – Gjejmë numrin nga këndi</h3>
+    Në një diagram rrethor, sektori i sportit ka kënd 90°. Nëse gjithsej janë pyetur 40 nxënës, sa nxënës pëlqejnë sportin?
+    <p><strong>Zgjidhja:</strong></p>
+    90° ÷ 360° × 40 = 10 nxënës.
+  </div>
+</section>
+
+<section class="card" id="simulimi">
+  <span class="tag">6. Simulim interaktiv</span>
+  <h2>Ndërto diagramin tënd rrethor</h2>
+  <p>Ndrysho vlerat e kategorive dhe shiko si ndryshojnë sektorët e diagramit. Vlerat duhet të jenë numra pozitivë ose zero dhe shuma duhet të jetë më e madhe se zero.</p>
+
+  <div class="results-grid">
+    <div>
+      <label>Sport: <input type="number" id="v1" min="0" max="1000" value="16"></label><br><br>
+      <label>Lexim: <input type="number" id="v2" min="0" max="1000" value="8"></label><br><br>
+      <label>Muzikë: <input type="number" id="v3" min="0" max="1000" value="10"></label><br><br>
+      <label>Vizatim: <input type="number" id="v4" min="0" max="1000" value="6"></label><br>
+      <button type="button" onclick="drawChart()">Ndërto diagramin</button>
+      <div id="simResult"></div>
+    </div>
+    <div class="chart-wrap">
+      <svg id="interactiveChart" viewBox="0 0 260 260" width="260" role="img" aria-label="Diagram rrethor interaktiv">
+        <circle cx="130" cy="130" r="110" fill="#e5edf5"/>
+      </svg>
+    </div>
+  </div>
+  <div id="angleList"></div>
+</section>
+
+<section class="card">
+  <span class="tag">7. Ushtrime</span>
+  <h2>Provo njohuritë e tua</h2>
+
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <p><strong>1.</strong> Sa gradë ka një rreth i plotë?</p>
+    <button onclick="showAnswer('a1')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a1">Një rreth i plotë ka 360°.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <p><strong>2.</strong> Nëse një sektor ka kënd 90°, çfarë pjese të rrethit përfaqëson?</p>
+    <button onclick="showAnswer('a2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a2">90 ÷ 360 = 1/4. Pra, një të katërtën e rrethit.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <p><strong>3.</strong> Nga 40 nxënës, 10 pëlqejnë muzikën. Gjej këndin e sektorit të muzikës.</p>
+    <button onclick="showAnswer('a3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a3">10 ÷ 40 × 360° = 90°.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <p><strong>4.</strong> Në një anketë me 50 nxënës, 20 pëlqejnë futbollin. Sa gradë duhet të ketë sektori i futbollit?</p>
+    <button onclick="showAnswer('a4')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a4">20 ÷ 50 × 360° = 144°.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <p><strong>5.</strong> Një sektor ka kënd 72° dhe gjithsej janë pyetur 50 persona. Sa persona përfaqëson sektori?</p>
+    <button onclick="showAnswer('a5')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a5">72 ÷ 360 × 50 = 10 persona.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Niveli i lartë</span>
+    <p><strong>6.</strong> Në një diagram rrethor, tri kategori kanë kënde 120°, 90° dhe 60°. Gjej këndin e kategorisë së katërt.</p>
+    <button onclick="showAnswer('a6')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a6">360° − (120° + 90° + 60°) = 90°.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Niveli i lartë</span>
+    <p><strong>7.</strong> Një klasë ka 36 nxënës. Në diagramin rrethor, sektori i leximit ka kënd 100°. A mund të përfaqësojë ky sektor një numër të plotë nxënësish? Argumento.</p>
+    <button onclick="showAnswer('a7')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a7">100 ÷ 360 × 36 = 10 nxënës. Po, sepse rezultati është numër i plotë.</div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Niveli i lartë</span>
+    <p><strong>8.</strong> Në një anketë me 60 nxënës, 18 pëlqejnë sportin, 12 muzikën dhe 15 leximin. Pjesa tjetër pëlqen vizatimin. Gjej numrin e nxënësve dhe këndin e sektorit të vizatimit.</p>
+    <button onclick="showAnswer('a8')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a8">60 − (18 + 12 + 15) = 15 nxënës. Këndi: 15 ÷ 60 × 360° = 90°.</div>
+  </div>
+</section>
+
+<section class="card">
+  <span class="tag">8. Test interaktiv</span>
+  <h2>Kontrollo njohuritë</h2>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Sa gradë ka rrethi i plotë?</strong>
+      <label><input type="radio" name="q1" value="a"> 180°</label>
+      <label><input type="radio" name="q1" value="b"> 360°</label>
+      <label><input type="radio" name="q1" value="c"> 90°</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>2. Cila formulë përdoret për këndin e sektorit?</strong>
+      <label><input type="radio" name="q2" value="a"> Vlera ÷ Shuma × 360°</label>
+      <label><input type="radio" name="q2" value="b"> Vlera × Shuma</label>
+      <label><input type="radio" name="q2" value="c"> Shuma ÷ 360°</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>3. Sa është këndi i sektorit që përfaqëson 10 nga 40 nxënës?</strong>
+      <label><input type="radio" name="q3" value="a"> 45°</label>
+      <label><input type="radio" name="q3" value="b"> 90°</label>
+      <label><input type="radio" name="q3" value="c"> 120°</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>4. Nëse një sektor ka kënd 180°, çfarë pjese të rrethit përfaqëson?</strong>
+      <label><input type="radio" name="q4" value="a"> Gjysmën</label>
+      <label><input type="radio" name="q4" value="b"> Një të katërtën</label>
+      <label><input type="radio" name="q4" value="c"> Tërë rrethin</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>5. Nëse shuma e tre sektorëve është 250°, sa është këndi i sektorit të katërt?</strong>
+      <label><input type="radio" name="q5" value="a"> 100°</label>
+      <label><input type="radio" name="q5" value="b"> 110°</label>
+      <label><input type="radio" name="q5" value="c"> 120°</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>6. Nëse 20 nga 80 persona zgjedhin një kategori, sa është këndi i sektorit?</strong>
+      <label><input type="radio" name="q6" value="a"> 45°</label>
+      <label><input type="radio" name="q6" value="b"> 90°</label>
+      <label><input type="radio" name="q6" value="c"> 120°</label>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Rifillo testin</button>
+  </form>
+  <div id="resultTest"></div>
+</section>
+
+<section class="card">
+  <span class="tag">9. Përmbledhje</span>
+  <h2>Çfarë duhet të mbajmë mend?</h2>
+  <ul>
+    <li>Diagrami rrethor paraqet të dhënat me sektorë të një rrethi.</li>
+    <li>Rrethi i plotë ka 360°.</li>
+    <li>Këndi i sektorit varet nga pjesa që zë kategoria në tërësi.</li>
+    <li>Shuma e këndeve të sektorëve është 360°.</li>
+    <li>Diagrami na ndihmon të krahasojmë pjesët e një tërësie.</li>
+  </ul>
+  <div class="formula">Këndi i sektorit = (Vlera ÷ Shuma) × 360°</div>
+</section>
+
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function showAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const chartColors=["#1677d2","#45b89f","#f1b94b","#9274d8"];
+
+function polar(cx,cy,r,angle){
+  const rad=(angle-90)*Math.PI/180;
+  return {x:cx+r*Math.cos(rad),y:cy+r*Math.sin(rad)};
+}
+
+function sectorPath(cx,cy,r,start,end){
+  if(end-start>=359.999){
+    return "M "+cx+" "+cy+" m 0 -"+r+" a "+r+" "+r+" 0 1 1 0 "+(2*r)+" a "+r+" "+r+" 0 1 1 0 -"+(2*r)+" Z";
+  }
+  const p1=polar(cx,cy,r,start);
+  const p2=polar(cx,cy,r,end);
+  const large=end-start>180?1:0;
+  return "M "+cx+" "+cy+" L "+p1.x+" "+p1.y+
+    " A "+r+" "+r+" 0 "+large+" 1 "+p2.x+" "+p2.y+" Z";
+}
+
+function drawChart(){
+  const ids=["v1","v2","v3","v4"];
+  const names=["Sport","Lexim","Muzikë","Vizatim"];
+  const values=ids.map(id=>Number(document.getElementById(id).value));
+
+  if(values.some(v=>!Number.isFinite(v)||v<0||v>1000)){
+    document.getElementById("simResult").textContent="Vendos vlera nga 0 deri në 1000.";
+    document.getElementById("simResult").style.background="#fff1f0";
+    return;
+  }
+
+  const total=values.reduce((a,b)=>a+b,0);
+  if(total===0){
+    document.getElementById("simResult").textContent="Shuma duhet të jetë më e madhe se zero.";
+    document.getElementById("simResult").style.background="#fff1f0";
+    return;
+  }
+
+  let start=0;
+  let paths="";
+  let list="<table><tr><th>Kategoria</th><th>Vlera</th><th>Këndi</th></tr>";
+
+  values.forEach((value,i)=>{
+    const angle=value/total*360;
+    if(value>0){
+      paths+='<path d="'+sectorPath(130,130,110,start,start+angle)+
+        '" fill="'+chartColors[i]+'" stroke="white" stroke-width="2"/>';
+    }
+    list+="<tr><td>"+names[i]+"</td><td>"+value+
+      "</td><td>"+angle.toFixed(1)+"°</td></tr>";
+    start+=angle;
+  });
+
+  document.getElementById("interactiveChart").innerHTML=paths;
+  document.getElementById("angleList").innerHTML=list+
+    "<tr><th>Gjithsej</th><th>"+total+"</th><th>360°</th></tr></table>";
+
+  const result=document.getElementById("simResult");
+  result.style.background="#effbf5";
+  result.style.color="#126b48";
+  result.textContent="Shuma e të dhënave është "+total+". Diagrami u ndërtua me sukses.";
+}
+
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"b",q4:"a",q5:"b",q6:"b"};
+  let score=0,unanswered=0;
+
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected) unanswered++;
+    else if(selected.value===answers[q]) score++;
+  }
+
+  const result=document.getElementById("resultTest");
+  if(unanswered>0){
+    result.style.background="#fff8e9";
+    result.style.color="#8a5b13";
+    result.textContent="Plotëso edhe "+unanswered+" pyetje para kontrollit.";
+    return;
+  }
+
+  result.style.background="#effbf5";
+  result.style.color="#126b48";
+  result.textContent="Rezultati yt: "+score+" nga 6 pikë. "+
+    (score===6?"Shkëlqyeshëm!":score>=4?"Mirë! Rishiko gabimet.":"Përsërit mësimin dhe provo përsëri.");
+}
+
+function resetQuiz(){
+  document.getElementById("resultTest").textContent="";
+}
+
+drawChart();
+</script>
+</body>
+</html>
