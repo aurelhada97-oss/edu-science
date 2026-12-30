@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime të zgjidhura për këndet, drejtëzat paralele dhe pingule, trekëndëshat dhe shumëkëndëshat. Shpjegime dhe teste për Matematikën 7.">
+<title>Ushtrime mbi këndet dhe shumëkëndëshat | Matematikë 7 – EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#26384d;
+  --green:#16865b;
+  --orange:#f0a43c;
+  --red:#d94b4b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+header a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1265ad);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"∠  △  □  ⬡";
+  position:absolute;
+  right:5%;
+  bottom:5px;
+  font-size:65px;
+  color:rgba(255,255,255,.12);
+  letter-spacing:12px;
+}
+.hero h1{
+  font-size:clamp(27px,4vw,43px);
+  margin:0 0 12px;
+  max-width:800px;
+}
+.hero p{max-width:720px;font-size:17px}
+.container{
+  max-width:1100px;
+  margin:25px auto;
+  padding:0 18px;
+}
+.back{
+  display:inline-block;
+  background:white;
+  color:var(--blue);
+  padding:11px 17px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 3px 12px #102b5010;
+  margin-bottom:22px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  margin-bottom:22px;
+  box-shadow:0 5px 20px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:#145c9e}
+.tag{
+  display:inline-block;
+  padding:5px 11px;
+  background:#e7f3ff;
+  color:#1265ad;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+}
+.example{
+  background:#f1f8ff;
+  border-left:4px solid var(--blue);
+  padding:16px;
+  border-radius:9px;
+  margin:14px 0;
+}
+.solution{
+  background:#f0faf6;
+  border-left:4px solid var(--green);
+  padding:14px;
+  border-radius:9px;
+  margin-top:10px;
+}
+.formula{
+  display:block;
+  background:#edf4fc;
+  padding:12px;
+  border-radius:8px;
+  text-align:center;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--navy);
+  margin:12px 0;
+}
+.exercise{
+  border:1px solid #dce7f2;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+button{
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px 5px 0;
+}
+button:hover{filter:brightness(.92)}
+.answer{
+  display:none;
+  background:#effaf5;
+  border-radius:8px;
+  padding:12px;
+  margin-top:10px;
+}
+.level{
+  border-left:5px solid var(--cyan);
+}
+.level.medium{border-color:var(--orange)}
+.level.high{border-color:#925bd4}
+.question{
+  padding:15px;
+  border-bottom:1px solid #e1e8f0;
+}
+.question:last-child{border:0}
+.question p{font-weight:bold}
+label{display:block;margin:7px 0;cursor:pointer}
+input[type=radio]{margin-right:8px}
+.result{
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  font-weight:bold;
+  display:none;
+}
+.good{background:#e8f8ef;color:#126b45}
+.bad{background:#fff0ef;color:#a52e2e}
+.note{
+  background:#fff8e8;
+  border-left:4px solid var(--orange);
+  padding:14px;
+  border-radius:8px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid #dce5ef;
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.diagram{
+  background:#f7faff;
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+  margin:15px 0;
+}
+.diagram svg{max-width:100%;height:auto}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:24px;
+  margin-top:35px;
+}
+@media(max-width:600px){
+  .card{padding:18px}
+  header{padding:14px 5%}
+  .hero{padding:40px 6%}
+  .hero:after{font-size:38px}
+  table{font-size:13px}
+  th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <a href="matematike-klasa-7.html">Matematikë – Klasa 7</a>
+</header>
+
+<section class="hero">
+  <span class="tag">MATEMATIKË · KLASA 7</span>
+  <h1>Ushtrime mbi këndet dhe ndërtimet e shumëkëndëshave</h1>
+  <p>
+    Përforco njohuritë për këndet, drejtëzat paralele dhe pingule,
+    trekëndëshat dhe shumëkëndëshat përmes shembujve të zgjidhur,
+    ushtrimeve dhe testeve interaktive.
+  </p>
+</section>
+
+<main class="container">
+
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+
+<section class="card">
+<h2>1. Çfarë duhet të kujtojmë?</h2>
+
+<h3>Llojet e këndeve</h3>
+<table>
+<tr><th>Lloji</th><th>Masa</th></tr>
+<tr><td>Kënd i ngushtë</td><td>Më i vogël se 90°</td></tr>
+<tr><td>Kënd i drejtë</td><td>90°</td></tr>
+<tr><td>Kënd i gjerë</td><td>Më i madh se 90° dhe më i vogël se 180°</td></tr>
+<tr><td>Kënd i shtrirë</td><td>180°</td></tr>
+<tr><td>Kënd i plotë</td><td>360°</td></tr>
+</table>
+
+<h3>Marrëdhëniet ndërmjet këndeve</h3>
+<ul>
+<li>Këndet plotësuese kanë shumën 90°.</li>
+<li>Këndet suplementare kanë shumën 180°.</li>
+<li>Këndet përballë në kulm janë të barabarta.</li>
+<li>Këndet korresponduese në dy drejtëza paralele të prera nga një prerëse janë të barabarta.</li>
+<li>Këndet e ndërruara të brendshme në drejtëza paralele janë të barabarta.</li>
+</ul>
+
+<h3>Trekëndëshat dhe shumëkëndëshat</h3>
+<div class="formula">Shuma e këndeve të trekëndëshit = 180°</div>
+<div class="formula">Shuma e këndeve të katërkëndëshit = 360°</div>
+<div class="formula">Shuma e këndeve të brendshme = (n − 2) × 180°</div>
+<p>Te formula e fundit, <strong>n</strong> tregon numrin e brinjëve të shumëkëndëshit.</p>
+<div class="formula">Këndi i brendshëm i shumëkëndëshit të rregullt = [(n − 2) × 180°] / n</div>
+<div class="formula">Shuma e këndeve të jashtme = 360°</div>
+</section>
+
+<section class="card">
+<h2>2. Shembuj të zgjidhur hap pas hapi</h2>
+
+<div class="example">
+<h3>Shembulli 1 – Kënde suplementare</h3>
+<p>Njëri kënd është 68°. Gjej këndin suplementar të tij.</p>
+<div class="solution">
+<strong>Hapi 1:</strong> Këndet suplementare kanë shumën 180°.<br>
+<strong>Hapi 2:</strong> Zbresim këndin e njohur nga 180°.<br>
+180° − 68° = 112°.<br>
+<strong>Përgjigjja:</strong> Këndi tjetër është 112°.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 2 – Kënde përballë në kulm</h3>
+<p>Dy drejtëza priten. Njëri kënd është 124°. Sa është këndi përballë tij në kulm?</p>
+<div class="solution">
+Këndet përballë në kulm janë të barabarta.<br>
+Prandaj këndi i kërkuar është <strong>124°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 3 – Kënde në drejtëza paralele</h3>
+<p>Dy drejtëza paralele priten nga një prerëse. Njëri kënd korrespondues është 73°. Gjej këndin tjetër korrespondues.</p>
+<div class="solution">
+Në drejtëza paralele, këndet korresponduese janë të barabarta.<br>
+Këndi i kërkuar = <strong>73°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 4 – Këndet e trekëndëshit</h3>
+<p>Një trekëndësh ka dy kënde 48° dhe 67°. Gjej këndin e tretë.</p>
+<div class="solution">
+Shuma e këndeve të trekëndëshit është 180°.<br>
+48° + 67° = 115°<br>
+180° − 115° = 65°<br>
+<strong>Përgjigjja:</strong> Këndi i tretë është 65°.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 5 – Këndet e katërkëndëshit</h3>
+<p>Tre kënde të një katërkëndëshi janë 90°, 85° dhe 110°. Gjej këndin e katërt.</p>
+<div class="solution">
+Shuma e këndeve të katërkëndëshit është 360°.<br>
+90° + 85° + 110° = 285°<br>
+360° − 285° = 75°<br>
+<strong>Përgjigjja:</strong> Këndi i katërt është 75°.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 6 – Shuma e këndeve të pesëkëndëshit</h3>
+<p>Gjej shumën e këndeve të brendshme të një pesëkëndëshi.</p>
+<div class="solution">
+Pesëkëndëshi ka 5 brinjë, pra n = 5.<br>
+S = (n − 2) × 180°<br>
+S = (5 − 2) × 180°<br>
+S = 3 × 180° = <strong>540°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 7 – Këndi i një gjashtëkëndëshi të rregullt</h3>
+<p>Gjej masën e një këndi të brendshëm të gjashtëkëndëshit të rregullt.</p>
+<div class="solution">
+Shuma e këndeve të brendshme:<br>
+S = (6 − 2) × 180° = 720°.<br>
+Meqë gjashtëkëndëshi është i rregullt, këndet janë të barabarta.<br>
+720° : 6 = <strong>120°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 8 – Ndërtimi i një trekëndëshi</h3>
+<p>Duhet të ndërtojmë një trekëndësh me brinjë 5 cm, 6 cm dhe 7 cm.</p>
+<div class="solution">
+1. Vizato segmentin AB = 7 cm.<br>
+2. Me qendër në A, vizato një hark me rreze 5 cm.<br>
+3. Me qendër në B, vizato një hark me rreze 6 cm.<br>
+4. Shëno pikën e prerjes së harqeve me C.<br>
+5. Bashko A me C dhe B me C.<br>
+<strong>Përfundimi:</strong> U ndërtua trekëndëshi ABC me brinjët e kërkuara.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 9 – Ndërtimi i një drejtkëndëshi</h3>
+<p>Ndërto një drejtkëndësh me gjatësi 6 cm dhe gjerësi 3 cm.</p>
+<div class="solution">
+1. Vizato AB = 6 cm.<br>
+2. Në pikat A dhe B ndërto drejtëza pingule me AB.<br>
+3. Në këto drejtëza shëno AD = 3 cm dhe BC = 3 cm.<br>
+4. Bashko C me D.<br>
+<strong>Përfundimi:</strong> ABCD është drejtkëndëshi i kërkuar.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 10 – Këndi i jashtëm i shumëkëndëshit të rregullt</h3>
+<p>Gjej këndin e jashtëm të një tetëkëndëshi të rregullt.</p>
+<div class="solution">
+Shuma e këndeve të jashtme është 360°.<br>
+360° : 8 = <strong>45°</strong>.<br>
+Pra, çdo kënd i jashtëm është 45°.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Gabime që duhet të shmangim</h2>
+<div class="note">
+<ul>
+<li>Mos ngatërro këndet plotësuese (90°) me këndet suplementare (180°).</li>
+<li>Mos përdor shumën 180° për katërkëndëshat. Ajo është 360°.</li>
+<li>Formula (n − 2) × 180° jep shumën e këndeve të brendshme, jo masën e një këndi të vetëm.</li>
+<li>Për të gjetur një kënd të vetëm në shumëkëndësh të rregullt, pjesëto shumën me numrin e këndeve.</li>
+<li>Gjatë ndërtimit, përdor saktë vizoren, trekëndëshin kënddrejtë dhe kompasin.</li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Ushtrime për t'u zgjidhur</h2>
+<p>Provo t'i zgjidhësh vetë. Pastaj shtyp butonin për të kontrolluar përgjigjen.</p>
+
+<div class="level">
+<h3>Niveli bazë</h3>
+
+<div class="exercise">
+<strong>1.</strong> Gjej këndin suplementar të këndit 56°.
+<button onclick="toggleAnswer('a1')">Shfaq zgjidhjen</button>
+<div class="answer" id="a1">180° − 56° = <strong>124°</strong>.</div>
+</div>
+
+<div class="exercise">
+<strong>2.</strong> Një kënd është 35°. Gjej këndin plotësues të tij.
+<button onclick="toggleAnswer('a2')">Shfaq zgjidhjen</button>
+<div class="answer" id="a2">90° − 35° = <strong>55°</strong>.</div>
+</div>
+
+<div class="exercise">
+<strong>3.</strong> Dy kënde përballë në kulm. Njëri është 82°. Sa është tjetri?
+<button onclick="toggleAnswer('a3')">Shfaq zgjidhjen</button>
+<div class="answer" id="a3">Këndet përballë në kulm janë të barabarta. Përgjigjja: <strong>82°</strong>.</div>
+</div>
+
+<div class="exercise">
+<strong>4.</strong> Një trekëndësh ka kënde 60° dhe 75°. Gjej këndin e tretë.
+<button onclick="toggleAnswer('a4')">Shfaq zgjidhjen</button>
+<div class="answer" id="a4">180° − (60° + 75°) = 180° − 135° = <strong>45°</strong>.</div>
+</div>
+
+<div class="exercise">
+<strong>5.</strong> Gjej shumën e këndeve të brendshme të një gjashtëkëndëshi.
+<button onclick="toggleAnswer('a5')">Shfaq zgjidhjen</button>
+<div class="answer" id="a5">(6 − 2) × 180° = 4 × 180° = <strong>720°</strong>.</div>
+</div>
+</div>
+
+<div class="level medium">
+<h3>Niveli mesatar</h3>
+
+<div class="exercise">
+<strong>6.</strong> Një trekëndësh ka kënde x, 2x dhe 3x. Gjej masën e secilit kënd.
+<button onclick="toggleAnswer('a6')">Shfaq zgjidhjen</button>
+<div class="answer" id="a6">
+x + 2x + 3x = 180°<br>
+6x = 180°<br>
+x = 30°.<br>
+Këndet janë <strong>30°, 60° dhe 90°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>7.</strong> Një katërkëndësh ka kënde 80°, 95°, 105° dhe x. Gjej x.
+<button onclick="toggleAnswer('a7')">Shfaq zgjidhjen</button>
+<div class="answer" id="a7">
+x = 360° − (80° + 95° + 105°)<br>
+x = 360° − 280° = <strong>80°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>8.</strong> Gjej masën e një këndi të brendshëm të një dhjetëkëndëshi të rregullt.
+<button onclick="toggleAnswer('a8')">Shfaq zgjidhjen</button>
+<div class="answer" id="a8">
+S = (10 − 2) × 180° = 1440°.<br>
+1440° : 10 = <strong>144°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>9.</strong> Dy drejtëza paralele priten nga një prerëse. Një kënd i ngushtë është 62°. Gjej këndin e gjerë që formohet në prerje.
+<button onclick="toggleAnswer('a9')">Shfaq zgjidhjen</button>
+<div class="answer" id="a9">
+Këndet ngjitur mbi një drejtëz kanë shumën 180°.<br>
+180° − 62° = <strong>118°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>10.</strong> Një shumëkëndësh i rregullt ka kënd të jashtëm 30°. Sa brinjë ka?
+<button onclick="toggleAnswer('a10')">Shfaq zgjidhjen</button>
+<div class="answer" id="a10">
+n = 360° : 30° = <strong>12 brinjë</strong>.
+</div>
+</div>
+</div>
+
+<div class="level high">
+<h3>Niveli i lartë</h3>
+
+<div class="exercise">
+<strong>11.</strong> Këndet e një trekëndëshi janë x + 10°, 2x dhe 3x − 10°. Gjej këndet.
+<button onclick="toggleAnswer('a11')">Shfaq zgjidhjen</button>
+<div class="answer" id="a11">
+(x + 10°) + 2x + (3x − 10°) = 180°<br>
+6x = 180°<br>
+x = 30°.<br>
+Këndet janë <strong>40°, 60° dhe 80°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>12.</strong> Shuma e këndeve të brendshme të një shumëkëndëshi është 1260°. Sa brinjë ka?
+<button onclick="toggleAnswer('a12')">Shfaq zgjidhjen</button>
+<div class="answer" id="a12">
+(n − 2) × 180° = 1260°<br>
+n − 2 = 7<br>
+n = <strong>9 brinjë</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>13.</strong> Një katërkëndësh ka kënde në raportin 1 : 2 : 3 : 4. Gjej masën e secilit kënd.
+<button onclick="toggleAnswer('a13')">Shfaq zgjidhjen</button>
+<div class="answer" id="a13">
+1x + 2x + 3x + 4x = 360°<br>
+10x = 360°<br>
+x = 36°.<br>
+Këndet janë <strong>36°, 72°, 108° dhe 144°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>14.</strong> Një shumëkëndësh i rregullt ka 15 brinjë. Gjej masën e një këndi të brendshëm.
+<button onclick="toggleAnswer('a14')">Shfaq zgjidhjen</button>
+<div class="answer" id="a14">
+S = (15 − 2) × 180° = 2340°.<br>
+2340° : 15 = <strong>156°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>15.</strong> Një trekëndësh dybrinjënjëshëm ka këndin në kulm 40°. Gjej dy këndet në bazë.
+<button onclick="toggleAnswer('a15')">Shfaq zgjidhjen</button>
+<div class="answer" id="a15">
+Shuma e dy këndeve në bazë është 180° − 40° = 140°.<br>
+140° : 2 = <strong>70°</strong>.<br>
+Këndet në bazë janë 70° dhe 70°.
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Zbatime nga jeta e përditshme</h2>
+
+<div class="example">
+<h3>Situata 1 – Projektimi i një kopshti</h3>
+<p>Një kopsht ka formën e një trekëndëshi. Dy këndet e tij janë 55° dhe 65°. Sa duhet të jetë këndi i tretë?</p>
+<div class="solution">
+180° − (55° + 65°) = <strong>60°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Situata 2 – Pllakat dekorative</h3>
+<p>Një pllakë ka formën e një gjashtëkëndëshi të rregullt. Sa është secili kënd i saj i brendshëm?</p>
+<div class="solution">
+(6 − 2) × 180° : 6 = <strong>120°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Situata 3 – Kryqëzimi i rrugëve</h3>
+<p>Dy rrugë të drejta kryqëzohen. Njëri kënd është 115°. Sa është këndi përballë tij në kulm?</p>
+<div class="solution">
+Këndet përballë në kulm janë të barabarta. Këndi është <strong>115°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Situata 4 – Korniza e një dritareje</h3>
+<p>Një kornizë drejtkëndore ka katër kënde të drejta. Sa është shuma e tyre?</p>
+<div class="solution">
+4 × 90° = <strong>360°</strong>.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Testi i parë – Njohuritë bazë</h2>
+<p>Zgjidh vetëm një alternativë për çdo pyetje. Në fund kontrollo rezultatin.</p>
+
+<form id="test1">
+<div class="question">
+<p>1. Sa është shuma e këndeve të një trekëndëshi?</p>
+<label><input type="radio" name="t1q1" value="a"> 90°</label>
+<label><input type="radio" name="t1q1" value="b"> 180°</label>
+<label><input type="radio" name="t1q1" value="c"> 360°</label>
+</div>
+
+<div class="question">
+<p>2. Këndi suplementar i 125° është:</p>
+<label><input type="radio" name="t1q2" value="a"> 55°</label>
+<label><input type="radio" name="t1q2" value="b"> 65°</label>
+<label><input type="radio" name="t1q2" value="c"> 45°</label>
+</div>
+
+<div class="question">
+<p>3. Sa është shuma e këndeve të brendshme të një pesëkëndëshi?</p>
+<label><input type="radio" name="t1q3" value="a"> 360°</label>
+<label><input type="radio" name="t1q3" value="b"> 540°</label>
+<label><input type="radio" name="t1q3" value="c"> 720°</label>
+</div>
+
+<div class="question">
+<p>4. Këndet përballë në kulm janë:</p>
+<label><input type="radio" name="t1q4" value="a"> Të barabarta</label>
+<label><input type="radio" name="t1q4" value="b"> Gjithmonë plotësuese</label>
+<label><input type="radio" name="t1q4" value="c"> Gjithmonë 90°</label>
+</div>
+
+<div class="question">
+<p>5. Një kënd i brendshëm i gjashtëkëndëshit të rregullt është:</p>
+<label><input type="radio" name="t1q5" value="a"> 108°</label>
+<label><input type="radio" name="t1q5" value="b"> 120°</label>
+<label><input type="radio" name="t1q5" value="c"> 135°</label>
+</div>
+
+<div class="question">
+<p>6. Shuma e këndeve të brendshme të një katërkëndëshi është:</p>
+<label><input type="radio" name="t1q6" value="a"> 180°</label>
+<label><input type="radio" name="t1q6" value="b"> 270°</label>
+<label><input type="radio" name="t1q6" value="c"> 360°</label>
+</div>
+
+<div class="question">
+<p>7. Sa është këndi i jashtëm i një dhjetëkëndëshi të rregullt?</p>
+<label><input type="radio" name="t1q7" value="a"> 36°</label>
+<label><input type="radio" name="t1q7" value="b"> 40°</label>
+<label><input type="radio" name="t1q7" value="c"> 45°</label>
+</div>
+
+<div class="question">
+<p>8. Me cilin mjet ndërtojmë një rreth ose hark gjatë ndërtimit gjeometrik?</p>
+<label><input type="radio" name="t1q8" value="a"> Vizore</label>
+<label><input type="radio" name="t1q8" value="b"> Kompas</label>
+<label><input type="radio" name="t1q8" value="c"> Raportor</label>
+</div>
+
+<button type="button" onclick="gradeTest('test1','result1',answers1)">Kontrollo testin</button>
+<button type="reset" onclick="clearResult('result1')">Rifillo</button>
+<div class="result" id="result1"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>7. Testi i dytë – Zbatim dhe arsyetim</h2>
+<p>Ky test kërkon të zbatosh rregullat dhe të bësh llogaritje.</p>
+
+<form id="test2">
+<div class="question">
+<p>1. Dy kënde suplementare janë x dhe 3x. Sa është këndi më i madh?</p>
+<label><input type="radio" name="t2q1" value="a"> 45°</label>
+<label><input type="radio" name="t2q1" value="b"> 135°</label>
+<label><input type="radio" name="t2q1" value="c"> 120°</label>
+</div>
+
+<div class="question">
+<p>2. Një trekëndësh ka kënde 35° dhe 85°. Këndi i tretë është:</p>
+<label><input type="radio" name="t2q2" value="a"> 60°</label>
+<label><input type="radio" name="t2q2" value="b"> 70°</label>
+<label><input type="radio" name="t2q2" value="c"> 80°</label>
+</div>
+
+<div class="question">
+<p>3. Shuma e këndeve të brendshme të një tetëkëndëshi është:</p>
+<label><input type="radio" name="t2q3" value="a"> 900°</label>
+<label><input type="radio" name="t2q3" value="b"> 1080°</label>
+<label><input type="radio" name="t2q3" value="c"> 1260°</label>
+</div>
+
+<div class="question">
+<p>4. Një shumëkëndësh i rregullt ka kënd të jashtëm 45°. Sa brinjë ka?</p>
+<label><input type="radio" name="t2q4" value="a"> 6</label>
+<label><input type="radio" name="t2q4" value="b"> 8</label>
+<label><input type="radio" name="t2q4" value="c"> 10</label>
+</div>
+
+<div class="question">
+<p>5. Një katërkëndësh ka kënde 70°, 100° dhe 110°. Këndi i katërt është:</p>
+<label><input type="radio" name="t2q5" value="a"> 70°</label>
+<label><input type="radio" name="t2q5" value="b"> 80°</label>
+<label><input type="radio" name="t2q5" value="c"> 90°</label>
+</div>
+
+<div class="question">
+<p>6. Cila është shuma e këndeve të jashtme të një shumëkëndëshi konveks, duke marrë nga një kënd në çdo kulm?</p>
+<label><input type="radio" name="t2q6" value="a"> 180°</label>
+<label><input type="radio" name="t2q6" value="b"> 270°</label>
+<label><input type="radio" name="t2q6" value="c"> 360°</label>
+</div>
+
+<div class="question">
+<p>7. Për ndërtimin e një drejtëze pingule me një segment në një pikë të tij, çfarë këndi duhet të formohet?</p>
+<label><input type="radio" name="t2q7" value="a"> 45°</label>
+<label><input type="radio" name="t2q7" value="b"> 90°</label>
+<label><input type="radio" name="t2q7" value="c"> 180°</label>
+</div>
+
+<div class="question">
+<p>8. Një shumëkëndësh ka 12 brinjë. Sa është shuma e këndeve të tij të brendshme?</p>
+<label><input type="radio" name="t2q8" value="a"> 1800°</label>
+<label><input type="radio" name="t2q8" value="b"> 1620°</label>
+<label><input type="radio" name="t2q8" value="c"> 1440°</label>
+</div>
+
+<button type="button" onclick="gradeTest('test2','result2',answers2)">Kontrollo testin</button>
+<button type="reset" onclick="clearResult('result2')">Rifillo</button>
+<div class="result" id="result2"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>8. Përmbledhje – Çfarë duhet të dish?</h2>
+<ul>
+<li>Të dallosh llojet e këndeve dhe marrëdhëniet ndërmjet tyre.</li>
+<li>Të gjesh këndet që mungojnë në trekëndësha dhe katërkëndësha.</li>
+<li>Të përdorësh vetitë e këndeve në drejtëza paralele.</li>
+<li>Të llogaritësh shumën dhe masën e këndeve të shumëkëndëshave të rregullt.</li>
+<li>Të ndërtosh figura gjeometrike duke përdorur vizoren, kompasin dhe raportorin.</li>
+<li>Të zgjidhësh problema gjeometrike që lidhen me situata të përditshme.</li>
+</ul>
+
+<div class="note">
+<strong>Këshillë:</strong> Mos mëso vetëm formulat përmendësh. Përpiqu të kuptosh pse përdoret secila formulë dhe vizato figurën para se të fillosh zgjidhjen.
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+
+<script>
+function toggleAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const answers1={
+ t1q1:"b",t1q2:"a",t1q3:"b",t1q4:"a",
+ t1q5:"b",t1q6:"c",t1q7:"b",t1q8:"b"
+};
+
+const answers2={
+ t2q1:"b",t2q2:"a",t2q3:"b",t2q4:"b",
+ t2q5:"b",t2q6:"c",t2q7:"b",t2q8:"a"
+};
+
+function gradeTest(formId,resultId,answers){
+  const form=document.getElementById(formId);
+  const total=Object.keys(answers).length;
+  let score=0;
+  let unanswered=0;
+
+  for(const name in answers){
+    const selected=form.querySelector('input[name="'+name+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[name]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById(resultId);
+  result.style.display="block";
+
+  if(unanswered>0){
+    result.className="result bad";
+    result.textContent="Përgjigju të gjitha pyetjeve. Ke lënë pa plotësuar "+unanswered+" pyetje.";
+    return;
+  }
+
+  const percent=Math.round(score/total*100);
+  result.className="result "+(score>=6?"good":"bad");
+
+  let message="";
+  if(score===total){
+    message="Shkëlqyeshëm! I ke zgjidhur të gjitha saktë.";
+  }else if(score>=6){
+    message="Punë e mirë! Vazhdo të përforcosh njohuritë.";
+  }else if(score>=4){
+    message="Ke bërë përparim, por duhet të përsërisësh disa koncepte.";
+  }else{
+    message="Përsërit shpjegimet dhe shembujt e zgjidhur, pastaj provo përsëri.";
+  }
+
+  result.textContent="Rezultati: "+score+" nga "+total+
+    " pikë ("+percent+"%). "+message;
+}
+
+function clearResult(id){
+  const result=document.getElementById(id);
+  result.style.display="none";
+  result.textContent="";
+}
+</script>
+
+</body>
+</html>
