@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso përdorimin e koordinatave në planin koordinativ. Teori, shembuj të zgjidhur, simulime interaktive, ushtrime dhe test për Matematikën 7.">
+<title>Përdorimi i koordinatave | Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f3f7fc;
+  --text:#24364b;
+  --muted:#63758a;
+  --white:#fff;
+  --border:#dce6f0;
+  --green:#16845b;
+  --red:#d64545;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c9d9e9;
+  border-left:2px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#155b9e);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"(x,y)  •  X  •  Y";
+  position:absolute;
+  right:4%;
+  top:30%;
+  font-size:clamp(28px,5vw,58px);
+  font-weight:800;
+  color:rgba(255,255,255,.12);
+  transform:rotate(-8deg);
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero .label{
+  color:var(--cyan);
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.15;
+  margin:12px 0;
+}
+.hero p{max-width:650px;color:#e0ebf7;font-size:17px}
+.container{width:min(1100px,92%);margin:30px auto}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155b9e;margin-top:22px}
+p{margin:10px 0}
+.callout{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  border-radius:9px;
+  padding:16px;
+  margin:17px 0;
+}
+.formula{
+  background:#102b50;
+  color:white;
+  border-radius:12px;
+  padding:18px;
+  text-align:center;
+  font-size:clamp(19px,3vw,26px);
+  font-weight:bold;
+  margin:16px 0;
+}
+.example{
+  border:1px solid #cfe1f2;
+  border-radius:12px;
+  padding:17px;
+  margin:15px 0;
+  background:#fbfdff;
+}
+.step{
+  padding:9px 12px;
+  margin:8px 0;
+  border-left:3px solid var(--cyan);
+  background:#f0f8fc;
+  border-radius:5px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.level{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  background:#fbfdff;
+}
+.level strong{color:var(--blue)}
+ul{padding-left:22px}
+li{margin:7px 0}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  border-radius:8px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{background:#105da8}
+button.secondary{background:var(--navy)}
+input,select{
+  padding:10px;
+  border:1px solid #bdccdc;
+  border-radius:8px;
+  font-size:15px;
+  max-width:100%;
+}
+label{font-weight:bold;font-size:14px;display:block;margin:10px 0 5px}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:end;
+}
+.controls>div{min-width:105px}
+.simulator{
+  background:#f5f9fd;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+}
+canvas{
+  display:block;
+  width:100%;
+  max-width:650px;
+  height:auto;
+  margin:15px auto;
+  background:white;
+  border:1px solid #d5e1ec;
+  border-radius:10px;
+}
+.result{
+  background:#e9f8f2;
+  color:#125d42;
+  border-radius:9px;
+  padding:13px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.question{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:13px 0;
+  background:#fff;
+}
+.question label{font-weight:normal;display:block}
+.feedback{font-weight:bold;margin-top:8px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf2fa;color:var(--navy)}
+footer{
+  background:var(--navy);
+  color:#d9e5f1;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:40px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{align-items:flex-start}
+  nav{gap:12px}
+  .hero{padding:42px 6%}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="matematike-klasa-7.html">Klasa 7</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="label">Matematikë • Klasa 7 • Gjeometri</div>
+    <h1>Përdorimi i koordinatave</h1>
+    <p>Mëso të përcaktosh pozicionin e pikave, të lexosh koordinatat dhe të paraqesësh figura në planin koordinativ.</p>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situatë nga jeta e përditshme</h2>
+  <p>Një ekip kërkim-shpëtimi po përdor një hartë me rrjet koordinativ për të përcaktuar vendndodhjen e një personi. Në hartë, çdo pikë përcaktohet nga dy numra.</p>
+  <p>Koordinatat e ndihmojnë ekipin të gjejë vendin e saktë pa pasur nevojë të përshkruajë gjatë rrugën.</p>
+  <div class="callout">
+    <strong>Pyetje:</strong> Si mund ta përcaktojmë me saktësi vendndodhjen e një pike në një plan?
+  </div>
+  <p>Për këtë përdorim <strong>planin koordinativ</strong>.</p>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="level">
+      <strong>Niveli I – Njohuri</strong>
+      <p>Identifikon boshtet koordinative, origjinën dhe kuadrantet e planit koordinativ.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli II – Zbatim</strong>
+      <p>Lexon dhe paraqet pika duke përdorur çiftet e renditura të koordinatave.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli III – Arsyetim</strong>
+      <p>Përdor koordinatat për të ndërtuar figura dhe për të zgjidhur situata problemore.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Plani koordinativ</h2>
+  <p>Plani koordinativ formohet nga dy boshte numerike pingule me njëri-tjetrin:</p>
+  <ul>
+    <li><strong>Boshti horizontal X:</strong> quhet boshti i abshisave.</li>
+    <li><strong>Boshti vertikal Y:</strong> quhet boshti i ordinatave.</li>
+    <li><strong>Origjina O:</strong> pika ku priten dy boshtet, me koordinata (0,0).</li>
+  </ul>
+  <div class="callout">
+    Çdo pikë në plan përcaktohet me një çift të renditur numrash (x,y). Numri i parë tregon pozicionin horizontal, ndërsa numri i dytë pozicionin vertikal.
+  </div>
+  <h3>Si i lexojmë koordinatat?</h3>
+  <p>Për të gjetur pikën A(3,2):</p>
+  <div class="step">1. Nisemi nga origjina O(0,0).</div>
+  <div class="step">2. Lëvizim 3 njësi djathtas në boshtin X.</div>
+  <div class="step">3. Lëvizim 2 njësi lart, paralelisht me boshtin Y.</div>
+  <div class="step">4. Shënojmë pikën A(3,2).</div>
+  <h3>Kuadrantet</h3>
+  <p>Dy boshtet e ndajnë planin në katër pjesë, të quajtura kuadrante.</p>
+  <table>
+    <tr>
+      <th>Kuadranti</th>
+      <th>Shenja e x</th>
+      <th>Shenja e y</th>
+      <th>Shembull</th>
+    </tr>
+    <tr><td>I</td><td>Pozitive (+)</td><td>Pozitive (+)</td><td>(3,2)</td></tr>
+    <tr><td>II</td><td>Negative (-)</td><td>Pozitive (+)</td><td>(-3,2)</td></tr>
+    <tr><td>III</td><td>Negative (-)</td><td>Negative (-)</td><td>(-3,-2)</td></tr>
+    <tr><td>IV</td><td>Pozitive (+)</td><td>Negative (-)</td><td>(3,-2)</td></tr>
+  </table>
+  <p>Një pikë që ndodhet mbi boshtin X ka ordinatën 0. Një pikë që ndodhet mbi boshtin Y ka abshisën 0.</p>
+</section>
+<section class="card">
+  <h2>4. Leximi dhe paraqitja e koordinatave</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Gjetja e vendndodhjes së pikës</h3>
+    <p>Jepet pika A(-4,3). Përcakto ku ndodhet ajo.</p>
+    <div class="step">Hapi 1: Koordinata x = -4. Lëvizim 4 njësi majtas.</div>
+    <div class="step">Hapi 2: Koordinata y = 3. Lëvizim 3 njësi lart.</div>
+    <div class="result">Pika A ndodhet në kuadrantin II.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Pika në bosht</h3>
+    <p>Jepet pika B(0,-5). Ku ndodhet ajo?</p>
+    <div class="step">Hapi 1: Koordinata x është 0, prandaj pika ndodhet në boshtin Y.</div>
+    <div class="step">Hapi 2: Koordinata y është -5, prandaj ndodhet 5 njësi poshtë origjinës.</div>
+    <div class="result">Pika B ndodhet në boshtin Y, në anën negative.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Përcaktimi i kuadrantit</h3>
+    <p>Përcakto kuadrantin ku ndodhet pika C(5,-3).</p>
+    <div class="step">x = 5 është pozitiv.</div>
+    <div class="step">y = -3 është negativ.</div>
+    <div class="result">Pika C ndodhet në kuadrantin IV.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Ndërtimi i një figure</h3>
+    <p>Jepen pikat A(1,1), B(4,1), C(4,3) dhe D(1,3). Paraqiti në plan dhe bashkoji sipas radhës.</p>
+    <div class="step">A dhe B kanë të njëjtën ordinatë, prandaj AB është paralele me boshtin X.</div>
+    <div class="step">B dhe C kanë të njëjtën abshisë, prandaj BC është paralele me boshtin Y.</div>
+    <div class="step">Në të njëjtën mënyrë, CD dhe DA formojnë brinjët e tjera.</div>
+    <div class="result">Figura e formuar është një drejtkëndësh me gjatësi 3 njësi dhe gjerësi 2 njësi.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Simulim interaktiv – Vendos pikën në plan</h2>
+  <p>Shkruaj koordinatat e pikës dhe shtyp butonin. Pika do të paraqitet në planin koordinativ.</p>
+  <div class="simulator">
+    <div class="controls">
+      <div>
+        <label for="pointX">Abshisa (x)</label>
+        <input type="number" id="pointX" min="-8" max="8" value="3">
+      </div>
+      <div>
+        <label for="pointY">Ordinata (y)</label>
+        <input type="number" id="pointY" min="-5" max="5" value="2">
+      </div>
+    </div>
+    <button type="button" onclick="plotPoint()">Paraqit pikën</button>
+    <button type="button" class="secondary" onclick="resetPoint()">Rivendos</button>
+    <canvas id="pointCanvas" width="600" height="440"></canvas>
+    <div class="result" id="pointResult" aria-live="polite"></div>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Simulim interaktiv – Ndërto figurën me koordinata</h2>
+  <p>Ndrysho koordinatat e kulmeve A, B dhe C. Shiko si ndryshon trekëndëshi në planin koordinativ.</p>
+  <div class="simulator">
+    <div class="grid">
+      <div class="level">
+        <strong>Kulmi A</strong>
+        <label for="ax">x</label>
+        <input type="number" id="ax" min="-8" max="8" value="1">
+        <label for="ay">y</label>
+        <input type="number" id="ay" min="-5" max="5" value="1">
+      </div>
+      <div class="level">
+        <strong>Kulmi B</strong>
+        <label for="bx">x</label>
+        <input type="number" id="bx" min="-8" max="8" value="5">
+        <label for="by">y</label>
+        <input type="number" id="by" min="-5" max="5" value="1">
+      </div>
+      <div class="level">
+        <strong>Kulmi C</strong>
+        <label for="cx">x</label>
+        <input type="number" id="cx" min="-8" max="8" value="3">
+        <label for="cy">y</label>
+        <input type="number" id="cy" min="-5" max="5" value="4">
+      </div>
+    </div>
+    <button type="button" onclick="drawTriangle()">Ndërto trekëndëshin</button>
+    <button type="button" class="secondary" onclick="resetTriangle()">Rivendos</button>
+    <canvas id="triangleCanvas" width="600" height="440"></canvas>
+    <div class="result" id="triangleResult" aria-live="polite"></div>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Koordinatat në jetën e përditshme</h2>
+  <p>Koordinatat përdoren në shumë fusha të jetës dhe të shkencës.</p>
+  <div class="grid">
+    <div class="level">
+      <strong>Hartat dhe orientimi</strong>
+      <p>Rrjetet koordinative ndihmojnë në përcaktimin e pozicionit të vendeve.</p>
+    </div>
+    <div class="level">
+      <strong>Lojërat kompjuterike</strong>
+      <p>Personazhet dhe objektet vendosen në pozicione të përcaktuara me koordinata.</p>
+    </div>
+    <div class="level">
+      <strong>Arkitektura dhe projektimi</strong>
+      <p>Koordinatat përdoren për të përcaktuar pozicionin e elementeve në vizatime dhe plane.</p>
+    </div>
+    <div class="level">
+      <strong>Robotika</strong>
+      <p>Koordinatat ndihmojnë në përcaktimin e pozicionit ku duhet të lëvizë roboti.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Ushtrime të zgjidhura</h2>
+  <div class="example">
+    <h3>Ushtrimi 1 – Kuadranti</h3>
+    <p>Përcakto kuadrantin e pikës P(-6,-2).</p>
+    <div class="step">Abshisa është negative.</div>
+    <div class="step">Ordinata është negative.</div>
+    <div class="result">Pika ndodhet në kuadrantin III.</div>
+  </div>
+  <div class="example">
+    <h3>Ushtrimi 2 – Pikat në boshtet koordinative</h3>
+    <p>Përcakto në cilin bosht ndodhen pikat A(0,4) dhe B(-3,0).</p>
+    <div class="step">A(0,4) ka abshisën 0, prandaj ndodhet në boshtin Y.</div>
+    <div class="step">B(-3,0) ka ordinatën 0, prandaj ndodhet në boshtin X.</div>
+    <div class="result">A ndodhet në boshtin Y dhe B në boshtin X.</div>
+  </div>
+  <div class="example">
+    <h3>Ushtrimi 3 – Drejtkëndëshi</h3>
+    <p>Jepen kulmet A(-2,1), B(3,1), C(3,4), D(-2,4). Gjej gjatësitë e brinjëve.</p>
+    <div class="step">AB = 3 - (-2) = 5 njësi.</div>
+    <div class="step">BC = 4 - 1 = 3 njësi.</div>
+    <div class="step">CD = 5 njësi dhe DA = 3 njësi.</div>
+    <div class="result">Perimetri është P = 5 + 3 + 5 + 3 = 16 njësi.</div>
+  </div>
+  <div class="example">
+    <h3>Ushtrimi 4 – Gjetja e koordinatave që mungojnë</h3>
+    <p>Pika A(2,3) dhe pika B kanë të njëjtën abshisë. Ordinata e B është -2. Gjej koordinatat e B.</p>
+    <div class="step">Të njëjtën abshisë do të thotë se x = 2.</div>
+    <div class="step">Ordinata e B është y = -2.</div>
+    <div class="result">B(2,-2).</div>
+  </div>
+</section>
+<section class="card">
+  <h2>9. Ushtrime për punë të pavarur</h2>
+  <div class="grid">
+    <div class="level">
+      <strong>Niveli I – Njohuri dhe kuptim</strong>
+      <ol>
+        <li>Emërto dy boshtet e planit koordinativ.</li>
+        <li>Çfarë koordinatash ka origjina?</li>
+        <li>Në cilin kuadrant ndodhet pika A(4,5)?</li>
+        <li>Në cilin bosht ndodhet pika B(0,-3)?</li>
+      </ol>
+    </div>
+    <div class="level">
+      <strong>Niveli II – Zbatim</strong>
+      <ol start="5">
+        <li>Përcakto kuadrantin e pikave P(-3,5), Q(-2,-4) dhe R(6,-1).</li>
+        <li>Paraqit pikat A(2,1), B(5,1), C(5,4), D(2,4) dhe përcakto figurën.</li>
+        <li>Jepen M(3,2) dhe N(3,-4). Sa njësi larg janë ato nga njëra-tjetra?</li>
+        <li>Jepen P(-5,2) dhe Q(4,2). Gjej largësinë PQ.</li>
+      </ol>
+    </div>
+    <div class="level">
+      <strong>Niveli III – Arsyetim</strong>
+      <ol start="9">
+        <li>Një pikë ndodhet në kuadrantin II dhe ka abshisën -4 e ordinatën 6. Shkruaj koordinatat e saj.</li>
+        <li>Një drejtkëndësh ka kulmet A(1,2), B(6,2), C(6,5), D(1,5). Llogarit perimetrin dhe syprinën.</li>
+        <li>Gjej koordinatat e një pike që ndodhet në boshtin X, 7 njësi majtas origjinës.</li>
+        <li>Shpjego pse pika (3,5) nuk është e njëjtë me pikën (5,3).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>10. Test për vetëvlerësim</h2>
+  <p>Zgjidh alternativën e saktë dhe kontrollo njohuritë e tua.</p>
+  <form id="quiz">
+    <div class="question">
+      <p><strong>1. Cilat janë koordinatat e origjinës?</strong></p>
+      <label><input type="radio" name="q1" value="a"> (1,1)</label>
+      <label><input type="radio" name="q1" value="b"> (0,0)</label>
+      <label><input type="radio" name="q1" value="c"> (0,1)</label>
+    </div>
+    <div class="question">
+      <p><strong>2. Cili është boshti horizontal?</strong></p>
+      <label><input type="radio" name="q2" value="a"> Boshti X</label>
+      <label><input type="radio" name="q2" value="b"> Boshti Y</label>
+      <label><input type="radio" name="q2" value="c"> Boshti i origjinës</label>
+    </div>
+    <div class="question">
+      <p><strong>3. Në cilin kuadrant ndodhet pika (-4,3)?</strong></p>
+      <label><input type="radio" name="q3" value="a"> I</label>
+      <label><input type="radio" name="q3" value="b"> II</label>
+      <label><input type="radio" name="q3" value="c"> IV</label>
+    </div>
+    <div class="question">
+      <p><strong>4. Pika (5,-2) ndodhet:</strong></p>
+      <label><input type="radio" name="q4" value="a"> Në kuadrantin I</label>
+      <label><input type="radio" name="q4" value="b"> Në kuadrantin III</label>
+      <label><input type="radio" name="q4" value="c"> Në kuadrantin IV</label>
+    </div>
+    <div class="question">
+      <p><strong>5. Pika (0,6) ndodhet:</strong></p>
+      <label><input type="radio" name="q5" value="a"> Në boshtin X</label>
+      <label><input type="radio" name="q5" value="b"> Në boshtin Y</label>
+      <label><input type="radio" name="q5" value="c"> Në kuadrantin I</label>
+    </div>
+    <div class="question">
+      <p><strong>6. Pika A(2,3) dhe B(2,7) kanë të njëjtën:</strong></p>
+      <label><input type="radio" name="q6" value="a"> Abshisë</label>
+      <label><input type="radio" name="q6" value="b"> Ordinatë</label>
+      <label><input type="radio" name="q6" value="c"> Largësi nga origjina</label>
+    </div>
+    <div class="question">
+      <p><strong>7. Sa është largësia ndërmjet pikave A(1,2) dhe B(5,2)?</strong></p>
+      <label><input type="radio" name="q7" value="a"> 2 njësi</label>
+      <label><input type="radio" name="q7" value="b"> 4 njësi</label>
+      <label><input type="radio" name="q7" value="c"> 6 njësi</label>
+    </div>
+    <div class="question">
+      <p><strong>8. Cila pikë ndodhet në kuadrantin III?</strong></p>
+      <label><input type="radio" name="q8" value="a"> (3,-2)</label>
+      <label><input type="radio" name="q8" value="b"> (-3,2)</label>
+      <label><input type="radio" name="q8" value="c"> (-3,-2)</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary" onclick="resetQuiz()">Fillo përsëri</button>
+  </form>
+  <div id="quizResult" class="result" aria-live="polite" style="display:none"></div>
+</section>
+<section class="card">
+  <h2>11. Përmbledhje</h2>
+  <ul>
+    <li>Plani koordinativ ka dy boshte pingule: X dhe Y.</li>
+    <li>Origjina ka koordinatat (0,0).</li>
+    <li>Çdo pikë përcaktohet nga çifti i renditur (x,y).</li>
+    <li>Koordinata e parë tregon pozicionin horizontal, ndërsa e dyta pozicionin vertikal.</li>
+    <li>Plani ndahet në katër kuadrante.</li>
+    <li>Pikat që kanë një koordinatë zero ndodhen mbi njërin prej boshteve.</li>
+  </ul>
+  <div class="callout">
+    <strong>Pyetje për reflektim:</strong> Ku mund t'i përdorësh koordinatat për të përshkruar një vendndodhje ose për të ndërtuar një figurë?
+  </div>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function numberValue(id){
+  const value=Number(document.getElementById(id).value);
+  return Number.isFinite(value)?value:0;
+}
+function createPlane(canvas){
+  const ctx=canvas.getContext("2d");
+  const width=canvas.width;
+  const height=canvas.height;
+  const scale=32;
+  const ox=width/2;
+  const oy=height/2;
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,width,height);
+  ctx.strokeStyle="#e5edf5";
+  ctx.lineWidth=1;
+  for(let x=ox%scale;x<width;x+=scale){
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,height);
+    ctx.stroke();
+  }
+  for(let y=oy%scale;y<height;y+=scale){
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(width,y);
+    ctx.stroke();
+  }
+  ctx.strokeStyle="#53677d";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(0,oy);
+  ctx.lineTo(width,oy);
+  ctx.moveTo(ox,0);
+  ctx.lineTo(ox,height);
+  ctx.stroke();
+  ctx.fillStyle="#53677d";
+  ctx.font="12px Arial";
+  for(let i=-8;i<=8;i++){
+    if(i!==0){
+      ctx.fillText(i,ox+i*scale-4,oy+16);
+      ctx.fillText(i,ox+7,oy-i*scale+4);
+    }
+  }
+  ctx.fillText("X",width-18,oy-9);
+  ctx.fillText("Y",ox+9,15);
+  ctx.fillText("O",ox+8,oy+15);
+  return {
+    ctx,
+    X:x=>ox+x*scale,
+    Y:y=>oy-y*scale
+  };
+}
+function plotPoint(){
+  const x=numberValue("pointX");
+  const y=numberValue("pointY");
+  if(!Number.isInteger(x)||!Number.isInteger(y)||x < -8||x > 8||y < -5||y > 5){
+    document.getElementById("pointResult").textContent=
+      "Vendos numra të plotë: x nga -8 deri në 8 dhe y nga -5 deri në 5.";
+    return;
+  }
+  const {ctx,X,Y}=createPlane(document.getElementById("pointCanvas"));
+  ctx.fillStyle="#1677d2";
+  ctx.beginPath();
+  ctx.arc(X(x),Y(y),7,0,Math.PI*2);
+  ctx.fill();
+  ctx.font="bold 15px Arial";
+  ctx.fillText("P("+x+","+y+")",X(x)+10,Y(y)-10);
+  let location="në një kuadrant";
+  if(x===0&&y===0)location="në origjinë";
+  else if(x===0)location="në boshtin Y";
+  else if(y===0)location="në boshtin X";
+  else if(x>0&&y>0)location="në kuadrantin I";
+  else if(x<0&&y>0)location="në kuadrantin II";
+  else if(x<0&&y<0)location="në kuadrantin III";
+  else location="në kuadrantin IV";
+  document.getElementById("pointResult").textContent=
+    "Pika P("+x+","+y+") ndodhet "+location+".";
+}
+function resetPoint(){
+  document.getElementById("pointX").value=3;
+  document.getElementById("pointY").value=2;
+  plotPoint();
+}
+function drawTriangle(){
+  const points=[
+    [numberValue("ax"),numberValue("ay")],
+    [numberValue("bx"),numberValue("by")],
+    [numberValue("cx"),numberValue("cy")]
+  ];
+  const valid=points.every(p=>
+    Number.isInteger(p[0])&&Number.isInteger(p[1])&&
+    p[0]>=-8&&p[0]<=8&&p[1]>=-5&&p[1]<=5
+  );
+  if(!valid){
+    document.getElementById("triangleResult").textContent=
+      "Koordinatat duhet të jenë numra të plotë brenda kufijve të paraqitur.";
+    return;
+  }
+  const {ctx,X,Y}=createPlane(document.getElementById("triangleCanvas"));
+  ctx.beginPath();
+  points.forEach((p,i)=>{
+    if(i===0)ctx.moveTo(X(p[0]),Y(p[1]));
+    else ctx.lineTo(X(p[0]),Y(p[1]));
+  });
+  ctx.closePath();
+  ctx.fillStyle="rgba(22,119,210,.10)";
+  ctx.fill();
+  ctx.strokeStyle="#1677d2";
+  ctx.lineWidth=3;
+  ctx.stroke();
+  const names=["A","B","C"];
+  points.forEach((p,i)=>{
+    ctx.fillStyle="#16845b";
+    ctx.beginPath();
+    ctx.arc(X(p[0]),Y(p[1]),6,0,Math.PI*2);
+    ctx.fill();
+    ctx.font="bold 14px Arial";
+    ctx.fillText(names[i]+"("+p[0]+","+p[1]+")",X(p[0])+8,Y(p[1])-9);
+  });
+  document.getElementById("triangleResult").textContent=
+    "Kulmet e trekëndëshit: A("+points[0].join(",")+"), B("+points[1].join(",")+
+    "), C("+points[2].join(",")+").";
+}
+function resetTriangle(){
+  document.getElementById("ax").value=1;
+  document.getElementById("ay").value=1;
+  document.getElementById("bx").value=5;
+  document.getElementById("by").value=1;
+  document.getElementById("cx").value=3;
+  document.getElementById("cy").value=4;
+  drawTriangle();
+}
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"c",
+    q5:"b",
+    q6:"a",
+    q7:"b",
+    q8:"c"
+  };
+  let score=0;
+  Object.keys(answers).forEach((q,index)=>{
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    const question=document.querySelectorAll(".question")[index];
+    let feedback=question.querySelector(".feedback");
+    if(!feedback){
+      feedback=document.createElement("div");
+      feedback.className="feedback";
+      question.appendChild(feedback);
+    }
+    if(selected&&selected.value===answers[q]){
+      score++;
+      feedback.textContent="Saktë!";
+      feedback.className="feedback correct";
+    }else if(selected){
+      feedback.textContent="Përgjigjja nuk është e saktë. Provo ta zgjidhësh përsëri.";
+      feedback.className="feedback incorrect";
+    }else{
+      feedback.textContent="Nuk ke zgjedhur përgjigje.";
+      feedback.className="feedback incorrect";
+    }
+  });
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  result.textContent="Rezultati yt: "+score+"/8 pikë.";
+}
+function resetQuiz(){
+  document.querySelectorAll(".feedback").forEach(el=>el.remove());
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+  result.textContent="";
+}
+plotPoint();
+drawTriangle();
+</script>
+</body>
+</html>
