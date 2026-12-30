@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso ekuacionet me një veprim në Matematikë 7. Teori e thjeshtë, shembuj të zgjidhur, ushtrime sipas niveleve dhe test interaktiv.">
+<meta name="theme-color" content="#102b50">
+<title>Ekuacionet me një veprim | Matematikë 7 – EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#edf4fc;
+ --text:#26364b;
+ --muted:#718096;
+ --white:#fff;
+ --green:#16845b;
+ --orange:#e69b25;
+ --red:#c63d48;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f2f6fc;color:var(--text);line-height:1.65}
+a{text-decoration:none}
+.topbar{
+ background:var(--navy);color:white;padding:15px 6%;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{
+ width:43px;height:43px;border-radius:12px;
+ background:linear-gradient(135deg,var(--cyan),var(--blue));
+ display:grid;place-items:center;font-size:24px;font-weight:bold
+}
+.brand h1{font-size:20px;letter-spacing:1px}
+.brand p{font-size:11px;color:#c6d9ee}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{color:white;font-size:13px;font-weight:bold}
+.nav-links a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#14518b 70%,#1677d2);
+ color:white;padding:48px 7%;position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:space-between;gap:25px
+}
+.hero:after{
+ content:"x + 5 = 12";position:absolute;right:5%;bottom:-30px;
+ font-size:95px;font-weight:bold;color:rgba(255,255,255,.055);
+ transform:rotate(-9deg);pointer-events:none
+}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.eyebrow{
+ display:inline-block;padding:6px 13px;border-radius:30px;
+ background:rgba(69,214,197,.15);border:1px solid rgba(69,214,197,.4);
+ color:#8af4e5;font-size:12px;font-weight:bold;letter-spacing:.6px
+}
+.hero h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:16px 0}
+.hero h2 span{color:#66e6d7}
+.hero p{color:#d6e6f7;max-width:650px;font-size:15px}
+.hero-equation{
+ position:relative;z-index:1;flex-shrink:0;background:rgba(8,31,61,.38);
+ border:1px solid rgba(255,255,255,.25);border-radius:20px;
+ padding:25px 30px;text-align:center;box-shadow:0 12px 35px #071b3540
+}
+.hero-equation small{display:block;color:#a9c9e7;font-size:12px;margin-bottom:8px}
+.hero-equation strong{font-size:29px;color:#8af4e5;letter-spacing:2px}
+.breadcrumb{max-width:1150px;margin:18px auto 0;padding:0 18px;font-size:12px;color:var(--muted)}
+.breadcrumb a{color:var(--blue)}
+.container{max-width:1150px;margin:22px auto 45px;padding:0 18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:22px;align-items:start}
+.panel{
+ background:white;border-radius:17px;padding:25px;margin-bottom:20px;
+ box-shadow:0 5px 20px rgba(16,43,80,.06)
+}
+.section-title{color:var(--navy);font-size:22px;margin-bottom:14px}
+.section-intro{font-size:14px;color:var(--muted);margin-bottom:18px}
+h3.subheading{font-size:17px;color:var(--navy);margin:22px 0 10px}
+p{margin-bottom:10px}
+ul,ol{padding-left:23px;margin:8px 0 13px}
+li{margin-bottom:6px}
+.note{
+ background:#edf8fa;border-left:4px solid var(--cyan);
+ padding:14px 16px;border-radius:9px;margin:16px 0;font-size:14px
+}
+.warning{background:#fff6e8;border-left-color:var(--orange)}
+.formula{
+ background:#102b50;color:white;border-radius:13px;padding:18px;
+ text-align:center;margin:15px 0;font-size:21px;font-weight:bold;
+ letter-spacing:.5px
+}
+.formula small{display:block;font-size:12px;color:#c6d9ee;font-weight:normal;margin-top:5px}
+.example{
+ border:1px solid #e2eaf4;border-radius:13px;padding:17px 18px;
+ margin:13px 0;background:#fff
+}
+.example-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.example-number{
+ background:#e8f3ff;color:var(--blue);border-radius:8px;
+ padding:3px 9px;font-weight:bold;font-size:12px
+}
+.level{
+ font-size:10px;padding:4px 8px;border-radius:20px;
+ background:#eaf7f1;color:#16845b;font-weight:bold
+}
+.level.mid{background:#fff4df;color:#94610d}
+.level.high{background:#f0eaff;color:#7045ad}
+.example h4{color:var(--navy);font-size:15px}
+.math-line{
+ background:#f3f7fc;border-radius:8px;padding:9px 12px;
+ margin:7px 0;font-weight:bold;color:#174b7e;font-size:15px
+}
+.explanation{font-size:13px;color:#52657a}
+.answer{color:var(--green);font-weight:bold;margin-top:8px;font-size:14px}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;position:relative;padding-left:34px;margin:11px 0}
+.steps li:before{
+ content:counter(step);position:absolute;left:0;top:0;
+ width:24px;height:24px;border-radius:50%;background:#e7f3ff;
+ color:var(--blue);display:grid;place-items:center;font-weight:bold;font-size:12px
+}
+.level-section{border:1px solid #e3ebf4;border-radius:13px;padding:16px;margin:14px 0}
+.level-section h3{margin:0 0 9px;color:var(--navy);font-size:16px}
+.level-section.basic{border-top:4px solid #16845b}
+.level-section.medium{border-top:4px solid #e69b25}
+.level-section.advanced{border-top:4px solid #8054c7}
+.exercise-list{padding-left:23px}
+.exercise-list li{padding:4px 0}
+.exercise-list span{color:var(--muted);font-size:12px}
+.real-life{
+ background:linear-gradient(120deg,#eef8ff,#f1fbf8);
+ border:1px solid #dcecf2;border-radius:13px;padding:17px;margin:12px 0
+}
+.real-life h4{color:var(--navy);margin-bottom:7px}
+.real-life .solution{background:white;padding:12px;border-radius:9px;margin-top:10px;font-size:13px}
+.btn{
+ display:inline-block;border:0;border-radius:9px;padding:11px 16px;
+ background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:13px
+}
+.btn:hover{filter:brightness(.94)}
+.btn.secondary{background:#e8f1fa;color:var(--navy)}
+.sidebar-title{font-size:18px;color:var(--navy);margin-bottom:13px}
+.side-link{
+ display:block;padding:10px 11px;margin:6px 0;border-radius:8px;
+ background:#f2f6fb;color:#31516e;font-size:13px;font-weight:bold
+}
+.side-link:hover{background:#e5f2ff;color:var(--blue)}
+.goal-list{font-size:13px;color:#52657a;padding-left:19px}
+.goal-list li{margin-bottom:8px}
+.test-question{
+ border:1px solid #e4ebf3;border-radius:11px;padding:14px;margin:12px 0
+}
+.test-question label{display:block;font-size:14px;font-weight:bold;color:var(--navy);margin-bottom:8px}
+.test-question input{
+ width:100%;max-width:220px;padding:10px;border:1px solid #cbd8e6;
+ border-radius:8px;font-size:16px
+}
+.test-result{display:none;padding:17px;border-radius:12px;margin-top:16px}
+.test-result.show{display:block}
+.test-result.good{background:#eaf7f1;color:#126342}
+.test-result.bad{background:#fff3e8;color:#80500b}
+.feedback{font-size:12px;margin-top:6px}
+footer{background:var(--navy);color:white;text-align:center;padding:27px 15px}
+footer p{font-size:12px;color:#c6d9ee;margin:5px}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+ .hero{padding:38px 6%}
+}
+@media(max-width:600px){
+ .topbar{justify-content:center;text-align:center}
+ .brand{justify-content:center}
+ .nav-links{justify-content:center;gap:13px}
+ .hero{flex-direction:column;text-align:center;padding:35px 20px}
+ .hero-equation{padding:16px 25px}
+ .hero-equation strong{font-size:24px}
+ .container{padding:0 12px}
+ .panel{padding:17px}
+ .sidebar{display:block}
+ .section-title{font-size:20px}
+ .formula{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">∑</div>
+  <div>
+   <h1>EDU SCIENCE</h1>
+   <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  </div>
+ </div>
+ <nav class="nav-links">
+  <a href="index.html">Kryefaqja</a>
+  <a href="matematike.html">Matematika</a>
+  <a href="matematike-klasa-7.html">Matematikë 7</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <span class="eyebrow">MATEMATIKË • KLASA E 7-TË • TEMA 1</span>
+  <h2>Ekuacionet <span>me një veprim</span></h2>
+  <p>
+   Mëso si të gjesh vlerën e panjohur në një ekuacion.
+   Kupto lidhjen mes veprimeve të kundërta dhe përdori
+   këto njohuri për të zgjidhur probleme nga jeta e përditshme.
+  </p>
+ </div>
+ <div class="hero-equation">
+  <small>Gjejmë vlerën e x</small>
+  <strong>x + 5 = 12</strong>
+ </div>
+</section>
+
+<div class="breadcrumb">
+ <a href="index.html">Kryefaqja</a> ›
+ <a href="matematike-klasa-7.html">Matematikë 7</a> ›
+ Ekuacionet me një veprim
+</div>
+
+<main class="container">
+<div class="layout">
+
+<div class="main-content">
+
+<section class="panel" id="hyrje">
+ <h2 class="section-title">1. Hyrje në temë</h2>
+ <p>
+  Mendo sikur ke një kuti të mbyllur dhe e di se brenda saj ka
+  një numër. Nëse këtij numri i shton 5 dhe merr 12, si mund
+  ta gjesh numrin që ndodhet në kuti?
+ </p>
+ <div class="formula">□ + 5 = 12</div>
+ <p>
+  Në matematikë, kutinë mund ta zëvendësojmë me shkronjën
+  <strong>x</strong>. Kështu marrim ekuacionin:
+ </p>
+ <div class="formula">x + 5 = 12</div>
+ <p>
+  Detyra jonë është të zbulojmë se cili numër duhet të jetë x,
+  në mënyrë që barazia të jetë e vërtetë.
+ </p>
+</section>
+
+<section class="panel" id="objektivat">
+ <h2 class="section-title">2. Çfarë do të mësosh?</h2>
+ <ul>
+  <li>Të kuptosh çfarë është ekuacioni dhe e panjohura.</li>
+  <li>Të dallosh veprimet e kundërta.</li>
+  <li>Të zgjidhësh ekuacione me një veprim.</li>
+  <li>Të kontrollosh nëse zgjidhja është e saktë.</li>
+  <li>Të përdorësh ekuacionet në situata të përditshme.</li>
+ </ul>
+ <div class="note">
+  <strong>Nivelet e të nxënit:</strong><br>
+  Bazë – zgjidh ekuacione të drejtpërdrejta.<br>
+  Mesatar – zgjidh ekuacione me numra negativë dhe thyesa të thjeshta.<br>
+  Avancuar – modelon dhe zgjidh problema me ekuacione.
+ </div>
+</section>
+
+<section class="panel" id="teoria">
+ <h2 class="section-title">3. Teoria – Çfarë është ekuacioni?</h2>
+ <p>
+  <strong>Ekuacioni</strong> është një barazi matematikore që
+  përmban një ose më shumë madhësi të panjohura.
+ </p>
+ <p>
+  Madhësia e panjohur zakonisht shënohet me një shkronjë,
+  si x, y ose a. Vlera që e bën barazinë të vërtetë quhet
+  <strong>zgjidhje e ekuacionit</strong>.
+ </p>
+ <h3 class="subheading">Veprimet e kundërta</h3>
+ <p>
+  Për të gjetur të panjohurën, përdorim veprimin e kundërt
+  të atij që është kryer me të.
+ </p>
+ <div class="formula">
+  Mbledhja ↔ Zbritja
+  <small>+ 7 anulohet me − 7</small>
+ </div>
+ <div class="formula">
+  Shumëzimi ↔ Pjesëtimi
+  <small>× 4 anulohet me ÷ 4</small>
+ </div>
+ <h3 class="subheading">Katër format kryesore</h3>
+ <div class="example">
+  <h4>1. E panjohura është mbledhur me një numër</h4>
+  <div class="math-line">x + a = b</div>
+  <p class="explanation">Zbresim a nga të dy anët.</p>
+  <div class="math-line">x = b − a</div>
+ </div>
+ <div class="example">
+  <h4>2. Nga e panjohura është zbritur një numër</h4>
+  <div class="math-line">x − a = b</div>
+  <p class="explanation">Shtojmë a në të dy anët.</p>
+  <div class="math-line">x = b + a</div>
+ </div>
+ <div class="example">
+  <h4>3. E panjohura është shumëzuar me një numër</h4>
+  <div class="math-line">a × x = b</div>
+  <p class="explanation">Pjesëtojmë të dy anët me a, ku a nuk është zero.</p>
+  <div class="math-line">x = b ÷ a</div>
+ </div>
+ <div class="example">
+  <h4>4. E panjohura është pjesëtuar me një numër</h4>
+  <div class="math-line">x ÷ a = b</div>
+  <p class="explanation">Shumëzojmë të dy anët me a, ku a nuk është zero.</p>
+  <div class="math-line">x = b × a</div>
+ </div>
+ <div class="note warning">
+  <strong>Kujdes!</strong> Kur bëjmë një veprim në njërën anë të
+  ekuacionit, duhet të bëjmë të njëjtin veprim edhe në anën tjetër.
+  Kështu ruajmë barazinë.
+ </div>
+ <h3 class="subheading">Si e kontrollojmë zgjidhjen?</h3>
+ <p>
+  Zëvendësojmë x me vlerën që gjetëm. Nëse ana e majtë dhe
+  ana e djathtë japin të njëjtin rezultat, zgjidhja është e saktë.
+ </p>
+ <div class="math-line">x + 5 = 12 → x = 7</div>
+ <div class="math-line">Kontrolli: 7 + 5 = 12 ✓</div>
+</section>
+
+<section class="panel" id="shembuj">
+ <h2 class="section-title">4. Shembuj të zgjidhur</h2>
+ <p class="section-intro">
+  Ndiq hapat e zgjidhjes. Vëre se si përdorim veprimin e kundërt
+  për të lënë të panjohurën të vetme.
+ </p>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 1</span><span class="level">Bazë</span></div>
+  <h4>Zgjidh: x + 6 = 14</h4>
+  <div class="math-line">x + 6 = 14</div>
+  <p class="explanation">Zbresim 6 nga të dy anët:</p>
+  <div class="math-line">x = 14 − 6</div>
+  <div class="answer">x = 8</div>
+  <p class="explanation">Kontrolli: 8 + 6 = 14 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 2</span><span class="level">Bazë</span></div>
+  <h4>Zgjidh: x − 9 = 13</h4>
+  <div class="math-line">x − 9 = 13</div>
+  <p class="explanation">Shtojmë 9 në të dy anët:</p>
+  <div class="math-line">x = 13 + 9</div>
+  <div class="answer">x = 22</div>
+  <p class="explanation">Kontrolli: 22 − 9 = 13 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 3</span><span class="level">Bazë</span></div>
+  <h4>Zgjidh: 5x = 35</h4>
+  <div class="math-line">5x = 35</div>
+  <p class="explanation">Pjesëtojmë të dy anët me 5:</p>
+  <div class="math-line">x = 35 ÷ 5</div>
+  <div class="answer">x = 7</div>
+  <p class="explanation">Kontrolli: 5 × 7 = 35 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 4</span><span class="level">Bazë</span></div>
+  <h4>Zgjidh: x ÷ 4 = 6</h4>
+  <div class="math-line">x ÷ 4 = 6</div>
+  <p class="explanation">Shumëzojmë të dy anët me 4:</p>
+  <div class="math-line">x = 6 × 4</div>
+  <div class="answer">x = 24</div>
+  <p class="explanation">Kontrolli: 24 ÷ 4 = 6 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 5</span><span class="level mid">Mesatar</span></div>
+  <h4>Zgjidh: x + 17 = 9</h4>
+  <div class="math-line">x = 9 − 17</div>
+  <div class="answer">x = −8</div>
+  <p class="explanation">Kontrolli: −8 + 17 = 9 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 6</span><span class="level mid">Mesatar</span></div>
+  <h4>Zgjidh: x − 12 = −5</h4>
+  <div class="math-line">x = −5 + 12</div>
+  <div class="answer">x = 7</div>
+  <p class="explanation">Kontrolli: 7 − 12 = −5 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 7</span><span class="level mid">Mesatar</span></div>
+  <h4>Zgjidh: −3x = 21</h4>
+  <div class="math-line">x = 21 ÷ (−3)</div>
+  <div class="answer">x = −7</div>
+  <p class="explanation">Kontrolli: −3 × (−7) = 21 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 8</span><span class="level mid">Mesatar</span></div>
+  <h4>Zgjidh: x ÷ (−5) = 4</h4>
+  <div class="math-line">x = 4 × (−5)</div>
+  <div class="answer">x = −20</div>
+  <p class="explanation">Kontrolli: −20 ÷ (−5) = 4 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 9</span><span class="level high">Avancuar</span></div>
+  <h4>Zgjidh: x + 2,5 = 7,8</h4>
+  <div class="math-line">x = 7,8 − 2,5</div>
+  <div class="answer">x = 5,3</div>
+  <p class="explanation">Kontrolli: 5,3 + 2,5 = 7,8 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 10</span><span class="level high">Avancuar</span></div>
+  <h4>Zgjidh: x ÷ 3 = 2,5</h4>
+  <div class="math-line">x = 2,5 × 3</div>
+  <div class="answer">x = 7,5</div>
+  <p class="explanation">Kontrolli: 7,5 ÷ 3 = 2,5 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 11</span><span class="level high">Avancuar</span></div>
+  <h4>Zgjidh: x − 3/4 = 1/2</h4>
+  <div class="math-line">x = 1/2 + 3/4</div>
+  <div class="math-line">x = 2/4 + 3/4</div>
+  <div class="answer">x = 5/4 = 1 1/4</div>
+  <p class="explanation">Kontrolli: 5/4 − 3/4 = 2/4 = 1/2 ✓</p>
+ </div>
+
+ <div class="example">
+  <div class="example-head"><span class="example-number">Shembulli 12</span><span class="level high">Avancuar</span></div>
+  <h4>Zgjidh: (2/3)x = 8</h4>
+  <div class="math-line">x = 8 ÷ (2/3)</div>
+  <div class="math-line">x = 8 × 3/2</div>
+  <div class="answer">x = 12</div>
+  <p class="explanation">Kontrolli: (2/3) × 12 = 8 ✓</p>
+ </div>
+</section>
+
+<section class="panel" id="jeta">
+ <h2 class="section-title">5. Matematika në jetën e përditshme</h2>
+ <p class="section-intro">
+  Ekuacionet na ndihmojnë të gjejmë vlera të panjohura
+  në situata që hasim çdo ditë.
+ </p>
+
+ <div class="real-life">
+  <h4>Problemi 1 – Blerjet në dyqan</h4>
+  <p>
+   Ana kishte një shumë parash. Pasi shpenzoi 4 euro,
+   i mbetën 11 euro. Sa euro kishte në fillim?
+  </p>
+  <div class="solution">
+   Le të jetë x shuma fillestare.<br>
+   x − 4 = 11<br>
+   x = 11 + 4<br>
+   <strong>Përgjigjja: Ana kishte 15 euro.</strong>
+  </div>
+ </div>
+
+ <div class="real-life">
+  <h4>Problemi 2 – Ndarja e ëmbëlsirave</h4>
+  <p>
+   6 fëmijë ndanë në mënyrë të barabartë disa karamele.
+   Secili mori 8 karamele. Sa karamele kishte gjithsej?
+  </p>
+  <div class="solution">
+   Le të jetë x numri i karameleve.<br>
+   x ÷ 6 = 8<br>
+   x = 8 × 6<br>
+   <strong>Përgjigjja: Kishte 48 karamele.</strong>
+  </div>
+ </div>
+
+ <div class="real-life">
+  <h4>Problemi 3 – Kursimi i parave</h4>
+  <p>
+   Besi kishte disa para të kursyera. Pasi shtoi 12 euro,
+   shuma e tij u bë 37 euro. Sa kishte më parë?
+  </p>
+  <div class="solution">
+   x + 12 = 37<br>
+   x = 37 − 12<br>
+   <strong>Përgjigjja: Besi kishte 25 euro.</strong>
+  </div>
+ </div>
+
+ <div class="real-life">
+  <h4>Problemi 4 – Çmimi i fletoreve</h4>
+  <p>
+   4 fletore me çmim të njëjtë kushtojnë gjithsej 12 euro.
+   Sa kushton një fletore?
+  </p>
+  <div class="solution">
+   Le të jetë x çmimi i një fletoreje.<br>
+   4x = 12<br>
+   x = 12 ÷ 4<br>
+   <strong>Përgjigjja: Një fletore kushton 3 euro.</strong>
+  </div>
+ </div>
+
+ <div class="real-life">
+  <h4>Problemi 5 – Temperatura</h4>
+  <p>
+   Temperatura ishte disa gradë. U rrit me 6°C dhe arriti
+   në 2°C. Sa ishte temperatura në fillim?
+  </p>
+  <div class="solution">
+   x + 6 = 2<br>
+   x = 2 − 6<br>
+   <strong>Përgjigjja: Temperatura ishte −4°C.</strong>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="ushtrime">
+ <h2 class="section-title">6. Ushtrime për t'u zgjidhur</h2>
+ <p class="section-intro">
+  Provo t'i zgjidhësh vetë. Shkruaj hapat në fletore dhe
+  kontrollo përgjigjet duke zëvendësuar vlerën e x.
+ </p>
+
+ <div class="level-section basic">
+  <h3>Niveli bazë</h3>
+  <ol class="exercise-list">
+   <li>x + 4 = 10</li>
+   <li>x + 8 = 19</li>
+   <li>x − 5 = 12</li>
+   <li>x − 11 = 7</li>
+   <li>3x = 21</li>
+   <li>6x = 42</li>
+   <li>x ÷ 2 = 9</li>
+   <li>x ÷ 5 = 8</li>
+  </ol>
+ </div>
+
+ <div class="level-section medium">
+  <h3>Niveli mesatar</h3>
+  <ol class="exercise-list">
+   <li>x + 15 = 6</li>
+   <li>x − 9 = −4</li>
+   <li>−4x = 28</li>
+   <li>x ÷ (−3) = 7</li>
+   <li>x + 2,7 = 6,5</li>
+   <li>x − 1,5 = 3,2</li>
+   <li>0,5x = 6</li>
+   <li>x ÷ 0,4 = 5</li>
+  </ol>
+ </div>
+
+ <div class="level-section advanced">
+  <h3>Niveli i avancuar</h3>
+  <ol class="exercise-list">
+   <li>x − 3/5 = 2/5</li>
+   <li>(3/4)x = 9</li>
+   <li>x + 1,75 = 4,2</li>
+   <li>−0,5x = 3,5</li>
+   <li>Një numër, pasi i shtojmë 18, bëhet 43. Gjej numrin.</li>
+   <li>Një numër i pjesëtuar me 8 jep 6,5. Gjej numrin.</li>
+  </ol>
+ </div>
+
+ <div class="note">
+  <strong>Këshillë:</strong> Mos u mjafto vetëm me përgjigjen.
+  Shkruaj veprimin e kundërt dhe kontrollo rezultatin.
+ </div>
+</section>
+
+<section class="panel" id="test">
+ <h2 class="section-title">7. Test përfundimtar</h2>
+ <p class="section-intro">
+  Testi përmban 10 pyetje. Secila pyetje vlen 1 pikë.
+  Shkruaj vetëm vlerën numerike të x. Përdor pikën për numrat dhjetorë.
+ </p>
+
+ <form id="mathTest">
+  <div class="test-question">
+   <label>1. Zgjidh ekuacionin: x + 7 = 15</label>
+   <input type="number" step="any" id="q1" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>2. Zgjidh ekuacionin: x − 6 = 9</label>
+   <input type="number" step="any" id="q2" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>3. Zgjidh ekuacionin: 4x = 32</label>
+   <input type="number" step="any" id="q3" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>4. Zgjidh ekuacionin: x ÷ 5 = 7</label>
+   <input type="number" step="any" id="q4" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>5. Zgjidh ekuacionin: x + 12 = 5</label>
+   <input type="number" step="any" id="q5" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>6. Zgjidh ekuacionin: −2x = 18</label>
+   <input type="number" step="any" id="q6" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>7. Zgjidh ekuacionin: x − 2.5 = 4</label>
+   <input type="number" step="any" id="q7" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>8. Zgjidh ekuacionin: x ÷ 4 = 2.5</label>
+   <input type="number" step="any" id="q8" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>9. Një numër i shumëzuar me 6 jep 54. Gjej numrin.</label>
+   <input type="number" step="any" id="q9" placeholder="Vlera e x">
+  </div>
+  <div class="test-question">
+   <label>10. Një numri i shtojmë 14 dhe marrim 3. Gjej numrin.</label>
+   <input type="number" step="any" id="q10" placeholder="Vlera e x">
+  </div>
+
+  <button type="submit" class="btn">Kontrollo testin</button>
+  <button type="reset" class="btn secondary" id="resetTest">Fillo përsëri</button>
+ </form>
+
+ <div id="testResult" class="test-result" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="permbledhje">
+ <h2 class="section-title">8. Përmbledhje – Çfarë duhet të mbash mend?</h2>
+ <ul>
+  <li>Ekuacioni është një barazi që përmban një madhësi të panjohur.</li>
+  <li>Për të gjetur të panjohurën përdorim veprimin e kundërt.</li>
+  <li>Çdo veprim duhet të kryhet në të dy anët e ekuacionit.</li>
+  <li>Pas zgjidhjes, kontrollojmë përgjigjen me zëvendësim.</li>
+  <li>Ekuacionet mund të përdoren për të zgjidhur probleme të jetës së përditshme.</li>
+ </ul>
+ <div class="formula">Zgjidh → Zëvendëso → Kontrollo</div>
+ <p>
+  Kur e kupton arsyen e çdo hapi, ekuacionet bëhen shumë më të lehta!
+ </p>
+ <a class="btn secondary" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+</section>
+
+</div>
+
+<aside class="sidebar">
+ <section class="panel">
+  <h3 class="sidebar-title">Në këtë mësim</h3>
+  <a class="side-link" href="#hyrje">Hyrje në temë</a>
+  <a class="side-link" href="#objektivat">Çfarë do të mësosh?</a>
+  <a class="side-link" href="#teoria">Teoria</a>
+  <a class="side-link" href="#shembuj">Shembuj të zgjidhur</a>
+  <a class="side-link" href="#jeta">Jeta e përditshme</a>
+  <a class="side-link" href="#ushtrime">Ushtrime</a>
+  <a class="side-link" href="#test">Testi</a>
+  <a class="side-link" href="#permbledhje">Përmbledhje</a>
+ </section>
+
+ <section class="panel">
+  <h3 class="sidebar-title">Kujto këto rregulla</h3>
+  <ul class="goal-list">
+   <li>Mbledhja dhe zbritja janë veprime të kundërta.</li>
+   <li>Shumëzimi dhe pjesëtimi janë veprime të kundërta.</li>
+   <li>Ruaj barazinë në të dy anët.</li>
+   <li>Kontrollo gjithmonë zgjidhjen.</li>
+  </ul>
+ </section>
+
+ <section class="panel">
+  <h3 class="sidebar-title">Puno me kujdes</h3>
+  <p style="font-size:13px;color:#52657a">
+   Mos i kalo hapat me nxitim. Shkruaj veprimin e kundërt
+   dhe shpjego pse e përdore.
+  </p>
+ </section>
+</aside>
+
+</div>
+</main>
+
+<footer>
+ <h3>EDU SCIENCE</h3>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <p>Matematikë – Klasa 7</p>
+ <p>© 2026 EDU SCIENCE – Të gjitha të drejtat e rezervuara.</p>
+</footer>
+
+<script>
+const testForm = document.getElementById("mathTest");
+const resultBox = document.getElementById("testResult");
+
+const correctAnswers = [8, 15, 8, 35, -7, -9, 6.5, 10, 9, -11];
+
+testForm.addEventListener("submit", function(event){
+ event.preventDefault();
+
+ let score = 0;
+ let answered = 0;
+ let details = [];
+
+ correctAnswers.forEach(function(answer,index){
+  const field = document.getElementById("q" + (index + 1));
+  const value = field.value.trim();
+
+  if(value !== ""){
+   answered++;
+   const studentAnswer = Number(value);
+
+   if(Number.isFinite(studentAnswer) &&
+      Math.abs(studentAnswer - answer) < 0.000001){
+    score++;
+    details.push("Pyetja " + (index + 1) + ": Saktë ✓");
+   }else{
+    details.push("Pyetja " + (index + 1) + ": Përgjigjja e saktë është " + answer + ".");
+   }
+  }else{
+   details.push("Pyetja " + (index + 1) + ": Pa përgjigje. Përgjigjja e saktë është " + answer + ".");
+  }
+ });
+
+ let gradeText = "";
+ if(score >= 9) gradeText = "Shkëlqyeshëm! Ke kuptuar shumë mirë temën.";
+ else if(score >= 7) gradeText = "Shumë mirë! Përsërit pyetjet ku gabove.";
+ else if(score >= 5) gradeText = "Mirë! Kthehu te shembujt dhe ushtrohu më shumë.";
+ else gradeText = "Duhet më shumë praktikë. Rilexo teorinë dhe provo përsëri.";
+
+ resultBox.className = "test-result show " + (score >= 7 ? "good" : "bad");
+ resultBox.innerHTML =
+  "<h3>Rezultati: " + score + " / 10 pikë</h3>" +
+  "<p>" + gradeText + "</p>" +
+  "<p>Pyetje të plotësuara: " + answered + " / 10</p>" +
+  "<div class='feedback'>" + details.join("<br>") + "</div>";
+
+ resultBox.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+testForm.addEventListener("reset",function(){
+ resultBox.className = "test-result";
+ resultBox.innerHTML = "";
+});
+</script>
+
+<!-- Kalkulatori i përbashkët i EDU SCIENCE -->
+<script src="./kalkulator.js"></script>
+
+</body>
+</html>
