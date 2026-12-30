@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso zgjidhjen e ekuacioneve me më shumë se dy veprime në Matematikë 7 përmes teorisë, shembujve, ushtrimeve dhe testit interaktiv.">
+<title>Ekuacionet me më shumë se dy veprime | Matematikë 7 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f3f7fc;
+  --text:#24364b;
+  --border:#dce6f1;
+  --green:#16865b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1769ad);
+  color:white;
+  padding:60px 8%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-content{max-width:760px;position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2}
+.hero p{font-size:17px;max-width:680px}
+.hero:after{
+  content:"3x + 5 − 2 = 18";
+  position:absolute;
+  right:4%;
+  top:40%;
+  color:rgba(255,255,255,.12);
+  font-size:clamp(25px,4vw,55px);
+  font-weight:bold;
+  transform:rotate(-8deg);
+}
+.tag{
+  display:inline-block;
+  background:rgba(69,214,197,.17);
+  color:#8ff8e9;
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:13px;
+}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+  margin-bottom:24px;
+  box-shadow:0 5px 20px rgba(16,43,80,.06);
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:#1769ad}
+.formula{
+  background:#eaf4ff;
+  border-left:5px solid var(--blue);
+  padding:17px;
+  border-radius:9px;
+  margin:15px 0;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--navy);
+  text-align:center;
+  line-height:1.9;
+}
+.example{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:17px;
+  margin:17px 0;
+}
+.step{display:block;padding:4px 0;font-size:17px}
+.answer{color:var(--green);font-weight:bold}
+.tip{
+  background:#fff8e8;
+  border-left:5px solid #e6a23c;
+  padding:15px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.level{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#e8f2ff;
+  color:#145da0;
+  font-size:12px;
+  font-weight:bold;
+}
+.exercise{padding:12px 0;border-bottom:1px solid var(--border)}
+.exercise:last-child{border-bottom:0}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
+button:hover{background:var(--navy)}
+input[type="number"],input[type="text"]{
+  padding:10px;
+  border:1px solid #b9c9da;
+  border-radius:7px;
+  width:100%;
+  max-width:220px;
+  font-size:16px;
+}
+.calc{
+  background:var(--navy);
+  color:white;
+  border-radius:13px;
+  padding:20px;
+  max-width:420px;
+}
+.calc h3{color:white}
+.calc input{
+  width:100%;
+  max-width:none;
+  padding:13px;
+  font-size:21px;
+  text-align:right;
+}
+.calc select{
+  padding:10px;
+  border-radius:7px;
+  border:0;
+  font-size:17px;
+  margin-top:10px;
+}
+.calc-result{
+  background:white;
+  color:var(--navy);
+  padding:12px;
+  border-radius:7px;
+  margin-top:12px;
+  min-height:45px;
+  font-weight:bold;
+}
+.question{padding:15px 0;border-bottom:1px solid var(--border)}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.feedback{font-weight:bold;margin-top:12px}
+details{
+  background:#f4f8fd;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+summary{cursor:pointer;color:var(--blue);font-weight:bold}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+}
+@media(max-width:650px){
+  header{align-items:flex-start}
+  nav{width:100%}
+  nav a{margin:0 10px 0 0}
+  .hero{padding:45px 7%}
+  .hero:after{top:75%;right:0;font-size:23px}
+  .card{padding:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="matematike-klasa-7.html">Klasa 7</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">MATEMATIKË · KLASA 7</span>
+    <h1>Ekuacionet me më shumë se dy veprime</h1>
+    <p>
+      Zbulo si të zgjidhësh ekuacione më të ndërlikuara duke
+      përdorur veprimet e kundërta, duke respektuar rendin e
+      veprimeve dhe duke kontrolluar çdo rezultat.
+    </p>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>Çfarë do të mësosh?</h2>
+<ul>
+<li>Të zgjidhësh ekuacione që përmbajnë tri ose më shumë veprime.</li>
+<li>Të përdorësh veprimet e kundërta në rendin e duhur.</li>
+<li>Të zgjidhësh ekuacione që përmbajnë kllapa.</li>
+<li>Të kuptosh si të veprosh kur e panjohura shfaqet në disa hapa.</li>
+<li>Të kontrollosh zgjidhjen duke zëvendësuar vlerën e gjetur.</li>
+<li>Të modelosh problema të thjeshta nga jeta me ekuacione.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>1. Kujtojmë veprimet e kundërta</h2>
+<p>
+Për të zgjidhur një ekuacion, duhet të largojmë veprimet që
+janë kryer mbi të panjohurën. Për këtë përdorim veprimet e kundërta.
+</p>
+<div class="formula">
+Mbledhja ↔ Zbritja<br>
+Shumëzimi ↔ Pjesëtimi
+</div>
+<p>
+Nëse kemi disa veprime, fillojmë duke zhbërë veprimin e fundit
+që është kryer mbi të panjohurën. Çdo veprim e kryejmë në të
+dy anët e barazimit.
+</p>
+<div class="tip">
+<strong>Mbaj mend:</strong> Mos i ngatërro dy rendet:
+në shprehjen 3 · x + 5, fillimisht shumëzojmë x me 3 dhe
+pastaj shtojmë 5. Për të gjetur x, fillimisht zbresim 5 dhe
+pastaj pjesëtojmë me 3.
+</div>
+</section>
+
+<section class="card">
+<h2>2. Zgjidhja e ekuacioneve me disa veprime</h2>
+<h3>Shembulli 1 – Tri veprime</h3>
+<p>Zgjidh ekuacionin:</p>
+<div class="formula">4x + 6 − 2 = 20</div>
+<p>Së pari, bashkojmë numrat e njohur në anën e majtë:</p>
+<div class="formula">
+4x + 4 = 20<br>
+4x = 20 − 4<br>
+4x = 16<br>
+x = 16 : 4<br>
+<span class="answer">x = 4</span>
+</div>
+<p><strong>Kontrolli:</strong> 4 · 4 + 6 − 2 = 16 + 6 − 2 = 20.</p>
+
+<h3>Shembulli 2 – Me shumëzim dhe zbritje</h3>
+<div class="formula">5x − 8 + 3 = 25</div>
+<div class="formula">
+5x − 5 = 25<br>
+5x = 25 + 5<br>
+5x = 30<br>
+x = 30 : 5<br>
+<span class="answer">x = 6</span>
+</div>
+<p><strong>Kontrolli:</strong> 5 · 6 − 8 + 3 = 30 − 8 + 3 = 25.</p>
+
+<h3>Shembulli 3 – Me pjesëtim dhe mbledhje</h3>
+<div class="formula">x : 4 + 3 − 2 = 8</div>
+<div class="formula">
+x : 4 + 1 = 8<br>
+x : 4 = 8 − 1<br>
+x : 4 = 7<br>
+x = 7 · 4<br>
+<span class="answer">x = 28</span>
+</div>
+<p><strong>Kontrolli:</strong> 28 : 4 + 3 − 2 = 7 + 3 − 2 = 8.</p>
+</section>
+
+<section class="card">
+<h2>3. Ekuacionet me kllapa</h2>
+<p>
+Kur ekuacioni përmban kllapa, fillimisht mund të kryejmë
+shpërndarjen e shumëzimit ose të thjeshtojmë shprehjen brenda
+kllapave, sipas rastit.
+</p>
+
+<div class="example">
+<span class="level">NIVELI MESATAR</span>
+<h3>Shembulli 4</h3>
+<p>Zgjidh ekuacionin:</p>
+<div class="formula">2(x + 3) + 4 = 18</div>
+<p>Shumëzojmë 2 me secilin pjesëtar brenda kllapave:</p>
+<div class="formula">
+2x + 6 + 4 = 18<br>
+2x + 10 = 18<br>
+2x = 18 − 10<br>
+2x = 8<br>
+<span class="answer">x = 4</span>
+</div>
+<p><strong>Kontrolli:</strong> 2(4 + 3) + 4 = 14 + 4 = 18.</p>
+</div>
+
+<div class="example">
+<span class="level">NIVELI I AVANCUAR</span>
+<h3>Shembulli 5</h3>
+<p>Zgjidh ekuacionin:</p>
+<div class="formula">3(x + 2) − 2 = 2x + 9</div>
+<p>Heqim kllapat:</p>
+<div class="formula">
+3x + 6 − 2 = 2x + 9<br>
+3x + 4 = 2x + 9<br>
+3x − 2x = 9 − 4<br>
+x = 5
+</div>
+<p><strong>Kontrolli:</strong></p>
+<p>
+Ana e majtë: 3(5 + 2) − 2 = 21 − 2 = 19.
+<br>
+Ana e djathtë: 2 · 5 + 9 = 19.
+</p>
+<p class="answer">Të dyja anët janë të barabarta. Zgjidhja është x = 5.</p>
+</div>
+
+<div class="tip">
+<strong>Vërejtje:</strong> Kur e panjohura shfaqet në të dy anët
+e ekuacionit, mbledhim ose zbresim terma të njëjtë në të dy anët
+për t'i vendosur të gjithë termat me x në njërën anë.
+</div>
+</section>
+
+<section class="card">
+<h2>4. Ekuacionet në jetën e përditshme</h2>
+
+<div class="example">
+<h3>Problemi 1 – Blerjet në librari</h3>
+<p>
+Një nxënës blen 3 fletore me të njëjtin çmim dhe një laps
+që kushton 2 euro. Në total paguan 11 euro.
+Sa kushton një fletore?
+</p>
+<p>Le të jetë x çmimi i një fletoreje.</p>
+<div class="formula">3x + 2 = 11</div>
+<div class="formula">
+3x = 11 − 2<br>
+3x = 9<br>
+<span class="answer">x = 3 euro</span>
+</div>
+<p>Një fletore kushton 3 euro.</p>
+</div>
+
+<div class="example">
+<h3>Problemi 2 – Udhëtimi me taksi</h3>
+<p>
+Në një shembull hipotetik, një taksi ka tarifë fillestare
+3 euro dhe kushton 2 euro për çdo kilometër. Nëse udhëtimi
+kushton gjithsej 17 euro, sa kilometra janë përshkuar?
+</p>
+<div class="formula">2x + 3 = 17</div>
+<div class="formula">
+2x = 17 − 3<br>
+2x = 14<br>
+<span class="answer">x = 7 km</span>
+</div>
+</div>
+
+<div class="example">
+<h3>Problemi 3 – Kursimi i parave</h3>
+<p>
+Ardi ka 10 euro të kursyera. Çdo javë shton nga 5 euro.
+Sa javë i duhen që të ketë gjithsej 45 euro?
+</p>
+<div class="formula">5x + 10 = 45</div>
+<div class="formula">
+5x = 45 − 10<br>
+5x = 35<br>
+<span class="answer">x = 7 javë</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Ushtrime për të praktikuar</h2>
+<p>Zgjidhi vetë ushtrimet. Mund të përdorësh fletoren për të treguar hapat.</p>
+
+<span class="level">NIVELI BAZË</span>
+<div class="exercise">1. 2x + 3 + 5 = 18</div>
+<div class="exercise">2. 3x + 7 − 2 = 20</div>
+<div class="exercise">3. 4x − 5 + 3 = 18</div>
+<div class="exercise">4. x : 2 + 4 − 1 = 9</div>
+<div class="exercise">5. 5x − 6 + 2 = 21</div>
+
+<details>
+<summary>Shiko përgjigjet e nivelit bazë</summary>
+<ol>
+<li>x = 5</li>
+<li>x = 5</li>
+<li>x = 5</li>
+<li>x = 12</li>
+<li>x = 5</li>
+</ol>
+</details>
+
+<br>
+<span class="level">NIVELI MESATAR</span>
+<div class="exercise">6. 3(x + 2) + 1 = 22</div>
+<div class="exercise">7. 2(x + 5) − 4 = 18</div>
+<div class="exercise">8. 4(x − 2) + 3 = 19</div>
+<div class="exercise">9. x : 3 + 5 − 2 = 9</div>
+<div class="exercise">10. 5(x − 1) + 2 = 22</div>
+
+<details>
+<summary>Shiko përgjigjet e nivelit mesatar</summary>
+<ol>
+<li>x = 5</li>
+<li>x = 6</li>
+<li>x = 6</li>
+<li>x = 18</li>
+<li>x = 5</li>
+</ol>
+</details>
+
+<br>
+<span class="level">NIVELI I AVANCUAR</span>
+<div class="exercise">11. 3(x + 2) = 2x + 11</div>
+<div class="exercise">12. 4(x − 1) + 2 = 2x + 8</div>
+<div class="exercise">13. 5x + 7 = 3x + 19</div>
+<div class="exercise">14. 2(x + 4) + 3 = x + 15</div>
+<div class="exercise">15. 6(x − 1) = 3x + 9</div>
+
+<details>
+<summary>Shiko përgjigjet e nivelit të avancuar</summary>
+<ol>
+<li>x = 5</li>
+<li>x = 7</li>
+<li>x = 6</li>
+<li>x = 4</li>
+<li>x = 5</li>
+</ol>
+</details>
+</section>
+
+<section class="card">
+<h2>6. Ushtrime nga jeta e përditshme</h2>
+
+<div class="exercise">
+<strong>1.</strong> Një nxënës blen 4 stilolapsa me të njëjtin çmim
+dhe një vizore 2 euro. Gjithsej paguan 14 euro.
+Sa kushton një stilolaps?
+</div>
+<div class="exercise">
+<strong>2.</strong> Një numër shumëzohet me 3, pastaj i shtohen 8
+dhe zbriten 2. Rezultati është 24. Gjej numrin.
+</div>
+<div class="exercise">
+<strong>3.</strong> Një familje ka 12 litra ujë në depozitë.
+Çdo ditë shton nga 4 litra. Pas sa ditësh do të ketë 36 litra?
+</div>
+<div class="exercise">
+<strong>4.</strong> Një biletë për një aktivitet kushton 5 euro.
+Një grup paguan edhe 3 euro tarifë rezervimi dhe shpenzon
+gjithsej 28 euro. Sa bileta janë blerë?
+</div>
+
+<details>
+<summary>Shiko përgjigjet</summary>
+<ol>
+<li>3 euro</li>
+<li>6</li>
+<li>6 ditë</li>
+<li>5 bileta</li>
+</ol>
+</details>
+</section>
+
+<section class="card">
+<h2>7. Kalkulator i thjeshtë</h2>
+<p>
+Përdor kalkulatorin për veprimet bazë gjatë zgjidhjes së
+ushtrimeve: mbledhje, zbritje, shumëzim dhe pjesëtim.
+</p>
+<div class="calc">
+<h3>Kalkulatori EDU SCIENCE</h3>
+<input type="number" id="num1" placeholder="Numri i parë">
+<select id="operation" aria-label="Zgjidh veprimin">
+<option value="+">Mbledhje (+)</option>
+<option value="-">Zbritje (−)</option>
+<option value="*">Shumëzim (×)</option>
+<option value="/">Pjesëtim (÷)</option>
+</select>
+<br><br>
+<input type="number" id="num2" placeholder="Numri i dytë">
+<button type="button" onclick="calculate()">Llogarit</button>
+<div class="calc-result" id="calcResult" aria-live="polite">Rezultati shfaqet këtu.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Test përfundimtar</h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+
+<form id="quiz">
+
+<div class="question">
+<strong>1. Sa është zgjidhja e ekuacionit 2x + 4 + 2 = 16?</strong>
+<label><input type="radio" name="q1" value="a"> x = 4</label>
+<label><input type="radio" name="q1" value="b"> x = 5</label>
+<label><input type="radio" name="q1" value="c"> x = 6</label>
+</div>
+
+<div class="question">
+<strong>2. Sa është zgjidhja e ekuacionit 3(x + 2) = 21?</strong>
+<label><input type="radio" name="q2" value="a"> x = 5</label>
+<label><input type="radio" name="q2" value="b"> x = 7</label>
+<label><input type="radio" name="q2" value="c"> x = 4</label>
+</div>
+
+<div class="question">
+<strong>3. Cili është hapi i parë për të zgjidhur 4x + 5 = 21?</strong>
+<label><input type="radio" name="q3" value="a"> Pjesëtojmë me 4</label>
+<label><input type="radio" name="q3" value="b"> Zbresim 5 nga të dy anët</label>
+<label><input type="radio" name="q3" value="c"> Shtojmë 5 në të dy anët</label>
+</div>
+
+<div class="question">
+<strong>4. Sa është zgjidhja e ekuacionit 5x − 3 + 2 = 24?</strong>
+<label><input type="radio" name="q4" value="a"> x = 5</label>
+<label><input type="radio" name="q4" value="b"> x = 4</label>
+<label><input type="radio" name="q4" value="c"> x = 6</label>
+</div>
+
+<div class="question">
+<strong>5. Sa është zgjidhja e ekuacionit 2(x + 4) = 18?</strong>
+<label><input type="radio" name="q5" value="a"> x = 5</label>
+<label><input type="radio" name="q5" value="b"> x = 9</label>
+<label><input type="radio" name="q5" value="c"> x = 4</label>
+</div>
+
+<div class="question">
+<strong>6. Sa është zgjidhja e ekuacionit 3x + 5 = x + 15?</strong>
+<label><input type="radio" name="q6" value="a"> x = 10</label>
+<label><input type="radio" name="q6" value="b"> x = 5</label>
+<label><input type="radio" name="q6" value="c"> x = 4</label>
+</div>
+
+<div class="question">
+<strong>7. Në ekuacionin 4(x − 2) = 20, sa është x?</strong>
+<label><input type="radio" name="q7" value="a"> x = 7</label>
+<label><input type="radio" name="q7" value="b"> x = 5</label>
+<label><input type="radio" name="q7" value="c"> x = 6</label>
+</div>
+
+<div class="question">
+<strong>8. Nëse 3 fletore dhe një laps 2 euro kushtojnë 14 euro,
+sa kushton një fletore?</strong>
+<label><input type="radio" name="q8" value="a"> 3 euro</label>
+<label><input type="radio" name="q8" value="b"> 4 euro</label>
+<label><input type="radio" name="q8" value="c"> 5 euro</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kontrollo testin</button>
+<button type="reset" onclick="resetQuiz()" style="background:#64748b">Rifillo</button>
+<div id="quizResult" class="feedback" aria-live="polite"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>9. Përmbledhje</h2>
+<ul>
+<li>Për të zgjidhur ekuacionet përdorim veprimet e kundërta.</li>
+<li>Kryejmë të njëjtin veprim në të dy anët e barazimit.</li>
+<li>Në ekuacionet me kllapa, zbatojmë vetinë shpërndarëse kur është e nevojshme.</li>
+<li>Kur x shfaqet në të dy anët, mbledhim ose zbresim termat e ngjashëm.</li>
+<li>Gjithmonë kontrollojmë zgjidhjen duke zëvendësuar x-in në ekuacionin fillestar.</li>
+</ul>
+<div class="formula">Zgjidhja është e saktë kur të dy anët e ekuacionit janë të barabarta.</div>
+</section>
+
+</main>
+
+<footer>
+<p><strong>EDU SCIENCE</strong></p>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>Matematikë – Klasa 7</p>
+</footer>
+
+<script>
+function calculate(){
+  const aText=document.getElementById("num1").value;
+  const bText=document.getElementById("num2").value;
+  const result=document.getElementById("calcResult");
+  const op=document.getElementById("operation").value;
+
+  if(aText.trim()==="" || bText.trim()===""){
+    result.textContent="Plotëso të dy numrat.";
+    return;
+  }
+
+  const a=Number(aText);
+  const b=Number(bText);
+
+  if(!Number.isFinite(a)||!Number.isFinite(b)){
+    result.textContent="Vendos numra të vlefshëm.";
+    return;
+  }
+
+  if(op==="/" && b===0){
+    result.textContent="Pjesëtimi me zero nuk lejohet.";
+    return;
+  }
+
+  let answer;
+  if(op==="+") answer=a+b;
+  if(op==="-") answer=a-b;
+  if(op==="*") answer=a*b;
+  if(op==="/") answer=a/b;
+
+  result.textContent="Rezultati: "+answer;
+}
+
+function checkQuiz(){
+  const answers={
+    q1:"c",
+    q2:"a",
+    q3:"b",
+    q4:"a",
+    q5:"a",
+    q6:"b",
+    q7:"a",
+    q8:"b"
+  };
+
+  let score=0;
+  let unanswered=0;
+
+  for(const question in answers){
+    const selected=document.querySelector('input[name="'+question+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[question]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(unanswered>0){
+    result.textContent="Ke lënë pa përgjigje "+unanswered+" pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin.";
+    result.style.color="#b45309";
+    return;
+  }
+
+  let message="";
+  if(score===8) message="Shkëlqyeshëm! I ke zotëruar shumë mirë ekuacionet.";
+  else if(score>=6) message="Shumë mirë! Vazhdo të praktikosh.";
+  else if(score>=4) message="Rezultat i kënaqshëm. Rishiko shembujt dhe provo përsëri.";
+  else message="Duhet më shumë praktikë. Kthehu te shpjegimet dhe shembujt.";
+
+  result.textContent="Rezultati: "+score+" nga 8. "+message;
+  result.style.color=score>=6?"#16865b":"#b45309";
+}
+
+function resetQuiz(){
+  document.getElementById("quizResult").textContent="";
+}
+</script>
+
+</body>
+</html>
