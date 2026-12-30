@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso matjen dhe ndërtimin e këndeve me raportor, shembuj të zgjidhur, ushtrime dhe test interaktiv për Matematikën 7.">
+<title>Matje dhe ndërtime – Matja dhe ndërtimi i këndeve | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --white:#fff;
+  --text:#26364a;
+  --muted:#66788c;
+  --border:#dce6f0;
+  --green:#168653;
+  --red:#d64545;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:55px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 12px}
+.hero p{max-width:720px;margin:auto;font-size:17px}
+.hero-graphic{
+  margin:25px auto 0;
+  max-width:330px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:18px;
+  padding:12px;
+}
+.back{
+  max-width:1150px;
+  margin:20px auto 0;
+  padding:0 18px;
+}
+.back a{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:11px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.back a:hover{background:var(--blue)}
+.container{
+  max-width:1150px;
+  margin:25px auto;
+  padding:0 18px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(250px,1fr);
+  gap:22px;
+  align-items:start;
+}
+section,.side-card{
+  background:white;
+  padding:23px;
+  border-radius:15px;
+  margin-bottom:20px;
+  box-shadow:0 4px 16px rgba(16,43,80,.06);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:9px 0}
+.formula{
+  background:#eaf5ff;
+  border-left:4px solid var(--blue);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:14px 0;
+  font-weight:bold;
+}
+.note{
+  background:#e9faf6;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:14px 0;
+}
+.example{
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  margin:14px 0;
+  background:#fcfdff;
+}
+.example strong{color:var(--navy)}
+.solution{margin-top:8px}
+.level{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:bold;
+  background:#e8f3ff;
+  color:var(--blue);
+}
+.level.mid{background:#fff3dc;color:#996000}
+.level.high{background:#f0eaff;color:#7043a8}
+.diagram{
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:15px auto;
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.exercise{
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+.exercise:last-child{border-bottom:0}
+.exercise button,.action{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:9px 14px;
+  border-radius:7px;
+  cursor:pointer;
+  margin-top:8px;
+}
+.exercise button:hover,.action:hover{background:var(--navy)}
+.answer{
+  display:none;
+  background:#eaf8f1;
+  color:#17633f;
+  padding:10px;
+  border-radius:7px;
+  margin-top:8px;
+}
+input,select{
+  padding:10px;
+  border:1px solid #bdccdc;
+  border-radius:7px;
+  font-size:15px;
+  max-width:100%;
+}
+.quiz-question{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.quiz-question label{display:block;margin:6px 0;cursor:pointer}
+#quiz-result{
+  font-weight:bold;
+  margin-top:15px;
+  padding:12px;
+  border-radius:8px;
+}
+.calculator{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+.calculator input{grid-column:span 4;width:100%;text-align:right;font-size:21px}
+.calculator button{
+  padding:12px 5px;
+  border:0;
+  background:#eaf2fa;
+  color:var(--navy);
+  border-radius:7px;
+  font-weight:bold;
+  font-size:17px;
+  cursor:pointer;
+}
+.calculator button:hover{background:#d6e8fa}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:35px;
+}
+footer span{color:var(--cyan)}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  section,.side-card{padding:18px}
+  header{justify-content:center;text-align:center}
+  nav{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="matematike-klasa-7.html">Klasa 7</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Matje dhe ndërtime – Matja dhe ndërtimi i këndeve</h1>
+  <p>Mëso si të matësh, të ndërtosh dhe të krahasosh kënde duke përdorur raportorin dhe mjetet gjeometrike.</p>
+
+  <div class="hero-graphic">
+    <svg viewBox="0 0 320 155" width="100%" role="img" aria-label="Ilustrim i një këndi me masë 60 gradë">
+      <line x1="45" y1="120" x2="280" y2="120" stroke="#ffffff" stroke-width="3"/>
+      <line x1="45" y1="120" x2="165" y2="20" stroke="#45d6c5" stroke-width="4"/>
+      <path d="M95 120 A50 50 0 0 0 84 88" fill="none" stroke="#45d6c5" stroke-width="3"/>
+      <circle cx="45" cy="120" r="4" fill="white"/>
+      <text x="105" y="105" fill="white" font-size="18">60°</text>
+      <text x="15" y="145" fill="white" font-size="12">O</text>
+    </svg>
+  </div>
+</div>
+
+<div class="back">
+  <a href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+</div>
+
+<div class="container">
+<div class="layout">
+
+<main>
+
+<section>
+<h2>1. Çfarë është këndi?</h2>
+
+<p>Këndi është figura gjeometrike që formohet nga dy gjysmëdrejtëza me të njëjtën pikë fillimi. Kjo pikë quhet <strong>kulmi i këndit</strong>, ndërsa gjysmëdrejtëzat quhen <strong>brinjët e këndit</strong>.</p>
+
+<svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="Kënd me kulm O dhe brinjë OA dhe OB">
+  <line x1="65" y1="145" x2="310" y2="145" stroke="#1677d2" stroke-width="3"/>
+  <line x1="65" y1="145" x2="205" y2="30" stroke="#1677d2" stroke-width="3"/>
+  <path d="M115 145 A50 50 0 0 0 103 114" fill="none" stroke="#45bfae" stroke-width="3"/>
+  <circle cx="65" cy="145" r="4" fill="#102b50"/>
+  <text x="47" y="165" fill="#102b50" font-size="15">O</text>
+  <text x="315" y="150" fill="#102b50" font-size="15">A</text>
+  <text x="207" y="25" fill="#102b50" font-size="15">B</text>
+  <text x="120" y="120" fill="#168653" font-size="15">∠AOB</text>
+</svg>
+
+<p>Këndi mund të emërtohet me tri shkronja, ku shkronja e kulmit vendoset gjithmonë në mes. Për shembull, ∠AOB.</p>
+
+<h3>Njësia e matjes së këndeve</h3>
+<p>Këndet maten me gradë. Simboli i gradës është °.</p>
+<div class="formula">Një kënd i plotë = 360°</div>
+
+<p>Sipas madhësisë, këndet ndahen në:</p>
+<ul>
+<li><strong>Kënd i ngushtë:</strong> më i vogël se 90°.</li>
+<li><strong>Kënd i drejtë:</strong> i barabartë me 90°.</li>
+<li><strong>Kënd i gjerë:</strong> më i madh se 90° dhe më i vogël se 180°.</li>
+<li><strong>Kënd i shtrirë:</strong> i barabartë me 180°.</li>
+<li><strong>Kënd i plotë:</strong> i barabartë me 360°.</li>
+</ul>
+
+<svg class="diagram" viewBox="0 0 360 175" role="img" aria-label="Shembuj të këndit të ngushtë, të drejtë dhe të gjerë">
+  <g stroke="#1677d2" stroke-width="3" fill="none">
+    <path d="M25 125 L105 125 L85 55"/>
+    <path d="M145 125 L225 125 L225 45"/>
+    <path d="M265 125 L345 125 L305 45"/>
+  </g>
+  <g fill="#102b50" font-size="12" text-anchor="middle">
+    <text x="65" y="150">Kënd i ngushtë</text>
+    <text x="185" y="150">Kënd i drejtë</text>
+    <text x="305" y="150">Kënd i gjerë</text>
+  </g>
+</svg>
+
+<div class="note">
+  Kujdes: Këndi nuk matet sipas gjatësisë së brinjëve, por sipas hapjes ndërmjet tyre.
+</div>
+</section>
+
+<section>
+<h2>2. Si matet një kënd me raportor?</h2>
+
+<p>Raportori është mjet gjeometrik që përdoret për të matur dhe ndërtuar kënde. Zakonisht ka shkallëzim nga 0° deri në 180°.</p>
+
+<h3>Hapat për matjen e një këndi</h3>
+<ol>
+<li>Vendos qendrën e raportorit mbi kulmin e këndit.</li>
+<li>Përputh vijën bazë të raportorit me njërën brinjë të këndit.</li>
+<li>Kontrollo që brinja të përputhet me vijën 0°.</li>
+<li>Lexo numrin ku brinja tjetër pret shkallën e raportorit.</li>
+<li>Kontrollo nëse ke lexuar shkallën e duhur, duke nisur nga 0° që përputhet me brinjën e parë.</li>
+</ol>
+
+<svg class="diagram" viewBox="0 0 360 205" role="img" aria-label="Raportor dhe kënd 60 gradë">
+  <path d="M45 155 A135 135 0 0 1 315 155" fill="#eaf5ff" stroke="#1677d2" stroke-width="2"/>
+  <line x1="45" y1="155" x2="315" y2="155" stroke="#102b50" stroke-width="2"/>
+  <line x1="45" y1="155" x2="180" y2="22" stroke="#168653" stroke-width="3"/>
+  <line x1="180" y1="155" x2="180" y2="20" stroke="#a7b9ca" stroke-dasharray="4 4"/>
+  <path d="M90 155 A45 45 0 0 1 77 123" fill="none" stroke="#168653" stroke-width="3"/>
+  <text x="105" y="125" font-size="16" fill="#168653">45°</text>
+  <text x="175" y="178" font-size="12" fill="#102b50">0°</text>
+  <text x="24" y="175" font-size="12" fill="#102b50">180°</text>
+</svg>
+
+<div class="note">
+  Raportorët mund të kenë dy shkallëzime. Mos e lexo automatikisht numrin më të afërt: nis gjithmonë nga 0° në anën ku ndodhet brinja që ke vendosur mbi vijën bazë.
+</div>
+
+<h3>Shembuj të zgjidhur</h3>
+
+<div class="example">
+<span class="level">Niveli bazë</span>
+<p><strong>Shembulli 1:</strong> Një kënd lexohet në raportor dhe brinja e dytë tregon 40°. Sa është masa e këndit?</p>
+<div class="solution">Zgjidhje: Masa e këndit është drejtpërdrejt leximi në raportor: <strong>40°</strong>. Ky është kënd i ngushtë, sepse 40° është më i vogël se 90°.</div>
+</div>
+
+<div class="example">
+<span class="level">Niveli bazë</span>
+<p><strong>Shembulli 2:</strong> Raportori tregon 90°. Çfarë lloj këndi është?</p>
+<div class="solution">Zgjidhje: Këndi është 90°, prandaj është <strong>kënd i drejtë</strong>.</div>
+</div>
+
+<div class="example">
+<span class="level">Niveli bazë</span>
+<p><strong>Shembulli 3:</strong> Një kënd matet 125°. Klasifikoje.</p>
+<div class="solution">Zgjidhje: 90° është më i vogël se 125°, ndërsa 125° është më i vogël se 180°. Pra, kemi një <strong>kënd të gjerë</strong>.</div>
+</div>
+
+<div class="example">
+<span class="level mid">Niveli mesatar</span>
+<p><strong>Shembulli 4:</strong> Një kënd është 35°. Sa gradë i mungojnë për të formuar një kënd të drejtë?</p>
+<div class="solution">Këndi i drejtë është 90°.
+<br>90° − 35° = 55°.
+<br><strong>Përgjigjja: 55°.</strong></div>
+</div>
+
+<div class="example">
+<span class="level mid">Niveli mesatar</span>
+<p><strong>Shembulli 5:</strong> Një kënd është 68°. Sa është këndi plotësues i tij, në mënyrë që shuma të jetë 90°?</p>
+<div class="solution">90° − 68° = 22°.
+<br><strong>Përgjigjja: 22°.</strong></div>
+</div>
+
+<div class="example">
+<span class="level mid">Niveli mesatar</span>
+<p><strong>Shembulli 6:</strong> Dy kënde formojnë një kënd të shtrirë. Njëri është 117°. Gjej tjetrin.</p>
+<div class="solution">Këndi i shtrirë është 180°.
+<br>180° − 117° = 63°.
+<br><strong>Përgjigjja: 63°.</strong></div>
+</div>
+
+<div class="example">
+<span class="level mid">Niveli mesatar</span>
+<p><strong>Shembulli 7:</strong> Një kënd është 3 herë më i madh se 20°. Sa është masa e tij?</p>
+<div class="solution">3 × 20° = 60°.
+<br><strong>Përgjigjja: 60°.</strong></div>
+</div>
+
+<div class="example">
+<span class="level high">Niveli i avancuar</span>
+<p><strong>Shembulli 8:</strong> Dy kënde plotësuese kanë masa x dhe 2x. Gjej të dy këndet.</p>
+<div class="solution">
+x + 2x = 90°
+<br>3x = 90°
+<br>x = 30°
+<br>Këndi i dytë = 2 × 30° = 60°.
+<br><strong>Përgjigjja: 30° dhe 60°.</strong>
+</div>
+</div>
+
+<div class="example">
+<span class="level high">Niveli i avancuar</span>
+<p><strong>Shembulli 9:</strong> Dy kënde formojnë një kënd të shtrirë. Këndi i parë është 2x + 10°, ndërsa i dyti 3x − 10°. Gjej x dhe masat e këndeve.</p>
+<div class="solution">
+(2x + 10°) + (3x − 10°) = 180°
+<br>5x = 180°
+<br>x = 36°
+<br>Këndi i parë = 2 × 36° + 10° = 82°.
+<br>Këndi i dytë = 3 × 36° − 10° = 98°.
+<br><strong>Përgjigjja: x = 36°, këndet janë 82° dhe 98°.</strong>
+</div>
+</div>
+
+<div class="example">
+<span class="level high">Niveli i avancuar</span>
+<p><strong>Shembulli 10:</strong> Një kënd është 24° më i vogël se këndi i tij plotësues. Gjej të dy këndet.</p>
+<div class="solution">
+Le të jetë këndi i parë x. Këndi tjetër është x + 24°.
+<br>x + (x + 24°) = 90°
+<br>2x + 24° = 90°
+<br>2x = 66°
+<br>x = 33°.
+<br>Këndi tjetër = 33° + 24° = 57°.
+<br><strong>Përgjigjja: 33° dhe 57°.</strong>
+</div>
+</div>
+</section>
+
+<section>
+<h2>3. Si ndërtohet një kënd?</h2>
+
+<p>Ndërtimi i këndit bëhet duke përdorur vizoren dhe raportorin. Për të ndërtuar një kënd me masë të caktuar, ndiq këta hapa:</p>
+
+<ol>
+<li>Vizato një gjysmëdrejtëz OA. Pika O do të jetë kulmi i këndit.</li>
+<li>Vendos qendrën e raportorit në pikën O.</li>
+<li>Përputh vijën 0° të raportorit me gjysmëdrejtëzën OA.</li>
+<li>Gjej dhe shëno pikën që tregon masën e kërkuar, për shembull 60°.</li>
+<li>Hiq raportorin dhe përdor vizoren për të vizatuar gjysmëdrejtëzën OB që kalon nëpër shenjë.</li>
+<li>Këndi AOB ka masën e kërkuar.</li>
+</ol>
+
+<svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="Ndërtimi i këndit 60 gradë">
+  <line x1="50" y1="150" x2="310" y2="150" stroke="#1677d2" stroke-width="3"/>
+  <line x1="50" y1="150" x2="180" y2="35" stroke="#168653" stroke-width="3"/>
+  <path d="M100 150 A50 50 0 0 0 87 117" fill="none" stroke="#45bfae" stroke-width="3"/>
+  <circle cx="50" cy="150" r="4" fill="#102b50"/>
+  <text x="32" y="170" fill="#102b50" font-size="14">O</text>
+  <text x="315" y="155" fill="#102b50" font-size="14">A</text>
+  <text x="183" y="32" fill="#102b50" font-size="14">B</text>
+  <text x="105" y="126" fill="#168653" font-size="15">60°</text>
+</svg>
+  
+<!-- SIMULIM INTERAKTIV: MATJA DHE NDËRTIMI I KËNDEVE -->
+<section id="simulimi-kendeve">
+  <style>
+    #simulimi-kendeve{
+      background:#fff;
+      padding:22px;
+      border-radius:15px;
+      margin:22px 0;
+      color:#26364a;
+      box-shadow:0 4px 16px rgba(16,43,80,.07);
+      font-family:Arial,sans-serif;
+    }
+    #simulimi-kendeve h2{color:#102b50}
+    #simulimi-kendeve .sim-tabs{
+      display:flex;gap:8px;flex-wrap:wrap;margin:15px 0;
+    }
+    #simulimi-kendeve button{
+      border:0;border-radius:8px;padding:10px 15px;
+      background:#1677d2;color:white;font-weight:bold;
+      cursor:pointer;
+    }
+    #simulimi-kendeve button.active{background:#102b50}
+    #simulimi-kendeve .sim-panel{
+      background:#f3f8fd;border:1px solid #dce6f0;
+      padding:15px;border-radius:12px;margin-top:12px;
+    }
+    #simulimi-kendeve svg{
+      display:block;width:100%;max-width:500px;
+      margin:12px auto;background:#fff;border-radius:10px;
+    }
+    #simulimi-kendeve input[type=range]{width:100%;accent-color:#1677d2}
+    #simulimi-kendeve input[type=number]{
+      width:100px;padding:9px;border:1px solid #b9c9d9;
+      border-radius:7px;font-size:16px;
+    }
+    #simulimi-kendeve .sim-result{
+      background:#e8f8f3;border-left:4px solid #45d6c5;
+      padding:12px;border-radius:7px;margin-top:12px;
+      font-weight:bold;
+    }
+    #simulimi-kendeve .sim-small{font-size:13px;color:#66788c}
+  </style>
+
+  <h2>🔬 Laboratori i këndeve</h2>
+  <p>
+    Eksploro këndet duke lëvizur brinjën e tyre. Pastaj provo të ndërtosh
+    një kënd me masën që dëshiron.
+  </p>
+
+  <div class="sim-tabs">
+    <button type="button" id="measureTab" class="active">📐 Matja e këndit</button>
+    <button type="button" id="buildTab">✏️ Ndërtimi i këndit</button>
+  </div>
+
+  <div class="sim-panel">
+    <svg id="angleDrawing" viewBox="0 0 400 270"
+         role="img" aria-label="Simulim interaktiv i një këndi">
+      <defs>
+        <pattern id="angleGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke="#e9eff5" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="270" fill="url(#angleGrid)"/>
+      <path id="angleArc" fill="none" stroke="#45bfae" stroke-width="4"/>
+      <line x1="55" y1="205" x2="355" y2="205"
+            stroke="#1677d2" stroke-width="4" stroke-linecap="round"/>
+      <line id="movingRay" x1="55" y1="205" x2="205" y2="55"
+            stroke="#102b50" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="55" cy="205" r="5" fill="#102b50"/>
+      <text x="35" y="230" fill="#102b50" font-size="15" font-weight="bold">O</text>
+      <text x="360" y="210" fill="#1677d2" font-size="15">A</text>
+      <text id="rayLabel" x="205" y="45" fill="#102b50" font-size="15">B</text>
+      <text id="angleLabel" x="125" y="185" fill="#168653"
+            font-size="19" font-weight="bold">60°</text>
+    </svg>
+
+    <div id="measurePanel">
+      <h3 style="color:#102b50">Mat këndin</h3>
+      <p>Lëviz rrëshqitësin për të ndryshuar hapjen e këndit.</p>
+      <label for="measureSlider"><strong>Hapja e këndit:</strong></label>
+      <input id="measureSlider" type="range" min="0" max="180" value="60">
+      <div style="display:flex;justify-content:space-between">
+        <span>0°</span><strong id="measureValue">60°</strong><span>180°</span>
+      </div>
+      <div class="sim-result" id="measureResult">
+        Këndi është 60° – kënd i ngushtë.
+      </div>
+      <p class="sim-small">
+        Provo të ndalosh te 45°, 90°, 120° dhe 180°.
+      </p>
+    </div>
+
+    <div id="buildPanel" style="display:none">
+      <h3 style="color:#102b50">Ndërto një kënd</h3>
+      <p>Shkruaj masën e këndit që dëshiron të ndërtosh.</p>
+      <label for="targetAngle"><strong>Masa e kërkuar:</strong></label>
+      <input id="targetAngle" type="number" min="0" max="180" value="75">
+      <span>°</span>
+      <button type="button" id="constructBtn">Ndërto këndin</button>
+      <div class="sim-result" id="buildResult">
+        Shkruaj një masë dhe shtyp "Ndërto këndin".
+      </div>
+      <p class="sim-small">
+        Simulimi vendos brinjën e dytë në masën e zgjedhur dhe shfaq
+        rezultatin. Në fletore mund ta ndërtosh të njëjtin kënd me raportor.
+      </p>
+    </div>
+  </div>
+
+  <div class="sim-panel">
+    <h3 style="color:#102b50">Sfida e vogël</h3>
+    <p id="challengeText">Sa gradë duhet të jetë këndi që të jetë kënd i drejtë?</p>
+    <input id="challengeAnswer" type="number" min="0" max="180"
+           placeholder="Shkruaj gradët">
+    <button type="button" id="checkChallenge">Kontrollo</button>
+    <div id="challengeResult" class="sim-result" style="display:none"></div>
+  </div>
+
+  <script>
+  (function(){
+    const root=document.getElementById("simulimi-kendeve");
+    if(root.dataset.ready==="yes")return;
+    root.dataset.ready="yes";
+
+    const slider=root.querySelector("#measureSlider");
+    const ray=root.querySelector("#movingRay");
+    const arc=root.querySelector("#angleArc");
+    const angleLabel=root.querySelector("#angleLabel");
+    const rayLabel=root.querySelector("#rayLabel");
+    const measureValue=root.querySelector("#measureValue");
+    const measureResult=root.querySelector("#measureResult");
+    const measurePanel=root.querySelector("#measurePanel");
+    const buildPanel=root.querySelector("#buildPanel");
+    const measureTab=root.querySelector("#measureTab");
+    const buildTab=root.querySelector("#buildTab");
+
+    const cx=55,cy=205,r=150;
+
+    function classify(a){
+      if(a===0)return "kënd zero";
+      if(a<90)return "kënd i ngushtë";
+      if(a===90)return "kënd i drejtë";
+      if(a<180)return "kënd i gjerë";
+      return "kënd i shtrirë";
+    }
+
+    function draw(a){
+      a=Math.max(0,Math.min(180,Number(a)));
+      const rad=a*Math.PI/180;
+      const x=cx+r*Math.cos(rad);
+      const y=cy-r*Math.sin(rad);
+
+      ray.setAttribute("x2",x);
+      ray.setAttribute("y2",y);
+
+      if(a===0){
+        arc.setAttribute("d","");
+      }else{
+        const rr=48;
+        const ax=cx+rr;
+        const ay=cy;
+        const bx=cx+rr*Math.cos(rad);
+        const by=cy-rr*Math.sin(rad);
+        arc.setAttribute("d",
+          `M ${ax} ${ay} A ${rr} ${rr} 0 0 0 ${bx} ${by}`
+        );
+      }
+
+      const labelRad=Math.max(0.15,rad/2);
+      angleLabel.setAttribute("x",cx+75*Math.cos(labelRad)-8);
+      angleLabel.setAttribute("y",cy-75*Math.sin(labelRad)-8);
+      angleLabel.textContent=a+"°";
+
+      rayLabel.setAttribute("x",Math.min(350,x+7));
+      rayLabel.setAttribute("y",Math.max(20,y-8));
+
+      return a;
+    }
+
+    function updateMeasure(){
+      const a=draw(slider.value);
+      measureValue.textContent=a+"°";
+      measureResult.textContent=
+        "Masa e këndit: "+a+"° – "+classify(a)+".";
+    }
+
+    slider.addEventListener("input",updateMeasure);
+
+    measureTab.addEventListener("click",function(){
+      measurePanel.style.display="block";
+      buildPanel.style.display="none";
+      measureTab.classList.add("active");
+      buildTab.classList.remove("active");
+      updateMeasure();
+    });
+
+    buildTab.addEventListener("click",function(){
+      measurePanel.style.display="none";
+      buildPanel.style.display="block";
+      buildTab.classList.add("active");
+      measureTab.classList.remove("active");
+    });
+
+    root.querySelector("#constructBtn").addEventListener("click",function(){
+      const input=root.querySelector("#targetAngle");
+      const a=Number(input.value);
+      const result=root.querySelector("#buildResult");
+
+      if(input.value.trim()==="" || !Number.isFinite(a) ||
+         a<0 || a>180){
+        result.textContent="Vendos një numër nga 0° deri në 180°.";
+        return;
+      }
+
+      slider.value=a;
+      draw(a);
+      measureValue.textContent=a+"°";
+      measureResult.textContent="Masa e këndit: "+a+"° – "+classify(a)+".";
+      result.textContent=
+        "U ndërtua këndi "+a+"°. Ai është "+classify(a)+".";
+    });
+
+    const challenge=root.querySelector("#challengeAnswer");
+    const challengeResult=root.querySelector("#challengeResult");
+
+    root.querySelector("#checkChallenge").addEventListener("click",function(){
+      challengeResult.style.display="block";
+      if(challenge.value.trim()===""){
+        challengeResult.textContent="Shkruaj fillimisht përgjigjen.";
+      }else if(Number(challenge.value)===90){
+        challengeResult.textContent="Saktë! 90° është kënd i drejtë. Shumë mirë!";
+      }else{
+        challengeResult.textContent="Nuk është e saktë. Kujto: këndi i drejtë është 90°.";
+      }
+    });
+
+    updateMeasure();
+  })();
+  </script>
+</section>
+<!-- FUNDI I SIMULIMIT -->
+
+
+<h3>Shembuj të zgjidhur për ndërtimin</h3>
+
+<div class="example">
+<p><strong>Shembulli 1:</strong> Ndërto një kënd 45°.</p>
+<div class="solution">
+Vizato OA. Vendos qendrën e raportorit në O dhe vijën 0° mbi OA. Shëno 45° dhe vizato OB nëpër shenjë. Kështu formohet ∠AOB = 45°.
+</div>
+</div>
+
+<div class="example">
+<p><strong>Shembulli 2:</strong> Ndërto një kënd 120°.</p>
+<div class="solution">
+Përsërit të njëjtët hapa, por shëno 120° në shkallën e raportorit. Vizato brinjën e dytë nëpër shenjë. Këndi i ndërtuar është 120°, pra kënd i gjerë.
+</div>
+</div>
+
+<div class="example">
+<p><strong>Shembulli 3:</strong> Ndërto një kënd 90°.</p>
+<div class="solution">
+Vizato OA dhe vendos raportorin me qendrën në O. Shëno 90° dhe vizato OB. Brinjët OA dhe OB janë pingule.
+</div>
+</div>
+
+<div class="example">
+<p><strong>Shembulli 4:</strong> Ke ndërtuar një kënd 70°. Si mund të ndërtosh një kënd që së bashku me të formon 180°?</p>
+<div class="solution">
+180° − 70° = 110°.
+<br>Ndërto një kënd 110° duke përdorur raportorin. Dy këndet së bashku formojnë kënd të shtrirë.
+</div>
+</div>
+
+<h3>Ndërtimi i përgjysmores së këndit</h3>
+<p>Përgjysmorja është gjysmëdrejtëza që e ndan këndin në dy kënde me masa të barabarta.</p>
+
+<div class="formula">Masa e secilit kënd = masa e këndit fillestar ÷ 2</div>
+
+<p>Për shembull, nëse këndi është 80°, përgjysmorja e ndan në dy kënde prej 40° secili.</p>
+
+<p><strong>Ndërtimi me kompas dhe vizore:</strong></p>
+<ol>
+<li>Vendos majën e kompasit në kulmin e këndit dhe vizato një hark që pret të dy brinjët.</li>
+<li>Pa ndryshuar hapjen e kompasit, vendos majën në secilën nga dy pikat e prerjes dhe vizato dy harqe që kryqëzohen brenda këndit.</li>
+<li>Me vizore bashko kulmin e këndit me pikën ku kryqëzohen harqet.</li>
+<li>Gjysmëdrejtëza e krijuar është përgjysmorja.</li>
+</ol>
+
+<div class="note">
+  Mos e ngatërro matjen me ndërtimin: gjatë matjes lexon masën e një këndi ekzistues; gjatë ndërtimit krijon një kënd me masë të caktuar.
+</div>
+</section>
+
+<section>
+<h2>4. Këndet në jetën e përditshme</h2>
+
+<p>Këndet gjenden në shumë objekte dhe veprime të përditshme. Vëzhgo shembujt:</p>
+
+<ul>
+<li>Akrepët e orës formojnë kënde të ndryshme gjatë ditës.</li>
+<li>Një libër i hapur mund të formojë kënd të ngushtë ose të gjerë.</li>
+<li>Këndi ndërmjet dy mureve zakonisht është 90°.</li>
+<li>Një derë që hapet ndryshon këndin ndërmjet saj dhe murit.</li>
+<li>Shenjat rrugore dhe çatitë e shtëpive përmbajnë kënde të ndryshme.</li>
+</ul>
+
+<div class="example">
+<p><strong>Shembulli 5 – Ora:</strong> Në një orë, akrepi i minutave tregon 12 dhe akrepi i orëve tregon 3. Sa është këndi më i vogël ndërmjet tyre?</p>
+<div class="solution">
+Një rreth i plotë ka 360° dhe ndahet në 12 pjesë të barabarta.
+<br>360° ÷ 12 = 30° për çdo interval.
+<br>Nga 12 deri te 3 kemi 3 intervale.
+<br>3 × 30° = <strong>90°</strong>.
+</div>
+</div>
+
+<div class="example">
+<p><strong>Shembulli 6 – Dera:</strong> Një derë është hapur në një kënd 65° ndaj murit. Sa gradë duhet të hapet më shumë që këndi të bëhet 90°?</p>
+<div class="solution">
+90° − 65° = <strong>25°</strong>.
+</div>
+</div>
+
+<div class="example">
+<p><strong>Shembulli 7 – Çatia:</strong> Dy pjesët e një çatie formojnë një kënd 110°. Çfarë lloj këndi është?</p>
+<div class="solution">110° është më i madh se 90° dhe më i vogël se 180°, prandaj është <strong>kënd i gjerë</strong>.</div>
+</div>
+
+<div class="example">
+<p><strong>Shembulli 8 – Sporti:</strong> Një lojtar ndryshon drejtimin e lëvizjes me një kënd 45°. Sa gradë i duhen për të bërë një kthesë të drejtë prej 90°?</p>
+<div class="solution">90° − 45° = <strong>45°</strong>.</div>
+</div>
+</section>
+
+<section>
+<h2>5. Ushtrime për t'u zgjidhur</h2>
+
+<h3><span class="level">Niveli I – Bazë</span></h3>
+
+<div class="exercise">
+1. Klasifiko këndin 35°.
+<button onclick="toggleAnswer('a1')">Shfaq zgjidhjen</button>
+<div class="answer" id="a1">Kënd i ngushtë, sepse 35° është më i vogël se 90°.</div>
+</div>
+
+<div class="exercise">
+2. Klasifiko këndin 90°.
+<button onclick="toggleAnswer('a2')">Shfaq zgjidhjen</button>
+<div class="answer" id="a2">Kënd i drejtë.</div>
+</div>
+
+<div class="exercise">
+3. Sa gradë ka një kënd i shtrirë?
+<button onclick="toggleAnswer('a3')">Shfaq zgjidhjen</button>
+<div class="answer" id="a3">180°.</div>
+</div>
+
+<div class="exercise">
+4. Sa gradë i mungojnë këndit 25° për të arritur 90°?
+<button onclick="toggleAnswer('a4')">Shfaq zgjidhjen</button>
+<div class="answer" id="a4">90° − 25° = 65°.</div>
+</div>
+
+<div class="exercise">
+5. Ndërto me raportor një kënd prej 50°.
+<button onclick="toggleAnswer('a5')">Shfaq udhëzimin</button>
+<div class="answer" id="a5">Vizato një gjysmëdrejtëz, vendos qendrën e raportorit në kulm, shëno 50° dhe vizato brinjën e dytë.</div>
+</div>
+
+<h3><span class="level mid">Niveli II – Mesatar</span></h3>
+
+<div class="exercise">
+6. Një kënd është 72°. Gjej këndin që së bashku me të formon 90°.
+<button onclick="toggleAnswer('a6')">Shfaq zgjidhjen</button>
+<div class="answer" id="a6">90° − 72° = 18°.</div>
+</div>
+
+<div class="exercise">
+7. Një kënd është 138°. Gjej këndin që së bashku me të formon 180°.
+<button onclick="toggleAnswer('a7')">Shfaq zgjidhjen</button>
+<div class="answer" id="a7">180° − 138° = 42°.</div>
+</div>
+
+<div class="exercise">
+8. Një kënd prej 126° ndahet në dy pjesë të barabarta. Sa është masa e secilës pjesë?
+<button onclick="toggleAnswer('a8')">Shfaq zgjidhjen</button>
+<div class="answer" id="a8">126° ÷ 2 = 63°.</div>
+</div>
+
+<div class="exercise">
+9. Dy kënde plotësuese janë x dhe 4x. Gjej masat e tyre.
+<button onclick="toggleAnswer('a9')">Shfaq zgjidhjen</button>
+<div class="answer" id="a9">x + 4x = 90°, 5x = 90°, x = 18°. Këndet janë 18° dhe 72°.</div>
+</div>
+
+<div class="exercise">
+10. Një derë është hapur 48°. Sa gradë duhet të hapet më shumë për të arritur 90°?
+<button onclick="toggleAnswer('a10')">Shfaq zgjidhjen</button>
+<div class="answer" id="a10">90° − 48° = 42°.</div>
+</div>
+
+<h3><span class="level high">Niveli III – Avancuar</span></h3>
+
+<div class="exercise">
+11. Dy kënde formojnë një kënd të shtrirë. Njëri është 3x + 10°, tjetri 2x − 10°. Gjej x dhe këndet.
+<button onclick="toggleAnswer('a11')">Shfaq zgjidhjen</button>
+<div class="answer" id="a11">3x + 10 + 2x − 10 = 180; 5x = 180; x = 36°. Këndet: 118° dhe 62°.</div>
+</div>
+
+<div class="exercise">
+12. Një kënd është 15° më i madh se dyfishi i këndit tjetër. Shuma e tyre është 90°. Gjej të dy këndet.
+<button onclick="toggleAnswer('a12')">Shfaq zgjidhjen</button>
+<div class="answer" id="a12">Le të jetë x këndi i parë. Tjetri është 2x + 15°. x + 2x + 15 = 90; 3x = 75; x = 25°. Këndi tjetër = 65°.</div>
+</div>
+
+<div class="exercise">
+13. Një kënd prej 154° ndahet në dy kënde. Njëri është 18° më i madh se tjetri. Gjej masat.
+<button onclick="toggleAnswer('a13')">Shfaq zgjidhjen</button>
+<div class="answer" id="a13">x + (x + 18) = 154; 2x = 136; x = 68°. Këndi tjetër është 86°.</div>
+</div>
+
+<div class="exercise">
+14. Një kënd është 5 herë më i madh se këndi tjetër. Shuma e tyre është 180°. Gjej të dy këndet.
+<button onclick="toggleAnswer('a14')">Shfaq zgjidhjen</button>
+<div class="answer" id="a14">x + 5x = 180; 6x = 180; x = 30°. Këndet janë 30° dhe 150°.</div>
+</div>
+
+<div class="exercise">
+15. Një kënd 148° ndahet nga përgjysmorja. Sa është masa e secilit kënd të formuar?
+<button onclick="toggleAnswer('a15')">Shfaq zgjidhjen</button>
+<div class="answer" id="a15">148° ÷ 2 = 74°.</div>
+</div>
+</section>
+
+<section>
+<h2>6. Aktivitet praktik</h2>
+<p><strong>Detyra:</strong> Gjej pesë objekte në klasë ose në shtëpi ku mund të dallosh kënde. Vlerëso masën e tyre dhe më pas kontrolloje me raportor, nëse është e mundur.</p>
+
+<table style="width:100%;border-collapse:collapse;margin-top:12px">
+<tr style="background:#eaf2fa">
+<th style="padding:9px;border:1px solid #dce6f0">Objekti</th>
+<th style="padding:9px;border:1px solid #dce6f0">Vlerësimi</th>
+<th style="padding:9px;border:1px solid #dce6f0">Matja</th>
+</tr>
+<tr><td style="padding:9px;border:1px solid #dce6f0">Cep i librit</td><td style="padding:9px;border:1px solid #dce6f0">90°</td><td style="padding:9px;border:1px solid #dce6f0">____</td></tr>
+<tr><td style="padding:9px;border:1px solid #dce6f0">Dera e hapur</td><td style="padding:9px;border:1px solid #dce6f0">____</td><td style="padding:9px;border:1px solid #dce6f0">____</td></tr>
+<tr><td style="padding:9px;border:1px solid #dce6f0">Gërshërët</td><td style="padding:9px;border:1px solid #dce6f0">____</td><td style="padding:9px;border:1px solid #dce6f0">____</td></tr>
+<tr><td style="padding:9px;border:1px solid #dce6f0">Akrepët e orës</td><td style="padding:9px;border:1px solid #dce6f0">____</td><td style="padding:9px;border:1px solid #dce6f0">____</td></tr>
+<tr><td style="padding:9px;border:1px solid #dce6f0">Këndi i tavolinës</td><td style="padding:9px;border:1px solid #dce6f0">____</td><td style="padding:9px;border:1px solid #dce6f0">____</td></tr>
+</table>
+</section>
+
+<section>
+<h2>7. Test për kontrollin e njohurive</h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje. Në fund shtyp butonin për të parë rezultatin.</p>
+
+<form id="quiz">
+<div class="quiz-question">
+<strong>1. Sa gradë ka këndi i drejtë?</strong>
+<label><input type="radio" name="q1" value="a"> 45°</label>
+<label><input type="radio" name="q1" value="b"> 90°</label>
+<label><input type="radio" name="q1" value="c"> 180°</label>
+</div>
+
+<div class="quiz-question">
+<strong>2. Cili është kënd i ngushtë?</strong>
+<label><input type="radio" name="q2" value="a"> 120°</label>
+<label><input type="radio" name="q2" value="b"> 90°</label>
+<label><input type="radio" name="q2" value="c"> 35°</label>
+</div>
+
+<div class="quiz-question">
+<strong>3. Sa është këndi plotësues i 40°?</strong>
+<label><input type="radio" name="q3" value="a"> 50°</label>
+<label><input type="radio" name="q3" value="b"> 140°</label>
+<label><input type="radio" name="q3" value="c"> 60°</label>
+</div>
+
+<div class="quiz-question">
+<strong>4. Sa është këndi që së bashku me 125° formon 180°?</strong>
+<label><input type="radio" name="q4" value="a"> 55°</label>
+<label><input type="radio" name="q4" value="b"> 65°</label>
+<label><input type="radio" name="q4" value="c"> 45°</label>
+</div>
+
+<div class="quiz-question">
+<strong>5. Cili mjet përdoret për matjen e këndeve?</strong>
+<label><input type="radio" name="q5" value="a"> Vizorja</label>
+<label><input type="radio" name="q5" value="b"> Raportori</label>
+<label><input type="radio" name="q5" value="c"> Kompasi</label>
+</div>
+
+<div class="quiz-question">
+<strong>6. Sa është gjysma e këndit 146°?</strong>
+<label><input type="radio" name="q6" value="a"> 63°</label>
+<label><input type="radio" name="q6" value="b"> 73°</label>
+<label><input type="radio" name="q6" value="c"> 83°</label>
+</div>
+
+<div class="quiz-question">
+<strong>7. Sa gradë ka këndi i shtrirë?</strong>
+<label><input type="radio" name="q7" value="a"> 90°</label>
+<label><input type="radio" name="q7" value="b"> 270°</label>
+<label><input type="radio" name="q7" value="c"> 180°</label>
+</div>
+
+<div class="quiz-question">
+<strong>8. Dy kënde plotësuese janë x dhe 2x. Sa është x?</strong>
+<label><input type="radio" name="q8" value="a"> 30°</label>
+<label><input type="radio" name="q8" value="b"> 45°</label>
+<label><input type="radio" name="q8" value="c"> 60°</label>
+</div>
+
+<div class="quiz-question">
+<strong>9. Sa është masa e këndit të plotë?</strong>
+<label><input type="radio" name="q9" value="a"> 180°</label>
+<label><input type="radio" name="q9" value="b"> 360°</label>
+<label><input type="radio" name="q9" value="c"> 90°</label>
+</div>
+
+<div class="quiz-question">
+<strong>10. Çfarë bën përgjysmorja e këndit?</strong>
+<label><input type="radio" name="q10" value="a"> E dyfishon këndin</label>
+<label><input type="radio" name="q10" value="b"> E ndan në dy kënde të barabarta</label>
+<label><input type="radio" name="q10" value="c"> E kthen në kënd të shtrirë</label>
+</div>
+
+<button class="action" type="submit">Kontrollo përgjigjet</button>
+<div id="quiz-result"></div>
+</form>
+</section>
+
+<section>
+<h2>8. Përmbledhje</h2>
+<ul>
+<li>Këndi formohet nga dy gjysmëdrejtëza me të njëjtin kulm.</li>
+<li>Këndet maten me gradë (°).</li>
+<li>Këndi i ngushtë është më i vogël se 90°.</li>
+<li>Këndi i drejtë është 90°.</li>
+<li>Këndi i gjerë është ndërmjet 90° dhe 180°.</li>
+<li>Këndi i shtrirë është 180° dhe këndi i plotë është 360°.</li>
+<li>Raportori përdoret për matjen dhe ndërtimin e këndeve.</li>
+<li>Përgjysmorja e ndan këndin në dy kënde të barabarta.</li>
+</ul>
+</section>
+
+</main>
+
+<aside>
+
+<div class="side-card">
+<h2>Çfarë do të mësosh?</h2>
+<ul>
+<li>Të dallosh llojet e këndeve.</li>
+<li>Të përdorësh raportorin.</li>
+<li>Të matësh kënde.</li>
+<li>Të ndërtosh kënde të caktuara.</li>
+<li>Të gjesh kënde plotësuese dhe kënde që formojnë 180°.</li>
+<li>Të përdorësh përgjysmoren.</li>
+</ul>
+</div>
+
+<div class="side-card">
+<h2>Kalkulator matematikor</h2>
+<p>Kryej veprime të thjeshta matematikore.</p>
+<div class="calculator">
+<input type="text" id="calc-display" value="0" readonly>
+<button type="button" onclick="calcClear()">C</button>
+<button type="button" onclick="calcDelete()">⌫</button>
+<button type="button" onclick="calcInput('/')">÷</button>
+<button type="button" onclick="calcInput('*')">×</button>
+<button type="button" onclick="calcInput('7')">7</button>
+<button type="button" onclick="calcInput('8')">8</button>
+<button type="button" onclick="calcInput('9')">9</button>
+<button type="button" onclick="calcInput('-')">−</button>
+<button type="button" onclick="calcInput('4')">4</button>
+<button type="button" onclick="calcInput('5')">5</button>
+<button type="button" onclick="calcInput('6')">6</button>
+<button type="button" onclick="calcInput('+')">+</button>
+<button type="button" onclick="calcInput('1')">1</button>
+<button type="button" onclick="calcInput('2')">2</button>
+<button type="button" onclick="calcInput('3')">3</button>
+<button type="button" onclick="calcInput('0')">0</button>
+<button type="button" onclick="calcInput('.')">.</button>
+<button type="button" onclick="calcCalculate()" style="grid-column:span 3;background:#45d6c5">=</button>
+</div>
+</div>
+
+<div class="side-card">
+<h2>Mbaj mend!</h2>
+<div class="formula">90° − α = këndi plotësues</div>
+<div class="formula">180° − α = këndi që formon kënd të shtrirë</div>
+<div class="formula">α ÷ 2 = gjysma e këndit</div>
+</div>
+
+<div class="side-card">
+<h2>Kontrollo veten</h2>
+<p>A mund të ndërtosh pa ndihmë një kënd 75° dhe ta ndash atë në dy pjesë të barabarta?</p>
+<p><strong>Provoje në fletore!</strong></p>
+</div>
+
+</aside>
+</div>
+</div>
+
+<footer>
+  <strong>EDU <span>SCIENCE</span></strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+
+<script>
+function toggleAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const quizAnswers={
+  q1:"b",q2:"c",q3:"c",q4:"a",q5:"b",
+  q6:"b",q7:"c",q8:"a",q9:"b",q10:"b"
+};
+
+document.getElementById("quiz").addEventListener("submit",function(e){
+  e.preventDefault();
+  let score=0;
+  let unanswered=0;
+
+  for(let i=1;i<=10;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===quizAnswers["q"+i]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById("quiz-result");
+
+  if(unanswered>0){
+    result.style.background="#fff3dc";
+    result.style.color="#805500";
+    result.textContent="Ke lënë pa përgjigje "+unanswered+" pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+    return;
+  }
+
+  result.style.background=score>=7?"#e9faf1":"#fff0f0";
+  result.style.color=score>=7?"#17633f":"#a12c2c";
+
+  let message="";
+  if(score===10) message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  else if(score>=8) message="Shumë mirë! Vazhdo të ushtrohesh.";
+  else if(score>=6) message="Rezultat i mirë, por përsërit disa koncepte.";
+  else message="Duhet të rikthehesh te shpjegimet dhe të ushtrohesh më shumë.";
+
+  result.textContent="Rezultati: "+score+" nga 10. "+message;
+});
+
+let calcExpression="";
+function calcInput(value){
+  const display=document.getElementById("calc-display");
+  if(calcExpression.length>=30)return;
+  calcExpression+=value;
+  display.value=calcExpression;
+}
+function calcClear(){
+  calcExpression="";
+  document.getElementById("calc-display").value="0";
+}
+function calcDelete(){
+  calcExpression=calcExpression.slice(0,-1);
+  document.getElementById("calc-display").value=calcExpression||"0";
+}
+function calcCalculate(){
+  const display=document.getElementById("calc-display");
+  if(!calcExpression)return;
+
+  if(!/^[0-9+\-*/.() ]+$/.test(calcExpression)){
+    display.value="Gabim";
+    calcExpression="";
+    return;
+  }
+
+  try{
+    const tokens=calcExpression.match(/\d*\.?\d+|[+\-*/()]/g);
+    if(!tokens || tokens.join("")!==calcExpression.replace(/\s/g,"")){
+      throw new Error("Invalid expression");
+    }
+
+    const result=Function('"use strict";return ('+calcExpression+')')();
+
+    if(!Number.isFinite(result)){
+      display.value="Gabim";
+      calcExpression="";
+      return;
+    }
+
+    calcExpression=String(Number(result.toFixed(8)));
+    display.value=calcExpression;
+  }catch(error){
+    display.value="Gabim";
+    calcExpression="";
+  }
+}
+</script>
+
+</body>
+</html>
