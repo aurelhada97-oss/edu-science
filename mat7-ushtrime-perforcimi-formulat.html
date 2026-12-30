@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive mbi formulat në Matematikën 7. Nxjerrja e formulave, zëvendësimi i vlerave dhe gjetja e ndryshores së panjohur.">
+<title>Ushtrime për përforcimin e njohurive – Formulat | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --green:#16845b;
+  --red:#c0392b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:23px;
+  font-weight:bold;
+}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"ƒ(x)  =  2x + 5";
+  position:absolute;
+  right:5%;
+  top:35px;
+  font-size:clamp(25px,5vw,55px);
+  color:rgba(255,255,255,.13);
+  font-weight:bold;
+  transform:rotate(-8deg);
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero h1{font-size:clamp(28px,4vw,43px);margin:0 0 12px}
+.hero p{max-width:650px;font-size:17px}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.back{
+  display:inline-block;
+  background:white;
+  color:var(--blue);
+  padding:10px 17px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-bottom:22px;
+  box-shadow:0 3px 12px #102b5010;
+}
+section{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  margin-bottom:22px;
+  box-shadow:0 4px 16px #102b5010;
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:var(--blue)}
+.situation{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  padding:18px;
+  border-radius:9px;
+}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
+}
+.outcome{
+  background:#f4f8fc;
+  border-radius:10px;
+  padding:16px;
+  border-top:4px solid var(--cyan);
+}
+.formula{
+  background:#edf7ff;
+  color:var(--navy);
+  padding:13px;
+  border-radius:9px;
+  text-align:center;
+  font-size:21px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.example{
+  border:1px solid #dce7f1;
+  border-radius:10px;
+  padding:16px;
+  margin:14px 0;
+}
+.solution{
+  background:#f5faf8;
+  border-left:4px solid var(--green);
+  padding:12px 15px;
+  margin-top:10px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0;
+}
+th,td{
+  border:1px solid #d8e2ec;
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.level{
+  display:inline-block;
+  background:#eaf3fc;
+  color:var(--blue);
+  font-weight:bold;
+  padding:4px 9px;
+  border-radius:6px;
+  font-size:13px;
+}
+.exercise{
+  padding:13px 0;
+  border-bottom:1px solid #e5edf4;
+}
+.exercise:last-child{border-bottom:0}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:5px 5px 5px 0;
+}
+button:hover{background:var(--navy)}
+input,select{
+  padding:10px;
+  border:1px solid #b9c9d9;
+  border-radius:7px;
+  font-size:16px;
+  max-width:100%;
+}
+.simulator{
+  background:#f1f8ff;
+  border:1px solid #cfe3f5;
+  border-radius:12px;
+  padding:18px;
+}
+.result{
+  font-weight:bold;
+  margin-top:12px;
+  padding:12px;
+  border-radius:8px;
+  background:white;
+  min-height:44px;
+}
+.question{
+  padding:15px 0;
+  border-bottom:1px solid #e1e9f0;
+}
+.question label{
+  display:block;
+  margin:7px 0;
+  cursor:pointer;
+}
+.question input{margin-right:7px}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+footer{
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  padding:22px;
+  margin-top:25px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin:0 8px 0 0}
+  section{padding:18px}
+  .hero{padding:40px 6%}
+  table{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">∑ EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-7.html">Matematikë 7</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="hero-content">
+    <h1>Ushtrime për përforcimin e njohurive</h1>
+    <p>Përforcojmë njohuritë mbi formulat, zëvendësimin e vlerave dhe gjetjen e ndryshores së panjohur.</p>
+  </div>
+</div>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section>
+<h2>Situata problemore</h2>
+<div class="situation">
+Një grup nxënësish po përgatit një panair shkollor. Ata shesin fletore me çmim 80 lekë secila dhe kanë një tavolinë drejtkëndore me gjatësi 2 m dhe gjerësi 1 m.
+Për të organizuar punën, duhet të përdorin formula për të llogaritur të ardhurat nga shitja, syprinën e tavolinës dhe vlera të tjera që nuk njihen.
+**Pyetja:** Si mund t'i përdorim formulat për të gjetur vlera të panjohura dhe për të zgjidhur situata të tilla?
+</div>
+</section>
+<section>
+<h2>Rezultatet e të nxënit</h2>
+<div class="outcomes">
+  <div class="outcome">
+    <span class="level">Niveli bazë</span>
+    <p>Nxënësi/ja dallon ndryshoret dhe shkruan formula të thjeshta nga situata të dhëna.</p>
+  </div>
+  <div class="outcome">
+    <span class="level">Niveli mesatar</span>
+    <p>Zëvendëson saktë vlerat në formula dhe kryen veprimet sipas radhës.</p>
+  </div>
+  <div class="outcome">
+    <span class="level">Niveli i avancuar</span>
+    <p>Riorganizon formulat për të gjetur ndryshoren e panjohur dhe i zbaton ato në problema praktike.</p>
+  </div>
+</div>
+</section>
+<section>
+<h2>1. Përsëritje e njohurive kryesore</h2>
+<h3>A. Nxjerrja e formulave</h3>
+<p>Formula shpreh lidhjen matematikore ndërmjet disa madhësive. Shkronjat përdoren për të treguar vlera që mund të ndryshojnë.</p>
+<div class="formula">P = 4a</div>
+<p>Formula e perimetrit të katrorit tregon se perimetri është katërfishi i gjatësisë së brinjës.</p>
+<div class="example">
+<strong>Shembull 1 – Shitja e fletoreve</strong>
+<p>Një fletore kushton 80 lekë. Shkruajmë formulën për çmimin e përgjithshëm të n fletoreve.</p>
+<div class="solution">
+Çmimi i një fletoreje = 80 lekë<br>
+Numri i fletoreve = n<br>
+<strong>C = 80n</strong>
+</div>
+</div>
+<div class="example">
+<strong>Shembull 2 – Distanca</strong>
+<p>Një biçiklist lëviz me shpejtësi të pandryshueshme v për kohën t. Shkruaj formulën e distancës.</p>
+<div class="solution">
+<strong>s = v · t</strong><br>
+Distanca është prodhimi i shpejtësisë me kohën.
+</div>
+</div>
+<div class="example">
+<strong>Shembull 3 – Drejtkëndëshi</strong>
+<p>Shkruaj formulën e syprinës së drejtkëndëshit me gjatësi a dhe gjerësi b.</p>
+<div class="solution">
+<strong>S = a · b</strong>
+</div>
+</div>
+<h3>B. Zëvendësimi i vlerave në formula</h3>
+<p>Për të gjetur vlerën e një madhësie, zëvendësojmë shkronjat me numrat e dhënë dhe kryejmë veprimet.</p>
+<div class="example">
+<strong>Shembull 4 – Perimetri i katrorit</strong>
+<p>Brinja e katrorit është 7 cm. Gjej perimetrin.</p>
+<div class="solution">
+P = 4a<br>
+P = 4 · 7<br>
+<strong>P = 28 cm</strong>
+</div>
+</div>
+<div class="example">
+<strong>Shembull 5 – Syprina e drejtkëndëshit</strong>
+<p>Gjatësia është 9 cm dhe gjerësia 5 cm. Gjej syprinën.</p>
+<div class="solution">
+S = a · b<br>
+S = 9 · 5<br>
+<strong>S = 45 cm²</strong>
+</div>
+</div>
+<div class="example">
+<strong>Shembull 6 – Shprehje me dy veprime</strong>
+<p>Jepet formula y = 3x + 4. Gjej y kur x = 6.</p>
+<div class="solution">
+y = 3 · 6 + 4<br>
+y = 18 + 4<br>
+<strong>y = 22</strong>
+</div>
+</div>
+<h3>C. Gjetja e ndryshores së panjohur</h3>
+<p>Ndonjëherë njohim rezultatin, por duhet të gjejmë njërën prej madhësive që mungon. Përdorim veprimet e kundërta.</p>
+<div class="example">
+<strong>Shembull 7 – Gjetja e brinjës së katrorit</strong>
+<p>Perimetri i katrorit është 36 cm. Gjej gjatësinë e brinjës.</p>
+<div class="solution">
+P = 4a<br>
+36 = 4a<br>
+a = 36 : 4<br>
+<strong>a = 9 cm</strong>
+</div>
+</div>
+<div class="example">
+<strong>Shembull 8 – Gjetja e gjerësisë</strong>
+<p>Syprina e drejtkëndëshit është 56 cm² dhe gjatësia 8 cm. Gjej gjerësinë.</p>
+<div class="solution">
+S = a · b<br>
+56 = 8 · b<br>
+b = 56 : 8<br>
+<strong>b = 7 cm</strong>
+</div>
+</div>
+<div class="example">
+<strong>Shembull 9 – Gjetja e kohës</strong>
+<p>Një makinë përshkon 180 km me shpejtësi 60 km/h. Sa kohë i duhet?</p>
+<div class="solution">
+s = v · t<br>
+180 = 60 · t<br>
+t = 180 : 60<br>
+<strong>t = 3 orë</strong>
+</div>
+</div>
+<div class="example">
+<strong>Shembull 10 – Gjetja e numrit të produkteve</strong>
+<p>Një nxënës shpenzon 400 lekë për fletore që kushtojnë 50 lekë secila. Sa fletore bleu?</p>
+<div class="solution">
+C = 50n<br>
+400 = 50n<br>
+n = 400 : 50<br>
+<strong>n = 8 fletore</strong>
+</div>
+</div>
+</section>
+<section>
+<h2>2. Tabelë përmbledhëse e formulave</h2>
+<table>
+<tr>
+<th>Madhësia</th>
+<th>Formula</th>
+<th>Formula e riorganizuar</th>
+</tr>
+<tr>
+<td>Perimetri i katrorit</td>
+<td>P = 4a</td>
+<td>a = P : 4</td>
+</tr>
+<tr>
+<td>Syprina e katrorit</td>
+<td>S = a²</td>
+<td>a = √S</td>
+</tr>
+<tr>
+<td>Syprina e drejtkëndëshit</td>
+<td>S = a · b</td>
+<td>b = S : a</td>
+</tr>
+<tr>
+<td>Perimetri i drejtkëndëshit</td>
+<td>P = 2a + 2b</td>
+<td>b = (P − 2a) : 2</td>
+</tr>
+<tr>
+<td>Distanca</td>
+<td>s = v · t</td>
+<td>t = s : v</td>
+</tr>
+<tr>
+<td>Çmimi i përgjithshëm</td>
+<td>C = c · n</td>
+<td>n = C : c</td>
+</tr>
+</table>
+<p><strong>Kujdes:</strong> Në formulën e perimetrit të drejtkëndëshit, P, a dhe b duhet të shprehen në njësi të njëjta gjatësie. Në formulën e distancës, njësitë e shpejtësisë dhe kohës duhet të përputhen.</p>
+</section>
+<section>
+<h2>3. Situata nga jeta e përditshme – të zgjidhura</h2>
+<div class="example">
+<strong>Problemi 1 – Blerjet në librari</strong>
+<p>Një fletore kushton 75 lekë. Sa lekë paguhen për 12 fletore?</p>
+<div class="solution">
+C = 75n<br>
+C = 75 · 12<br>
+<strong>C = 900 lekë</strong>
+</div>
+</div>
+<div class="example">
+<strong>Problemi 2 – Kopshti drejtkëndor</strong>
+<p>Një kopsht ka syprinën 72 m² dhe gjatësinë 12 m. Sa është gjerësia?</p>
+<div class="solution">
+S = a · b<br>
+72 = 12 · b<br>
+b = 72 : 12<br>
+<strong>b = 6 m</strong>
+</div>
+</div>
+<div class="example">
+<strong>Problemi 3 – Udhëtimi</strong>
+<p>Një autobus përshkon 240 km me shpejtësi mesatare 80 km/h. Sa orë zgjat udhëtimi?</p>
+<div class="solution">
+s = v · t<br>
+240 = 80 · t<br>
+t = 240 : 80<br>
+<strong>t = 3 orë</strong>
+</div>
+</div>
+</section>
+<section>
+<h2>4. Simulator – Praktiko formulat</h2>
+<p>Zgjidh një situatë, vendos vlerat dhe shiko si përdoret formula.</p>
+<div class="simulator">
+<label for="lloji"><strong>Zgjidh situatën:</strong></label><br>
+<select id="lloji" onchange="ndryshoSimulatorin()">
+<option value="katror">Perimetri i katrorit</option>
+<option value="drejtkendesh">Syprina e drejtkëndëshit</option>
+<option value="distance">Distanca</option>
+<option value="blerje">Çmimi i blerjes</option>
+</select>
+<div id="fushat" style="margin-top:15px"></div>
+<button onclick="llogarit()">Llogarit</button>
+<div class="result" id="rezultati" aria-live="polite">Rezultati do të shfaqet këtu.</div>
+</div>
+<script>
+function ndryshoSimulatorin(){
+ const lloji=document.getElementById("lloji").value;
+ const f=document.getElementById("fushat");
+ document.getElementById("rezultati").textContent="Vendos vlerat dhe kliko Llogarit.";
+ if(lloji==="katror"){
+  f.innerHTML='Brinja a (cm): <input id="v1" type="number" min="0.01" step="any" value="5">';
+ }
+ if(lloji==="drejtkendesh"){
+  f.innerHTML='Gjatësia a (cm): <input id="v1" type="number" min="0.01" step="any" value="8"><br><br>Gjerësia b (cm): <input id="v2" type="number" min="0.01" step="any" value="4">';
+ }
+ if(lloji==="distance"){
+  f.innerHTML='Shpejtësia v (km/h): <input id="v1" type="number" min="0.01" step="any" value="60"><br><br>Koha t (h): <input id="v2" type="number" min="0.01" step="any" value="2">';
+ }
+ if(lloji==="blerje"){
+  f.innerHTML='Çmimi për njësi c (lekë): <input id="v1" type="number" min="0.01" step="any" value="50"><br><br>Numri n: <input id="v2" type="number" min="1" step="1" value="6">';
+ }
+}
+function llogarit(){
+ const lloji=document.getElementById("lloji").value;
+ const a=Number(document.getElementById("v1").value);
+ const bInput=document.getElementById("v2");
+ const b=bInput?Number(bInput.value):0;
+ const r=document.getElementById("rezultati");
+ if(!Number.isFinite(a)||a<=0){
+  r.textContent="Vendos një vlerë pozitive dhe të vlefshme.";
+  return;
+ }
+ if(bInput&&(!Number.isFinite(b)||b<=0)){
+  r.textContent="Vendos një vlerë pozitive dhe të vlefshme.";
+  return;
+ }
+ if(lloji==="blerje"&&!Number.isInteger(b)){
+  r.textContent="Numri i produkteve duhet të jetë numër i plotë.";
+  return;
+ }
+ if(lloji==="katror"){
+  r.textContent="P = 4a = 4 · "+a+" = "+(4*a)+" cm";
+ }
+ if(lloji==="drejtkendesh"){
+  r.textContent="S = a · b = "+a+" · "+b+" = "+(a*b)+" cm²";
+ }
+ if(lloji==="distance"){
+  r.textContent="s = v · t = "+a+" · "+b+" = "+(a*b)+" km";
+ }
+ if(lloji==="blerje"){
+  r.textContent="C = c · n = "+a+" · "+b+" = "+(a*b)+" lekë";
+ }
+}
+ndryshoSimulatorin();
+</script>
+</section>
+<section>
+<h2>5. Ushtrime për nxënësit</h2>
+<h3><span class="level">Niveli bazë</span></h3>
+<div class="exercise">1. Shkruaj formulën e perimetrit të katrorit me brinjë a.</div>
+<div class="exercise">2. Shkruaj formulën e syprinës së drejtkëndëshit me gjatësi a dhe gjerësi b.</div>
+<div class="exercise">3. Një katror ka brinjën 8 cm. Gjej perimetrin.</div>
+<div class="exercise">4. Gjej syprinën e një drejtkëndëshi me gjatësi 10 cm dhe gjerësi 6 cm.</div>
+<div class="exercise">5. Jepet y = 2x + 5. Gjej y kur x = 7.</div>
+<h3><span class="level">Niveli mesatar</span></h3>
+<div class="exercise">6. Perimetri i katrorit është 52 cm. Gjej gjatësinë e brinjës.</div>
+<div class="exercise">7. Syprina e drejtkëndëshit është 90 cm² dhe gjatësia 15 cm. Gjej gjerësinë.</div>
+<div class="exercise">8. Jepet formula y = 4x − 3. Gjej y kur x = 8.</div>
+<div class="exercise">9. Një makinë përshkon 315 km me shpejtësi 70 km/h. Gjej kohën e udhëtimit.</div>
+<div class="exercise">10. Një produkt kushton 60 lekë. Shkruaj formulën e çmimit për n produkte dhe gjej çmimin për 9 produkte.</div>
+<h3><span class="level">Niveli i avancuar</span></h3>
+<div class="exercise">11. Perimetri i një drejtkëndëshi është 46 cm. Gjatësia është 15 cm. Gjej gjerësinë duke përdorur formulën P = 2a + 2b.</div>
+<div class="exercise">12. Një nxënës ka 500 lekë. Ai blen disa fletore me çmim 40 lekë secila dhe i mbeten 100 lekë. Shkruaj një formulë për shumën e mbetur dhe gjej numrin e fletoreve.</div>
+<div class="exercise">13. Një çiklist përshkon 96 km për 4 orë. Shkruaj formulën për shpejtësinë dhe gjej vlerën e saj.</div>
+<div class="exercise">14. Syprina e një drejtkëndëshi është 108 cm². Gjerësia është 9 cm. Gjej gjatësinë dhe më pas perimetrin.</div>
+<div class="exercise">15. Një kompani paguan 200 lekë tarifë fikse dhe 50 lekë për çdo kilometër transporti. Shkruaj formulën e pagesës C për n kilometra. Sa paguan për 12 km?</div>
+</section>
+<section>
+<h2>6. Test për kontrollin e njohurive</h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje. Në fund kliko “Përfundo testin”.</p>
+<form id="testi">
+<div class="question">
+<strong>1. Cila është formula e perimetrit të katrorit?</strong>
+<label><input type="radio" name="q1" value="a"> P = a²</label>
+<label><input type="radio" name="q1" value="b"> P = 4a</label>
+<label><input type="radio" name="q1" value="c"> P = 2a</label>
+</div>
+<div class="question">
+<strong>2. Nëse a = 6 cm dhe b = 4 cm, sa është syprina e drejtkëndëshit?</strong>
+<label><input type="radio" name="q2" value="a"> 10 cm²</label>
+<label><input type="radio" name="q2" value="b"> 20 cm²</label>
+<label><input type="radio" name="q2" value="c"> 24 cm²</label>
+</div>
+<div class="question">
+<strong>3. Jepet y = 5x + 2. Sa është y kur x = 3?</strong>
+<label><input type="radio" name="q3" value="a"> 15</label>
+<label><input type="radio" name="q3" value="b"> 17</label>
+<label><input type="radio" name="q3" value="c"> 20</label>
+</div>
+<div class="question">
+<strong>4. Perimetri i katrorit është 48 cm. Sa është brinja?</strong>
+<label><input type="radio" name="q4" value="a"> 12 cm</label>
+<label><input type="radio" name="q4" value="b"> 16 cm</label>
+<label><input type="radio" name="q4" value="c"> 24 cm</label>
+</div>
+<div class="question">
+<strong>5. Në formulën s = v · t, si gjendet koha t?</strong>
+<label><input type="radio" name="q5" value="a"> t = s · v</label>
+<label><input type="radio" name="q5" value="b"> t = s : v</label>
+<label><input type="radio" name="q5" value="c"> t = v : s</label>
+</div>
+<div class="question">
+<strong>6. Syprina e drejtkëndëshit është 72 cm² dhe gjatësia 9 cm. Sa është gjerësia?</strong>
+<label><input type="radio" name="q6" value="a"> 6 cm</label>
+<label><input type="radio" name="q6" value="b"> 8 cm</label>
+<label><input type="radio" name="q6" value="c"> 9 cm</label>
+</div>
+<div class="question">
+<strong>7. Një produkt kushton 25 lekë. Cila formulë jep çmimin e n produkteve?</strong>
+<label><input type="radio" name="q7" value="a"> C = n + 25</label>
+<label><input type="radio" name="q7" value="b"> C = 25n</label>
+<label><input type="radio" name="q7" value="c"> C = 25 : n</label>
+</div>
+<div class="question">
+<strong>8. Jepet P = 2a + 2b. Nëse P = 30 cm dhe a = 9 cm, sa është b?</strong>
+<label><input type="radio" name="q8" value="a"> 5 cm</label>
+<label><input type="radio" name="q8" value="b"> 6 cm</label>
+<label><input type="radio" name="q8" value="c"> 12 cm</label>
+</div>
+<div class="question">
+<strong>9. Një autobus përshkon 150 km për 3 orë. Sa është shpejtësia mesatare?</strong>
+<label><input type="radio" name="q9" value="a"> 45 km/h</label>
+<label><input type="radio" name="q9" value="b"> 50 km/h</label>
+<label><input type="radio" name="q9" value="c"> 60 km/h</label>
+</div>
+<div class="question">
+<strong>10. Cili veprim përdoret për të gjetur x nga 7x = 63?</strong>
+<label><input type="radio" name="q10" value="a"> 63 + 7</label>
+<label><input type="radio" name="q10" value="b"> 63 − 7</label>
+<label><input type="radio" name="q10" value="c"> 63 : 7</label>
+</div>
+<div class="question">
+<strong>11. Një drejtkëndësh ka syprinën 120 m² dhe gjerësinë 10 m. Sa është gjatësia?</strong>
+<label><input type="radio" name="q11" value="a"> 10 m</label>
+<label><input type="radio" name="q11" value="b"> 12 m</label>
+<label><input type="radio" name="q11" value="c"> 20 m</label>
+</div>
+<div class="question">
+<strong>12. Një kompani kërkon 100 lekë tarifë fikse dhe 20 lekë për çdo kilometër. Cila formulë jep pagesën për n kilometra?</strong>
+<label><input type="radio" name="q12" value="a"> C = 100n + 20</label>
+<label><input type="radio" name="q12" value="b"> C = 100 + 20n</label>
+<label><input type="radio" name="q12" value="c"> C = 120n</label>
+</div>
+<div class="question">
+<strong>13. Në formulën C = 40n, nëse C = 360 lekë, sa është n?</strong>
+<label><input type="radio" name="q13" value="a"> 8</label>
+<label><input type="radio" name="q13" value="b"> 9</label>
+<label><input type="radio" name="q13" value="c"> 10</label>
+</div>
+<button type="button" onclick="kontrolloTestin()">Përfundo testin</button>
+<button type="reset" onclick="rivendosTestin()">Rivendos testin</button>
+</form>
+<div class="result" id="rezTesti" aria-live="polite">Rezultati i testit do të shfaqet këtu.</div>
+<div id="shpjegimet"></div>
+</section>
+<section>
+<h2>7. Përmbledhje</h2>
+<ul>
+<li>Formula shpreh lidhjen ndërmjet madhësive.</li>
+<li>Për të përdorur një formulë, zëvendësojmë shkronjat me vlerat e dhëna.</li>
+<li>Për të gjetur një ndryshore të panjohur, përdorim veprimet e kundërta.</li>
+<li>Duhet të kontrollojmë njësitë matëse dhe radhën e veprimeve.</li>
+<li>Rezultati duhet të ketë kuptim në situatën konkrete.</li>
+</ul>
+<p><strong>Mbaj mend:</strong> Mos mëso vetëm formulën përmendësh. Kupto çfarë tregon secila shkronjë dhe pse kryen një veprim të caktuar.</p>
+</section>
+</main>
+<footer>
+EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function kontrolloTestin(){
+ const pergjigjet={
+  q1:"b",q2:"c",q3:"b",q4:"a",q5:"b",
+  q6:"b",q7:"b",q8:"b",q9:"b",q10:"c",
+  q11:"b",q12:"b",q13:"b"
+ };
+ const shpjegime=[
+  "P = 4a, sepse katrori ka katër brinjë të barabarta.",
+  "S = 6 · 4 = 24 cm².",
+  "y = 5 · 3 + 2 = 17.",
+  "a = 48 : 4 = 12 cm.",
+  "Nga s = v · t, marrim t = s : v.",
+  "b = 72 : 9 = 8 cm.",
+  "C = 25n.",
+  "30 = 2 · 9 + 2b; 12 = 2b; b = 6 cm.",
+  "v = 150 : 3 = 50 km/h.",
+  "x = 63 : 7 = 9.",
+  "a = 120 : 10 = 12 m.",
+  "Pagesa përbëhet nga 100 lekë tarifë fikse dhe 20n lekë për kilometrat.",
+  "n = 360 : 40 = 9."
+ ];
+ let sakte=0;
+ let paPergjigje=0;
+ let detaje="";
+ for(let i=1;i<=13;i++){
+  const zgjedhur=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!zgjedhur) paPergjigje++;
+  if(zgjedhur&&zgjedhur.value===pergjigjet["q"+i]) sakte++;
+  detaje+='<p><strong>'+i+'.</strong> '+shpjegime[i-1]+'</p>';
+ }
+ const pike=sakte*100/13;
+ let nota;
+ if(pike>=90) nota=10;
+ else if(pike>=80) nota=9;
+ else if(pike>=70) nota=8;
+ else if(pike>=60) nota=7;
+ else if(pike>=50) nota=6;
+ else if(pike>=40) nota=5;
+ else nota="Nën nivelin kalues";
+ document.getElementById("rezTesti").innerHTML=
+  "<strong>Përgjigje të sakta: "+sakte+" nga 13</strong><br>"+
+  "Pikët: "+pike.toFixed(1)+" / 100<br>"+
+  "Vlerësim orientues: "+nota+
+  (paPergjigje?"<br>Pyetje pa përgjigje: "+paPergjigje:"");
+ document.getElementById("shpjegimet").innerHTML=
+  "<h3>Shpjegimet e përgjigjeve</h3>"+detaje;
+}
+function rivendosTestin(){
+ document.getElementById("rezTesti").textContent="Rezultati i testit do të shfaqet këtu.";
+ document.getElementById("shpjegimet").innerHTML="";
+}
+</script>
+</body>
+</html>
