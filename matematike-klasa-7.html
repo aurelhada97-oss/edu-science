@@ -223,6 +223,7 @@ body {
 .label-a { left: 201px; top: 43px; }
 .label-b { left: 62px; top: 69px; }
 .label-c { left: 234px; top: 148px; }
+
 .container {
     max-width: 1250px;
     margin: 35px auto;
@@ -366,6 +367,16 @@ body {
 .quiz-status {
     background: #e1f8f3;
     color: #087b69;
+}
+.quiz-final {
+    background: linear-gradient(135deg,#eaf5ff,#e7fbf7);
+    border-color: #b9e6df;
+}
+.quiz-final .material-icon { color: #087b69; }
+.quiz-final h3 { color: #075c56; }
+.quiz-final .status {
+    background: #087b69;
+    color: white;
 }
 .activity {
     background: linear-gradient(120deg, #102b50, #1766a6);
@@ -514,6 +525,7 @@ footer p {
 }
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -751,46 +763,54 @@ footer p {
 </div>
 </div>
 
-<!-- KAPITULLI 7 – I PAPREKUR -->
+<!-- KAPITULLI 7: VARGJET -->
 <div class="chapter">
 <div class="chapter-title">
     <div class="chapter-icon">∞</div>
     <h3>Vargjet</h3>
 </div>
 <div class="chapter-content">
-<div class="lesson">
+
+<a class="lesson" href="mat7-vargjet-numerike.html">
     <span class="lesson-number">1</span>
     <span class="lesson-name">Vargjet numerike</span>
     <span class="lesson-arrow">›</span>
-</div>
-<div class="lesson">
+</a>
+
+<a class="lesson" href="mat7-vargjet-modeleve-figurave.html">
     <span class="lesson-number">2</span>
     <span class="lesson-name">Vargjet e modeleve të figurave</span>
     <span class="lesson-arrow">›</span>
-</div>
-<div class="lesson">
+</a>
+
+<a class="lesson" href="mat7-ushtrime-vargjet.html">
     <span class="lesson-number">3</span>
     <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
     <span class="lesson-arrow">›</span>
-</div>
-<div class="lesson">
+</a>
+
+<a class="lesson" href="mat7-perseritje-kapitujt-1-7.html">
     <span class="lesson-number">4</span>
-    <span class="lesson-name">Përsëritje</span>
+    <span class="lesson-name">Përsëritje e përgjithshme – Kapitujt 1–7</span>
     <span class="lesson-arrow">›</span>
-</div>
+</a>
+
 </div>
 </div>
 
 </section>
 </div>
 
-<!-- MATERIALET MËSIMORE -->
+<!-- MATERIALET MËSIMORE DHE KUIZET -->
 <aside class="right-column">
+
 <section class="panel">
 <div class="section-heading">
     <h2>Materiale mësimore</h2>
 </div>
+
 <div class="material-grid">
+
     <div class="material">
         <div class="material-icon">📘</div>
         <h3>Shpjegime</h3>
@@ -812,13 +832,22 @@ footer p {
         <span class="status">Në përgatitje</span>
     </div>
 
-    <!-- KUIZI I KAPITUJVE 1, 2 DHE 3 -->
+    <!-- KUIZ: KAPITUJT 1, 2 DHE 3 -->
     <a class="material material-link" href="mat7-testi-kapitujt-1-2-3.html">
         <div class="material-icon">🧠</div>
-        <h3>Kuice</h3>
+        <h3>Kuic për kapitujt 1–3</h3>
         <p>Test përmbledhës me pyetje nga ekuacionet, gjeometria dhe paraqitja e të dhënave.</p>
         <span class="status quiz-status">Fillo testin ›</span>
     </a>
+
+    <!-- TESTI PËRFUNDIMTAR: KAPITUJT 1–7 -->
+    <a class="material material-link quiz-final" href="mat7-test-perfundimtar-kapitujt-1-7.html">
+        <div class="material-icon">🏆</div>
+        <h3>Testi përfundimtar – Kapitujt 1–7</h3>
+        <p>21 pyetje në tri nivele vështirësie. Vlerëso njohuritë e fituara në të gjithë kapitujt.</p>
+        <span class="status">Fillo testin përfundimtar ›</span>
+    </a>
+
 </div>
 </section>
 
@@ -843,8 +872,8 @@ footer p {
     </p>
 </div>
 </section>
-</aside>
 
+</aside>
 </main>
 
 <footer>
