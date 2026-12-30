@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso piktogramat në Matematikën 7 përmes situatave praktike, shembujve të zgjidhur, ushtrimeve dhe testeve interaktive.">
+<title>Piktogramat | Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26364a;
+  --muted:#65758b;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#16845b;
+  --orange:#ed9b32;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1677d2);
+  color:white;
+  padding:48px 7%;
+  text-align:center;
+}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{max-width:750px;margin:auto;color:#e1efff}
+.hero-icon{font-size:48px;margin-bottom:8px}
+.container{max-width:1050px;margin:25px auto;padding:0 16px}
+.back{
+  display:inline-block;
+  background:white;
+  color:var(--blue);
+  padding:11px 17px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  border:1px solid var(--border);
+  margin-bottom:20px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:0 4px 14px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+.tag{
+  display:inline-block;
+  background:#e5f5ff;
+  color:#1265ae;
+  padding:5px 11px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.situation{
+  border-left:5px solid var(--cyan);
+  background:#effbf9;
+  padding:17px;
+  border-radius:9px;
+}
+.results{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.result{
+  background:#f4f8fd;
+  border-radius:12px;
+  padding:15px;
+  border-top:4px solid var(--blue);
+}
+.result strong{display:block;color:var(--navy);margin-bottom:6px}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:11px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.symbols{font-size:24px;letter-spacing:4px}
+.key{
+  background:#fff8e9;
+  border:1px solid #f1d9a8;
+  border-radius:10px;
+  padding:13px;
+  margin:13px 0;
+}
+.example{
+  background:#f4f8fd;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.formula{
+  background:#eaf7ff;
+  color:var(--navy);
+  padding:13px;
+  border-radius:9px;
+  text-align:center;
+  font-weight:bold;
+  font-size:18px;
+}
+.exercise{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.level{
+  color:white;
+  background:var(--blue);
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:bold;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:6px 4px 6px 0;
+}
+button:hover{background:var(--navy)}
+.answer{
+  display:none;
+  background:#effbf5;
+  border-left:4px solid var(--green);
+  padding:12px;
+  margin-top:9px;
+  border-radius:7px;
+}
+.quiz-question{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.quiz-question label{display:block;margin:5px 0;cursor:pointer}
+#resultTest{
+  font-weight:bold;
+  margin-top:15px;
+  padding:13px;
+  border-radius:9px;
+}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:22px;
+  margin-top:35px;
+}
+@media(max-width:700px){
+  .results{grid-template-columns:1fr}
+  .hero h1{font-size:27px}
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px}
+  .card{padding:17px}
+  table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-7.html">Matematikë 7</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-icon">📊 🟦 🟨</div>
+  <h1>Piktogramat</h1>
+  <p>Mëso si të paraqesësh dhe të interpretosh të dhënat me anë të figurave dhe simboleve.</p>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section class="card">
+  <span class="tag">1. Situatë nga jeta e përditshme</span>
+  <h2>Çfarë frutash pëlqejnë nxënësit e klasës?</h2>
+  <div class="situation">
+    Në një klasë të shtatë, mësuesja zhvilloi një anketë për të zbuluar frutat e preferuara të nxënësve. Ajo pyeti 20 nxënës dhe regjistroi përgjigjet:
+    <ul>
+      <li>Mollë: 8 nxënës</li>
+      <li>Banane: 4 nxënës</li>
+      <li>Portokall: 6 nxënës</li>
+      <li>Dardhë: 2 nxënës</li>
+    </ul>
+    Si mund t'i paraqesim këto të dhëna në një mënyrë të thjeshtë dhe të kuptueshme, pa shkruar çdo numër veçmas?
+  </div>
+  <p>Një mënyrë është përdorimi i <strong>piktogramës</strong>, ku të dhënat paraqiten me figura ose simbole.</p>
+</section>
+<section class="card" id="rezultatet">
+  <span class="tag">2. Rezultatet e të nxënit</span>
+  <h2>Në fund të mësimit, nxënësi:</h2>
+  <div class="results">
+    <div class="result">
+      <strong>Niveli bazë</strong>
+      Identifikon piktogramën, simbolin dhe çelësin e saj.
+    </div>
+    <div class="result">
+      <strong>Niveli mesatar</strong>
+      Ndërton dhe lexon piktograma duke përdorur të dhëna të dhëna.
+    </div>
+    <div class="result">
+      <strong>Niveli i lartë</strong>
+      Interpreton, krahason dhe nxjerr përfundime nga të dhënat e paraqitura me piktograma.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <span class="tag">3. Shpjegimi i mësimit</span>
+  <h2>Çfarë është piktograma?</h2>
+  <p><strong>Piktograma</strong> është një paraqitje grafike e të dhënave duke përdorur figura ose simbole. Çdo simbol përfaqëson një numër të caktuar objektesh, personash ose njësish.</p>
+  <h3>Çelësi i piktogramës</h3>
+  <p>Çelësi tregon se sa njësi përfaqëson një simbol. Ai është shumë i rëndësishëm, sepse pa të nuk mund të përcaktojmë saktë vlerat.</p>
+  <div class="key">
+    <strong>Shembull i çelësit:</strong><br>
+    🍎 = 2 nxënës
+  </div>
+  <h3>Si ndërtohet një piktogramë?</h3>
+  <ol>
+    <li>Mbledhim dhe organizojmë të dhënat.</li>
+    <li>Zgjedhim një simbol të përshtatshëm.</li>
+    <li>Përcaktojmë çelësin e piktogramës.</li>
+    <li>Vendosim numrin e duhur të simboleve për çdo kategori.</li>
+    <li>Shkruajmë titullin dhe kontrollojmë paraqitjen.</li>
+  </ol>
+</section>
+<section class="card">
+  <span class="tag">4. Shembull i zgjidhur</span>
+  <h2>Ndërtojmë piktogramën e frutave</h2>
+  <p>Të rikthehemi te anketa e klasës. Të dhënat janë:</p>
+  <table>
+    <tr><th>Fruti</th><th>Numri i nxënësve</th></tr>
+    <tr><td>Mollë</td><td>8</td></tr>
+    <tr><td>Banane</td><td>4</td></tr>
+    <tr><td>Portokall</td><td>6</td></tr>
+    <tr><td>Dardhë</td><td>2</td></tr>
+  </table>
+  <div class="key"><strong>Çelësi:</strong> 🍎 = 2 nxënës</div>
+  <table>
+    <tr><th>Fruti</th><th>Piktograma</th><th>Numri</th></tr>
+    <tr><td>Mollë</td><td class="symbols">🍎 🍎 🍎 🍎</td><td>8</td></tr>
+    <tr><td>Banane</td><td class="symbols">🍎 🍎</td><td>4</td></tr>
+    <tr><td>Portokall</td><td class="symbols">🍎 🍎 🍎</td><td>6</td></tr>
+    <tr><td>Dardhë</td><td class="symbols">🍎</td><td>2</td></tr>
+  </table>
+  <div class="example">
+    <strong>Pyetja 1:</strong> Sa nxënës pëlqejnë mollët?<br>
+    <strong>Zgjidhja:</strong> Janë 4 simbole. Çdo simbol përfaqëson 2 nxënës.<br>
+    4 × 2 = <strong>8 nxënës.</strong>
+  </div>
+  <div class="example">
+    <strong>Pyetja 2:</strong> Cili frut është më i preferuari?<br>
+    <strong>Zgjidhja:</strong> Mollët kanë numrin më të madh të simboleve. Prandaj, fruti më i preferuar është molla.
+  </div>
+  <div class="example">
+    <strong>Pyetja 3:</strong> Sa nxënës më shumë pëlqejnë portokallin sesa dardhën?<br>
+    <strong>Zgjidhja:</strong> 6 − 2 = <strong>4 nxënës.</strong>
+  </div>
+  <div class="example">
+    <strong>Pyetja 4:</strong> Sa nxënës morën pjesë gjithsej në anketë?<br>
+    <strong>Zgjidhja:</strong> 8 + 4 + 6 + 2 = <strong>20 nxënës.</strong>
+  </div>
+</section>
+<section class="card">
+  <span class="tag">5. Kujdes!</span>
+  <h2>Kur një simbol përfaqëson më shumë se një njësi</h2>
+  <p>Jo gjithmonë një simbol përfaqëson vetëm një njësi. Për shembull, nëse çelësi është:</p>
+  <div class="key">⭐ = 5 libra</div>
+  Atëherë:
+  <ul>
+    <li>⭐⭐ = 10 libra</li>
+    <li>⭐⭐⭐ = 15 libra</li>
+    <li>⭐⭐⭐⭐ = 20 libra</li>
+  </ul>
+  <p>Nëse na duhet të paraqesim 12 libra, mund të përdorim dy simbole të plota dhe një pjesë të simbolit, që përfaqëson 2 libra.</p>
+  <div class="formula">Numri i njësive = Numri i simboleve × Vlera e një simboli</div>
+</section>
+<section class="card">
+  <span class="tag">6. Shembuj të tjerë të zgjidhur</span>
+  <h2>Ushtrojmë të menduarit matematik</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Biblioteka</h3>
+    Një bibliotekë ka regjistruar librat e lexuar nga nxënësit:
+    <ul>
+      <li>Klasa A: 15 libra</li>
+      <li>Klasa B: 20 libra</li>
+      <li>Klasa C: 10 libra</li>
+    </ul>
+    Çelësi: 📘 = 5 libra.
+    <p><strong>Zgjidhja:</strong></p>
+    <ul>
+      <li>Klasa A: 15 ÷ 5 = 3 simbole.</li>
+      <li>Klasa B: 20 ÷ 5 = 4 simbole.</li>
+      <li>Klasa C: 10 ÷ 5 = 2 simbole.</li>
+    </ul>
+    Klasa B ka lexuar më shumë libra.
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Transporti për në shkollë</h3>
+    Nga një anketë rezultoi se:
+    <ul>
+      <li>10 nxënës vijnë në këmbë.</li>
+      <li>15 nxënës vijnë me autobus.</li>
+      <li>5 nxënës vijnë me biçikletë.</li>
+    </ul>
+    Çelësi: 👤 = 5 nxënës.
+    <p><strong>Zgjidhja:</strong></p>
+    <ul>
+      <li>Në këmbë: 10 ÷ 5 = 2 simbole.</li>
+      <li>Autobus: 15 ÷ 5 = 3 simbole.</li>
+      <li>Biçikletë: 5 ÷ 5 = 1 simbol.</li>
+    </ul>
+    Gjithsej: 10 + 15 + 5 = <strong>30 nxënës.</strong>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Kur kemi pjesë simboli</h3>
+    Në një dyqan janë shitur 14 topa. Çelësi është ⚽ = 4 topa.
+    <p><strong>Zgjidhja:</strong></p>
+    14 ÷ 4 = 3 me mbetje 2.
+    Pra, përdorim 3 simbole të plota dhe gjysmën e një simboli, sepse gjysma e simbolit përfaqëson 2 topa.
+  </div>
+</section>
+<section class="card">
+  <span class="tag">7. Përdorimi në jetën e përditshme</span>
+  <h2>Ku na duhen piktogramat?</h2>
+  <ul>
+    <li><strong>Në shkollë:</strong> për të paraqitur lëndët e preferuara të nxënësve.</li>
+    <li><strong>Në bibliotekë:</strong> për të paraqitur numrin e librave të lexuar.</li>
+    <li><strong>Në sport:</strong> për të krahasuar rezultatet e ekipeve.</li>
+    <li><strong>Në dyqan:</strong> për të paraqitur sasinë e produkteve të shitura.</li>
+    <li><strong>Në familje:</strong> për të organizuar të dhënat mbi shpenzimet ose aktivitetet.</li>
+  </ul>
+</section>
+<section class="card">
+  <span class="tag">8. Ushtrime</span>
+  <h2>Provo njohuritë e tua</h2>
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <p><strong>1.</strong> Çfarë është piktograma?</p>
+    <button onclick="showAnswer('a1')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a1">Piktograma është paraqitja e të dhënave me figura ose simbole.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <p><strong>2.</strong> Nëse ⭐ = 3 nxënës, sa nxënës përfaqësojnë 4 yje?</p>
+    <button onclick="showAnswer('a2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a2">4 × 3 = 12 nxënës.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <p><strong>3.</strong> Nëse një simbol përfaqëson 5 libra, sa libra përfaqësojnë 3 simbole?</p>
+    <button onclick="showAnswer('a3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a3">3 × 5 = 15 libra.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <p><strong>4.</strong> Në një piktogramë, çdo simbol përfaqëson 4 nxënës. Sa simbole duhen për të paraqitur 28 nxënës?</p>
+    <button onclick="showAnswer('a4')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a4">28 ÷ 4 = 7 simbole.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <p><strong>5.</strong> Një dyqan shiti 12 fletore, 20 lapsa dhe 16 goma. Nëse një simbol përfaqëson 4 produkte, sa simbole duhen për secilin produkt?</p>
+    <button onclick="showAnswer('a5')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a5">Fletore: 12 ÷ 4 = 3; lapsa: 20 ÷ 4 = 5; goma: 16 ÷ 4 = 4 simbole.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <p><strong>6.</strong> Një piktogramë paraqet 6 simbole të plota dhe gjysmën e një simboli. Nëse një simbol përfaqëson 8 njësi, sa njësi paraqiten gjithsej?</p>
+    <button onclick="showAnswer('a6')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a6">6 × 8 + 4 = 48 + 4 = 52 njësi.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli i lartë</span>
+    <p><strong>7.</strong> Në një piktogramë, 5 simbole përfaqësojnë 30 libra. Sa libra përfaqëson një simbol? Sa libra paraqesin 8 simbole?</p>
+    <button onclick="showAnswer('a7')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a7">30 ÷ 5 = 6 libra për simbol. 8 × 6 = 48 libra.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli i lartë</span>
+    <p><strong>8.</strong> Një klasë ka 32 nxënës. Në një piktogramë, 3 simbole paraqesin nxënësit që pëlqejnë futbollin dhe 2 simbole ata që pëlqejnë basketbollin. Nëse një simbol përfaqëson 8 nxënës, sa nxënës mbeten që pëlqejnë sporte të tjera?</p>
+    <button onclick="showAnswer('a8')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a8">Futboll: 3 × 8 = 24. Basketboll: 2 × 8 = 16. Këto japin 40 nxënës, më shumë se 32. Pra, të dhënat e ushtrimit janë të papajtueshme dhe duhet të kontrollohen. Ky është një rast kur duhet të dallojmë gabimet në të dhëna.</div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli i lartë</span>
+    <p><strong>9.</strong> Një piktogramë paraqet 18 libra me 3 simbole të plota. Sa libra do të paraqiteshin me 7 simbole të plota dhe gjysmën e një simboli?</p>
+    <button onclick="showAnswer('a9')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a9">Një simbol = 18 ÷ 3 = 6 libra. 7,5 × 6 = 45 libra.</div>
+  </div>
+</section>
+<section class="card">
+  <span class="tag">9. Test interaktiv</span>
+  <h2>Kontrollo njohuritë</h2>
+  <p>Zgjidh përgjigjen e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Çfarë paraqet një piktogramë?</strong>
+      <label><input type="radio" name="q1" value="a"> Vetëm numra</label>
+      <label><input type="radio" name="q1" value="b"> Të dhëna me figura ose simbole</label>
+      <label><input type="radio" name="q1" value="c"> Vetëm veprime matematikore</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Çfarë tregon çelësi i piktogramës?</strong>
+      <label><input type="radio" name="q2" value="a"> Ngjyrën e figurave</label>
+      <label><input type="radio" name="q2" value="b"> Titullin e piktogramës</label>
+      <label><input type="radio" name="q2" value="c"> Vlerën që përfaqëson një simbol</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Nëse 🍎 = 2 nxënës, sa nxënës përfaqësojnë 6 simbole?</strong>
+      <label><input type="radio" name="q3" value="a"> 8</label>
+      <label><input type="radio" name="q3" value="b"> 12</label>
+      <label><input type="radio" name="q3" value="c"> 10</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Nëse 24 libra paraqiten me 6 simbole, sa libra përfaqëson një simbol?</strong>
+      <label><input type="radio" name="q4" value="a"> 4</label>
+      <label><input type="radio" name="q4" value="b"> 6</label>
+      <label><input type="radio" name="q4" value="c"> 8</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Nëse ⭐ = 5 njësi, sa njësi përfaqësojnë 2 simbole e gjysmë?</strong>
+      <label><input type="radio" name="q5" value="a"> 10</label>
+      <label><input type="radio" name="q5" value="b"> 15</label>
+      <label><input type="radio" name="q5" value="c"> 20</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Pse duhet të vendosim titullin dhe çelësin?</strong>
+      <label><input type="radio" name="q6" value="a"> Për ta bërë piktogramën më të gjatë</label>
+      <label><input type="radio" name="q6" value="b"> Për të kuptuar temën dhe vlerën e simboleve</label>
+      <label><input type="radio" name="q6" value="c"> Për të shtuar më shumë figura</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Rifillo testin</button>
+  </form>
+  <div id="resultTest"></div>
+</section>
+<section class="card">
+  <span class="tag">10. Përmbledhje</span>
+  <h2>Çfarë duhet të mbajmë mend?</h2>
+  <ul>
+    <li>Piktograma paraqet të dhëna me figura ose simbole.</li>
+    <li>Çelësi tregon vlerën që përfaqëson një simbol.</li>
+    <li>Për të gjetur numrin e përgjithshëm, shumëzojmë numrin e simboleve me vlerën e një simboli.</li>
+    <li>Për të gjetur numrin e simboleve, pjesëtojmë numrin e njësive me vlerën e një simboli.</li>
+    <li>Piktogramat na ndihmojnë të krahasojmë dhe interpretojmë të dhënat.</li>
+  </ul>
+  <div class="formula">Piktograma = Të dhëna + Simbole + Çelës</div>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function showAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"c",
+    q3:"b",
+    q4:"a",
+    q5:"b",
+    q6:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("resultTest");
+  if(unanswered>0){
+    result.style.background="#fff8e9";
+    result.style.color="#8a5b13";
+    result.textContent="Plotëso edhe "+unanswered+" pyetje para se të kontrollosh testin.";
+    return;
+  }
+  result.style.background="#effbf5";
+  result.style.color="#126b48";
+  result.textContent="Rezultati yt: "+score+" nga 6 pikë. "+
+    (score===6?"Shkëlqyeshëm!":score>=4?"Mirë! Rishiko pyetjet ku gabove.":"Përsërit shpjegimin dhe provo përsëri.");
+}
+function resetQuiz(){
+  document.getElementById("resultTest").textContent="";
+}
+</script>
+</body>
+</html>
