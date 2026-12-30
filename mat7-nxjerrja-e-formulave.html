@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si të nxjerrësh formula matematikore nga situata praktike. Shpjegime, shembuj të zgjidhur, simulim dhe ushtrime për Matematikën 7.">
+<title>Nxjerrja e formulave | Matematikë 7 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26384d;
+  --muted:#65758b;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#16845b;
+  --orange:#e58a24;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#d4e5f7;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+nav{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:55px 7%;
+  color:white;
+  background:
+    radial-gradient(circle at 80% 25%,rgba(69,214,197,.25),transparent 23%),
+    linear-gradient(125deg,#102b50,#1677d2);
+  position:relative;
+  overflow:hidden;
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero .label{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,46px);
+  margin:12px 0;
+  line-height:1.2;
+}
+.hero p{max-width:680px;color:#e5f1ff;font-size:17px}
+.hero-symbols{
+  position:absolute;
+  right:7%;
+  top:18%;
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  max-width:250px;
+  justify-content:center;
+  transform:rotate(-8deg);
+}
+.hero-symbols span{
+  display:grid;
+  place-items:center;
+  width:65px;height:65px;
+  border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.1);
+  border-radius:18px;
+  color:var(--cyan);
+  font-size:26px;
+  font-weight:bold;
+}
+.back{
+  display:inline-block;
+  margin:22px 7% 0;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:bold;
+}
+main{max-width:1050px;margin:auto;padding:10px 20px 55px}
+section{
+  background:white;
+  margin:22px 0;
+  padding:25px;
+  border-radius:17px;
+  box-shadow:0 5px 20px rgba(16,43,80,.06);
+  border:1px solid var(--border);
+}
+h2{color:var(--navy);margin-top:0;font-size:25px}
+h3{color:#145a9c;margin-bottom:8px}
+p{margin:9px 0}
+.problem{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  padding:18px;
+  border-radius:10px;
+}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.outcome{
+  background:#f4f9ff;
+  padding:16px;
+  border-radius:12px;
+  border-top:4px solid var(--blue);
+}
+.outcome:nth-child(2){border-color:var(--cyan)}
+.outcome:nth-child(3){border-color:var(--orange)}
+.formula{
+  background:#102b50;
+  color:white;
+  padding:14px;
+  text-align:center;
+  border-radius:10px;
+  font-size:21px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.example{
+  background:#f7faff;
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+  margin:14px 0;
+}
+.step{
+  background:#eaf7f4;
+  border-left:4px solid var(--cyan);
+  padding:10px 13px;
+  margin:9px 0;
+  border-radius:7px;
+}
+.note{
+  background:#fff7e9;
+  border-left:4px solid var(--orange);
+  padding:12px;
+  border-radius:8px;
+}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.simulator{
+  background:#f2f8ff;
+  border:1px solid #cfe2f5;
+  padding:18px;
+  border-radius:13px;
+}
+.simulator label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select{
+  width:100%;
+  padding:11px;
+  border:1px solid #b8c9dc;
+  border-radius:8px;
+  font-size:16px;
+  background:white;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 17px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:12px;
+}
+button:hover{background:#105da8}
+.result{
+  margin-top:14px;
+  padding:14px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-weight:bold;
+  min-height:50px;
+}
+.exercise{
+  padding:14px;
+  border-bottom:1px solid var(--border);
+}
+.exercise:last-child{border-bottom:0}
+.level{
+  display:inline-block;
+  font-size:12px;
+  font-weight:bold;
+  padding:4px 9px;
+  border-radius:20px;
+  background:#e8f2ff;
+  color:#145a9c;
+  margin-bottom:6px;
+}
+.quiz-question{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.quiz-question label{
+  display:block;
+  margin:6px 0;
+  font-weight:normal;
+  cursor:pointer;
+}
+.quiz-question input{width:auto;margin-right:7px}
+#quizResult{
+  font-weight:bold;
+  margin-top:15px;
+  padding:13px;
+  border-radius:9px;
+}
+footer{
+  background:var(--navy);
+  color:#dce9f7;
+  text-align:center;
+  padding:24px;
+  font-size:13px;
+}
+@media(max-width:700px){
+  .hero-symbols{opacity:.18;right:0;top:10%}
+  .outcomes,.grid2{grid-template-columns:1fr}
+  section{padding:19px}
+  nav{gap:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="hero-content">
+    <div class="label">MATEMATIKË • KLASA 7 • KAPITULLI 5</div>
+    <h1>Nxjerrja e formulave</h1>
+    <p>
+      Mëso si të përshkruash lidhjet ndërmjet madhësive me anë të
+      shkronjave, veprimeve matematikore dhe formulave.
+    </p>
+  </div>
+  <div class="hero-symbols" aria-hidden="true">
+    <span>x</span><span>+</span><span>=</span>
+    <span>2a</span><span>÷</span><span>y</span>
+  </div>
+</div>
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<main>
+<section>
+  <h2>Situatë problemore</h2>
+  <div class="problem">
+    Një nxënës dëshiron të blejë fletore. Çdo fletore kushton 80 lekë.
+    Nëse blen disa fletore, shuma që paguan varet nga numri i fletoreve.
+    <p><strong>Pyetje:</strong> Si mund ta shprehim me një rregull matematikor
+    shumën që duhet të paguajmë, pa e ditur paraprakisht numrin e fletoreve?</p>
+    <p>Nëse numrin e fletoreve e shënojmë me shkronjën <strong>n</strong>,
+    atëherë shuma e pagesës është 80 herë n.</p>
+    <div class="formula">P = 80 × n</div>
+    Kjo është një formulë. Ajo tregon lidhjen ndërmjet pagesës dhe numrit të fletoreve.
+  </div>
+</section>
+<section>
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      <p>Identifikon madhësitë dhe përdor shkronja për t'i paraqitur ato.</p>
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      <p>Shpreh lidhjet ndërmjet madhësive me veprime matematikore dhe formula.</p>
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      <p>Ndërton formula për situata praktike dhe shpjegon kuptimin e tyre.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>1. Çfarë është formula?</h2>
+  <p>
+    Formula është një shprehje matematikore që tregon lidhjen ndërmjet
+    dy ose më shumë madhësive.
+  </p>
+  <p>
+    Në formula përdorim numra, shenja veprimesh dhe shkronja.
+    Shkronjat përfaqësojnë madhësi që mund të ndryshojnë.
+  </p>
+  <div class="example">
+    <h3>Shembull: Pagesa për bileta</h3>
+    Një biletë kushton 200 lekë. Nëse blejmë n bileta, pagesa e përgjithshme është:
+    <div class="formula">P = 200 × n</div>
+    Ku:
+    <ul>
+      <li>P – pagesa e përgjithshme;</li>
+      <li>200 – çmimi i një bilete;</li>
+      <li>n – numri i biletave.</li>
+    </ul>
+    Nëse blejmë 3 bileta:
+    <div class="step">P = 200 × 3 = 600 lekë</div>
+  </div>
+  <h3>Pse përdorim shkronja?</h3>
+  <ul>
+    <li>Për të paraqitur një numër që nuk e dimë ende.</li>
+    <li>Për të shprehur një rregull që vlen për shumë raste.</li>
+    <li>Për të bërë llogaritje pa përsëritur të njëjtin shpjegim.</li>
+  </ul>
+</section>
+<section>
+  <h2>2. Si nxjerrim një formulë?</h2>
+  <p>Për të nxjerrë një formulë nga një situatë, ndjekim këta hapa:</p>
+  <ol>
+    <li>Lexojmë me kujdes situatën.</li>
+    <li>Identifikojmë madhësitë që përfshihen.</li>
+    <li>Vendosim një shkronjë për madhësinë që ndryshon ose nuk dihet.</li>
+    <li>Gjejmë lidhjen ndërmjet madhësive.</li>
+    <li>E shkruajmë lidhjen me simbole matematikore.</li>
+  </ol>
+  <div class="example">
+    <h3>Shembulli 1 – Perimetri i katrorit</h3>
+    Një katror ka katër brinjë me gjatësi të barabartë.
+    <div class="step">Le të shënojmë gjatësinë e brinjës me a.</div>
+    <div class="step">Perimetri është shuma e katër brinjëve.</div>
+    <div class="formula">P = a + a + a + a</div>
+    <div class="step">Mbledhjen e shkruajmë në formë shumëzimi.</div>
+    <div class="formula">P = 4 × a = 4a</div>
+    Pra, formula e perimetrit të katrorit është <strong>P = 4a</strong>.
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Çmimi i disa produkteve</h3>
+    Një laps kushton 30 lekë. Sa kushtojnë n lapsa?
+    <div class="step">Le të jetë n numri i lapsave.</div>
+    <div class="step">Çmimi i përgjithshëm është 30 lekë i shumëzuar me n.</div>
+    <div class="formula">C = 30n</div>
+    Nëse n = 5:
+    <div class="step">C = 30 × 5 = 150 lekë.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Mosha pas disa vitesh</h3>
+    Ana është 12 vjeçe. Sa vjeçe do të jetë pas t vitesh?
+    <div class="step">Mosha aktuale është 12 vjeç.</div>
+    <div class="step">Numrin e viteve që kalojnë e shënojmë me t.</div>
+    <div class="formula">M = 12 + t</div>
+    Pas 4 vitesh:
+    <div class="step">M = 12 + 4 = 16 vjeç.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Distanca e përshkuar</h3>
+    Një biçiklist lëviz me shpejtësi të pandryshueshme 15 km/orë.
+    Sa kilometra përshkon për t orë?
+    <div class="step">Shpejtësinë e shënojmë me v = 15 km/orë.</div>
+    <div class="step">Kohën e shënojmë me t.</div>
+    <div class="step">Distanca është shpejtësia e shumëzuar me kohën.</div>
+    <div class="formula">s = 15t</div>
+    Për t = 2:
+    <div class="step">s = 15 × 2 = 30 km.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 5 – Syprina e drejtkëndëshit</h3>
+    Një drejtkëndësh ka gjatësi a dhe gjerësi b.
+    <div class="step">Syprina gjendet duke shumëzuar gjatësinë me gjerësinë.</div>
+    <div class="formula">S = a × b</div>
+    Nëse a = 8 cm dhe b = 5 cm:
+    <div class="step">S = 8 × 5 = 40 cm².</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 6 – Shuma e dy numrave</h3>
+    Një numër e shënojmë me x. Numri tjetër është 7 më i madh.
+    <div class="step">Numri i parë: x.</div>
+    <div class="step">Numri i dytë: x + 7.</div>
+    <div class="formula">Shuma = x + (x + 7)</div>
+    Duke hequr kllapat:
+    <div class="formula">Shuma = 2x + 7</div>
+    Nëse x = 5, shuma është 2 × 5 + 7 = 17.
+  </div>
+</section>
+<section>
+  <h2>3. Kujdes me përkthimin e fjalëve në matematikë</h2>
+  <p>Fjalët e përdorura në një problem na ndihmojnë të zgjedhim veprimin e duhur.</p>
+  <table style="width:100%;border-collapse:collapse">
+    <tr style="background:#eaf3fc">
+      <th style="padding:10px;border:1px solid #ccd9e6;text-align:left">Shprehja</th>
+      <th style="padding:10px;border:1px solid #ccd9e6;text-align:left">Veprimi</th>
+      <th style="padding:10px;border:1px solid #ccd9e6;text-align:left">Shembulli</th>
+    </tr>
+    <tr>
+      <td style="padding:10px;border:1px solid #ccd9e6">Shuma e x dhe 5</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">Mbledhje</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">x + 5</td>
+    </tr>
+    <tr>
+      <td style="padding:10px;border:1px solid #ccd9e6">Diferenca e x dhe 3</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">Zbritje</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">x - 3</td>
+    </tr>
+    <tr>
+      <td style="padding:10px;border:1px solid #ccd9e6">Dyfishi i x</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">Shumëzim</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">2x</td>
+    </tr>
+    <tr>
+      <td style="padding:10px;border:1px solid #ccd9e6">Gjysma e x</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">Pjesëtim</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">x / 2</td>
+    </tr>
+    <tr>
+      <td style="padding:10px;border:1px solid #ccd9e6">Trefishi i x, i shtuar me 4</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">Shumëzim dhe mbledhje</td>
+      <td style="padding:10px;border:1px solid #ccd9e6">3x + 4</td>
+    </tr>
+  </table>
+  <div class="note">
+    <strong>Kujdes:</strong> Shprehjet “5 më shumë se x” dhe “5 herë x”
+    nuk kanë të njëjtin kuptim. E para është x + 5, ndërsa e dyta është 5x.
+  </div>
+</section>
+<section id="simulimi">
+  <h2>4. Simulim interaktiv – Ndërto formulën</h2>
+  <p>
+    Zgjidh një situatë, ndrysho vlerat dhe shiko si ndërtohet formula.
+    Pastaj provo të llogaritësh rezultatin.
+  </p>
+  <div class="simulator">
+    <label for="situata">Zgjidh situatën:</label>
+    <select id="situata" onchange="ndryshoSituaten()">
+      <option value="blerje">Blerja e produkteve</option>
+      <option value="mosha">Mosha pas disa vitesh</option>
+      <option value="distanca">Distanca e përshkuar</option>
+      <option value="drejtkendesh">Syprina e drejtkëndëshit</option>
+    </select>
+    <div id="inputs">
+      <label for="vlera1">Çmimi i një produkti (lekë):</label>
+      <input id="vlera1" type="number" min="0" value="50">
+      <label for="vlera2">Numri i produkteve:</label>
+      <input id="vlera2" type="number" min="0" value="4">
+    </div>
+    <button onclick="ndertoFormulen()">Ndërto formulën</button>
+    <div class="result" id="rezultati">
+      Zgjidh situatën dhe shtyp butonin.
+    </div>
+  </div>
+</section>
+<section>
+  <h2>5. Formula në jetën e përditshme</h2>
+  <div class="grid2">
+    <div class="example">
+      <h3>Në dyqan</h3>
+      Nëse një produkt kushton c lekë dhe blejmë n produkte:
+      <div class="formula">P = c × n</div>
+    </div>
+    <div class="example">
+      <h3>Në udhëtim</h3>
+      Nëse shpejtësia është v dhe koha t:
+      <div class="formula">s = v × t</div>
+    </div>
+    <div class="example">
+      <h3>Në gjeometri</h3>
+      Perimetri i një katrori me brinjë a:
+      <div class="formula">P = 4a</div>
+    </div>
+    <div class="example">
+      <h3>Në kursime</h3>
+      Nëse kemi A lekë dhe kursejmë çdo javë x lekë për n javë:
+      <div class="formula">T = A + nx</div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>6. Ushtrime</h2>
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <p><strong>1.</strong> Shkruaj me shkronjën x një numër të panjohur.</p>
+    <p><strong>2.</strong> Shkruaj shprehjen për shumën e x dhe 9.</p>
+    <p><strong>3.</strong> Shkruaj dyfishin e numrit a.</p>
+    <p><strong>4.</strong> Një laps kushton 25 lekë. Shkruaj formulën e pagesës për n lapsa.</p>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <p><strong>5.</strong> Një numër është 6 më i vogël se x. Shkruaj shprehjen.</p>
+    <p><strong>6.</strong> Një biletë kushton 150 lekë. Shkruaj formulën për n bileta dhe llogarit pagesën për 4 bileta.</p>
+    <p><strong>7.</strong> Një drejtkëndësh ka gjatësi a dhe gjerësi b. Shkruaj formulën e perimetrit.</p>
+    <p><strong>8.</strong> Një makinë përshkon 60 km çdo orë. Shkruaj formulën për distancën pas t orësh.</p>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli i avancuar</span>
+    <p><strong>9.</strong> Një taksi kërkon 200 lekë tarifë fillestare dhe 80 lekë për çdo kilometër. Nxirr formulën e pagesës për k kilometra.</p>
+    <p><strong>10.</strong> Një nxënës ka x lekë. Ai shpenzon 120 lekë dhe pjesën e mbetur e ndan në mënyrë të barabartë për 3 ditë. Shkruaj formulën për shumën ditore.</p>
+    <p><strong>11.</strong> Një drejtkëndësh ka gjatësi 3 cm më shumë se gjerësia. Nëse gjerësia është x, shkruaj formulën e perimetrit.</p>
+    <p><strong>12.</strong> Një familje ka A lekë kursime dhe shton çdo muaj m lekë. Shkruaj formulën e kursimeve pas n muajsh.</p>
+  </div>
+</section>
+<section>
+  <h2>7. Testo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Çfarë paraqet një formulë?</strong>
+      <label><input type="radio" name="q1" value="a"> Një numër të vetëm</label>
+      <label><input type="radio" name="q1" value="b"> Lidhjen ndërmjet madhësive</label>
+      <label><input type="radio" name="q1" value="c"> Vetëm një veprim mbledhjeje</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Dyfishi i numrit x është:</strong>
+      <label><input type="radio" name="q2" value="a"> x + 2</label>
+      <label><input type="radio" name="q2" value="b"> x - 2</label>
+      <label><input type="radio" name="q2" value="c"> 2x</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Një fletore kushton 40 lekë. Pagesa për n fletore është:</strong>
+      <label><input type="radio" name="q3" value="a"> 40 + n</label>
+      <label><input type="radio" name="q3" value="b"> 40n</label>
+      <label><input type="radio" name="q3" value="c"> n - 40</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Perimetri i katrorit me brinjë a është:</strong>
+      <label><input type="radio" name="q4" value="a"> 4a</label>
+      <label><input type="radio" name="q4" value="b"> a + 2</label>
+      <label><input type="radio" name="q4" value="c"> a × a</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Shprehja “5 më shumë se x” është:</strong>
+      <label><input type="radio" name="q5" value="a"> 5x</label>
+      <label><input type="radio" name="q5" value="b"> x + 5</label>
+      <label><input type="radio" name="q5" value="c"> x - 5</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Një makinë lëviz me 70 km/orë. Distanca për t orë është:</strong>
+      <label><input type="radio" name="q6" value="a"> 70 + t</label>
+      <label><input type="radio" name="q6" value="b"> t - 70</label>
+      <label><input type="radio" name="q6" value="c"> 70t</label>
+    </div>
+    <button type="button" onclick="kontrolloTestin()">Kontrollo përgjigjet</button>
+    <button type="reset" style="background:#64748b" onclick="document.getElementById('quizResult').innerHTML=''">Pastro përgjigjet</button>
+  </form>
+  <div id="quizResult"></div>
+</section>
+<section>
+  <h2>Përmbledhje</h2>
+  <ul>
+    <li>Formula tregon lidhjen ndërmjet dy ose më shumë madhësive.</li>
+    <li>Shkronjat përdoren për të paraqitur madhësi që ndryshojnë ose nuk njihen.</li>
+    <li>Për të nxjerrë një formulë, identifikojmë madhësitë dhe lidhjen ndërmjet tyre.</li>
+    <li>Formula na ndihmon të zgjidhim shumë situata praktike me të njëjtin rregull.</li>
+  </ul>
+  <div class="formula">Identifiko madhësitë → Gjej lidhjen → Shkruaj formulën</div>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function ndryshoSituaten(){
+  const s=document.getElementById("situata").value;
+  const box=document.getElementById("inputs");
+  if(s==="blerje"){
+    box.innerHTML=`
+      <label for="vlera1">Çmimi i një produkti (lekë):</label>
+      <input id="vlera1" type="number" min="0" value="50">
+      <label for="vlera2">Numri i produkteve:</label>
+      <input id="vlera2" type="number" min="0" value="4">`;
+  }else if(s==="mosha"){
+    box.innerHTML=`
+      <label for="vlera1">Mosha aktuale:</label>
+      <input id="vlera1" type="number" min="0" value="12">
+      <label for="vlera2">Vitet që kalojnë:</label>
+      <input id="vlera2" type="number" min="0" value="3">`;
+  }else if(s==="distanca"){
+    box.innerHTML=`
+      <label for="vlera1">Shpejtësia (km/orë):</label>
+      <input id="vlera1" type="number" min="0" value="60">
+      <label for="vlera2">Koha (orë):</label>
+      <input id="vlera2" type="number" min="0" value="2">`;
+  }else{
+    box.innerHTML=`
+      <label for="vlera1">Gjatësia (cm):</label>
+      <input id="vlera1" type="number" min="0" value="8">
+      <label for="vlera2">Gjerësia (cm):</label>
+      <input id="vlera2" type="number" min="0" value="5">`;
+  }
+  document.getElementById("rezultati").innerHTML="Vendos vlerat dhe ndërto formulën.";
+}
+function ndertoFormulen(){
+  const s=document.getElementById("situata").value;
+  const a=Number(document.getElementById("vlera1").value);
+  const b=Number(document.getElementById("vlera2").value);
+  const out=document.getElementById("rezultati");
+  if(document.getElementById("vlera1").value==="" ||
+     document.getElementById("vlera2").value==="" ||
+     !Number.isFinite(a) || !Number.isFinite(b) || a<0 || b<0){
+    out.innerHTML="Vendos dy vlera të vlefshme, zero ose më të mëdha.";
+    return;
+  }
+  if(s==="blerje"){
+    out.innerHTML=`Formula: P = c × n<br>
+      P = ${a} × ${b} = <strong>${a*b} lekë</strong>`;
+  }else if(s==="mosha"){
+    out.innerHTML=`Formula: M = m + t<br>
+      M = ${a} + ${b} = <strong>${a+b} vjeç</strong>`;
+  }else if(s==="distanca"){
+    out.innerHTML=`Formula: s = v × t<br>
+      s = ${a} × ${b} = <strong>${a*b} km</strong>`;
+  }else{
+    out.innerHTML=`Formula: S = a × b<br>
+      S = ${a} × ${b} = <strong>${a*b} cm²</strong>`;
+  }
+}
+function kontrolloTestin(){
+  const sakta={q1:"b",q2:"c",q3:"b",q4:"a",q5:"b",q6:"c"};
+  let piket=0;
+  let paPergjigje=0;
+  for(let q in sakta){
+    const zgjedhur=document.querySelector(`input[name="${q}"]:checked`);
+    if(!zgjedhur) paPergjigje++;
+    else if(zgjedhur.value===sakta[q]) piket++;
+  }
+  const out=document.getElementById("quizResult");
+  if(paPergjigje>0){
+    out.style.background="#fff4df";
+    out.style.color="#80520b";
+    out.innerHTML=`Ke lënë pa përgjigje ${paPergjigje} pyetje. Plotësoji të gjitha para kontrollit.`;
+    return;
+  }
+  out.style.background="#e8f7f0";
+  out.style.color="#116443";
+  out.innerHTML=`Rezultati: ${piket} nga 6 përgjigje të sakta (${Math.round(piket/6*100)}%). ${
+    piket===6?"Shkëlqyeshëm!":piket>=4?"Punë e mirë!":"Rishiko shpjegimet dhe provo përsëri."
+  }`;
+}
+</script>
+</body>
+</html>
