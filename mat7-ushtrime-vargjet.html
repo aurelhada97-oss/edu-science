@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive mbi vargjet numerike dhe modelet e figurave në Matematikën 7.">
+<title>Ushtrime për vargjet | Matematikë 7 | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#24364b;
+  --muted:#64748b;
+  --green:#15966b;
+  --orange:#f59e0b;
+  --red:#dc4545;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fd;
+  color:var(--text);
+  line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.brand{font-size:23px;font-weight:800}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-size:14px;color:#e5efff}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145da7);
+  color:white;
+  padding:55px 7%;
+}
+.hero-content{max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+.hero h1{font-size:clamp(29px,5vw,44px);margin:12px 0}
+.hero p{max-width:680px;color:#e1edff;font-size:17px}
+.breadcrumb{font-size:13px;color:#d5e7ff;margin-bottom:15px}
+.container{width:min(1120px,90%);margin:35px auto}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(240px,1fr);
+  gap:24px;
+  align-items:start;
+}
+.panel{
+  background:white;
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:var(--navy);font-size:19px;margin:22px 0 10px}
+p{margin:9px 0}
+.note{
+  background:#eaf5ff;
+  border-left:4px solid var(--blue);
+  padding:15px 17px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.example{
+  border:1px solid #dce8f5;
+  border-radius:12px;
+  padding:17px;
+  margin:15px 0;
+  background:#fbfdff;
+}
+.step{
+  background:#f0f7ff;
+  border-radius:8px;
+  padding:10px 13px;
+  margin:8px 0;
+}
+.answer{color:var(--green);font-weight:bold}
+.sequence{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:13px 0;
+}
+.number{
+  background:#e8f3ff;
+  color:var(--navy);
+  border:1px solid #c8def5;
+  border-radius:9px;
+  min-width:43px;
+  padding:10px;
+  text-align:center;
+  font-weight:bold;
+}
+.number.next{background:#d8fff4;border-color:var(--cyan)}
+.shapes{
+  display:flex;
+  justify-content:center;
+  gap:4px;
+  flex-wrap:wrap;
+  margin:10px 0;
+}
+.dot{
+  display:inline-block;
+  width:13px;height:13px;
+  background:var(--blue);
+  border-radius:50%;
+  margin:2px;
+}
+.square{
+  display:inline-block;
+  width:13px;height:13px;
+  background:var(--cyan);
+  margin:2px;
+}
+.triangle{
+  display:inline-block;
+  width:0;height:0;
+  border-left:8px solid transparent;
+  border-right:8px solid transparent;
+  border-bottom:15px solid var(--orange);
+  margin:2px;
+}
+.interactive{
+  background:#f0fbfa;
+  border:1px solid #bcece5;
+  padding:18px;
+  border-radius:13px;
+  margin:16px 0;
+}
+input[type="number"],select{
+  padding:11px;
+  border:1px solid #b8c8d9;
+  border-radius:8px;
+  font-size:16px;
+  width:100%;
+  max-width:230px;
+  background:white;
+}
+button{
+  border:0;
+  border-radius:8px;
+  padding:11px 17px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin:6px 4px 6px 0;
+}
+button:hover{background:#105da9}
+button.secondary{background:var(--navy)}
+.result{margin-top:12px;font-weight:bold;min-height:25px}
+.exercise{
+  border:1px solid #dce6f0;
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.level{
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:6px;
+  background:#e8f3ff;
+  color:#145da7;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+.level.mid{background:#fff4dc;color:#a16207}
+.level.high{background:#e8f8ef;color:#087447}
+details{
+  margin-top:10px;
+  background:#f5f8fc;
+  padding:10px 13px;
+  border-radius:8px;
+}
+summary{cursor:pointer;font-weight:bold;color:var(--blue)}
+.quiz-question{
+  margin:18px 0;
+  padding-bottom:15px;
+  border-bottom:1px solid #e5edf5;
+}
+.quiz-question label{display:block;margin:6px 0;cursor:pointer}
+.outcome{
+  padding:12px 14px;
+  border-radius:9px;
+  background:#f4f8fc;
+  margin:9px 0;
+}
+.side-link{
+  display:block;
+  padding:11px 12px;
+  background:#f2f7fd;
+  border-radius:8px;
+  margin:8px 0;
+  color:var(--navy);
+  font-weight:bold;
+  font-size:14px;
+}
+.side-link:hover{background:#e0efff}
+footer{
+  margin-top:45px;
+  background:var(--navy);
+  color:white;
+  padding:25px 7%;
+  text-align:center;
+}
+footer span{color:var(--cyan)}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .panel{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">EDU <span>SCIENCE</span></a>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematika</a>
+    <a href="matematike-klasa-7.html">Matematikë 7</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="breadcrumb">Matematikë / Klasa 7 / Kapitulli 7</div>
+    <div class="eyebrow">Kapitulli 7 · Vargjet</div>
+    <h1>Ushtrime për përforcimin e njohurive</h1>
+    <p>
+      Përforco njohuritë mbi vargjet numerike dhe modelet e figurave.
+      Analizo, zbulo rregullat dhe zgjidh problema të ndryshme.
+    </p>
+  </div>
+</section>
+
+<main class="container">
+<div class="layout">
+
+<div>
+
+<section class="panel">
+<h2>1. Rikujtojmë njohuritë kryesore</h2>
+
+<p>
+Një varg numerik përbëhet nga numra të renditur sipas një rregulli.
+Për të vazhduar vargun, duhet të zbulojmë lidhjen ndërmjet anëtarëve.
+</p>
+
+<div class="example">
+<strong>Shembull A – Varg me mbledhje</strong>
+<div class="sequence">
+<span class="number">4</span>
+<span class="number">7</span>
+<span class="number">10</span>
+<span class="number">13</span>
+<span class="number next">16</span>
+</div>
+<p>Çdo herë shtojmë 3.</p>
+</div>
+
+<div class="example">
+<strong>Shembull B – Varg me shumëzim</strong>
+<div class="sequence">
+<span class="number">2</span>
+<span class="number">4</span>
+<span class="number">8</span>
+<span class="number">16</span>
+<span class="number next">32</span>
+</div>
+<p>Çdo herë shumëzojmë me 2.</p>
+</div>
+
+<div class="example">
+<strong>Shembull C – Model figurash</strong>
+<div class="sequence">
+<span class="number">2 pika</span>
+<span class="number">4 pika</span>
+<span class="number">6 pika</span>
+<span class="number">8 pika</span>
+</div>
+<p>Çdo figurë ka 2 pika më shumë se figura paraardhëse.</p>
+</div>
+
+<div class="note">
+<strong>Strategji për zgjidhjen:</strong>
+<ol>
+<li>Vëzhgo anëtarët ose figurat.</li>
+<li>Krahaso dy elemente të njëpasnjëshme.</li>
+<li>Gjej rregullin e ndryshimit.</li>
+<li>Zbato rregullin për të gjetur anëtarët që mungojnë.</li>
+<li>Kontrollo nëse rregulli funksionon për të gjithë vargun.</li>
+</ol>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Shembuj të zgjidhur hap pas hapi</h2>
+
+<div class="example">
+<strong>Shembulli 1</strong>
+<p>Plotëso vargun: 9, 13, 17, __, __, 29.</p>
+<div class="step">13 − 9 = 4</div>
+<div class="step">17 − 13 = 4</div>
+<p>Rregulli është të shtojmë 4.</p>
+<div class="step">17 + 4 = 21</div>
+<div class="step">21 + 4 = 25</div>
+<p class="answer">Vargu i plotë: 9, 13, 17, 21, 25, 29.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 2</strong>
+<p>Gjej anëtarin e shtatë të vargut: 5, 10, 15, 20, ...</p>
+<div class="step">Rregulli: Shtojmë 5.</div>
+<div class="step">Anëtari i pestë: 25.</div>
+<div class="step">Anëtari i gjashtë: 30.</div>
+<div class="step">Anëtari i shtatë: 35.</div>
+<p class="answer">Përgjigjja: 35.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 3 – Model figurash</strong>
+<p>Një model ka këtë numër katrorësh:</p>
+<div class="sequence">
+<span class="number">3</span>
+<span class="number">6</span>
+<span class="number">9</span>
+<span class="number">12</span>
+</div>
+<p>Sa katrorë do të ketë figura e gjashtë?</p>
+<div class="step">Rregulli: Shtojmë 3 katrorë.</div>
+<div class="step">Figura 5: 12 + 3 = 15.</div>
+<div class="step">Figura 6: 15 + 3 = 18.</div>
+<p class="answer">Figura e gjashtë do të ketë 18 katrorë.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 4 – Zbulimi i gabimit</strong>
+<p>Një nxënës shkruan vargun:</p>
+<p>3, 6, 9, 13, 15, 18.</p>
+<p>A është vargu i saktë nëse rregulli është të shtojmë 3?</p>
+<div class="step">3 + 3 = 6</div>
+<div class="step">6 + 3 = 9</div>
+<div class="step">9 + 3 = 12, jo 13.</div>
+<p class="answer">Gabimi është te numri 13. Numri i saktë është 12.</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>3. Ushtrime – Niveli bazë</h2>
+
+<div class="exercise">
+<span class="level">Niveli 1</span>
+<p><strong>Ushtrimi 1.</strong> Plotëso vargjet:</p>
+<ol type="a">
+<li>3, 6, 9, __, __, __</li>
+<li>25, 20, 15, __, __, __</li>
+<li>4, 8, 12, __, __, __</li>
+<li>2, 4, 8, 16, __, __</li>
+</ol>
+<details>
+<summary>Shiko përgjigjet</summary>
+<ol type="a">
+<li>12, 15, 18.</li>
+<li>10, 5, 0.</li>
+<li>16, 20, 24.</li>
+<li>32, 64.</li>
+</ol>
+</details>
+</div>
+
+<div class="exercise">
+<span class="level">Niveli 1</span>
+<p><strong>Ushtrimi 2.</strong> Gjej rregullin e secilit varg:</p>
+<ol type="a">
+<li>7, 14, 21, 28, ...</li>
+<li>50, 45, 40, 35, ...</li>
+<li>1, 3, 5, 7, ...</li>
+<li>100, 90, 80, 70, ...</li>
+</ol>
+<details>
+<summary>Shiko përgjigjet</summary>
+<ol type="a">
+<li>Shtojmë 7.</li>
+<li>Zbresim 5.</li>
+<li>Shtojmë 2.</li>
+<li>Zbresim 10.</li>
+</ol>
+</details>
+</div>
+
+<div class="exercise">
+<span class="level">Niveli 1</span>
+<p><strong>Ushtrimi 3.</strong> Një model ka 2, 4, 6, 8 pika në katër figurat e para.</p>
+<p>Sa pika do të kenë figurat e pesta dhe të gjashta?</p>
+<details>
+<summary>Shiko zgjidhjen</summary>
+<p>Çdo herë shtohen 2 pika.</p>
+<p class="answer">Figura 5: 10 pika. Figura 6: 12 pika.</p>
+</details>
+</div>
+</section>
+
+<section class="panel">
+<h2>4. Ushtrime – Niveli mesatar</h2>
+
+<div class="exercise">
+<span class="level mid">Niveli 2</span>
+<p><strong>Ushtrimi 4.</strong> Gjej numrin që mungon:</p>
+<ol type="a">
+<li>8, 12, __, 20, 24</li>
+<li>40, 35, __, 25, 20</li>
+<li>3, 6, __, 24, 48</li>
+<li>11, 22, 33, __, 55</li>
+</ol>
+<details>
+<summary>Shiko përgjigjet</summary>
+<ol type="a">
+<li>16</li>
+<li>30</li>
+<li>12</li>
+<li>44</li>
+</ol>
+</details>
+</div>
+
+<div class="exercise">
+<span class="level mid">Niveli 2</span>
+<p><strong>Ushtrimi 5.</strong> Një varg fillon me numrin 6 dhe çdo anëtar pasues është 4 më i madh se ai paraardhës.</p>
+<ol type="a">
+<li>Shkruaj gjashtë anëtarët e parë.</li>
+<li>Gjej anëtarin e tetë.</li>
+</ol>
+<details>
+<summary>Shiko zgjidhjen</summary>
+<p>6, 10, 14, 18, 22, 26.</p>
+<p>Figura 7: 30; figura 8: 34.</p>
+<p class="answer">Anëtari i tetë është 34.</p>
+</details>
+</div>
+
+<div class="exercise">
+<span class="level mid">Niveli 2</span>
+<p><strong>Ushtrimi 6.</strong> Në një model figurash numri i elementeve është:</p>
+<div class="sequence">
+<span class="number">4</span>
+<span class="number">7</span>
+<span class="number">10</span>
+<span class="number">13</span>
+</div>
+<ol type="a">
+<li>Sa elemente shtohen në çdo hap?</li>
+<li>Sa elemente do të ketë figura e shtatë?</li>
+<li>Sa elemente do të ketë figura e dhjetë?</li>
+</ol>
+<details>
+<summary>Shiko zgjidhjen</summary>
+<p>a) Shtohen 3 elemente.</p>
+<p>b) 4, 7, 10, 13, 16, 19, 22.</p>
+<p>c) Figura 8: 25; figura 9: 28; figura 10: 31.</p>
+<p class="answer">Figura 7 ka 22 dhe figura 10 ka 31 elemente.</p>
+</details>
+</div>
+</section>
+
+<section class="panel">
+<h2>5. Ushtrime – Niveli i avancuar</h2>
+
+<div class="exercise">
+<span class="level high">Niveli 3</span>
+<p><strong>Ushtrimi 7.</strong> Një nxënës kursen 10 euro javën e parë. Çdo javë pasuese kursen 5 euro më shumë se javën paraardhëse.</p>
+<ol type="a">
+<li>Sa euro kursen në javën e katërt?</li>
+<li>Sa euro kursen në javën e gjashtë?</li>
+</ol>
+<details>
+<summary>Shiko zgjidhjen</summary>
+<p>Vargu është: 10, 15, 20, 25, 30, 35.</p>
+<p class="answer">Java e katërt: 25 euro. Java e gjashtë: 35 euro.</p>
+</details>
+</div>
+
+<div class="exercise">
+<span class="level high">Niveli 3</span>
+<p><strong>Ushtrimi 8.</strong> Në një sallë vendosen karrige në rreshta. Rreshti i parë ka 8 karrige dhe çdo rresht pasues ka 3 karrige më shumë.</p>
+<p>Sa karrige ka rreshti i nëntë?</p>
+<details>
+<summary>Shiko zgjidhjen</summary>
+<p>Rregulli është të shtojmë 3.</p>
+<p>Rreshti 1: 8; rreshti 2: 11; rreshti 3: 14; ...</p>
+<p>Rreshti 9: 8 + 8 × 3 = 32.</p>
+<p class="answer">Rreshti i nëntë ka 32 karrige.</p>
+</details>
+</div>
+
+<div class="exercise">
+<span class="level high">Niveli 3</span>
+<p><strong>Ushtrimi 9.</strong> Një model figurash ka këtë numër elementesh:</p>
+<div class="sequence">
+<span class="number">5</span>
+<span class="number">9</span>
+<span class="number">13</span>
+<span class="number">17</span>
+</div>
+<ol type="a">
+<li>Gjej rregullin.</li>
+<li>Sa elemente ka figura e tetë?</li>
+<li>Sa elemente shtohen gjithsej nga figura e parë deri te figura e tetë?</li>
+</ol>
+<details>
+<summary>Shiko zgjidhjen</summary>
+<p>a) Shtohen 4 elemente në çdo hap.</p>
+<p>b) Figura e tetë: 5 + 7 × 4 = 33.</p>
+<p>c) 33 − 5 = 28 elemente më shumë.</p>
+<p class="answer">Figura e tetë ka 33 elemente dhe shtohen gjithsej 28 elemente.</p>
+</details>
+</div>
+
+<div class="exercise">
+<span class="level high">Niveli 3</span>
+<p><strong>Ushtrimi 10.</strong> Një nxënës thotë se vargu 2, 4, 8, 16, 32 rritet duke shtuar gjithmonë 2.</p>
+<p>A ka të drejtë? Argumento përgjigjen.</p>
+<details>
+<summary>Shiko zgjidhjen</summary>
+<p>Jo. Ndryshimet janë 2, 4, 8 dhe 16.</p>
+<p>Çdo anëtar është dyfishi i anëtarit paraardhës.</p>
+<p class="answer">Rregulli është shumëzimi me 2, jo mbledhja me 2.</p>
+</details>
+</div>
+</section>
+
+<section class="panel">
+<h2>6. Simulim interaktiv – Gjej anëtarin e kërkuar</h2>
+<p>
+Zgjidh numrin fillestar, ndryshimin dhe pozicionin e anëtarit.
+Simulimi do të llogarisë numrin përkatës.
+</p>
+
+<div class="interactive">
+<label for="first">Anëtari i parë:</label><br>
+<input type="number" id="first" value="4"><br><br>
+
+<label for="difference">Ndryshimi në çdo hap:</label><br>
+<input type="number" id="difference" value="3"><br><br>
+
+<label for="position">Pozicioni i anëtarit:</label><br>
+<input type="number" id="position" value="6" min="1" max="100"><br><br>
+
+<button onclick="calculateTerm()">Llogarit anëtarin</button>
+<div id="termResult" class="result"></div>
+</div>
+
+<h3>Simulimi i një modeli figurash</h3>
+<div class="interactive">
+<label for="baseCount">Elementet në figurën e parë:</label><br>
+<input type="number" id="baseCount" value="2" min="1" max="15"><br><br>
+
+<label for="addCount">Elementet që shtohen në çdo figurë:</label><br>
+<input type="number" id="addCount" value="2" min="1" max="10"><br><br>
+
+<button onclick="showFigureModel()">Shfaq modelin</button>
+<div id="figureModel"></div>
+<div id="modelResult" class="result"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>7. Test për vetëvlerësim</h2>
+<p>Zgjidh përgjigjen e saktë. Çdo pyetje vlen 1 pikë.</p>
+
+<form id="quiz">
+<div class="quiz-question">
+<strong>1. Cili është anëtari tjetër i vargut 6, 10, 14, 18, ...?</strong>
+<label><input type="radio" name="q1" value="a"> 20</label>
+<label><input type="radio" name="q1" value="b"> 22</label>
+<label><input type="radio" name="q1" value="c"> 24</label>
+</div>
+
+<div class="quiz-question">
+<strong>2. Cili është rregulli i vargut 3, 6, 12, 24, ...?</strong>
+<label><input type="radio" name="q2" value="a"> Shtojmë 3</label>
+<label><input type="radio" name="q2" value="b"> Shumëzojmë me 2</label>
+<label><input type="radio" name="q2" value="c"> Zbresim 2</label>
+</div>
+
+<div class="quiz-question">
+<strong>3. Një model ka 5, 8, 11, 14 elemente. Sa ka figura e pestë?</strong>
+<label><input type="radio" name="q3" value="a"> 16</label>
+<label><input type="radio" name="q3" value="b"> 17</label>
+<label><input type="radio" name="q3" value="c"> 18</label>
+</div>
+
+<div class="quiz-question">
+<strong>4. Një model përsëritet çdo 3 figura. Cila figurë përsëritet në pozicionin e shtatë?</strong>
+<label><input type="radio" name="q4" value="a"> E para</label>
+<label><input type="radio" name="q4" value="b"> E dyta</label>
+<label><input type="radio" name="q4" value="c"> E treta</label>
+</div>
+
+<div class="quiz-question">
+<strong>5. Një varg fillon me 7 dhe shton 4 në çdo hap. Sa është anëtari i gjashtë?</strong>
+<label><input type="radio" name="q5" value="a"> 23</label>
+<label><input type="radio" name="q5" value="b"> 27</label>
+<label><input type="radio" name="q5" value="c"> 31</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Përfundo testin</button>
+<button type="reset" class="secondary" onclick="resetQuiz()">Rifillo</button>
+<div id="quizResult" class="result"></div>
+</form>
+</section>
+
+<section class="panel">
+<h2>8. Rezultatet e të nxënit</h2>
+
+<div class="outcome">
+<strong>Niveli bazë:</strong>
+Nxënësi vazhdon vargje numerike të thjeshta dhe plotëson anëtarët që mungojnë.
+</div>
+
+<div class="outcome">
+<strong>Niveli mesatar:</strong>
+Nxënësi përcakton rregullin e formimit të vargjeve numerike dhe të modeleve figurative.
+</div>
+
+<div class="outcome">
+<strong>Niveli i avancuar:</strong>
+Nxënësi analizon modele, zgjidh problema praktike dhe argumenton mënyrën e gjetjes së anëtarëve të vargut.
+</div>
+</section>
+
+<section class="panel">
+<h2>9. Detyrë shtëpie</h2>
+<ol>
+<li>Plotëso vargun: 12, 17, 22, 27, __, __, __.</li>
+<li>Gjej anëtarin e dhjetë të vargut: 3, 6, 9, 12, ...</li>
+<li>Krijo një model figurash që shton 4 elemente në çdo hap. Paraqit katër figurat e para.</li>
+<li>Një bibliotekë vendos 6 libra në raftin e parë dhe 4 libra më shumë në çdo raft pasues. Sa libra vendosen në raftin e shtatë?</li>
+<li>Shpjego dallimin ndërmjet një vargu që rritet me të njëjtën shumë dhe një vargu ku çdo anëtar shumëzohet me të njëjtin numër.</li>
+</ol>
+</section>
+
+</div>
+
+<aside>
+<section class="panel">
+<h3>Në këtë mësim</h3>
+<a class="side-link" href="#top">Rikujtimi i njohurive</a>
+<a class="side-link" href="#quiz">Testi i vetëvlerësimit</a>
+</section>
+
+<section class="panel">
+<h3>Synimi</h3>
+<p>
+Të përdorësh njohuritë e marra për të analizuar dhe zgjidhur
+ushtrime të ndryshme mbi vargjet.
+</p>
+</section>
+
+<section class="panel">
+<h3>Kapitulli 7</h3>
+<a class="side-link" href="matematike-klasa-7.html">← Kthehu te temat</a>
+<p style="font-size:13px;color:#64748b">
+Tema tjetër: Përsëritje.
+</p>
+</section>
+</aside>
+
+</div>
+</main>
+
+<footer>
+<strong>EDU <span>SCIENCE</span></strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>Krijuar nga Aurel Hada.</p>
+<small>© 2026 EDU SCIENCE</small>
+</footer>
+
+<script>
+function calculateTerm(){
+  const first=Number(document.getElementById("first").value);
+  const difference=Number(document.getElementById("difference").value);
+  const position=Number(document.getElementById("position").value);
+  const result=document.getElementById("termResult");
+
+  if(!Number.isFinite(first)||!Number.isFinite(difference)||
+     !Number.isInteger(position)||position<1||position>100){
+    result.textContent="Kontrollo të dhënat. Pozicioni duhet të jetë numër i plotë nga 1 deri në 100.";
+    return;
+  }
+
+  const value=first+(position-1)*difference;
+  result.textContent="Anëtari i "+position+" është: "+value+".";
+}
+
+function showFigureModel(){
+  const base=Number(document.getElementById("baseCount").value);
+  const add=Number(document.getElementById("addCount").value);
+  const output=document.getElementById("figureModel");
+  const result=document.getElementById("modelResult");
+
+  if(!Number.isInteger(base)||!Number.isInteger(add)||
+     base<1||base>15||add<1||add>10){
+    result.textContent="Vendos numra të plotë brenda kufijve të lejuar.";
+    return;
+  }
+
+  output.innerHTML="";
+  const values=[];
+
+  for(let i=1;i<=5;i++){
+    const count=base+(i-1)*add;
+    values.push(count);
+
+    const card=document.createElement("div");
+    card.className="number";
+    card.style.display="inline-block";
+    card.style.margin="5px";
+    card.textContent="Figura "+i+": "+count;
+    output.appendChild(card);
+  }
+
+  result.textContent="Vargu i elementeve: "+values.join(", ")+
+    ". Rregulli: shtojmë "+add+" në çdo hap.";
+}
+
+function checkQuiz(){
+  const answers={q1:"b",q2:"b",q3:"b",q4:"b",q5:"b"};
+  let score=0;
+  let unanswered=0;
+
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(unanswered>0){
+    result.textContent="Përgjigju të gjitha pyetjeve para se të përfundosh testin.";
+    return;
+  }
+
+  let message="";
+  if(score===5){
+    message="Shkëlqyeshëm! Ke arritur rezultat të plotë.";
+  }else if(score>=3){
+    message="Mirë! Rishiko përgjigjet e pasakta dhe provo përsëri.";
+  }else{
+    message="Rikthehu te shembujt e zgjidhur dhe ushtrohu më shumë.";
+  }
+
+  result.textContent="Rezultati: "+score+" nga 5. "+message;
+}
+
+function resetQuiz(){
+  document.getElementById("quizResult").textContent="";
+}
+
+calculateTerm();
+showFigureModel();
+</script>
+
+</body>
+</html>
