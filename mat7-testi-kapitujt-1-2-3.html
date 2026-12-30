@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test përmbledhës i Matematikës 7 për kapitujt Ekuacionet, Këndet dhe ndërtimet gjeometrike dhe Paraqitja e të dhënave.">
+<title>Test përmbledhës – Matematikë 7 | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26384d;
+  --green:#16865b;
+  --red:#c83e48;
+  --orange:#d58a16;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.6;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  text-align:center;
+  padding:42px 6%;
+}
+.hero h1{font-size:clamp(27px,5vw,40px);margin:0 0 10px}
+.hero p{max-width:760px;margin:auto}
+.container{width:min(950px,93%);margin:25px auto}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:8px;
+  margin-bottom:18px;
+  font-weight:bold;
+}
+.card{
+  background:white;
+  border-radius:13px;
+  padding:23px;
+  margin:18px 0;
+  box-shadow:0 4px 16px rgba(16,43,80,.07);
+}
+h2{
+  color:var(--navy);
+  border-left:5px solid var(--cyan);
+  padding-left:12px;
+  margin-top:0;
+}
+h3{color:var(--blue)}
+.student-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.field label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:5px;
+}
+.field input{
+  width:100%;
+  padding:11px;
+  border:1px solid #b9c9d9;
+  border-radius:7px;
+  font-size:15px;
+}
+.info{
+  background:#edf6ff;
+  padding:15px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.level-title{
+  padding:15px;
+  border-radius:9px;
+  color:white;
+  margin-bottom:18px;
+}
+.basic-title{background:#16865b}
+.middle-title{background:#1677d2}
+.advanced-title{background:#b87912}
+.question{
+  padding:18px 0;
+  border-bottom:1px solid #e0e8f0;
+}
+.question:last-child{border-bottom:0}
+.question h3{margin:0 0 10px}
+.points{
+  float:right;
+  background:#eaf2fb;
+  color:var(--navy);
+  padding:3px 9px;
+  border-radius:15px;
+  font-size:13px;
+  font-weight:bold;
+}
+.option{
+  display:block;
+  padding:8px 10px;
+  margin:6px 0;
+  border:1px solid #e1e8f0;
+  border-radius:7px;
+  cursor:pointer;
+}
+.option:hover{background:#f2f8ff}
+.option input{margin-right:8px}
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 19px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:7px 5px 7px 0;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e5edf5;color:var(--navy)}
+button:disabled{opacity:.5;cursor:not-allowed}
+#result{
+  display:none;
+  border:2px solid var(--blue);
+  border-radius:12px;
+  padding:22px;
+  background:#f5faff;
+  margin-top:22px;
+}
+.score-big{
+  font-size:36px;
+  color:var(--navy);
+  font-weight:bold;
+}
+.result-row{
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #dce6f0;
+  padding:8px 0;
+  gap:10px;
+}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+.feedback{
+  background:#edf6ff;
+  padding:10px;
+  border-radius:7px;
+  margin-top:8px;
+  font-size:14px;
+}
+.grade{
+  font-size:21px;
+  font-weight:bold;
+  margin-top:12px;
+}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:22px;
+  margin-top:35px;
+}
+@media(max-width:600px){
+  .student-grid{grid-template-columns:1fr}
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px}
+  .card{padding:17px}
+}
+@media print{
+  header,nav,.back,button,footer{display:none!important}
+  body{background:white}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .hero{background:white;color:black;padding:15px}
+  .option{border:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>TEST PËRMBLEDHËS – MATEMATIKË 7</h1>
+  <p>
+    Kapitulli 1: Ekuacionet |
+    Kapitulli 2: Këndet dhe ndërtimet gjeometrike |
+    Kapitulli 3: Paraqitja e të dhënave
+  </p>
+</section>
+
+<main class="container">
+
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+
+<section class="card">
+  <h2>Të dhënat e nxënësit</h2>
+
+  <div class="student-grid">
+    <div class="field">
+      <label for="student">Emri dhe mbiemri</label>
+      <input id="student" type="text" placeholder="Shkruaj emrin dhe mbiemrin">
+    </div>
+
+    <div class="field">
+      <label for="className">Klasa</label>
+      <input id="className" type="text" placeholder="P.sh. VII/1">
+    </div>
+
+    <div class="field">
+      <label for="date">Data</label>
+      <input id="date" type="date">
+    </div>
+
+    <div class="field">
+      <label for="duration">Koha e punës</label>
+      <input id="duration" value="60 minuta" readonly>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Udhëzime për nxënësin:</strong>
+    <ul>
+      <li>Lexo me kujdes çdo pyetje.</li>
+      <li>Zgjidh vetëm një alternativë për secilën pyetje.</li>
+      <li>Çdo pyetje ka pikët e përcaktuara.</li>
+      <li>Puno pa ndihmën e materialeve mësimore.</li>
+      <li>Kontrollo përgjigjet përpara dorëzimit.</li>
+      <li>Testi përmban 13 pyetje dhe vlerësohet me 100 pikë.</li>
+    </ul>
+  </div>
+
+  <p><strong>Totali: 100 pikë</strong></p>
+  <p><strong>Koha e rekomanduar: 60 minuta</strong></p>
+</section>
+
+<form id="testForm">
+
+<!-- NIVELI BAZË -->
+<section class="card">
+  <div class="level-title basic-title">
+    <h2 style="color:white;border:0;padding:0;margin:0">PJESA I – NIVELI BAZË</h2>
+    <strong>6 pyetje × 5 pikë = 30 pikë</strong>
+  </div>
+
+  <p>
+    Në këtë pjesë vlerësohet njohja dhe zbatimi i koncepteve bazë
+    nga të tre kapitujt.
+  </p>
+
+  <div class="question">
+    <span class="points">5 pikë</span>
+    <h3>1. Zgjidh ekuacionin: x + 18 = 43</h3>
+    <label class="option"><input type="radio" name="q1" value="A"> A) x = 25</label>
+    <label class="option"><input type="radio" name="q1" value="B"> B) x = 61</label>
+    <label class="option"><input type="radio" name="q1" value="C"> C) x = 35</label>
+    <label class="option"><input type="radio" name="q1" value="D"> D) x = 24</label>
+  </div>
+
+  <div class="question">
+    <span class="points">5 pikë</span>
+    <h3>2. Dy kënde janë kënde përkatëse kur një prerëse pret dy drejtëza paralele. Nëse njëri kënd është 68°, sa është këndi përkatës?</h3>
+    <label class="option"><input type="radio" name="q2" value="A"> A) 112°</label>
+    <label class="option"><input type="radio" name="q2" value="B"> B) 68°</label>
+    <label class="option"><input type="radio" name="q2" value="C"> C) 90°</label>
+    <label class="option"><input type="radio" name="q2" value="D"> D) 180°</label>
+  </div>
+
+  <div class="question">
+    <span class="points">5 pikë</span>
+    <h3>3. Në një piktogramë, një simbol përfaqëson 4 libra. Sa libra përfaqësojnë 7 simbole?</h3>
+    <label class="option"><input type="radio" name="q3" value="A"> A) 11 libra</label>
+    <label class="option"><input type="radio" name="q3" value="B"> B) 24 libra</label>
+    <label class="option"><input type="radio" name="q3" value="C"> C) 28 libra</label>
+    <label class="option"><input type="radio" name="q3" value="D"> D) 32 libra</label>
+  </div>
+
+  <div class="question">
+    <span class="points">5 pikë</span>
+    <h3>4. Sa faqe, brinjë dhe kulme ka kubi?</h3>
+    <label class="option"><input type="radio" name="q4" value="A"> A) 6 faqe, 12 brinjë, 8 kulme</label>
+    <label class="option"><input type="radio" name="q4" value="B"> B) 8 faqe, 12 brinjë, 6 kulme</label>
+    <label class="option"><input type="radio" name="q4" value="C"> C) 6 faqe, 8 brinjë, 12 kulme</label>
+    <label class="option"><input type="radio" name="q4" value="D"> D) 4 faqe, 8 brinjë, 6 kulme</label>
+  </div>
+
+  <div class="question">
+    <span class="points">5 pikë</span>
+    <h3>5. Në një diagram rrethor, sa gradë ka sektori që përfaqëson 10 nga 40 nxënës?</h3>
+    <label class="option"><input type="radio" name="q5" value="A"> A) 45°</label>
+    <label class="option"><input type="radio" name="q5" value="B"> B) 90°</label>
+    <label class="option"><input type="radio" name="q5" value="C"> C) 120°</label>
+    <label class="option"><input type="radio" name="q5" value="D"> D) 180°</label>
+  </div>
+
+  <div class="question">
+    <span class="points">5 pikë</span>
+    <h3>6. Cili nga trupat gjeometrikë ka dy baza rrethore të barabarta dhe një sipërfaqe anësore të lakuar?</h3>
+    <label class="option"><input type="radio" name="q6" value="A"> A) Koni</label>
+    <label class="option"><input type="radio" name="q6" value="B"> B) Sfera</label>
+    <label class="option"><input type="radio" name="q6" value="C"> C) Cilindri</label>
+    <label class="option"><input type="radio" name="q6" value="D"> D) Piramida</label>
+  </div>
+</section>
+
+<!-- NIVELI MESATAR -->
+<section class="card">
+  <div class="level-title middle-title">
+    <h2 style="color:white;border:0;padding:0;margin:0">PJESA II – NIVELI MESATAR</h2>
+    <strong>4 pyetje × 10 pikë = 40 pikë</strong>
+  </div>
+
+  <p>
+    Në këtë pjesë vlerësohet aftësia për të zbatuar rregulla,
+    për të kryer llogaritje dhe për të zgjidhur situata problemore.
+  </p>
+
+  <div class="question">
+    <span class="points">10 pikë</span>
+    <h3>7. Zgjidh ekuacionin: 3(x − 2) = 21</h3>
+    <label class="option"><input type="radio" name="q7" value="A"> A) x = 5</label>
+    <label class="option"><input type="radio" name="q7" value="B"> B) x = 7</label>
+    <label class="option"><input type="radio" name="q7" value="C"> C) x = 9</label>
+    <label class="option"><input type="radio" name="q7" value="D"> D) x = 11</label>
+  </div>
+
+  <div class="question">
+    <span class="points">10 pikë</span>
+    <h3>8. Dy kënde të brendshme në të njëjtën anë të prerëses, kur ajo pret dy drejtëza paralele, kanë shumën 180°. Nëse njëri është 112°, sa është tjetri?</h3>
+    <label class="option"><input type="radio" name="q8" value="A"> A) 58°</label>
+    <label class="option"><input type="radio" name="q8" value="B"> B) 68°</label>
+    <label class="option"><input type="radio" name="q8" value="C"> C) 78°</label>
+    <label class="option"><input type="radio" name="q8" value="D"> D) 112°</label>
+  </div>
+
+  <div class="question">
+    <span class="points">10 pikë</span>
+    <h3>9. Në një klasë me 40 nxënës, sektori i leximit në diagramin rrethor ka këndin 72°. Sa nxënës preferojnë leximin?</h3>
+    <label class="option"><input type="radio" name="q9" value="A"> A) 6 nxënës</label>
+    <label class="option"><input type="radio" name="q9" value="B"> B) 8 nxënës</label>
+    <label class="option"><input type="radio" name="q9" value="C"> C) 10 nxënës</label>
+    <label class="option"><input type="radio" name="q9" value="D"> D) 12 nxënës</label>
+  </div>
+
+  <div class="question">
+    <span class="points">10 pikë</span>
+    <h3>10. Një numër, kur shumëzohet me 3 dhe pastaj i shtohen 8, jep rezultatin 35. Cili është numri?</h3>
+    <label class="option"><input type="radio" name="q10" value="A"> A) 7</label>
+    <label class="option"><input type="radio" name="q10" value="B"> B) 8</label>
+    <label class="option"><input type="radio" name="q10" value="C"> C) 9</label>
+    <label class="option"><input type="radio" name="q10" value="D"> D) 11</label>
+  </div>
+</section>
+
+<!-- NIVELI I AVANCUAR -->
+<section class="card">
+  <div class="level-title advanced-title">
+    <h2 style="color:white;border:0;padding:0;margin:0">PJESA III – NIVELI I AVANCUAR</h2>
+    <strong>3 pyetje × 10 pikë = 30 pikë</strong>
+  </div>
+
+  <p>
+    Në këtë pjesë vlerësohet arsyetimi matematikor,
+    lidhja e njohurive dhe zgjidhja e problemeve me disa hapa.
+  </p>
+
+  <div class="question">
+    <span class="points">10 pikë</span>
+    <h3>11. Zgjidh ekuacionin: 4x − 7 = 2x + 13</h3>
+    <label class="option"><input type="radio" name="q11" value="A"> A) x = 8</label>
+    <label class="option"><input type="radio" name="q11" value="B"> B) x = 9</label>
+    <label class="option"><input type="radio" name="q11" value="C"> C) x = 10</label>
+    <label class="option"><input type="radio" name="q11" value="D"> D) x = 12</label>
+  </div>
+
+  <div class="question">
+    <span class="points">10 pikë</span>
+    <h3>12. Një trekëndësh ka dy kënde me madhësi 45° dhe 65°. Sa është këndi i tretë?</h3>
+    <label class="option"><input type="radio" name="q12" value="A"> A) 60°</label>
+    <label class="option"><input type="radio" name="q12" value="B"> B) 65°</label>
+    <label class="option"><input type="radio" name="q12" value="C"> C) 70°</label>
+    <label class="option"><input type="radio" name="q12" value="D"> D) 80°</label>
+  </div>
+
+  <div class="question">
+    <span class="points">10 pikë</span>
+    <h3>13. Në një sondazh me 60 nxënës, 20 preferojnë sportin, 15 muzikën dhe 10 leximin. Pjesa tjetër preferon vizatimin. Sa gradë duhet të ketë sektori i vizatimit në diagramin rrethor?</h3>
+    <label class="option"><input type="radio" name="q13" value="A"> A) 60°</label>
+    <label class="option"><input type="radio" name="q13" value="B"> B) 75°</label>
+    <label class="option"><input type="radio" name="q13" value="C"> C) 90°</label>
+    <label class="option"><input type="radio" name="q13" value="D"> D) 120°</label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Dorëzimi i testit</h2>
+  <div class="info">
+    Kontrollo që ke zgjedhur një alternativë për çdo pyetje.
+    Pas dorëzimit do të shfaqen pikët për secilin nivel dhe rezultati i përgjithshëm.
+  </div>
+
+  <button type="button" class="primary" id="submitBtn" onclick="submitTest()">
+    Dorëzo testin dhe llogarit pikët
+  </button>
+
+  <button type="reset" class="secondary" onclick="resetTest()">
+    Fshi përgjigjet
+  </button>
+
+  <div id="result">
+    <h2>Rezultati i testit</h2>
+    <p id="studentResult"></p>
+    <div class="score-big" id="totalScore"></div>
+
+    <div class="result-row">
+      <strong>Niveli bazë</strong>
+      <span id="basicScore"></span>
+    </div>
+    <div class="result-row">
+      <strong>Niveli mesatar</strong>
+      <span id="middleScore"></span>
+    </div>
+    <div class="result-row">
+      <strong>Niveli i avancuar</strong>
+      <span id="advancedScore"></span>
+    </div>
+
+    <p class="grade" id="grade"></p>
+    <p id="message"></p>
+
+    <h3>Kontrolli i përgjigjeve</h3>
+    <div id="answerReview"></div>
+
+    <button type="button" class="primary" onclick="window.print()">
+      Printo rezultatin
+    </button>
+  </div>
+</section>
+
+</form>
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+
+<script>
+const answerKey={
+  q1:{answer:"A",points:5,explain:"x = 43 − 18 = 25."},
+  q2:{answer:"B",points:5,explain:"Këndet përkatëse në drejtëza paralele janë të barabarta."},
+  q3:{answer:"C",points:5,explain:"7 × 4 = 28 libra."},
+  q4:{answer:"A",points:5,explain:"Kubi ka 6 faqe, 12 brinjë dhe 8 kulme."},
+  q5:{answer:"B",points:5,explain:"10 ÷ 40 × 360° = 90°."},
+  q6:{answer:"C",points:5,explain:"Cilindri ka dy baza rrethore të barabarta."},
+  q7:{answer:"C",points:10,explain:"3(x − 2) = 21; x − 2 = 7; x = 9."},
+  q8:{answer:"B",points:10,explain:"180° − 112° = 68°."},
+  q9:{answer:"B",points:10,explain:"72° ÷ 360° × 40 = 8 nxënës."},
+  q10:{answer:"C",points:10,explain:"3x + 8 = 35; 3x = 27; x = 9."},
+  q11:{answer:"C",points:10,explain:"4x − 2x = 13 + 7; 2x = 20; x = 10."},
+  q12:{answer:"C",points:10,explain:"180° − (45° + 65°) = 70°."},
+  q13:{answer:"C",points:10,explain:"60 − (20 + 15 + 10) = 15; 15 ÷ 60 × 360° = 90°."}
+};
+
+function submitTest(){
+  const form=document.getElementById("testForm");
+  const names=Object.keys(answerKey);
+  let unanswered=[];
+
+  names.forEach(name=>{
+    if(!form.querySelector('input[name="'+name+'"]:checked')){
+      unanswered.push(name);
+    }
+  });
+
+  if(unanswered.length>0){
+    alert("Testi nuk mund të dorëzohet. Ke "+unanswered.length+
+    " pyetje pa përgjigje. Plotëso të gjitha pyetjet.");
+    return;
+  }
+
+  const student=document.getElementById("student").value.trim();
+  const className=document.getElementById("className").value.trim();
+
+  if(!student || !className){
+    alert("Plotëso emrin, mbiemrin dhe klasën përpara dorëzimit.");
+    return;
+  }
+
+  let total=0;
+  let basic=0;
+  let middle=0;
+  let advanced=0;
+  let review="";
+
+  names.forEach((name,index)=>{
+    const selected=form.querySelector('input[name="'+name+'"]:checked').value;
+    const item=answerKey[name];
+    const correct=selected===item.answer;
+    const earned=correct?item.points:0;
+
+    total+=earned;
+
+    if(index<6) basic+=earned;
+    else if(index<10) middle+=earned;
+    else advanced+=earned;
+
+    review+=`
+      <div class="feedback">
+        <strong>Pyetja ${index+1}:</strong>
+        <span class="${correct?'correct':'incorrect'}">
+          ${correct?'Saktë':'Gabim'}
+        </span>
+        – ${earned}/${item.points} pikë.
+        <br>
+        ${correct?'Përgjigjja është e saktë.':'Përgjigjja e saktë: '+item.answer+'.'}
+        ${item.explain}
+      </div>`;
+  });
+
+  let grade="";
+  let message="";
+
+  if(total>=90){
+    grade="Nota: 10";
+    message="Shkëlqyeshëm! Ke treguar zotërim shumë të mirë të njohurive.";
+  }else if(total>=80){
+    grade="Nota: 9";
+    message="Shumë mirë! Ke arritur rezultate të larta.";
+  }else if(total>=70){
+    grade="Nota: 8";
+    message="Mirë! Njohuritë janë të konsoliduara, por ka vend për përmirësim.";
+  }else if(total>=60){
+    grade="Nota: 7";
+    message="Rezultat i kënaqshëm. Përsërit temat ku ke pasur vështirësi.";
+  }else if(total>=50){
+    grade="Nota: 6";
+    message="Ke arritur nivelin minimal të kërkuar. Nevojitet më shumë ushtrim.";
+  }else if(total>=40){
+    grade="Nota: 5";
+    message="Duhet të përforcosh njohuritë bazë në të tre kapitujt.";
+  }else{
+    grade="Nën nivelin kalues";
+    message="Rikthehu te mësimet dhe puno me ushtrime të drejtuara.";
+  }
+
+  document.getElementById("studentResult").textContent=
+    "Nxënësi: "+student+" | Klasa: "+className;
+
+  document.getElementById("totalScore").textContent=total+" / 100 pikë";
+  document.getElementById("basicScore").textContent=basic+" / 30 pikë";
+  document.getElementById("middleScore").textContent=middle+" / 40 pikë";
+  document.getElementById("advancedScore").textContent=advanced+" / 30 pikë";
+  document.getElementById("grade").textContent=grade;
+  document.getElementById("message").textContent=message;
+  document.getElementById("answerReview").innerHTML=review;
+
+  document.getElementById("result").style.display="block";
+  document.getElementById("submitBtn").disabled=true;
+
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetTest(){
+  document.getElementById("result").style.display="none";
+  document.getElementById("submitBtn").disabled=false;
+  document.getElementById("answerReview").innerHTML="";
+}
+</script>
+
+</body>
+</html>
