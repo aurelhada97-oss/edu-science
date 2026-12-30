@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime të zgjidhura, përsëritje dhe test për perimetrin, syprinën e figurave dhe kuboidin. Matematikë 7 – EDU SCIENCE.">
+<title>Ushtrime për përforcimin e njohurive | Matematikë 7</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef6ff;
+ --text:#26364a;
+ --muted:#64748b;
+ --border:#dce7f2;
+ --green:#16865b;
+ --orange:#f59e0b;
+ --red:#dc3545;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f5f8fc;
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:16px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+ font-size:12px;
+ color:#c8d8ec;
+ border-left:3px solid var(--cyan);
+ padding-left:10px;
+}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ padding:55px 7%;
+ color:white;
+ background:
+ radial-gradient(circle at 85% 20%,rgba(69,214,197,.25),transparent 25%),
+ linear-gradient(120deg,#102b50,#1677d2);
+}
+.hero-inner{
+ max-width:1100px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.3fr .7fr;
+ gap:25px;
+ align-items:center;
+}
+.hero h1{font-size:clamp(28px,5vw,43px);margin:0 0 12px}
+.hero p{color:#e1efff}
+.hero-visual{text-align:center;font-size:95px}
+.container{max-width:1050px;margin:25px auto;padding:0 18px}
+.back{
+ display:inline-block;
+ margin:20px 0 0;
+ background:white;
+ color:var(--blue);
+ border:1px solid var(--border);
+ padding:10px 16px;
+ border-radius:10px;
+ text-decoration:none;
+ font-weight:bold;
+}
+section.card{
+ background:white;
+ margin:22px 0;
+ padding:25px;
+ border-radius:17px;
+ border:1px solid var(--border);
+ box-shadow:0 5px 18px rgba(16,43,80,.05);
+}
+h2{color:var(--navy);margin-top:0;font-size:25px}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:10px 0}
+.situation{
+ background:#eaf5ff;
+ border-left:5px solid var(--blue);
+ padding:18px;
+ border-radius:10px;
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{
+ padding:16px;
+ border-radius:12px;
+ background:#f3f8ff;
+ border:1px solid var(--border);
+}
+.outcome strong{color:var(--blue);display:block;margin-bottom:6px}
+.formula{
+ background:var(--navy);
+ color:white;
+ padding:15px;
+ border-radius:11px;
+ text-align:center;
+ font-size:20px;
+ font-weight:bold;
+ margin:12px 0;
+}
+.example{
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+ margin:14px 0;
+}
+.answer{
+ background:#effaf5;
+ border-left:4px solid var(--green);
+ padding:12px;
+ margin-top:10px;
+ border-radius:7px;
+}
+.note{
+ background:#fff8e8;
+ border-left:4px solid var(--orange);
+ padding:13px;
+ border-radius:8px;
+ margin:14px 0;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#eaf3ff;color:var(--navy)}
+.diagram{
+ background:#f7fbff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:12px;
+ text-align:center;
+ overflow:hidden;
+}
+.diagram svg{max-width:100%;height:auto}
+.exercise{
+ padding:13px;
+ border-bottom:1px solid var(--border);
+}
+.exercise:last-child{border-bottom:0}
+.quiz-question{
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:15px;
+ margin:14px 0;
+}
+.quiz-question label{display:block;padding:5px 0;cursor:pointer}
+.feedback{margin-top:8px;font-weight:bold}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+button{
+ background:var(--blue);
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:11px 17px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 4px 5px 0;
+}
+button:hover{background:var(--navy)}
+.result{
+ background:#f1f7ff;
+ border:1px solid var(--border);
+ padding:16px;
+ border-radius:10px;
+ margin-top:15px;
+}
+.summary{background:#eaf8f5;border-radius:12px;padding:18px}
+footer{
+ margin-top:40px;
+ background:var(--navy);
+ color:#d7e6f7;
+ text-align:center;
+ padding:25px;
+ font-size:13px;
+}
+@media(max-width:720px){
+ .hero-inner{grid-template-columns:1fr}
+ .hero-visual{font-size:70px}
+ .outcomes{grid-template-columns:1fr}
+ section.card{padding:18px}
+ nav{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">⚛ Fizikë</a>
+  <a href="matematike.html">▦ Matematikë</a>
+ </nav>
+</header>
+<div class="hero">
+ <div class="hero-inner">
+  <div>
+   <h1>Ushtrime për përforcimin e njohurive</h1>
+   <p>
+    Përsërit perimetrin, syprinën e figurave të rrafshëta
+    dhe syprinën e përgjithshme të kuboidit përmes
+    shembujve të zgjidhur dhe testit përfundimtar.
+   </p>
+  </div>
+  <div class="hero-visual">📐📦</div>
+ </div>
+</div>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section class="card">
+ <h2>1. Situata problemore</h2>
+ <div class="situation">
+  Shkolla do të rregullojë oborrin dhe një kënd leximi.
+  Oborri ka formë drejtkëndore me gjatësi 18 m dhe gjerësi 12 m.
+  Në njërën pjesë do të vendoset një hapësirë me pllaka me përmasa
+  6 m × 4 m. Në këndin e leximit do të vendoset edhe një kuti
+  në formë kuboidi me përmasa 60 cm, 40 cm dhe 30 cm.
+  <br><br>
+  <strong>Detyra:</strong>
+  <ul>
+   <li>Gjej gjatësinë e gardhit që nevojitet për të rrethuar oborrin.</li>
+   <li>Gjej syprinën e hapësirës që do të shtrohet me pllaka.</li>
+   <li>Gjej syprinën e përgjithshme të kutisë.</li>
+  </ul>
+ </div>
+</section>
+<section class="card">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="outcomes">
+  <div class="outcome">
+   <strong>Niveli bazë</strong>
+   Rikujton formulat e perimetrit dhe syprinës dhe i zbaton në figura të thjeshta.
+  </div>
+  <div class="outcome">
+   <strong>Niveli mesatar</strong>
+   Llogarit syprinën e figurave të përbëra dhe të kuboidit.
+  </div>
+  <div class="outcome">
+   <strong>Niveli i avancuar</strong>
+   Zgjidh problema praktike me disa hapa dhe arsyeton zgjedhjen e formulës.
+  </div>
+ </div>
+</section>
+<section class="card">
+ <h2>3. Përsëritje e njohurive kryesore</h2>
+ <h3>Perimetri</h3>
+ <p>Perimetri është gjatësia e vijës që kufizon një figurë.</p>
+ <table>
+  <tr><th>Figura</th><th>Formula</th></tr>
+  <tr><td>Katrori</td><td>P = 4a</td></tr>
+  <tr><td>Drejtkëndëshi</td><td>P = 2(a + b)</td></tr>
+  <tr><td>Trekëndëshi</td><td>P = a + b + c</td></tr>
+ </table>
+ <h3>Syprina e figurave</h3>
+ <table>
+  <tr><th>Figura</th><th>Formula</th></tr>
+  <tr><td>Katrori</td><td>S = a²</td></tr>
+  <tr><td>Drejtkëndëshi</td><td>S = a × b</td></tr>
+  <tr><td>Trekëndëshi</td><td>S = (b × h) / 2</td></tr>
+  <tr><td>Paralelogrami</td><td>S = b × h</td></tr>
+ </table>
+ <h3>Syprina e përgjithshme e kuboidit</h3>
+ <div class="formula">S = 2(ab + ah + bh)</div>
+ <p>
+  Ku a është gjatësia, b gjerësia dhe h lartësia e kuboidit.
+ </p>
+ <div class="note">
+  <strong>Mbaj mend:</strong>
+  Perimetri matet me njësi gjatësie (cm, m), ndërsa syprina
+  matet me njësi katrore (cm², m²).
+  Mos i ngatërro këto dy madhësi.
+ </div>
+</section>
+<section class="card">
+ <h2>4. Ushtrime të zgjidhura</h2>
+ <div class="example">
+  <h3>Shembulli 1 – Perimetri i drejtkëndëshit</h3>
+  Një fushë ka gjatësi 15 m dhe gjerësi 8 m.
+  Gjej perimetrin.
+  <div class="answer">
+   P = 2(a + b)<br>
+   P = 2(15 + 8)<br>
+   P = 2 × 23<br>
+   <strong>P = 46 m</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 2 – Syprina e drejtkëndëshit</h3>
+  Një dhomë ka gjatësi 7 m dhe gjerësi 5 m.
+  Gjej syprinën e dyshemesë.
+  <div class="answer">
+   S = a × b<br>
+   S = 7 × 5<br>
+   <strong>S = 35 m²</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 3 – Katrori</h3>
+  Një pllakë katrore ka brinjën 9 cm.
+  Gjej perimetrin dhe syprinën.
+  <div class="answer">
+   P = 4 × 9 = <strong>36 cm</strong><br>
+   S = 9 × 9 = <strong>81 cm²</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 4 – Trekëndëshi</h3>
+  Një trekëndësh ka bazën 12 cm dhe lartësinë 7 cm.
+  Gjej syprinën.
+  <div class="answer">
+   S = (b × h) / 2<br>
+   S = (12 × 7) / 2<br>
+   S = 84 / 2<br>
+   <strong>S = 42 cm²</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 5 – Gjetja e një brinje</h3>
+  Perimetri i një drejtkëndëshi është 50 cm.
+  Gjatësia është 15 cm. Gjej gjerësinë.
+  <div class="answer">
+   P = 2(a + b)<br>
+   50 = 2(15 + b)<br>
+   25 = 15 + b<br>
+   b = 25 − 15<br>
+   <strong>b = 10 cm</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 6 – Syprina e figurës së përbërë</h3>
+  Një figurë përbëhet nga dy drejtkëndësha që nuk mbivendosen.
+  I pari ka përmasa 8 cm × 5 cm, ndërsa i dyti 4 cm × 3 cm.
+  Gjej syprinën e figurës.
+  <div class="diagram">
+   <svg viewBox="0 0 340 180" role="img" aria-label="Dy drejtkëndësha të bashkuar">
+    <rect x="30" y="55" width="160" height="90" fill="#bde9f4" stroke="#1677d2" stroke-width="2"/>
+    <rect x="190" y="91" width="80" height="54" fill="#80b8e8" stroke="#1677d2" stroke-width="2"/>
+    <text x="110" y="105" text-anchor="middle" fill="#102b50">8 × 5</text>
+    <text x="230" y="120" text-anchor="middle" fill="#102b50">4 × 3</text>
+   </svg>
+  </div>
+  <div class="answer">
+   S₁ = 8 × 5 = 40 cm²<br>
+   S₂ = 4 × 3 = 12 cm²<br>
+   S = S₁ + S₂<br>
+   <strong>S = 52 cm²</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 7 – Syprina e kuboidit</h3>
+  Një kuti ka gjatësi 10 cm, gjerësi 6 cm dhe lartësi 4 cm.
+  <div class="answer">
+   S = 2(ab + ah + bh)<br>
+   S = 2(10 × 6 + 10 × 4 + 6 × 4)<br>
+   S = 2(60 + 40 + 24)<br>
+   S = 2 × 124<br>
+   <strong>S = 248 cm²</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 8 – Problem praktik me disa hapa</h3>
+  Një oborr drejtkëndor ka gjatësi 20 m dhe gjerësi 12 m.
+  Në mes të tij ndodhet një lulishte drejtkëndore me përmasa
+  5 m × 4 m. Gjej syprinën e pjesës së oborrit që mbetet
+  për t'u shtruar.
+  <div class="answer">
+   Syprina e oborrit:<br>
+   S₁ = 20 × 12 = 240 m²<br><br>
+   Syprina e lulishtes:<br>
+   S₂ = 5 × 4 = 20 m²<br><br>
+   Pjesa që shtrohet:<br>
+   S = 240 − 20<br>
+   <strong>S = 220 m²</strong>
+  </div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 9 – Materiali për disa kuti</h3>
+  Një kuti ka përmasa 30 cm, 20 cm dhe 10 cm.
+  Sa material nevojitet për të prodhuar 5 kuti të mbyllura,
+  pa llogaritur mbivendosjet dhe mbetjet?
+  <div class="answer">
+   Syprina e një kutie:<br>
+   S = 2(30 × 20 + 30 × 10 + 20 × 10)<br>
+   S = 2(600 + 300 + 200)<br>
+   S = 2200 cm²<br><br>
+   Për 5 kuti:<br>
+   5 × 2200 = <strong>11 000 cm²</strong>
+  </div>
+ </div>
+</section>
+<section class="card">
+ <h2>5. Ushtrime për punë të pavarur</h2>
+ <h3>Niveli bazë</h3>
+ <div class="exercise">1. Gjej perimetrin e katrorit me brinjë 7 cm.</div>
+ <div class="exercise">2. Gjej syprinën e drejtkëndëshit me gjatësi 12 cm dhe gjerësi 4 cm.</div>
+ <div class="exercise">3. Një trekëndësh ka brinjët 5 cm, 6 cm dhe 8 cm. Gjej perimetrin.</div>
+ <div class="exercise">4. Gjej syprinën e katrorit me brinjë 11 cm.</div>
+ <div class="exercise">5. Sa faqe, brinjë dhe kulme ka kuboidi?</div>
+ <h3>Niveli mesatar</h3>
+ <div class="exercise">6. Perimetri i drejtkëndëshit është 64 cm dhe gjatësia 20 cm. Gjej gjerësinë.</div>
+ <div class="exercise">7. Një trekëndësh ka bazën 16 cm dhe lartësinë 9 cm. Gjej syprinën.</div>
+ <div class="exercise">8. Një figurë përbëhet nga dy drejtkëndësha me syprina 48 cm² dhe 35 cm². Gjej syprinën e përgjithshme.</div>
+ <div class="exercise">9. Gjej syprinën e kuboidit me përmasa 9 cm, 5 cm dhe 4 cm.</div>
+ <div class="exercise">10. Një oborr ka përmasa 25 m × 16 m. Në të ndodhet një lulishte 5 m × 4 m. Gjej syprinën që mbetet për shtrim.</div>
+ <h3>Niveli i avancuar</h3>
+ <div class="exercise">11. Një drejtkëndësh ka perimetrin 72 cm. Gjatësia është dyfishi i gjerësisë. Gjej përmasat dhe syprinën.</div>
+ <div class="exercise">12. Një dhomë ka gjatësi 8 m, gjerësi 5 m dhe lartësi 3 m. Gjej syprinën e katër mureve, pa përfshirë dyshemenë dhe tavanin.</div>
+ <div class="exercise">13. Një kuti në formë kuboidi ka përmasa 40 cm, 25 cm dhe 20 cm. Gjej syprinën e përgjithshme.</div>
+ <div class="exercise">14. Një oborr katror ka syprinë 144 m². Gjej brinjën dhe perimetrin e tij.</div>
+ <div class="exercise">15. Një punishte prodhon 12 kuti të mbyllura me përmasa 20 cm, 15 cm dhe 10 cm. Sa cm² material nevojitet gjithsej, pa llogaritur mbetjet?</div>
+</section>
+<section class="card">
+ <h2>6. Test përmbledhës – Kapitulli 4</h2>
+ <p>
+  <strong>Koha e sugjeruar:</strong> 45 minuta.
+  <br>
+  <strong>Totali:</strong> 100 pikë.
+  <br>
+  Lexo me kujdes çdo pyetje dhe zgjidh vetëm një alternativë.
+ </p>
+ <div class="note">
+  Testi përmban pyetje nga perimetri, syprina e figurave,
+  figurat e përbëra dhe kuboidët. Për çdo pyetje të saktë
+  fiton pikët e përcaktuara për nivelin.
+ </div>
+ <form id="testForm">
+ <h3>Niveli bazë – 30 pikë</h3>
+ <p>6 pyetje × 5 pikë</p>
+ <div class="quiz-question">
+  <strong>1. Perimetri i katrorit me brinjë 6 cm është:</strong>
+  <label><input type="radio" name="q1" value="a"> 12 cm</label>
+  <label><input type="radio" name="q1" value="b"> 24 cm</label>
+  <label><input type="radio" name="q1" value="c"> 36 cm</label>
+  <div class="feedback" id="f1"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>2. Syprina e drejtkëndëshit me përmasa 8 cm dhe 5 cm është:</strong>
+  <label><input type="radio" name="q2" value="a"> 13 cm²</label>
+  <label><input type="radio" name="q2" value="b"> 26 cm²</label>
+  <label><input type="radio" name="q2" value="c"> 40 cm²</label>
+  <div class="feedback" id="f2"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>3. Syprina e trekëndëshit me bazë 10 cm dhe lartësi 6 cm është:</strong>
+  <label><input type="radio" name="q3" value="a"> 60 cm²</label>
+  <label><input type="radio" name="q3" value="b"> 30 cm²</label>
+  <label><input type="radio" name="q3" value="c"> 16 cm²</label>
+  <div class="feedback" id="f3"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>4. Kuboidi ka:</strong>
+  <label><input type="radio" name="q4" value="a"> 6 faqe, 12 brinjë dhe 8 kulme</label>
+  <label><input type="radio" name="q4" value="b"> 8 faqe, 12 brinjë dhe 6 kulme</label>
+  <label><input type="radio" name="q4" value="c"> 6 faqe, 8 brinjë dhe 12 kulme</label>
+  <div class="feedback" id="f4"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>5. Syprina matet me:</strong>
+  <label><input type="radio" name="q5" value="a"> Njësi gjatësie</label>
+  <label><input type="radio" name="q5" value="b"> Njësi katrore</label>
+  <label><input type="radio" name="q5" value="c"> Njësi kubike</label>
+  <div class="feedback" id="f5"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>6. Perimetri i drejtkëndëshit me gjatësi 9 cm dhe gjerësi 4 cm është:</strong>
+  <label><input type="radio" name="q6" value="a"> 13 cm</label>
+  <label><input type="radio" name="q6" value="b"> 26 cm</label>
+  <label><input type="radio" name="q6" value="c"> 36 cm</label>
+  <div class="feedback" id="f6"></div>
+ </div>
+ <h3>Niveli mesatar – 40 pikë</h3>
+ <p>4 pyetje × 10 pikë</p>
+ <div class="quiz-question">
+  <strong>7. Një drejtkëndësh ka perimetër 40 cm dhe gjatësi 12 cm. Sa është gjerësia?</strong>
+  <label><input type="radio" name="q7" value="a"> 6 cm</label>
+  <label><input type="radio" name="q7" value="b"> 8 cm</label>
+  <label><input type="radio" name="q7" value="c"> 10 cm</label>
+  <div class="feedback" id="f7"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>8. Një figurë përbëhet nga dy drejtkëndësha me syprina 36 cm² dhe 24 cm². Sa është syprina e figurës?</strong>
+  <label><input type="radio" name="q8" value="a"> 12 cm²</label>
+  <label><input type="radio" name="q8" value="b"> 60 cm²</label>
+  <label><input type="radio" name="q8" value="c"> 864 cm²</label>
+  <div class="feedback" id="f8"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>9. Syprina e përgjithshme e kuboidit me përmasa 5 cm, 4 cm dhe 3 cm është:</strong>
+  <label><input type="radio" name="q9" value="a"> 47 cm²</label>
+  <label><input type="radio" name="q9" value="b"> 60 cm²</label>
+  <label><input type="radio" name="q9" value="c"> 94 cm²</label>
+  <div class="feedback" id="f9"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>10. Një oborr ka përmasa 15 m × 10 m. Sa është syprina e tij?</strong>
+  <label><input type="radio" name="q10" value="a"> 25 m²</label>
+  <label><input type="radio" name="q10" value="b"> 150 m²</label>
+  <label><input type="radio" name="q10" value="c"> 50 m²</label>
+  <div class="feedback" id="f10"></div>
+ </div>
+ <h3>Niveli i avancuar – 30 pikë</h3>
+ <p>3 pyetje × 10 pikë</p>
+ <div class="quiz-question">
+  <strong>11. Një oborr drejtkëndor ka përmasa 20 m × 15 m. Në të ndodhet një lulishte 5 m × 4 m. Sa është syprina që mbetet?</strong>
+  <label><input type="radio" name="q11" value="a"> 280 m²</label>
+  <label><input type="radio" name="q11" value="b"> 300 m²</label>
+  <label><input type="radio" name="q11" value="c"> 2800 m²</label>
+  <div class="feedback" id="f11"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>12. Një kuti ka përmasa 10 cm, 8 cm dhe 5 cm. Sa është syprina e përgjithshme?</strong>
+  <label><input type="radio" name="q12" value="a"> 200 cm²</label>
+  <label><input type="radio" name="q12" value="b"> 340 cm²</label>
+  <label><input type="radio" name="q12" value="c"> 400 cm²</label>
+  <div class="feedback" id="f12"></div>
+ </div>
+ <div class="quiz-question">
+  <strong>13. Një dhomë ka gjatësi 6 m, gjerësi 4 m dhe lartësi 3 m. Sa është syprina e katër mureve?</strong>
+  <label><input type="radio" name="q13" value="a"> 60 m²</label>
+  <label><input type="radio" name="q13" value="b"> 72 m²</label>
+  <label><input type="radio" name="q13" value="c"> 108 m²</label>
+  <div class="feedback" id="f13"></div>
+ </div>
+ <button type="button" onclick="kontrolloTestin()">Përfundo testin</button>
+ <button type="reset" onclick="rivendosTestin()">Rivendos testin</button>
+ </form>
+ <div class="result" id="rezultati" aria-live="polite">
+  Rezultati do të shfaqet pasi të përfundosh testin.
+ </div>
+ <h3>Shkalla orientuese e vlerësimit</h3>
+ <table>
+  <tr><th>Pikët</th><th>Nota</th></tr>
+  <tr><td>90–100</td><td>10</td></tr>
+  <tr><td>80–89</td><td>9</td></tr>
+  <tr><td>70–79</td><td>8</td></tr>
+  <tr><td>60–69</td><td>7</td></tr>
+  <tr><td>50–59</td><td>6</td></tr>
+  <tr><td>40–49</td><td>5</td></tr>
+  <tr><td>0–39</td><td>Nën nivelin kalues</td></tr>
+ </table>
+ <p class="note">
+  Kjo është një shkallë orientuese për këtë test, jo pretendim
+  se është shkalla zyrtare e vlerësimit të shkollës.
+ </p>
+</section>
+<section class="card">
+ <h2>7. Përmbledhje përfundimtare</h2>
+ <div class="summary">
+  <ul>
+   <li>Perimetri tregon gjatësinë e kufirit të figurës.</li>
+   <li>Syprina tregon madhësinë e sipërfaqes së figurës.</li>
+   <li>Figurat e përbëra ndahen në figura më të thjeshta.</li>
+   <li>Kur një pjesë hiqet nga figura, syprina e saj zbritet.</li>
+   <li>Kuboidi ka gjashtë faqe dhe syprina e përgjithshme llogaritet me formulën S = 2(ab + ah + bh).</li>
+   <li>Në problema praktike duhet të dallojmë nëse kërkohet perimetri, syprina e një pjese apo syprina e përgjithshme.</li>
+  </ul>
+ </div>
+</section>
+</main>
+<footer>
+ EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+ <br>Matematikë 7 | Përforcimi i njohurive
+</footer>
+<script>
+function kontrolloTestin(){
+ const sakte={
+  q1:"b",q2:"c",q3:"b",q4:"a",q5:"b",q6:"b",
+  q7:"b",q8:"b",q9:"c",q10:"b",q11:"a",q12:"b",q13:"a"
+ };
+ let piket=0;
+ let paPergjigje=0;
+ let bazë=0,mesatar=0,avancuar=0;
+ for(let i=1;i<=13;i++){
+  const zgjedhur=document.querySelector(
+   'input[name="q'+i+'"]:checked'
+  );
+  const feedback=document.getElementById("f"+i);
+  const pike=i<=6?5:10;
+  if(!zgjedhur){
+   paPergjigje++;
+   feedback.textContent="Pa përgjigje. Përgjigjja e saktë: "+
+    sakte["q"+i].toUpperCase()+".";
+   feedback.className="feedback incorrect";
+  }else if(zgjedhur.value===sakte["q"+i]){
+   piket+=pike;
+   if(i<=6)bazë+=pike;
+   else if(i<=10)mesatar+=pike;
+   else avancuar+=pike;
+   feedback.textContent="Saktë! +"+pike+" pikë.";
+   feedback.className="feedback correct";
+  }else{
+   feedback.textContent="Gabim. Përgjigjja e saktë: "+
+    sakte["q"+i].toUpperCase()+".";
+   feedback.className="feedback incorrect";
+  }
+ }
+ let nota;
+ if(piket>=90)nota=10;
+ else if(piket>=80)nota=9;
+ else if(piket>=70)nota=8;
+ else if(piket>=60)nota=7;
+ else if(piket>=50)nota=6;
+ else if(piket>=40)nota=5;
+ else nota="Nën nivelin kalues";
+ let mesazh;
+ if(piket>=90)mesazh="Shkëlqyeshëm! Ke treguar zotërim shumë të mirë të kapitullit.";
+ else if(piket>=70)mesazh="Punë e mirë! Përsërit ato pjesë ku ke gabuar.";
+ else if(piket>=50)mesazh="Ke përvetësuar një pjesë të njohurive, por duhet më shumë ushtrim.";
+ else mesazh="Duhet të rikthehesh te shpjegimet dhe shembujt e zgjidhur.";
+ document.getElementById("rezultati").innerHTML=
+  "<h3>Rezultati i testit</h3>"+
+  "<strong>"+piket+" / 100 pikë</strong><br>"+
+  "Niveli bazë: "+bazë+" / 30 pikë<br>"+
+  "Niveli mesatar: "+mesatar+" / 40 pikë<br>"+
+  "Niveli i avancuar: "+avancuar+" / 30 pikë<br>"+
+  "Përgjigje pa plotësuar: "+paPergjigje+"<br>"+
+  "<strong>Nota orientuese: "+nota+"</strong><br><br>"+
+  mesazh;
+}
+function rivendosTestin(){
+ for(let i=1;i<=13;i++){
+  const f=document.getElementById("f"+i);
+  f.textContent="";
+  f.className="feedback";
+ }
+ document.getElementById("rezultati").textContent=
+  "Rezultati do të shfaqet pasi të përfundosh testin.";
+}
+</script>
+</body>
+</html>
