@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Përforcim njohurish mbi ekuacionet | Matematikë Klasa 7 – EDU SCIENCE</title>
+<meta name="description" content="Përsëritje dhe përforcim i njohurive mbi ekuacionet për nxënësit e klasës së 7-të.">
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f3f8ff;
+ --text:#26384d;
+ --green:#16865b;
+ --red:#c0392b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{
+ background:linear-gradient(125deg,#102b50,#1677d2);
+ color:white;
+ padding:48px 6%;
+ text-align:center;
+}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 12px}
+.hero p{max-width:760px;margin:auto;color:#e3efff}
+.symbols{font-size:34px;color:var(--cyan);margin-top:16px;letter-spacing:8px}
+
+/* BUTONI I KTHIMIT TEK TEMAT */
+.back-topics{
+ max-width:1150px;
+ margin:20px auto 0;
+ padding:0 18px;
+}
+.back-topics a{
+ display:inline-block;
+ background:var(--navy);
+ color:white;
+ padding:11px 18px;
+ border-radius:8px;
+ text-decoration:none;
+ font-weight:bold;
+ transition:background .2s,transform .2s;
+}
+.back-topics a:hover{
+ background:var(--blue);
+ transform:translateY(-2px);
+}
+
+.container{
+ max-width:1150px;
+ margin:30px auto;
+ padding:0 18px;
+ display:grid;
+ grid-template-columns:2fr 1fr;
+ gap:22px;
+}
+.card{
+ background:white;
+ border-radius:15px;
+ padding:23px;
+ margin-bottom:20px;
+ box-shadow:0 5px 18px #102b5010;
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+.rule{
+ background:#eaf4ff;
+ border-left:4px solid var(--blue);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:13px 0;
+}
+.example{
+ border:1px solid #dce8f5;
+ border-radius:11px;
+ padding:15px;
+ margin:14px 0;
+ background:white;
+}
+.math{
+ background:#f2f8ff;
+ padding:10px 13px;
+ border-radius:7px;
+ margin:8px 0;
+ font-size:17px;
+ font-weight:bold;
+ color:#123f70;
+}
+.answer{color:var(--green);font-weight:bold}
+.level{
+ display:inline-block;
+ padding:4px 9px;
+ border-radius:5px;
+ font-size:12px;
+ font-weight:bold;
+ background:#e8f5ee;
+ color:#176a46;
+ margin-bottom:7px;
+}
+.medium{background:#fff3df;color:#925900}
+.hard{background:#fce9e9;color:#a52d2d}
+.exercise{
+ padding:12px;
+ border-bottom:1px solid #e8edf4;
+}
+.exercise input{
+ width:110px;
+ padding:8px;
+ border:1px solid #bdcde0;
+ border-radius:6px;
+ margin:5px;
+}
+button{
+ background:var(--blue);
+ color:white;
+ border:0;
+ padding:10px 15px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{background:var(--navy)}
+.result{font-weight:bold;margin-left:7px}
+.calculator{
+ background:#edf7ff;
+ border-radius:12px;
+ padding:16px;
+}
+.calculator input,.calculator select{
+ padding:10px;
+ width:100%;
+ margin:5px 0 10px;
+ border:1px solid #b9cde2;
+ border-radius:7px;
+}
+.quiz-question{
+ border-bottom:1px solid #e5edf5;
+ padding:13px 0;
+}
+.quiz-question label{display:block;margin:5px 0}
+footer{
+ background:var(--navy);
+ color:white;
+ text-align:center;
+ padding:22px;
+ margin-top:30px;
+}
+@media(max-width:800px){
+ .container{grid-template-columns:1fr}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .card{padding:17px}
+ .back-topics{margin-top:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-7.html">Klasa 7</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Përforcim njohurish mbi ekuacionet</h1>
+ <p>
+  Përsërit rregullat, ndiq zgjidhjet hap pas hapi dhe provo
+  sa mirë i ke përvetësuar ekuacionet.
+ </p>
+ <div class="symbols">x + 8 = 20 &nbsp; 3x = 21 &nbsp; 2x + 5 = 17</div>
+</section>
+
+<!-- BUTONI QE KTHEN NXENESIN TE LISTA E TEMAVE -->
+<div class="back-topics">
+ <a href="matematike-klasa-7.html">
+  ← Kthehu te temat e Matematikës 7
+ </a>
+</div>
+
+<div class="container">
+<main>
+
+<section class="card">
+<h2>1. Çfarë duhet të dimë?</h2>
+<p>
+Ekuacioni është një barazi që përmban një të panjohur.
+Zgjidhja e ekuacionit është vlera e të panjohurës që e bën
+barazinë të vërtetë.
+</p>
+<div class="rule">
+<strong>Qëllimi:</strong> Të lëmë të panjohurën x vetëm në njërën anë
+të barazimit.
+</div>
+
+<h3>Rregullat kryesore</h3>
+<ul>
+<li>Për të hequr mbledhjen, përdorim zbritjen.</li>
+<li>Për të hequr zbritjen, përdorim mbledhjen.</li>
+<li>Për të hequr shumëzimin, përdorim pjesëtimin.</li>
+<li>Për të hequr pjesëtimin, përdorim shumëzimin.</li>
+<li>Kur kemi kllapa, zbatojmë vetinë shpërndarëse.</li>
+<li>Kur x gjendet në të dyja anët, bashkojmë termat me x në njërën anë.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>2. Shembuj të zgjidhur për përsëritje</h2>
+<p>Studioni shembujt dhe arsyetimin e çdo hapi.</p>
+
+<h3>A. Ekuacione me një veprim</h3>
+
+<div class="example">
+<strong>Shembulli 1: x + 13 = 28</strong>
+<div class="math">x + 13 = 28</div>
+<div class="math">x = 28 − 13</div>
+<div class="math answer">x = 15</div>
+<p>Kontrolli: 15 + 13 = 28.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 2: x − 18 = 7</strong>
+<div class="math">x − 18 = 7</div>
+<div class="math">x = 7 + 18</div>
+<div class="math answer">x = 25</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 3: 8x = 72</strong>
+<div class="math">8x = 72</div>
+<div class="math">x = 72 : 8</div>
+<div class="math answer">x = 9</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 4: x : 6 = 7</strong>
+<div class="math">x : 6 = 7</div>
+<div class="math">x = 7 × 6</div>
+<div class="math answer">x = 42</div>
+</div>
+
+<h3>B. Ekuacione me dy veprime</h3>
+
+<div class="example">
+<strong>Shembulli 5: 3x + 8 = 29</strong>
+<div class="math">3x + 8 = 29</div>
+<p>Zbresim 8 nga të dyja anët:</p>
+<div class="math">3x = 21</div>
+<p>Pjesëtojmë me 3:</p>
+<div class="math answer">x = 7</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 6: 5x − 6 = 34</strong>
+<div class="math">5x − 6 = 34</div>
+<div class="math">5x = 34 + 6 = 40</div>
+<div class="math answer">x = 40 : 5 = 8</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 7: x : 4 + 5 = 12</strong>
+<div class="math">x : 4 + 5 = 12</div>
+<div class="math">x : 4 = 12 − 5 = 7</div>
+<div class="math answer">x = 7 × 4 = 28</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 8: 40 − 3x = 16</strong>
+<div class="math">40 − 3x = 16</div>
+<div class="math">−3x = 16 − 40 = −24</div>
+<div class="math answer">x = (−24) : (−3) = 8</div>
+</div>
+
+<h3>C. Ekuacione me disa veprime</h3>
+
+<div class="example">
+<strong>Shembulli 9: 4x + 7 − 3 = 28</strong>
+<div class="math">4x + 7 − 3 = 28</div>
+<div class="math">4x + 4 = 28</div>
+<div class="math">4x = 24</div>
+<div class="math answer">x = 6</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 10: 2x − 5 + 9 = 24</strong>
+<div class="math">2x + 4 = 24</div>
+<div class="math">2x = 20</div>
+<div class="math answer">x = 10</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 11: 3(x + 4) = 30</strong>
+<p>Zbatojmë vetinë shpërndarëse:</p>
+<div class="math">3x + 12 = 30</div>
+<div class="math">3x = 18</div>
+<div class="math answer">x = 6</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 12: 2(x − 3) + 8 = 18</strong>
+<div class="math">2x − 6 + 8 = 18</div>
+<div class="math">2x + 2 = 18</div>
+<div class="math">2x = 16</div>
+<div class="math answer">x = 8</div>
+</div>
+
+<h3>D. Ekuacione me x në të dyja anët</h3>
+
+<div class="example">
+<strong>Shembulli 13: 4x + 3 = 2x + 17</strong>
+<div class="math">4x − 2x = 17 − 3</div>
+<div class="math">2x = 14</div>
+<div class="math answer">x = 7</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 14: 6x − 5 = 3x + 16</strong>
+<div class="math">6x − 3x = 16 + 5</div>
+<div class="math">3x = 21</div>
+<div class="math answer">x = 7</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 15: 3(x + 2) = 2x + 13</strong>
+<div class="math">3x + 6 = 2x + 13</div>
+<div class="math">3x − 2x = 13 − 6</div>
+<div class="math answer">x = 7</div>
+</div>
+
+<h3>E. Probleme të zgjidhura</h3>
+
+<div class="example">
+<strong>Shembulli 16: Blerja e librave</strong>
+<p>
+Një nxënës bleu 3 libra me çmim të njëjtë dhe pagoi 24 euro.
+Sa kushtoi një libër?
+</p>
+<p>Le të jetë x çmimi i një libri.</p>
+<div class="math">3x = 24</div>
+<div class="math answer">x = 8 euro</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 17: Kursimi</strong>
+<p>
+Drita kishte disa para. Pasi shtoi edhe 15 euro,
+ajo kishte gjithsej 42 euro. Sa kishte në fillim?
+</p>
+<div class="math">x + 15 = 42</div>
+<div class="math">x = 42 − 15</div>
+<div class="math answer">x = 27 euro</div>
+</div>
+
+<div class="example">
+<strong>Shembulli 18: Numrat e njëpasnjëshëm</strong>
+<p>
+Shuma e dy numrave natyrorë të njëpasnjëshëm është 35.
+Gjej numrat.
+</p>
+<p>Numri i parë është x, i dyti x + 1.</p>
+<div class="math">x + (x + 1) = 35</div>
+<div class="math">2x + 1 = 35</div>
+<div class="math">2x = 34</div>
+<div class="math answer">x = 17</div>
+<p>Numrat janë 17 dhe 18.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 19: Udhëtimi</strong>
+<p>
+Një autobus përshkon 60 km në orë. Sa orë i duhen për të përshkuar
+180 km, nëse ruan të njëjtën shpejtësi?
+</p>
+<p>Le të jetë x numri i orëve.</p>
+<div class="math">60x = 180</div>
+<div class="math answer">x = 3 orë</div>
+</div>
+
+</section>
+
+<section class="card">
+<h2>3. Ushtrime të përziera – niveli bazë</h2>
+<span class="level">Niveli bazë</span>
+<p>Zgjidh ekuacionet dhe shkruaj vlerën e x.</p>
+<div class="exercise">1. x + 14 = 30 <input id="b1" placeholder="x = ?"></div>
+<div class="exercise">2. x − 12 = 9 <input id="b2" placeholder="x = ?"></div>
+<div class="exercise">3. 7x = 56 <input id="b3" placeholder="x = ?"></div>
+<div class="exercise">4. x : 5 = 9 <input id="b4" placeholder="x = ?"></div>
+<div class="exercise">5. 36 − x = 14 <input id="b5" placeholder="x = ?"></div>
+<div class="exercise">6. 2x + 3 = 17 <input id="b6" placeholder="x = ?"></div>
+<div class="exercise">7. 4x − 8 = 20 <input id="b7" placeholder="x = ?"></div>
+<div class="exercise">8. x : 3 + 2 = 10 <input id="b8" placeholder="x = ?"></div>
+<button onclick="checkGroup('b',[16,21,8,45,22,7,7,24])">Kontrollo përgjigjet</button>
+<span id="bresult" class="result"></span>
+</section>
+
+<section class="card">
+<h2>4. Ushtrime të përziera – niveli mesatar</h2>
+<span class="level medium">Niveli mesatar</span>
+<div class="exercise">1. 3x + 7 = 31 <input id="m1" placeholder="x = ?"></div>
+<div class="exercise">2. 5x − 8 = 27 <input id="m2" placeholder="x = ?"></div>
+<div class="exercise">3. 2(x + 5) = 26 <input id="m3" placeholder="x = ?"></div>
+<div class="exercise">4. 4(x − 2) + 6 = 22 <input id="m4" placeholder="x = ?"></div>
+<div class="exercise">5. 3x + 5 = x + 19 <input id="m5" placeholder="x = ?"></div>
+<div class="exercise">6. 7x − 4 = 5x + 10 <input id="m6" placeholder="x = ?"></div>
+<div class="exercise">7. 2x + 8 − 3 = 19 <input id="m7" placeholder="x = ?"></div>
+<div class="exercise">8. 5(x + 1) = 3x + 17 <input id="m8" placeholder="x = ?"></div>
+<button onclick="checkGroup('m',[8,7,8,6,7,7,7,6])">Kontrollo përgjigjet</button>
+<span id="mresult" class="result"></span>
+</section>
+
+<section class="card">
+<h2>5. Ushtrime sfiduese</h2>
+<span class="level hard">Niveli i avancuar</span>
+<div class="exercise">1. 3(2x − 1) = 33 <input id="a1" placeholder="x = ?"></div>
+<div class="exercise">2. 4(x + 2) = 2x + 22 <input id="a2" placeholder="x = ?"></div>
+<div class="exercise">3. 5x − 3 = 2(x + 9) <input id="a3" placeholder="x = ?"></div>
+<div class="exercise">4. 2(3x + 1) − 4 = 28 <input id="a4" placeholder="x = ?"></div>
+<div class="exercise">5. 7x + 5 = 3x + 33 <input id="a5" placeholder="x = ?"></div>
+<div class="exercise">6. 4(x − 3) + 2x = 30 <input id="a6" placeholder="x = ?"></div>
+<button onclick="checkGroup('a',[6,7,7,5,7,7])">Kontrollo përgjigjet</button>
+<span id="aresult" class="result"></span>
+</section>
+
+<section class="card">
+<h2>6. Probleme nga jeta e përditshme</h2>
+<p>Ndërto ekuacionin dhe zgjidhe secilën problemë.</p>
+<ol>
+<li>Një nxënës bleu 4 fletore me çmim të njëjtë dhe pagoi 12 euro. Sa kushtoi një fletore?</li>
+<li>Arbeni kishte disa para. Shpenzoi 18 euro dhe i mbetën 27 euro. Sa kishte në fillim?</li>
+<li>Mosha e babait është trefishi i moshës së djalit. Së bashku kanë 48 vjet. Sa vjeç është secili?</li>
+<li>Një drejtkëndësh ka perimetër 36 cm. Gjatësia është 4 cm më e madhe se gjerësia. Gjej përmasat.</li>
+<li>Një numër i shumëzuar me 5 dhe i zvogëluar me 7 jep 38. Gjej numrin.</li>
+<li>Një grup prej disa nxënësish paguan gjithsej 72 euro për bileta me çmim 6 euro secila. Sa bileta u blenë?</li>
+<li>Shuma e tre numrave natyrorë të njëpasnjëshëm është 66. Gjej numrat.</li>
+<li>Një rezervuar përmban një sasi uji. Pasi shtohen 35 litra, ai përmban 90 litra. Sa litra kishte fillimisht?</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>7. Kalkulator i thjeshtë</h2>
+<p>Kalkulatori kryen vetëm katër veprimet bazë.</p>
+<div class="calculator">
+<label>Numri i parë</label>
+<input type="number" id="num1">
+<label>Veprimi</label>
+<select id="operation">
+<option value="+">Mbledhje (+)</option>
+<option value="-">Zbritje (−)</option>
+<option value="*">Shumëzim (×)</option>
+<option value="/">Pjesëtim (÷)</option>
+</select>
+<label>Numri i dytë</label>
+<input type="number" id="num2">
+<button onclick="calculate()">Llogarit</button>
+<p id="calcResult" class="answer"></p>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Test përfundimtar</h2>
+<p>Zgjidh vetëm një alternativë për çdo pyetje.</p>
+<form id="quiz">
+
+<div class="quiz-question">
+<strong>1. Zgjidhja e x + 9 = 20 është:</strong>
+<label><input type="radio" name="q1" value="a"> x = 9</label>
+<label><input type="radio" name="q1" value="b"> x = 11</label>
+<label><input type="radio" name="q1" value="c"> x = 12</label>
+</div>
+
+<div class="quiz-question">
+<strong>2. Zgjidhja e 6x = 48 është:</strong>
+<label><input type="radio" name="q2" value="a"> x = 6</label>
+<label><input type="radio" name="q2" value="b"> x = 7</label>
+<label><input type="radio" name="q2" value="c"> x = 8</label>
+</div>
+
+<div class="quiz-question">
+<strong>3. Zgjidhja e 2x + 7 = 19 është:</strong>
+<label><input type="radio" name="q3" value="a"> x = 5</label>
+<label><input type="radio" name="q3" value="b"> x = 6</label>
+<label><input type="radio" name="q3" value="c"> x = 7</label>
+</div>
+
+<div class="quiz-question">
+<strong>4. Zgjidhja e 3(x + 2) = 27 është:</strong>
+<label><input type="radio" name="q4" value="a"> x = 6</label>
+<label><input type="radio" name="q4" value="b"> x = 7</label>
+<label><input type="radio" name="q4" value="c"> x = 8</label>
+</div>
+
+<div class="quiz-question">
+<strong>5. Zgjidhja e 4x + 3 = 2x + 17 është:</strong>
+<label><input type="radio" name="q5" value="a"> x = 6</label>
+<label><input type="radio" name="q5" value="b"> x = 7</label>
+<label><input type="radio" name="q5" value="c"> x = 8</label>
+</div>
+
+<div class="quiz-question">
+<strong>6. Nëse 3 libra kushtojnë 21 euro, një libër kushton:</strong>
+<label><input type="radio" name="q6" value="a"> 6 euro</label>
+<label><input type="radio" name="q6" value="b"> 7 euro</label>
+<label><input type="radio" name="q6" value="c"> 8 euro</label>
+</div>
+
+<div class="quiz-question">
+<strong>7. Zgjidhja e 5x − 10 = 30 është:</strong>
+<label><input type="radio" name="q7" value="a"> x = 6</label>
+<label><input type="radio" name="q7" value="b"> x = 7</label>
+<label><input type="radio" name="q7" value="c"> x = 8</label>
+</div>
+
+<div class="quiz-question">
+<strong>8. Zgjidhja e 2(x − 4) = 12 është:</strong>
+<label><input type="radio" name="q8" value="a"> x = 8</label>
+<label><input type="radio" name="q8" value="b"> x = 9</label>
+<label><input type="radio" name="q8" value="c"> x = 10</label>
+</div>
+
+<div class="quiz-question">
+<strong>9. Veprimi i kundërt i shumëzimit është:</strong>
+<label><input type="radio" name="q9" value="a"> Pjesëtimi</label>
+<label><input type="radio" name="q9" value="b"> Mbledhja</label>
+<label><input type="radio" name="q9" value="c"> Zbritja</label>
+</div>
+
+<div class="quiz-question">
+<strong>10. Shuma e dy numrave të njëpasnjëshëm është 25. Numrat janë:</strong>
+<label><input type="radio" name="q10" value="a"> 11 dhe 12</label>
+<label><input type="radio" name="q10" value="b"> 12 dhe 13</label>
+<label><input type="radio" name="q10" value="c"> 13 dhe 14</label>
+</div>
+
+<button type="button" onclick="gradeQuiz()">Përfundo testin</button>
+</form>
+<p id="quizResult" class="answer"></p>
+</section>
+
+<section class="card">
+<h2>9. Përfundim</h2>
+<p>
+Nëse i zgjidhe me sukses ushtrimet, ke përforcuar njohuritë
+për ekuacionet me një veprim, me disa veprime, me kllapa
+dhe me të panjohurën në të dyja anët.
+</p>
+<p>
+Mos harro: zgjidhja nuk mjafton vetëm të gjendet.
+Gjithmonë kontrollo nëse vlera e gjetur e bën barazinë të vërtetë.
+</p>
+</section>
+
+</main>
+
+<aside>
+<section class="card">
+<h2>Mbaj mend!</h2>
+<div class="math">x + a = b</div>
+<div class="math">x = b − a</div>
+<div class="math">ax = b</div>
+<div class="math">x = b : a</div>
+<p>Veprimi i kundërt na ndihmon të izolojmë të panjohurën.</p>
+</section>
+
+<section class="card">
+<h2>Kontrolli i zgjidhjes</h2>
+<ol>
+<li>Gjej vlerën e x.</li>
+<li>Zëvendëso x në ekuacionin fillestar.</li>
+<li>Kryej veprimet.</li>
+<li>Kontrollo nëse të dyja anët janë të barabarta.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Kujdes me gabimet!</h2>
+<ul>
+<li>Respekto shenjat.</li>
+<li>Mos harro të shumëzosh çdo term brenda kllapës.</li>
+<li>Kur kalon një term në anën tjetër, ndrysho veprimin.</li>
+<li>Kontrollo rezultatin.</li>
+</ul>
+</section>
+</aside>
+</div>
+
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+
+<script>
+function checkGroup(prefix,answers){
+ let correct=0;
+ answers.forEach((answer,index)=>{
+  const input=document.getElementById(prefix+(index+1));
+  const value=Number(input.value);
+  if(input.value.trim()!=="" && value===answer){
+   correct++;
+   input.style.borderColor="#16865b";
+  }else{
+   input.style.borderColor="#c0392b";
+  }
+ });
+ document.getElementById(prefix+"result").textContent=
+ correct+" nga "+answers.length+" përgjigje të sakta.";
+}
+
+function calculate(){
+ const first=document.getElementById("num1").value;
+ const second=document.getElementById("num2").value;
+ const out=document.getElementById("calcResult");
+ if(first==="" || second===""){
+  out.textContent="Plotëso të dy numrat.";
+  return;
+ }
+ const a=Number(first);
+ const b=Number(second);
+ const op=document.getElementById("operation").value;
+ if(op==="/" && b===0){
+  out.textContent="Pjesëtimi me zero nuk lejohet.";
+  return;
+ }
+ let result;
+ if(op==="+")result=a+b;
+ if(op==="-")result=a-b;
+ if(op==="*")result=a*b;
+ if(op==="/")result=a/b;
+ out.textContent="Rezultati: "+result;
+}
+
+function gradeQuiz(){
+ const answers={
+  q1:"b",q2:"c",q3:"b",q4:"b",q5:"b",
+  q6:"b",q7:"c",q8:"b",q9:"a",q10:"b"
+ };
+ let score=0;
+ for(let q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected && selected.value===answers[q])score++;
+ }
+ document.getElementById("quizResult").textContent=
+ "Rezultati: "+score+" / 10 pikë. "+
+ (score>=9?"Shkëlqyeshëm!":score>=7?"Punë shumë e mirë!":
+ score>=5?"Mirë, por vazhdo të ushtrohesh.":
+ "Rikthehu te shembujt dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
