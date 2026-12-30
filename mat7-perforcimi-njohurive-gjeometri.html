@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Përforcim i njohurive të gjeometrisë për Matematikën 7: kënde, drejtëza, trekëndësha, katërkëndësha, shumëkëndësha dhe trupa gjeometrikë.">
+<title>Përforcimi i njohurive – Gjeometri | Matematikë 7 – EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#26384d;
+  --green:#16865b;
+  --orange:#e9a23b;
+  --purple:#8054bd;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+header a{color:white;text-decoration:none;font-weight:bold}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1265ad);
+  color:white;
+  padding:52px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero h1{
+  font-size:clamp(27px,4vw,43px);
+  margin:10px 0;
+  max-width:850px;
+}
+.hero p{max-width:760px;font-size:17px}
+.hero:after{
+  content:"∠  △  □  ⬡  ◯";
+  position:absolute;
+  right:4%;
+  bottom:5px;
+  font-size:58px;
+  color:rgba(255,255,255,.13);
+  letter-spacing:10px;
+}
+.tag{
+  display:inline-block;
+  background:#e4f5ff;
+  color:#1265ad;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+}
+.container{max-width:1100px;margin:25px auto;padding:0 18px}
+.back{
+  display:inline-block;
+  background:white;
+  color:var(--blue);
+  padding:11px 17px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 3px 12px #102b5010;
+  margin-bottom:22px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  margin-bottom:22px;
+  box-shadow:0 5px 20px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:#145c9e}
+.formula{
+  display:block;
+  background:#edf4fc;
+  padding:12px;
+  border-radius:8px;
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:var(--navy);
+  margin:12px 0;
+}
+.example{
+  background:#f1f8ff;
+  border-left:4px solid var(--blue);
+  padding:16px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.solution{
+  background:#f0faf6;
+  border-left:4px solid var(--green);
+  padding:14px;
+  border-radius:8px;
+  margin-top:10px;
+}
+.note{
+  background:#fff8e8;
+  border-left:4px solid var(--orange);
+  padding:14px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.exercise{
+  border:1px solid #dce7f2;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.level{border-left:5px solid var(--cyan)}
+.level.medium{border-color:var(--orange)}
+.level.high{border-color:var(--purple)}
+button{
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px 5px 0;
+}
+button:hover{filter:brightness(.92)}
+.answer{
+  display:none;
+  background:#effaf5;
+  border-radius:8px;
+  padding:12px;
+  margin-top:10px;
+}
+.question{
+  padding:15px;
+  border-bottom:1px solid #e1e8f0;
+}
+.question:last-child{border:0}
+.question p{font-weight:bold}
+label{display:block;margin:7px 0;cursor:pointer}
+input[type=radio]{margin-right:8px}
+.result{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  font-weight:bold;
+}
+.good{background:#e8f8ef;color:#126b45}
+.bad{background:#fff0ef;color:#a52e2e}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #dce5ef;padding:10px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.diagram{
+  background:#f7faff;
+  padding:14px;
+  border-radius:10px;
+  margin:15px 0;
+  text-align:center;
+}
+.diagram svg{max-width:100%;height:auto}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:24px;
+  margin-top:35px;
+}
+@media(max-width:600px){
+  .card{padding:18px}
+  .hero{padding:40px 6%}
+  .hero:after{font-size:35px}
+  table{font-size:13px}
+  th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <a href="matematike-klasa-7.html">Matematikë – Klasa 7</a>
+</header>
+
+<section class="hero">
+  <span class="tag">MATEMATIKË · KLASA 7 · PËRSËRITJE</span>
+  <h1>Përforcimi i njohurive në gjeometri</h1>
+  <p>
+    Rikujto konceptet kryesore, zgjidh problema të niveleve të ndryshme
+    dhe kontrollo sa mirë i ke përvetësuar njohuritë e kapitullit.
+  </p>
+</section>
+
+<main class="container">
+
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+
+<section class="card">
+<h2>1. Përsëritje e teorisë kryesore</h2>
+
+<h3>A. Këndet dhe matja e tyre</h3>
+<p>Këndi formohet nga dy gjysmëdrejtëza që kanë të njëjtën pikë fillimi. Kjo pikë quhet kulmi i këndit.</p>
+
+<table>
+<tr><th>Lloji i këndit</th><th>Masa</th></tr>
+<tr><td>Kënd i ngushtë</td><td>Më i vogël se 90°</td></tr>
+<tr><td>Kënd i drejtë</td><td>90°</td></tr>
+<tr><td>Kënd i gjerë</td><td>Më i madh se 90° dhe më i vogël se 180°</td></tr>
+<tr><td>Kënd i shtrirë</td><td>180°</td></tr>
+<tr><td>Kënd i plotë</td><td>360°</td></tr>
+</table>
+
+<ul>
+<li>Këndet plotësuese kanë shumën 90°.</li>
+<li>Këndet suplementare kanë shumën 180°.</li>
+<li>Këndet përballë në kulm janë të barabarta.</li>
+<li>Për të matur këndet përdorim raportorin.</li>
+<li>Gjysmëdrejtëza që ndan një kënd në dy kënde të barabarta quhet përgjysmore e këndit.</li>
+</ul>
+
+<div class="formula">Këndet plotësuese: α + β = 90°</div>
+<div class="formula">Këndet suplementare: α + β = 180°</div>
+
+<h3>B. Drejtëzat paralele dhe pingule</h3>
+<p>
+Drejtëzat paralele nuk priten, edhe nëse zgjaten pafundësisht.
+Drejtëzat pingule priten duke formuar katër kënde të drejta.
+</p>
+
+<div class="diagram">
+<svg viewBox="0 0 340 150" width="340" role="img" aria-label="Drejtëza paralele dhe drejtëza pingule">
+<line x1="25" y1="35" x2="145" y2="35" stroke="#1677d2" stroke-width="4"/>
+<line x1="25" y1="75" x2="145" y2="75" stroke="#1677d2" stroke-width="4"/>
+<text x="85" y="110" text-anchor="middle" fill="#102b50" font-size="13">Paralele</text>
+<line x1="205" y1="55" x2="325" y2="55" stroke="#1677d2" stroke-width="4"/>
+<line x1="265" y1="10" x2="265" y2="105" stroke="#16865b" stroke-width="4"/>
+<path d="M265 55 L265 40 L280 40 L280 55" fill="none" stroke="#102b50" stroke-width="2"/>
+<text x="265" y="130" text-anchor="middle" fill="#102b50" font-size="13">Pingule</text>
+</svg>
+</div>
+
+<p>Kur një prerëse pret dy drejtëza paralele:</p>
+<ul>
+<li>Këndet korresponduese janë të barabarta.</li>
+<li>Këndet e ndërruara të brendshme janë të barabarta.</li>
+<li>Këndet e ndërruara të jashtme janë të barabarta.</li>
+<li>Këndet e brendshme në të njëjtën anë të prerëses kanë shumën 180°.</li>
+</ul>
+
+<h3>C. Trekëndëshat</h3>
+<p>Trekëndëshi është shumëkëndësh me tri brinjë, tri kulme dhe tri kënde.</p>
+<ul>
+<li>Sipas brinjëve: barabrinjës, dybrinjënjëshëm dhe brinjëndryshëm.</li>
+<li>Sipas këndeve: këndngushtë, kënddrejtë dhe këndgjerë.</li>
+<li>Shuma e këndeve të brendshme të çdo trekëndëshi është 180°.</li>
+<li>Në trekëndëshin dybrinjënjëshëm, këndet në bazë janë të barabarta.</li>
+<li>Në trekëndëshin barabrinjës, çdo kënd është 60°.</li>
+</ul>
+<div class="formula">α + β + γ = 180°</div>
+
+<h3>D. Katërkëndëshat dhe shumëkëndëshat</h3>
+<table>
+<tr><th>Figura</th><th>Veti kryesore</th></tr>
+<tr><td>Katrori</td><td>Katër brinjë të barabarta dhe katër kënde të drejta.</td></tr>
+<tr><td>Drejtkëndëshi</td><td>Brinjët përballë të barabarta dhe katër kënde të drejta.</td></tr>
+<tr><td>Paralelogrami</td><td>Brinjët përballë paralele dhe të barabarta.</td></tr>
+<tr><td>Rombi</td><td>Katër brinjë të barabarta.</td></tr>
+<tr><td>Trapezi</td><td>Ka një çift brinjësh të kundërta paralele.</td></tr>
+</table>
+
+<p>Shuma e këndeve të brendshme të një shumëkëndëshi me n brinjë gjendet me formulën:</p>
+<div class="formula">S = (n − 2) × 180°</div>
+<p>Në një shumëkëndësh të rregullt, të gjitha brinjët dhe të gjitha këndet e brendshme janë të barabarta.</p>
+<div class="formula">Një kënd i brendshëm = [(n − 2) × 180°] : n</div>
+<div class="formula">Shuma e këndeve të jashtme = 360°</div>
+
+<h3>E. Trupat gjeometrikë</h3>
+<table>
+<tr><th>Trupi</th><th>Karakteristikat</th></tr>
+<tr><td>Kubi</td><td>6 faqe katrore, 12 brinjë, 8 kulme.</td></tr>
+<tr><td>Kuboidi</td><td>6 faqe drejtkëndore, 12 brinjë, 8 kulme.</td></tr>
+<tr><td>Prizmi trekëndor</td><td>2 baza trekëndore dhe 3 faqe anësore drejtkëndore.</td></tr>
+<tr><td>Piramida me bazë katrore</td><td>1 bazë katrore, 4 faqe anësore trekëndore, 5 kulme.</td></tr>
+<tr><td>Cilindri</td><td>2 baza rrethore dhe 1 sipërfaqe anësore të lakuar.</td></tr>
+<tr><td>Koni</td><td>1 bazë rrethore dhe 1 kulm.</td></tr>
+<tr><td>Sfera</td><td>Ka sipërfaqe të lakuar dhe nuk ka brinjë apo kulme.</td></tr>
+</table>
+
+<h3>Formulat e rëndësishme</h3>
+<div class="formula">Vëllimi i kubit: V = a³</div>
+<div class="formula">Vëllimi i kuboidit: V = a × b × c</div>
+<div class="formula">Vëllimi i prizmit: V = S<sub>b</sub> × h</div>
+<div class="formula">Vëllimi i cilindrit: V = πr²h</div>
+<div class="note">
+<strong>Kujdes:</strong> Për vëllimin përdorim njësi kubike, si cm³ ose m³.
+Për sipërfaqen përdorim njësi katrore, si cm² ose m².
+</div>
+</section>
+
+<section class="card">
+<h2>2. Shembuj të zgjidhur</h2>
+
+<div class="example">
+<h3>Shembulli 1 – Këndi që mungon</h3>
+<p>Dy kënde suplementare janë 3x dhe 2x. Gjej masën e secilit kënd.</p>
+<div class="solution">
+3x + 2x = 180°<br>
+5x = 180°<br>
+x = 36°<br>
+Këndi i parë: 3 × 36° = 108°.<br>
+Këndi i dytë: 2 × 36° = 72°.<br>
+<strong>Përgjigjja: 108° dhe 72°.</strong>
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 2 – Këndet në trekëndësh</h3>
+<p>Këndet e një trekëndëshi janë x, x + 20° dhe 2x. Gjej këndet.</p>
+<div class="solution">
+x + (x + 20°) + 2x = 180°<br>
+4x + 20° = 180°<br>
+4x = 160°<br>
+x = 40°<br>
+Këndet janë 40°, 60° dhe 80°.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 3 – Këndet e shumëkëndëshit</h3>
+<p>Gjej shumën e këndeve të brendshme të një nëntëkëndëshi.</p>
+<div class="solution">
+n = 9<br>
+S = (n − 2) × 180°<br>
+S = (9 − 2) × 180°<br>
+S = 7 × 180° = <strong>1260°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 4 – Ndërtimi i një trekëndëshi</h3>
+<p>Ndërto trekëndëshin me brinjë 4 cm, 5 cm dhe 6 cm.</p>
+<div class="solution">
+1. Vizato segmentin AB = 6 cm.<br>
+2. Vendos kompasin në A dhe hapjen 4 cm. Vizato një hark.<br>
+3. Vendos kompasin në B dhe hapjen 5 cm. Vizato një hark tjetër.<br>
+4. Shëno me C pikën e prerjes së harqeve.<br>
+5. Bashko A me C dhe B me C.<br>
+U formua trekëndëshi ABC.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 5 – Perimetri i drejtkëndëshit</h3>
+<p>Një drejtkëndësh ka gjatësi 8 cm dhe gjerësi 5 cm. Gjej perimetrin.</p>
+<div class="solution">
+P = 2 × (a + b)<br>
+P = 2 × (8 + 5)<br>
+P = 2 × 13 = <strong>26 cm</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 6 – Sipërfaqja e katrorit</h3>
+<p>Brinja e një katrori është 7 cm. Gjej sipërfaqen.</p>
+<div class="solution">
+S = a × a<br>
+S = 7 × 7 = <strong>49 cm²</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 7 – Vëllimi i kuboidit</h3>
+<p>Një kuti ka gjatësi 10 cm, gjerësi 4 cm dhe lartësi 3 cm. Gjej vëllimin.</p>
+<div class="solution">
+V = a × b × c<br>
+V = 10 × 4 × 3<br>
+V = <strong>120 cm³</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 8 – Elementet e kubit</h3>
+<p>Sa faqe, brinjë dhe kulme ka kubi?</p>
+<div class="solution">
+Kubi ka 6 faqe katrore, 12 brinjë dhe 8 kulme.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 9 – Këndi i jashtëm</h3>
+<p>Një shumëkëndësh i rregullt ka kënd të jashtëm 40°. Gjej numrin e brinjëve.</p>
+<div class="solution">
+Shuma e këndeve të jashtme është 360°.<br>
+n = 360° : 40° = <strong>9 brinjë</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 10 – Vëllimi i cilindrit</h3>
+<p>Një cilindër ka rreze 2 cm dhe lartësi 5 cm. Gjej vëllimin. Përdor π ≈ 3,14.</p>
+<div class="solution">
+V = πr²h<br>
+V = 3,14 × 2² × 5<br>
+V = 3,14 × 4 × 5<br>
+V = <strong>62,8 cm³</strong>.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Ushtrime për përforcim</h2>
+<p>Fillimisht zgjidhi vetë. Pastaj hap zgjidhjen për të kontrolluar mënyrën e punës.</p>
+
+<div class="level">
+<h3>Niveli bazë – Njohuri dhe zbatim i drejtpërdrejtë</h3>
+
+<div class="exercise">
+<strong>1.</strong> Gjej këndin plotësues të këndit 38°.
+<button onclick="toggleAnswer('a1')">Shfaq zgjidhjen</button>
+<div class="answer" id="a1">90° − 38° = <strong>52°</strong>.</div>
+</div>
+
+<div class="exercise">
+<strong>2.</strong> Një kënd është 127°. Gjej këndin suplementar.
+<button onclick="toggleAnswer('a2')">Shfaq zgjidhjen</button>
+<div class="answer" id="a2">180° − 127° = <strong>53°</strong>.</div>
+</div>
+
+<div class="exercise">
+<strong>3.</strong> Një trekëndësh ka kënde 45° dhe 65°. Gjej këndin e tretë.
+<button onclick="toggleAnswer('a3')">Shfaq zgjidhjen</button>
+<div class="answer" id="a3">180° − 45° − 65° = <strong>70°</strong>.</div>
+</div>
+
+<div class="exercise">
+<strong>4.</strong> Sa brinjë, faqe dhe kulme ka kubi?
+<button onclick="toggleAnswer('a4')">Shfaq zgjidhjen</button>
+<div class="answer" id="a4"><strong>12 brinjë, 6 faqe dhe 8 kulme.</strong></div>
+</div>
+
+<div class="exercise">
+<strong>5.</strong> Gjej perimetrin e një katrori me brinjë 9 cm.
+<button onclick="toggleAnswer('a5')">Shfaq zgjidhjen</button>
+<div class="answer" id="a5">P = 4 × 9 = <strong>36 cm</strong>.</div>
+</div>
+</div>
+
+<div class="level medium">
+<h3>Niveli mesatar – Llogaritje dhe arsyetim</h3>
+
+<div class="exercise">
+<strong>6.</strong> Këndet e një trekëndëshi janë x, 2x dhe 3x. Gjej këndet.
+<button onclick="toggleAnswer('a6')">Shfaq zgjidhjen</button>
+<div class="answer" id="a6">
+x + 2x + 3x = 180°<br>
+6x = 180°; x = 30°.<br>
+Këndet janë <strong>30°, 60° dhe 90°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>7.</strong> Një pesëkëndësh i rregullt ka kënde të barabarta. Gjej masën e një këndi të brendshëm.
+<button onclick="toggleAnswer('a7')">Shfaq zgjidhjen</button>
+<div class="answer" id="a7">
+S = (5 − 2) × 180° = 540°.<br>
+540° : 5 = <strong>108°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>8.</strong> Një drejtkëndësh ka gjatësi 12 cm dhe gjerësi 7 cm. Gjej perimetrin dhe sipërfaqen.
+<button onclick="toggleAnswer('a8')">Shfaq zgjidhjen</button>
+<div class="answer" id="a8">
+P = 2 × (12 + 7) = <strong>38 cm</strong>.<br>
+S = 12 × 7 = <strong>84 cm²</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>9.</strong> Një prizëm ka bazë trekëndore me sipërfaqe 12 cm² dhe lartësi 8 cm. Gjej vëllimin.
+<button onclick="toggleAnswer('a9')">Shfaq zgjidhjen</button>
+<div class="answer" id="a9">
+V = S<sub>b</sub> × h = 12 × 8 = <strong>96 cm³</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>10.</strong> Dy drejtëza paralele priten nga një prerëse. Një kënd është 68°. Sa është këndi ngjitur me të?
+<button onclick="toggleAnswer('a10')">Shfaq zgjidhjen</button>
+<div class="answer" id="a10">
+Këndet ngjitur mbi një drejtëz kanë shumën 180°.<br>
+180° − 68° = <strong>112°</strong>.
+</div>
+</div>
+</div>
+
+<div class="level high">
+<h3>Niveli i lartë – Problem solving</h3>
+
+<div class="exercise">
+<strong>11.</strong> Këndet e një katërkëndëshi janë në raportin 2 : 3 : 4 : 3. Gjej secilin kënd.
+<button onclick="toggleAnswer('a11')">Shfaq zgjidhjen</button>
+<div class="answer" id="a11">
+2x + 3x + 4x + 3x = 360°<br>
+12x = 360°; x = 30°.<br>
+Këndet janë <strong>60°, 90°, 120° dhe 90°</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>12.</strong> Shuma e këndeve të brendshme të një shumëkëndëshi është 1800°. Sa brinjë ka?
+<button onclick="toggleAnswer('a12')">Shfaq zgjidhjen</button>
+<div class="answer" id="a12">
+(n − 2) × 180° = 1800°<br>
+n − 2 = 10<br>
+n = <strong>12 brinjë</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>13.</strong> Një kuti në formë kuboidi ka përmasa 15 cm, 8 cm dhe 6 cm. Sa është vëllimi i saj?
+<button onclick="toggleAnswer('a13')">Shfaq zgjidhjen</button>
+<div class="answer" id="a13">
+V = 15 × 8 × 6 = <strong>720 cm³</strong>.
+</div>
+</div>
+
+<div class="exercise">
+<strong>14.</strong> Një trekëndësh dybrinjënjëshëm ka këndin në kulm 36°. Gjej këndet në bazë.
+<button onclick="toggleAnswer('a14')">Shfaq zgjidhjen</button>
+<div class="answer" id="a14">
+180° − 36° = 144°.<br>
+144° : 2 = <strong>72°</strong>.<br>
+Këndet në bazë janë 72° dhe 72°.
+</div>
+</div>
+
+<div class="exercise">
+<strong>15.</strong> Një rezervuar cilindrik ka rreze 3 cm dhe lartësi 10 cm. Gjej vëllimin duke përdorur π ≈ 3,14.
+<button onclick="toggleAnswer('a15')">Shfaq zgjidhjen</button>
+<div class="answer" id="a15">
+V = πr²h<br>
+V = 3,14 × 3² × 10<br>
+V = 3,14 × 9 × 10 = <strong>282,6 cm³</strong>.
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Problema nga jeta e përditshme</h2>
+
+<div class="example">
+<h3>Situata 1 – Shtrimi i dyshemesë</h3>
+<p>Një dhomë drejtkëndore ka gjatësi 6 m dhe gjerësi 4 m. Sa metra katrorë pllaka nevojiten për të mbuluar dyshemenë?</p>
+<div class="solution">
+S = 6 × 4 = <strong>24 m²</strong>.<br>
+Nevojiten 24 m² pllaka, pa llogaritur humbjet nga prerjet.
+</div>
+</div>
+
+<div class="example">
+<h3>Situata 2 – Kopshti gjashtëkëndor</h3>
+<p>Një kopsht ka formën e një gjashtëkëndëshi të rregullt. Sa është masa e secilit kënd të brendshëm?</p>
+<div class="solution">
+S = (6 − 2) × 180° = 720°.<br>
+720° : 6 = <strong>120°</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Situata 3 – Paketimi i librave</h3>
+<p>Një kuti ka formën e kuboidit me përmasa 30 cm, 20 cm dhe 10 cm. Sa është vëllimi i saj?</p>
+<div class="solution">
+V = 30 × 20 × 10 = <strong>6000 cm³</strong>.
+</div>
+</div>
+
+<div class="example">
+<h3>Situata 4 – Rruga që kryqëzohet</h3>
+<p>Dy rrugë të drejta kryqëzohen. Njëri kënd është 105°. Sa është këndi përballë tij dhe sa është këndi ngjitur?</p>
+<div class="solution">
+Këndi përballë në kulm = <strong>105°</strong>.<br>
+Këndi ngjitur = 180° − 105° = <strong>75°</strong>.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Testi përfundimtar – Pjesa I</h2>
+<p>Çdo pyetje ka vetëm një përgjigje të saktë. Plotëso të gjitha pyetjet dhe kontrollo pikët.</p>
+
+<form id="test1">
+
+<div class="question">
+<p>1. Këndi suplementar i 74° është:</p>
+<label><input type="radio" name="q1" value="a"> 16°</label>
+<label><input type="radio" name="q1" value="b"> 106°</label>
+<label><input type="radio" name="q1" value="c"> 116°</label>
+</div>
+
+<div class="question">
+<p>2. Këndet përballë në kulm janë:</p>
+<label><input type="radio" name="q2" value="a"> Të barabarta</label>
+<label><input type="radio" name="q2" value="b"> Gjithmonë plotësuese</label>
+<label><input type="radio" name="q2" value="c"> Gjithmonë 180°</label>
+</div>
+
+<div class="question">
+<p>3. Shuma e këndeve të një trekëndëshi është:</p>
+<label><input type="radio" name="q3" value="a"> 90°</label>
+<label><input type="radio" name="q3" value="b"> 180°</label>
+<label><input type="radio" name="q3" value="c"> 360°</label>
+</div>
+
+<div class="question">
+<p>4. Një trekëndësh barabrinjës ka kënde:</p>
+<label><input type="radio" name="q4" value="a"> 45° secili</label>
+<label><input type="radio" name="q4" value="b"> 60° secili</label>
+<label><input type="radio" name="q4" value="c"> 90° secili</label>
+</div>
+
+<div class="question">
+<p>5. Sa është shuma e këndeve të brendshme të një gjashtëkëndëshi?</p>
+<label><input type="radio" name="q5" value="a"> 540°</label>
+<label><input type="radio" name="q5" value="b"> 720°</label>
+<label><input type="radio" name="q5" value="c"> 900°</label>
+</div>
+
+<div class="question">
+<p>6. Cila figurë ka katër brinjë të barabarta dhe katër kënde të drejta?</p>
+<label><input type="radio" name="q6" value="a"> Trapezi</label>
+<label><input type="radio" name="q6" value="b"> Rombi</label>
+<label><input type="radio" name="q6" value="c"> Katrori</label>
+</div>
+
+<div class="question">
+<p>7. Sa kulme ka kubi?</p>
+<label><input type="radio" name="q7" value="a"> 6</label>
+<label><input type="radio" name="q7" value="b"> 8</label>
+<label><input type="radio" name="q7" value="c"> 12</label>
+</div>
+
+<div class="question">
+<p>8. Vëllimi i kubit me brinjë 4 cm është:</p>
+<label><input type="radio" name="q8" value="a"> 16 cm³</label>
+<label><input type="radio" name="q8" value="b"> 48 cm³</label>
+<label><input type="radio" name="q8" value="c"> 64 cm³</label>
+</div>
+
+<div class="question">
+<p>9. Këndi i jashtëm i një gjashtëkëndëshi të rregullt është:</p>
+<label><input type="radio" name="q9" value="a"> 60°</label>
+<label><input type="radio" name="q9" value="b"> 90°</label>
+<label><input type="radio" name="q9" value="c"> 120°</label>
+</div>
+
+<div class="question">
+<p>10. Cili mjet përdoret për të matur këndet?</p>
+<label><input type="radio" name="q10" value="a"> Kompasi</label>
+<label><input type="radio" name="q10" value="b"> Raportori</label>
+<label><input type="radio" name="q10" value="c"> Vizorja</label>
+</div>
+
+<button type="button" onclick="gradeTest('test1','result1',answers1)">Kontrollo testin</button>
+<button type="reset" onclick="clearResult('result1')">Rifillo testin</button>
+<div class="result" id="result1"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>6. Testi përfundimtar – Pjesa II</h2>
+<p>Pyetje me llogaritje dhe zbatim të njohurive.</p>
+
+<form id="test2">
+
+<div class="question">
+<p>1. Një trekëndësh ka kënde 50° dhe 60°. Këndi i tretë është:</p>
+<label><input type="radio" name="p1" value="a"> 60°</label>
+<label><input type="radio" name="p1" value="b"> 70°</label>
+<label><input type="radio" name="p1" value="c"> 80°</label>
+</div>
+
+<div class="question">
+<p>2. Një katërkëndësh ka kënde 90°, 85° dhe 105°. Këndi i katërt është:</p>
+<label><input type="radio" name="p2" value="a"> 70°</label>
+<label><input type="radio" name="p2" value="b"> 80°</label>
+<label><input type="radio" name="p2" value="c"> 90°</label>
+</div>
+
+<div class="question">
+<p>3. Një shumëkëndësh ka shumën e këndeve të brendshme 900°. Sa brinjë ka?</p>
+<label><input type="radio" name="p3" value="a"> 6</label>
+<label><input type="radio" name="p3" value="b"> 7</label>
+<label><input type="radio" name="p3" value="c"> 8</label>
+</div>
+
+<div class="question">
+<p>4. Perimetri i një drejtkëndëshi me gjatësi 9 cm dhe gjerësi 4 cm është:</p>
+<label><input type="radio" name="p4" value="a"> 13 cm</label>
+<label><input type="radio" name="p4" value="b"> 26 cm</label>
+<label><input type="radio" name="p4" value="c"> 36 cm</label>
+</div>
+
+<div class="question">
+<p>5. Sipërfaqja e një katrori me brinjë 8 cm është:</p>
+<label><input type="radio" name="p5" value="a"> 16 cm²</label>
+<label><input type="radio" name="p5" value="b"> 32 cm²</label>
+<label><input type="radio" name="p5" value="c"> 64 cm²</label>
+</div>
+
+<div class="question">
+<p>6. Vëllimi i kuboidit me përmasa 5 cm, 4 cm dhe 3 cm është:</p>
+<label><input type="radio" name="p6" value="a"> 12 cm³</label>
+<label><input type="radio" name="p6" value="b"> 60 cm³</label>
+<label><input type="radio" name="p6" value="c"> 20 cm³</label>
+</div>
+
+<div class="question">
+<p>7. Një shumëkëndësh i rregullt ka kënd të jashtëm 30°. Numri i brinjëve është:</p>
+<label><input type="radio" name="p7" value="a"> 10</label>
+<label><input type="radio" name="p7" value="b"> 12</label>
+<label><input type="radio" name="p7" value="c"> 15</label>
+</div>
+
+<div class="question">
+<p>8. Një trekëndësh dybrinjënjëshëm ka këndin në kulm 40°. Këndet në bazë janë:</p>
+<label><input type="radio" name="p8" value="a"> 60° dhe 80°</label>
+<label><input type="radio" name="p8" value="b"> 70° dhe 70°</label>
+<label><input type="radio" name="p8" value="c"> 80° dhe 80°</label>
+</div>
+
+<div class="question">
+<p>9. Një prizëm ka sipërfaqe të bazës 15 cm² dhe lartësi 6 cm. Vëllimi i tij është:</p>
+<label><input type="radio" name="p9" value="a"> 21 cm³</label>
+<label><input type="radio" name="p9" value="b"> 60 cm³</label>
+<label><input type="radio" name="p9" value="c"> 90 cm³</label>
+</div>
+
+<div class="question">
+<p>10. Dy drejtëza pingule formojnë kënde:</p>
+<label><input type="radio" name="p10" value="a"> 45°</label>
+<label><input type="radio" name="p10" value="b"> 90°</label>
+<label><input type="radio" name="p10" value="c"> 180°</label>
+</div>
+
+<button type="button" onclick="gradeTest('test2','result2',answers2)">Kontrollo testin</button>
+<button type="reset" onclick="clearResult('result2')">Rifillo testin</button>
+<div class="result" id="result2"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>7. Vlerësimi i njohurive</h2>
+<p>Secili test ka 10 pyetje. Çdo përgjigje e saktë vlen 1 pikë.</p>
+<table>
+<tr><th>Pikët</th><th>Vlerësimi orientues</th></tr>
+<tr><td>9–10</td><td>Shumë mirë – njohuri të qëndrueshme.</td></tr>
+<tr><td>7–8</td><td>Mirë – disa koncepte kërkojnë përforcim.</td></tr>
+<tr><td>5–6</td><td>Mjaftueshëm – nevojitet përsëritje.</td></tr>
+<tr><td>0–4</td><td>Duhet të rikthehesh te teoria dhe shembujt.</td></tr>
+</table>
+<div class="note">
+Ky është një vlerësim orientues për vetëkontroll, jo zëvendësim i vlerësimit të mësuesit.
+</div>
+</section>
+
+<section class="card">
+<h2>8. Përfundim – A i zotëron njohuritë?</h2>
+<p>Pasi të përfundosh këtë temë, duhet të jesh në gjendje:</p>
+<ul>
+<li>Të dallosh, matësh dhe ndërtosh kënde.</li>
+<li>Të përdorësh vetitë e drejtëzave paralele dhe pingule.</li>
+<li>Të llogaritësh këndet që mungojnë në trekëndësha dhe katërkëndësha.</li>
+<li>Të klasifikosh dhe të ndërtosh trekëndësha e shumëkëndësha.</li>
+<li>Të zbatosh formulat e perimetrit, sipërfaqes dhe vëllimit.</li>
+<li>Të identifikosh trupat gjeometrikë dhe elementet e tyre.</li>
+<li>Të zgjidhësh problema gjeometrike nga situata të jetës së përditshme.</li>
+</ul>
+<div class="note">
+<strong>Këshilla e fundit:</strong> Nëse gabon në një ushtrim, mos e shiko vetëm përgjigjen. Gjej hapin ku ke gabuar, rikujto rregullin përkatës dhe provo ta zgjidhësh përsëri pa ndihmë.
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+
+<script>
+function toggleAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const answers1={
+ q1:"b",q2:"a",q3:"b",q4:"b",q5:"b",
+ q6:"c",q7:"b",q8:"c",q9:"a",q10:"b"
+};
+
+const answers2={
+ p1:"b",p2:"b",p3:"b",p4:"b",p5:"c",
+ p6:"b",p7:"b",p8:"b",p9:"c",p10:"b"
+};
+
+function gradeTest(formId,resultId,answers){
+  const form=document.getElementById(formId);
+  const total=Object.keys(answers).length;
+  let score=0;
+  let unanswered=0;
+
+  for(const name in answers){
+    const selected=form.querySelector('input[name="'+name+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[name]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById(resultId);
+  result.style.display="block";
+
+  if(unanswered>0){
+    result.className="result bad";
+    result.textContent="Ke lënë pa plotësuar "+unanswered+
+      " pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin.";
+    return;
+  }
+
+  const percent=score*10;
+  result.className="result "+(score>=7?"good":"bad");
+
+  let message="";
+  if(score>=9){
+    message="Shkëlqyeshëm! I zotëron shumë mirë njohuritë.";
+  }else if(score>=7){
+    message="Punë e mirë! Vazhdo të përforcosh njohuritë.";
+  }else if(score>=5){
+    message="Ke përvetësuar disa koncepte, por duhet të përsërisësh.";
+  }else{
+    message="Rikthehu te teoria dhe shembujt e zgjidhur, pastaj provo përsëri.";
+  }
+
+  result.textContent="Rezultati: "+score+"/10 pikë ("+
+    percent+"%). "+message;
+}
+
+function clearResult(id){
+  const result=document.getElementById(id);
+  result.style.display="none";
+  result.textContent="";
+}
+</script>
+
+</body>
+</html>
