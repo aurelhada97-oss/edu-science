@@ -1,14 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="description" content="Matematikë për klasën e 7-të në EDU SCIENCE. Ekuacione, gjeometri, të dhëna, syprina, formula, transformime gjeometrike dhe vargje.">
-
 <title>Matematikë Klasa 7 | EDU SCIENCE</title>
-
 <style>
 :root {
     --navy: #102b50;
@@ -19,25 +15,20 @@
     --muted: #718096;
     --white: #ffffff;
 }
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
 html {
     scroll-behavior: smooth;
 }
-
 body {
     font-family: Arial, sans-serif;
     background: #f2f6fc;
     color: var(--text);
 }
-
 /* HEADER */
-
 .topbar {
     background: var(--navy);
     color: white;
@@ -48,13 +39,11 @@ body {
     gap: 20px;
     flex-wrap: wrap;
 }
-
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
 }
-
 .brand-icon {
     width: 45px;
     height: 45px;
@@ -67,24 +56,20 @@ body {
     font-size: 25px;
     font-weight: bold;
 }
-
 .brand h1 {
     font-size: 22px;
     letter-spacing: 1px;
 }
-
 .brand p {
     font-size: 12px;
     color: #c6d9ee;
     margin-top: 4px;
 }
-
 .nav-links {
     display: flex;
     gap: 22px;
     flex-wrap: wrap;
 }
-
 .nav-links a {
     color: white;
     text-decoration: none;
@@ -92,13 +77,10 @@ body {
     font-weight: bold;
     transition: .2s;
 }
-
 .nav-links a:hover {
     color: var(--cyan);
 }
-
 /* HERO */
-
 .hero {
     position: relative;
     overflow: hidden;
@@ -111,7 +93,6 @@ body {
     gap: 30px;
     color: white;
 }
-
 .hero::before {
     content: "";
     position: absolute;
@@ -122,15 +103,11 @@ body {
     background-size: 35px 35px;
     mask-image: linear-gradient(to right, black, transparent);
 }
-
-/* HERO CONTENT */
-
 .hero-content {
     position: relative;
     z-index: 2;
     max-width: 570px;
 }
-
 .hero-label {
     display: inline-block;
     background: rgba(69,214,197,.16);
@@ -143,26 +120,21 @@ body {
     letter-spacing: 1px;
     margin-bottom: 17px;
 }
-
 .hero h2 {
     font-size: 38px;
     line-height: 1.2;
     margin-bottom: 15px;
 }
-
 .hero h2 span {
     color: #66e6d7;
 }
-
 .hero-content p {
     color: #d6e6f7;
     line-height: 1.7;
     font-size: 15px;
     max-width: 520px;
 }
-
 /* PLANI KOORDINATIV */
-
 .hero-visual {
     position: relative;
     z-index: 2;
@@ -173,7 +145,6 @@ body {
     justify-content: center;
     align-items: center;
 }
-
 .coordinate-plane {
     position: relative;
     width: 290px;
@@ -181,17 +152,12 @@ body {
     border: 1px solid rgba(255,255,255,.35);
     border-radius: 15px;
     background-color: rgba(8,31,61,.32);
-
     background-image:
         linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px);
-
     background-size: 25px 25px;
     box-shadow: 0 12px 35px rgba(0,0,0,.18);
 }
-
-/* BOSHTI Y */
-
 .axis-y {
     position: absolute;
     width: 2px;
@@ -201,7 +167,6 @@ body {
     top: 17px;
     transform: translateX(-50%);
 }
-
 .axis-y::before {
     content: "";
     position: absolute;
@@ -211,9 +176,6 @@ body {
     border-right: 6px solid transparent;
     border-bottom: 10px solid #8af4e5;
 }
-
-/* BOSHTI X */
-
 .axis-x {
     position: absolute;
     height: 2px;
@@ -223,7 +185,6 @@ body {
     top: 50%;
     transform: translateY(-50%);
 }
-
 .axis-x::after {
     content: "";
     position: absolute;
@@ -233,26 +194,20 @@ body {
     border-bottom: 6px solid transparent;
     border-left: 10px solid #8af4e5;
 }
-
-/* ETIKETAT E BOSHTEVE */
-
 .axis-label {
     position: absolute;
     color: #8af4e5;
     font-size: 15px;
     font-weight: bold;
 }
-
 .axis-label-x {
     right: 9px;
     top: 104px;
 }
-
 .axis-label-y {
     top: 5px;
     left: 153px;
 }
-
 .origin-label {
     position: absolute;
     left: 151px;
@@ -261,9 +216,6 @@ body {
     font-size: 12px;
     font-weight: bold;
 }
-
-/* PIKAT */
-
 .coordinate-point {
     position: absolute;
     width: 12px;
@@ -273,46 +225,37 @@ body {
     border: 2px solid white;
     box-shadow: 0 0 12px rgba(69,214,197,.8);
 }
-
 .point-a {
     left: 184px;
     top: 48px;
 }
-
 .point-b {
     left: 83px;
     top: 73px;
 }
-
 .point-c {
     left: 218px;
     top: 151px;
 }
-
 .point-label {
     position: absolute;
     color: white;
     font-size: 13px;
     font-weight: bold;
 }
-
 .label-a {
     left: 201px;
     top: 43px;
 }
-
 .label-b {
     left: 62px;
     top: 69px;
 }
-
 .label-c {
     left: 234px;
     top: 148px;
 }
-
 /* MAIN */
-
 .container {
     max-width: 1250px;
     margin: 35px auto;
@@ -322,7 +265,6 @@ body {
     gap: 25px;
     align-items: start;
 }
-
 .panel {
     background: white;
     border-radius: 18px;
@@ -330,7 +272,6 @@ body {
     box-shadow: 0 5px 20px rgba(16,43,80,.07);
     margin-bottom: 22px;
 }
-
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -338,14 +279,11 @@ body {
     gap: 10px;
     margin-bottom: 20px;
 }
-
 .section-heading h2 {
     color: var(--navy);
     font-size: 21px;
 }
-
 /* CHAPTERS */
-
 .chapter {
     margin-bottom: 22px;
     border: 1px solid #e5edf6;
@@ -353,11 +291,9 @@ body {
     overflow: hidden;
     background: white;
 }
-
 .chapter:last-child {
     margin-bottom: 0;
 }
-
 .chapter-title {
     background: linear-gradient(100deg, #102b50, #19558c);
     color: white;
@@ -366,7 +302,6 @@ body {
     align-items: center;
     gap: 12px;
 }
-
 .chapter-icon {
     width: 38px;
     height: 38px;
@@ -378,17 +313,13 @@ body {
     justify-content: center;
     font-size: 21px;
 }
-
 .chapter-title h3 {
     font-size: 16px;
 }
-
 .chapter-content {
     padding: 10px 14px;
 }
-
 /* LESSONS */
-
 .lesson {
     display: flex;
     align-items: center;
@@ -400,15 +331,12 @@ body {
     cursor: pointer;
     transition: background .2s ease;
 }
-
 .lesson:hover {
     background: #f3f8ff;
 }
-
 .lesson:last-child {
     border-bottom: none;
 }
-
 .lesson-number {
     width: 30px;
     height: 30px;
@@ -422,7 +350,6 @@ body {
     font-size: 13px;
     font-weight: bold;
 }
-
 .lesson-name {
     flex: 1;
     font-size: 14px;
@@ -430,20 +357,16 @@ body {
     color: var(--text);
     font-weight: 600;
 }
-
 .lesson-arrow {
     color: #9aabc0;
     font-size: 18px;
 }
-
 /* MATERIALS */
-
 .material-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
-
 .material {
     background: #f3f7fc;
     border: 1px solid #e7eef7;
@@ -451,24 +374,20 @@ body {
     padding: 17px 13px;
     min-height: 120px;
 }
-
 .material-icon {
     font-size: 25px;
     margin-bottom: 9px;
 }
-
 .material h3 {
     font-size: 14px;
     color: var(--navy);
     margin-bottom: 7px;
 }
-
 .material p {
     color: var(--muted);
     font-size: 12px;
     line-height: 1.5;
 }
-
 .status {
     display: inline-block;
     margin-top: 10px;
@@ -479,9 +398,7 @@ body {
     font-size: 10px;
     font-weight: bold;
 }
-
 /* ACTIVITY */
-
 .activity {
     background: linear-gradient(120deg, #102b50, #1766a6);
     border-radius: 17px;
@@ -490,7 +407,6 @@ body {
     position: relative;
     overflow: hidden;
 }
-
 .activity::after {
     content: "∑";
     position: absolute;
@@ -500,14 +416,12 @@ body {
     color: rgba(255,255,255,.07);
     font-weight: bold;
 }
-
 .activity h3 {
     font-size: 19px;
     margin-bottom: 10px;
     position: relative;
     z-index: 1;
 }
-
 .activity p {
     color: #d7e9fa;
     font-size: 13px;
@@ -515,7 +429,6 @@ body {
     position: relative;
     z-index: 1;
 }
-
 .activity-label {
     display: inline-block;
     margin-top: 15px;
@@ -525,9 +438,7 @@ body {
     position: relative;
     z-index: 1;
 }
-
 /* INFO */
-
 .info-box {
     background: #edf8fa;
     border-left: 4px solid var(--cyan);
@@ -535,15 +446,12 @@ body {
     padding: 16px;
     margin-top: 18px;
 }
-
 .info-box p {
     color: #35536b;
     font-size: 13px;
     line-height: 1.6;
 }
-
 /* FOOTER */
-
 footer {
     background: #102b50;
     color: white;
@@ -551,39 +459,31 @@ footer {
     padding: 30px 15px;
     margin-top: 45px;
 }
-
 footer h3 {
     font-size: 21px;
     letter-spacing: 1px;
 }
-
 footer p {
     color: #d2e4f5;
     margin-top: 9px;
     font-size: 13px;
 }
-
 /* RESPONSIVE */
-
 @media(max-width: 850px) {
     .container {
         grid-template-columns: 1fr;
     }
-
     .hero {
         padding: 38px 6%;
     }
-
     .hero-visual {
         width: 280px;
         height: 220px;
     }
-
     .hero h2 {
         font-size: 32px;
     }
 }
-
 @media(max-width: 550px) {
     .topbar {
         flex-direction: column;
@@ -591,140 +491,111 @@ footer p {
         text-align: center;
         padding: 16px 12px;
     }
-
     .nav-links {
         justify-content: center;
         gap: 16px;
     }
-
     .hero {
         text-align: center;
         flex-direction: column;
         padding: 35px 20px 25px;
     }
-
     .hero h2 {
         font-size: 29px;
     }
-
     .hero-content p {
         font-size: 14px;
     }
-
     .hero-visual {
         width: 100%;
         max-width: 320px;
         height: 210px;
     }
-
     .coordinate-plane {
         width: 290px;
         max-width: 100%;
         height: 200px;
         background-size: 23px 23px;
     }
-
     .axis-y {
         height: 165px;
         top: 17px;
     }
-
     .axis-x {
         width: calc(100% - 30px);
         left: 15px;
     }
-
     .axis-label-y {
         left: calc(50% + 8px);
     }
-
     .axis-label-x {
         right: 8px;
     }
-
     .origin-label {
         left: calc(50% + 7px);
         top: 105px;
     }
-
     .point-a {
         left: 64%;
         top: 43px;
     }
-
     .point-b {
         left: 28%;
         top: 67px;
     }
-
     .point-c {
         left: 76%;
         top: 140px;
     }
-
     .label-a {
         left: calc(64% + 15px);
         top: 38px;
     }
-
     .label-b {
         left: calc(28% - 20px);
         top: 63px;
     }
-
     .label-c {
         left: calc(76% + 14px);
         top: 137px;
     }
-
     .container {
         margin: 22px auto;
         padding: 0 13px;
     }
-
     .panel {
         padding: 17px;
     }
-
     .section-heading h2 {
         font-size: 19px;
     }
-
     .chapter-title {
         padding: 13px;
     }
-
     .chapter-title h3 {
         font-size: 14px;
     }
-
     .chapter-content {
         padding: 7px 10px;
     }
-
     .lesson {
         gap: 9px;
         padding: 12px 4px;
     }
-
     .lesson-name {
         font-size: 13px;
     }
-
     .material-grid {
         grid-template-columns: 1fr 1fr;
         gap: 9px;
     }
-
     .material {
         padding: 13px 10px;
     }
 }
 </style>
 </head>
-
 <body>
-
 <header class="topbar">
     <div class="brand">
         <div class="brand-icon">∑</div>
@@ -733,429 +604,338 @@ footer p {
             <p>Shkenca përmes dijes dhe teknologjisë.</p>
         </div>
     </div>
-
     <nav class="nav-links">
         <a href="index.html">Kryefaqja</a>
         <a href="matematike.html">Matematika</a>
         <a href="klasa-7.html">Fizikë 7</a>
     </nav>
 </header>
-
 <section class="hero">
     <div class="hero-content">
         <span class="hero-label">MATEMATIKË • KLASA E 7-TË</span>
-
         <h2>
             Zbulo botën e <span>Matematikës!</span>
         </h2>
-
         <p>
             Eksploro ekuacionet, gjeometrinë, formulat dhe vargjet.
             Zhvillo logjikën, provo aftësitë e tua dhe zbulo
             se si matematika lidhet me botën që na rrethon.
         </p>
     </div>
-
     <div class="hero-visual">
         <div class="coordinate-plane">
             <div class="axis-y"></div>
             <div class="axis-x"></div>
-
             <span class="axis-label axis-label-x">x</span>
             <span class="axis-label axis-label-y">y</span>
             <span class="origin-label">O</span>
-
             <div class="coordinate-point point-a"></div>
             <div class="coordinate-point point-b"></div>
             <div class="coordinate-point point-c"></div>
-
             <span class="point-label label-a">A</span>
             <span class="point-label label-b">B</span>
             <span class="point-label label-c">C</span>
         </div>
     </div>
 </section>
-
 <main class="container">
-
-    <!-- TEMAT MESIMORE -->
-
     <div class="left-column">
         <section class="panel">
-
             <div class="section-heading">
                 <h2>Temat mësimore</h2>
             </div>
-
             <!-- KAPITULLI 1 -->
-
             <div class="chapter">
                 <div class="chapter-title">
                     <div class="chapter-icon">＝</div>
                     <h3>Ekuacionet</h3>
                 </div>
-
                 <div class="chapter-content">
-
                     <a class="lesson" href="mat7-ekuacionet-me-nje-veprim.html">
                         <span class="lesson-number">1</span>
                         <span class="lesson-name">Ekuacionet me një veprim</span>
                         <span class="lesson-arrow">›</span>
                     </a>
-
                     <a class="lesson" href="mat7-ekuacionet-me-dy-veprime.html">
                         <span class="lesson-number">2</span>
                         <span class="lesson-name">Ekuacionet me dy veprime</span>
                         <span class="lesson-arrow">›</span>
                     </a>
-
                     <a class="lesson" href="mat7-ekuacionet-me-me-shume-se-dy-veprime.html">
                         <span class="lesson-number">3</span>
                         <span class="lesson-name">Ekuacionet me më shumë se dy veprime</span>
                         <span class="lesson-arrow">›</span>
                     </a>
-
                     <a class="lesson" href="mat7-problema-qe-zgjidhen-me-ekuacione.html">
                         <span class="lesson-number">4</span>
                         <span class="lesson-name">Problema që zgjidhen duke përdorur ekuacionet</span>
                         <span class="lesson-arrow">›</span>
                     </a>
-
                     <a class="lesson" href="mat7-ushtrime-mbi-ekuacionet.html">
                         <span class="lesson-number">5</span>
                         <span class="lesson-name">Ushtrime mbi ekuacionet</span>
                         <span class="lesson-arrow">›</span>
                     </a>
-
                     <a class="lesson" href="mat7-perforcim-njohurish-ekuacionet.html">
                         <span class="lesson-number">6</span>
                         <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
                         <span class="lesson-arrow">›</span>
                     </a>
-
                 </div>
             </div>
-
             <!-- KAPITULLI 2 -->
-
             <div class="chapter">
                 <div class="chapter-title">
                     <div class="chapter-icon">∠</div>
                     <h3>Këndet dhe ndërtimet gjeometrike</h3>
                 </div>
-
                 <div class="chapter-content">
-
-                    <div class="lesson">
+                    <a class="lesson" href="mat7-kendet-ne-drejteza-paralele.html">
                         <span class="lesson-number">1</span>
                         <span class="lesson-name">Këndet në drejtëza paralele të prera nga një prerëse</span>
                         <span class="lesson-arrow">›</span>
-                    </div>
-
-                    <div class="lesson">
+                    </a>
+                    <a class="lesson" href="mat7-matje-dhe-ndertime.html">
                         <span class="lesson-number">2</span>
                         <span class="lesson-name">Matje dhe ndërtime – matja dhe ndërtimi i këndeve</span>
                         <span class="lesson-arrow">›</span>
-                    </div>
-
-                    <div class="lesson">
+                    </a>
+                    <a class="lesson" href="mat7-drejteza-pingule-paralele-dhe-trekendesha.html">
                         <span class="lesson-number">3</span>
                         <span class="lesson-name">Të ndërtojmë drejtëza pingule, paralele dhe trekëndësha</span>
                         <span class="lesson-arrow">›</span>
-                    </div>
-
-                    <div class="lesson">
+                    </a>
+                    <a class="lesson" href="mat7-ndertimi-katerkendesheve-dhe-shumekendesheve.html">
                         <span class="lesson-number">4</span>
                         <span class="lesson-name">Të ndërtojmë katërkëndësha dhe shumëkëndësha</span>
                         <span class="lesson-arrow">›</span>
-                    </div>
-
-                    <div class="lesson">
+                    </a>
+                    <a class="lesson" href="mat7-trupat-gjeometrike.html">
                         <span class="lesson-number">5</span>
                         <span class="lesson-name">Trupat gjeometrikë</span>
                         <span class="lesson-arrow">›</span>
-                    </div>
-
-                    <div class="lesson">
+                    </a>
+                    <a class="lesson" href="mat7-ushtrime-kendet-dhe-shumekendesha.html">
                         <span class="lesson-number">6</span>
                         <span class="lesson-name">Ushtrime mbi këndet dhe ndërtimet e shumëkëndëshave</span>
                         <span class="lesson-arrow">›</span>
-                    </div>
-
-                    <div class="lesson">
+                    </a>
+                    <a class="lesson" href="mat7-perforcimi-njohurive-gjeometri.html">
                         <span class="lesson-number">7</span>
                         <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
                         <span class="lesson-arrow">›</span>
-                    </div>
-
+                    </a>
                 </div>
             </div>
-
             <!-- KAPITULLI 3 -->
-
             <div class="chapter">
                 <div class="chapter-title">
                     <div class="chapter-icon">◔</div>
                     <h3>Paraqitja e të dhënave</h3>
                 </div>
-
                 <div class="chapter-content">
-
                     <div class="lesson">
                         <span class="lesson-number">1</span>
                         <span class="lesson-name">Piktograma</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">2</span>
                         <span class="lesson-name">Paraqitja e të dhënave me diagram rrethor</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">3</span>
                         <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">4</span>
                         <span class="lesson-name">Përsëritje</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">5</span>
                         <span class="lesson-name">Test</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                 </div>
             </div>
-
             <!-- KAPITULLI 4 -->
-
             <div class="chapter">
                 <div class="chapter-title">
                     <div class="chapter-icon">▱</div>
                     <h3>Syprina dhe perimetri</h3>
                 </div>
-
                 <div class="chapter-content">
-
                     <div class="lesson">
                         <span class="lesson-number">1</span>
                         <span class="lesson-name">Syprina dhe perimetri</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">2</span>
                         <span class="lesson-name">Syprina e figurave të përbëra</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">3</span>
                         <span class="lesson-name">Ushtrime mbi perimetrin dhe syprinën e figurave</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">4</span>
                         <span class="lesson-name">Kuboidët</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">5</span>
                         <span class="lesson-name">Syprina e përgjithshme e kuboidit</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">6</span>
                         <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                 </div>
             </div>
-
             <!-- KAPITULLI 5 -->
-
             <div class="chapter">
                 <div class="chapter-title">
                     <div class="chapter-icon">ƒ</div>
                     <h3>Formulat</h3>
                 </div>
-
                 <div class="chapter-content">
-
                     <div class="lesson">
                         <span class="lesson-number">1</span>
                         <span class="lesson-name">Nxjerrja e formulave</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">2</span>
                         <span class="lesson-name">Zëvendësimi në formula i vlerave të ndryshoreve</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">3</span>
                         <span class="lesson-name">Gjetja e vlerës së njërës prej shkronjave të formulës</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">4</span>
                         <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                 </div>
             </div>
-
             <!-- KAPITULLI 6 -->
-
             <div class="chapter">
                 <div class="chapter-title">
                     <div class="chapter-icon">↻</div>
                     <h3>Transformimet gjeometrike</h3>
                 </div>
-
                 <div class="chapter-content">
-
                     <div class="lesson">
                         <span class="lesson-number">1</span>
                         <span class="lesson-name">Simetria boshtore</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">2</span>
                         <span class="lesson-name">Rrotullimi</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">3</span>
                         <span class="lesson-name">Ushtrime mbi simetrinë boshtore dhe rrotullimin</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">4</span>
                         <span class="lesson-name">Zhvendosja</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">5</span>
                         <span class="lesson-name">Përdorimi i koordinatave</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">6</span>
                         <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                 </div>
             </div>
-
             <!-- KAPITULLI 7 -->
-
             <div class="chapter">
                 <div class="chapter-title">
                     <div class="chapter-icon">∞</div>
                     <h3>Vargjet</h3>
                 </div>
-
                 <div class="chapter-content">
-
                     <div class="lesson">
                         <span class="lesson-number">1</span>
                         <span class="lesson-name">Vargjet numerike</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">2</span>
                         <span class="lesson-name">Vargjet e modeleve të figurave</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">3</span>
                         <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                     <div class="lesson">
                         <span class="lesson-number">4</span>
                         <span class="lesson-name">Përsëritje</span>
                         <span class="lesson-arrow">›</span>
                     </div>
-
                 </div>
             </div>
-
         </section>
     </div>
-
     <!-- MATERIALET MESIMORE -->
-
     <aside class="right-column">
-
         <section class="panel">
             <div class="section-heading">
                 <h2>Materiale mësimore</h2>
             </div>
-
             <div class="material-grid">
-
                 <div class="material">
                     <div class="material-icon">📘</div>
                     <h3>Shpjegime</h3>
                     <p>Njohuri teorike dhe shembuj të zgjidhur.</p>
                     <span class="status">Në përgatitje</span>
                 </div>
-
                 <div class="material">
                     <div class="material-icon">📝</div>
                     <h3>Fletë pune</h3>
                     <p>Detyra dhe ushtrime për praktikë.</p>
                     <span class="status">Në përgatitje</span>
                 </div>
-
                 <div class="material">
                     <div class="material-icon">🎥</div>
                     <h3>Video mësimore</h3>
                     <p>Shpjegime vizuale të koncepteve matematikore.</p>
                     <span class="status">Në përgatitje</span>
                 </div>
-
                 <div class="material">
                     <div class="material-icon">🧠</div>
                     <h3>Kuize</h3>
                     <p>Pyetje për kontrollin e njohurive.</p>
                     <span class="status">Në përgatitje</span>
                 </div>
-
             </div>
         </section>
-
         <section class="panel">
             <div class="section-heading">
                 <h2>Aktivitete interaktive</h2>
             </div>
-
             <div class="activity">
                 <h3>Matematika në praktikë</h3>
                 <p>
@@ -1165,7 +945,6 @@ footer p {
                 </p>
                 <span class="activity-label">Së shpejti në EDU SCIENCE</span>
             </div>
-
             <div class="info-box">
                 <p>
                     <strong>Mbaj mend:</strong> Çdo problem matematikor
@@ -1174,17 +953,13 @@ footer p {
                 </p>
             </div>
         </section>
-
     </aside>
-
 </main>
-
 <footer>
     <h3>EDU SCIENCE</h3>
     <p>Shkenca përmes dijes dhe teknologjisë.</p>
     <p>Krijuar nga Aurel Hada.</p>
     <p>© 2026 EDU SCIENCE – Të gjitha të drejtat e rezervuara.</p>
 </footer>
-
 </body>
 </html>
