@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso kuboidët në Matematikën 7. Njih elementet, faqet, brinjët, kulmet dhe përmasat e kuboidit përmes shembujve, simulimeve dhe ushtrimeve.">
+<title>Kuboidët | Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26364a;
+  --muted:#64748b;
+  --border:#dce7f2;
+  --white:#fff;
+  --green:#16865b;
+  --orange:#f59e0b;
+  --red:#dc3545;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f8fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c8d8ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:55px 7%;
+  color:white;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(69,214,197,.25),transparent 25%),
+    linear-gradient(120deg,#102b50,#1677d2);
+}
+.hero-inner{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:25px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,46px);
+  margin:0 0 12px;
+}
+.hero p{max-width:650px;color:#e1efff}
+.hero-visual{
+  text-align:center;
+  font-size:100px;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.2));
+}
+.container{
+  max-width:1050px;
+  margin:25px auto;
+  padding:0 18px;
+}
+.back{
+  display:inline-block;
+  margin:20px 0 0;
+  background:white;
+  color:var(--blue);
+  border:1px solid var(--border);
+  padding:10px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.back:hover{background:var(--light)}
+section.card{
+  background:white;
+  margin:22px 0;
+  padding:25px;
+  border-radius:17px;
+  border:1px solid var(--border);
+  box-shadow:0 5px 18px rgba(16,43,80,.05);
+}
+h2{
+  color:var(--navy);
+  margin-top:0;
+  font-size:25px;
+}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:10px 0}
+.situation{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  padding:18px;
+  border-radius:10px;
+}
+.outcomes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.outcome{
+  padding:16px;
+  border-radius:12px;
+  background:#f3f8ff;
+  border:1px solid var(--border);
+}
+.outcome strong{color:var(--blue);display:block;margin-bottom:6px}
+.definition{
+  background:#f0fbf9;
+  border-left:5px solid var(--cyan);
+  padding:16px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.formula{
+  background:var(--navy);
+  color:white;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  font-size:21px;
+  font-weight:bold;
+  margin:15px 0;
+}
+.example{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:14px 0;
+  background:#fff;
+}
+.answer{
+  background:#effaf5;
+  border-left:4px solid var(--green);
+  padding:12px;
+  margin-top:10px;
+  border-radius:7px;
+}
+.note{
+  background:#fff8e8;
+  border-left:4px solid var(--orange);
+  padding:13px;
+  border-radius:8px;
+  margin:14px 0;
+}
+.diagram{
+  background:#f7fbff;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-align:center;
+  overflow:hidden;
+}
+.diagram svg{max-width:100%;height:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf3ff;color:var(--navy)}
+.simulator{
+  background:#f1f7ff;
+  border:1px solid #cfe1f5;
+  padding:18px;
+  border-radius:14px;
+}
+.controls{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.control{
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+.control label{
+  display:block;
+  font-weight:bold;
+  color:var(--navy);
+  margin-bottom:5px;
+}
+input[type=number]{
+  width:100%;
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:16px;
+}
+.sim-result{
+  background:white;
+  border-radius:10px;
+  padding:14px;
+  margin-top:15px;
+  border:1px solid var(--border);
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  margin:14px 0;
+}
+.quiz-question label{
+  display:block;
+  padding:5px 0;
+  cursor:pointer;
+}
+.feedback{
+  margin-top:8px;
+  font-weight:bold;
+}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+.summary{
+  background:#eaf8f5;
+  border-radius:12px;
+  padding:18px;
+}
+footer{
+  margin-top:40px;
+  background:var(--navy);
+  color:#d7e6f7;
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+}
+@media(max-width:720px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{font-size:75px}
+  .outcomes{grid-template-columns:1fr}
+  .controls{grid-template-columns:1fr}
+  section.card{padding:18px}
+  nav{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+    <a href="matematike.html">▦ Matematikë</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Kuboidët</h1>
+      <p>
+        Njih kuboidin dhe kubin, zbulo faqet, brinjët dhe kulmet e tyre
+        dhe mëso si t'i dallosh në objektet që na rrethojnë.
+      </p>
+    </div>
+    <div class="hero-visual">📦</div>
+  </div>
+</div>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section class="card">
+  <h2>1. Situata problemore</h2>
+  <div class="situation">
+    Një nxënës dëshiron të vendosë libra në një kuti drejtkëndore.
+    Kutia ka gjatësi 30 cm, gjerësi 20 cm dhe lartësi 15 cm.
+    Ai vëren se kutia ka disa faqe drejtkëndore, brinjë dhe kulme.
+    <br><br>
+    <strong>Pyetje:</strong>
+    Çfarë trupi gjeometrik është kutia? Sa faqe, brinjë dhe kulme ka?
+    A mund të gjejmë trupa të ngjashëm në klasë dhe në shtëpi?
+  </div>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      Përkufizon kuboidin dhe kubin dhe i dallon në objekte të përditshme.
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      Identifikon faqet, brinjët, kulmet dhe përmasat e kuboidit.
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      Zbaton njohuritë për kuboidët në situata praktike dhe zgjidh problema me përmasat e tyre.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Çfarë është kuboidi?</h2>
+  <div class="definition">
+    <strong>Kuboidi</strong> është trup gjeometrik tredimensional që ka
+    6 faqe drejtkëndore, 12 brinjë dhe 8 kulme.
+    Faqet përballë të kuboidit janë të barabarta dhe paralele.
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 440 280" role="img" aria-label="Paraqitja e kuboidit me kulmet dhe përmasat">
+      <polygon points="90,80 265,80 335,35 160,35" fill="#bde9f4" stroke="#1677d2" stroke-width="2"/>
+      <polygon points="265,80 335,35 335,190 265,235" fill="#80b8e8" stroke="#1677d2" stroke-width="2"/>
+      <polygon points="90,80 265,80 265,235 90,235" fill="#d9edff" stroke="#1677d2" stroke-width="2"/>
+      <line x1="90" y1="80" x2="160" y2="35" stroke="#1677d2" stroke-width="2"/>
+      <line x1="160" y1="35" x2="335" y2="35" stroke="#1677d2" stroke-width="2"/>
+      <line x1="160" y1="35" x2="160" y2="190" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="160" y1="190" x2="335" y2="190" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="90" y1="235" x2="160" y2="190" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="160" y1="190" x2="265" y2="235" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="170" y="260" fill="#102b50" font-size="14" text-anchor="middle">Gjatësia</text>
+      <text x="350" y="115" fill="#102b50" font-size="13">Lartësia</text>
+      <text x="285" y="25" fill="#102b50" font-size="13">Gjerësia</text>
+      <circle cx="90" cy="80" r="4" fill="#102b50"/>
+      <circle cx="265" cy="80" r="4" fill="#102b50"/>
+      <circle cx="335" cy="35" r="4" fill="#102b50"/>
+      <circle cx="90" cy="235" r="4" fill="#102b50"/>
+      <circle cx="265" cy="235" r="4" fill="#102b50"/>
+    </svg>
+    <p><strong>Paraqitja e një kuboidi</strong></p>
+  </div>
+  <h3>Elementet e kuboidit</h3>
+  <ul>
+    <li><strong>Faqet:</strong> sipërfaqet e sheshta që kufizojnë kuboidin.</li>
+    <li><strong>Brinjët:</strong> segmentet ku takohen dy faqe.</li>
+    <li><strong>Kulmet:</strong> pikat ku takohen tri brinjë.</li>
+    <li><strong>Gjatësia:</strong> një nga përmasat e bazës.</li>
+    <li><strong>Gjerësia:</strong> përmasa tjetër e bazës.</li>
+    <li><strong>Lartësia:</strong> largësia ndërmjet bazës dhe faqes përballë saj.</li>
+  </ul>
+  <table>
+    <tr>
+      <th>Elementi</th>
+      <th>Numri</th>
+    </tr>
+    <tr><td>Faqet</td><td>6</td></tr>
+    <tr><td>Brinjët</td><td>12</td></tr>
+    <tr><td>Kulmet</td><td>8</td></tr>
+  </table>
+  <div class="note">
+    <strong>Kujdes:</strong> Kuboidi ka gjithmonë 6 faqe drejtkëndore.
+    Në vizatimin tredimensional disa brinjë mund të paraqiten me vija të ndërprera,
+    sepse ato ndodhen në pjesën e pasme dhe nuk shihen drejtpërdrejt.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Dallimi ndërmjet kuboidit dhe kubit</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 440 190" role="img" aria-label="Krahasimi i kuboidit me kubin">
+      <g stroke="#1677d2" stroke-width="2">
+        <polygon points="35,55 145,55 175,30 65,30" fill="#bde9f4"/>
+        <polygon points="145,55 175,30 175,130 145,155" fill="#80b8e8"/>
+        <polygon points="35,55 145,55 145,155 35,155" fill="#d9edff"/>
+        <line x1="35" y1="55" x2="65" y2="30"/>
+        <line x1="65" y1="30" x2="175" y2="30"/>
+        <polygon points="265,55 345,55 375,25 295,25" fill="#bde9f4"/>
+        <polygon points="345,55 375,25 375,105 345,135" fill="#80b8e8"/>
+        <polygon points="265,55 345,55 345,135 265,135" fill="#d9edff"/>
+        <line x1="265" y1="55" x2="295" y2="25"/>
+        <line x1="295" y1="25" x2="375" y2="25"/>
+      </g>
+      <text x="105" y="180" text-anchor="middle" font-size="15" fill="#102b50" font-weight="bold">KUBOID</text>
+      <text x="320" y="160" text-anchor="middle" font-size="15" fill="#102b50" font-weight="bold">KUB</text>
+    </svg>
+  </div>
+  <p>
+    <strong>Kubi</strong> është një rast i veçantë i kuboidit.
+    Ai ka 6 faqe katrore të barabarta dhe të gjitha 12 brinjët kanë të njëjtën gjatësi.
+  </p>
+  <table>
+    <tr>
+      <th>Kuboidi</th>
+      <th>Kubi</th>
+    </tr>
+    <tr>
+      <td>Faqet janë drejtkëndore.</td>
+      <td>Faqet janë katrore.</td>
+    </tr>
+    <tr>
+      <td>Gjatësia, gjerësia dhe lartësia mund të jenë të ndryshme.</td>
+      <td>Gjatësia, gjerësia dhe lartësia janë të barabarta.</td>
+    </tr>
+    <tr>
+      <td>Ka 6 faqe, 12 brinjë dhe 8 kulme.</td>
+      <td>Ka 6 faqe, 12 brinjë dhe 8 kulme.</td>
+    </tr>
+  </table>
+  <div class="note">
+    Çdo kub është kuboid, por jo çdo kuboid është kub.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Identifikimi i kuboidit</h3>
+    Një kuti këpucësh ka formën e një trupi me faqe drejtkëndore.
+    Çfarë trupi gjeometrik është?
+    <div class="answer">
+      <strong>Zgjidhja:</strong> Kutia e këpucëve ka formën e kuboidit.
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Numri i elementeve</h3>
+    Sa faqe, brinjë dhe kulme ka një kuboid?
+    <div class="answer">
+      <strong>Zgjidhja:</strong>
+      6 faqe, 12 brinjë dhe 8 kulme.
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Dallimi i kubit</h3>
+    Një trup ka të gjitha brinjët me gjatësi 5 cm.
+    Çfarë trupi është?
+    <div class="answer">
+      <strong>Zgjidhja:</strong> Është kub, sepse të gjitha brinjët janë të barabarta
+      dhe faqet janë katrore.
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Gjetja e përmasave</h3>
+    Një kuti ka gjatësi 18 cm, gjerësi 10 cm dhe lartësi 7 cm.
+    Cilat janë përmasat e saj?
+    <div class="answer">
+      <strong>Zgjidhja:</strong>
+      Gjatësia = 18 cm, gjerësia = 10 cm, lartësia = 7 cm.
+      Këto janë tri përmasat e kuboidit.
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 5 – Sa brinjë ka secili lloj?</h3>
+    Një kub dhe një kuboid vendosen pranë njëri-tjetrit.
+    Sa brinjë kanë gjithsej?
+    <div class="answer">
+      <strong>Zgjidhja:</strong>
+      Kubi ka 12 brinjë dhe kuboidi ka 12 brinjë.
+      12 + 12 = <strong>24 brinjë</strong>.
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 6 – Përmasat e një kutie</h3>
+    Një kuti ka bazën drejtkëndore me përmasa 25 cm dhe 12 cm.
+    Lartësia e saj është 8 cm. Cila është përmasa më e madhe?
+    <div class="answer">
+      <strong>Zgjidhja:</strong> Përmasat janë 25 cm, 12 cm dhe 8 cm.
+      Përmasa më e madhe është gjatësia 25 cm.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Simulim interaktiv – Ndërto kuboidin tënd</h2>
+  <p>
+    Ndrysho gjatësinë, gjerësinë dhe lartësinë.
+    Vëzhgo si ndryshon paraqitja e kuboidit dhe si llogaritet vëllimi i tij.
+  </p>
+  <div class="simulator">
+    <div class="controls">
+      <div class="control">
+        <label for="gjatesia">Gjatësia (cm)</label>
+        <input type="number" id="gjatesia" min="1" max="20" value="8">
+      </div>
+      <div class="control">
+        <label for="gjeresia">Gjerësia (cm)</label>
+        <input type="number" id="gjeresia" min="1" max="20" value="5">
+      </div>
+      <div class="control">
+        <label for="lartesia">Lartësia (cm)</label>
+        <input type="number" id="lartesia" min="1" max="20" value="4">
+      </div>
+    </div>
+    <button type="button" onclick="vizatoKuboidin()">Ndërto kuboidin</button>
+    <button type="button" onclick="vendosKub()">Shfaq kubin</button>
+    <button type="button" onclick="rivendos()">Rivendos</button>
+    <div class="diagram">
+      <svg id="kuboidSvg" viewBox="0 0 360 260" role="img" aria-label="Simulim i kuboidit">
+        <polygon id="faqjaSiper" points="70,70 220,70 270,35 120,35" fill="#bde9f4" stroke="#1677d2" stroke-width="2"/>
+        <polygon id="faqjaDjathtas" points="220,70 270,35 270,155 220,190" fill="#80b8e8" stroke="#1677d2" stroke-width="2"/>
+        <polygon id="faqjaPara" points="70,70 220,70 220,190 70,190" fill="#d9edff" stroke="#1677d2" stroke-width="2"/>
+        <text x="145" y="225" text-anchor="middle" fill="#102b50" font-size="13">Kuboidi</text>
+      </svg>
+    </div>
+    <div class="sim-result" id="rezultatiSimulimit" aria-live="polite">
+      Gjatësia: 8 cm | Gjerësia: 5 cm | Lartësia: 4 cm
+      <br>Vëllimi: 160 cm³
+    </div>
+  </div>
+  <div class="note">
+    <strong>Vërejtje:</strong> Në këtë simulim përdorim formulën e vëllimit
+    për të kuptuar hapësirën që zë kuboidi.
+    Vëllimi nuk është syprina e faqeve.
+  </div>
+</section>
+<section class="card">
+  <h2>7. Kuboidët në jetën e përditshme</h2>
+  <p>Kuboidi shfaqet në shumë objekte që përdorim çdo ditë.</p>
+  <table>
+    <tr>
+      <th>Objekti</th>
+      <th>Trupi gjeometrik</th>
+    </tr>
+    <tr><td>Libri</td><td>Kuboid</td></tr>
+    <tr><td>Kutia e këpucëve</td><td>Kuboid</td></tr>
+    <tr><td>Frigoriferi</td><td>Kuboid</td></tr>
+    <tr><td>Tulla drejtkëndore</td><td>Kuboid</td></tr>
+    <tr><td>Kubi i lojës</td><td>Kub</td></tr>
+    <tr><td>Kubi i Rubikut</td><td>Kub</td></tr>
+  </table>
+  <div class="example">
+    <h3>Problem praktik – Paketimi i librave</h3>
+    Një kuti paketimi ka formën e kuboidit. Brenda saj vendosen libra
+    me përmasa të ndryshme.
+    Pse është e rëndësishme të njihen gjatësia, gjerësia dhe lartësia e kutisë?
+    <div class="answer">
+      <strong>Përgjigjja:</strong> Përmasat ndihmojnë të kuptojmë nëse librat
+      mund të vendosen brenda kutisë dhe sa hapësirë ka ajo.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Ushtrime</h2>
+  <h3>Niveli bazë</h3>
+  <ol>
+    <li>Sa faqe ka kuboidi?</li>
+    <li>Sa brinjë ka kubi?</li>
+    <li>Sa kulme ka kuboidi?</li>
+    <li>Si quhet trupi që ka 6 faqe katrore të barabarta?</li>
+    <li>Jep dy shembuj objektesh në formë kuboidi.</li>
+  </ol>
+  <h3>Niveli mesatar</h3>
+  <ol start="6">
+    <li>Një kuboid ka gjatësi 12 cm, gjerësi 8 cm dhe lartësi 5 cm. Shkruaj tri përmasat e tij.</li>
+    <li>Shpjego dy dallime ndërmjet kubit dhe kuboidit.</li>
+    <li>Sa faqe kanë gjithsej dy kuboidë?</li>
+    <li>Një kuti ka përmasa 20 cm, 15 cm dhe 10 cm. Cila është përmasa më e vogël?</li>
+    <li>Një trup ka 6 faqe, 12 brinjë dhe 8 kulme. A mund të jetë kuboid? Shpjego.</li>
+  </ol>
+  <h3>Niveli i avancuar</h3>
+  <ol start="11">
+    <li>Një kuti ka gjatësi 30 cm, gjerësi 20 cm dhe lartësi 12 cm. Gjej vëllimin e saj.</li>
+    <li>Një kub ka brinjën 6 cm. Sa është vëllimi i tij?</li>
+    <li>Një kuti ka gjatësi 24 cm dhe gjerësi 10 cm. Lartësia është gjysma e gjatësisë. Gjej lartësinë.</li>
+    <li>Një depo ka formën e kuboidit. Shpjego cilat përmasa duhet të maten për të përshkruar madhësinë e saj.</li>
+    <li>Një nxënës thotë: “Çdo kuboid është kub”. A është i saktë pohimi? Argumentoje me një shembull.</li>
+  </ol>
+</section>
+<section class="card">
+  <h2>9. Testo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Sa faqe ka kuboidi?</strong>
+      <label><input type="radio" name="q1" value="a"> 4</label>
+      <label><input type="radio" name="q1" value="b"> 6</label>
+      <label><input type="radio" name="q1" value="c"> 8</label>
+      <div class="feedback" id="f1"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Sa brinjë ka kuboidi?</strong>
+      <label><input type="radio" name="q2" value="a"> 8</label>
+      <label><input type="radio" name="q2" value="b"> 10</label>
+      <label><input type="radio" name="q2" value="c"> 12</label>
+      <div class="feedback" id="f2"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Sa kulme ka kuboidi?</strong>
+      <label><input type="radio" name="q3" value="a"> 6</label>
+      <label><input type="radio" name="q3" value="b"> 8</label>
+      <label><input type="radio" name="q3" value="c"> 12</label>
+      <div class="feedback" id="f3"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Çfarë forme kanë faqet e kubit?</strong>
+      <label><input type="radio" name="q4" value="a"> Trekëndësha</label>
+      <label><input type="radio" name="q4" value="b"> Drejtkëndësha të ndryshëm</label>
+      <label><input type="radio" name="q4" value="c"> Katrorë</label>
+      <div class="feedback" id="f4"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Cili është pohimi i saktë?</strong>
+      <label><input type="radio" name="q5" value="a"> Çdo kub është kuboid.</label>
+      <label><input type="radio" name="q5" value="b"> Çdo kuboid është kub.</label>
+      <label><input type="radio" name="q5" value="c"> Kubi nuk ka kulme.</label>
+      <div class="feedback" id="f5"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Cilat janë tri përmasat kryesore të kuboidit?</strong>
+      <label><input type="radio" name="q6" value="a"> Gjatësia, gjerësia, lartësia</label>
+      <label><input type="radio" name="q6" value="b"> Brinjët, faqet, kulmet</label>
+      <label><input type="radio" name="q6" value="c"> Rrezja, diametri, lartësia</label>
+      <div class="feedback" id="f6"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>7. Një kub ka brinjën 4 cm. Sa është vëllimi i tij?</strong>
+      <label><input type="radio" name="q7" value="a"> 16 cm³</label>
+      <label><input type="radio" name="q7" value="b"> 48 cm³</label>
+      <label><input type="radio" name="q7" value="c"> 64 cm³</label>
+      <div class="feedback" id="f7"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>8. Cili objekt ka zakonisht formën e kuboidit?</strong>
+      <label><input type="radio" name="q8" value="a"> Topi</label>
+      <label><input type="radio" name="q8" value="b"> Kutia e këpucëve</label>
+      <label><input type="radio" name="q8" value="c"> Koni</label>
+      <div class="feedback" id="f8"></div>
+    </div>
+    <button type="button" onclick="kontrolloTestin()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="rivendosTestin()">Pastro testin</button>
+  </form>
+  <div class="sim-result" id="rezultatiTestit" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>10. Përmbledhje</h2>
+  <div class="summary">
+    <ul>
+      <li>Kuboidi është trup gjeometrik tredimensional.</li>
+      <li>Ai ka 6 faqe, 12 brinjë dhe 8 kulme.</li>
+      <li>Faqet përballë të kuboidit janë të barabarta dhe paralele.</li>
+      <li>Kubi është kuboid i veçantë me 6 faqe katrore të barabarta.</li>
+      <li>Tri përmasat kryesore të kuboidit janë gjatësia, gjerësia dhe lartësia.</li>
+      <li>Vëllimi i kuboidit llogaritet me formulën V = a · b · h.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+  <br>Matematikë 7 | Kuboidët
+</footer>
+<script>
+function vizatoKuboidin(){
+  const a=Number(document.getElementById("gjatesia").value);
+  const b=Number(document.getElementById("gjeresia").value);
+  const h=Number(document.getElementById("lartesia").value);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(h)||
+     a<1||b<1||h<1||a>20||b>20||h>20){
+    document.getElementById("rezultatiSimulimit").textContent=
+      "Vendos tri përmasa nga 1 deri në 20 cm.";
+    return;
+  }
+  const scale= Math.min(170/a, 100/b, 130/h);
+  const w=a*scale;
+  const d=b*scale*0.42;
+  const hh=h*scale;
+  const totalW=w+d;
+  const totalH=hh+d;
+  const x=(360-totalW)/2;
+  const y=(245-totalH)/2+d;
+  const p1=[x,y];
+  const p2=[x+w,y];
+  const p3=[x+w,y-hh];
+  const p4=[x,y-hh];
+  const p5=[x+d,y-d-hh];
+  const p6=[x+w+d,y-d-hh];
+  const p7=[x+w+d,y-d];
+  const p8=[x+d,y-d];
+  const pts=p=>p.map(v=>v.toFixed(1)).join(",");
+  const polygon=(arr)=>arr.map(pts).join(" ");
+  document.getElementById("faqjaSiper").setAttribute(
+    "points",polygon([p4,p3,p6,p5])
+  );
+  document.getElementById("faqjaDjathtas").setAttribute(
+    "points",polygon([p3,p2,p7,p6])
+  );
+  document.getElementById("faqjaPara").setAttribute(
+    "points",polygon([p4,p3,p2,p1])
+  );
+  const svg=document.getElementById("kuboidSvg");
+  let labels=svg.querySelector("#dimensionLabels");
+  if(!labels){
+    labels=document.createElementNS("http://www.w3.org/2000/svg","g");
+    labels.setAttribute("id","dimensionLabels");
+    svg.appendChild(labels);
+  }
+  labels.innerHTML=
+    '<text x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle" font-size="12" fill="#102b50">a = '+a+' cm</text>'+
+    '<text x="'+(x+w+d+8)+'" y="'+(y-hh/2)+'" font-size="12" fill="#102b50">h = '+h+'</text>'+
+    '<text x="'+(x+d/2)+'" y="'+(y-hh-d-8)+'" font-size="12" fill="#102b50">b = '+b+'</text>';
+  const V=a*b*h;
+  document.getElementById("rezultatiSimulimit").innerHTML=
+    "<strong>Përmasat e kuboidit:</strong><br>"+
+    "Gjatësia = "+a+" cm<br>"+
+    "Gjerësia = "+b+" cm<br>"+
+    "Lartësia = "+h+" cm<br><br>"+
+    "<strong>Vëllimi:</strong> V = a × b × h = "+
+    a+" × "+b+" × "+h+" = <strong>"+V+" cm³</strong>";
+}
+function vendosKub(){
+  document.getElementById("gjatesia").value=6;
+  document.getElementById("gjeresia").value=6;
+  document.getElementById("lartesia").value=6;
+  vizatoKuboidin();
+}
+function rivendos(){
+  document.getElementById("gjatesia").value=8;
+  document.getElementById("gjeresia").value=5;
+  document.getElementById("lartesia").value=4;
+  vizatoKuboidin();
+}
+function kontrolloTestin(){
+  const sakte={
+    q1:"b",q2:"c",q3:"b",q4:"c",
+    q5:"a",q6:"a",q7:"c",q8:"b"
+  };
+  let piket=0;
+  let tePlota=Object.keys(sakte).length;
+  for(let i=1;i<=tePlota;i++){
+    const zgjedhur=document.querySelector('input[name="q'+i+'"]:checked');
+    const feedback=document.getElementById("f"+i);
+    if(zgjedhur && zgjedhur.value===sakte["q"+i]){
+      piket++;
+      feedback.textContent="Saktë!";
+      feedback.className="feedback correct";
+    }else{
+      feedback.textContent="Gabim. Përgjigjja e saktë është: "+
+        sakte["q"+i].toUpperCase()+".";
+      feedback.className="feedback incorrect";
+    }
+  }
+  const perqindja=Math.round(piket/tePlota*100);
+  let mesazh="";
+  if(perqindja>=90) mesazh="Shkëlqyeshëm! I ke përvetësuar shumë mirë njohuritë.";
+  else if(perqindja>=70) mesazh="Punë e mirë! Vazhdo të ushtrohesh.";
+  else if(perqindja>=50) mesazh="Ke njohuri bazë, por duhet të përsëritësh disa koncepte.";
+  else mesazh="Rilexo shpjegimin dhe provo përsëri.";
+  document.getElementById("rezultatiTestit").innerHTML=
+    "<h3>Rezultati yt: "+piket+" / "+tePlota+"</h3>"+
+    "<strong>"+perqindja+"%</strong><br>"+mesazh;
+}
+function rivendosTestin(){
+  for(let i=1;i<=8;i++){
+    const f=document.getElementById("f"+i);
+    f.textContent="";
+    f.className="feedback";
+  }
+  document.getElementById("rezultatiTestit").innerHTML="";
+}
+vizatoKuboidin();
+</script>
+</body>
+</html>
