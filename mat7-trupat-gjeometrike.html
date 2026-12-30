@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Trupat gjeometrikë për Matematikën 7: kubi, kuboidi, prizmi, piramida, cilindri, koni dhe sfera. Teori, situata të nxëni, rezultate, simulime dhe ushtrime.">
+<title>Trupat gjeometrikë | Matematikë 7 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f1;
+  --green:#15966b;
+  --red:#d94b4b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{font-size:22px;font-weight:800}
+.brand span{color:var(--cyan)}
+.brand small{
+  display:block;
+  font-size:11px;
+  font-weight:400;
+  color:#c7d8eb;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1264ad);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"◻ △ ◇ ○";
+  position:absolute;
+  right:4%;
+  top:20px;
+  font-size:65px;
+  color:rgba(255,255,255,.12);
+  letter-spacing:12px;
+  transform:rotate(-12deg);
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 14px}
+.hero p{font-size:17px;max-width:720px;color:#e0edfa}
+.hero-tag{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#8ff5e7;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:13px;
+  margin-bottom:14px;
+}
+.container{
+  max-width:1200px;
+  margin:25px auto;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:245px 1fr;
+  gap:22px;
+  align-items:start;
+}
+.sidebar{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  position:sticky;
+  top:15px;
+}
+.sidebar h3{color:var(--navy);margin:0 0 12px}
+.sidebar a{
+  display:block;
+  padding:9px 10px;
+  color:#38516c;
+  text-decoration:none;
+  border-radius:7px;
+  font-size:13px;
+  margin:3px 0;
+}
+.sidebar a:hover{background:#eaf4ff;color:var(--blue)}
+.content{min-width:0}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  background:var(--blue);
+  padding:11px 17px;
+  border-radius:8px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+.back:hover{background:var(--navy)}
+section.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px rgba(16,43,80,.04);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#175b9d}
+.formula{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  padding:13px 16px;
+  border-radius:7px;
+  margin:14px 0;
+  font-weight:600;
+}
+.note{
+  background:#eafaf6;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:7px;
+  margin:14px 0;
+}
+.example{
+  background:#f7faff;
+  border:1px solid #dceafa;
+  border-radius:10px;
+  padding:15px;
+  margin:13px 0;
+}
+.example strong{color:var(--blue)}
+.diagram{
+  display:block;
+  width:100%;
+  max-width:520px;
+  height:auto;
+  margin:15px auto;
+  background:#fbfdff;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.simulation{
+  border:1px solid #cbddec;
+  background:#f8fbff;
+  border-radius:12px;
+  padding:16px;
+  margin:18px 0;
+}
+.simulation h3{margin-top:0}
+.sim-controls{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.sim-control{flex:1 1 180px;min-width:0}
+.sim-control label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  color:#34516f;
+  margin-bottom:5px;
+}
+.sim-control input,.sim-control select{
+  width:100%;
+  accent-color:var(--blue);
+}
+.sim-control select{
+  padding:9px;
+  border:1px solid #cbddec;
+  border-radius:7px;
+  background:white;
+}
+.sim-canvas{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+}
+.sim-canvas svg{width:100%;height:auto;display:block}
+.sim-status{
+  background:#eaf4ff;
+  padding:10px;
+  border-radius:7px;
+  margin-top:10px;
+  font-size:14px;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 15px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+  border-bottom:1px solid var(--border);
+  padding:13px 0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.quiz-result{
+  margin-top:15px;
+  padding:13px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.exercise-level{
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:bold;
+}
+.basic{background:#e5f5ec;color:#16764e}
+.medium{background:#fff3d9;color:#94610b}
+.advanced{background:#fce8e8;color:#a52d2d}
+.answer{
+  background:#f3f7fb;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+.answer summary{cursor:pointer;font-weight:bold;color:var(--blue)}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:14px 0;
+  font-size:14px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:9px;
+  text-align:left;
+}
+th{background:#edf6ff;color:var(--navy)}
+footer{
+  background:var(--navy);
+  color:#d4e4f5;
+  text-align:center;
+  padding:24px 15px;
+  margin-top:30px;
+  font-size:13px;
+}
+@media(max-width:850px){
+  .container{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .sidebar a{display:inline-block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">EDU <span>SCIENCE</span>
+    <small>Shkenca përmes dijes dhe teknologjisë.</small>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">MATEMATIKË • KLASA 7</div>
+    <h1>Trupat gjeometrikë</h1>
+    <p>Eksploro trupat gjeometrikë, dallojini sipas vetive të tyre dhe mëso si të llogaritësh sipërfaqen dhe vëllimin e tyre.</p>
+  </div>
+</div>
+
+<div class="container">
+<aside class="sidebar">
+  <h3>Në këtë mësim</h3>
+  <a href="#situata">Situata e të nxënit</a>
+  <a href="#rezultatet">Rezultatet e të nxënit</a>
+  <a href="#hyrje">Njohim trupat</a>
+  <a href="#elementet">Elementet e trupave</a>
+  <a href="#formulat">Sipërfaqja dhe vëllimi</a>
+  <a href="#simulimet">Simulimet interaktive</a>
+  <a href="#shembuj">Shembuj të zgjidhur</a>
+  <a href="#jeta">Lidhja me jetën</a>
+  <a href="#ushtrime">Ushtrime</a>
+  <a href="#test">Test kontrolli</a>
+  <a href="#permbledhje">Përmbledhje</a>
+</aside>
+
+<main class="content">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+
+<section class="card" id="situata">
+<h2>1. Situata e të nxënit</h2>
+<p>Imagjino sikur po ndihmon në projektimin e një këndi leximi në shkollë. Në të duhet të vendosen një kuti për libra, një top dekorativ, një kuti lapsash cilindrike dhe një dekorim në formë piramide.</p>
+<p>Objektet kanë forma të ndryshme. Disa kanë faqe të sheshta, disa kanë sipërfaqe të lakuara dhe disa kanë të dyja.</p>
+<p><strong>Pyetje për diskutim:</strong></p>
+<ul>
+<li>Cilat objekte kanë formën e kubit ose kuboidit?</li>
+<li>Cili objekt i ngjan cilindrit?</li>
+<li>Cili objekt ka sipërfaqe të lakuar në çdo drejtim?</li>
+<li>Si mund të llogarisim hapësirën që zë kutia e librave?</li>
+<li>Si mund të përcaktojmë sasinë e materialit që nevojitet për të mbështjellë një kuti?</li>
+</ul>
+<div class="note">
+<strong>Detyra:</strong> Identifiko trupat gjeometrikë në objektet e përditshme dhe shpjego se cilat veti të tyre të ndihmojnë t'i dallosh.
+</div>
+</section>
+
+<section class="card" id="rezultatet">
+<h2>2. Rezultatet e të nxënit</h2>
+
+<h3>Niveli bazë</h3>
+<ul>
+<li>Identifikon dhe emërton trupat kryesorë gjeometrikë: kubin, kuboidin, prizmin, piramidën, cilindrin, konin dhe sferën.</li>
+</ul>
+
+<h3>Niveli mesatar</h3>
+<ul>
+<li>Dallon dhe përshkruan elementet e trupave gjeometrikë, si faqet, brinjët, kulmet, bazat dhe lartësitë.</li>
+</ul>
+
+<h3>Niveli i lartë</h3>
+<ul>
+<li>Zbaton formulat për llogaritjen e sipërfaqes dhe vëllimit të trupave gjeometrikë dhe zgjidh problema që lidhen me situata nga jeta e përditshme.</li>
+</ul>
+
+<div class="note">
+<strong>Fjalë kyçe:</strong> trup gjeometrik, faqe, brinjë, kulm, bazë, lartësi, sipërfaqe, vëllim.
+</div>
+</section>
+
+<section class="card" id="hyrje">
+<h2>3. Njohim trupat gjeometrikë</h2>
+<p>Trupi gjeometrik është një figurë në hapësirë që ka tri përmasa: gjatësinë, gjerësinë dhe lartësinë. Ai zë një pjesë të hapësirës dhe ka vëllim.</p>
+
+<h3>Kubi</h3>
+<p>Kubi ka gjashtë faqe katrore të barabarta, dymbëdhjetë brinjë të barabarta dhe tetë kulme.</p>
+<svg class="diagram" viewBox="0 0 420 230">
+<polygon points="120,65 245,65 245,175 120,175" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+<polygon points="120,65 165,25 290,25 245,65" fill="#c5e4ff" stroke="#1677d2" stroke-width="2.5"/>
+<polygon points="245,65 290,25 290,135 245,175" fill="#9dcdf5" stroke="#1677d2" stroke-width="2.5"/>
+<text x="175" y="200" text-anchor="middle" fill="#102b50" font-size="14">Kubi</text>
+</svg>
+
+<h3>Kuboidi</h3>
+<p>Kuboidi ka gjashtë faqe drejtkëndore. Faqet përballë janë të barabarta.</p>
+<svg class="diagram" viewBox="0 0 420 230">
+<polygon points="75,75 270,75 270,165 75,165" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+<polygon points="75,75 125,35 320,35 270,75" fill="#c5e4ff" stroke="#1677d2" stroke-width="2.5"/>
+<polygon points="270,75 320,35 320,125 270,165" fill="#9dcdf5" stroke="#1677d2" stroke-width="2.5"/>
+<text x="195" y="195" text-anchor="middle" fill="#102b50" font-size="14">Kuboidi</text>
+</svg>
+
+<h3>Prizmi</h3>
+<p>Prizmi ka dy baza paralele dhe të barabarta. Faqet anësore të një prizmi të drejtë janë drejtkëndësha.</p>
+<svg class="diagram" viewBox="0 0 420 230">
+<polygon points="100,65 150,35 205,65 205,150 150,180 100,150" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+<polygon points="200,65 250,35 305,65 305,150 250,180 200,150" fill="#b8ddfb" stroke="#1677d2" stroke-width="2.5"/>
+<path d="M100 65 L200 65 M150 35 L250 35 M205 65 L305 65 M205 150 L305 150 M150 180 L250 180 M100 150 L200 150" stroke="#1677d2" stroke-width="2.5" fill="none"/>
+<text x="205" y="210" text-anchor="middle" fill="#102b50" font-size="14">Prizëm trekëndor i paraqitur në mënyrë skematike</text>
+</svg>
+
+<h3>Piramida</h3>
+<p>Piramida ka një bazë shumëkëndore dhe faqe anësore trekëndore që bashkohen në një kulm të përbashkët.</p>
+<svg class="diagram" viewBox="0 0 420 230">
+<polygon points="210,25 90,165 320,165" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+<path d="M210 25 L165 190 L90 165 M210 25 L165 190 L320 165" fill="#c5e4ff" stroke="#1677d2" stroke-width="2.5"/>
+<path d="M90 165 L165 190 L320 165" stroke="#1677d2" stroke-width="2.5" fill="none"/>
+<text x="205" y="215" text-anchor="middle" fill="#102b50" font-size="14">Piramidë – paraqitje skematike</text>
+</svg>
+
+<h3>Cilindri</h3>
+<p>Cilindri ka dy baza rrethore të barabarta dhe paralele, të lidhura nga një sipërfaqe anësore e lakuar.</p>
+<svg class="diagram" viewBox="0 0 420 230">
+<path d="M120 55 C120 20 300 20 300 55 L300 165 C300 200 120 200 120 165 Z" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+<ellipse cx="210" cy="55" rx="90" ry="30" fill="#c5e4ff" stroke="#1677d2" stroke-width="2.5"/>
+<path d="M120 165 C120 200 300 200 300 165" fill="none" stroke="#1677d2" stroke-width="2.5"/>
+<text x="210" y="220" text-anchor="middle" fill="#102b50" font-size="14">Cilindri</text>
+</svg>
+
+<h3>Koni</h3>
+<p>Koni ka një bazë rrethore dhe një sipërfaqe anësore të lakuar që përfundon në një kulm.</p>
+<svg class="diagram" viewBox="0 0 420 230">
+<path d="M210 25 L105 170 C105 205 315 205 315 170 Z" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+<ellipse cx="210" cy="170" rx="105" ry="30" fill="#c5e4ff" stroke="#1677d2" stroke-width="2.5"/>
+<path d="M105 170 C105 205 315 205 315 170" fill="none" stroke="#1677d2" stroke-width="2.5"/>
+<text x="210" y="220" text-anchor="middle" fill="#102b50" font-size="14">Koni</text>
+</svg>
+
+<h3>Sfera</h3>
+<p>Sfera është trup i rrumbullakët, i kufizuar nga një sipërfaqe e lakuar. Ajo nuk ka faqe të sheshta, brinjë ose kulme.</p>
+<svg class="diagram" viewBox="0 0 420 230">
+<circle cx="210" cy="110" r="85" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+<ellipse cx="210" cy="110" rx="85" ry="27" fill="none" stroke="#1677d2" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M210 25 C160 55 160 165 210 195" fill="none" stroke="#1677d2" stroke-width="1.5" opacity=".7"/>
+<text x="210" y="220" text-anchor="middle" fill="#102b50" font-size="14">Sfera</text>
+</svg>
+</section>
+
+<section class="card" id="elementet">
+<h2>4. Elementet e trupave gjeometrikë</h2>
+<ul>
+<li><strong>Faqja:</strong> sipërfaqja që kufizon trupin.</li>
+<li><strong>Brinja:</strong> segmenti ku takohen dy faqe.</li>
+<li><strong>Kulmi:</strong> pika ku takohen disa brinjë.</li>
+<li><strong>Baza:</strong> faqja ose faqet mbi të cilat mbështetet ose përcaktohet trupi.</li>
+<li><strong>Lartësia:</strong> largësia pingule ndërmjet bazave ose nga kulmi te baza, sipas trupit.</li>
+</ul>
+
+<table>
+<tr><th>Trupi</th><th>Faqe</th><th>Brinjë</th><th>Kulme</th></tr>
+<tr><td>Kubi</td><td>6</td><td>12</td><td>8</td></tr>
+<tr><td>Kuboidi</td><td>6</td><td>12</td><td>8</td></tr>
+<tr><td>Prizmi trekëndor</td><td>5</td><td>9</td><td>6</td></tr>
+<tr><td>Piramida me bazë katrore</td><td>5</td><td>8</td><td>5</td></tr>
+</table>
+
+<div class="note">
+Cilindri, koni dhe sfera kanë sipërfaqe të lakuara. Për këtë arsye, elementet e tyre nuk numërohen në të njëjtën mënyrë si faqet, brinjët dhe kulmet e shumëfaqëshave.
+</div>
+</section>
+
+<section class="card" id="formulat">
+<h2>5. Sipërfaqja dhe vëllimi</h2>
+<p><strong>Sipërfaqja</strong> tregon madhësinë e sipërfaqes që mbulon trupin. Ajo matet me njësi katrore, si cm² ose m².</p>
+<p><strong>Vëllimi</strong> tregon hapësirën që zë trupi. Ai matet me njësi kubike, si cm³ ose m³.</p>
+
+<h3>Kubi</h3>
+<p>Le të jetë a gjatësia e brinjës.</p>
+<div class="formula">
+>Sipërfaqja: S = 6a²
+<br>
+Vëllimi: V = a³
+</div>
+
+<h3>Kuboidi</h3>
+<p>Le të jenë a gjatësia, b gjerësia dhe h lartësia.</p>
+<div class="formula">
+Sipërfaqja: S = 2(ab + ah + bh)
+<br>
+Vëllimi: V = a × b × h
+</div>
+
+<h3>Prizmi i drejtë</h3>
+<div class="formula">
+Vëllimi: V = S<sub>b</sub> × h
+<br>
+Sipërfaqja e përgjithshme: S = 2S<sub>b</sub> + S<sub>anësore</sub>
+</div>
+<p>S<sub>b</sub> është sipërfaqja e bazës dhe h është lartësia e prizmit.</p>
+
+<h3>Cilindri</h3>
+<div class="formula">
+Vëllimi: V = πr²h
+<br>
+Sipërfaqja e përgjithshme: S = 2πr² + 2πrh
+</div>
+<p>r është rrezja e bazës dhe h është lartësia. Për llogaritje mund të përdorim π ≈ 3,14.</p>
+
+<div class="note">
+Në këtë mësim përqendrohemi te llogaritjet bazë të kubit dhe kuboidit. Formulat e trupave të tjerë përdoren për të kuptuar lidhjen midis bazës, lartësisë, sipërfaqes dhe vëllimit.
+</div>
+</section>
+
+<section class="card" id="simulimet">
+<h2>6. Laboratori interaktiv – Eksploro trupat</h2>
+<p>Zgjidh trupin dhe ndrysho përmasat për të parë si ndikojnë ato në vëllim dhe sipërfaqe.</p>
+
+<div class="simulation">
+<h3>Simulimi 1 – Kubi</h3>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Brinja a: <span id="cubeAVal">4</span> cm</label>
+<input type="range" id="cubeA" min="1" max="10" value="4">
+</div>
+</div>
+<div class="sim-canvas"><svg id="cubeSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="cubeStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 2 – Kuboidi</h3>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Gjatësia a: <span id="cubLVal">6</span> cm</label>
+<input type="range" id="cubL" min="2" max="12" value="6">
+</div>
+<div class="sim-control">
+<label>Gjerësia b: <span id="cubWVal">4</span> cm</label>
+<input type="range" id="cubW" min="2" max="10" value="4">
+</div>
+<div class="sim-control">
+<label>Lartësia h: <span id="cubHVal">3</span> cm</label>
+<input type="range" id="cubH" min="2" max="10" value="3">
+</div>
+</div>
+<div class="sim-canvas"><svg id="cubSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="cubStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 3 – Prizmi trekëndor</h3>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Baza e trekëndëshit: <span id="prBVal">6</span> cm</label>
+<input type="range" id="prB" min="3" max="10" value="6">
+</div>
+<div class="sim-control">
+<label>Lartësia e trekëndëshit: <span id="prHVal">4</span> cm</label>
+<input type="range" id="prH" min="2" max="8" value="4">
+</div>
+<div class="sim-control">
+<label>Gjatësia e prizmit: <span id="prLVal">8</span> cm</label>
+<input type="range" id="prL" min="3" max="12" value="8">
+</div>
+</div>
+<div class="sim-canvas"><svg id="prSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="prStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 4 – Piramida me bazë katrore</h3>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Brinja e bazës: <span id="pyrAVal">6</span> cm</label>
+<input type="range" id="pyrA" min="3" max="10" value="6">
+</div>
+<div class="sim-control">
+<label>Lartësia: <span id="pyrHVal">7</span> cm</label>
+<input type="range" id="pyrH" min="3" max="12" value="7">
+</div>
+</div>
+<div class="sim-canvas"><svg id="pyrSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="pyrStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 5 – Cilindri</h3>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Rrezja r: <span id="cylRVal">3</span> cm</label>
+<input type="range" id="cylR" min="1" max="6" value="3">
+</div>
+<div class="sim-control">
+<label>Lartësia h: <span id="cylHVal">7</span> cm</label>
+<input type="range" id="cylH" min="2" max="12" value="7">
+</div>
+</div>
+<div class="sim-canvas"><svg id="cylSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="cylStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 6 – Koni</h3>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Rrezja r: <span id="coneRVal">4</span> cm</label>
+<input type="range" id="coneR" min="1" max="7" value="4">
+</div>
+<div class="sim-control">
+<label>Lartësia h: <span id="coneHVal">8</span> cm</label>
+<input type="range" id="coneH" min="2" max="12" value="8">
+</div>
+</div>
+<div class="sim-canvas"><svg id="coneSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="coneStatus"></div>
+</div>
+
+<div class="simulation">
+<h3>Simulimi 7 – Sfera</h3>
+<div class="sim-controls">
+<div class="sim-control">
+<label>Rrezja r: <span id="sphereRVal">5</span> cm</label>
+<input type="range" id="sphereR" min="1" max="8" value="5">
+</div>
+</div>
+<div class="sim-canvas"><svg id="sphereSvg" viewBox="0 0 360 220"></svg></div>
+<div class="sim-status" id="sphereStatus"></div>
+</div>
+</section>
+
+<section class="card" id="shembuj">
+<h2>7. Shembuj të zgjidhur</h2>
+
+<div class="example">
+<strong>Shembulli 1 – Vëllimi i kubit</strong>
+<p>Një kub ka brinjën 5 cm. Gjej vëllimin.</p>
+<p>V = a³ = 5 × 5 × 5 = <strong>125 cm³</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 2 – Sipërfaqja e kubit</strong>
+<p>Një kub ka brinjën 4 cm. Gjej sipërfaqen e përgjithshme.</p>
+<p>S = 6a² = 6 × 4² = 6 × 16 = <strong>96 cm²</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 3 – Vëllimi i kuboidit</strong>
+<p>Një kuti ka gjatësi 8 cm, gjerësi 5 cm dhe lartësi 3 cm. Gjej vëllimin.</p>
+<p>V = a × b × h = 8 × 5 × 3 = <strong>120 cm³</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 4 – Sipërfaqja e kuboidit</strong>
+<p>Një kuboid ka përmasa 6 cm, 4 cm dhe 3 cm. Gjej sipërfaqen.</p>
+<p>S = 2(ab + ah + bh)</p>
+<p>S = 2(6 × 4 + 6 × 3 + 4 × 3)</p>
+<p>S = 2(24 + 18 + 12) = 2 × 54 = <strong>108 cm²</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 5 – Vëllimi i prizmit trekëndor</strong>
+<p>Baza e prizmit është trekëndësh me bazë 6 cm dhe lartësi 4 cm. Gjatësia e prizmit është 10 cm.</p>
+<p>S<sub>b</sub> = (6 × 4) : 2 = 12 cm².</p>
+<p>V = S<sub>b</sub> × h = 12 × 10 = <strong>120 cm³</strong>.</p>
+</div>
+
+<div class="example">
+<strong>Shembulli 6 – Vëllimi i cilindrit</strong>
+<p>Një cilindër ka rreze 2 cm dhe lartësi 5 cm. Përdor π = 3,14.</p>
+<p>V = πr²h = 3,14 × 2² × 5</p>
+<p>V = 3,14 × 4 × 5 = <strong>62,8 cm³</strong>.</p>
+</div>
+</section>
+
+<section class="card" id="jeta">
+<h2>8. Trupat gjeometrikë në jetën e përditshme</h2>
+<ul>
+<li>Kubi: zari, disa kuti dhe kube lodrash.</li>
+<li>Kuboidi: kutia e këpucëve, libri dhe dollapi.</li>
+<li>Prizmi: disa ambalazhe dhe forma arkitekturore.</li>
+<li>Piramida: disa monumente dhe modele dekorative.</li>
+<li>Cilindri: kanaçja, gota cilindrike dhe tubat.</li>
+<li>Koni: koni i trafikut dhe disa kapela feste.</li>
+<li>Sfera: topi dhe disa objekte dekorative.</li>
+</ul>
+
+<div class="example">
+<strong>Situatë praktike – Kutia e dhuratës</strong>
+<p>Do të mbështjellim një kuti në formë kuboidi me gjatësi 20 cm, gjerësi 10 cm dhe lartësi 8 cm. Sa sipërfaqe letre duhet, nëse nuk llogarisim mbivendosjen?</p>
+<p>S = 2(ab + ah + bh)</p>
+<p>S = 2(20 × 10 + 20 × 8 + 10 × 8)</p>
+<p>S = 2(200 + 160 + 80) = <strong>880 cm²</strong>.</p>
+<p>Pra, nevojiten të paktën 880 cm² letër.</p>
+</div>
+
+<div class="example">
+<strong>Situatë praktike – Akuariumi</strong>
+<p>Një akuarium në formë kuboidi ka gjatësi 40 cm, gjerësi 25 cm dhe lartësi 30 cm. Sa është vëllimi i tij?</p>
+<p>V = 40 × 25 × 30 = <strong>30 000 cm³</strong>.</p>
+<p>Meqë 1000 cm³ = 1 litër, vëllimi është 30 litra.</p>
+</div>
+</section>
+
+<section class="card" id="ushtrime">
+<h2>9. Ushtrime për përforcim</h2>
+<p>Zgjidhi ushtrimet dhe pastaj kontrollo zgjidhjet.</p>
+
+<h3><span class="exercise-level basic">Niveli 1 – Bazë</span></h3>
+<ol>
+<li>Sa faqe, brinjë dhe kulme ka kubi?</li>
+<li>Sa faqe ka kuboidi?</li>
+<li>Një kub ka brinjën 3 cm. Gjej vëllimin.</li>
+<li>Një kub ka brinjën 5 cm. Gjej sipërfaqen e përgjithshme.</li>
+<li>Me cilin trup gjeometrik ngjan një kanaçe?</li>
+</ol>
+<details class="answer">
+<summary>Shfaq zgjidhjet</summary>
+<ol>
+<li>6 faqe, 12 brinjë dhe 8 kulme.</li>
+<li>6 faqe.</li>
+<li>V = 3³ = 27 cm³.</li>
+<li>S = 6 × 5² = 150 cm².</li>
+<li>Me cilindrin.</li>
+</ol>
+</details>
+
+<h3><span class="exercise-level medium">Niveli 2 – Mesatar</span></h3>
+<ol start="6">
+<li>Një kuboid ka përmasa 7 cm, 4 cm dhe 3 cm. Gjej vëllimin.</li>
+<li>Një kuboid ka përmasa 5 cm, 4 cm dhe 2 cm. Gjej sipërfaqen.</li>
+<li>Baza e një prizmi ka sipërfaqe 15 cm² dhe lartësia e prizmit është 8 cm. Gjej vëllimin.</li>
+<li>Një cilindër ka rreze 3 cm dhe lartësi 4 cm. Gjej vëllimin duke përdorur π = 3,14.</li>
+<li>Një kuti në formë kuboidi ka përmasa 12 cm, 8 cm dhe 5 cm. Gjej vëllimin.</li>
+</ol>
+<details class="answer">
+<summary>Shfaq zgjidhjet</summary>
+<ol start="6">
+<li>V = 7 × 4 × 3 = 84 cm³.</li>
+<li>S = 2(5 × 4 + 5 × 2 + 4 × 2) = 2(20 + 10 + 8) = 76 cm².</li>
+<li>V = 15 × 8 = 120 cm³.</li>
+<li>V = 3,14 × 3² × 4 = 113,04 cm³.</li>
+<li>V = 12 × 8 × 5 = 480 cm³.</li>
+</ol>
+</details>
+
+<h3><span class="exercise-level advanced">Niveli 3 – I avancuar</span></h3>
+<ol start="11">
+<li>Një kub ka vëllimin 216 cm³. Gjej gjatësinë e brinjës.</li>
+<li>Një kuboid ka vëllimin 360 cm³. Gjatësia është 10 cm dhe gjerësia 6 cm. Gjej lartësinë.</li>
+<li>Një kuti ka përmasa 15 cm, 10 cm dhe 8 cm. Sa letër duhet për ta mbështjellë plotësisht, pa mbivendosje?</li>
+<li>Një prizëm trekëndor ka bazën trekëndësh me bazë 8 cm dhe lartësi 5 cm. Gjatësia e prizmit është 12 cm. Gjej vëllimin.</li>
+<li>Një rezervuar në formë kuboidi ka përmasa 2 m, 1,5 m dhe 1 m. Sa metra kub ujë mund të mbajë kur mbushet plotësisht?</li>
+</ol>
+<details class="answer">
+<summary>Shfaq zgjidhjet</summary>
+<ol start="11">
+<li>a³ = 216, prandaj a = 6 cm.</li>
+<li>360 = 10 × 6 × h. Pra h = 360 : 60 = 6 cm.</li>
+<li>S = 2(15 × 10 + 15 × 8 + 10 × 8) = 2(150 + 120 + 80) = 700 cm².</li>
+<li>Sb = (8 × 5) : 2 = 20 cm². V = 20 × 12 = 240 cm³.</li>
+<li>V = 2 × 1,5 × 1 = 3 m³.</li>
+</ol>
+</details>
+</section>
+
+<section class="card" id="test">
+<h2>10. Test kontrolli</h2>
+<p>Zgjidh alternativën e saktë.</p>
+<form id="quizForm">
+<div class="quiz-question">
+<strong>1. Sa kulme ka kubi?</strong>
+<label><input type="radio" name="q1" value="a"> 6</label>
+<label><input type="radio" name="q1" value="b"> 8</label>
+<label><input type="radio" name="q1" value="c"> 12</label>
+</div>
+<div class="quiz-question">
+<strong>2. Cili trup ka dy baza rrethore të barabarta dhe paralele?</strong>
+<label><input type="radio" name="q2" value="a"> Koni</label>
+<label><input type="radio" name="q2" value="b"> Sfera</label>
+<label><input type="radio" name="q2" value="c"> Cilindri</label>
+</div>
+<div class="quiz-question">
+<strong>3. Cila është formula e vëllimit të kubit?</strong>
+<label><input type="radio" name="q3" value="a"> V = a³</label>
+<label><input type="radio" name="q3" value="b"> V = 6a²</label>
+<label><input type="radio" name="q3" value="c"> V = 4a</label>
+</div>
+<div class="quiz-question">
+<strong>4. Sa është vëllimi i kuboidit me përmasa 4 cm, 3 cm dhe 2 cm?</strong>
+<label><input type="radio" name="q4" value="a"> 9 cm³</label>
+<label><input type="radio" name="q4" value="b"> 24 cm³</label>
+<label><input type="radio" name="q4" value="c"> 48 cm³</label>
+</div>
+<div class="quiz-question">
+<strong>5. Cili trup nuk ka faqe të sheshta, brinjë ose kulme?</strong>
+<label><input type="radio" name="q5" value="a"> Kubi</label>
+<label><input type="radio" name="q5" value="b"> Piramida</label>
+<label><input type="radio" name="q5" value="c"> Sfera</label>
+</div>
+<div class="quiz-question">
+<strong>6. Sa faqe ka një prizëm trekëndor?</strong>
+<label><input type="radio" name="q6" value="a"> 4</label>
+<label><input type="radio" name="q6" value="b"> 5</label>
+<label><input type="radio" name="q6" value="c"> 6</label>
+</div>
+<div class="quiz-question">
+<strong>7. Me çfarë njësie matet vëllimi?</strong>
+<label><input type="radio" name="q7" value="a"> cm</label>
+<label><input type="radio" name="q7" value="b"> cm²</label>
+<label><input type="radio" name="q7" value="c"> cm³</label>
+</div>
+<div class="quiz-question">
+<strong>8. Sa është sipërfaqja e kubit me brinjë 2 cm?</strong>
+<label><input type="radio" name="q8" value="a"> 8 cm²</label>
+<label><input type="radio" name="q8" value="b"> 16 cm²</label>
+<label><input type="radio" name="q8" value="c"> 24 cm²</label>
+</div>
+<button type="button" id="checkQuiz">Kontrollo përgjigjet</button>
+<button type="reset" style="background:#64748b">Rifillo testin</button>
+<div id="quizResult" class="quiz-result" aria-live="polite"></div>
+</form>
+</section>
+
+<section class="card" id="permbledhje">
+<h2>11. Përmbledhje e mësimit</h2>
+<ul>
+<li>Trupat gjeometrikë kanë gjatësi, gjerësi dhe lartësi.</li>
+<li>Kubi dhe kuboidi kanë nga 6 faqe, 12 brinjë dhe 8 kulme.</li>
+<li>Prizmi ka dy baza paralele dhe të barabarta.</li>
+<li>Piramida ka një bazë dhe faqe anësore trekëndore.</li>
+<li>Cilindri ka dy baza rrethore dhe një sipërfaqe anësore të lakuar.</li>
+<li>Koni ka një bazë rrethore dhe një kulm.</li>
+<li>Sfera ka vetëm sipërfaqe të lakuar.</li>
+<li>Sipërfaqja matet me njësi katrore, ndërsa vëllimi me njësi kubike.</li>
+</ul>
+<div class="formula">
+Kubi: S = 6a² dhe V = a³
+<br>
+Kuboidi: S = 2(ab + ah + bh) dhe V = abh
+<br>
+Prizmi: V = S<sub>b</sub>h
+</div>
+<div class="note">
+<strong>Detyrë praktike:</strong> Gjej në shtëpi ose në klasë tri objekte që përfaqësojnë trupa të ndryshëm gjeometrikë. Vizatoji, emërtoji dhe përshkruaj vetitë e tyre.
+</div>
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+</section>
+
+</main>
+</div>
+
+<footer>
+<strong>EDU SCIENCE</strong><br>
+Shkenca përmes dijes dhe teknologjisë.<br>
+Matematikë – Klasa 7
+</footer>
+
+<script>
+function poly(points,fill="#dceeff",stroke="#1677d2"){
+ return `<polygon points="${points}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>`;
+}
+function textAt(x,y,t){
+ return `<text x="${x}" y="${y}" fill="#102b50" font-size="12" font-weight="bold">${t}</text>`;
+}
+
+function updateCube(){
+ const a=+document.getElementById("cubeA").value;
+ document.getElementById("cubeAVal").textContent=a;
+ const s=8*a, d=s*.38, x=180-s/2-d/2, y=125-s/2+d/2;
+ const front=`${x},${y} ${x+s},${y} ${x+s},${y+s} ${x},${y+s}`;
+ const top=`${x},${y} ${x+d},${y-d} ${x+s+d},${y-d} ${x+s},${y}`;
+ const side=`${x+s},${y} ${x+s+d},${y-d} ${x+s+d},${y+s-d} ${x+s},${y+s}`;
+ document.getElementById("cubeSvg").innerHTML=
+ poly(front,"#dceeff")+poly(top,"#c5e4ff")+poly(side,"#9dcdf5")+
+ textAt(x-12,y-5,"A")+textAt(x+s+5,y+s,"B");
+ document.getElementById("cubeStatus").textContent=
+ `Brinja a = ${a} cm. Sipërfaqja = 6 × ${a}² = ${6*a*a} cm². Vëllimi = ${a}³ = ${a*a*a} cm³.`;
+}
+
+function updateCuboid(){
+ const a=+document.getElementById("cubL").value;
+ const b=+document.getElementById("cubW").value;
+ const h=+document.getElementById("cubH").value;
+ document.getElementById("cubLVal").textContent=a;
+ document.getElementById("cubWVal").textContent=b;
+ document.getElementById("cubHVal").textContent=h;
+ const sx=10*a, sy=10*h, dx=5*b, dy=4*b;
+ const x=(360-sx-dx)/2,y=145-sy/2;
+ document.getElementById("cubSvg").innerHTML=
+ poly(`${x},${y} ${x+sx},${y} ${x+sx},${y+sy} ${x},${y+sy}`)+
+ poly(`${x},${y} ${x+dx},${y-dy} ${x+sx+dx},${y-dy} ${x+sx},${y}`,"#c5e4ff")+
+ poly(`${x+sx},${y} ${x+sx+dx},${y-dy} ${x+sx+dx},${y+sy-dy} ${x+sx},${y+sy}`,"#9dcdf5");
+ document.getElementById("cubStatus").textContent=
+ `Përmasat: ${a} × ${b} × ${h} cm. Vëllimi = ${a*b*h} cm³. Sipërfaqja = ${2*(a*b+a*h+b*h)} cm².`;
+}
+
+function updatePrism(){
+ const b=+document.getElementById("prB").value;
+ const h=+document.getElementById("prH").value;
+ const l=+document.getElementById("prL").value;
+ document.getElementById("prBVal").textContent=b;
+ document.getElementById("prHVal").textContent=h;
+ document.getElementById("prLVal").textContent=l;
+ const x=90,y=160,dx=10*l,dy=-5*l;
+ const p1=`${x},${y} ${x+b*12},${y} ${x+b*6},${y-h*12}`;
+ const p2=`${x+dx},${y+dy} ${x+b*12+dx},${y+dy} ${x+b*6+dx},${y-h*12+dy}`;
+ document.getElementById("prSvg").innerHTML=
+ poly(p1)+poly(p2,"#c5e4ff")+
+ `<path d="M${x} ${y} L${x+dx} ${y+dy} M${x+b*12} ${y} L${x+b*12+dx} ${y+dy} M${x+b*6} ${y-h*12} L${x+b*6+dx} ${y-h*12+dy}" stroke="#1677d2" stroke-width="2.5"/>`;
+ const base=b*h/2;
+ document.getElementById("prStatus").textContent=
+ `Sipërfaqja e bazës = ${base} cm². Vëllimi = ${base*l} cm³.`;
+}
+
+function updatePyramid(){
+ const a=+document.getElementById("pyrA").value;
+ const h=+document.getElementById("pyrH").value;
+ document.getElementById("pyrAVal").textContent=a;
+ document.getElementById("pyrHVal").textContent=h;
+ const s=Math.min(a*13,125),cx=180,cy=160,d=35,topY=160-h*9;
+ const A=[cx-s/2,cy],B=[cx+s/2,cy],C=[cx+s/2+d,cy-d],D=[cx-s/2+d,cy-d],P=[cx+d/2,topY];
+ document.getElementById("pyrSvg").innerHTML=
+ poly(`${A} ${B} ${C} ${D}`,"#dceeff")+
+ `<path d="M${P} L${A} M${P} L${B} M${P} L${C} M${P} L${D}" stroke="#1677d2" stroke-width="2.5" fill="none"/>`+
+ `<circle cx="${P[0]}" cy="${P[1]}" r="3" fill="#d94b4b"/>`;
+ document.getElementById("pyrStatus").textContent=
+ `Baza është katror me brinjë ${a} cm. Lartësia = ${h} cm. Vëllimi = (a² × h) : 3 = ${(a*a*h/3).toFixed(2)} cm³.`;
+}
+
+function updateCylinder(){
+ const r=+document.getElementById("cylR").value;
+ const h=+document.getElementById("cylH").value;
+ document.getElementById("cylRVal").textContent=r;
+ document.getElementById("cylHVal").textContent=h;
+ const rx=12*r,hh=10*h,x=180-rx,y=145-hh;
+ document.getElementById("cylSvg").innerHTML=
+ `<path d="M${x} ${y+20} L${x} ${y+hh} C${x} ${y+hh+25} ${x+2*rx} ${y+hh+25} ${x+2*rx} ${y+hh} L${x+2*rx} ${y+20} Z" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+ <ellipse cx="180" cy="${y+20}" rx="${rx}" ry="20" fill="#c5e4ff" stroke="#1677d2" stroke-width="2.5"/>
+ <path d="M${x} ${y+hh} C${x} ${y+hh+25} ${x+2*rx} ${y+hh+25} ${x+2*rx} ${y+hh}" fill="none" stroke="#1677d2" stroke-width="2.5"/>`;
+ document.getElementById("cylStatus").textContent=
+ `r = ${r} cm, h = ${h} cm. V = 3,14 × ${r}² × ${h} = ${(3.14*r*r*h).toFixed(2)} cm³.`;
+}
+
+function updateCone(){
+ const r=+document.getElementById("coneR").value;
+ const h=+document.getElementById("coneH").value;
+ document.getElementById("coneRVal").textContent=r;
+ document.getElementById("coneHVal").textContent=h;
+ const rx=Math.min(12*r,80),cy=175,top=cy-9*h;
+ document.getElementById("coneSvg").innerHTML=
+ `<path d="M180 ${top} L${180-rx} ${cy} C${180-rx} ${cy+25} ${180+rx} ${cy+25} ${180+rx} ${cy} Z" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+ <ellipse cx="180" cy="${cy}" rx="${rx}" ry="24" fill="#c5e4ff" stroke="#1677d2" stroke-width="2.5"/>`;
+ document.getElementById("coneStatus").textContent=
+ `r = ${r} cm, h = ${h} cm. V = (π × r² × h) : 3 = ${(3.14*r*r*h/3).toFixed(2)} cm³.`;
+}
+
+function updateSphere(){
+ const r=+document.getElementById("sphereR").value;
+ document.getElementById("sphereRVal").textContent=r;
+ const radius=Math.min(r*10,80);
+ document.getElementById("sphereSvg").innerHTML=
+ `<defs><radialGradient id="sphereShade" cx="35%" cy="30%">
+ <stop offset="0%" stop-color="#ffffff"/>
+ <stop offset="100%" stop-color="#8fc5f0"/>
+ </radialGradient></defs>
+ <circle cx="180" cy="110" r="${radius}" fill="url(#sphereShade)" stroke="#1677d2" stroke-width="2.5"/>
+ <ellipse cx="180" cy="110" rx="${radius}" ry="${radius*.32}" fill="none" stroke="#1677d2" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+ document.getElementById("sphereStatus").textContent=
+ `Rrezja r = ${r} cm. Diametri d = ${2*r} cm. Vëllimi i sferës = (4 × π × r³) : 3 = ${(4*3.14*r*r*r/3).toFixed(2)} cm³.`;
+}
+
+const controls=[
+ ["cubeA",updateCube],
+ ["cubL",updateCuboid],["cubW",updateCuboid],["cubH",updateCuboid],
+ ["prB",updatePrism],["prH",updatePrism],["prL",updatePrism],
+ ["pyrA",updatePyramid],["pyrH",updatePyramid],
+ ["cylR",updateCylinder],["cylH",updateCylinder],
+ ["coneR",updateCone],["coneH",updateCone],
+ ["sphereR",updateSphere]
+];
+controls.forEach(([id,fn])=>{
+ document.getElementById(id).addEventListener("input",fn);
+});
+
+document.getElementById("checkQuiz").addEventListener("click",()=>{
+ const answers={q1:"b",q2:"c",q3:"a",q4:"b",q5:"c",q6:"b",q7:"c",q8:"c"};
+ let score=0,missing=0;
+ for(const [q,a] of Object.entries(answers)){
+  const chosen=document.querySelector(`input[name="${q}"]:checked`);
+  if(!chosen) missing++;
+  else if(chosen.value===a) score++;
+ }
+ const out=document.getElementById("quizResult");
+ if(missing){
+  out.style.background="#fff3d9";
+  out.style.color="#94610b";
+  out.textContent=`Ke lënë pa përgjigje ${missing} pyetje. Plotëso testin përpara kontrollit.`;
+  return;
+ }
+ out.style.background=score>=6?"#e5f5ec":"#fce8e8";
+ out.style.color=score>=6?"#16764e":"#a52d2d";
+ out.textContent=`Rezultati: ${score}/8 pikë. `+
+ (score===8?"Shkëlqyeshëm!":score>=6?"Punë e mirë!":"Rishiko mësimin dhe provo përsëri.");
+});
+document.getElementById("quizForm").addEventListener("reset",()=>{
+ document.getElementById("quizResult").textContent="";
+});
+
+updateCube();
+updateCuboid();
+updatePrism();
+updatePyramid();
+updateCylinder();
+updateCone();
+updateSphere();
+</script>
+</body>
+</html>
