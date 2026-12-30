@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Përsëritje për piktogramat dhe diagramet rrethore në Matematikën 7. Shembuj të zgjidhur, ushtrime sipas niveleve dhe test interaktiv.">
+<title>Përsëritje – Piktogramat dhe diagramet rrethore | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26384d;
+  --white:#fff;
+  --green:#16865b;
+  --orange:#f0a12b;
+  --red:#d94b4b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:23px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:55px 7%;
+  text-align:center;
+}
+.hero h1{
+  font-size:clamp(27px,5vw,43px);
+  margin:0 0 12px;
+}
+.hero p{
+  max-width:750px;
+  margin:auto;
+  font-size:17px;
+}
+.hero-symbols{
+  font-size:35px;
+  margin-top:22px;
+  letter-spacing:13px;
+  color:#a9fff1;
+}
+.container{
+  width:min(1050px,92%);
+  margin:28px auto;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  text-decoration:none;
+  margin-bottom:22px;
+  font-weight:bold;
+}
+.card{
+  background:white;
+  padding:25px;
+  margin:20px 0;
+  border-radius:15px;
+  box-shadow:0 5px 18px rgba(16,43,80,.07);
+}
+h2{
+  color:var(--navy);
+  margin-top:0;
+  border-left:5px solid var(--cyan);
+  padding-left:12px;
+}
+h3{color:var(--blue)}
+.tag{
+  display:inline-block;
+  background:#e7f5ff;
+  color:#125b9b;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+}
+.level{
+  border-left:5px solid var(--blue);
+  background:#f3f8ff;
+  padding:15px;
+  margin:14px 0;
+  border-radius:8px;
+}
+.level.basic{border-color:var(--green)}
+.level.mid{border-color:var(--blue)}
+.level.advanced{border-color:var(--orange)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid #d5e0ec;
+  padding:10px;
+  text-align:center;
+}
+th{
+  background:#e8f2fc;
+  color:var(--navy);
+}
+.formula{
+  background:#eaf8f6;
+  border:1px solid #bcebe3;
+  padding:16px;
+  border-radius:10px;
+  text-align:center;
+  font-size:19px;
+  font-weight:bold;
+  color:#075f55;
+  margin:15px 0;
+}
+.example{
+  background:#f8fbff;
+  border:1px solid #dce9f5;
+  padding:17px;
+  margin:15px 0;
+  border-radius:10px;
+}
+.step{
+  margin:7px 0;
+  padding-left:10px;
+}
+.exercise{
+  padding:15px;
+  border-bottom:1px solid #e1e8f0;
+}
+.exercise:last-child{border:0}
+.solution{
+  background:#eef8f2;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+details{
+  margin-top:10px;
+  background:#f1f6fb;
+  padding:10px 13px;
+  border-radius:8px;
+}
+summary{
+  cursor:pointer;
+  color:var(--blue);
+  font-weight:bold;
+}
+input[type="number"],select{
+  padding:10px;
+  border:1px solid #b9c9d9;
+  border-radius:7px;
+  font-size:15px;
+  max-width:100%;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:6px 4px 6px 0;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+  background:#f7faff;
+  border:1px solid #dce7f3;
+  padding:16px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.quiz-question label{
+  display:block;
+  margin:8px 0;
+  cursor:pointer;
+}
+.result{
+  font-weight:bold;
+  margin-top:12px;
+}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+footer{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:24px;
+  margin-top:40px;
+}
+@media(max-width:650px){
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px 7px;display:inline-block}
+  .card{padding:18px}
+  table{font-size:14px}
+  th,td{padding:7px 4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <h1>Përsëritje – Piktogramat dhe diagramet rrethore</h1>
+  <p>
+    Përsërisim mënyrën e organizimit, paraqitjes dhe interpretimit të të dhënave.
+    Zgjidhim ushtrime dhe përdorim njohuritë në situata praktike.
+  </p>
+  <div class="hero-symbols">📊 ◉ 📈 🧮</div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section class="card">
+  <h2>Situatë nga jeta e përditshme</h2>
+  <p>
+    Një klasë me 40 nxënës zhvilloi një sondazh për mënyrën e preferuar
+    të kalimit të kohës së lirë. Përgjigjet ishin:
+  </p>
+  <table>
+    <tr><th>Aktiviteti</th><th>Numri i nxënësve</th></tr>
+    <tr><td>Sport</td><td>16</td></tr>
+    <tr><td>Lexim</td><td>8</td></tr>
+    <tr><td>Muzikë</td><td>10</td></tr>
+    <tr><td>Vizatim</td><td>6</td></tr>
+    <tr><th>Gjithsej</th><th>40</th></tr>
+  </table>
+  <p>
+    Të dhënat mund t'i paraqesim me piktogramë ose diagram rrethor.
+    Për të ndërtuar diagramin rrethor, duhet të llogarisim këndin
+    që i takon secilës kategori.
+  </p>
+  <h3>Rezultatet e të nxënit</h3>
+  <div class="level basic">
+    <strong>Niveli bazë:</strong>
+    Lexon dhe interpreton të dhënat e paraqitura në tabela dhe piktograma.
+  </div>
+  <div class="level mid">
+    <strong>Niveli mesatar:</strong>
+    Llogarit këndet e sektorëve dhe zgjidh ushtrime me piktograma e diagrame rrethore.
+  </div>
+  <div class="level advanced">
+    <strong>Niveli i avancuar:</strong>
+    Analizon, krahason dhe interpreton të dhënat për të nxjerrë përfundime në situata praktike.
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë duhet të kujtojmë?</h2>
+  <h3>Piktogramat</h3>
+  <p>
+    Piktograma është paraqitje e të dhënave me figura ose simbole.
+    Çdo simbol përfaqëson një numër të caktuar njësish.
+  </p>
+  <div class="example">
+    <strong>Shembull:</strong> Në një piktogramë, një libër përfaqëson 4 libra.
+    Nëse shohim 5 simbole librash:
+    <p>5 × 4 = <strong>20 libra</strong>.</p>
+  </div>
+  <h3>Diagrami rrethor</h3>
+  <p>
+    Diagrami rrethor paraqet të dhënat me sektorë të një rrethi.
+    Madhësia e secilit sektor varet nga pjesa që zë kategoria në të dhënat e përgjithshme.
+  </p>
+  <div class="formula">
+    Këndi i sektorit =
+    (Vlera e kategorisë ÷ Shuma e të dhënave) × 360°
+  </div>
+  <p>
+    Shuma e këndeve të të gjithë sektorëve është gjithmonë
+    <strong>360°</strong>.
+  </p>
+</section>
+<section class="card">
+  <h2>2. Ushtrime të zgjidhura</h2>
+  <div class="example">
+    <span class="tag">Shembulli 1 – Piktogramë</span>
+    <h3>Leximi i një piktograme</h3>
+    <p>
+      Në një piktogramë, një simbol 🍎 përfaqëson 3 mollë.
+      Nëse paraqiten 7 simbole, sa mollë janë gjithsej?
+    </p>
+    <div class="step">Hapi 1: Gjejmë vlerën e një simboli: 3 mollë.</div>
+    <div class="step">Hapi 2: Shumëzojmë numrin e simboleve me vlerën e secilit simbol.</div>
+    <div class="solution">
+      7 × 3 = <strong>21 mollë</strong>.
+    </div>
+  </div>
+  <div class="example">
+    <span class="tag">Shembulli 2 – Piktogramë</span>
+    <h3>Gjetja e numrit të simboleve</h3>
+    <p>
+      Një simbol përfaqëson 5 libra. Në bibliotekë janë paraqitur
+      35 libra. Sa simbole nevojiten?
+    </p>
+    <div class="step">35 ÷ 5 = 7</div>
+    <div class="solution">
+      Nevojiten <strong>7 simbole</strong>.
+    </div>
+  </div>
+  <div class="example">
+    <span class="tag">Shembulli 3 – Diagram rrethor</span>
+    <h3>Llogaritja e këndit të një sektori</h3>
+    <p>
+      Në një klasë me 40 nxënës, 16 nxënës preferojnë sportin.
+      Sa gradë duhet të ketë sektori i sportit?
+    </p>
+    <div class="step">Hapi 1: Përcaktojmë pjesën e kategorisë: 16 nga 40.</div>
+    <div class="step">Hapi 2: Përdorim formulën:</div>
+    <div class="step">16 ÷ 40 × 360°</div>
+    <div class="step">0,4 × 360° = 144°</div>
+    <div class="solution">
+      Sektori i sportit ka këndin <strong>144°</strong>.
+    </div>
+  </div>
+  <div class="example">
+    <span class="tag">Shembulli 4 – Diagram rrethor</span>
+    <h3>Gjetja e numrit nga këndi</h3>
+    <p>
+      Një klasë ka 30 nxënës. Sektori i matematikës në diagramin rrethor
+      ka këndin 120°. Sa nxënës preferojnë matematikën?
+    </p>
+    <div class="step">Hapi 1: Pjesa e rrethit është 120° ÷ 360° = 1/3.</div>
+    <div class="step">Hapi 2: Llogarisim 1/3 e 30.</div>
+    <div class="solution">
+      30 ÷ 3 = <strong>10 nxënës</strong>.
+    </div>
+  </div>
+  <div class="example">
+    <span class="tag">Shembulli 5 – Kontrolli i të dhënave</span>
+    <h3>Gjetja e vlerës që mungon</h3>
+    <p>
+      Në një diagram rrethor, tre sektorë kanë këndet 90°, 120° dhe 80°.
+      Sa është këndi i sektorit të katërt?
+    </p>
+    <div class="step">Shuma e këndeve të njohura:</div>
+    <div class="step">90° + 120° + 80° = 290°</div>
+    <div class="step">Këndi që mungon: 360° − 290° = 70°.</div>
+    <div class="solution">
+      Sektori i katërt ka këndin <strong>70°</strong>.
+    </div>
+  </div>
+  <div class="example">
+    <span class="tag">Shembulli 6 – Interpretim</span>
+    <h3>Krahasimi i dy kategorive</h3>
+    <p>
+      Në një sondazh me 40 nxënës, 16 preferojnë sportin dhe 8 preferojnë leximin.
+      Sa nxënës më shumë preferojnë sportin?
+    </p>
+    <div class="step">16 − 8 = 8</div>
+    <div class="solution">
+      Sportin e preferojnë <strong>8 nxënës më shumë</strong> se leximin.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Ushtrime të lidhura me jetën e përditshme</h2>
+  <div class="example">
+    <h3>Ushtrimi 1 – Biblioteka e shkollës</h3>
+    <p>
+      Në një piktogramë, një simbol përfaqëson 6 libra.
+      Për romanet paraqiten 4 simbole, ndërsa për librat shkencorë 3 simbole.
+    </p>
+    <p>
+      a) Sa romane ka biblioteka?
+      <br>b) Sa libra shkencorë ka?
+      <br>c) Sa libra janë gjithsej?
+    </p>
+    <details>
+      <summary>Shiko zgjidhjen</summary>
+      <div class="solution">
+        Romane: 4 × 6 = 24 libra.
+        <br>Libra shkencorë: 3 × 6 = 18 libra.
+        <br>Gjithsej: 24 + 18 = <strong>42 libra</strong>.
+      </div>
+    </details>
+  </div>
+  <div class="example">
+    <h3>Ushtrimi 2 – Transporti i nxënësve</h3>
+    <p>
+      Nga 60 nxënës, 30 vijnë në shkollë në këmbë,
+      18 me autobus dhe 12 me biçikletë.
+      Gjej këndin e secilit sektor në diagramin rrethor.
+    </p>
+    <details>
+      <summary>Shiko zgjidhjen</summary>
+      <div class="solution">
+        Në këmbë: 30 ÷ 60 × 360° = <strong>180°</strong>.
+        <br>Autobus: 18 ÷ 60 × 360° = <strong>108°</strong>.
+        <br>Biçikletë: 12 ÷ 60 × 360° = <strong>72°</strong>.
+        <br>Kontroll: 180° + 108° + 72° = 360°.
+      </div>
+    </details>
+  </div>
+  <div class="example">
+    <h3>Ushtrimi 3 – Kursimi i ujit</h3>
+    <p>
+      Një familje përdor 200 litra ujë në ditë:
+      80 litra për larje, 60 litra për gatim dhe pirje,
+      40 litra për pastrim dhe 20 litra për ujitjen e bimëve.
+      Gjej këndin e secilit sektor.
+    </p>
+    <details>
+      <summary>Shiko zgjidhjen</summary>
+      <div class="solution">
+        Larje: 80 ÷ 200 × 360° = <strong>144°</strong>.
+        <br>Gatim dhe pirje: 60 ÷ 200 × 360° = <strong>108°</strong>.
+        <br>Pastrim: 40 ÷ 200 × 360° = <strong>72°</strong>.
+        <br>Ujitje: 20 ÷ 200 × 360° = <strong>36°</strong>.
+        <br>Kontroll: 144° + 108° + 72° + 36° = 360°.
+      </div>
+    </details>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Ushtrime për punë të pavarur</h2>
+  <div class="level basic">
+    <h3>Niveli bazë</h3>
+    <div class="exercise">
+      <strong>1.</strong> Një simbol në piktogramë përfaqëson 4 topa.
+      Sa topa përfaqësojnë 6 simbole?
+      <details><summary>Kontrollo përgjigjen</summary>6 × 4 = <strong>24 topa</strong>.</details>
+    </div>
+    <div class="exercise">
+      <strong>2.</strong> Një simbol përfaqëson 5 fletore.
+      Sa simbole duhen për të paraqitur 25 fletore?
+      <details><summary>Kontrollo përgjigjen</summary>25 ÷ 5 = <strong>5 simbole</strong>.</details>
+    </div>
+    <div class="exercise">
+      <strong>3.</strong> Në një diagram rrethor, një sektor ka këndin 90°.
+      Çfarë pjese të rrethit përfaqëson?
+      <details><summary>Kontrollo përgjigjen</summary>90° ÷ 360° = <strong>1/4 e rrethit</strong>.</details>
+    </div>
+    <div class="exercise">
+      <strong>4.</strong> Tre sektorë kanë këndet 100°, 80° dhe 90°.
+      Gjej këndin që mungon.
+      <details><summary>Kontrollo përgjigjen</summary>360° − 270° = <strong>90°</strong>.</details>
+    </div>
+  </div>
+  <div class="level mid">
+    <h3>Niveli mesatar</h3>
+    <div class="exercise">
+      <strong>5.</strong> Në një klasë me 36 nxënës, 12 preferojnë futbollin.
+      Gjej këndin e sektorit të futbollit.
+      <details><summary>Kontrollo përgjigjen</summary>12 ÷ 36 × 360° = <strong>120°</strong>.</details>
+    </div>
+    <div class="exercise">
+      <strong>6.</strong> Në një sondazh me 50 nxënës, 15 preferojnë muzikën.
+      Sa nxënës preferojnë aktivitetet e tjera?
+      <details><summary>Kontrollo përgjigjen</summary>50 − 15 = <strong>35 nxënës</strong>.</details>
+    </div>
+    <div class="exercise">
+      <strong>7.</strong> Në një diagram rrethor, një sektor ka këndin 72°.
+      Nëse janë pyetur 50 nxënës, sa prej tyre përfaqëson sektori?
+      <details><summary>Kontrollo përgjigjen</summary>72° ÷ 360° × 50 = <strong>10 nxënës</strong>.</details>
+    </div>
+    <div class="exercise">
+      <strong>8.</strong> Në një piktogramë, një simbol përfaqëson 8 nxënës.
+      Për aktivitetin A paraqiten 3 simbole, ndërsa për aktivitetin B 5 simbole.
+      Sa është ndryshimi i numrit të nxënësve?
+      <details><summary>Kontrollo përgjigjen</summary>(5 − 3) × 8 = <strong>16 nxënës</strong>.</details>
+    </div>
+  </div>
+  <div class="level advanced">
+    <h3>Niveli i avancuar</h3>
+    <div class="exercise">
+      <strong>9.</strong> Në një klasë me 40 nxënës, 25% preferojnë basketbollin.
+      Sa nxënës janë dhe sa gradë duhet të ketë sektori përkatës?
+      <details>
+        <summary>Kontrollo përgjigjen</summary>
+        25% e 40 = 10 nxënës.
+        <br>25% e 360° = <strong>90°</strong>.
+      </details>
+    </div>
+    <div class="exercise">
+      <strong>10.</strong> Në një diagram rrethor, dy sektorë kanë këndet 108° dhe 72°.
+      Këndi i sektorit të tretë është dyfishi i këndit të sektorit të katërt.
+      Gjej këndet e dy sektorëve që mungojnë.
+      <details>
+        <summary>Kontrollo përgjigjen</summary>
+        Shuma e dy këndeve që mungojnë:
+        <br>360° − 108° − 72° = 180°.
+        <br>Le të jetë këndi i katërt x. I treti është 2x.
+        <br>3x = 180° → x = 60°.
+        <br>Sektori i katërt = <strong>60°</strong>, sektori i tretë = <strong>120°</strong>.
+      </details>
+    </div>
+    <div class="exercise">
+      <strong>11.</strong> Në një sondazh me 80 persona, 30 preferojnë filmin,
+      20 muzikën, 18 sportin dhe pjesa tjetër librat.
+      Gjej numrin e personave që preferojnë librat dhe këndin e sektorit të tyre.
+      <details>
+        <summary>Kontrollo përgjigjen</summary>
+        80 − (30 + 20 + 18) = 12 persona.
+        <br>12 ÷ 80 × 360° = <strong>54°</strong>.
+      </details>
+    </div>
+    <div class="exercise">
+      <strong>12.</strong> Një piktogramë paraqet 3 kategori me nga 4, 6 dhe 5 simbole.
+      Çdo simbol përfaqëson 3 njësi.
+      Gjej numrin e përgjithshëm të njësive dhe këndin që do të kishte kategoria e dytë në një diagram rrethor.
+      <details>
+        <summary>Kontrollo përgjigjen</summary>
+        Numri i përgjithshëm i simboleve: 4 + 6 + 5 = 15.
+        <br>Njësitë gjithsej: 15 × 3 = 45.
+        <br>Kategoria e dytë: 6 × 3 = 18 njësi.
+        <br>Këndi: 18 ÷ 45 × 360° = <strong>144°</strong>.
+      </details>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Test interaktiv – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Çfarë paraqet një piktogramë?</strong>
+      <label><input type="radio" name="q1" value="a"> Të dhënat me figura ose simbole</label>
+      <label><input type="radio" name="q1" value="b"> Vetëm numra dhjetorë</label>
+      <label><input type="radio" name="q1" value="c"> Vetëm kënde</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Një simbol përfaqëson 6 libra. Sa libra paraqesin 4 simbole?</strong>
+      <label><input type="radio" name="q2" value="a"> 10 libra</label>
+      <label><input type="radio" name="q2" value="b"> 24 libra</label>
+      <label><input type="radio" name="q2" value="c"> 18 libra</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Sa është shuma e këndeve të një diagrami rrethor?</strong>
+      <label><input type="radio" name="q3" value="a"> 180°</label>
+      <label><input type="radio" name="q3" value="b"> 270°</label>
+      <label><input type="radio" name="q3" value="c"> 360°</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Në një grup me 40 nxënës, 10 zgjedhin muzikën. Sa është këndi i sektorit?</strong>
+      <label><input type="radio" name="q4" value="a"> 45°</label>
+      <label><input type="radio" name="q4" value="b"> 90°</label>
+      <label><input type="radio" name="q4" value="c"> 120°</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Një sektor ka këndin 180°. Çfarë pjese të rrethit përfaqëson?</strong>
+      <label><input type="radio" name="q5" value="a"> Gjysmën</label>
+      <label><input type="radio" name="q5" value="b"> Një të katërtën</label>
+      <label><input type="radio" name="q5" value="c"> Të gjithë rrethin</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Në një grup me 60 persona, një sektor prej 60° sa persona përfaqëson?</strong>
+      <label><input type="radio" name="q6" value="a"> 5 persona</label>
+      <label><input type="radio" name="q6" value="b"> 10 persona</label>
+      <label><input type="radio" name="q6" value="c"> 20 persona</label>
+    </div>
+    <div class="quiz-question">
+      <strong>7. Nëse tre sektorë kanë këndet 100°, 120° dhe 80°, sa është këndi i katërt?</strong>
+      <label><input type="radio" name="q7" value="a"> 60°</label>
+      <label><input type="radio" name="q7" value="b"> 70°</label>
+      <label><input type="radio" name="q7" value="c"> 80°</label>
+    </div>
+    <div class="quiz-question">
+      <strong>8. Në një sondazh me 50 nxënës, 20 preferojnë sportin. Sa për qind e nxënësve janë këta?</strong>
+      <label><input type="radio" name="q8" value="a"> 20%</label>
+      <label><input type="radio" name="q8" value="b"> 40%</label>
+      <label><input type="radio" name="q8" value="c"> 50%</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Fillo përsëri</button>
+    <div id="quizResult" class="result"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>6. Përmbledhje</h2>
+  <ul>
+    <li>Piktogramat përdorin simbole për të paraqitur të dhënat.</li>
+    <li>Çelësi i piktogramës tregon vlerën e një simboli.</li>
+    <li>Diagrami rrethor paraqet të dhënat me sektorë.</li>
+    <li>Këndi i sektorit llogaritet duke pjesëtuar vlerën e kategorisë me shumën e të dhënave dhe duke shumëzuar me 360°.</li>
+    <li>Shuma e të gjithë këndeve të diagramit rrethor është 360°.</li>
+    <li>Të dhënat duhet të kontrollohen: shuma e kategorive duhet të jetë e barabartë me totalin.</li>
+  </ul>
+  <p><strong>Mbaj mend:</strong> Para se të ndërtosh një diagram, kontrollo gjithmonë totalin e të dhënave dhe njësinë që përfaqëson çdo simbol.</p>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+<script>
+function checkQuiz(){
+  const answers={
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"b",
+    q5:"a",
+    q6:"b",
+    q7:"a",
+    q8:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=8;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(unanswered>0){
+    result.className="result bad";
+    result.textContent="Plotëso të gjitha pyetjet. Të pambaruara: "+unanswered+".";
+    return;
+  }
+  let message="";
+  if(score===8){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=6){
+    message="Punë e mirë! Përsërit pyetjet ku gabove.";
+  }else if(score>=4){
+    message="Ke bërë përparim, por duhet të ushtrohesh më shumë.";
+  }else{
+    message="Rikthehu te shpjegimet dhe shembujt e zgjidhur.";
+  }
+  result.className="result "+(score>=6?"good":"bad");
+  result.textContent="Rezultati: "+score+" nga 8. "+message;
+}
+function resetQuiz(){
+  document.getElementById("quizResult").textContent="";
+  document.getElementById("quizResult").className="result";
+}
+</script>
+</body>
+</html>
