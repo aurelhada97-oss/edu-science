@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Syprina e përgjithshme e kuboidit në Matematikën 7. Shpjegime, formula, shembuj të zgjidhur, simulim interaktiv dhe ushtrime.">
+<title>Syprina e përgjithshme e kuboidit | Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26364a;
+  --muted:#64748b;
+  --border:#dce7f2;
+  --green:#16865b;
+  --orange:#f59e0b;
+  --red:#dc3545;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f8fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c8d8ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:55px 7%;
+  color:white;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(69,214,197,.25),transparent 25%),
+    linear-gradient(120deg,#102b50,#1677d2);
+}
+.hero-inner{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:25px;
+  align-items:center;
+}
+.hero h1{font-size:clamp(29px,5vw,44px);margin:0 0 12px}
+.hero p{max-width:650px;color:#e1efff}
+.hero-visual{
+  text-align:center;
+  font-size:100px;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.2));
+}
+.container{max-width:1050px;margin:25px auto;padding:0 18px}
+.back{
+  display:inline-block;
+  margin:20px 0 0;
+  background:white;
+  color:var(--blue);
+  border:1px solid var(--border);
+  padding:10px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.back:hover{background:var(--light)}
+section.card{
+  background:white;
+  margin:22px 0;
+  padding:25px;
+  border-radius:17px;
+  border:1px solid var(--border);
+  box-shadow:0 5px 18px rgba(16,43,80,.05);
+}
+h2{color:var(--navy);margin-top:0;font-size:25px}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:10px 0}
+.situation{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  padding:18px;
+  border-radius:10px;
+}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.outcome{
+  padding:16px;
+  border-radius:12px;
+  background:#f3f8ff;
+  border:1px solid var(--border);
+}
+.outcome strong{color:var(--blue);display:block;margin-bottom:6px}
+.definition{
+  background:#f0fbf9;
+  border-left:5px solid var(--cyan);
+  padding:16px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.formula{
+  background:var(--navy);
+  color:white;
+  padding:17px;
+  border-radius:12px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  margin:15px 0;
+}
+.example{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:14px 0;
+}
+.answer{
+  background:#effaf5;
+  border-left:4px solid var(--green);
+  padding:12px;
+  margin-top:10px;
+  border-radius:7px;
+}
+.note{
+  background:#fff8e8;
+  border-left:4px solid var(--orange);
+  padding:13px;
+  border-radius:8px;
+  margin:14px 0;
+}
+.diagram{
+  background:#f7fbff;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-align:center;
+  overflow:hidden;
+}
+.diagram svg{max-width:100%;height:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#eaf3ff;color:var(--navy)}
+.simulator{
+  background:#f1f7ff;
+  border:1px solid #cfe1f5;
+  padding:18px;
+  border-radius:14px;
+}
+.controls{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.control{
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+.control label{
+  display:block;
+  font-weight:bold;
+  color:var(--navy);
+  margin-bottom:5px;
+}
+input[type=number]{
+  width:100%;
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:16px;
+}
+.sim-result{
+  background:white;
+  border-radius:10px;
+  padding:14px;
+  margin-top:15px;
+  border:1px solid var(--border);
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px;
+  margin:14px 0;
+}
+.quiz-question label{display:block;padding:5px 0;cursor:pointer}
+.feedback{margin-top:8px;font-weight:bold}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+.summary{background:#eaf8f5;border-radius:12px;padding:18px}
+footer{
+  margin-top:40px;
+  background:var(--navy);
+  color:#d7e6f7;
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+}
+@media(max-width:720px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{font-size:75px}
+  .outcomes,.controls{grid-template-columns:1fr}
+  section.card{padding:18px}
+  nav{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+    <a href="matematike.html">▦ Matematikë</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Syprina e përgjithshme e kuboidit</h1>
+      <p>
+        Mëso si të llogaritësh sipërfaqen e plotë të një kuboidi,
+        duke mbledhur syprinat e të gjashtë faqeve të tij.
+      </p>
+    </div>
+    <div class="hero-visual">📦</div>
+  </div>
+</div>
+<main class="container">
+<a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+<section class="card">
+  <h2>1. Situata problemore</h2>
+  <div class="situation">
+    Një kompani dëshiron të mbështjellë me letër dekorative një kuti
+    në formë kuboidi. Kutia ka gjatësi 30 cm, gjerësi 20 cm dhe
+    lartësi 15 cm.
+    <br><br>
+    <strong>Pyetje:</strong> Sa centimetra katrorë letër nevojiten
+    për të mbuluar të gjitha faqet e jashtme të kutisë, pa llogaritur
+    mbivendosjen e letrës?
+  </div>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome">
+      <strong>Niveli bazë</strong>
+      Identifikon gjashtë faqet e kuboidit dhe njeh syprinën e secilës faqe.
+    </div>
+    <div class="outcome">
+      <strong>Niveli mesatar</strong>
+      Zbaton formulën për të llogaritur syprinën e përgjithshme të kuboidit.
+    </div>
+    <div class="outcome">
+      <strong>Niveli i avancuar</strong>
+      Zgjidh problema praktike që kërkojnë llogaritjen e materialit për mbulimin e kuboidit.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Kuptojmë syprinën e përgjithshme</h2>
+  <div class="definition">
+    <strong>Syprina e përgjithshme e kuboidit</strong> është shuma e
+    syprinave të të gjashtë faqeve të tij.
+  </div>
+  Një kuboid ka tri çifte faqesh të barabarta:
+  <ul>
+    <li>Dy faqe me përmasa gjatësi × gjerësi.</li>
+    <li>Dy faqe me përmasa gjatësi × lartësi.</li>
+    <li>Dy faqe me përmasa gjerësi × lartësi.</li>
+  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 440 270" role="img" aria-label="Kuboid me tri çifte faqesh">
+      <polygon points="80,85 250,85 315,40 145,40" fill="#bde9f4" stroke="#1677d2" stroke-width="2"/>
+      <polygon points="250,85 315,40 315,190 250,235" fill="#80b8e8" stroke="#1677d2" stroke-width="2"/>
+      <polygon points="80,85 250,85 250,235 80,235" fill="#d9edff" stroke="#1677d2" stroke-width="2"/>
+      <line x1="80" y1="85" x2="145" y2="40" stroke="#1677d2" stroke-width="2"/>
+      <line x1="145" y1="40" x2="315" y2="40" stroke="#1677d2" stroke-width="2"/>
+      <line x1="145" y1="40" x2="145" y2="190" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="145" y1="190" x2="315" y2="190" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="80" y1="235" x2="145" y2="190" stroke="#1677d2" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="165" y="160" fill="#102b50" font-size="14" text-anchor="middle">a × h</text>
+      <text x="280" y="140" fill="#102b50" font-size="13" text-anchor="middle">b × h</text>
+      <text x="190" y="65" fill="#102b50" font-size="13" text-anchor="middle">a × b</text>
+      <text x="165" y="258" fill="#102b50" font-size="13" text-anchor="middle">Tri çifte faqesh të barabarta</text>
+    </svg>
+  </div>
+  <h3>Formula e syprinës së përgjithshme</h3>
+  <p>Le të shënojmë:</p>
+  <ul>
+    <li><strong>a</strong> – gjatësia e kuboidit;</li>
+    <li><strong>b</strong> – gjerësia e kuboidit;</li>
+    <li><strong>h</strong> – lartësia e kuboidit.</li>
+  </ul>
+  <div class="formula">
+    S = 2(ab + ah + bh)
+  </div>
+  <p>
+    Pra, shumëzojmë secilën dyshe përmasash, mbledhim tri rezultatet
+    dhe shumën e shumëzojmë me 2.
+  </p>
+  <div class="note">
+    <strong>Kujdes me njësitë:</strong> Nëse përmasat jepen në centimetra,
+    syprina shprehet në cm². Nëse përmasat jepen në metra, syprina
+    shprehet në m².
+  </div>
+</section>
+<section class="card">
+  <h2>4. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Llogaritja e syprinës së kuboidit</h3>
+    Një kuboid ka përmasa:
+    a = 8 cm, b = 5 cm, h = 3 cm.
+    Gjej syprinën e përgjithshme.
+    <div class="answer">
+      <strong>Zgjidhja:</strong><br>
+      S = 2(ab + ah + bh)<br>
+      S = 2(8 × 5 + 8 × 3 + 5 × 3)<br>
+      S = 2(40 + 24 + 15)<br>
+      S = 2 × 79<br>
+      <strong>S = 158 cm²</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Kuti me përmasa të mëdha</h3>
+    Një kuti ka gjatësi 12 cm, gjerësi 10 cm dhe lartësi 6 cm.
+    <div class="answer">
+      <strong>Zgjidhja:</strong><br>
+      S = 2(12 × 10 + 12 × 6 + 10 × 6)<br>
+      S = 2(120 + 72 + 60)<br>
+      S = 2 × 252<br>
+      <strong>S = 504 cm²</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Syprina e një kubi</h3>
+    Një kub ka brinjën 5 cm. Gjej syprinën e përgjithshme.
+    <div class="answer">
+      <strong>Zgjidhja:</strong><br>
+      Kubi ka 6 faqe katrore të barabarta.<br>
+      Syprina e një faqeje = 5 × 5 = 25 cm².<br>
+      S = 6 × 25<br>
+      <strong>S = 150 cm²</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Gjetja e materialit për mbulim</h3>
+    Një kuti ka përmasa 20 cm, 15 cm dhe 10 cm.
+    Sa cm² material nevojiten për ta mbuluar nga jashtë?
+    <div class="answer">
+      <strong>Zgjidhja:</strong><br>
+      S = 2(20 × 15 + 20 × 10 + 15 × 10)<br>
+      S = 2(300 + 200 + 150)<br>
+      S = 2 × 650<br>
+      <strong>S = 1300 cm²</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 5 – Përmasa në metra</h3>
+    Një depo ka formën e kuboidit me gjatësi 4 m, gjerësi 3 m
+    dhe lartësi 2 m. Gjej syprinën e përgjithshme.
+    <div class="answer">
+      <strong>Zgjidhja:</strong><br>
+      S = 2(4 × 3 + 4 × 2 + 3 × 2)<br>
+      S = 2(12 + 8 + 6)<br>
+      S = 2 × 26<br>
+      <strong>S = 52 m²</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 6 – Krahasimi i dy kuboidëve</h3>
+    Kuboidi A ka përmasa 4 cm, 3 cm dhe 2 cm.
+    Kuboidi B ka përmasa 5 cm, 3 cm dhe 2 cm.
+    Cili ka syprinën më të madhe?
+    <div class="answer">
+      <strong>Zgjidhja:</strong><br>
+      S<sub>A</sub> = 2(4 × 3 + 4 × 2 + 3 × 2)<br>
+      S<sub>A</sub> = 2(12 + 8 + 6) = 52 cm²<br><br>
+      S<sub>B</sub> = 2(5 × 3 + 5 × 2 + 3 × 2)<br>
+      S<sub>B</sub> = 2(15 + 10 + 6) = 62 cm²<br><br>
+      <strong>Kuboidi B ka syprinë 10 cm² më të madhe.</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 7 – Llogaritja e sipërfaqes së jashtme</h3>
+    Një kuti drejtkëndore ka përmasa 30 cm, 20 cm dhe 10 cm.
+    <div class="answer">
+      <strong>Zgjidhja:</strong><br>
+      S = 2(30 × 20 + 30 × 10 + 20 × 10)<br>
+      S = 2(600 + 300 + 200)<br>
+      S = 2 × 1100<br>
+      <strong>S = 2200 cm²</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Simulim interaktiv – Llogarit syprinën</h2>
+  <p>
+    Ndrysho përmasat e kuboidit dhe shiko si ndryshon syprina
+    e përgjithshme. Vëzhgo edhe syprinën e secilit çift faqesh.
+  </p>
+  <div class="simulator">
+    <div class="controls">
+      <div class="control">
+        <label for="a">Gjatësia a (cm)</label>
+        <input type="number" id="a" min="1" max="100" value="8">
+      </div>
+      <div class="control">
+        <label for="b">Gjerësia b (cm)</label>
+        <input type="number" id="b" min="1" max="100" value="5">
+      </div>
+      <div class="control">
+        <label for="h">Lartësia h (cm)</label>
+        <input type="number" id="h" min="1" max="100" value="3">
+      </div>
+    </div>
+    <button type="button" onclick="llogaritSyprinen()">Llogarit syprinën</button>
+    <button type="button" onclick="shembullKub()">Shfaq kubin</button>
+    <button type="button" onclick="rivendosSimulimin()">Rivendos</button>
+    <div class="diagram">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Paraqitja e kuboidit në simulim">
+        <polygon id="simTop" points="65,70 220,70 270,35 115,35" fill="#bde9f4" stroke="#1677d2" stroke-width="2"/>
+        <polygon id="simSide" points="220,70 270,35 270,165 220,200" fill="#80b8e8" stroke="#1677d2" stroke-width="2"/>
+        <polygon id="simFront" points="65,70 220,70 220,200 65,200" fill="#d9edff" stroke="#1677d2" stroke-width="2"/>
+        <text x="140" y="225" text-anchor="middle" fill="#102b50" font-size="13">Kuboidi</text>
+      </svg>
+    </div>
+    <div class="sim-result" id="simResult" aria-live="polite">
+      Syprina e dy faqeve të bazës: 80 cm²<br>
+      Syprina e dy faqeve anësore: 48 cm²<br>
+      Syprina e dy faqeve të tjera: 30 cm²<br>
+      <strong>Syprina e përgjithshme: 158 cm²</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Zbatime nga jeta e përditshme</h2>
+  <div class="example">
+    <h3>Problemi 1 – Mbështjellja e një dhurate</h3>
+    Një kuti dhurate ka përmasa 25 cm, 15 cm dhe 10 cm.
+    Sa cm² letër nevojiten për ta mbuluar plotësisht?
+    <div class="answer">
+      S = 2(25 × 15 + 25 × 10 + 15 × 10)<br>
+      S = 2(375 + 250 + 150)<br>
+      S = 2 × 775<br>
+      <strong>S = 1550 cm²</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Problemi 2 – Lyerja e një depoje</h3>
+    Një depo ka formën e kuboidit me përmasa 5 m, 4 m dhe 3 m.
+    Gjej syprinën e përgjithshme të kuboidit.
+    <div class="answer">
+      S = 2(5 × 4 + 5 × 3 + 4 × 3)<br>
+      S = 2(20 + 15 + 12)<br>
+      <strong>S = 94 m²</strong>
+    </div>
+    <p>
+      Nëse do të lyhen vetëm katër muret, nuk përdoret syprina e përgjithshme:
+      duhet të llogaritet vetëm syprina e mureve.
+    </p>
+  </div>
+  <div class="example">
+    <h3>Problemi 3 – Prodhimi i kutive</h3>
+    Një punishte prodhon kuti me përmasa 40 cm, 30 cm dhe 20 cm.
+    Sa është syprina e materialit për një kuti të mbyllur?
+    <div class="answer">
+      S = 2(40 × 30 + 40 × 20 + 30 × 20)<br>
+      S = 2(1200 + 800 + 600)<br>
+      <strong>S = 5200 cm²</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Ushtrime</h2>
+  <h3>Niveli bazë</h3>
+  <ol>
+    <li>Sa faqe ka kuboidi?</li>
+    <li>Sa çifte faqesh të barabarta ka kuboidi?</li>
+    <li>Shkruaj formulën e syprinës së përgjithshme të kuboidit.</li>
+    <li>Gjej syprinën e një faqeje drejtkëndore me përmasa 8 cm dhe 5 cm.</li>
+    <li>Një kub ka brinjën 3 cm. Gjej syprinën e një faqeje të tij.</li>
+  </ol>
+  <h3>Niveli mesatar</h3>
+  <ol start="6">
+    <li>Gjej syprinën e kuboidit me përmasa 6 cm, 4 cm dhe 3 cm.</li>
+    <li>Gjej syprinën e kuboidit me përmasa 10 cm, 7 cm dhe 5 cm.</li>
+    <li>Një kub ka brinjën 8 cm. Gjej syprinën e përgjithshme.</li>
+    <li>Një kuti ka përmasa 15 cm, 10 cm dhe 6 cm. Sa është syprina e saj?</li>
+    <li>Një kuboid ka syprinën e përgjithshme 94 cm², me përmasa 5 cm, 4 cm dhe 3 cm. Kontrollo nëse pohimi është i saktë.</li>
+  </ol>
+  <h3>Niveli i avancuar</h3>
+  <ol start="11">
+    <li>Një kuti ka përmasa 40 cm, 25 cm dhe 15 cm. Sa material nevojitet për ta mbuluar plotësisht?</li>
+    <li>Një dhomë ka gjatësi 6 m, gjerësi 4 m dhe lartësi 3 m. Gjej syprinën e përgjithshme të kuboidit që përfaqëson dhomën.</li>
+    <li>Një kuboid ka përmasa 12 cm, 8 cm dhe 5 cm. Sa është diferenca ndërmjet syprinës së tij dhe syprinës së një kubi me brinjë 8 cm?</li>
+    <li>Një kuti ka gjatësi 20 cm, gjerësi 12 cm dhe lartësi 10 cm. Sa cm² material nevojiten për 4 kuti të mbyllura?</li>
+    <li>Shpjego pse për lyerjen vetëm të katër mureve të një dhome nuk duhet të përdorim formulën e syprinës së përgjithshme të kuboidit.</li>
+  </ol>
+</section>
+<section class="card">
+  <h2>8. Testo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Cila është formula e syprinës së përgjithshme të kuboidit?</strong>
+      <label><input type="radio" name="q1" value="a"> S = a × b × h</label>
+      <label><input type="radio" name="q1" value="b"> S = 2(ab + ah + bh)</label>
+      <label><input type="radio" name="q1" value="c"> S = a + b + h</label>
+      <div class="feedback" id="f1"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Sa çifte faqesh të barabarta ka kuboidi?</strong>
+      <label><input type="radio" name="q2" value="a"> 2</label>
+      <label><input type="radio" name="q2" value="b"> 3</label>
+      <label><input type="radio" name="q2" value="c"> 6</label>
+      <div class="feedback" id="f2"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Sa është syprina e kuboidit me përmasa 4 cm, 3 cm dhe 2 cm?</strong>
+      <label><input type="radio" name="q3" value="a"> 24 cm²</label>
+      <label><input type="radio" name="q3" value="b"> 48 cm²</label>
+      <label><input type="radio" name="q3" value="c"> 52 cm²</label>
+      <div class="feedback" id="f3"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Cila është njësia e syprinës kur përmasat jepen në cm?</strong>
+      <label><input type="radio" name="q4" value="a"> cm</label>
+      <label><input type="radio" name="q4" value="b"> cm²</label>
+      <label><input type="radio" name="q4" value="c"> cm³</label>
+      <div class="feedback" id="f4"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Sa është syprina e përgjithshme e kubit me brinjë 4 cm?</strong>
+      <label><input type="radio" name="q5" value="a"> 16 cm²</label>
+      <label><input type="radio" name="q5" value="b"> 64 cm²</label>
+      <label><input type="radio" name="q5" value="c"> 96 cm²</label>
+      <div class="feedback" id="f5"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Çfarë llogarit formula a × b × h?</strong>
+      <label><input type="radio" name="q6" value="a"> Syprinën e përgjithshme</label>
+      <label><input type="radio" name="q6" value="b"> Vëllimin</label>
+      <label><input type="radio" name="q6" value="c"> Perimetrin</label>
+      <div class="feedback" id="f6"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>7. Një kuboid ka përmasa 5 cm, 4 cm dhe 3 cm. Sa është syprina?</strong>
+      <label><input type="radio" name="q7" value="a"> 47 cm²</label>
+      <label><input type="radio" name="q7" value="b"> 94 cm²</label>
+      <label><input type="radio" name="q7" value="c"> 60 cm²</label>
+      <div class="feedback" id="f7"></div>
+    </div>
+    <div class="quiz-question">
+      <strong>8. Për të mbuluar të gjitha faqet e jashtme të një kutie të mbyllur, çfarë llogarisim?</strong>
+      <label><input type="radio" name="q8" value="a"> Syprinën e përgjithshme</label>
+      <label><input type="radio" name="q8" value="b"> Vetëm syprinën e bazës</label>
+      <label><input type="radio" name="q8" value="c"> Vëllimin</label>
+      <div class="feedback" id="f8"></div>
+    </div>
+    <button type="button" onclick="kontrolloTestin()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="rivendosTestin()">Pastro testin</button>
+  </form>
+  <div class="sim-result" id="rezultatiTestit" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje</h2>
+  <div class="summary">
+    <ul>
+      <li>Kuboidi ka 6 faqe drejtkëndore.</li>
+      <li>Faqet përballë janë të barabarta.</li>
+      <li>Ka tri çifte faqesh me syprina të barabarta.</li>
+      <li>Syprina e përgjithshme është shuma e syprinave të të gjitha faqeve.</li>
+      <li>Formula është S = 2(ab + ah + bh).</li>
+      <li>Syprina matet me njësi katrore, si cm² dhe m².</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+  <br>Matematikë 7 | Syprina e përgjithshme e kuboidit
+</footer>
+<script>
+function llogaritSyprinen(){
+  const a=Number(document.getElementById("a").value);
+  const b=Number(document.getElementById("b").value);
+  const h=Number(document.getElementById("h").value);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(h)||
+     a<1||b<1||h<1||a>100||b>100||h>100){
+    document.getElementById("simResult").textContent=
+      "Vendos tri përmasa nga 1 deri në 100 cm.";
+    return;
+  }
+  const ab=a*b;
+  const ah=a*h;
+  const bh=b*h;
+  const S=2*(ab+ah+bh);
+  const scale=Math.min(165/a,100/b,125/h);
+  const w=a*scale;
+  const d=b*scale*.4;
+  const hh=h*scale;
+  const x=(360-w-d)/2;
+  const y=(245-hh-d)/2+d;
+  const p=(x1,y1)=>x1.toFixed(1)+","+y1.toFixed(1);
+  const top=[
+    [x,y-hh],[x+w,y-hh],[x+w+d,y-hh-d],[x+d,y-hh-d]
+  ].map(v=>p(v[0],v[1])).join(" ");
+  const side=[
+    [x+w,y-hh],[x+w+d,y-hh-d],[x+w+d,y-d],[x+w,y]
+  ].map(v=>p(v[0],v[1])).join(" ");
+  const front=[
+    [x,y-hh],[x+w,y-hh],[x+w,y],[x,y]
+  ].map(v=>p(v[0],v[1])).join(" ");
+  document.getElementById("simTop").setAttribute("points",top);
+  document.getElementById("simSide").setAttribute("points",side);
+  document.getElementById("simFront").setAttribute("points",front);
+  document.getElementById("simResult").innerHTML=
+    "<strong>Syprina e tri çifteve të faqeve:</strong><br>"+
+    "2 × (a × b) = 2 × "+ab+" = "+(2*ab)+" cm²<br>"+
+    "2 × (a × h) = 2 × "+ah+" = "+(2*ah)+" cm²<br>"+
+    "2 × (b × h) = 2 × "+bh+" = "+(2*bh)+" cm²<br><br>"+
+    "<strong>S = 2("+ab+" + "+ah+" + "+bh+")</strong><br>"+
+    "<strong>Syprina e përgjithshme = "+S+" cm²</strong>";
+}
+function shembullKub(){
+  document.getElementById("a").value=6;
+  document.getElementById("b").value=6;
+  document.getElementById("h").value=6;
+  llogaritSyprinen();
+}
+function rivendosSimulimin(){
+  document.getElementById("a").value=8;
+  document.getElementById("b").value=5;
+  document.getElementById("h").value=3;
+  llogaritSyprinen();
+}
+function kontrolloTestin(){
+  const sakte={
+    q1:"b",q2:"b",q3:"c",q4:"b",
+    q5:"c",q6:"b",q7:"b",q8:"a"
+  };
+  let piket=0;
+  const total=8;
+  for(let i=1;i<=total;i++){
+    const zgjedhur=document.querySelector('input[name="q'+i+'"]:checked');
+    const feedback=document.getElementById("f"+i);
+    if(zgjedhur&&zgjedhur.value===sakte["q"+i]){
+      piket++;
+      feedback.textContent="Saktë!";
+      feedback.className="feedback correct";
+    }else{
+      feedback.textContent="Gabim. Përgjigjja e saktë është: "+
+        sakte["q"+i].toUpperCase()+".";
+      feedback.className="feedback incorrect";
+    }
+  }
+  const perqindja=Math.round(piket/total*100);
+  let mesazh="";
+  if(perqindja>=90) mesazh="Shkëlqyeshëm! E ke përvetësuar temën.";
+  else if(perqindja>=70) mesazh="Punë e mirë! Vazhdo të ushtrohesh.";
+  else if(perqindja>=50) mesazh="Ke njohuri bazë. Përsërit formulën dhe shembujt.";
+  else mesazh="Rilexo temën dhe provo përsëri.";
+  document.getElementById("rezultatiTestit").innerHTML=
+    "<h3>Rezultati: "+piket+" / "+total+"</h3>"+
+    "<strong>"+perqindja+"%</strong><br>"+mesazh;
+}
+function rivendosTestin(){
+  for(let i=1;i<=8;i++){
+    const f=document.getElementById("f"+i);
+    f.textContent="";
+    f.className="feedback";
+  }
+  document.getElementById("rezultatiTestit").innerHTML="";
+}
+llogaritSyprinen();
+</script>
+</body>
+</html>
