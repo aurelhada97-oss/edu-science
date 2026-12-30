@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test përfundimtar i Matematikës 7 nga kapitujt 1–7, me tri nivele vështirësie dhe vlerësim automatik.">
+<title>Testi Përfundimtar – Matematikë 7 | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --bg:#f2f7fc;
+ --ink:#24364b;
+ --line:#dce7f2;
+ --muted:#61738a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--bg);
+ font-family:Arial,sans-serif;
+ color:var(--ink);
+ line-height:1.6;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:15px;
+ font-size:14px;
+ font-weight:bold;
+}
+.hero{
+ background:
+ radial-gradient(circle at 80% 20%,#237ac0 0,transparent 30%),
+ linear-gradient(125deg,#102b50,#145c9d);
+ color:white;
+ padding:48px 7%;
+ text-align:center;
+}
+.hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 8px}
+.hero p{margin:0;color:#e4f1ff}
+.container{max-width:950px;margin:28px auto;padding:0 16px}
+.panel,.question,.result{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:21px;
+ margin-bottom:17px;
+ box-shadow:0 5px 18px #15375b0a;
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:var(--navy)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.pill{
+ background:#e9f5ff;
+ color:#145f9e;
+ padding:6px 12px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+}
+.level{
+ margin:25px 0 14px;
+ padding:15px 18px;
+ border-radius:12px;
+ background:#e8f3ff;
+ border-left:5px solid var(--blue);
+}
+.level h2{margin:0 0 4px;font-size:22px}
+.level p{margin:0;color:#4b6178}
+.level.medium{background:#eff8f5;border-left-color:#239b79}
+.level.advanced{background:#fff5e9;border-left-color:#e39a35}
+.question{padding:18px}
+.question h3{font-size:17px;margin:0 0 8px}
+.question-number{color:var(--blue);font-weight:bold}
+.chapter-label{
+ display:inline-block;
+ background:#eef4fa;
+ color:#52677f;
+ border-radius:6px;
+ padding:3px 8px;
+ font-size:12px;
+ margin-bottom:8px;
+}
+.option{
+ display:block;
+ padding:10px 12px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ margin:8px 0;
+ cursor:pointer;
+ transition:.15s;
+}
+.option:hover{background:#f0f7ff;border-color:#9fc8eb}
+.option input{margin-right:9px}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 19px;
+ background:var(--blue);
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:6px 5px 6px 0;
+}
+button:hover{background:#105fae}
+button.secondary{background:#52677f}
+button:disabled{opacity:.55;cursor:not-allowed}
+.progress-wrap{
+ height:9px;
+ background:#e5edf5;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.progress-bar{
+ height:100%;
+ width:0;
+ background:var(--blue);
+ transition:width .2s;
+}
+.score{font-size:35px;color:var(--blue);font-weight:800}
+.result{display:none}
+.feedback{
+ padding:12px;
+ border-radius:9px;
+ margin:10px 0;
+}
+.correct{background:#e9f8ef;border-left:4px solid #299b58}
+.wrong{background:#fff0ed;border-left:4px solid #d85c48}
+.small{color:var(--muted);font-size:13px}
+.result a{
+ display:inline-block;
+ background:var(--blue);
+ color:white;
+ text-decoration:none;
+ padding:12px 16px;
+ border-radius:9px;
+ font-weight:bold;
+ margin:6px 5px 6px 0;
+}
+footer{
+ text-align:center;
+ background:var(--navy);
+ color:#dceaff;
+ padding:22px;
+ margin-top:35px;
+}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav a{margin:5px}
+ .panel,.question,.result{padding:15px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-7.html">Klasa 7</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Testi Përfundimtar – Matematikë 7</h1>
+ <p>Vlerësimi i njohurive nga kapitujt 1–7</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+ <h2>Udhëzime për nxënësin</h2>
+ <p>Ky test përmbledh njohuritë e fituara gjatë shtatë kapitujve të Matematikës 7. Ai përmban tri nivele vështirësie. Lexo me kujdes çdo pyetje dhe zgjidh alternativën e saktë.</p>
+ <div class="meta">
+  <span class="pill">21 pyetje</span>
+  <span class="pill">3 nivele</span>
+  <span class="pill">5 pikë për pyetje</span>
+  <span class="pill">105 pikë gjithsej</span>
+ </div>
+ <p><b>Niveli I:</b> Njohuri bazë dhe zbatime të drejtpërdrejta.</p>
+ <p><b>Niveli II:</b> Zbatim i njohurive dhe zgjidhje me disa hapa.</p>
+ <p><b>Niveli III:</b> Arsyetim matematikor dhe zgjidhje problemash.</p>
+ <div class="progress-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+ </div>
+ <p class="small" id="progressText">Përgjigje të dhëna: 0 nga 21</p>
+</section>
+
+<form id="quiz">
+ <div id="questions"></div>
+
+ <section class="panel">
+  <h3>Kontrolli përfundimtar</h3>
+  <p>Sigurohu që ke dhënë përgjigje për të gjitha pyetjet. Pas dorëzimit do të shfaqet rezultati dhe shpjegimi i përgjigjeve të sakta.</p>
+  <button type="submit" id="submitBtn">Përfundo testin</button>
+  <button type="button" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+ </section>
+</form>
+
+<section class="result" id="result" aria-live="polite">
+ <h2>Rezultati i testit</h2>
+ <div class="score" id="score"></div>
+ <p id="percentage"></p>
+ <p id="grade"></p>
+ <p id="summary"></p>
+ <h3>Analiza e përgjigjeve</h3>
+ <div id="review"></div>
+ <button type="button" onclick="resetQuiz()">Rifillo testin</button>
+ <a href="mat7-perseritje-kapitujt-1-7.html">Rikthehu te përsëritja</a>
+ <a href="matematike-klasa-7.html">Faqja e Matematikës 7</a>
+</section>
+
+<section class="panel">
+ <h2>Pas përfundimit të testit</h2>
+ <p>Shiko shpjegimet e përgjigjeve dhe identifiko temat ku ke bërë gabime. Rikthehu te kapitulli përkatës dhe ushtrohu përsëri.</p>
+ <a href="mat7-perseritje-kapitujt-1-7.html" style="color:#1677d2;font-weight:bold">← Hap përsëritjen e kapitujve 1–7</a>
+</section>
+
+</main>
+
+<footer>
+ EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+ Krijuar nga Aurel Hada. © 2026
+</footer>
+
+<script>
+const questions = [
+
+/* NIVELI I – BAZË */
+
+{
+ level:1,
+ chapter:"Kapitulli 1 – Ekuacionet",
+ text:"Zgjidh ekuacionin: 2x + 5 = 17.",
+ options:["x = 5","x = 6","x = 7","x = 8"],
+ answer:1,
+ explain:"Zbritim 5 nga të dy anët: 2x = 12. Pjesëtojmë me 2: x = 6."
+},
+{
+ level:1,
+ chapter:"Kapitulli 2 – Këndet dhe ndërtimet gjeometrike",
+ text:"Një kënd është 118°. Sa është këndi suplementar i tij?",
+ options:["52°","62°","72°","82°"],
+ answer:1,
+ explain:"Këndet suplementare kanë shumën 180°. Pra, 180° − 118° = 62°."
+},
+{
+ level:1,
+ chapter:"Kapitulli 3 – Paraqitja e të dhënave",
+ text:"Në një grup me 30 nxënës, 12 zgjedhin futbollin. Sa nxënës nuk e kanë zgjedhur futbollin?",
+ options:["12","15","18","20"],
+ answer:2,
+ explain:"30 − 12 = 18 nxënës."
+},
+{
+ level:1,
+ chapter:"Kapitulli 4 – Syprina dhe perimetri",
+ text:"Një katror ka brinjën 7 cm. Sa është perimetri i tij?",
+ options:["14 cm","21 cm","28 cm","49 cm"],
+ answer:2,
+ explain:"Perimetri i katrorit është P = 4a. Pra, P = 4 · 7 = 28 cm."
+},
+{
+ level:1,
+ chapter:"Kapitulli 5 – Formulat",
+ text:"Një automjet përshkon 150 km për 3 orë. Sa është shpejtësia mesatare?",
+ options:["30 km/orë","40 km/orë","50 km/orë","60 km/orë"],
+ answer:2,
+ explain:"v = s : t = 150 : 3 = 50 km/orë."
+},
+{
+ level:1,
+ chapter:"Kapitulli 6 – Transformimet gjeometrike",
+ text:"Pika A(5, −2) pasqyrohet ndaj boshtit x. Cilat janë koordinatat e pikës së re?",
+ options:["(−5, −2)","(5, 2)","(−5, 2)","(2, 5)"],
+ answer:1,
+ explain:"Në pasqyrimin ndaj boshtit x, x mbetet i njëjtë dhe y ndryshon shenjë: A'(5,2)."
+},
+{
+ level:1,
+ chapter:"Kapitulli 7 – Vargjet",
+ text:"Plotëso vargun: 5, 8, 11, 14, __.",
+ options:["15","16","17","18"],
+ answer:2,
+ explain:"Çdo anëtar rritet me 3. Anëtari pasues është 14 + 3 = 17."
+},
+
+/* NIVELI II – MESATAR */
+
+{
+ level:2,
+ chapter:"Kapitulli 1 – Ekuacionet",
+ text:"Zgjidh ekuacionin: 3(x − 2) = 21.",
+ options:["x = 7","x = 8","x = 9","x = 10"],
+ answer:2,
+ explain:"Pjesëtojmë me 3: x − 2 = 7. Shtojmë 2: x = 9."
+},
+{
+ level:2,
+ chapter:"Kapitulli 2 – Këndet dhe ndërtimet gjeometrike",
+ text:"Këndet e një trekëndëshi janë x, 2x dhe 3x. Sa është masa e këndit më të madh?",
+ options:["60°","75°","90°","120°"],
+ answer:2,
+ explain:"x + 2x + 3x = 180°. Pra, 6x = 180° dhe x = 30°. Këndi më i madh është 3x = 90°."
+},
+{
+ level:2,
+ chapter:"Kapitulli 3 – Paraqitja e të dhënave",
+ text:"Të dhënat janë: 4, 6, 6, 8, 11. Sa është mesatarja aritmetike?",
+ options:["6","7","8","9"],
+ answer:1,
+ explain:"Shuma është 4 + 6 + 6 + 8 + 11 = 35. Mesatarja = 35 : 5 = 7."
+},
+{
+ level:2,
+ chapter:"Kapitulli 4 – Syprina dhe perimetri",
+ text:"Një trapez ka bazat 10 cm dhe 6 cm, ndërsa lartësinë 4 cm. Sa është syprina?",
+ options:["24 cm²","28 cm²","32 cm²","40 cm²"],
+ answer:2,
+ explain:"S = ((B+b)·h)/2 = ((10+6)·4)/2 = 64:2 = 32 cm²."
+},
+{
+ level:2,
+ chapter:"Kapitulli 5 – Formulat",
+ text:"Nga formula S = a · b, gjej b kur S = 84 cm² dhe a = 7 cm.",
+ options:["10 cm","11 cm","12 cm","14 cm"],
+ answer:2,
+ explain:"b = S : a = 84 : 7 = 12 cm."
+},
+{
+ level:2,
+ chapter:"Kapitulli 6 – Transformimet gjeometrike",
+ text:"Pika B(−2, 4) zhvendoset 3 njësi djathtas dhe 5 njësi poshtë. Cilat janë koordinatat e reja?",
+ options:["(1, −1)","(−5, 9)","(1, 9)","(−1, 1)"],
+ answer:0,
+ explain:"Djathtas: x = −2 + 3 = 1. Poshtë: y = 4 − 5 = −1. Pra, B'(1,−1)."
+},
+{
+ level:2,
+ chapter:"Kapitulli 7 – Vargjet",
+ text:"Vargu fillon me 4 dhe çdo anëtar rritet me 5. Sa është anëtari i shtatë?",
+ options:["29","30","34","39"],
+ answer:2,
+ explain:"a₇ = 4 + (7−1)·5 = 4 + 30 = 34."
+},
+
+/* NIVELI III – AVANCUAR */
+
+{
+ level:3,
+ chapter:"Kapitulli 1 – Ekuacionet",
+ text:"Zgjidh ekuacionin: 5x − 7 = 3x + 9.",
+ options:["x = 6","x = 7","x = 8","x = 9"],
+ answer:2,
+ explain:"Zbresim 3x nga të dy anët: 2x − 7 = 9. Shtojmë 7: 2x = 16. Pra, x = 8."
+},
+{
+ level:3,
+ chapter:"Kapitulli 2 – Këndet dhe ndërtimet gjeometrike",
+ text:"Dy kënde të brendshme në të njëjtën anë të një prerëseje të dy drejtëzave paralele janë 3x dhe x + 20°. Gjej masën e këndit më të madh.",
+ options:["60°","90°","120°","140°"],
+ answer:2,
+ explain:"Këndet kanë shumën 180°. 3x + x + 20 = 180. Pra, 4x = 160 dhe x = 40°. Këndet janë 120° dhe 60°. Më i madhi është 120°."
+},
+{
+ level:3,
+ chapter:"Kapitulli 3 – Paraqitja e të dhënave",
+ text:"Në një anketë me 36 nxënës, 1/3 zgjedhin sportin A dhe 1/4 zgjedhin sportin B. Pjesa tjetër zgjedh sportin C. Sa gradë duhet të ketë sektori i sportit C në diagramin rrethor?",
+ options:["120°","135°","150°","180°"],
+ answer:2,
+ explain:"Pjesa e mbetur është 1 − 1/3 − 1/4 = 5/12. Këndi = (5/12)·360° = 150°."
+},
+{
+ level:3,
+ chapter:"Kapitulli 4 – Syprina dhe perimetri",
+ text:"Një kuboid ka gjatësi 8 cm, gjerësi 5 cm dhe lartësi 3 cm. Sa janë vëllimi dhe syprina e përgjithshme?",
+ options:["V = 120 cm³; S = 158 cm²","V = 120 cm³; S = 120 cm²","V = 100 cm³; S = 158 cm²","V = 158 cm³; S = 120 cm²"],
+ answer:0,
+ explain:"V = 8·5·3 = 120 cm³. S = 2(8·5 + 8·3 + 5·3) = 2(40+24+15) = 158 cm²."
+},
+{
+ level:3,
+ chapter:"Kapitulli 5 – Formulat",
+ text:"Perimetri i një drejtkëndëshi është 50 cm. Gjatësia është 16 cm. Sa është gjerësia?",
+ options:["7 cm","8 cm","9 cm","10 cm"],
+ answer:2,
+ explain:"P = 2(a+b). Pra, 50 = 2(16+b). Pjesëtojmë me 2: 25 = 16+b. Kështu b = 9 cm."
+},
+{
+ level:3,
+ chapter:"Kapitulli 6 – Transformimet gjeometrike",
+ text:"Pika D(3, −2) rrotullohet 90° sipas akrepave të orës rreth origjinës. Cilat janë koordinatat e reja?",
+ options:["(2, 3)","(−2, −3)","(−3, 2)","(2, −3)"],
+ answer:1,
+ explain:"Rrotullimi 90° sipas akrepave të orës përdor rregullin (x,y) → (y,−x). Pra, (3,−2) → (−2,−3)."
+},
+{
+ level:3,
+ chapter:"Kapitulli 7 – Vargjet",
+ text:"Një nxënës kursen 6 euro javën e parë dhe çdo javë kursen 3 euro më shumë se javën paraardhëse. Sa euro kursen gjithsej gjatë 5 javëve?",
+ options:["45 euro","50 euro","60 euro","75 euro"],
+ answer:2,
+ explain:"Shumat javore janë 6, 9, 12, 15 dhe 18 euro. Gjithsej: 6+9+12+15+18 = 60 euro."
+}
+];
+
+const letters=["A","B","C","D"];
+const questionContainer=document.getElementById("questions");
+
+function renderQuestions(){
+ const levels=[
+  {number:1,title:"Niveli I – Bazë",description:"Pyetje për njohuritë dhe zbatimin e drejtpërdrejtë të rregullave.",className:""},
+  {number:2,title:"Niveli II – Mesatar",description:"Pyetje që kërkojnë zbatim të njohurive dhe disa hapa zgjidhjeje.",className:"medium"},
+  {number:3,title:"Niveli III – Avancuar",description:"Problema që kërkojnë arsyetim, analizë dhe përdorim të njohurive.",className:"advanced"}
+ ];
+
+ let html="";
+ levels.forEach(level=>{
+  html+=`
+   <section class="level ${level.className}">
+    <h2>${level.title}</h2>
+    <p>${level.description}</p>
+   </section>`;
+
+  questions.forEach((q,i)=>{
+   if(q.level!==level.number)return;
+   html+=`
+    <section class="question">
+     <div class="question-number">Pyetja ${i+1} · 5 pikë</div><br>
+     <span class="chapter-label">${q.chapter}</span>
+     <h3>${q.text}</h3>
+     ${q.options.map((option,j)=>`
+      <label class="option">
+       <input type="radio" name="q${i}" value="${j}">
+       <b>${letters[j]}.</b> ${option}
+      </label>
+     `).join("")}
+    </section>`;
+  });
+ });
+ questionContainer.innerHTML=html;
+}
+
+function updateProgress(){
+ const answered=questions.filter((q,i)=>
+  document.querySelector(`input[name="q${i}"]:checked`)
+ ).length;
+ const percent=(answered/questions.length)*100;
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+  "Përgjigje të dhëna: "+answered+" nga "+questions.length;
+}
+
+questionContainer.addEventListener("change",updateProgress);
+
+document.getElementById("quiz").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ let score=0;
+ let unanswered=[];
+ let review="";
+ let levelScores={1:0,2:0,3:0};
+
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+
+  if(!selected){
+   unanswered.push(i+1);
+   return;
+  }
+
+  const value=Number(selected.value);
+  const correct=value===q.answer;
+
+  if(correct){
+   score+=5;
+   levelScores[q.level]+=5;
+  }
+
+  review+=`
+   <div class="feedback ${correct?"correct":"wrong"}">
+    <b>Pyetja ${i+1}: ${correct?"Përgjigje e saktë – 5 pikë":"Përgjigje e pasaktë – 0 pikë"}</b><br>
+    <span class="small">${q.chapter}</span><br>
+    <b>Përgjigjja e saktë:</b> ${letters[q.answer]}. ${q.options[q.answer]}<br>
+    <b>Shpjegimi:</b> ${q.explain}
+   </div>`;
+ });
+
+ if(unanswered.length){
+  alert("Nuk mund ta përfundosh testin pa iu përgjigjur të gjitha pyetjeve. Pyetjet pa përgjigje: "+unanswered.join(", "));
+  const first=document.querySelector(`input[name="q${unanswered[0]-1}"]`);
+  if(first)first.closest(".question").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+
+ const percentage=Math.round((score/105)*100);
+
+ document.getElementById("score").textContent=score+" / 105 pikë";
+ document.getElementById("percentage").textContent="Përqindja e arritur: "+percentage+"%";
+
+ let grade="";
+ if(percentage>=90){
+  grade="Shkëlqyeshëm! Ke zotëruar shumë mirë njohuritë e kapitujve 1–7.";
+ }else if(percentage>=80){
+  grade="Shumë mirë! Ke njohuri të qëndrueshme dhe zbaton me sukses shumicën e koncepteve.";
+ }else if(percentage>=70){
+  grade="Mirë! Ke përvetësuar një pjesë të madhe të njohurive, por duhet të përforcosh disa tema.";
+ }else if(percentage>=60){
+  grade="Mjaftueshëm! Duhet të përsëritësh temat ku ke bërë gabime.";
+ }else{
+  grade="Ke nevojë për më shumë punë. Rikthehu te teoria dhe shembujt e zgjidhur, pastaj provo përsëri.";
+ }
+
+ document.getElementById("grade").textContent=grade;
+ document.getElementById("summary").innerHTML=
+  "<b>Niveli I – Bazë:</b> "+levelScores[1]+" / 35 pikë<br>"+
+  "<b>Niveli II – Mesatar:</b> "+levelScores[2]+" / 35 pikë<br>"+
+  "<b>Niveli III – Avancuar:</b> "+levelScores[3]+" / 35 pikë";
+
+ document.getElementById("review").innerHTML=review;
+ document.getElementById("result").style.display="block";
+ document.getElementById("submitBtn").disabled=true;
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+
+function resetQuiz(){
+ document.getElementById("quiz").reset();
+ document.getElementById("result").style.display="none";
+ document.getElementById("submitBtn").disabled=false;
+ updateProgress();
+ document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+renderQuestions();
+updateProgress();
+</script>
+</body>
+</html>
