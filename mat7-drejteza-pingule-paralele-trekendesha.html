@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si ndërtohen drejtëzat pingule, paralele dhe trekëndëshat me vizore dhe kompas. Teori, simulime interaktive, shembuj, ushtrime dhe test për Matematikën 7.">
+<title>Drejtëza pingule, paralele dhe trekëndësha | Matematikë 7 – EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+  --light:#f1f7fc;--text:#24364b;--muted:#64758b;
+  --white:#fff;--border:#dce7f1;--green:#15966b;
+  --orange:#e99a35;--red:#d94b4b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f8fc;color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#145da5 70%,#1677d2);color:white;padding:55px 7%;position:relative;overflow:hidden}
+.hero:after{content:"∥  ⊥  △  ∠";position:absolute;right:4%;bottom:10px;font-size:clamp(35px,7vw,75px);font-weight:bold;color:rgba(255,255,255,.12);letter-spacing:12px}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:1.5px}
+.hero h1{font-size:clamp(29px,5vw,46px);line-height:1.2;margin:12px 0}
+.hero p{max-width:680px;color:#e2efff;font-size:17px}
+.back-wrap{padding:18px 7% 0}
+.back{display:inline-block;background:white;border:1px solid var(--border);color:var(--navy);padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:bold;font-size:14px}
+.back:hover{background:#eaf4ff}
+.container{width:min(1150px,90%);margin:28px auto 60px;display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,.85fr);gap:25px;align-items:start}
+main,.sidebar{min-width:0}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:25px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045);scroll-margin-top:15px}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#145da5;margin:22px 0 9px}
+p{margin:9px 0}
+.note{background:#eaf5ff;border-left:4px solid var(--blue);padding:13px 16px;border-radius:8px;margin:15px 0}
+.success{background:#eaf8f2;border-left:4px solid var(--green);padding:13px 16px;border-radius:8px;margin:15px 0}
+.warning{background:#fff6e8;border-left:4px solid var(--orange);padding:13px 16px;border-radius:8px;margin:15px 0}
+.formula{background:#f0f6fc;border:1px dashed #9bbbd8;padding:13px;border-radius:9px;text-align:center;font-size:19px;font-weight:bold;color:var(--navy);margin:14px 0}
+.diagram{background:#f8fbff;border:1px solid var(--border);border-radius:12px;padding:12px;margin:15px 0;text-align:center}
+.diagram svg{width:100%;max-width:520px;height:auto}
+.diagram text{font-family:Arial,sans-serif}
+.steps{padding-left:22px}
+.steps li{margin:8px 0}
+.example{border:1px solid var(--border);border-radius:11px;padding:15px;margin:13px 0;background:#fff}
+.example strong{color:var(--navy)}
+.level{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:bold;margin-bottom:7px}
+.basic{background:#e6f6ee;color:#13764f}
+.medium{background:#e8f2ff;color:#155fa5}
+.advanced{background:#fff0df;color:#a65c0a}
+.exercise{padding:14px 0;border-bottom:1px solid var(--border)}
+.exercise:last-child{border-bottom:0}
+.exercise input{width:105px;padding:8px;border:1px solid #bdccda;border-radius:7px;font-size:15px}
+button{border:0;background:var(--blue);color:white;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px 3px 5px 0}
+button:hover{background:#105fae}
+button.secondary{background:var(--navy)}
+button.light{background:#e9f2fb;color:var(--navy)}
+.result{font-weight:bold;margin-top:9px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+.sidebar .card{position:relative}
+.sidebar ul{padding-left:19px;margin-bottom:0}
+.sidebar li{margin:8px 0}
+.sidebar a{color:var(--blue);text-decoration:none}
+.sidebar a:hover{text-decoration:underline}
+.tool{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:6px 0 12px;font-size:15px}
+.quiz-question{padding:15px 0;border-bottom:1px solid var(--border)}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.quiz-question input{margin-right:7px}
+
+/* SIMULIMET INTERAKTIVE */
+.simulation{background:#f8fbff;border:1px solid #cddfed;border-radius:13px;padding:17px;margin:18px 0}
+.simulation h3{margin-top:0}
+.simulation p{font-size:14px;color:var(--muted)}
+.sim-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.sim-control{background:white;border:1px solid var(--border);padding:11px;border-radius:9px}
+.sim-control label{display:block;font-weight:bold;font-size:13px;color:var(--navy);margin-bottom:5px}
+.sim-control input{width:100%;accent-color:var(--blue)}
+.sim-control output{font-weight:bold;color:var(--blue)}
+.sim-canvas{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:12px 0}
+.sim-canvas svg{display:block;width:100%;height:auto;min-height:190px}
+.sim-status{background:#eaf5ff;border-left:4px solid var(--blue);border-radius:7px;padding:11px;font-size:14px;margin-top:10px}
+.sim-status.good{background:#eaf8f2;border-color:var(--green)}
+.sim-status.bad{background:#fff6e8;border-color:var(--orange)}
+.sim-legend{font-size:12px;color:var(--muted);margin-top:7px}
+.simulation input[type=number]{width:75px;padding:7px;border:1px solid var(--border);border-radius:6px}
+footer{background:var(--navy);color:#dceaff;text-align:center;padding:25px 15px;font-size:14px}
+@media(max-width:800px){
+ .container{grid-template-columns:1fr}
+ .hero{padding:42px 6%}
+ .card{padding:19px}
+ .sim-controls{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <small>MATEMATIKË • KLASA 7</small>
+    <h1>Të ndërtojmë drejtëza pingule, paralele dhe trekëndësha</h1>
+    <p>Mëso të përdorësh vizoren dhe kompasin për të ndërtuar figura gjeometrike me saktësi. Eksploro hapat, provo simulimet, zgjidh ushtrimet dhe kontrollo njohuritë e tua.</p>
+  </div>
+</section>
+
+<div class="back-wrap">
+  <a class="back" href="matematike-klasa-7.html">← Kthehu te temat e Matematikës 7</a>
+</div>
+
+<div class="container">
+<main>
+
+<section class="card" id="pingule">
+<h2>1. Çfarë janë drejtëzat pingule?</h2>
+<p>Dy drejtëza quhen <strong>pingule</strong> kur priten dhe formojnë katër kënde të drejta. Secili prej këtyre këndeve ka masën 90°.</p>
+<div class="formula">a ⊥ b &nbsp; dhe &nbsp; këndi = 90°</div>
+<div class="diagram">
+<svg viewBox="0 0 420 220" role="img" aria-label="Dy drejtëza pingule">
+  <line x1="35" y1="110" x2="385" y2="110" stroke="#1677d2" stroke-width="4"/>
+  <line x1="210" y1="20" x2="210" y2="200" stroke="#15966b" stroke-width="4"/>
+  <path d="M210 110 L210 82 L238 82 L238 110" fill="none" stroke="#e99a35" stroke-width="2"/>
+  <text x="365" y="96" fill="#1677d2" font-size="16">a</text>
+  <text x="222" y="28" fill="#15966b" font-size="16">b</text>
+  <text x="245" y="75" fill="#a65c0a" font-size="14">90°</text>
+  <text x="185" y="130" fill="#102b50" font-size="13">O</text>
+</svg>
+<p><strong>Figura:</strong> Drejtëzat a dhe b janë pingule.</p>
+</div>
+
+<h3>Si ndërtojmë një drejtëz pingule me vizore dhe kompas?</h3>
+<p>Do të ndërtojmë një drejtëz pingule me drejtëzën e dhënë, duke kaluar nga një pikë P që ndodhet mbi të.</p>
+<ol class="steps">
+<li>Vizato drejtëzën a dhe shëno pikën P mbi të.</li>
+<li>Vendos majën e kompasit në P dhe vizato një hark që pret drejtëzën në dy pika A dhe B.</li>
+<li>Hap kompasin më shumë se gjysma e largësisë AB.</li>
+<li>Me qendër në A, vizato një hark sipër drejtëzës.</li>
+<li>Pa ndryshuar hapjen e kompasit, përsërite veprimin me qendër në B. Harkët priten në pikën C.</li>
+<li>Lidh P me C me vizore. Drejtëza PC është pingule me a.</li>
+</ol>
+<div class="diagram">
+<svg viewBox="0 0 420 240" role="img" aria-label="Skemë e ndërtimit të pingules">
+  <line x1="35" y1="185" x2="385" y2="185" stroke="#1677d2" stroke-width="3"/>
+  <path d="M210 185 L210 35" stroke="#15966b" stroke-width="3"/>
+  <path d="M130 185 Q210 35 290 185" fill="none" stroke="#e99a35" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <circle cx="210" cy="185" r="4" fill="#102b50"/>
+  <circle cx="210" cy="70" r="4" fill="#d94b4b"/>
+  <text x="220" y="65" font-size="15" fill="#d94b4b">C</text>
+  <text x="195" y="205" font-size="15" fill="#102b50">P</text>
+  <text x="115" y="205" font-size="14" fill="#1677d2">A</text>
+  <text x="295" y="205" font-size="14" fill="#1677d2">B</text>
+  <text x="370" y="175" font-size="15" fill="#1677d2">a</text>
+</svg>
+<small>Skemë ilustruese e ndërtimit të pingules.</small>
+</div>
+<div class="note"><strong>Kujdes:</strong> Kompasi përdoret për të krijuar harqet dhe për të përcaktuar pikat. Vizorja përdoret për të bashkuar pikat dhe për të vizatuar drejtëzën.</div>
+
+<h3>Simulim 1 – Ndërto një pingule</h3>
+<div class="simulation">
+<p>Ndrysho pozicionin e pikës P dhe hapjen e kompasit. Vëzhgo si ndërtohet pingulja.</p>
+<div class="sim-controls">
+ <div class="sim-control"><label>Pozicioni i pikës P: <output id="perPVal">50%</output></label><input id="perP" type="range" min="25" max="75" value="50"></div>
+ <div class="sim-control"><label>Hapja e kompasit: <output id="perRVal">65</output></label><input id="perR" type="range" min="40" max="85" value="65"></div>
+</div>
+<div class="sim-canvas">
+<svg id="perSvg" viewBox="0 0 420 250" role="img" aria-label="Simulim i ndërtimit të drejtëzës pingule">
+<line x1="25" y1="190" x2="395" y2="190" stroke="#1677d2" stroke-width="3"/>
+<path id="perArcA" fill="none" stroke="#e99a35" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="perArcB" fill="none" stroke="#e99a35" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="perLine" stroke="#15966b" stroke-width="3"/>
+<path id="perRight" fill="none" stroke="#d94b4b" stroke-width="2"/>
+<circle id="perPoint" r="4" fill="#102b50"/>
+<circle id="perC" r="4" fill="#d94b4b"/>
+<text id="perPText" fill="#102b50" font-size="14">P</text>
+<text id="perCText" fill="#d94b4b" font-size="14">C</text>
+<text x="390" y="180" fill="#1677d2" font-size="14">a</text>
+<text x="15" y="215" fill="#64758b" font-size="11">A</text>
+<text x="370" y="215" fill="#64758b" font-size="11">B</text>
+</svg>
+</div>
+<div class="sim-status good" id="perStatus">Drejtëza e gjelbër është pingule me drejtëzën a.</div>
+</div>
+
+<h3>Shembuj të zgjidhur</h3>
+<div class="example"><strong>Shembulli 1.</strong> Dy drejtëza priten pingul. Sa është masa e secilit kënd?<p><strong>Zgjidhje:</strong> Drejtëzat pingule formojnë katër kënde të drejta.</p><div class="formula">90° , 90° , 90° , 90°</div></div>
+<div class="example"><strong>Shembulli 2.</strong> Një kënd është 90°. Çfarë mund të themi për brinjët e tij?<p><strong>Zgjidhje:</strong> Brinjët e një këndi 90° janë rreze të dy drejtëzave pingule.</p></div>
+<div class="example"><strong>Shembulli 3.</strong> Një drejtëz formon me një tjetër kënd 90°. A janë ato pingule?<p><strong>Zgjidhje:</strong> Po. Dy drejtëza që priten dhe formojnë kënd të drejtë janë pingule.</p></div>
+</section>
+
+<section class="card" id="paralele">
+<h2>2. Drejtëzat paralele</h2>
+<p>Dy drejtëza në të njëjtin plan quhen <strong>paralele</strong> kur nuk priten, pavarësisht sa zgjaten.</p>
+<div class="formula">a ∥ b</div>
+<div class="diagram">
+<svg viewBox="0 0 420 190" role="img" aria-label="Dy drejtëza paralele">
+<line x1="40" y1="65" x2="380" y2="65" stroke="#1677d2" stroke-width="4"/>
+<line x1="40" y1="130" x2="380" y2="130" stroke="#15966b" stroke-width="4"/>
+<text x="390" y="70" font-size="16" fill="#1677d2">a</text>
+<text x="390" y="135" font-size="16" fill="#15966b">b</text>
+<text x="165" y="45" font-size="14" fill="#102b50">a ∥ b</text>
+</svg>
+</div>
+<h3>Si ndërtojmë dy drejtëza paralele?</h3>
+<p>Një mënyrë e saktë është të ndërtojmë dy drejtëza pingule me të njëjtën drejtëz.</p>
+<ol class="steps">
+<li>Vizato drejtëzën a.</li><li>Zgjidh dy pika të ndryshme P dhe Q jashtë saj.</li>
+<li>Nëpër pikën P ndërto drejtëzën b pingule me a.</li>
+<li>Nëpër pikën Q ndërto drejtëzën c pingule me a.</li>
+<li>Meqë b dhe c janë të dyja pingule me a, atëherë b dhe c janë paralele.</li>
+</ol>
+<div class="note">Dy drejtëza të ndryshme në të njëjtin plan që janë pingule me të njëjtën drejtëz, janë paralele me njëra-tjetrën.</div>
+
+<h3>Simulim 2 – Ndërto drejtëza paralele</h3>
+<div class="simulation">
+<p>Lëviz pikat P dhe Q dhe ndrysho pozicionin e drejtëzës bazë. Dy drejtëzat e ndërtuara mbeten pingule me bazën dhe paralele me njëra-tjetrën.</p>
+<div class="sim-controls">
+ <div class="sim-control"><label>Largësia midis P dhe Q: <output id="parDVal">120</output></label><input id="parD" type="range" min="70" max="220" value="120"></div>
+ <div class="sim-control"><label>Pozicioni i drejtëzës bazë: <output id="parYVal">170</output></label><input id="parY" type="range" min="120" max="210" value="170"></div>
+</div>
+<div class="sim-canvas">
+<svg id="parSvg" viewBox="0 0 420 270" role="img" aria-label="Simulim i ndërtimit të drejtëzave paralele">
+<line id="parBase" x1="25" x2="395" stroke="#1677d2" stroke-width="3"/>
+<line id="parL1" stroke="#15966b" stroke-width="3"/>
+<line id="parL2" stroke="#15966b" stroke-width="3"/>
+<circle id="parP" r="4" fill="#102b50"/><circle id="parQ" r="4" fill="#102b50"/>
+<text id="parPT" font-size="14" fill="#102b50">P</text><text id="parQT" font-size="14" fill="#102b50">Q</text>
+<text x="390" y="20" font-size="13" fill="#1677d2">a</text>
+<text x="15" y="20" font-size="11" fill="#64758b">b ∥ c</text>
+</svg>
+</div>
+<div class="sim-status good" id="parStatus">Drejtëzat b dhe c janë paralele.</div>
+</div>
+
+<h3>Shembuj të zgjidhur</h3>
+<div class="example"><strong>Shembulli 4.</strong> Drejtëza a është pingule me drejtëzën c. Edhe drejtëza b është pingule me c. Çfarë lidhjeje kanë a dhe b?<p><strong>Zgjidhje:</strong> Të dyja janë pingule me c, prandaj janë paralele.</p><div class="formula">a ⊥ c dhe b ⊥ c ⇒ a ∥ b</div></div>
+<div class="example"><strong>Shembulli 5.</strong> Dy shina hekurudhore paraqiten si drejtëza. Si mund t'i përshkruajmë ato në një model ideal gjeometrik?<p><strong>Zgjidhje:</strong> Në modelin ideal, shinat janë paralele sepse ruajnë të njëjtën largësi dhe nuk priten.</p></div>
+<div class="example"><strong>Shembulli 6.</strong> A mund të jenë dy drejtëza njëkohësisht pingule dhe paralele?<p><strong>Zgjidhje:</strong> Jo. Drejtëzat paralele nuk priten, ndërsa drejtëzat pingule priten dhe formojnë kënde 90°.</p></div>
+</section>
+
+<section class="card" id="trekendesha">
+<h2>3. Ndërtimi i trekëndëshave</h2>
+<p>Trekëndëshi është shumëkëndësh me tri brinjë, tri kulme dhe tri kënde. Shuma e këndeve të brendshme të çdo trekëndëshi është 180°.</p>
+<div class="formula">α + β + γ = 180°</div>
+<div class="diagram">
+<svg viewBox="0 0 420 230" role="img" aria-label="Trekëndësh ABC">
+<polygon points="65,185 350,185 205,35" fill="#eaf4ff" stroke="#1677d2" stroke-width="3"/>
+<text x="48" y="205" font-size="16" fill="#102b50">A</text><text x="355" y="205" font-size="16" fill="#102b50">B</text><text x="205" y="25" font-size="16" fill="#102b50">C</text>
+</svg>
+</div>
+
+<h3>Ndërtimi i trekëndëshit kur njihen tri brinjët (BBB)</h3>
+<p>Shembull: AB = 6 cm, AC = 4 cm, BC = 5 cm.</p>
+<ol class="steps">
+<li>Vizato segmentin AB me gjatësi 6 cm.</li><li>Hap kompasin 4 cm dhe me qendër në A vizato një hark.</li>
+<li>Hap kompasin 5 cm dhe me qendër në B vizato një hark tjetër.</li>
+<li>Shëno pikën C në njërën nga pikat ku priten harqet.</li><li>Lidh A me C dhe B me C.</li>
+</ol>
+
+<h3>Simulim 3 – Trekëndëshi me tri brinjë (BBB)</h3>
+<div class="simulation">
+<p>Ndrysho gjatësitë e tri brinjëve. Simulimi kontrollon nëse ato mund të formojnë trekëndësh dhe paraqet ndërtimin me dy harqe.</p>
+<div class="sim-controls">
+ <div class="sim-control"><label>AB: <output id="sssABVal">6</output> cm</label><input id="sssAB" type="range" min="3" max="10" value="6"></div>
+ <div class="sim-control"><label>AC: <output id="sssACVal">4</output> cm</label><input id="sssAC" type="range" min="2" max="10" value="4"></div>
+ <div class="sim-control"><label>BC: <output id="sssBCVal">5</output> cm</label><input id="sssBC" type="range" min="2" max="10" value="5"></div>
+</div>
+<div class="sim-canvas">
+<svg id="sssSvg" viewBox="0 0 420 250" role="img" aria-label="Ndërtimi i trekëndëshit nga tri brinjët">
+<line x1="45" y1="210" x2="375" y2="210" stroke="#64758b" stroke-width="2"/>
+<path id="sssArcA" fill="none" stroke="#e99a35" stroke-width="1.7" stroke-dasharray="5 4"/>
+<path id="sssArcB" fill="none" stroke="#e99a35" stroke-width="1.7" stroke-dasharray="5 4"/>
+<polygon id="sssTriangle" fill="#eaf4ff" stroke="#1677d2" stroke-width="3"/>
+<circle id="sssA" r="4" fill="#102b50"/><circle id="sssB" r="4" fill="#102b50"/><circle id="sssC" r="4" fill="#15966b"/>
+<text id="sssAT" font-size="14" fill="#102b50">A</text><text id="sssBT" font-size="14" fill="#102b50">B</text><text id="sssCT" font-size="14" fill="#15966b">C</text>
+</svg>
+</div>
+<div id="sssStatus" class="sim-status good"></div>
+</div>
+
+<h3>Ndërtimi kur njihen dy brinjë dhe këndi ndërmjet tyre (BKB)</h3>
+<p>Shembull: AB = 6 cm, AC = 4 cm dhe këndi BAC = 60°.</p>
+<ol class="steps">
+<li>Vizato segmentin AB = 6 cm.</li><li>Në pikën A ndërto një kënd 60° me njërën brinjë AB.</li>
+<li>Në rrezen tjetër mat 4 cm nga pika A dhe shëno pikën C.</li><li>Lidh pikën C me pikën B.</li>
+</ol>
+
+<h3>Simulim 4 – Trekëndëshi me dy brinjë dhe këndin ndërmjet tyre (BKB)</h3>
+<div class="simulation">
+<p>Ndrysho dy brinjët dhe këndin ndërmjet tyre. Vëzhgo si ndryshon forma e trekëndëshit.</p>
+<div class="sim-controls">
+ <div class="sim-control"><label>AB: <output id="sasABVal">6</output> cm</label><input id="sasAB" type="range" min="3" max="10" value="6"></div>
+ <div class="sim-control"><label>AC: <output id="sasACVal">4</output> cm</label><input id="sasAC" type="range" min="2" max="10" value="4"></div>
+ <div class="sim-control"><label>Këndi A: <output id="sasAngVal">60</output>°</label><input id="sasAng" type="range" min="20" max="150" value="60"></div>
+</div>
+<div class="sim-canvas">
+<svg id="sasSvg" viewBox="0 0 420 250" role="img" aria-label="Ndërtimi i trekëndëshit sipas dy brinjëve dhe këndit">
+<polygon id="sasTriangle" fill="#eaf4ff" stroke="#1677d2" stroke-width="3"/>
+<path id="sasAngle" fill="none" stroke="#e99a35" stroke-width="2"/>
+<circle id="sasA" r="4" fill="#102b50"/><circle id="sasB" r="4" fill="#102b50"/><circle id="sasC" r="4" fill="#15966b"/>
+<text id="sasAT" font-size="14" fill="#102b50">A</text><text id="sasBT" font-size="14" fill="#102b50">B</text><text id="sasCT" font-size="14" fill="#15966b">C</text>
+<text id="sasAngleText" font-size="13" fill="#a65c0a"></text>
+</svg>
+</div>
+<div id="sasStatus" class="sim-status good"></div>
+</div>
+
+<h3>Ndërtimi kur njihet një brinjë dhe dy këndet pranë saj (KBK)</h3>
+<p>Shembull: AB = 7 cm, këndi A = 50° dhe këndi B = 60°.</p>
+<ol class="steps">
+<li>Vizato segmentin AB = 7 cm.</li><li>Në pikën A ndërto këndin 50°.</li>
+<li>Në pikën B ndërto këndin 60°, në të njëjtën anë të segmentit AB.</li>
+<li>Pika ku priten dy rrezet është kulmi C.</li><li>Lidh pikën C me A dhe B.</li>
+</ol>
+
+<h3>Simulim 5 – Trekëndëshi me një brinjë dhe dy këndet pranë saj (KBK)</h3>
+<div class="simulation">
+<p>Ndrysho gjatësinë e brinjës AB dhe dy këndet. Këndi i tretë llogaritet automatikisht.</p>
+<div class="sim-controls">
+ <div class="sim-control"><label>AB: <output id="asaABVal">7</output> cm</label><input id="asaAB" type="range" min="3" max="10" value="7"></div>
+ <div class="sim-control"><label>Këndi A: <output id="asaAVal">50</output>°</label><input id="asaA" type="range" min="20" max="100" value="50"></div>
+ <div class="sim-control"><label>Këndi B: <output id="asaBVal">60</output>°</label><input id="asaB" type="range" min="20" max="100" value="60"></div>
+</div>
+<div class="sim-canvas">
+<svg id="asaSvg" viewBox="0 0 420 250" role="img" aria-label="Ndërtimi i trekëndëshit me një brinjë dhe dy kënde">
+<polygon id="asaTriangle" fill="#eaf4ff" stroke="#1677d2" stroke-width="3"/>
+<path id="asaArcA" fill="none" stroke="#e99a35" stroke-width="2"/>
+<path id="asaArcB" fill="none" stroke="#e99a35" stroke-width="2"/>
+<circle id="asaApoint" r="4" fill="#102b50"/><circle id="asaBpoint" r="4" fill="#102b50"/><circle id="asaCpoint" r="4" fill="#15966b"/>
+<text id="asaAT" font-size="14" fill="#102b50">A</text><text id="asaBT" font-size="14" fill="#102b50">B</text><text id="asaCT" font-size="14" fill="#15966b">C</text>
+<text id="asaAngleAT" font-size="12" fill="#a65c0a"></text><text id="asaAngleBT" font-size="12" fill="#a65c0a"></text>
+</svg>
+</div>
+<div id="asaStatus" class="sim-status good"></div>
+</div>
+
+<div class="warning"><strong>Kujdes:</strong> Jo çdo treshe gjatësish mund të formojë trekëndësh. Shuma e dy brinjëve më të shkurtra duhet të jetë më e madhe se brinja më e gjatë.</div>
+
+<h3>Shembuj të zgjidhur</h3>
+<div class="example"><strong>Shembulli 7.</strong> A mund të ndërtohet trekëndësh me brinjë 3 cm, 4 cm dhe 5 cm?<p><strong>Zgjidhje:</strong> 3 + 4 = 7, 3 + 5 = 8 dhe 4 + 5 = 9. Secila shumë është më e madhe se brinja e tretë.</p><div class="success">Po, trekëndëshi mund të ndërtohet.</div></div>
+<div class="example"><strong>Shembulli 8.</strong> A mund të ndërtohet trekëndësh me brinjë 2 cm, 3 cm dhe 6 cm?<p><strong>Zgjidhje:</strong> 2 + 3 = 5, ndërsa 5 është më e vogël se 6.</p><div class="warning">Jo, trekëndëshi nuk mund të ndërtohet.</div></div>
+<div class="example"><strong>Shembulli 9.</strong> Në një trekëndësh dy kënde janë 45° dhe 75°. Gjej këndin e tretë.<p><strong>Zgjidhje:</strong> γ = 180° − 45° − 75° = 60°.</p><div class="formula">γ = 60°</div></div>
+<div class="example"><strong>Shembulli 10.</strong> Një trekëndësh ka brinjët 5 cm, 5 cm dhe 8 cm. Çfarë lloj trekëndëshi është sipas brinjëve?<p><strong>Zgjidhje:</strong> Dy brinjë kanë gjatësi të barabartë, prandaj trekëndëshi është dybrinjënjëshëm.</p></div>
+</section>
+
+<section class="card" id="zbatime">
+<h2>4. Zbatime nga jeta e përditshme</h2>
+<ul>
+<li><strong>Ndërtimtaria:</strong> Drejtëzat pingule përdoren për të kontrolluar këndet e mureve dhe dyshemeve.</li>
+<li><strong>Arkitektura:</strong> Drejtëzat paralele përdoren në projektimin e mureve, dritareve dhe elementeve të ndërtesave.</li>
+<li><strong>Urat:</strong> Trekëndëshat përdoren në konstruksione për të krijuar struktura të qëndrueshme.</li>
+<li><strong>Mobiliet:</strong> Këndet e drejta dhe drejtëzat paralele ndihmojnë në ndërtimin e rafteve dhe tavolinave.</li>
+<li><strong>Hartat:</strong> Vijat paralele dhe këndet përdoren në paraqitjen e rrugëve dhe orientimit.</li>
+</ul>
+<div class="success"><strong>Veprimtari praktike:</strong> Gjej në klasë dy shembuj të drejtëzave paralele dhe dy shembuj të drejtëzave pingule. Vizato një trekëndësh me vizore dhe kompas dhe shëno gjatësitë e brinjëve.</div>
+</section>
+
+<section class="card" id="ushtrime">
+<h2>5. Ushtrime për të punuar vetë</h2>
+<h3><span class="level basic">Niveli I – Bazë</span></h3>
+<div class="exercise">1. Sa gradë është këndi që formojnë dy drejtëza pingule?<br><input id="e1" type="number" placeholder="Gradë"> °</div>
+<div class="exercise">2. Plotëso simbolin: Dy drejtëza paralele shënohen me ______.<br><input id="e2" type="text" placeholder="Simboli"></div>
+<div class="exercise">3. Sa brinjë ka një trekëndësh?<br><input id="e3" type="number" placeholder="Numri"></div>
+<div class="exercise">4. Gjej këndin e tretë kur dy këndet janë 60° dhe 70°.<br><input id="e4" type="number" placeholder="Gradë"> °</div>
+<h3><span class="level medium">Niveli II – Mesatar</span></h3>
+<div class="exercise">5. A mund të ndërtohet trekëndësh me brinjë 4 cm, 5 cm dhe 7 cm?<br><input id="e5" type="text" placeholder="Po / Jo"></div>
+<div class="exercise">6. Dy drejtëza janë pingule me të njëjtën drejtëz. Çfarë lidhjeje kanë ato?<br><input id="e6" type="text" placeholder="Përgjigjja"></div>
+<div class="exercise">7. Një trekëndësh ka këndet 35° dhe 85°. Gjej këndin e tretë.<br><input id="e7" type="number" placeholder="Gradë"> °</div>
+<div class="exercise">8. A mund të ndërtohet trekëndësh me brinjë 3 cm, 4 cm dhe 8 cm?<br><input id="e8" type="text" placeholder="Po / Jo"></div>
+<h3><span class="level advanced">Niveli III – I avancuar</span></h3>
+<div class="exercise">9. Një trekëndësh ka këndet A = 2x, B = 3x dhe C = x. Gjej vlerën e x.<br><input id="e9" type="number" placeholder="Vlera e x"></div>
+<div class="exercise">10. Një trekëndësh ka dy brinjë 6 cm dhe 9 cm. Cilat janë vlerat e plota të mundshme për brinjën e tretë?<br><input id="e10" type="text" placeholder="Intervali"></div>
+<div class="exercise">11. Një trekëndësh ka dy kënde të barabarta, secili 65°. Sa është këndi i tretë?<br><input id="e11" type="number" placeholder="Gradë"> °</div>
+<button onclick="checkExercises()">Kontrollo përgjigjet</button>
+<button class="light" onclick="showSolutions()">Shfaq zgjidhjet</button>
+<div id="exerciseResult" class="result"></div>
+<div id="solutions" style="display:none;margin-top:15px">
+<div class="note"><strong>Përgjigjet:</strong><br>
+1. 90°<br>2. ∥<br>3. 3<br>4. 50°<br>
+5. Po, sepse 4 + 5 është më e madhe se 7.<br>
+6. Paralele.<br>7. 60°<br>
+8. Jo, sepse 3 + 4 është më e vogël se 8.<br>
+9. 2x + 3x + x = 180°, prandaj x = 30°.<br>
+10. Brinja e tretë duhet të jetë më e madhe se 3 cm dhe më e vogël se 15 cm. Për vlera të plota: 4–14 cm.<br>
+11. 50°.</div>
+</div>
+</section>
+
+<section class="card" id="testi">
+<h2>6. Test interaktiv</h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+<form id="quiz">
+<div class="quiz-question"><strong>1. Sa është masa e këndit të drejtë?</strong><label><input type="radio" name="q1" value="a">45°</label><label><input type="radio" name="q1" value="b">90°</label><label><input type="radio" name="q1" value="c">180°</label></div>
+<div class="quiz-question"><strong>2. Cili simbol përdoret për drejtëzat paralele?</strong><label><input type="radio" name="q2" value="a">⊥</label><label><input type="radio" name="q2" value="b">∠</label><label><input type="radio" name="q2" value="c">∥</label></div>
+<div class="quiz-question"><strong>3. Sa është shuma e këndeve të brendshme të trekëndëshit?</strong><label><input type="radio" name="q3" value="a">90°</label><label><input type="radio" name="q3" value="b">180°</label><label><input type="radio" name="q3" value="c">360°</label></div>
+<div class="quiz-question"><strong>4. Cili mjet përdoret për të vizatuar harqe gjatë ndërtimit?</strong><label><input type="radio" name="q4" value="a">Kompasi</label><label><input type="radio" name="q4" value="b">Raportori</label><label><input type="radio" name="q4" value="c">Goma</label></div>
+<div class="quiz-question"><strong>5. A mund të ndërtohet trekëndësh me brinjë 2 cm, 3 cm dhe 4 cm?</strong><label><input type="radio" name="q5" value="a">Po</label><label><input type="radio" name="q5" value="b">Jo</label></div>
+<div class="quiz-question"><strong>6. Dy drejtëza të ndryshme pingule me të njëjtën drejtëz janë:</strong><label><input type="radio" name="q6" value="a">Paralele</label><label><input type="radio" name="q6" value="b">Gjithmonë prerëse</label><label><input type="radio" name="q6" value="c">Të njëjta</label></div>
+<div class="quiz-question"><strong>7. Një trekëndësh ka kënde 40° dhe 80°. Këndi i tretë është:</strong><label><input type="radio" name="q7" value="a">50°</label><label><input type="radio" name="q7" value="b">60°</label><label><input type="radio" name="q7" value="c">70°</label></div>
+<div class="quiz-question"><strong>8. Si ndërtohet trekëndëshi kur njihen tri brinjët?</strong><label><input type="radio" name="q8" value="a">Me tri harqe të rastësishme</label><label><input type="radio" name="q8" value="b">Me dy harqe me qendra në skajet e një brinje</label><label><input type="radio" name="q8" value="c">Vetëm me raportor</label></div>
+<button type="button" onclick="checkQuiz()">Përfundo testin</button>
+<button type="reset" class="light" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo</button>
+</form>
+<div id="quizResult" class="result"></div>
+</section>
+
+<section class="card" id="permbledhje">
+<h2>7. Përmbledhje</h2>
+<ul>
+<li>Drejtëzat pingule priten duke formuar katër kënde 90°.</li>
+<li>Drejtëzat paralele nuk priten dhe ruajnë largësi të njëjtë.</li>
+<li>Vizorja dhe kompasi përdoren për ndërtime gjeometrike të sakta.</li>
+<li>Trekëndëshi ka tri brinjë dhe shuma e këndeve të tij është 180°.</li>
+<li>Një trekëndësh ndërtohet kur të dhënat gjeometrike janë të mjaftueshme dhe të përshtatshme.</li>
+<li>Shuma e dy brinjëve të një trekëndëshi duhet të jetë më e madhe se brinja e tretë.</li>
+</ul>
+</section>
+</main>
+
+<aside class="sidebar">
+<section class="card">
+<h2>Në këtë mësim</h2>
+<ul>
+<li><a href="#pingule">Drejtëzat pingule</a></li>
+<li><a href="#paralele">Drejtëzat paralele</a></li>
+<li><a href="#trekendesha">Ndërtimi i trekëndëshave</a></li>
+<li><a href="#zbatime">Zbatime praktike</a></li>
+<li><a href="#ushtrime">Ushtrime</a></li>
+<li><a href="#testi">Test interaktiv</a></li>
+<li><a href="#permbledhje">Përmbledhje</a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Mbaj mend!</h2>
+<div class="formula">a ⊥ b</div><p>Dy drejtëza pingule formojnë kënd 90°.</p>
+<div class="formula">a ∥ b</div><p>Dy drejtëza paralele nuk priten.</p>
+<div class="formula">α + β + γ = 180°</div><p>Shuma e këndeve të trekëndëshit.</p>
+</section>
+<section class="card">
+<h2>Kontrollo veten</h2>
+<p>A i njeh dallimet midis drejtëzave pingule dhe paralele?</p>
+<p>A mund të ndërtosh një trekëndësh me tri brinjë të dhëna?</p>
+<p>A di të kontrollosh nëse tri gjatësi mund të formojnë trekëndësh?</p>
+</section>
+<section class="card">
+<h2>Llogaritje të shpejta</h2>
+<p>Provo veprime të thjeshta matematikore.</p>
+<input class="tool" id="calcInput" type="text" placeholder="p.sh. 180-60-40">
+<button onclick="calculate()">Llogarit</button>
+<div id="calcResult" class="result"></div>
+</section>
+</aside>
+</div>
+
+<footer><strong>EDU SCIENCE</strong><br>Shkenca përmes dijes dhe teknologjisë.</footer>
+
+<script>
+function checkExercises(){
+ const answers={e1:["90"],e2:["∥","||"],e3:["3"],e4:["50"],e5:["po"],e6:["paralele"],e7:["60"],e8:["jo"],e9:["30"],e10:["4-14","4 deri 14","(3,15)","3<x<15"],e11:["50"]};
+ let correct=0,total=Object.keys(answers).length;
+ for(const id in answers){
+  const input=document.getElementById(id);
+  const value=input.value.trim().toLowerCase().replace(/\s+/g," ");
+  const valid=answers[id].some(a=>value===a.toLowerCase());
+  input.style.borderColor=valid?"#15966b":"#d94b4b";
+  if(valid)correct++;
+ }
+ document.getElementById("exerciseResult").textContent="Përgjigje të sakta: "+correct+" nga "+total+".";
+}
+function showSolutions(){
+ const box=document.getElementById("solutions");
+ box.style.display=box.style.display==="none"?"block":"none";
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"c",q3:"b",q4:"a",q5:"a",q6:"a",q7:"b",q8:"b"};
+ let score=0,unanswered=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)unanswered++;
+  else if(selected.value===answers[q])score++;
+ }
+ if(unanswered>0){
+  document.getElementById("quizResult").textContent="Përgjigju të gjitha pyetjeve. Mungojnë: "+unanswered+".";
+  return;
+ }
+ let message=score===8?"Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.":score>=6?"Shumë mirë! Rishiko pyetjet ku ke gabuar.":score>=4?"Mirë. Puno edhe pak me shembujt dhe ushtrimet.":"Duhet më shumë praktikë. Kthehu te shpjegimet dhe provo përsëri.";
+ document.getElementById("quizResult").textContent="Rezultati: "+score+" / 8. "+message;
+}
+function calculate(){
+ const input=document.getElementById("calcInput").value.trim();
+ const output=document.getElementById("calcResult");
+ if(!input){output.textContent="Shkruaj një veprim matematikor.";return;}
+ if(!/^[0-9+\-*/().\s]+$/.test(input)){output.textContent="Lejohen vetëm numra dhe veprimet +, −, ×, ÷.";return;}
+ try{
+  const result=Function('"use strict"; return ('+input+')')();
+  if(!Number.isFinite(result)){output.textContent="Veprimi nuk mund të llogaritet.";return;}
+  output.textContent="Rezultati: "+result;
+ }catch(error){output.textContent="Shprehja nuk është e saktë.";}
+}
+
+/* SIMULIMI I PINGULES */
+function drawPerpendicular(){
+ const p=Number(document.getElementById("perP").value);
+ const r=Number(document.getElementById("perR").value);
+ const x=25+(370*p/100),y=190;
+ const half=r*.5,cy=y-Math.sqrt(r*r-half*half);
+ const A=x-half,B=x+half;
+ document.getElementById("perPVal").textContent=p+"%";
+ document.getElementById("perRVal").textContent=r;
+ document.getElementById("perArcA").setAttribute("d",`M ${A-45} ${y-5} Q ${A+20} ${y-r*1.5} ${x+45} ${y-5}`);
+ document.getElementById("perArcB").setAttribute("d",`M ${B-45} ${y-5} Q ${B-20} ${y-r*1.5} ${x+45} ${y-5}`);
+ document.getElementById("perLine").setAttribute("x1",x);
+ document.getElementById("perLine").setAttribute("x2",x);
+ document.getElementById("perLine").setAttribute("y1",y);
+ document.getElementById("perLine").setAttribute("y2",cy);
+ document.getElementById("perPoint").setAttribute("cx",x);
+ document.getElementById("perPoint").setAttribute("cy",y);
+ document.getElementById("perC").setAttribute("cx",x);
+ document.getElementById("perC").setAttribute("cy",cy);
+ document.getElementById("perPText").setAttribute("x",x-17);
+ document.getElementById("perPText").setAttribute("y",y+20);
+ document.getElementById("perCText").setAttribute("x",x+8);
+ document.getElementById("perCText").setAttribute("y",cy-5);
+ document.getElementById("perRight").setAttribute("d",`M ${x} ${y-23} h 23 v 23`);
+}
+
+/* SIMULIMI I PARALELEVE */
+function drawParallel(){
+ const d=Number(document.getElementById("parD").value);
+ const y=Number(document.getElementById("parY").value);
+ const x1=125,x2=x1+d;
+ document.getElementById("parDVal").textContent=d;
+ document.getElementById("parYVal").textContent=y;
+ document.getElementById("parBase").setAttribute("y1",y);
+ document.getElementById("parBase").setAttribute("y2",y);
+ ["parL1","parL2"].forEach((id,i)=>{
+  const x=i===0?x1:x2;
+  document.getElementById(id).setAttribute("x1",x);
+  document.getElementById(id).setAttribute("x2",x);
+  document.getElementById(id).setAttribute("y1",35);
+  document.getElementById(id).setAttribute("y2",245);
+ });
+ document.getElementById("parP").setAttribute("cx",x1);
+ document.getElementById("parP").setAttribute("cy",y);
+ document.getElementById("parQ").setAttribute("cx",x2);
+ document.getElementById("parQ").setAttribute("cy",y);
+ document.getElementById("parPT").setAttribute("x",x1+7);
+ document.getElementById("parPT").setAttribute("y",y+17);
+ document.getElementById("parQT").setAttribute("x",x2+7);
+ document.getElementById("parQT").setAttribute("y",y+17);
+ document.getElementById("parStatus").textContent="b dhe c janë pingule me a, prandaj b ∥ c.";
+}
+
+/* FUNKSIONE NDIHMËSE PËR TREKËNDËSHAT */
+function setCircle(id,x,y){
+ const el=document.getElementById(id);
+ el.setAttribute("cx",x);el.setAttribute("cy",y);
+}
+function setText(id,x,y,value){
+ const el=document.getElementById(id);
+ el.setAttribute("x",x);el.setAttribute("y",y);
+ if(value!==undefined)el.textContent=value;
+}
+function drawSSS(){
+ const ab=Number(document.getElementById("sssAB").value);
+ const ac=Number(document.getElementById("sssAC").value);
+ const bc=Number(document.getElementById("sssBC").value);
+ ["sssAB","sssAC","sssBC"].forEach(id=>document.getElementById(id+"Val").textContent=document.getElementById(id).value);
+ const status=document.getElementById("sssStatus");
+ const A={x:65,y:210},B={x:65+ab*30,y:210};
+ if(ac+bc<=ab||ab+bc<=ac||ab+ac<=bc){
+  document.getElementById("sssTriangle").setAttribute("points","");
+  document.getElementById("sssArcA").setAttribute("d","");
+  document.getElementById("sssArcB").setAttribute("d","");
+  status.className="sim-status bad";
+  status.textContent="Këto gjatësi nuk formojnë trekëndësh. Shuma e dy brinjëve duhet të jetë më e madhe se e treta.";
+  return;
+ }
+ const x=(ac*ac+ab*ab-bc*bc)/(2*ab);
+ const h=Math.sqrt(ac*ac-x*x);
+ const C={x:A.x+x*30,y:A.y-h*30};
+ document.getElementById("sssTriangle").setAttribute("points",`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`);
+ document.getElementById("sssArcA").setAttribute("d",`M ${A.x-5} ${A.y} A ${ac*30} ${ac*30} 0 0 0 ${A.x+ac*30} ${A.y}`);
+ document.getElementById("sssArcB").setAttribute("d",`M ${B.x-bc*30} ${B.y} A ${bc*30} ${bc*30} 0 0 0 ${B.x+bc*30} ${B.y}`);
+ setCircle("sssA",A.x,A.y);setCircle("sssB",B.x,B.y);setCircle("sssC",C.x,C.y);
+ setText("sssAT",A.x-17,A.y+19);setText("sssBT",B.x+7,B.y+19);setText("sssCT",C.x,C.y-9);
+ status.className="sim-status good";
+ status.textContent=`Trekëndëshi mund të ndërtohet. AB = ${ab} cm, AC = ${ac} cm dhe BC = ${bc} cm. Harqet përcaktojnë kulmin C.`;
+}
+function drawSAS(){
+ const ab=Number(document.getElementById("sasAB").value);
+ const ac=Number(document.getElementById("sasAC").value);
+ const deg=Number(document.getElementById("sasAng").value);
+ document.getElementById("sasABVal").textContent=ab;
+ document.getElementById("sasACVal").textContent=ac;
+ document.getElementById("sasAngVal").textContent=deg;
+ const A={x:55,y:210},B={x:55+ab*29,y:210};
+ const rad=deg*Math.PI/180;
+ const C={x:A.x+ac*29*Math.cos(rad),y:A.y-ac*29*Math.sin(rad)};
+ document.getElementById("sasTriangle").setAttribute("points",`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`);
+ document.getElementById("sasAngle").setAttribute("d",`M ${A.x+28} ${A.y} A 28 28 0 0 0 ${A.x+28*Math.cos(rad)} ${A.y-28*Math.sin(rad)}`);
+ setCircle("sasA",A.x,A.y);setCircle("sasB",B.x,B.y);setCircle("sasC",C.x,C.y);
+ setText("sasAT",A.x-15,A.y+19);setText("sasBT",B.x+7,B.y+19);setText("sasCT",C.x+5,C.y-8);
+ setText("sasAngleText",A.x+35,A.y-13,deg+"°");
+ document.getElementById("sasStatus").textContent=`Ndërtimi është i mundur. AB = ${ab} cm, AC = ${ac} cm dhe këndi ndërmjet tyre është ${deg}°.`;
+}
+function drawASA(){
+ const ab=Number(document.getElementById("asaAB").value);
+ const a=Number(document.getElementById("asaA").value);
+ const b=Number(document.getElementById("asaB").value);
+ document.getElementById("asaABVal").textContent=ab;
+ document.getElementById("asaAVal").textContent=a;
+ document.getElementById("asaBVal").textContent=b;
+ const status=document.getElementById("asaStatus");
+ if(a+b>=180){
+  document.getElementById("asaTriangle").setAttribute("points","");
+  document.getElementById("asaArcA").setAttribute("d","");
+  document.getElementById("asaArcB").setAttribute("d","");
+  status.className="sim-status bad";
+  status.textContent="Ndërtimi nuk është i mundur: shuma e dy këndeve duhet të jetë më e vogël se 180°.";
+  return;
+ }
+ const A={x:45,y:210},B={x:45+ab*30,y:210};
+ const tanA=Math.tan(a*Math.PI/180);
+ const tanB=Math.tan(b*Math.PI/180);
+ const cx=(tanB*B.x+tanA*A.x)/(tanA+tanB);
+ const cy=A.y-(cx-A.x)*tanA;
+ const C={x:cx,y:cy};
+ document.getElementById("asaTriangle").setAttribute("points",`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`);
+ document.getElementById("asaArcA").setAttribute("d",`M ${A.x+25} ${A.y} A 25 25 0 0 0 ${A.x+25*Math.cos(a*Math.PI/180)} ${A.y-25*Math.sin(a*Math.PI/180)}`);
+ document.getElementById("asaArcB").setAttribute("d",`M ${B.x-25} ${B.y} A 25 25 0 0 1 ${B.x-25*Math.cos(b*Math.PI/180)} ${B.y-25*Math.sin(b*Math.PI/180)}`);
+ setCircle("asaApoint",A.x,A.y);setCircle("asaBpoint",B.x,B.y);setCircle("asaCpoint",C.x,C.y);
+ setText("asaAT",A.x-16,A.y+19);setText("asaBT",B.x+7,B.y+19);setText("asaCT",C.x,C.y-9);
+ setText("asaAngleAT",A.x+30,A.y-8,a+"°");
+ setText("asaAngleBT",B.x-43,B.y-8,b+"°");
+ status.className="sim-status good";
+ status.textContent=`Këndi i tretë është ${180-a-b}°. Trekëndëshi ndërtohet sepse ${a}° + ${b}° është më e vogël se 180°.`;
+}
+
+/* LLOGARITJA E SIMULIMEVE */
+["perP","perR"].forEach(id=>document.getElementById(id).addEventListener("input",drawPerpendicular));
+["parD","parY"].forEach(id=>document.getElementById(id).addEventListener("input",drawParallel));
+["sssAB","sssAC","sssBC"].forEach(id=>document.getElementById(id).addEventListener("input",drawSSS));
+["sasAB","sasAC","sasAng"].forEach(id=>document.getElementById(id).addEventListener("input",drawSAS));
+["asaAB","asaA","asaB"].forEach(id=>document.getElementById(id).addEventListener("input",drawASA));
+
+drawPerpendicular();
+drawParallel();
+drawSSS();
+drawSAS();
+drawASA();
+</script>
+</body>
+</html>
