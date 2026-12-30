@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për simetrinë boshtore, rrotullimin, zhvendosjen dhe koordinatat. Shembuj të zgjidhur, simulime interaktive dhe test për Matematikën 7.">
+<title>Ushtrime për transformimet gjeometrike | Matematikë 7 | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f3f7fc;
+  --text:#24364b;
+  --muted:#63758a;
+  --white:#fff;
+  --border:#dce6f0;
+  --green:#16845b;
+  --red:#d64545;
+  --orange:#e59b32;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c9d9e9;
+  border-left:2px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#155b9e);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"↔  ↻  ↔  (x,y)";
+  position:absolute;
+  right:4%;
+  top:30%;
+  font-size:clamp(28px,5vw,58px);
+  font-weight:800;
+  color:rgba(255,255,255,.12);
+  transform:rotate(-8deg);
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero .label{
+  color:var(--cyan);
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.15;
+  margin:12px 0;
+}
+.hero p{max-width:700px;color:#e0ebf7;font-size:17px}
+.container{width:min(1100px,92%);margin:30px auto}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155b9e;margin-top:22px}
+p{margin:10px 0}
+.callout{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  border-radius:9px;
+  padding:16px;
+  margin:17px 0;
+}
+.warning{
+  background:#fff7e9;
+  border-left:5px solid var(--orange);
+  border-radius:9px;
+  padding:16px;
+  margin:17px 0;
+}
+.formula{
+  background:#102b50;
+  color:white;
+  border-radius:12px;
+  padding:17px;
+  text-align:center;
+  font-size:clamp(18px,3vw,24px);
+  font-weight:bold;
+  margin:15px 0;
+  overflow-wrap:anywhere;
+}
+.example{
+  border:1px solid #cfe1f2;
+  border-radius:12px;
+  padding:17px;
+  margin:15px 0;
+  background:#fbfdff;
+}
+.step{
+  padding:9px 12px;
+  margin:8px 0;
+  border-left:3px solid var(--cyan);
+  background:#f0f8fc;
+  border-radius:5px;
+}
+.result{
+  background:#e9f8f2;
+  color:#125d42;
+  border-radius:9px;
+  padding:13px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.level{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  background:#fbfdff;
+}
+.level strong{color:var(--blue)}
+ul{padding-left:22px}
+li{margin:7px 0}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf2fa;color:var(--navy)}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  border-radius:8px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{background:#105da8}
+button.secondary{background:var(--navy)}
+input,select{
+  padding:10px;
+  border:1px solid #bdccdc;
+  border-radius:8px;
+  font-size:15px;
+  max-width:100%;
+  width:100%;
+}
+label{
+  font-weight:bold;
+  font-size:14px;
+  display:block;
+  margin:10px 0 5px;
+}
+.controls{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  align-items:end;
+}
+.simulator{
+  background:#f5f9fd;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+}
+canvas{
+  display:block;
+  width:100%;
+  max-width:650px;
+  height:auto;
+  margin:15px auto;
+  background:white;
+  border:1px solid #d5e1ec;
+  border-radius:10px;
+}
+.question{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:13px 0;
+  background:#fff;
+}
+.question label{font-weight:normal;display:block}
+.feedback{font-weight:bold;margin-top:8px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+.small-note{color:var(--muted);font-size:13px}
+footer{
+  background:var(--navy);
+  color:#d9e5f1;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:40px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{align-items:flex-start}
+  nav{gap:12px}
+  .hero{padding:42px 6%}
+  .card{padding:18px}
+  th,td{padding:7px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="matematike-klasa-7.html">Klasa 7</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="label">Matematikë • Klasa 7 • Kapitulli 6</div>
+    <h1>Ushtrime për transformimet gjeometrike</h1>
+    <p>Përforco njohuritë për simetrinë boshtore, rrotullimin, zhvendosjen dhe përdorimin e koordinatave përmes shembujve, problemeve dhe simulimeve interaktive.</p>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>1. Situatë problemore – Projektimi i një parku</h2>
+  <p>Një arkitekt po projekton një park me një shesh qendror, shtigje dhe zona të gjelbra. Në planin koordinativ ai duhet të vendosë figura gjeometrike, t'i pasqyrojë në raport me një bosht, t'i rrotullojë dhe t'i zhvendosë për të krijuar një model të rregullt.</p>
+  <p>Për të përfunduar projektin, arkitekti duhet të përdorë saktë koordinatat dhe transformimet gjeometrike.</p>
+  <div class="callout">
+    <strong>Pyetje kërkimore:</strong>
+    Si mund të ndryshojmë pozicionin e një figure në plan pa ndryshuar formën dhe madhësinë e saj?
+  </div>
+  <p>Në këtë temë do të përdorim njohuritë e kapitullit për të zgjidhur situata të tilla.</p>
+</section>
+
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="level">
+      <strong>Niveli I – Njohuri</strong>
+      <p>Dallon simetrinë boshtore, rrotullimin dhe zhvendosjen, si dhe identifikon rregullat e tyre në planin koordinativ.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli II – Zbatim</strong>
+      <p>Zbaton rregullat e transformimeve për të gjetur koordinatat e figurave të shndërruara.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli III – Arsyetim</strong>
+      <p>Zgjidh problema me transformime të njëpasnjëshme dhe argumenton vetitë që ruhen te figurat.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Përsëritje e njohurive kryesore</h2>
+
+  <h3>A. Simetria boshtore</h3>
+  <p>Simetria boshtore është pasqyrimi i një figure në raport me një drejtëz të quajtur bosht simetrie. Pikat përkatëse ndodhen në anë të kundërta të boshtit dhe në largësi të barabartë prej tij.</p>
+
+  <table>
+    <tr><th>Boshti i pasqyrimit</th><th>Rregulli</th></tr>
+    <tr><td>Boshti X</td><td>(x,y) → (x,-y)</td></tr>
+    <tr><td>Boshti Y</td><td>(x,y) → (-x,y)</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Shembull:</strong> Pika A(3,2) pasqyrohet në boshtin X.
+    <div class="step">Abshisa mbetet 3.</div>
+    <div class="step">Ordinata ndryshon shenjë: 2 bëhet -2.</div>
+    <div class="result">A'(3,-2).</div>
+  </div>
+
+  <h3>B. Rrotullimi</h3>
+  <p>Rrotullimi është transformim ku figura rrotullohet rreth një pike fikse, të quajtur qendër rrotullimi. Për të përshkruar një rrotullim duhet të përcaktojmë qendrën, këndin dhe drejtimin.</p>
+
+  <table>
+    <tr><th>Rrotullimi rreth origjinës</th><th>Rregulli</th></tr>
+    <tr><td>90° kundërorar</td><td>(x,y) → (-y,x)</td></tr>
+    <tr><td>90° orar</td><td>(x,y) → (y,-x)</td></tr>
+    <tr><td>180°</td><td>(x,y) → (-x,-y)</td></tr>
+  </table>
+
+  <div class="warning">
+    <strong>Kujdes me drejtimin!</strong>
+    Rrotullimi 90° kundërorar dhe rrotullimi 90° orar japin rezultate të ndryshme. Mos i ngatërro formulat.
+  </div>
+
+  <div class="example">
+    <strong>Shembull:</strong> Pika B(2,3) rrotullohet 90° kundërorar rreth origjinës.
+    <div class="step">Rregulli: (x,y) → (-y,x).</div>
+    <div class="step">Zëvendësojmë x = 2 dhe y = 3.</div>
+    <div class="result">B'(-3,2).</div>
+  </div>
+
+  <h3>C. Zhvendosja</h3>
+  <p>Gjatë zhvendosjes, çdo pikë lëviz me të njëjtin vektor.</p>
+  <div class="formula">(x,y) → (x+a,y+b)</div>
+  <div class="example">
+    <strong>Shembull:</strong> Pika C(2,-1) zhvendoset me vektorin (3,4).
+    <div class="step">x' = 2 + 3 = 5.</div>
+    <div class="step">y' = -1 + 4 = 3.</div>
+    <div class="result">C'(5,3).</div>
+  </div>
+
+  <h3>D. Koordinatat</h3>
+  <ul>
+    <li>Koordinata e parë është abshisa (x).</li>
+    <li>Koordinata e dytë është ordinata (y).</li>
+    <li>Origjina ka koordinatat (0,0).</li>
+    <li>Plani koordinativ ndahet në katër kuadrante.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>4. Krahasimi i transformimeve</h2>
+  <table>
+    <tr>
+      <th>Transformimi</th>
+      <th>Çfarë ndodh?</th>
+      <th>Çfarë ruhet?</th>
+    </tr>
+    <tr>
+      <td>Simetria boshtore</td>
+      <td>Figura pasqyrohet në raport me një bosht.</td>
+      <td>Gjatësitë, këndet, forma dhe madhësia.</td>
+    </tr>
+    <tr>
+      <td>Rrotullimi</td>
+      <td>Figura rrotullohet rreth një qendre.</td>
+      <td>Gjatësitë, këndet, forma dhe madhësia.</td>
+    </tr>
+    <tr>
+      <td>Zhvendosja</td>
+      <td>Figura lëviz në një drejtim të caktuar.</td>
+      <td>Gjatësitë, këndet, forma dhe madhësia.</td>
+    </tr>
+  </table>
+  <div class="callout">
+    Të tria transformimet ruajnë largësitë ndërmjet pikave dhe madhësitë e këndeve. Prandaj figura fillestare dhe figura e përftuar janë kongruente.
+  </div>
+  <p><strong>Dallimi kryesor:</strong> Simetria është pasqyrim, rrotullimi është kthim rreth një qendre, ndërsa zhvendosja është rrëshqitje në një drejtim të caktuar.</p>
+</section>
+
+<section class="card">
+  <h2>5. Ushtrime të zgjidhura – Simetria boshtore</h2>
+
+  <div class="example">
+    <h3>Ushtrimi 1</h3>
+    <p>Pika A(-4,3) pasqyrohet në boshtin X. Gjej koordinatat e pikës A'.</p>
+    <div class="step">Rregulli: (x,y) → (x,-y).</div>
+    <div class="step">Abshisa mbetet -4.</div>
+    <div class="step">Ordinata 3 bëhet -3.</div>
+    <div class="result">A'(-4,-3).</div>
+  </div>
+
+  <div class="example">
+    <h3>Ushtrimi 2</h3>
+    <p>Pika B(5,-2) pasqyrohet në boshtin Y.</p>
+    <div class="step">Rregulli: (x,y) → (-x,y).</div>
+    <div class="step">Abshisa 5 bëhet -5.</div>
+    <div class="step">Ordinata mbetet -2.</div>
+    <div class="result">B'(-5,-2).</div>
+  </div>
+
+  <div class="example">
+    <h3>Ushtrimi 3</h3>
+    <p>Një trekëndësh ka kulmet A(1,1), B(4,1), C(2,3). Pasqyroje në boshtin X.</p>
+    <div class="step">A(1,1) → A'(1,-1).</div>
+    <div class="step">B(4,1) → B'(4,-1).</div>
+    <div class="step">C(2,3) → C'(2,-3).</div>
+    <div class="result">Kulmet e figurës së pasqyruar janë A'(1,-1), B'(4,-1), C'(2,-3).</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Ushtrime të zgjidhura – Rrotullimi</h2>
+
+  <div class="example">
+    <h3>Ushtrimi 4</h3>
+    <p>Pika A(3,2) rrotullohet 90° kundërorar rreth origjinës.</p>
+    <div class="step">Rregulli: (x,y) → (-y,x).</div>
+    <div class="step">A(3,2) → (-2,3).</div>
+    <div class="result">A'(-2,3).</div>
+  </div>
+
+  <div class="example">
+    <h3>Ushtrimi 5</h3>
+    <p>Pika B(-2,4) rrotullohet 90° orar rreth origjinës.</p>
+    <div class="step">Rregulli: (x,y) → (y,-x).</div>
+    <div class="step">B(-2,4) → (4,2).</div>
+    <div class="result">B'(4,2).</div>
+  </div>
+
+  <div class="example">
+    <h3>Ushtrimi 6</h3>
+    <p>Pika C(5,-3) rrotullohet 180° rreth origjinës.</p>
+    <div class="step">Rregulli: (x,y) → (-x,-y).</div>
+    <div class="step">C(5,-3) → (-5,3).</div>
+    <div class="result">C'(-5,3).</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Ushtrime të zgjidhura – Zhvendosja dhe koordinatat</h2>
+
+  <div class="example">
+    <h3>Ushtrimi 7</h3>
+    <p>Pika P(-3,2) zhvendoset me vektorin (5,-4).</p>
+    <div class="step">x' = -3 + 5 = 2.</div>
+    <div class="step">y' = 2 - 4 = -2.</div>
+    <div class="result">P'(2,-2).</div>
+  </div>
+
+  <div class="example">
+    <h3>Ushtrimi 8</h3>
+    <p>Pika M(2,1) zhvendoset në M'(6,4). Gjej vektorin.</p>
+    <div class="step">a = 6 - 2 = 4.</div>
+    <div class="step">b = 4 - 1 = 3.</div>
+    <div class="result">Vektori është (4,3).</div>
+  </div>
+
+  <div class="example">
+    <h3>Ushtrimi 9</h3>
+    <p>Jepen pikat A(1,1), B(5,1), C(5,4), D(1,4). Gjej llojin e figurës dhe perimetrin e saj.</p>
+    <div class="step">AB = 5 - 1 = 4 njësi.</div>
+    <div class="step">BC = 4 - 1 = 3 njësi.</div>
+    <div class="step">Brinjët përballë janë të barabarta dhe këndet janë të drejta.</div>
+    <div class="step">P = 2 × (4 + 3) = 14 njësi.</div>
+    <div class="result">Figura është drejtkëndësh me perimetër 14 njësi.</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Probleme me disa transformime</h2>
+
+  <div class="example">
+    <h3>Problemi 1 – Simetri dhe rrotullim</h3>
+    <p>Pika A(2,3) pasqyrohet fillimisht në boshtin X dhe më pas rrotullohet 180° rreth origjinës. Gjej pikën përfundimtare.</p>
+    <div class="step">Hapi 1 – Simetria në boshtin X: (2,3) → (2,-3).</div>
+    <div class="step">Hapi 2 – Rrotullimi 180°: (2,-3) → (-2,3).</div>
+    <div class="result">Pika përfundimtare është A''(-2,3).</div>
+  </div>
+
+  <div class="example">
+    <h3>Problemi 2 – Zhvendosje dhe simetri</h3>
+    <p>Pika B(-1,2) zhvendoset me vektorin (3,1), pastaj pasqyrohet në boshtin Y.</p>
+    <div class="step">Hapi 1 – Zhvendosja: (-1+3, 2+1) = (2,3).</div>
+    <div class="step">Hapi 2 – Simetria në boshtin Y: (2,3) → (-2,3).</div>
+    <div class="result">Pika përfundimtare është B''(-2,3).</div>
+  </div>
+
+  <div class="example">
+    <h3>Problemi 3 – Dy zhvendosje radhazi</h3>
+    <p>Pika C(1,-2) zhvendoset me vektorin (2,3) dhe më pas me vektorin (-4,1).</p>
+    <div class="step">Hapi 1: C(1,-2) → C'(3,1).</div>
+    <div class="step">Hapi 2: C'(3,1) → C''(-1,2).</div>
+    <div class="step">Vektori i përgjithshëm: (2,3) + (-4,1) = (-2,4).</div>
+    <div class="result">Pika përfundimtare është C''(-1,2).</div>
+  </div>
+
+  <div class="warning">
+    <strong>Rregull i rëndësishëm:</strong> Kur kemi disa transformime, duhet t'i zbatojmë në rendin e kërkuar. Rezultati i transformimit të parë bëhet pika fillestare për transformimin e dytë.
+  </div>
+</section>
+
+<section class="card">
+  <h2>9. Simulim interaktiv – Provo transformimet</h2>
+  <p>Vendos koordinatat e pikës, zgjidh transformimin dhe shiko koordinatat e reja. Simulimi paraqet një pikë të vetme, ndërsa rregullat e njëjta zbatohen për çdo kulm të figurës.</p>
+
+  <div class="simulator">
+    <div class="controls">
+      <div>
+        <label for="simX">Koordinata x</label>
+        <input type="number" id="simX" min="-8" max="8" value="3">
+      </div>
+      <div>
+        <label for="simY">Koordinata y</label>
+        <input type="number" id="simY" min="-5" max="5" value="2">
+      </div>
+      <div>
+        <label for="simType">Transformimi</label>
+        <select id="simType">
+          <option value="reflectX">Simetri në boshtin X</option>
+          <option value="reflectY">Simetri në boshtin Y</option>
+          <option value="rotateCCW">Rrotullim 90° kundërorar</option>
+          <option value="rotateCW">Rrotullim 90° orar</option>
+          <option value="rotate180">Rrotullim 180°</option>
+          <option value="translate">Zhvendosje</option>
+        </select>
+      </div>
+      <div>
+        <label for="simA">Vektori a</label>
+        <input type="number" id="simA" min="-5" max="5" value="2">
+      </div>
+      <div>
+        <label for="simB">Vektori b</label>
+        <input type="number" id="simB" min="-5" max="5" value="1">
+      </div>
+    </div>
+
+    <button type="button" onclick="runPointSimulation()">Zbato transformimin</button>
+    <button type="button" class="secondary" onclick="resetPointSimulation()">Rivendos</button>
+
+    <canvas id="simulationCanvas" width="600" height="440"></canvas>
+    <div class="result" id="simulationResult" aria-live="polite"></div>
+    <p class="small-note">Vlerat a dhe b përdoren vetëm te zhvendosja. Te transformimet e tjera zbatohen rregullat përkatëse rreth origjinës.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>10. Simulim interaktiv – Transformo një trekëndësh</h2>
+  <p>Provo të pasqyrosh, rrotullosh ose zhvendosësh të gjithë trekëndëshin. Figura fillestare paraqitet me blu, ndërsa figura e transformuar me jeshile.</p>
+
+  <div class="simulator">
+    <div class="controls">
+      <div>
+        <label for="shapeTransform">Zgjidh transformimin</label>
+        <select id="shapeTransform">
+          <option value="reflectX">Simetri në boshtin X</option>
+          <option value="reflectY">Simetri në boshtin Y</option>
+          <option value="rotateCCW">Rrotullim 90° kundërorar</option>
+          <option value="rotateCW">Rrotullim 90° orar</option>
+          <option value="rotate180">Rrotullim 180°</option>
+          <option value="translate">Zhvendosje</option>
+        </select>
+      </div>
+      <div>
+        <label for="shapeA">Vektori a</label>
+        <input type="number" id="shapeA" min="-5" max="5" value="2">
+      </div>
+      <div>
+        <label for="shapeB">Vektori b</label>
+        <input type="number" id="shapeB" min="-5" max="5" value="1">
+      </div>
+    </div>
+
+    <button type="button" onclick="drawTransformedTriangle()">Apliko transformimin</button>
+    <button type="button" class="secondary" onclick="resetTransformedTriangle()">Rivendos</button>
+
+    <canvas id="shapeCanvas" width="600" height="440"></canvas>
+    <div class="result" id="shapeResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>11. Ushtrime për punë të pavarur</h2>
+
+  <div class="grid">
+    <div class="level">
+      <strong>Niveli I – Njohuri dhe kuptim</strong>
+      <ol>
+        <li>Çfarë kuptojmë me simetri boshtore?</li>
+        <li>Pika A(4,3) pasqyrohet në boshtin X. Gjej A'.</li>
+        <li>Pika B(-2,5) rrotullohet 180° rreth origjinës. Gjej B'.</li>
+        <li>Pika C(1,2) zhvendoset me vektorin (3,2). Gjej C'.</li>
+        <li>Shpjego ndryshimin ndërmjet rrotullimit dhe zhvendosjes.</li>
+      </ol>
+    </div>
+
+    <div class="level">
+      <strong>Niveli II – Zbatim</strong>
+      <ol start="6">
+        <li>Pika A(-3,4) pasqyrohet në boshtin Y. Gjej A'.</li>
+        <li>Pika B(2,-5) rrotullohet 90° kundërorar. Gjej B'.</li>
+        <li>Pika C(-4,1) rrotullohet 90° orar. Gjej C'.</li>
+        <li>Pika D(5,-2) zhvendoset me vektorin (-3,4). Gjej D'.</li>
+        <li>Pika E(-2,3) zhvendoset në E'(4,-1). Gjej vektorin.</li>
+      </ol>
+    </div>
+
+    <div class="level">
+      <strong>Niveli III – Arsyetim</strong>
+      <ol start="11">
+        <li>Pika A(3,2) pasqyrohet në boshtin X dhe më pas në boshtin Y. Gjej koordinatat përfundimtare.</li>
+        <li>Pika B(1,4) rrotullohet 90° kundërorar dhe më pas zhvendoset me vektorin (2,-3). Gjej pikën përfundimtare.</li>
+        <li>Një drejtkëndësh ka kulmet A(1,1), B(5,1), C(5,3), D(1,3). Pasqyroje në boshtin Y dhe gjej kulmet e reja.</li>
+        <li>Një pikë zhvendoset me vektorin (3,2) dhe pastaj me (-3,-2). Çfarë ndodh me pikën? Argumento.</li>
+        <li>Shpjego pse perimetri dhe syprina e një figure nuk ndryshojnë gjatë simetrisë, rrotullimit dhe zhvendosjes.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>12. Kontrollo zgjidhjet e ushtrimeve</h2>
+  <p>Përdore këtë pjesë pasi të kesh provuar t'i zgjidhësh vetë ushtrimet.</p>
+
+  <details>
+    <summary><strong>Shfaq përgjigjet e Nivelit I</strong></summary>
+    <ol>
+      <li>Pasqyrim i figurës në raport me një bosht, ku pikat përkatëse janë në largësi të barabartë nga boshti.</li>
+      <li>A'(4,-3).</li>
+      <li>B'(2,-5).</li>
+      <li>C'(4,4).</li>
+      <li>Rrotullimi e kthen figurën rreth një qendre; zhvendosja e lëviz pa e rrotulluar.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary><strong>Shfaq përgjigjet e Nivelit II</strong></summary>
+    <ol start="6">
+      <li>A'(3,4).</li>
+      <li>B'(5,2).</li>
+      <li>C'(1,4).</li>
+      <li>D'(2,2).</li>
+      <li>Vektori (6,-4).</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary><strong>Shfaq përgjigjet e Nivelit III</strong></summary>
+    <ol start="11">
+      <li>(3,2) → (3,-2) → (-3,-2).</li>
+      <li>(1,4) → (-4,1) → (-2,-2).</li>
+      <li>A'(-1,1), B'(-5,1), C'(-5,3), D'(-1,3).</li>
+      <li>Pika kthehet në pozicionin fillestar, sepse vektorët janë të kundërt dhe shuma e tyre është (0,0).</li>
+      <li>Transformimet ruajnë largësitë ndërmjet pikave dhe madhësitë e këndeve. Prandaj brinjët dhe syprina e figurës nuk ndryshojnë.</li>
+    </ol>
+  </details>
+</section>
+
+<section class="card">
+  <h2>13. Test përfundimtar – Transformimet gjeometrike</h2>
+  <p>Zgjidh alternativën e saktë. Testi përmban 10 pyetje dhe çdo përgjigje e saktë vlen 1 pikë.</p>
+
+  <form id="quiz">
+
+    <div class="question">
+      <p><strong>1. Pika A(3,2) pasqyrohet në boshtin X. Cila është pika e re?</strong></p>
+      <label><input type="radio" name="q1" value="a"> A'(-3,2)</label>
+      <label><input type="radio" name="q1" value="b"> A'(3,-2)</label>
+      <label><input type="radio" name="q1" value="c"> A'(-3,-2)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>2. Pika B(-4,1) pasqyrohet në boshtin Y.</strong></p>
+      <label><input type="radio" name="q2" value="a"> B'(-4,-1)</label>
+      <label><input type="radio" name="q2" value="b"> B'(-1,4)</label>
+      <label><input type="radio" name="q2" value="c"> B'(4,1)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>3. Pika C(2,1) rrotullohet 90° kundërorar rreth origjinës.</strong></p>
+      <label><input type="radio" name="q3" value="a"> C'(-1,2)</label>
+      <label><input type="radio" name="q3" value="b"> C'(1,-2)</label>
+      <label><input type="radio" name="q3" value="c"> C'(-2,-1)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>4. Pika D(3,-2) rrotullohet 90° orar rreth origjinës.</strong></p>
+      <label><input type="radio" name="q4" value="a"> D'(2,3)</label>
+      <label><input type="radio" name="q4" value="b"> D'(-2,-3)</label>
+      <label><input type="radio" name="q4" value="c"> D'(-3,2)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>5. Pika E(-2,5) rrotullohet 180° rreth origjinës.</strong></p>
+      <label><input type="radio" name="q5" value="a"> E'(-2,-5)</label>
+      <label><input type="radio" name="q5" value="b"> E'(5,-2)</label>
+      <label><input type="radio" name="q5" value="c"> E'(2,-5)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>6. Pika F(1,-3) zhvendoset me vektorin (-2,4).</strong></p>
+      <label><input type="radio" name="q6" value="a"> F'(-1,1)</label>
+      <label><input type="radio" name="q6" value="b"> F'(3,-7)</label>
+      <label><input type="radio" name="q6" value="c"> F'(-3,7)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>7. Cili rregull përfaqëson zhvendosjen?</strong></p>
+      <label><input type="radio" name="q7" value="a"> (x,y) → (-x,y)</label>
+      <label><input type="radio" name="q7" value="b"> (x,y) → (x+a,y+b)</label>
+      <label><input type="radio" name="q7" value="c"> (x,y) → (-x,-y)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>8. Cila nga këto veti ruhet nga të tria transformimet?</strong></p>
+      <label><input type="radio" name="q8" value="a"> Vendndodhja e figurës.</label>
+      <label><input type="radio" name="q8" value="b"> Shenjat e koordinatave.</label>
+      <label><input type="radio" name="q8" value="c"> Gjatësitë dhe madhësitë e këndeve.</label>
+    </div>
+
+    <div class="question">
+      <p><strong>9. Pika A(2,3) pasqyrohet në boshtin X dhe më pas rrotullohet 180°. Cila është pika përfundimtare?</strong></p>
+      <label><input type="radio" name="q9" value="a"> (2,-3)</label>
+      <label><input type="radio" name="q9" value="b"> (-2,3)</label>
+      <label><input type="radio" name="q9" value="c"> (-2,-3)</label>
+    </div>
+
+    <div class="question">
+      <p><strong>10. Pika P(-1,2) zhvendoset në P'(3,0). Cili është vektori?</strong></p>
+      <label><input type="radio" name="q10" value="a"> (4,-2)</label>
+      <label><input type="radio" name="q10" value="b"> (-4,2)</label>
+      <label><input type="radio" name="q10" value="c"> (2,4)</label>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo testin</button>
+    <button type="reset" class="secondary" onclick="resetQuiz()">Fillo përsëri</button>
+  </form>
+
+  <div id="quizResult" class="result" aria-live="polite" style="display:none"></div>
+</section>
+
+<section class="card">
+  <h2>14. Përmbledhje përfundimtare</h2>
+  <ul>
+    <li>Simetria boshtore është pasqyrim në raport me një bosht.</li>
+    <li>Rrotullimi kryhet rreth një qendre me një kënd dhe drejtim të caktuar.</li>
+    <li>Zhvendosja lëviz çdo pikë me të njëjtin vektor.</li>
+    <li>Koordinatat na ndihmojnë të përcaktojmë pozicionin e pikave dhe të ndërtojmë figura.</li>
+    <li>Transformimet e trajtuara ruajnë gjatësitë, këndet, formën dhe madhësinë e figurës.</li>
+    <li>Kur kryhen disa transformime njëri pas tjetrit, çdo rezultat përdoret si pikënisje për hapin vijues.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Pyetje për reflektim:</strong>
+    Nëse një figurë pasqyrohet, rrotullohet dhe më pas zhvendoset, si mund të përcaktojmë koordinatat e saj përfundimtare pa e vizatuar çdo hap?
+  </div>
+</section>
+
+</main>
+
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function num(id){
+  const value=Number(document.getElementById(id).value);
+  return Number.isFinite(value)?value:0;
+}
+
+function validInteger(value,min,max){
+  return Number.isInteger(value)&&value>=min&&value<=max;
+}
+
+function transformPoint(x,y,type,a=0,b=0){
+  switch(type){
+    case "reflectX":
+      return [x,-y];
+    case "reflectY":
+      return [-x,y];
+    case "rotateCCW":
+      return [-y,x];
+    case "rotateCW":
+      return [y,-x];
+    case "rotate180":
+      return [-x,-y];
+    case "translate":
+      return [x+a,y+b];
+    default:
+      return [x,y];
+  }
+}
+
+function createPlane(canvas){
+  const ctx=canvas.getContext("2d");
+  const width=canvas.width;
+  const height=canvas.height;
+  const scale=30;
+  const ox=width/2;
+  const oy=height/2;
+
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,width,height);
+
+  ctx.strokeStyle="#e6edf4";
+  ctx.lineWidth=1;
+
+  for(let x=ox%scale;x<width;x+=scale){
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,height);
+    ctx.stroke();
+  }
+
+  for(let y=oy%scale;y<height;y+=scale){
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(width,y);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle="#53677d";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(0,oy);
+  ctx.lineTo(width,oy);
+  ctx.moveTo(ox,0);
+  ctx.lineTo(ox,height);
+  ctx.stroke();
+
+  ctx.fillStyle="#53677d";
+  ctx.font="12px Arial";
+
+  for(let i=-9;i<=9;i++){
+    if(i!==0){
+      ctx.fillText(i,ox+i*scale-4,oy+15);
+      if(i>=-6&&i<=6){
+        ctx.fillText(i,ox+7,oy-i*scale+4);
+      }
+    }
+  }
+
+  ctx.fillText("X",width-18,oy-9);
+  ctx.fillText("Y",ox+9,15);
+  ctx.fillText("O",ox+8,oy+15);
+
+  return {
+    ctx,
+    X:x=>ox+x*scale,
+    Y:y=>oy-y*scale
+  };
+}
+
+function drawPoint(ctx,X,Y,x,y,color,label){
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(X(x),Y(y),7,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.font="bold 14px Arial";
+  ctx.fillText(label+"("+x+","+y+")",X(x)+9,Y(y)-10);
+}
+
+function runPointSimulation(){
+  const x=num("simX");
+  const y=num("simY");
+  const a=num("simA");
+  const b=num("simB");
+  const type=document.getElementById("simType").value;
+
+  if(!validInteger(x,-8,8)||!validInteger(y,-5,5)||
+     !validInteger(a,-5,5)||!validInteger(b,-5,5)){
+    document.getElementById("simulationResult").textContent=
+      "Përdor numra të plotë brenda kufijve të paraqitur.";
+    return;
+  }
+
+  const [nx,ny]=transformPoint(x,y,type,a,b);
+
+  if(!validInteger(nx,-8,8)||!validInteger(ny,-5,5)){
+    document.getElementById("simulationResult").textContent=
+      "Pika e transformuar del jashtë kufijve të grafikut. Ndrysho koordinatat ose vektorin.";
+    return;
+  }
+
+  const canvas=document.getElementById("simulationCanvas");
+  const {ctx,X,Y}=createPlane(canvas);
+
+  ctx.strokeStyle="#16845b";
+  ctx.lineWidth=2;
+  ctx.setLineDash([6,5]);
+  ctx.beginPath();
+  ctx.moveTo(X(x),Y(y));
+  ctx.lineTo(X(nx),Y(ny));
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  drawPoint(ctx,X,Y,x,y,"#1677d2","A");
+  drawPoint(ctx,X,Y,nx,ny,"#16845b","A'");
+
+  document.getElementById("simulationResult").textContent=
+    "Pika fillestare A("+x+","+y+") → pika e re A'("+nx+","+ny+").";
+}
+
+function resetPointSimulation(){
+  document.getElementById("simX").value=3;
+  document.getElementById("simY").value=2;
+  document.getElementById("simA").value=2;
+  document.getElementById("simB").value=1;
+  document.getElementById("simType").value="reflectX";
+  runPointSimulation();
+}
+
+const originalShape=[
+  [1,1],
+  [4,1],
+  [2,4]
+];
+
+function drawPolygon(ctx,X,Y,points,color,fillColor,names){
+  ctx.beginPath();
+
+  points.forEach((p,i)=>{
+    if(i===0)ctx.moveTo(X(p[0]),Y(p[1]));
+    else ctx.lineTo(X(p[0]),Y(p[1]));
+  });
+
+  ctx.closePath();
+  ctx.fillStyle=fillColor;
+  ctx.fill();
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  points.forEach((p,i)=>{
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.arc(X(p[0]),Y(p[1]),5,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.font="bold 13px Arial";
+    ctx.fillText(names[i]+"("+p[0]+","+p[1]+")",X(p[0])+7,Y(p[1])-9);
+  });
+}
+
+function drawTransformedTriangle(){
+  const type=document.getElementById("shapeTransform").value;
+  const a=num("shapeA");
+  const b=num("shapeB");
+
+  if(!validInteger(a,-5,5)||!validInteger(b,-5,5)){
+    document.getElementById("shapeResult").textContent=
+      "Vlerat e vektorit duhet të jenë numra të plotë nga -5 deri në 5.";
+    return;
+  }
+
+  const transformed=originalShape.map(p=>
+    transformPoint(p[0],p[1],type,a,b)
+  );
+
+  const valid=transformed.every(p=>
+    validInteger(p[0],-8,8)&&validInteger(p[1],-5,5)
+  );
+
+  if(!valid){
+    document.getElementById("shapeResult").textContent=
+      "Figura e transformuar del jashtë grafikut. Provo një vektor tjetër.";
+    return;
+  }
+
+  const {ctx,X,Y}=createPlane(document.getElementById("shapeCanvas"));
+
+  drawPolygon(
+    ctx,X,Y,originalShape,
+    "#1677d2","rgba(22,119,210,.10)",
+    ["A","B","C"]
+  );
+
+  drawPolygon(
+    ctx,X,Y,transformed,
+    "#16845b","rgba(22,132,91,.10)",
+    ["A'","B'","C'"]
+  );
+
+  const names=["A'","B'","C'"];
+  const details=transformed.map((p,i)=>
+    names[i]+"("+p[0]+","+p[1]+")"
+  ).join("; ");
+
+  document.getElementById("shapeResult").textContent=
+    "Koordinatat e figurës së transformuar: "+details+".";
+}
+
+function resetTransformedTriangle(){
+  document.getElementById("shapeTransform").value="reflectX";
+  document.getElementById("shapeA").value=2;
+  document.getElementById("shapeB").value=1;
+  drawTransformedTriangle();
+}
+
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"c",
+    q3:"a",
+    q4:"b",
+    q5:"c",
+    q6:"a",
+    q7:"b",
+    q8:"c",
+    q9:"b",
+    q10:"a"
+  };
+
+  let score=0;
+  let answered=0;
+
+  Object.keys(answers).forEach((q,index)=>{
+    const selected=document.querySelector(
+      'input[name="'+q+'"]:checked'
+    );
+    const question=document.querySelectorAll(".question")[index];
+
+    let feedback=question.querySelector(".feedback");
+
+    if(!feedback){
+      feedback=document.createElement("div");
+      feedback.className="feedback";
+      question.appendChild(feedback);
+    }
+
+    if(selected){
+      answered++;
+
+      if(selected.value===answers[q]){
+        score++;
+        feedback.textContent="Saktë!";
+        feedback.className="feedback correct";
+      }else{
+        feedback.textContent="Përgjigjja nuk është e saktë. Rishiko rregullin përkatës.";
+        feedback.className="feedback incorrect";
+      }
+    }else{
+      feedback.textContent="Nuk ke zgjedhur përgjigje.";
+      feedback.className="feedback incorrect";
+    }
+  });
+
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+
+  let message="Vazhdo të ushtrohesh.";
+
+  if(score===10)message="Shkëlqyeshëm! I ke zotëruar shumë mirë transformimet.";
+  else if(score>=8)message="Rezultat shumë i mirë!";
+  else if(score>=6)message="Rezultat i mirë, por përforco disa rregulla.";
+  else if(score>=4)message="Duhet më shumë praktikë me shembujt.";
+  
+  result.textContent=
+    "Rezultati: "+score+"/10 pikë. Përgjigje të dhëna: "+
+    answered+"/10. "+message;
+}
+
+function resetQuiz(){
+  document.querySelectorAll(".feedback").forEach(el=>el.remove());
+
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+  result.textContent="";
+}
+
+runPointSimulation();
+drawTransformedTriangle();
+</script>
+
+</body>
+</html>
