@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kongruenca – kriteri i parë i kongruencës së trekëndëshave. Matematikë 8, shpjegime, figura, shembuj dhe ushtrime.">
+<title>Kongruenca – Kriteri i parë | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef6ff;
+ --white:#fff;
+ --text:#24364b;
+ --border:#dce7f2;
+ --green:#15966b;
+ --orange:#f0a43c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.header-sub{font-size:12px;color:#c5d8ee}
+.back{
+ display:inline-block;
+ background:#fff;
+ color:var(--navy);
+ padding:10px 17px;
+ border-radius:25px;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px;
+}
+.back:hover{background:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#1677d2);
+ color:white;
+ padding:55px 7%;
+}
+.hero-content{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(27px,4vw,43px);margin:12px 0}
+.hero p{max-width:740px;color:#e0efff;font-size:17px}
+.hero-symbols{font-size:35px;letter-spacing:13px;color:#8ce9df;margin-top:20px}
+.tag{
+ display:inline-block;
+ background:#e3f6f4;
+ color:#087d75;
+ padding:5px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ margin-bottom:22px;
+ box-shadow:0 5px 20px rgba(16,43,80,.06);
+ border:1px solid var(--border);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+.note{
+ background:#edf6ff;
+ border-left:5px solid var(--blue);
+ padding:15px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.example{
+ background:#f7faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px;
+ margin:15px 0;
+}
+.formula{
+ background:#eaf8f6;
+ color:#075e59;
+ padding:12px;
+ border-radius:9px;
+ text-align:center;
+ font-weight:bold;
+ font-size:18px;
+ margin:12px 0;
+}
+.diagram{
+ background:#f8fbff;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:15px;
+ text-align:center;
+ margin:15px 0;
+}
+.diagram svg{max-width:100%;height:auto}
+.steps{padding-left:22px}
+.steps li{margin:9px 0}
+.result{
+ border-left:4px solid var(--cyan);
+ padding:10px 14px;
+ margin:10px 0;
+ background:#f5fbfb;
+ border-radius:7px;
+}
+.exercise{
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+ margin:12px 0;
+}
+.solution{
+ display:none;
+ background:#eaf8f1;
+ padding:12px;
+ border-radius:8px;
+ margin-top:10px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:10px 16px;
+ background:var(--blue);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:8px;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin:15px 0;
+}
+.quiz-question label{display:block;padding:7px;cursor:pointer}
+#quiz-result{font-weight:bold;margin-top:15px;padding:12px;border-radius:8px}
+footer{
+ background:var(--navy);
+ color:#d9e8f8;
+ text-align:center;
+ padding:25px;
+ margin-top:40px;
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ .hero{padding:38px 6%}
+ .card{padding:19px}
+ .back{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <span class="tag">MATEMATIKË • KLASA 8 • KAPITULLI 9</span>
+  <h1>Kongruenca – Kriteri i parë i kongruencës së trekëndëshave</h1>
+  <p>
+   Mëso kur dy trekëndësha janë kongruentë duke krahasuar
+   dy brinjë dhe këndin e përfshirë ndërmjet tyre.
+  </p>
+  <div class="hero-symbols">△ ≅ △ ∠</div>
+ </div>
+</section>
+<main class="container">
+<section class="card">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Një punishte prodhon dy pllaka metalike në formë trekëndëshi.
+  Për të kontrolluar nëse pllakat kanë të njëjtën formë dhe madhësi,
+  inxhinieri mat dy brinjë dhe këndin që formohet ndërmjet tyre.
+ </p>
+ <p>
+  Nëse këto tri të dhëna janë të barabarta në të dy trekëndëshat,
+  a mund të përfundojmë se pllakat janë të njëjta në formë dhe madhësi?
+ </p>
+ <div class="note">
+  <strong>Përgjigjja:</strong> Po, nëse dy brinjët përkatëse dhe këndi
+  i përfshirë ndërmjet tyre janë të barabartë, trekëndëshat janë kongruentë.
+ </div>
+</section>
+<section class="card">
+ <h2>2. Çfarë është kongruenca?</h2>
+ <p>
+  Dy figura gjeometrike quhen <strong>kongruente</strong> kur kanë
+  të njëjtën formë dhe të njëjtën madhësi. Nëse njëra figurë
+  vendoset mbi tjetrën, ato përputhen plotësisht.
+ </p>
+ <p>
+  Dy trekëndësha kongruentë kanë:
+ </p>
+ <ul>
+  <li>Brinjët përkatëse të barabarta.</li>
+  <li>Këndet përkatëse të barabarta.</li>
+  <li>Të njëjtën formë dhe madhësi.</li>
+ </ul>
+ <div class="formula">△ABC ≅ △DEF</div>
+ <div class="note">
+  Simboli ≅ lexohet "është kongruent me".
+ </div>
+</section>
+<section class="card">
+ <h2>3. Kriteri i parë i kongruencës – BKB</h2>
+ <p>
+  Kriteri i parë i kongruencës së trekëndëshave quhet
+  <strong>Brinjë – Kënd – Brinjë (BKB)</strong>.
+ </p>
+ <div class="formula">
+  Dy brinjë dhe këndi i përfshirë ndërmjet tyre janë përkatësisht të barabartë.
+ </div>
+ <p>
+  Nëse në dy trekëndësha kemi:
+ </p>
+ <ul>
+  <li>AB = DE</li>
+  <li>AC = DF</li>
+  <li>∠BAC = ∠EDF</li>
+ </ul>
+ <p>
+  atëherë trekëndëshat janë kongruentë sipas kriterit BKB.
+ </p>
+ <div class="diagram">
+  <svg viewBox="0 0 650 270" role="img" aria-label="Dy trekëndësha kongruentë sipas kriterit BKB">
+   <polygon points="65,210 245,210 155,65" fill="#eaf3ff" stroke="#1677d2" stroke-width="3"/>
+   <polygon points="395,210 575,210 485,65" fill="#eaf8f1" stroke="#15966b" stroke-width="3"/>
+   <path d="M115 210 A50 50 0 0 0 91 170" fill="none" stroke="#f0a43c" stroke-width="3"/>
+   <path d="M445 210 A50 50 0 0 0 421 170" fill="none" stroke="#f0a43c" stroke-width="3"/>
+   <text x="48" y="230" font-size="17" fill="#102b50">A</text>
+   <text x="250" y="230" font-size="17" fill="#102b50">B</text>
+   <text x="155" y="48" font-size="17" fill="#102b50">C</text>
+   <text x="380" y="230" font-size="17" fill="#102b50">D</text>
+   <text x="580" y="230" font-size="17" fill="#102b50">E</text>
+   <text x="485" y="48" font-size="17" fill="#102b50">F</text>
+   <text x="120" y="240" font-size="14" fill="#1677d2">AB = DE</text>
+   <text x="85" y="120" font-size="14" fill="#1677d2">AC = DF</text>
+   <text x="405" y="120" font-size="14" fill="#15966b">DF</text>
+   <text x="185" y="180" font-size="14" fill="#f0a43c">A</text>
+   <text x="515" y="180" font-size="14" fill="#f0a43c">D</text>
+  </svg>
+  <p><strong>△ABC ≅ △DEF</strong></p>
+ </div>
+ <div class="note">
+  <strong>Vëmendje:</strong> Këndi duhet të jetë këndi i përfshirë
+  ndërmjet dy brinjëve të dhëna. Nuk mjafton të dimë dy brinjë
+  dhe një kënd çfarëdo.
+ </div>
+</section>
+<section class="card">
+ <h2>4. Si zbatohet kriteri BKB?</h2>
+ <ol class="steps">
+  <li>Identifikojmë dy trekëndëshat që do të krahasojmë.</li>
+  <li>Gjejmë dy çiftet e brinjëve përkatëse.</li>
+  <li>Kontrollojmë nëse këndi ndërmjet këtyre brinjëve është i barabartë.</li>
+  <li>Nëse të tria kushtet plotësohen, zbatojmë kriterin BKB.</li>
+  <li>Shkruajmë përfundimin se trekëndëshat janë kongruentë.</li>
+ </ol>
+ <div class="formula">
+  AB = DE, AC = DF, ∠BAC = ∠EDF
+  <br>⇒ △ABC ≅ △DEF
+ </div>
+</section>
+<section class="card">
+ <h2>5. Shembuj të zgjidhur</h2>
+ <div class="example">
+  <strong>Shembulli 1 – Zbatimi i drejtpërdrejtë i kriterit</strong>
+  <p>
+   Në trekëndëshat ABC dhe DEF kemi:
+  </p>
+  <ul>
+   <li>AB = DE = 6 cm</li>
+   <li>AC = DF = 4 cm</li>
+   <li>∠BAC = ∠EDF = 50°</li>
+  </ul>
+  <p>
+   A janë trekëndëshat kongruentë?
+  </p>
+  <p>
+   <strong>Zgjidhja:</strong> Dy brinjët përkatëse janë të barabarta
+   dhe këndi i përfshirë ndërmjet tyre është i barabartë.
+  </p>
+  <div class="formula">△ABC ≅ △DEF sipas kriterit BKB.</div>
+ </div>
+ <div class="example">
+  <strong>Shembulli 2 – Gjetja e një brinje</strong>
+  <p>
+   Trekëndëshat ABC dhe MNP janë kongruentë sipas kriterit BKB.
+   Nëse AB = MN = 8 cm dhe AC = MP = 5 cm, sa është gjatësia e brinjës MP?
+  </p>
+  <div class="formula">MP = AC = 5 cm</div>
+  <strong>Përgjigjja:</strong> MP = 5 cm.
+ </div>
+ <div class="example">
+  <strong>Shembulli 3 – Gjetja e këndit</strong>
+  <p>
+   Dy trekëndësha janë kongruentë. Këndi BAC është 65°.
+   Sa është këndi përkatës EDF?
+  </p>
+  <div class="formula">∠EDF = ∠BAC = 65°</div>
+  <strong>Përgjigjja:</strong> 65°.
+ </div>
+ <div class="example">
+  <strong>Shembulli 4 – A zbatohet kriteri?</strong>
+  <p>
+   Në dy trekëndësha dihen dy brinjë përkatëse të barabarta.
+   Gjithashtu dihet se një kënd i njërit trekëndësh është i barabartë
+   me një kënd të tjetrit, por këndi nuk ndodhet ndërmjet dy brinjëve.
+   A mund të zbatohet kriteri BKB?
+  </p>
+  <div class="formula">Jo, sepse këndi nuk është i përfshirë ndërmjet dy brinjëve.</div>
+  <strong>Përgjigjja:</strong> Të dhënat nuk plotësojnë kriterin e parë BKB.
+ </div>
+</section>
+<section class="card">
+ <h2>6. Situatë praktike – Kontrolli i dy trekëndëshave</h2>
+ <p>
+  Një marangoz ndërton dy mbështetëse trekëndore për një raft.
+  Ai mat dy brinjët e secilës mbështetëse dhe këndin ndërmjet tyre.
+ </p>
+ <div class="diagram">
+  <svg viewBox="0 0 600 240" role="img" aria-label="Dy mbështetëse trekëndore">
+   <polygon points="55,190 235,190 145,50" fill="#eaf3ff" stroke="#1677d2" stroke-width="4"/>
+   <polygon points="365,190 545,190 455,50" fill="#eaf8f1" stroke="#15966b" stroke-width="4"/>
+   <text x="135" y="215" font-size="15" fill="#102b50">Mbështetësja 1</text>
+   <text x="445" y="215" font-size="15" fill="#102b50">Mbështetësja 2</text>
+   <text x="130" y="125" font-size="15" fill="#1677d2">5 cm</text>
+   <text x="175" y="125" font-size="15" fill="#1677d2">7 cm</text>
+   <text x="440" y="125" font-size="15" fill="#15966b">5 cm</text>
+   <text x="485" y="125" font-size="15" fill="#15966b">7 cm</text>
+  </svg>
+ </div>
+ <p>
+  Nëse të dyja mbështetëset kanë dy brinjë përkatëse me gjatësi
+  5 cm dhe 7 cm dhe këndin e përfshirë 60°, atëherë ato janë
+  kongruente sipas kriterit BKB.
+ </p>
+ <div class="note">
+  <strong>Përfundim praktik:</strong> Dy mbështetëset kanë të njëjtën
+  formë dhe madhësi, prandaj mund të përdoren në mënyrë të njëjtë.
+ </div>
+</section>
+<section class="card">
+ <h2>7. Rezultatet e të nxënit</h2>
+ <div class="result">
+  <strong>Niveli bazë:</strong> Përkufizon kongruencën dhe identifikon dy brinjët dhe këndin e përfshirë në kriterin BKB.
+ </div>
+ <div class="result">
+  <strong>Niveli mesatar:</strong> Zbaton kriterin e parë për të përcaktuar nëse dy trekëndësha janë kongruentë.
+ </div>
+ <div class="result">
+  <strong>Niveli i lartë:</strong> Argumenton kongruencën e trekëndëshave dhe përdor barazinë e elementeve përkatëse për zgjidhjen e problemave.
+ </div>
+</section>
+<section class="card">
+ <h2>8. Ushtrime për praktikë</h2>
+ <div class="exercise">
+  <strong>Ushtrimi 1.</strong>
+  Në trekëndëshat ABC dhe DEF kemi AB = DE = 7 cm,
+  AC = DF = 5 cm dhe ∠A = ∠D = 40°.
+  A janë kongruentë?
+  <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s1">
+   Po. Kemi dy brinjë përkatëse të barabarta dhe këndin e përfshirë
+   të barabartë. Trekëndëshat janë kongruentë sipas BKB.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 2.</strong>
+  Dy trekëndësha janë kongruentë. Nëse një brinjë e trekëndëshit
+  të parë është 9 cm, sa është brinja përkatëse në trekëndëshin e dytë?
+  <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s2">
+   Brinja përkatëse është 9 cm, sepse brinjët përkatëse të trekëndëshave
+   kongruentë janë të barabarta.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 3.</strong>
+  Në dy trekëndësha, dy brinjët përkatëse janë 4 cm dhe 6 cm.
+  Këndi i përfshirë në të dy trekëndëshat është 70°.
+  Cili kriter zbatohet?
+  <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s3">
+   Zbatohet kriteri i parë BKB (Brinjë–Kënd–Brinjë).
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 4.</strong>
+  A mjaftojnë dy brinjë të barabarta dhe një kënd i barabartë
+  që nuk është ndërmjet tyre për të zbatuar BKB?
+  <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s4">
+   Jo. Këndi duhet të jetë i përfshirë ndërmjet dy brinjëve të dhëna.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 5.</strong>
+  Nëse △ABC ≅ △DEF, cili është këndi përkatës me ∠B?
+  <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s5">
+   ∠E, sepse renditja e kulmeve tregon përputhjen A ↔ D, B ↔ E dhe C ↔ F.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 6.</strong>
+  Në dy trekëndësha kemi AB = DE = 8 cm, AC = DF = 6 cm
+  dhe këndi i përfshirë është 90°. Argumento kongruencën.
+  <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s6">
+   Dy brinjët përkatëse dhe këndi i përfshirë janë të barabartë.
+   Prandaj △ABC ≅ △DEF sipas kriterit BKB.
+  </div>
+ </div>
+</section>
+<section class="card">
+ <h2>9. Kuiz – Kontrollo njohuritë</h2>
+ <p>Zgjidh alternativën e saktë.</p>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Çfarë do të thotë kongruencë?</strong>
+   <label><input type="radio" name="q1" value="a"> Figura me formë të ndryshme</label>
+   <label><input type="radio" name="q1" value="b"> Figura me të njëjtën formë dhe madhësi</label>
+   <label><input type="radio" name="q1" value="c"> Figura me vetëm një brinjë të barabartë</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Si quhet kriteri i parë i kongruencës?</strong>
+   <label><input type="radio" name="q2" value="a"> Brinjë–Brinjë–Brinjë</label>
+   <label><input type="radio" name="q2" value="b"> Kënd–Brinjë–Kënd</label>
+   <label><input type="radio" name="q2" value="c"> Brinjë–Kënd–Brinjë</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Ku duhet të ndodhet këndi në kriterin BKB?</strong>
+   <label><input type="radio" name="q3" value="a"> Ndërmjet dy brinjëve të dhëna</label>
+   <label><input type="radio" name="q3" value="b"> Jashtë trekëndëshit</label>
+   <label><input type="radio" name="q3" value="c"> Në një kulm çfarëdo, pa lidhje me brinjët</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Nëse dy trekëndësha janë kongruentë, çfarë mund të themi për brinjët përkatëse?</strong>
+   <label><input type="radio" name="q4" value="a"> Janë të ndryshme</label>
+   <label><input type="radio" name="q4" value="b"> Janë të barabarta</label>
+   <label><input type="radio" name="q4" value="c"> Nuk kanë lidhje</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Nëse dy brinjë përkatëse janë 5 cm dhe 7 cm në të dy trekëndëshat dhe këndi i përfshirë është 60°, cili kriter zbatohet?</strong>
+   <label><input type="radio" name="q5" value="a"> BKB</label>
+   <label><input type="radio" name="q5" value="b"> Vetëm një brinjë</label>
+   <label><input type="radio" name="q5" value="c"> Nuk mund të zbatohet asnjë kriter</label>
+  </div>
+  <div class="quiz-question">
+   <strong>6. Nëse △ABC ≅ △DEF, cili kulm i trekëndëshit të dytë i përgjigjet kulmit C?</strong>
+   <label><input type="radio" name="q6" value="a"> D</label>
+   <label><input type="radio" name="q6" value="b"> E</label>
+   <label><input type="radio" name="q6" value="c"> F</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" onclick="document.getElementById('quiz-result').innerHTML=''">Rifillo</button>
+  <div id="quiz-result"></div>
+ </form>
+</section>
+<section class="card">
+ <h2>10. Përmbledhje</h2>
+ <ul>
+  <li>Kongruenca tregon se dy figura kanë të njëjtën formë dhe madhësi.</li>
+  <li>Kriteri i parë quhet Brinjë–Kënd–Brinjë (BKB).</li>
+  <li>Dy brinjët përkatëse duhet të jenë të barabarta.</li>
+  <li>Këndi i përfshirë ndërmjet tyre duhet të jetë i barabartë.</li>
+  <li>Kur plotësohen këto kushte, trekëndëshat janë kongruentë.</li>
+ </ul>
+</section>
+<section class="card">
+ <h2>11. Gabime që duhet të shmangim</h2>
+ <ul>
+  <li>Të ngatërrojmë kongruencën me ngjashmërinë.</li>
+  <li>Të përdorim një kënd që nuk është ndërmjet dy brinjëve të dhëna.</li>
+  <li>Të krahasojmë brinjë që nuk janë përkatëse.</li>
+  <li>Të shkruajmë renditjen e kulmeve gabim.</li>
+  <li>Të përfundojmë se trekëndëshat janë kongruentë pa verifikuar të tria kushtet e kriterit.</li>
+ </ul>
+</section>
+<section class="card">
+ <h2>12. Detyrë shtëpie</h2>
+ <ol>
+  <li>Vizato dy trekëndësha me dy brinjë përkatëse 5 cm dhe 7 cm dhe këndin e përfshirë 60°.</li>
+  <li>Shpjego me fjalët e tua kriterin BKB.</li>
+  <li>Nëse △ABC ≅ △MNP dhe AB = 8 cm, sa është MN?</li>
+  <li>Shpjego pse dy brinjë dhe një kënd që nuk është i përfshirë nuk mjaftojnë për kriterin BKB.</li>
+ </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="matematike-klasa-8.html">← Kthehu te Matematikë – Klasa 8</a>
+</div>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <p>Matematikë • Klasa 8</p>
+</footer>
+<script>
+function toggleSolution(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+ const answers={
+  q1:"b",
+  q2:"c",
+  q3:"a",
+  q4:"b",
+  q5:"a",
+  q6:"c"
+ };
+ let score=0;
+ let unanswered=0;
+ for(let q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===answers[q]){
+   score++;
+  }
+ }
+ const result=document.getElementById("quiz-result");
+ if(unanswered>0){
+  result.style.background="#fff4df";
+  result.style.color="#8a5600";
+  result.innerHTML="Ke "+unanswered+" pyetje pa përgjigje. Plotëso të gjitha pyetjet!";
+  return;
+ }
+ result.style.background="#eaf8f1";
+ result.style.color="#126b49";
+ result.innerHTML="Rezultati: "+score+" nga 6 pikë. "+
+  (score===6?"Shkëlqyeshëm! Të gjitha përgjigjet janë të sakta.":
+  score>=4?"Shumë mirë! Rishiko pyetjet ku gabove.":
+  "Rishiko shpjegimin dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
