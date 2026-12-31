@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test përforcues për kapitullin Formulat – Matematikë 8, EDU SCIENCE.">
+<title>Test përforcues – Formulat | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f3f7fc;
+  --white:#fff;
+  --text:#25364b;
+  --muted:#64748b;
+  --border:#dce6f1;
+  --green:#16865b;
+  --red:#c0392b;
+  --shadow:0 8px 25px rgba(16,43,80,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c9d9ed;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.container{
+  width:min(1100px,92%);
+  margin:30px auto;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1766ad);
+  color:white;
+  border-radius:22px;
+  padding:38px 32px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.hero:after{
+  content:"ƒ(x) = ?";
+  position:absolute;
+  right:25px;
+  top:20px;
+  font-size:clamp(35px,7vw,75px);
+  font-weight:800;
+  color:rgba(255,255,255,.09);
+  transform:rotate(-8deg);
+}
+.hero h1{
+  margin:8px 0;
+  font-size:clamp(27px,4vw,39px);
+  position:relative;
+  z-index:1;
+}
+.hero p{
+  max-width:700px;
+  color:#e0edfa;
+  margin-bottom:0;
+  position:relative;
+  z-index:1;
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+.meta{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+.meta span{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:13px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+}
+h2{
+  color:var(--navy);
+  margin-top:0;
+  font-size:23px;
+}
+h3{color:var(--navy);margin-bottom:8px}
+.level{
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 12px;
+  background:#e8f2fc;
+  color:#145b9d;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.level.two{background:#e6f7f4;color:#087b6e}
+.level.three{background:#fff1df;color:#9b5a09}
+.info{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  padding:14px 17px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff8e9;
+  border-left:4px solid #e5a12b;
+  padding:14px 17px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.question{
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px;
+  margin:15px 0;
+  background:#fcfdff;
+}
+.question strong{color:var(--navy)}
+.points{
+  float:right;
+  color:var(--blue);
+  font-weight:bold;
+  font-size:13px;
+}
+.options{
+  display:grid;
+  gap:8px;
+  margin-top:12px;
+}
+.options label{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  padding:9px 11px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  cursor:pointer;
+}
+.options label:hover{background:#f0f7ff}
+input[type="radio"]{margin-top:5px}
+.workarea{
+  width:100%;
+  min-height:100px;
+  border:1px solid #cbd8e6;
+  border-radius:9px;
+  padding:12px;
+  font:15px Arial,sans-serif;
+  resize:vertical;
+  margin-top:10px;
+}
+.workarea:focus{
+  outline:2px solid #9cccf5;
+  border-color:var(--blue);
+}
+.formula{
+  display:block;
+  background:#f0f5fb;
+  border-radius:8px;
+  padding:10px 14px;
+  margin:10px 0;
+  color:var(--navy);
+  font-size:18px;
+  font-weight:bold;
+  text-align:center;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 6px 8px 0;
+}
+button:hover{background:#105da9}
+button.secondary{background:var(--navy)}
+button.light{
+  background:#e8f2fc;
+  color:var(--navy);
+}
+.result{
+  display:none;
+  margin-top:18px;
+  padding:17px;
+  border-radius:10px;
+  background:#edf8f3;
+  border:1px solid #b9e2cd;
+}
+.result strong{color:var(--green)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#edf4fb;color:var(--navy)}
+.scorebox{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+.score{
+  background:#f1f7fd;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+}
+.score strong{
+  display:block;
+  color:var(--blue);
+  font-size:23px;
+}
+details{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:10px;
+  margin:12px 0;
+}
+summary{
+  cursor:pointer;
+  font-weight:bold;
+  color:var(--navy);
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:var(--navy);
+  color:#c9d9ed;
+  margin-top:40px;
+  font-size:13px;
+}
+.back-wrap{text-align:center;margin:30px 0}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:12px 20px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin:0 10px 0 0}
+  .hero{padding:28px 22px}
+  .card{padding:18px}
+  .scorebox{grid-template-columns:1fr}
+  table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div class="eyebrow">MATEMATIKË • KLASA 8 • KAPITULLI 12</div>
+  <h1>Test përforcues – Formulat</h1>
+  <p>
+    Vlerëso njohuritë e tua për kuptimin e formulave,
+    zëvendësimin e vlerave dhe shndërrimin e formulave
+    për të gjetur ndryshoren e kërkuar.
+  </p>
+  <div class="meta">
+    <span>30 pikë gjithsej</span>
+    <span>3 nivele</span>
+    <span>Koha e sugjeruar: 45 minuta</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Udhëzime për testin</h2>
+  <ul>
+    <li>Lexo me kujdes çdo kërkesë përpara se të përgjigjesh.</li>
+    <li>Shkruaj veprimet dhe hapat e zgjidhjes, jo vetëm rezultatin përfundimtar.</li>
+    <li>Kur zëvendëson vlerat, vendosi ato në kllapa kur është e nevojshme.</li>
+    <li>Ruaj njësitë matëse në përgjigjet e problemeve praktike.</li>
+    <li>Kuizi i Nivelit I korrigjohet automatikisht. Ushtrimet e tjera vlerësohen sipas pikëzimit të paraqitur.</li>
+  </ul>
+
+  <div class="scorebox">
+    <div class="score"><strong>10 pikë</strong>Niveli I</div>
+    <div class="score"><strong>10 pikë</strong>Niveli II</div>
+    <div class="score"><strong>10 pikë</strong>Niveli III</div>
+  </div>
+
+  <div class="info">
+    <strong>Shënim:</strong> Pikët e testit janë 30. Sistemi kontrollon automatikisht vetëm 5 pyetjet me alternativa, me nga 2 pikë secila. Përgjigjet e shkruara vlerësohen nga mësuesi duke përdorur kriteret e pikëzimit.
+  </div>
+</section>
+
+<!-- NIVELI I -->
+
+<section class="card">
+  <span class="level">NIVELI I – NJOHURI DHE KUPTIM</span>
+  <span class="points">10 pikë</span>
+  <h2>Pyetje me alternativa</h2>
+  <p>Zgjidh vetëm një alternativë të saktë për secilën pyetje. Çdo përgjigje e saktë vlerësohet me 2 pikë.</p>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <strong>1. Çfarë paraqet një formulë matematikore?</strong>
+      <div class="options">
+        <label><input type="radio" name="q1" value="a"> Një barazi që lidh madhësi ose ndryshore.</label>
+        <label><input type="radio" name="q1" value="b"> Vetëm një veprim mbledhjeje.</label>
+        <label><input type="radio" name="q1" value="c"> Një numër pa kuptim të caktuar.</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>2. Jepet formula S = v · t. Nëse v = 8 m/s dhe t = 5 s, sa është S?</strong>
+      <div class="options">
+        <label><input type="radio" name="q2" value="a"> 13 m</label>
+        <label><input type="radio" name="q2" value="b"> 40 m</label>
+        <label><input type="radio" name="q2" value="c"> 3 m</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>3. Cila është formula e saktë për të shprehur v nga S = v · t?</strong>
+      <div class="options">
+        <label><input type="radio" name="q3" value="a"> v = S · t</label>
+        <label><input type="radio" name="q3" value="b"> v = t / S</label>
+        <label><input type="radio" name="q3" value="c"> v = S / t</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>4. Në formulën P = 2a + 2b, cila është shprehja e saktë për a?</strong>
+      <div class="options">
+        <label><input type="radio" name="q4" value="a"> a = P − 2b</label>
+        <label><input type="radio" name="q4" value="b"> a = (P − 2b) / 2</label>
+        <label><input type="radio" name="q4" value="c"> a = (P + 2b) / 2</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <strong>5. Nëse A = (x + 4) / 3 dhe A = 6, sa është x?</strong>
+      <div class="options">
+        <label><input type="radio" name="q5" value="a"> 14</label>
+        <label><input type="radio" name="q5" value="b"> 10</label>
+        <label><input type="radio" name="q5" value="c"> 18</label>
+      </div>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="light" onclick="resetQuiz()">Pastro përgjigjet</button>
+    <div id="quizResult" class="result" aria-live="polite"></div>
+
+  </form>
+</section>
+
+<!-- NIVELI II -->
+
+<section class="card">
+  <span class="level two">NIVELI II – ZBATIM DHE SHNDËRRIM</span>
+  <span class="points">10 pikë</span>
+  <h2>Zgjidh ushtrimet duke treguar hapat</h2>
+
+  <div class="question">
+    <strong>6. Zëvendësimi i vlerave në formulë</strong>
+    <span class="points">5 pikë</span>
+    <p>
+      Sipërfaqja e një trapezi llogaritet me formulën:
+    </p>
+    <span class="formula">A = (a + b) · h / 2</span>
+    <p>Jepen: a = 12 cm, b = 8 cm dhe h = 5 cm.</p>
+    <p>
+      a) Zëvendëso vlerat në formulë. (1 pikë)<br>
+      b) Kryej veprimet sipas radhës. (2 pikë)<br>
+      c) Shkruaj përgjigjen me njësinë e saktë. (2 pikë)
+    </p>
+    <textarea class="workarea" placeholder="Shkruaj këtu zgjidhjen tënde..."></textarea>
+  </div>
+
+  <div class="question">
+    <strong>7. Shndërrimi i formulës</strong>
+    <span class="points">5 pikë</span>
+    <p>Jepet formula:</p>
+    <span class="formula">C = 2(a + b)</span>
+    <p>
+      a) Shndërro formulën për të shprehur a. (2 pikë)<br>
+      b) Nëse C = 34 cm dhe b = 9 cm, gjej vlerën e a. (2 pikë)<br>
+      c) Kontrollo rezultatin duke e zëvendësuar në formulën fillestare. (1 pikë)
+    </p>
+    <textarea class="workarea" placeholder="Shkruaj hapat e zgjidhjes dhe kontrollin..."></textarea>
+  </div>
+</section>
+
+<!-- NIVELI III -->
+
+<section class="card">
+  <span class="level three">NIVELI III – ARSYETIM DHE ZGJIDHJE PROBLEMASH</span>
+  <span class="points">10 pikë</span>
+  <h2>Problema me disa hapa</h2>
+
+  <div class="question">
+    <strong>8. Shndërrimi i një formule me ndryshore në të dyja anët</strong>
+    <span class="points">5 pikë</span>
+    <p>Jepet barazimi:</p>
+    <span class="formula">2x + y = 5x − 9</span>
+    <p>
+      a) Shndërro barazimin për të shprehur x nëpërmjet y. (3 pikë)<br>
+      b) Gjej x kur y = 6. (1 pikë)<br>
+      c) Verifiko zgjidhjen në barazimin fillestar. (1 pikë)
+    </p>
+    <textarea class="workarea" placeholder="Shkruaj shndërrimin, zëvendësimin dhe verifikimin..."></textarea>
+  </div>
+
+  <div class="question">
+    <strong>9. Problemë praktike – Drejtkëndëshi</strong>
+    <span class="points">5 pikë</span>
+    <p>
+      Një drejtkëndësh ka perimetrin 54 cm. Gjatësia e tij është 3 cm më e madhe se dyfishi i gjerësisë.
+    </p>
+    <p>
+      Përdor formulën e perimetrit:
+    </p>
+    <span class="formula">P = 2(a + b)</span>
+    <p>
+      a) Shëno gjerësinë me x dhe shpreh gjatësinë nëpërmjet x. (1 pikë)<br>
+      b) Formo barazimin duke përdorur formulën e perimetrit. (1 pikë)<br>
+      c) Gjej gjerësinë dhe gjatësinë e drejtkëndëshit. (2 pikë)<br>
+      d) Kontrollo nëse perimetri është 54 cm. (1 pikë)
+    </p>
+    <textarea class="workarea" placeholder="Shkruaj zgjidhjen hap pas hapi..."></textarea>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Vetëvlerësimi dhe pikëzimi</h2>
+  <p>
+    Për të llogaritur rezultatin përfundimtar, mblidh pikët e kuizit automatik me pikët e fituara në ushtrimet e shkruara.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Pjesa e testit</th>
+        <th>Pikët maksimale</th>
+        <th>Pikët e fituara</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Niveli I – Pyetje me alternativa</td>
+        <td>10</td>
+        <td>_____</td>
+      </tr>
+      <tr>
+        <td>Niveli II – Zbatim dhe shndërrim</td>
+        <td>10</td>
+        <td>_____</td>
+      </tr>
+      <tr>
+        <td>Niveli III – Arsyetim dhe problemë</td>
+        <td>10</td>
+        <td>_____</td>
+      </tr>
+      <tr>
+        <th>Totali</th>
+        <th>30</th>
+        <th>_____</th>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info">
+    **Kriter orientues për vlerësimin:**
+    <ul>
+      <li>27–30 pikë: Arritje shumë të mira</li>
+      <li>23–26 pikë: Arritje të mira</li>
+      <li>18–22 pikë: Arritje të kënaqshme</li>
+      <li>0–17 pikë: Nevojitet përforcim i njohurive</li>
+    </ul>
+    Këto janë nivele orientuese për vetëvlerësim dhe jo zëvendësim i skemës zyrtare të vlerësimit.
+  </div>
+</section>
+
+<section class="card">
+  <h2>Çelësi i përgjigjeve dhe kriteret e vlerësimit</h2>
+  <p>Hape këtë pjesë pasi të kesh përfunduar testin.</p>
+
+  <details>
+    <summary>Shfaq përgjigjet e Nivelit I</summary>
+    <ol>
+      <li><strong>a.</strong> Formula është barazi që lidh madhësi ose ndryshore.</li>
+      <li><strong>b.</strong> S = 8 · 5 = 40 m.</li>
+      <li><strong>c.</strong> v = S / t.</li>
+      <li><strong>b.</strong> P = 2a + 2b; P − 2b = 2a; a = (P − 2b) / 2.</li>
+      <li><strong>b.</strong> 6 = (x + 4) / 3; 18 = x + 4; x = 14. Pra alternativa e saktë është <strong>a</strong>.</li>
+    </ol>
+    <p><strong>Korrigjim i rëndësishëm:</strong> Për pyetjen 5, përgjigjja e saktë është alternativa a (14).</p>
+  </details>
+
+  <details>
+    <summary>Shfaq zgjidhjen e ushtrimit 6</summary>
+    <p>Formula:</p>
+    <p>A = (a + b) · h / 2</p>
+    <p>Zëvendësojmë:</p>
+    <p>A = (12 + 8) · 5 / 2</p>
+    <p>A = 20 · 5 / 2 = 100 / 2</p>
+    <p><strong>A = 50 cm²</strong></p>
+    <p>Pikëzimi: zëvendësimi 1 pikë; veprimet 2 pikë; përgjigjja me njësi 2 pikë.</p>
+  </details>
+
+  <details>
+    <summary>Shfaq zgjidhjen e ushtrimit 7</summary>
+    <p>C = 2(a + b)</p>
+    <p>C / 2 = a + b</p>
+    <p><strong>a = C / 2 − b</strong></p>
+    <p>Zëvendësojmë C = 34 dhe b = 9:</p>
+    <p>a = 34 / 2 − 9 = 17 − 9 = <strong>8 cm</strong></p>
+    <p>Kontrolli: C = 2(8 + 9) = 2 · 17 = 34 cm.</p>
+    <p>Pikëzimi: shndërrimi 2 pikë; llogaritja 2 pikë; kontrolli 1 pikë.</p>
+  </details>
+
+  <details>
+    <summary>Shfaq zgjidhjen e ushtrimit 8</summary>
+    <p>2x + y = 5x − 9</p>
+    <p>y + 9 = 5x − 2x</p>
+    <p>y + 9 = 3x</p>
+    <p><strong>x = (y + 9) / 3</strong></p>
+    <p>Kur y = 6:</p>
+    <p>x = (6 + 9) / 3 = 15 / 3 = <strong>5</strong></p>
+    <p>Kontrolli:</p>
+    <p>2 · 5 + 6 = 5 · 5 − 9</p>
+    <p>16 = 16.</p>
+    <p>Pikëzimi: shndërrimi 3 pikë; zëvendësimi 1 pikë; verifikimi 1 pikë.</p>
+  </details>
+
+  <details>
+    <summary>Shfaq zgjidhjen e ushtrimit 9</summary>
+    <p>Le të jetë gjerësia x cm. Atëherë gjatësia është 2x + 3 cm.</p>
+    <p>Formula e perimetrit:</p>
+    <p>54 = 2(x + 2x + 3)</p>
+    <p>54 = 2(3x + 3)</p>
+    <p>54 = 6x + 6</p>
+    <p>48 = 6x</p>
+    <p><strong>x = 8 cm</strong></p>
+    <p>Gjerësia = 8 cm.</p>
+    <p>Gjatësia = 2 · 8 + 3 = <strong>19 cm</strong>.</p>
+    <p>Kontrolli: P = 2(8 + 19) = 2 · 27 = 54 cm.</p>
+    <p>Pikëzimi: përcaktimi i ndryshoreve 1 pikë; formimi i barazimit 1 pikë; zgjidhja 2 pikë; kontrolli 1 pikë.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Reflekto mbi rezultatet</h2>
+  <p>Pasi të përfundosh testin, kontrollo:</p>
+  <ul>
+    <li>A di të dallosh ndryshoret dhe madhësitë në një formulë?</li>
+    <li>A zëvendëson saktë vlerat numerike dhe respekton radhën e veprimeve?</li>
+    <li>A përdor veprimet e kundërta për të izoluar ndryshoren?</li>
+    <li>A kontrollon rezultatin duke e zëvendësuar në formulën fillestare?</li>
+  </ul>
+  <div class="warning">
+    Nëse ke gabuar në shndërrimin e formulave, mos mëso vetëm përgjigjen përfundimtare. Rikthehu te hapat e veprimeve të kundërta dhe provo ta zgjidhësh ushtrimin përsëri.
+  </div>
+</section>
+
+<div class="back-wrap">
+  <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</div>
+
+</main>
+
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function checkQuiz(){
+  const answers = {
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"b",
+    q5:"a"
+  };
+
+  let score = 0;
+  let answered = 0;
+  let details = [];
+
+  for(let q in answers){
+    const selected = document.querySelector('input[name="'+q+'"]:checked');
+    if(selected){
+      answered++;
+      if(selected.value === answers[q]){
+        score += 2;
+        details.push("Pyetja " + q.substring(1) + ": Saktë (+2 pikë).");
+      }else{
+        details.push("Pyetja " + q.substring(1) + ": Gabim (0 pikë).");
+      }
+    }else{
+      details.push("Pyetja " + q.substring(1) + ": Pa përgjigje (0 pikë).");
+    }
+  }
+
+  const result = document.getElementById("quizResult");
+  result.style.display = "block";
+  result.innerHTML =
+    "<strong>Rezultati: " + score + " / 10 pikë</strong>" +
+    "<p>Ke dhënë përgjigje për " + answered + " nga 5 pyetje.</p>" +
+    "<ul><li>" + details.join("</li><li>") + "</li></ul>" +
+    "<p>Vazhdo me ushtrimet e shkruara për të përfunduar testin.</p>";
+
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function resetQuiz(){
+  const result = document.getElementById("quizResult");
+  result.style.display = "none";
+  result.innerHTML = "";
+}
+</script>
+
+</body>
+</html>
