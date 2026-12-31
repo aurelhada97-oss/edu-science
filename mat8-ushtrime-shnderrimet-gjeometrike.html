@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive mbi shndërrimet gjeometrike për klasën e 8-të. Ushtrime me zhvendosje, pasqyrim, rrotullim dhe zmadhim.">
+<title>Ushtrime – Shndërrimet gjeometrike | Matematikë 8 – EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce7f2;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.brand{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.brand span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c5d7ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:5px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9c 65%,#1688c7);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:2px solid rgba(69,214,197,.25);
+  border-radius:50%;
+  width:280px;
+  height:280px;
+  right:8%;
+  top:-100px;
+}
+.hero:after{
+  width:190px;
+  height:190px;
+  right:12%;
+  top:-55px;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,44px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:700px;color:#e2efff;font-size:17px}
+.hero-symbols{
+  font-size:28px;
+  color:var(--cyan);
+  margin-top:20px;
+  letter-spacing:13px;
+  font-weight:bold;
+}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:23px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#145b9c;margin:22px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-left:24px}
+.formula{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  border-radius:9px;
+  padding:14px 17px;
+  margin:15px 0;
+  font-size:16px;
+  overflow-x:auto;
+}
+.note{
+  background:#e9faf7;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff6e8;
+  border-left:4px solid #e9a23b;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.mini{
+  background:#f7faff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+}
+.level{
+  display:inline-block;
+  background:#e5f3ff;
+  color:#145b9c;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:8px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  min-width:430px;
+}
+.table-wrap{overflow-x:auto}
+th,td{
+  border:1px solid var(--border);
+  padding:10px 12px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.example{
+  border:1px solid #cfe2f5;
+  border-radius:12px;
+  padding:17px;
+  margin:15px 0;
+  background:#fbfdff;
+}
+.example-title{font-weight:800;color:#145b9c}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.diagram{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:12px;
+  margin:15px 0;
+  overflow:hidden;
+}
+.diagram svg{display:block;width:100%;height:auto;max-width:620px;margin:auto}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+  background:#fff;
+}
+.exercise strong{color:var(--navy)}
+.solution{
+  display:none;
+  background:#edf8f5;
+  border-radius:9px;
+  padding:13px;
+  margin-top:12px;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  margin-top:8px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+  background:#f7faff;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:11px;
+  margin:13px 0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{
+  font-weight:bold;
+  margin-top:15px;
+  padding:13px;
+  border-radius:9px;
+}
+footer{
+  background:var(--navy);
+  color:#d5e4f5;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+  font-size:13px;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:12px 19px;
+  text-decoration:none;
+  border-radius:9px;
+  font-weight:700;
+  margin:10px 0 25px;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{width:100%}
+  nav a{margin:0 12px 0 0}
+  .hero{padding:40px 6%}
+  .card{padding:19px}
+  h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">∑ Matematikë</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Matematikë • Klasa 8 • Kapitulli 13</div>
+    <h1>Ushtrime për përforcimin e njohurive – Shndërrimet gjeometrike</h1>
+    <p>
+      Përforco njohuritë mbi zhvendosjen, pasqyrimin, rrotullimin
+      dhe zmadhimin e figurave përmes ushtrimeve të niveleve të ndryshme.
+    </p>
+    <div class="hero-symbols">↔　↻　△　□　∠</div>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini">
+      <span class="level">Niveli I – Njohje</span>
+      <p>Dallon llojet e shndërrimeve gjeometrike dhe njeh rregullat e tyre kryesore.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli II – Zbatim</span>
+      <p>Gjen koordinatat e figurave të shndërruara dhe zbaton rregullat në ushtrime konkrete.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli III – Arsyetim</span>
+      <p>Zgjidh problema që përfshijnë shndërrime të njëpasnjëshme dhe analizon ndryshimet e figurave.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>1. Rikujtim i rregullave kryesore</h2>
+  <p>Para se të fillosh ushtrimet, rikujto rregullat që do të përdorësh.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Shndërrimi</th>
+        <th>Rregulli në planin koordinativ</th>
+      </tr>
+      <tr>
+        <td>Zhvendosja me vektor (a, b)</td>
+        <td>(x, y) → (x + a, y + b)</td>
+      </tr>
+      <tr>
+        <td>Pasqyrimi ndaj boshtit x</td>
+        <td>(x, y) → (x, −y)</td>
+      </tr>
+      <tr>
+        <td>Pasqyrimi ndaj boshtit y</td>
+        <td>(x, y) → (−x, y)</td>
+      </tr>
+      <tr>
+        <td>Pasqyrimi ndaj drejtëzës y = x</td>
+        <td>(x, y) → (y, x)</td>
+      </tr>
+      <tr>
+        <td>Rrotullimi 90° kundërorar</td>
+        <td>(x, y) → (−y, x)</td>
+      </tr>
+      <tr>
+        <td>Rrotullimi 90° orar</td>
+        <td>(x, y) → (y, −x)</td>
+      </tr>
+      <tr>
+        <td>Rrotullimi 180°</td>
+        <td>(x, y) → (−x, −y)</td>
+      </tr>
+      <tr>
+        <td>Zmadhimi me faktor k</td>
+        <td>Gjatësia e re = k × gjatësia fillestare</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="warning">
+    Rregullat e rrotullimit në tabelë vlejnë për rrotullime rreth origjinës O(0,0).
+    Për rrotullim rreth një qendre tjetër, duhet të merret parasysh edhe pozicioni i qendrës.
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Ushtrime – Niveli I: Njohje dhe kuptim</h2>
+  <p>Plotëso ushtrimet duke përdorur drejtpërdrejt rregullat e shndërrimeve.</p>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 1</span>
+    <p>Pika A(−3, 4) zhvendoset me vektor (5, −2). Gjej koordinatat e A′.</p>
+    <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s1">
+      x′ = −3 + 5 = 2<br>
+      y′ = 4 − 2 = 2<br>
+      <strong>Përgjigjja: A′(2, 2).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 2</span>
+    <p>Pika B(6, −5) pasqyrohet ndaj boshtit x. Gjej koordinatat e B′.</p>
+    <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s2">
+      Pasqyrimi ndaj boshtit x ruan koordinatën x dhe ndryshon shenjën e y.<br>
+      <strong>B′(6, 5).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 3</span>
+    <p>Pika C(−4, 3) pasqyrohet ndaj boshtit y. Gjej koordinatat e C′.</p>
+    <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s3">
+      Pasqyrimi ndaj boshtit y ndryshon shenjën e koordinatës x.<br>
+      <strong>C′(4, 3).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 4</span>
+    <p>Pika D(2, −7) rrotullohet 180° rreth origjinës. Gjej D′.</p>
+    <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s4">
+      (x, y) → (−x, −y)<br>
+      D(2, −7) → <strong>D′(−2, 7).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 5</span>
+    <p>Pika E(3, 8) rrotullohet 90° kundërorar rreth origjinës. Gjej E′.</p>
+    <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s5">
+      (x, y) → (−y, x)<br>
+      E(3, 8) → <strong>E′(−8, 3).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 6</span>
+    <p>Një segment me gjatësi 7 cm zmadhohet me faktor 2,5. Gjej gjatësinë e re.</p>
+    <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s6">
+      7 × 2,5 = <strong>17,5 cm.</strong>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Ushtrime – Niveli II: Zbatim</h2>
+  <p>Në këto ushtrime duhet të zbatosh rregullat për të gjitha kulmet e figurës.</p>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 7</span>
+    <p>
+      Trekëndëshi ABC ka kulmet A(1, 2), B(5, 2), C(3, 5).
+      Ai zhvendoset me vektor (−2, 3).
+      Gjej koordinatat e A′, B′ dhe C′.
+    </p>
+    <button onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s7">
+      Shtojmë −2 te koordinata x dhe 3 te koordinata y:
+      <ul>
+        <li>A(1, 2) → A′(−1, 5)</li>
+        <li>B(5, 2) → B′(3, 5)</li>
+        <li>C(3, 5) → C′(1, 8)</li>
+      </ul>
+      <strong>Përfundim: A′(−1, 5), B′(3, 5), C′(1, 8).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 8</span>
+    <p>
+      Trekëndëshi PQR ka kulmet P(−2, 1), Q(2, 1), R(0, 4).
+      Pasqyroje trekëndëshin ndaj boshtit y.
+    </p>
+    <button onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s8">
+      Ndryshojmë shenjën e koordinatës x:
+      <ul>
+        <li>P(−2, 1) → P′(2, 1)</li>
+        <li>Q(2, 1) → Q′(−2, 1)</li>
+        <li>R(0, 4) → R′(0, 4)</li>
+      </ul>
+      Pika R ndodhet në boshtin y, prandaj mbetet e pandryshuar.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 9</span>
+    <p>
+      Katërkëndëshi ABCD ka kulmet A(1, 1), B(4, 1), C(4, 3), D(1, 3).
+      Rrotulloje 90° kundërorar rreth origjinës.
+    </p>
+    <button onclick="toggleSolution('s9')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s9">
+      Përdorim rregullin (x, y) → (−y, x):
+      <ul>
+        <li>A(1, 1) → A′(−1, 1)</li>
+        <li>B(4, 1) → B′(−1, 4)</li>
+        <li>C(4, 3) → C′(−3, 4)</li>
+        <li>D(1, 3) → D′(−3, 1)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 10</span>
+    <p>
+      Një trekëndësh ka brinjë 6 cm, 8 cm dhe 10 cm.
+      Ai zvogëlohet me faktor 0,4.
+      Gjej brinjët e reja dhe perimetrin e figurës së re.
+    </p>
+    <button onclick="toggleSolution('s10')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s10">
+      Brinjët e reja:
+      <ul>
+        <li>6 × 0,4 = 2,4 cm</li>
+        <li>8 × 0,4 = 3,2 cm</li>
+        <li>10 × 0,4 = 4 cm</li>
+      </ul>
+      Perimetri i ri = 2,4 + 3,2 + 4 = <strong>9,6 cm.</strong>
+      Kontroll: perimetri fillestar është 24 cm dhe 24 × 0,4 = 9,6 cm.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 11</span>
+    <p>
+      Një figurë ka syprinë 36 cm².
+      Ajo zmadhohet me faktor 1,5.
+      Gjej syprinën e figurës së re.
+    </p>
+    <button onclick="toggleSolution('s11')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s11">
+      Syprina shumëzohet me katrorin e faktorit:
+      <br>36 × 1,5² = 36 × 2,25 = <strong>81 cm².</strong>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Ushtrime – Niveli III: Arsyetim dhe problemë</h2>
+  <p>Këtu duhet të organizosh zgjidhjen në disa hapa dhe të kontrollosh përfundimet.</p>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 12</span>
+    <p>
+      Pika A(−3, 2) zhvendoset me vektor (4, −5).
+      Pika e përftuar pasqyrohet ndaj boshtit x.
+      Gjej koordinatat përfundimtare.
+    </p>
+    <button onclick="toggleSolution('s12')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s12">
+      <strong>Hapi 1 – Zhvendosja:</strong><br>
+      A(−3, 2) → A₁(−3 + 4, 2 − 5) = A₁(1, −3).<br><br>
+      <strong>Hapi 2 – Pasqyrimi ndaj boshtit x:</strong><br>
+      A₁(1, −3) → A₂(1, 3).<br><br>
+      <strong>Përgjigjja: A₂(1, 3).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 13</span>
+    <p>
+      Pika B(2, −4) rrotullohet 90° kundërorar rreth origjinës.
+      Pastaj pika e re pasqyrohet ndaj boshtit y.
+      Gjej koordinatat përfundimtare.
+    </p>
+    <button onclick="toggleSolution('s13')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s13">
+      <strong>Hapi 1 – Rrotullimi 90° kundërorar:</strong><br>
+      (x, y) → (−y, x)<br>
+      B(2, −4) → B₁(4, 2).<br><br>
+      <strong>Hapi 2 – Pasqyrimi ndaj boshtit y:</strong><br>
+      B₁(4, 2) → B₂(−4, 2).<br><br>
+      <strong>Përgjigjja: B₂(−4, 2).</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 14</span>
+    <p>
+      Një drejtkëndësh ka brinjë 8 cm dhe 5 cm.
+      Ai zmadhohet me një faktor shkalle k.
+      Pas zmadhimit, perimetri i tij bëhet 52 cm.
+      Gjej faktorin k dhe syprinën e figurës së zmadhuar.
+    </p>
+    <button onclick="toggleSolution('s14')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s14">
+      <strong>Hapi 1 – Perimetri fillestar:</strong><br>
+      P = 2(8 + 5) = 26 cm.<br><br>
+      <strong>Hapi 2 – Faktori i zmadhimit:</strong><br>
+      26 × k = 52<br>
+      k = 52 : 26 = 2.<br><br>
+      <strong>Hapi 3 – Syprina e re:</strong><br>
+      Syprina fillestare = 8 × 5 = 40 cm².<br>
+      Syprina e re = 40 × 2² = 160 cm².<br><br>
+      <strong>Përgjigjja: k = 2 dhe syprina e re është 160 cm².</strong>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <span class="level">Ushtrimi 15</span>
+    <p>
+      Një trekëndësh ka kulmet A(1, 2), B(4, 2), C(2, 5).
+      Fillimisht pasqyrohet ndaj boshtit x dhe më pas rrotullohet
+      180° rreth origjinës.
+      Gjej koordinatat e kulmeve të figurës përfundimtare.
+    </p>
+    <button onclick="toggleSolution('s15')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s15">
+      <strong>Hapi 1 – Pasqyrimi ndaj boshtit x:</strong>
+      <ul>
+        <li>A(1, 2) → A₁(1, −2)</li>
+        <li>B(4, 2) → B₁(4, −2)</li>
+        <li>C(2, 5) → C₁(2, −5)</li>
+      </ul>
+      <strong>Hapi 2 – Rrotullimi 180°:</strong>
+      <ul>
+        <li>A₁(1, −2) → A₂(−1, 2)</li>
+        <li>B₁(4, −2) → B₂(−4, 2)</li>
+        <li>C₁(2, −5) → C₂(−2, 5)</li>
+      </ul>
+      <strong>Përfundim:</strong> A₂(−1, 2), B₂(−4, 2), C₂(−2, 5).
+      <br>
+      Vërehet se dy shndërrimet e kryera njëri pas tjetrit japin të njëjtin rezultat
+      si pasqyrimi fillestar ndaj boshtit y.
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Situatë problemore – Projektimi i një figure dekorative</h2>
+  <p>
+    Një arkitekt po projekton një motiv dekorativ për dyshemenë e një salle.
+    Në planin koordinativ ai vendos trekëndëshin ABC me kulme:
+    A(1, 1), B(4, 1), C(2, 3).
+  </p>
+  <p>Ai kryen këto veprime:</p>
+  <ol>
+    <li>Zhvendos trekëndëshin me vektor (2, 1).</li>
+    <li>Pasqyron figurën e re ndaj boshtit y.</li>
+    <li>Rrotullon figurën e përftuar 180° rreth origjinës.</li>
+  </ol>
+
+  <div class="diagram">
+    <svg viewBox="0 0 560 290" role="img" aria-label="Trekëndëshi fillestar dhe figura pas shndërrimeve në planin koordinativ">
+      <defs>
+        <pattern id="gridPattern" width="35" height="35" patternUnits="userSpaceOnUse">
+          <path d="M35 0H0V35" fill="none" stroke="#dbe5ef" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="35" y="15" width="490" height="245" fill="url(#gridPattern)"/>
+      <path d="M35 137H525 M280 15V260" stroke="#64748b" stroke-width="2"/>
+      <text x="510" y="130" font-size="12" fill="#102b50">x</text>
+      <text x="290" y="25" font-size="12" fill="#102b50">y</text>
+      <polygon points="315,102 420,102 350,32" fill="#1677d2" fill-opacity=".25" stroke="#1677d2" stroke-width="3"/>
+      <text x="306" y="118" fill="#145b9c" font-size="12">A</text>
+      <text x="423" y="118" fill="#145b9c" font-size="12">B</text>
+      <text x="350" y="25" fill="#145b9c" font-size="12">C</text>
+      <polygon points="245,172 140,172 210,242" fill="#45d6c5" fill-opacity=".25" stroke="#0a9c8c" stroke-width="3"/>
+      <text x="234" y="188" fill="#087d72" font-size="12">A′</text>
+      <text x="126" y="188" fill="#087d72" font-size="12">B′</text>
+      <text x="210" y="255" fill="#087d72" font-size="12">C′</text>
+    </svg>
+    <p style="text-align:center;font-size:13px;color:#64748b">
+      Skemë ilustruese e figurave në plan; llogaritjet e sakta jepen më poshtë.
+    </p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">Zgjidhja</div>
+    <p><strong>Hapi 1 – Zhvendosja me vektor (2, 1):</strong></p>
+    <ul>
+      <li>A(1, 1) → A₁(3, 2)</li>
+      <li>B(4, 1) → B₁(6, 2)</li>
+      <li>C(2, 3) → C₁(4, 4)</li>
+    </ul>
+
+    <p><strong>Hapi 2 – Pasqyrimi ndaj boshtit y:</strong></p>
+    <ul>
+      <li>A₁(3, 2) → A₂(−3, 2)</li>
+      <li>B₁(6, 2) → B₂(−6, 2)</li>
+      <li>C₁(4, 4) → C₂(−4, 4)</li>
+    </ul>
+
+    <p><strong>Hapi 3 – Rrotullimi 180°:</strong></p>
+    <ul>
+      <li>A₂(−3, 2) → A₃(3, −2)</li>
+      <li>B₂(−6, 2) → B₃(6, −2)</li>
+      <li>C₂(−4, 4) → C₃(4, −4)</li>
+    </ul>
+
+    <div class="note">
+      <strong>Përfundimi:</strong> Figura përfundimtare ka kulmet
+      A₃(3, −2), B₃(6, −2) dhe C₃(4, −4).
+      Gjatësitë e brinjëve dhe syprina e trekëndëshit ruhen,
+      sepse të tria veprimet janë shndërrime izometrike.
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Kuiz për kontrollin e njohurive</h2>
+  <p>Zgjidh alternativën e saktë. Çdo pyetje vlerësohet me 1 pikë.</p>
+
+  <form id="quizForm">
+
+    <div class="quiz-question">
+      <strong>1. Pika A(−2, 5) zhvendoset me vektor (3, −4). Cilat janë koordinatat e reja?</strong>
+      <label><input type="radio" name="q1" value="a"> (1, 1)</label>
+      <label><input type="radio" name="q1" value="b"> (−5, 9)</label>
+      <label><input type="radio" name="q1" value="c"> (1, 9)</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>2. Pasqyrimi i pikës B(−4, 3) ndaj boshtit y jep:</strong>
+      <label><input type="radio" name="q2" value="a"> (−4, −3)</label>
+      <label><input type="radio" name="q2" value="b"> (4, 3)</label>
+      <label><input type="radio" name="q2" value="c"> (4, −3)</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>3. Pika C(2, 6) rrotullohet 90° kundërorar rreth origjinës. Rezultati është:</strong>
+      <label><input type="radio" name="q3" value="a"> (6, −2)</label>
+      <label><input type="radio" name="q3" value="b"> (−2, 6)</label>
+      <label><input type="radio" name="q3" value="c"> (−6, 2)</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>4. Një figurë zmadhohet me faktor 3. Si ndryshon perimetri?</strong>
+      <label><input type="radio" name="q4" value="a"> Shumëzohet me 3</label>
+      <label><input type="radio" name="q4" value="b"> Shumëzohet me 9</label>
+      <label><input type="radio" name="q4" value="c"> Mbetet i pandryshuar</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>5. Një figurë zmadhohet me faktor 2. Si ndryshon syprina?</strong>
+      <label><input type="radio" name="q5" value="a"> Dyfishohet</label>
+      <label><input type="radio" name="q5" value="b"> Katërfishohet</label>
+      <label><input type="radio" name="q5" value="c"> Tetëfishohet</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>6. Cili nga shndërrimet ruan largësitë ndërmjet të gjitha pikave?</strong>
+      <label><input type="radio" name="q6" value="a"> Zmadhimi me faktor 2</label>
+      <label><input type="radio" name="q6" value="b"> Zvogëlimi me faktor 0,5</label>
+      <label><input type="radio" name="q6" value="c"> Rrotullimi rreth origjinës</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>7. Pika D(−3, −2) rrotullohet 180° rreth origjinës. Cila është pika e re?</strong>
+      <label><input type="radio" name="q7" value="a"> (3, 2)</label>
+      <label><input type="radio" name="q7" value="b"> (−3, 2)</label>
+      <label><input type="radio" name="q7" value="c"> (3, −2)</label>
+    </div>
+
+    <div class="quiz-question">
+      <strong>8. Një drejtkëndësh ka perimetër 30 cm. Ai zmadhohet me faktor 2. Sa bëhet perimetri?</strong>
+      <label><input type="radio" name="q8" value="a"> 45 cm</label>
+      <label><input type="radio" name="q8" value="b"> 60 cm</label>
+      <label><input type="radio" name="q8" value="c"> 120 cm</label>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo kuizin</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>7. Përmbledhje e njohurive</h2>
+  <ul>
+    <li>Zhvendosja ndryshon pozicionin, por jo orientimin dhe madhësinë e figurës.</li>
+    <li>Pasqyrimi krijon figurën simetrike në anën tjetër të boshtit.</li>
+    <li>Rrotullimi kryhet rreth një qendre dhe me një kënd të caktuar.</li>
+    <li>Zmadhimi dhe zvogëlimi ruajnë formën, por ndryshojnë madhësinë.</li>
+    <li>Zhvendosja, pasqyrimi dhe rrotullimi ruajnë largësitë, këndet dhe syprinën.</li>
+    <li>Kur faktori i shkallës është k, perimetri shumëzohet me k dhe syprina me k².</li>
+    <li>Kur kryhen disa shndërrime radhazi, çdo shndërrim zbatohet mbi figurën e përftuar nga ai pararendës.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>8. Detyrë shtëpie</h2>
+  <p>Zgjidhi në fletore dhe paraqit hapat e arsyetimit.</p>
+  <ol>
+    <li>Trekëndëshi ABC ka kulmet A(−2, 1), B(2, 1), C(0, 4). Zhvendose me vektor (3, −2).</li>
+    <li>Pasqyro katërkëndëshin me kulme A(1, 2), B(4, 2), C(4, 5), D(1, 5) ndaj boshtit y.</li>
+    <li>Rrotullo pikën M(−5, 3) me 90° orar rreth origjinës.</li>
+    <li>Pika N(4, −6) rrotullohet 180° rreth origjinës. Gjej koordinatat e saj të reja.</li>
+    <li>Një trekëndësh ka brinjë 5 cm, 12 cm dhe 13 cm. Ai zmadhohet me faktor 1,4. Gjej brinjët dhe perimetrin e ri.</li>
+    <li>Një figurë ka syprinë 48 cm². Ajo zvogëlohet me faktor 0,5. Gjej syprinën e re.</li>
+    <li>Pika P(−2, 3) pasqyrohet ndaj boshtit x dhe më pas zhvendoset me vektor (4, 2). Gjej koordinatat përfundimtare.</li>
+    <li>Shpjego pse zhvendosja, pasqyrimi dhe rrotullimi quhen shndërrime izometrike.</li>
+  </ol>
+</section>
+
+<a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+
+</main>
+
+<footer>
+  © 2026 EDU SCIENCE | Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function toggleSolution(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function checkQuiz(){
+  const answers={
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"a",
+    q5:"b",
+    q6:"c",
+    q7:"a",
+    q8:"b"
+  };
+
+  let score=0;
+  let unanswered=0;
+
+  for(let i=1;i<=8;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(unanswered>0){
+    result.style.background="#fff6e8";
+    result.style.color="#805313";
+    result.innerHTML="Ju lutem, plotësoni të gjitha pyetjet. Keni lënë pa përgjigje "+unanswered+" pyetje.";
+    return;
+  }
+
+  let message="";
+
+  if(score===8){
+    message="Shkëlqyeshëm! I ke zotëruar shumë mirë shndërrimet gjeometrike.";
+  }else if(score>=6){
+    message="Rezultat i mirë! Rishiko pyetjet ku ke gabuar.";
+  }else if(score>=4){
+    message="Ke përvetësuar disa koncepte, por duhet të ushtrohesh më shumë.";
+  }else{
+    message="Rikthehu te rregullat kryesore dhe provo përsëri.";
+  }
+
+  result.style.background="#e9faf7";
+  result.style.color="#075e52";
+  result.innerHTML="Rezultati: "+score+" / 8 pikë.<br>"+message;
+}
+</script>
+
+</body>
+</html>
