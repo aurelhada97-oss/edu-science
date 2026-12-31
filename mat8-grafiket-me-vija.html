@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Grafikët me vija – Matematikë Klasa 8. Mëso si ndërtohen, lexohen dhe interpretohen grafikët me vija përmes shembujve dhe ushtrimeve.">
+<title>Grafikët me vija | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#24364b;
+  --muted:#63758b;
+  --white:#fff;
+  --border:#dce8f3;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f4f8fc;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo{
+  width:48px;height:48px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1677d2,#45d6c5);
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  font-weight:bold;
+  color:white;
+}
+.brand-name{font-size:21px;font-weight:800;letter-spacing:.5px}
+.brand-name span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c7d9ed;
+  border-left:2px solid var(--cyan);
+  padding-left:10px;
+  margin-top:3px;
+}
+.header-label{
+  font-size:13px;
+  color:#d8e8f8;
+  font-weight:600;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9d 70%,#1677d2);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(69,214,197,.35);
+  border-radius:50%;
+  width:260px;height:260px;
+  right:8%;top:-100px;
+}
+.hero:after{
+  width:190px;height:190px;
+  right:11%;top:-65px;
+}
+.hero-content{
+  max-width:1100px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.15;
+  margin:12px 0;
+}
+.hero p{
+  max-width:690px;
+  color:#e0efff;
+  font-size:17px;
+  margin:0;
+}
+.hero-symbol{
+  position:absolute;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:100px;
+  color:rgba(255,255,255,.17);
+  font-weight:bold;
+}
+.container{
+  max-width:1100px;
+  margin:35px auto;
+  padding:0 20px;
+}
+.section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:26px;
+  margin-bottom:23px;
+  box-shadow:var(--shadow);
+}
+.section h2{
+  color:var(--navy);
+  font-size:24px;
+  margin:0 0 15px;
+}
+.section h3{
+  color:#145b9d;
+  margin:20px 0 8px;
+  font-size:18px;
+}
+.section p{margin:8px 0}
+.intro{
+  border-left:5px solid var(--cyan);
+  background:#f0fbfa;
+  padding:17px 20px;
+  border-radius:10px;
+}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.level{
+  background:#f4f8fc;
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+}
+.level strong{
+  color:var(--blue);
+  display:block;
+  margin-bottom:7px;
+}
+.formula{
+  background:#102b50;
+  color:white;
+  text-align:center;
+  padding:18px;
+  border-radius:12px;
+  font-size:20px;
+  font-weight:bold;
+  margin:16px 0;
+}
+.note{
+  background:#fff8e8;
+  border-left:4px solid #e9a23b;
+  padding:14px 17px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.example{
+  background:#f4f8fc;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:15px 0;
+}
+.step{
+  margin:9px 0;
+  padding-left:12px;
+  border-left:3px solid var(--cyan);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  font-size:15px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:center;
+}
+th{
+  background:#eaf3fc;
+  color:var(--navy);
+}
+.chart-wrap{
+  overflow-x:auto;
+  margin:18px 0;
+  background:#fbfdff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+}
+.chart-wrap svg{
+  display:block;
+  width:100%;
+  min-width:480px;
+  height:auto;
+}
+.chart-caption{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:7px;
+}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.exercise strong{color:var(--navy)}
+.solution-btn,.quiz-btn{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:9px 15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+.solution{
+  display:none;
+  background:#eef8ff;
+  border-radius:9px;
+  padding:13px;
+  margin-top:12px;
+}
+.problem{
+  background:linear-gradient(120deg,#eaf5ff,#effcf9);
+  border:1px solid #c9e5ef;
+  padding:20px;
+  border-radius:13px;
+}
+.quiz-question{
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+}
+.quiz-question p{font-weight:bold;color:var(--navy)}
+.quiz-question label{
+  display:block;
+  padding:5px 0;
+  cursor:pointer;
+}
+#quizResult{
+  font-weight:bold;
+  margin-top:15px;
+  padding:12px;
+  border-radius:9px;
+}
+.summary-list li{margin:8px 0}
+.back-wrap{
+  text-align:center;
+  margin:35px 0 50px;
+}
+.back-btn{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:13px 25px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.2s;
+}
+.back-btn:hover{
+  background:var(--blue);
+  transform:translateY(-2px);
+}
+footer{
+  background:var(--navy);
+  color:#c8d9eb;
+  text-align:center;
+  padding:22px;
+  font-size:13px;
+}
+@media(max-width:750px){
+  .levels{grid-template-columns:1fr}
+  .hero-symbol{right:4%;font-size:70px;opacity:.5}
+  .section{padding:20px}
+  header{padding:15px 5%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">∑</div>
+    <div>
+      <div class="brand-name">EDU <span>SCIENCE</span></div>
+      <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+  </div>
+  <div class="header-label">MATEMATIKË · KLASA 8</div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Kapitulli 10 · Statistika</div>
+    <h1>Grafikët me vija</h1>
+    <p>
+      Mëso si të paraqesësh të dhënat me grafikë me vija,
+      të dallosh ndryshimet dhe të interpretosh informacionin
+      që paraqitet gjatë një periudhe të caktuar.
+    </p>
+  </div>
+  <div class="hero-symbol">📈</div>
+</section>
+<main class="container">
+<section class="section">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli bazë</strong>
+      Përkufizon grafikun me vija dhe dallon boshtin horizontal nga boshti vertikal.
+    </div>
+    <div class="level">
+      <strong>Niveli mesatar</strong>
+      Ndërton një grafik me vija duke përdorur të dhëna të paraqitura në tabelë.
+    </div>
+    <div class="level">
+      <strong>Niveli i avancuar</strong>
+      Interpreton grafikët, krahason vlerat dhe nxjerr përfundime nga të dhënat.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>1. Çfarë është grafiku me vija?</h2>
+  <div class="intro">
+    **Grafiku me vija** është një mënyrë grafike e paraqitjes së të dhënave,
+    ku pikat që përfaqësojnë vlerat lidhen me segmente vijash.
+    Ai përdoret veçanërisht për të treguar se si ndryshon një madhësi
+    në varësi të një madhësie tjetër, shpesh gjatë kohës.
+  </div>
+  <p>
+    Për shembull, mund të përdorim grafik me vija për të paraqitur:
+  </p>
+  <ul>
+    <li>ndryshimin e temperaturës gjatë ditës;</li>
+    <li>numrin e nxënësve që vizitojnë bibliotekën gjatë javës;</li>
+    <li>rritjen e një bime gjatë disa javëve;</li>
+    <li>ndryshimin e çmimit të një produkti me kalimin e muajve.</li>
+  </ul>
+  <h3>Elementet kryesore të grafikut</h3>
+  <ul>
+    <li><strong>Boshti horizontal (Ox):</strong> paraqet zakonisht kohën ose kategoritë.</li>
+    <li><strong>Boshti vertikal (Oy):</strong> paraqet vlerat numerike të madhësisë që studiohet.</li>
+    <li><strong>Shkalla:</strong> tregon sa njësi përfaqëson çdo ndarje në boshte.</li>
+    <li><strong>Pikat:</strong> tregojnë vlerat e të dhënave.</li>
+    <li><strong>Segmentet:</strong> lidhin pikat dhe tregojnë ndryshimin ndërmjet tyre.</li>
+  </ul>
+  <div class="note">
+    Kujdes! Shkalla në boshtet e grafikut duhet të jetë e rregullt dhe
+    e përshtatshme për të dhënat. Nuk është e domosdoshme që të dy boshtet
+    të kenë të njëjtën shkallë.
+  </div>
+</section>
+<section class="section">
+  <h2>2. Si ndërtohet një grafik me vija?</h2>
+  <p>Për të ndërtuar një grafik me vija, ndjekim këta hapa:</p>
+  <div class="step">
+    <strong>Hapi 1.</strong> Organizojmë të dhënat në një tabelë.
+  </div>
+  <div class="step">
+    <strong>Hapi 2.</strong> Vizatojmë dy boshte pingule.
+  </div>
+  <div class="step">
+    <strong>Hapi 3.</strong> Vendosim madhësinë e pavarur në boshtin horizontal
+    dhe madhësinë që ndryshon në boshtin vertikal.
+  </div>
+  <div class="step">
+    <strong>Hapi 4.</strong> Zgjedhim një shkallë të përshtatshme për secilin bosht.
+  </div>
+  <div class="step">
+    <strong>Hapi 5.</strong> Vendosim pikat sipas të dhënave të tabelës.
+  </div>
+  <div class="step">
+    <strong>Hapi 6.</strong> Lidhim pikat njëra pas tjetrës me segmente vijash.
+  </div>
+  <div class="step">
+    <strong>Hapi 7.</strong> Vendosim titullin dhe emërtimet e boshteve.
+  </div>
+  <h3>Shembull i zgjidhur 1 – Temperatura gjatë ditës</h3>
+  <p>
+    Temperatura e ajrit u mat në disa orare të ditës.
+    Të dhënat janë paraqitur në tabelën e mëposhtme.
+  </p>
+  <table>
+    <tr>
+      <th>Ora</th>
+      <th>08:00</th>
+      <th>10:00</th>
+      <th>12:00</th>
+      <th>14:00</th>
+      <th>16:00</th>
+      <th>18:00</th>
+    </tr>
+    <tr>
+      <th>Temperatura (°C)</th>
+      <td>12</td>
+      <td>16</td>
+      <td>21</td>
+      <td>24</td>
+      <td>20</td>
+      <td>17</td>
+    </tr>
+  </table>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 700 390" role="img" aria-label="Grafik me vija që tregon temperaturën gjatë ditës">
+      <defs>
+        <pattern id="grid1" width="80" height="40" patternUnits="userSpaceOnUse">
+          <path d="M80 0H0V40" fill="none" stroke="#dce8f3" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="75" y="35" width="560" height="280" fill="url(#grid1)"/>
+      <line x1="75" y1="35" x2="75" y2="315" stroke="#24364b" stroke-width="2"/>
+      <line x1="75" y1="315" x2="635" y2="315" stroke="#24364b" stroke-width="2"/>
+      <g fill="#52677e" font-size="12" text-anchor="end">
+        <text x="65" y="319">0</text>
+        <text x="65" y="279">5</text>
+        <text x="65" y="239">10</text>
+        <text x="65" y="199">15</text>
+        <text x="65" y="159">20</text>
+        <text x="65" y="119">25</text>
+        <text x="65" y="79">30</text>
+      </g>
+      <g fill="#52677e" font-size="12" text-anchor="middle">
+        <text x="75" y="337">08:00</text>
+        <text x="187" y="337">10:00</text>
+        <text x="299" y="337">12:00</text>
+        <text x="411" y="337">14:00</text>
+        <text x="523" y="337">16:00</text>
+        <text x="635" y="337">18:00</text>
+      </g>
+      <text x="350" y="375" text-anchor="middle" font-size="14" fill="#24364b">Ora</text>
+      <text x="18" y="175" transform="rotate(-90 18 175)" text-anchor="middle" font-size="14" fill="#24364b">Temperatura (°C)</text>
+      <polyline points="75,219 187,187 299,147 411,123 523,155 635,179"
+        fill="none" stroke="#1677d2" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#45d6c5" stroke="#145b9d" stroke-width="2">
+        <circle cx="75" cy="219" r="5"/>
+        <circle cx="187" cy="187" r="5"/>
+        <circle cx="299" cy="147" r="5"/>
+        <circle cx="411" cy="123" r="5"/>
+        <circle cx="523" cy="155" r="5"/>
+        <circle cx="635" cy="179" r="5"/>
+      </g>
+      <g fill="#102b50" font-size="12" font-weight="bold" text-anchor="middle">
+        <text x="75" y="207">12°</text>
+        <text x="187" y="175">16°</text>
+        <text x="299" y="135">21°</text>
+        <text x="411" y="111">24°</text>
+        <text x="523" y="143">20°</text>
+        <text x="635" y="167">17°</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Grafiku 1. Ndryshimi i temperaturës gjatë ditës.</div>
+  </div>
+  <h3>Interpretojmë grafikun</h3>
+  <div class="step">
+    Nga ora 08:00 deri në 14:00, temperatura rritet nga 12°C në 24°C.
+  </div>
+  <div class="step">
+    Në orën 14:00 regjistrohet temperatura më e lartë: 24°C.
+  </div>
+  <div class="step">
+    Nga ora 14:00 deri në 18:00, temperatura ulet nga 24°C në 17°C.
+  </div>
+  <div class="step">
+    Diferenca ndërmjet temperaturës më të lartë dhe më të ulët është:
+    24 − 12 = 12°C.
+  </div>
+  <div class="note">
+    Një vijë që ngjitet tregon rritje të vlerës, një vijë që zbret tregon
+    ulje të vlerës, ndërsa një segment horizontal tregon se vlera mbetet
+    e pandryshuar ndërmjet dy matjeve.
+  </div>
+</section>
+<section class="section">
+  <h2>3. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 2 – Leximi i të dhënave nga grafiku</h3>
+    <p>
+      Një nxënës regjistroi numrin e faqeve që lexoi gjatë pesë ditëve.
+    </p>
+    <table>
+      <tr>
+        <th>Dita</th><th>E hënë</th><th>E martë</th><th>E mërkurë</th><th>E enjte</th><th>E premte</th>
+      </tr>
+      <tr>
+        <th>Faqe</th><td>10</td><td>15</td><td>15</td><td>25</td><td>20</td>
+      </tr>
+    </table>
+    <p><strong>Pyetja 1:</strong> Në cilën ditë lexoi më shumë?</p>
+    <div class="step">Të enjten, sepse lexoi 25 faqe.</div>
+    <p><strong>Pyetja 2:</strong> Në cilat dy ditë lexoi të njëjtin numër faqesh?</p>
+    <div class="step">Të martën dhe të mërkurën, nga 15 faqe.</div>
+    <p><strong>Pyetja 3:</strong> Sa faqe lexoi gjithsej?</p>
+    <div class="step">10 + 15 + 15 + 25 + 20 = 85 faqe.</div>
+    <p><strong>Pyetja 4:</strong> Sa faqe më shumë lexoi të enjten sesa të hënën?</p>
+    <div class="step">25 − 10 = 15 faqe më shumë.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Krahasimi i dy madhësive</h3>
+    <p>
+      Dy bimë u matën gjatë katër javëve. Lartësitë e tyre janë:
+    </p>
+    <table>
+      <tr>
+        <th>Java</th><th>1</th><th>2</th><th>3</th><th>4</th>
+      </tr>
+      <tr>
+        <th>Bima A (cm)</th><td>4</td><td>7</td><td>10</td><td>13</td>
+      </tr>
+      <tr>
+        <th>Bima B (cm)</th><td>5</td><td>6</td><td>8</td><td>9</td>
+      </tr>
+    </table>
+    <p><strong>Pyetja:</strong> Cila bimë u rrit më shumë gjatë periudhës?</p>
+    <div class="step">
+      Rritja e bimës A: 13 − 4 = 9 cm.
+    </div>
+    <div class="step">
+      Rritja e bimës B: 9 − 5 = 4 cm.
+    </div>
+    <div class="step">
+      Pra, bima A u rrit më shumë gjatë katër javëve.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>4. Situatë problemore – Konsumi i ujit</h2>
+  <div class="problem">
+    <p>
+      Një familje regjistroi sasinë e ujit që konsumoi gjatë pesë ditëve
+      të një jave. Të dhënat janë paraqitur në tabelë.
+    </p>
+    <table>
+      <tr>
+        <th>Dita</th><th>E hënë</th><th>E martë</th><th>E mërkurë</th><th>E enjte</th><th>E premte</th>
+      </tr>
+      <tr>
+        <th>Konsumi (L)</th><td>120</td><td>150</td><td>140</td><td>180</td><td>160</td>
+      </tr>
+    </table>
+    <p><strong>Detyrat:</strong></p>
+    <ol>
+      <li>Ndërto një grafik me vija për të paraqitur konsumin e ujit.</li>
+      <li>Në cilën ditë konsumi ishte më i madh?</li>
+      <li>Në cilën ditë konsumi ishte më i vogël?</li>
+      <li>Sa litra më shumë u konsumuan të enjten sesa të hënën?</li>
+      <li>Çfarë ndodhi me konsumin nga e marta në të mërkurë?</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('problemSolution',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="problemSolution">
+      <ol>
+        <li>Vendosim ditët në boshtin horizontal dhe konsumin në litra në boshtin vertikal. Pastaj vendosim dhe lidhim pikat.</li>
+        <li>Konsumi më i madh ishte të enjten: 180 L.</li>
+        <li>Konsumi më i vogël ishte të hënën: 120 L.</li>
+        <li>180 − 120 = 60 L më shumë.</li>
+        <li>Konsumi u ul nga 150 L në 140 L, pra me 10 L.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>5. Ushtrime për përforcimin e njohurive</h2>
+  <div class="exercise">
+    <strong>Ushtrimi 1.</strong>
+    Temperatura në mëngjes ishte 8°C, në mesditë 19°C dhe në mbrëmje 13°C.
+    <ol>
+      <li>Paraqit të dhënat në një grafik me vija.</li>
+      <li>Kur ishte temperatura më e lartë?</li>
+      <li>Sa ishte ndryshimi ndërmjet temperaturës më të lartë dhe më të ulët?</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('s1',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="s1">
+      Temperatura më e lartë ishte në mesditë: 19°C.
+      Temperatura më e ulët ishte në mëngjes: 8°C.
+      Ndryshimi: 19 − 8 = 11°C.
+    </div>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 2.</strong>
+    Numri i vizitorëve në një bibliotekë gjatë katër ditëve ishte:
+    20, 35, 30 dhe 45.
+    <ol>
+      <li>Ndërto grafikun me vija.</li>
+      <li>Në cilën ditë pati më shumë vizitorë?</li>
+      <li>Sa ishte ndryshimi ndërmjet ditës së parë dhe të fundit?</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('s2',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="s2">
+      Numri më i madh ishte në ditën e katërt: 45 vizitorë.
+      Ndryshimi: 45 − 20 = 25 vizitorë.
+    </div>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 3.</strong>
+    Një makinë përshkoi këto largësi gjatë tri orëve:
+    40 km, 90 km dhe 130 km.
+    <ol>
+      <li>Paraqit të dhënat në grafik me vija.</li>
+      <li>Sa kilometra përshkoi gjithsej?</li>
+      <li>Sa kilometra u shtuan nga ora e parë në të tretën?</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('s3',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="s3">
+      Largësia gjithsej: 40 + 90 + 130 = 260 km.
+      Rritja e largësisë së përshkuar: 130 − 40 = 90 km.
+    </div>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 4.</strong>
+    Një vlerë ndryshon sipas ditëve:
+    12, 12, 18, 15, 20.
+    <ol>
+      <li>Paraqit të dhënat me grafik me vija.</li>
+      <li>Midis cilave dy ditëve vlera mbeti e pandryshuar?</li>
+      <li>Midis cilave dy ditëve pati ulje?</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('s4',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="s4">
+      Vlera mbeti e pandryshuar nga dita e parë në ditën e dytë.
+      Ulja ndodhi nga dita e tretë në ditën e katërt: nga 18 në 15.
+    </div>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 5.</strong>
+    Në një grafik me vija, vlera fillestare është 25 dhe vlera përfundimtare
+    është 42.
+    <ol>
+      <li>Sa është ndryshimi ndërmjet tyre?</li>
+      <li>A tregon kjo një rritje apo një ulje?</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('s5',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="s5">
+      42 − 25 = 17. Vlera është rritur me 17 njësi.
+    </div>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 6 – Mendim kritik.</strong>
+    Një nxënës ndërtoi një grafik me vija, por në boshtin vertikal
+    vendosi numrat 0, 5, 10, 20, 25 në largësi të barabarta.
+    <p>
+      A është zgjedhur një shkallë e rregullt? Shpjego përgjigjen.
+    </p>
+    <button class="solution-btn" onclick="toggleSolution('s6',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="s6">
+      Jo. Ndarjet nuk përfaqësojnë të njëjtin ndryshim numerik:
+      nga 0 në 5 ndryshimi është 5, nga 5 në 10 është 5,
+      ndërsa nga 10 në 20 është 10. Për një bosht me shkallë të rregullt,
+      ndarjet e barabarta duhet të përfaqësojnë ndryshime të barabarta.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>6. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <p>1. Për çfarë përdoret më së shumti grafiku me vija?</p>
+      <label><input type="radio" name="q1" value="a"> Për të paraqitur vetëm figura gjeometrike</label>
+      <label><input type="radio" name="q1" value="b"> Për të treguar ndryshimin e të dhënave</label>
+      <label><input type="radio" name="q1" value="c"> Për të paraqitur vetëm përqindjet</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Çfarë paraqitet zakonisht në boshtin horizontal?</p>
+      <label><input type="radio" name="q2" value="a"> Koha ose kategoritë</label>
+      <label><input type="radio" name="q2" value="b"> Vetëm vlerat më të mëdha</label>
+      <label><input type="radio" name="q2" value="c"> Rezultati i mbledhjes</label>
+    </div>
+    <div class="quiz-question">
+      <p>3. Çfarë tregon një segment që ngjitet nga e majta në të djathtë?</p>
+      <label><input type="radio" name="q3" value="a"> Ulje të vlerës</label>
+      <label><input type="radio" name="q3" value="b"> Rritje të vlerës</label>
+      <label><input type="radio" name="q3" value="c"> Mungesë të dhënash</label>
+    </div>
+    <div class="quiz-question">
+      <p>4. Nëse vlera kalon nga 18 në 12, çfarë ndodh?</p>
+      <label><input type="radio" name="q4" value="a"> Rritet me 6</label>
+      <label><input type="radio" name="q4" value="b"> Ulet me 6</label>
+      <label><input type="radio" name="q4" value="c"> Mbetet e pandryshuar</label>
+    </div>
+    <div class="quiz-question">
+      <p>5. Çfarë duhet të tregojë shkalla e boshtit vertikal?</p>
+      <label><input type="radio" name="q5" value="a"> Ndryshime të barabarta për ndarje të barabarta</label>
+      <label><input type="radio" name="q5" value="b"> Numra të vendosur rastësisht</label>
+      <label><input type="radio" name="q5" value="c"> Vetëm numrin zero</label>
+    </div>
+    <button type="button" class="quiz-btn" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="quiz-btn" style="background:#63758b" onclick="resetQuiz()">Rifillo kuizin</button>
+  </form>
+  <div id="quizResult" aria-live="polite"></div>
+</section>
+<section class="section">
+  <h2>7. Përmbledhje e njohurive</h2>
+  <ul class="summary-list">
+    <li>Grafiku me vija paraqet të dhënat me pika të lidhura me segmente vijash.</li>
+    <li>Boshti horizontal paraqet zakonisht kohën ose kategoritë.</li>
+    <li>Boshti vertikal paraqet vlerat numerike.</li>
+    <li>Shkalla duhet të jetë e rregullt dhe e përshtatshme.</li>
+    <li>Segmenti ngjitës tregon rritje, segmenti zbritës tregon ulje.</li>
+    <li>Grafiku ndihmon në krahasimin dhe interpretimin e të dhënave.</li>
+  </ul>
+</section>
+<section class="section">
+  <h2>8. Gabime të shpeshta që duhet të shmangim</h2>
+  <ul>
+    <li>Mosvendosja e titullit të grafikut.</li>
+    <li>Ngatërrimi i boshtit horizontal me atë vertikal.</li>
+    <li>Përdorimi i një shkalle të parregullt.</li>
+    <li>Vendosja e pikave në pozicione që nuk përputhen me të dhënat.</li>
+    <li>Lidhja e pikave jashtë rendit të tyre.</li>
+    <li>Ngatërrimi i rritjes së vlerës me uljen e saj gjatë interpretimit.</li>
+  </ul>
+</section>
+<section class="section">
+  <h2>🏠 Detyrë shtëpie</h2>
+  <p>
+    Gjatë pesë ditëve, një nxënës regjistroi kohën që shpenzoi për të mësuar
+    matematikë:
+  </p>
+  <table>
+    <tr>
+      <th>Dita</th><th>E hënë</th><th>E martë</th><th>E mërkurë</th><th>E enjte</th><th>E premte</th>
+    </tr>
+    <tr>
+      <th>Koha (minuta)</th><td>30</td><td>45</td><td>40</td><td>60</td><td>50</td>
+    </tr>
+  </table>
+  <ol>
+    <li>Ndërto grafikun me vija sipas të dhënave.</li>
+    <li>Gjej ditën kur nxënësi mësoi për kohën më të gjatë.</li>
+    <li>Gjej ndryshimin ndërmjet kohës më të gjatë dhe më të shkurtër.</li>
+    <li>Sa minuta mësoi gjithsej gjatë pesë ditëve?</li>
+    <li>Shkruaj dy përfundime që nxjerr nga grafiku.</li>
+  </ol>
+</section>
+<div class="back-wrap">
+  <a href="matematike-klasa-8.html" class="back-btn">← Kthehu te Klasa 8</a>
+</div>
+</main>
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.
+  <br>Matematikë – Klasa 8
+</footer>
+<script>
+function toggleSolution(id,button){
+  const box=document.getElementById(id);
+  const isVisible=box.style.display==="block";
+  box.style.display=isVisible?"none":"block";
+  button.textContent=isVisible?"Shfaq zgjidhjen":"Fshih zgjidhjen";
+}
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"b",
+    q5:"a"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(unanswered>0){
+    result.style.background="#fff4df";
+    result.style.color="#805400";
+    result.textContent="Plotëso të gjitha pyetjet përpara se të kontrollosh përgjigjet. Pyetje pa përgjigje: "+unanswered+".";
+    return;
+  }
+  result.style.background="#eaf8f2";
+  result.style.color="#176344";
+  result.textContent="Rezultati yt: "+score+" nga 5 pikë. "+
+    (score===5?"Shkëlqyeshëm! I ke kuptuar shumë mirë grafikët me vija.":
+    score>=3?"Mirë! Rishiko pyetjet ku ke gabuar dhe provo përsëri.":
+    "Rikthehu te shpjegimi dhe shembujt, pastaj provo përsëri.");
+}
+function resetQuiz(){
+  const result=document.getElementById("quizResult");
+  result.textContent="";
+  result.removeAttribute("style");
+}
+</script>
+</body>
+</html>
