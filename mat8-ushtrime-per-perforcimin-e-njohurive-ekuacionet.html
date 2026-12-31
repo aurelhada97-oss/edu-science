@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive mbi ekuacionet në Matematikën 8. Ushtrime të zgjidhura, problema, teste dhe vetëvlerësim.">
+<title>Ushtrime për përforcimin e njohurive – Ekuacionet | EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --white:#fff;
+ --text:#26364a;
+ --muted:#64748b;
+ --border:#dce7f2;
+ --green:#16845b;
+ --red:#d64545;
+ --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#145a9e 65%,#1677d2);
+ color:white;
+ padding:65px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"x + 5 = 12";
+ position:absolute;
+ right:5%;
+ top:25px;
+ font-size:clamp(35px,6vw,75px);
+ font-weight:800;
+ color:rgba(255,255,255,.09);
+ transform:rotate(-8deg);
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero h1{font-size:clamp(29px,4vw,44px);margin:0 0 15px}
+.hero p{font-size:17px;max-width:700px;color:#e3efff}
+.tag{
+ display:inline-block;
+ background:rgba(69,214,197,.16);
+ border:1px solid var(--cyan);
+ color:#bafff4;
+ padding:6px 13px;
+ border-radius:30px;
+ font-size:13px;
+ margin-bottom:15px;
+}
+.container{max-width:1100px;margin:auto;padding:30px 5%}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:24px;
+ margin-bottom:22px;
+ box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155b9c;margin-top:22px}
+p{margin:9px 0}
+.math{
+ background:#eef5fc;
+ border-left:4px solid var(--blue);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:12px 0;
+ font-size:17px;
+ overflow-wrap:anywhere;
+}
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.result{
+ padding:17px;
+ border-radius:13px;
+ background:#f4f8fd;
+ border-top:4px solid var(--blue);
+}
+.result strong{color:var(--navy)}
+.level{
+ display:inline-block;
+ padding:4px 10px;
+ border-radius:20px;
+ background:#e6f1ff;
+ color:#155b9c;
+ font-size:12px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+.exercise{
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px;
+ margin:13px 0;
+ background:#fff;
+}
+.exercise p{font-weight:600}
+.solution{
+ display:none;
+ background:#effaf5;
+ border-left:4px solid var(--green);
+ padding:13px;
+ margin-top:12px;
+ border-radius:7px;
+}
+button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:10px 16px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:700;
+ margin-top:8px;
+}
+button:hover{background:#105da8}
+button.secondary{background:var(--navy)}
+button.secondary:hover{background:#1c4778}
+.quiz-question{
+ padding:17px 0;
+ border-bottom:1px solid var(--border);
+}
+.quiz-question p{font-weight:700}
+.quiz-question label{
+ display:block;
+ margin:8px 0;
+ cursor:pointer;
+}
+.quiz-question input{margin-right:8px}
+#quizResult{
+ display:none;
+ padding:18px;
+ margin-top:18px;
+ border-radius:12px;
+ background:#edf7ff;
+ border:1px solid #b9d9f5;
+}
+.feedback{font-size:14px;margin-top:7px}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+.challenge{
+ background:linear-gradient(120deg,#102b50,#174e83);
+ color:white;
+}
+.challenge h2,.challenge h3{color:white}
+.challenge .math{color:var(--text)}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:12px 0;
+}
+th,td{
+ border:1px solid var(--border);
+ padding:10px;
+ text-align:left;
+}
+th{background:#eaf2fb;color:var(--navy)}
+footer{
+ background:var(--navy);
+ color:#dceaff;
+ text-align:center;
+ padding:25px 15px;
+ margin-top:30px;
+}
+footer strong{color:var(--cyan)}
+@media(max-width:650px){
+ header{padding:15px 5%}
+ nav{gap:11px}
+ nav a{font-size:12px}
+ .hero{padding:48px 6%}
+ .card{padding:18px}
+ table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="matematike-klasa-8.html">⌂ Klasa 8</a>
+  <a href="#ushtrimet">Ushtrimet</a>
+  <a href="#testi">Testi</a>
+  <a href="#sfida">Sfida</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <span class="tag">MATEMATIKË • KLASA 8 • KAPITULLI 8</span>
+  <h1>Ushtrime për përforcimin e njohurive</h1>
+  <p>
+   Përforco njohuritë mbi ekuacionet, përdorimin e operatorëve të kundërt,
+   ndryshoren në të dyja anët dhe zgjidhjen e problemave me anë të ekuacioneve.
+  </p>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Qëllimi i përsëritjes</h2>
+ <p>
+  Në këtë temë do të lidhim njohuritë e marra gjatë kapitullit dhe do t'i
+  zbatojmë në ushtrime me nivele të ndryshme vështirësie.
+ </p>
+
+ <h3>Rezultatet e të nxënit</h3>
+ <div class="result-grid">
+  <div class="result">
+   <span class="level">Niveli bazë</span>
+   <p><strong>Nxënësi:</strong> zgjidh ekuacione të thjeshta duke përdorur veprimet e kundërta dhe kontrollon rezultatin.</p>
+  </div>
+  <div class="result">
+   <span class="level">Niveli mesatar</span>
+   <p><strong>Nxënësi:</strong> zgjidh ekuacione me kllapa dhe ndryshore në të dyja anët, duke zbatuar rregullat algjebrike.</p>
+  </div>
+  <div class="result">
+   <span class="level">Niveli i avancuar</span>
+   <p><strong>Nxënësi:</strong> modelon dhe zgjidh problema praktike me ekuacione dhe interpreton zgjidhjen.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>📌 Rikujtojmë rregullat kryesore</h2>
+
+ <h3>1. Veprimet e kundërta</h3>
+ <p>Për të gjetur të panjohurën, kryejmë veprimin e kundërt në të dyja anët e ekuacionit.</p>
+ <div class="math">
+  x + 7 = 19<br>
+  x = 19 − 7<br>
+  <strong>x = 12</strong>
+ </div>
+
+ <h3>2. Ekuacionet me kllapa</h3>
+ <p>Hapim kllapat duke shumëzuar çdo anëtar brenda tyre me numrin jashtë kllapës.</p>
+ <div class="math">
+  3(x + 2) = 21<br>
+  3x + 6 = 21<br>
+  3x = 15<br>
+  <strong>x = 5</strong>
+ </div>
+
+ <h3>3. Ndryshorja në të dyja anët</h3>
+ <p>Mbledhim ose zbresim anëtarët e ngjashëm për të vendosur ndryshoret në njërën anë dhe numrat në anën tjetër.</p>
+ <div class="math">
+  5x + 4 = 2x + 19<br>
+  5x − 2x = 19 − 4<br>
+  3x = 15<br>
+  <strong>x = 5</strong>
+ </div>
+
+ <h3>4. Rastet e veçanta</h3>
+ <div class="math">
+  2x + 4 = 2x + 9<br>
+  4 = 9 → <strong>Nuk ka zgjidhje.</strong>
+ </div>
+ <div class="math">
+  3(x + 2) = 3x + 6<br>
+  3x + 6 = 3x + 6 → <strong>Ka pafund zgjidhje.</strong>
+ </div>
+</section>
+
+<section class="card" id="ushtrimet">
+ <h2>✏️ Ushtrime për përforcim</h2>
+ <p>Zgjidhi fillimisht vetë. Pastaj kliko te butoni për të parë zgjidhjen.</p>
+
+ <h3>Niveli bazë</h3>
+
+ <div class="exercise">
+  <p>1. Zgjidh ekuacionin: x + 18 = 43</p>
+  <button class="secondary" onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s1">
+   x = 43 − 18<br>
+   <strong>x = 25</strong>
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>2. Zgjidh ekuacionin: 6x = 54</p>
+  <button class="secondary" onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s2">
+   x = 54 : 6<br>
+   <strong>x = 9</strong>
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>3. Zgjidh ekuacionin: 4x − 7 = 21</p>
+  <button class="secondary" onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s3">
+   4x = 21 + 7<br>
+   4x = 28<br>
+   <strong>x = 7</strong>
+  </div>
+ </div>
+
+ <h3>Niveli mesatar</h3>
+
+ <div class="exercise">
+  <p>4. Zgjidh ekuacionin: 3(x + 4) = 27</p>
+  <button class="secondary" onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s4">
+   3x + 12 = 27<br>
+   3x = 15<br>
+   <strong>x = 5</strong>
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>5. Zgjidh ekuacionin: 7x − 5 = 4x + 16</p>
+  <button class="secondary" onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s5">
+   7x − 4x = 16 + 5<br>
+   3x = 21<br>
+   <strong>x = 7</strong>
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>6. Zgjidh ekuacionin: 4(x − 2) = 2x + 10</p>
+  <button class="secondary" onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s6">
+   4x − 8 = 2x + 10<br>
+   4x − 2x = 10 + 8<br>
+   2x = 18<br>
+   <strong>x = 9</strong>
+  </div>
+ </div>
+
+ <h3>Niveli i avancuar</h3>
+
+ <div class="exercise">
+  <p>7. Përcakto nëse ekuacioni ka zgjidhje: 5x + 8 = 5x + 12</p>
+  <button class="secondary" onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s7">
+   5x − 5x = 12 − 8<br>
+   0 = 4<br>
+   Kjo është barazi e pamundur.<br>
+   <strong>Ekuacioni nuk ka zgjidhje.</strong>
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>8. Përcakto numrin e zgjidhjeve: 2(3x + 4) = 6x + 8</p>
+  <button class="secondary" onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s8">
+   6x + 8 = 6x + 8<br>
+   Barazia është e vërtetë për çdo vlerë të x-it.<br>
+   <strong>Ka pafund zgjidhje.</strong>
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>9. Zgjidh ekuacionin: 2(2x − 3) + 5 = 3x + 10</p>
+  <button class="secondary" onclick="toggleSolution('s9')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s9">
+   4x − 6 + 5 = 3x + 10<br>
+   4x − 1 = 3x + 10<br>
+   4x − 3x = 10 + 1<br>
+   <strong>x = 11</strong>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🧠 Problema me shtrim ekuacionesh</h2>
+
+ <div class="exercise">
+  <p>10. Një numër, kur shumëzohet me 4 dhe më pas i shtohen 9, jep rezultatin 41. Gjej numrin.</p>
+  <button class="secondary" onclick="toggleSolution('s10')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s10">
+   Le të jetë x numri.<br>
+   4x + 9 = 41<br>
+   4x = 32<br>
+   <strong>x = 8</strong><br>
+   Numri është 8.
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>11. Ana e gjatë e një drejtkëndëshi është 3 cm më e madhe se ana e shkurtër. Perimetri është 30 cm. Gjej përmasat.</p>
+  <button class="secondary" onclick="toggleSolution('s11')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s11">
+   Le të jetë x ana e shkurtër. Ana e gjatë është x + 3.<br>
+   2x + 2(x + 3) = 30<br>
+   2x + 2x + 6 = 30<br>
+   4x = 24<br>
+   x = 6<br>
+   Ana e gjatë = 6 + 3 = 9 cm.<br>
+   <strong>Përmasat janë 6 cm dhe 9 cm.</strong>
+  </div>
+ </div>
+
+ <div class="exercise">
+  <p>12. Ana dhe Beni kanë së bashku 34 vjeç. Beni është 6 vjet më i madh se Ana. Sa vjeç është secili?</p>
+  <button class="secondary" onclick="toggleSolution('s12')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s12">
+   Le të jetë x mosha e Anës. Mosha e Benit është x + 6.<br>
+   x + x + 6 = 34<br>
+   2x = 28<br>
+   x = 14<br>
+   Beni = 14 + 6 = 20.<br>
+   <strong>Ana është 14 vjeç dhe Beni 20 vjeç.</strong>
+  </div>
+ </div>
+</section>
+
+<section class="card" id="testi">
+ <h2>📝 Test për kontrollin e njohurive</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje. Testi përmban 10 pyetje dhe vlerësohet me 10 pikë.</p>
+
+ <form id="quizForm">
+
+  <div class="quiz-question">
+   <p>1. Sa është zgjidhja e ekuacionit x + 13 = 28?</p>
+   <label><input type="radio" name="q1" value="a"> x = 13</label>
+   <label><input type="radio" name="q1" value="b"> x = 15</label>
+   <label><input type="radio" name="q1" value="c"> x = 41</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>2. Zgjidh ekuacionin 5x = 45.</p>
+   <label><input type="radio" name="q2" value="a"> x = 9</label>
+   <label><input type="radio" name="q2" value="b"> x = 8</label>
+   <label><input type="radio" name="q2" value="c"> x = 40</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>3. Sa është zgjidhja e 2(x + 3) = 18?</p>
+   <label><input type="radio" name="q3" value="a"> x = 12</label>
+   <label><input type="radio" name="q3" value="b"> x = 9</label>
+   <label><input type="radio" name="q3" value="c"> x = 6</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>4. Zgjidh ekuacionin 6x − 4 = 2x + 12.</p>
+   <label><input type="radio" name="q4" value="a"> x = 4</label>
+   <label><input type="radio" name="q4" value="b"> x = 2</label>
+   <label><input type="radio" name="q4" value="c"> x = 6</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>5. Çfarë ndodh te ekuacioni 3x + 5 = 3x + 8?</p>
+   <label><input type="radio" name="q5" value="a"> Ka pafund zgjidhje</label>
+   <label><input type="radio" name="q5" value="b"> Ka vetëm një zgjidhje</label>
+   <label><input type="radio" name="q5" value="c"> Nuk ka zgjidhje</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>6. Sa zgjidhje ka ekuacioni 4(x + 2) = 4x + 8?</p>
+   <label><input type="radio" name="q6" value="a"> Asnjë</label>
+   <label><input type="radio" name="q6" value="b"> Pafund</label>
+   <label><input type="radio" name="q6" value="c"> Vetëm një</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>7. Cili ekuacion përshkruan: një numër i shumëzuar me 3, pastaj i shtohen 4, jep 25?</p>
+   <label><input type="radio" name="q7" value="a"> 3x − 4 = 25</label>
+   <label><input type="radio" name="q7" value="b"> 3x + 4 = 25</label>
+   <label><input type="radio" name="q7" value="c"> x + 3 + 4 = 25</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>8. Sa është zgjidhja e 2x + 7 = 19?</p>
+   <label><input type="radio" name="q8" value="a"> x = 6</label>
+   <label><input type="radio" name="q8" value="b"> x = 12</label>
+   <label><input type="radio" name="q8" value="c"> x = 5</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>9. Një numër është 5 njësi më i madh se x. Nëse shuma e tyre është 25, cili ekuacion është i saktë?</p>
+   <label><input type="radio" name="q9" value="a"> x + 5 = 25</label>
+   <label><input type="radio" name="q9" value="b"> 2x + 5 = 25</label>
+   <label><input type="radio" name="q9" value="c"> x − 5 = 25</label>
+  </div>
+
+  <div class="quiz-question">
+   <p>10. Zgjidh ekuacionin 3(x − 2) = 2x + 5.</p>
+   <label><input type="radio" name="q10" value="a"> x = 9</label>
+   <label><input type="radio" name="q10" value="b"> x = 11</label>
+   <label><input type="radio" name="q10" value="c"> x = 7</label>
+  </div>
+
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+
+  <div id="quizResult" aria-live="polite"></div>
+ </form>
+</section>
+
+<section class="card challenge" id="sfida">
+ <h2>🚀 Sfida matematikore</h2>
+ <p>
+  Një dyqan shet dy lloje paketash me fletore. Paketa e parë kushton 8 euro
+  dhe përmban 2 fletore. Paketa e dytë kushton 14 euro dhe përmban 4 fletore.
+  Një nxënës blen disa paketa të dyta dhe paguan aq sa do të paguante për
+  3 paketa të para.
+ </p>
+ <p><strong>Sa paketa të dyta mund të blejë me të njëjtën shumë parash?</strong></p>
+ <button onclick="toggleSolution('challengeSolution')">Shfaq zgjidhjen</button>
+ <div class="solution" id="challengeSolution">
+  Kostoja e 3 paketave të para është:<br>
+  3 × 8 = 24 euro.<br>
+  Le të jetë x numri i paketave të dyta:<br>
+  14x = 24<br>
+  x = 24/14 = 12/7.<br>
+  <strong>Nuk mund të blejë një numër të plotë paketash të dyta me 24 euro.</strong>
+  Pra, situata nuk ka zgjidhje në numra të plotë paketash.
+ </div>
+</section>
+
+<section class="card">
+ <h2>🔎 Gabime që duhet të shmangim</h2>
+ <ul>
+  <li>Ndryshimi i shenjës gabimisht kur një anëtar kalon në anën tjetër.</li>
+  <li>Hapja e gabuar e kllapave.</li>
+  <li>Mbledhja e anëtarëve që nuk janë të ngjashëm.</li>
+  <li>Humbja e një anëtari gjatë thjeshtimit të ekuacionit.</li>
+  <li>Moskontrollimi i zgjidhjes duke e zëvendësuar në ekuacionin fillestar.</li>
+  <li>Mosinterpretimi i përgjigjes në një problem praktik.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>✅ Vetëvlerësim</h2>
+ <p>Vlerëso sa mirë i zotëron njohuritë e këtij kapitulli:</p>
+ <table>
+  <tr><th>Arritja</th><th>Po</th><th>Pjesërisht</th><th>Jo ende</th></tr>
+  <tr>
+   <td>Zgjidh ekuacione me veprime të kundërta.</td>
+   <td><input type="radio" name="v1" value="po"></td>
+   <td><input type="radio" name="v1" value="pj"></td>
+   <td><input type="radio" name="v1" value="jo"></td>
+  </tr>
+  <tr>
+   <td>Zgjidh ekuacione me kllapa dhe ndryshore në të dyja anët.</td>
+   <td><input type="radio" name="v2" value="po"></td>
+   <td><input type="radio" name="v2" value="pj"></td>
+   <td><input type="radio" name="v2" value="jo"></td>
+  </tr>
+  <tr>
+   <td>Formulon ekuacione për të zgjidhur problema.</td>
+   <td><input type="radio" name="v3" value="po"></td>
+   <td><input type="radio" name="v3" value="pj"></td>
+   <td><input type="radio" name="v3" value="jo"></td>
+  </tr>
+ </table>
+ <p><strong>Këshillë:</strong> Nëse ke zgjedhur “Jo ende” ose “Pjesërisht”, rikthehu te tema përkatëse dhe puno përsëri me shembujt.</p>
+</section>
+
+<section class="card">
+ <h2>📚 Përmbledhje e kapitullit</h2>
+ <p>
+  Ekuacionet janë barazi matematike që përmbajnë një ose më shumë të panjohura.
+  Për t'i zgjidhur, përdorim veprime të njëjta në të dyja anët e barazisë.
+ </p>
+ <ul>
+  <li>Operatorët e kundërt ndihmojnë në izolimin e ndryshores.</li>
+  <li>Kllapat hapen duke zbatuar vetinë shpërndarëse.</li>
+  <li>Kur ndryshorja ndodhet në të dyja anët, bashkojmë anëtarët e ngjashëm.</li>
+  <li>Disa ekuacione kanë një zgjidhje, disa nuk kanë zgjidhje dhe disa kanë pafund zgjidhje.</li>
+  <li>Problemat praktike mund të modelohen me ekuacione.</li>
+ </ul>
+ <p><strong>Mbaj mend:</strong> Zgjidhja duhet të kontrollohet gjithmonë në ekuacionin fillestar.</p>
+</section>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <small>Matematikë – Klasa 8 | Kapitulli 8: Ekuacionet</small>
+</footer>
+
+<script>
+function toggleSolution(id){
+ const el=document.getElementById(id);
+ if(!el)return;
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const answers={
+ q1:"b",
+ q2:"a",
+ q3:"c",
+ q4:"a",
+ q5:"c",
+ q6:"b",
+ q7:"b",
+ q8:"a",
+ q9:"b",
+ q10:"b"
+};
+
+function checkQuiz(){
+ const form=document.getElementById("quizForm");
+ const result=document.getElementById("quizResult");
+ let score=0;
+ let unanswered=[];
+
+ for(let i=1;i<=10;i++){
+  const selected=form.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){
+   unanswered.push(i);
+  }else if(selected.value===answers["q"+i]){
+   score++;
+  }
+ }
+
+ if(unanswered.length>0){
+  result.style.display="block";
+  result.innerHTML="<strong>Plotëso të gjitha pyetjet përpara kontrollit.</strong><br>"+
+   "Pyetjet pa përgjigje: "+unanswered.join(", ");
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+  return;
+ }
+
+ let message="";
+ if(score===10){
+  message="Shkëlqyeshëm! I ke zotëruar shumë mirë njohuritë.";
+ }else if(score>=8){
+  message="Shumë mirë! Ke një përvetësim të mirë të kapitullit.";
+ }else if(score>=6){
+  message="Mirë! Rishiko disa nga temat ku ke gabuar.";
+ }else{
+  message="Duhet më shumë ushtrim. Rikthehu te shpjegimet dhe provo përsëri.";
+ }
+
+ result.style.display="block";
+ result.innerHTML="<h3>Rezultati yt: "+score+"/10 pikë</h3><p>"+message+"</p>";
+ result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetQuiz(){
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+ result.innerHTML="";
+}
+</script>
+
+</body>
+</html>
