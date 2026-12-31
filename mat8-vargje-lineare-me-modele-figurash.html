@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vargje lineare me modele figurash – Matematikë 8, EDU SCIENCE. Zbulo rregullin e modeleve dhe lidh figurat me vargjet numerike.">
+<title>Vargje lineare me modele figurash | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f2;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.brand{font-size:23px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c5d7ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:5px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9c 65%,#1688c7);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:2px solid rgba(69,214,197,.25);
+  border-radius:50%;
+  width:280px;height:280px;
+  right:8%;top:-100px;
+}
+.hero:after{width:190px;height:190px;right:12%;top:-55px}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+.hero h1{font-size:clamp(29px,5vw,44px);line-height:1.2;margin:12px 0}
+.hero p{max-width:700px;color:#e2efff;font-size:17px}
+.hero-symbols{font-size:30px;color:var(--cyan);margin-top:20px;letter-spacing:10px;font-weight:bold}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.card{
+  background:white;border:1px solid var(--border);border-radius:17px;
+  padding:25px;margin-bottom:23px;box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#145b9c;margin:22px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-left:24px}
+.formula{
+  background:#edf6ff;border-left:4px solid var(--blue);
+  border-radius:9px;padding:14px 17px;margin:15px 0;
+  font-size:17px;overflow-x:auto;
+}
+.note{
+  background:#e9faf7;border-left:4px solid var(--cyan);
+  padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.warning{
+  background:#fff6e8;border-left:4px solid #e9a23b;
+  padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.mini{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.level{
+  display:inline-block;background:#e5f3ff;color:#145b9c;
+  font-weight:700;padding:4px 10px;border-radius:20px;font-size:12px;margin-bottom:8px;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0;min-width:430px}
+.table-wrap{overflow-x:auto}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.example{border:1px solid #cfe2f5;border-radius:12px;padding:17px;margin:15px 0;background:#fbfdff}
+.example-title{font-weight:800;color:#145b9c}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.figure-row{
+  display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;
+  justify-content:center;margin:20px 0;
+}
+.figure-card{
+  min-width:145px;text-align:center;background:#f7faff;
+  border:1px solid var(--border);border-radius:12px;padding:12px;
+}
+.figure-card strong{display:block;color:var(--navy);margin-bottom:8px}
+.figure{
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
+  gap:5px;min-height:75px;max-width:125px;margin:0 auto 8px;
+}
+.dot{
+  width:17px;height:17px;border-radius:50%;
+  background:#1677d2;border:1px solid #0e559b;
+}
+.square{
+  width:18px;height:18px;background:#45b9aa;
+  border:1px solid #168b7d;border-radius:3px;
+}
+.triangle{
+  width:0;height:0;border-left:10px solid transparent;
+  border-right:10px solid transparent;border-bottom:19px solid #e5a33c;
+}
+.figure-count{font-size:18px;font-weight:800;color:#145b9c}
+.sequence{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:8px;margin:18px 0;
+}
+.term{
+  min-width:55px;padding:12px 9px;text-align:center;border-radius:10px;
+  background:#eaf3fc;border:1px solid #c9dced;color:var(--navy);
+  font-size:19px;font-weight:800;
+}
+.arrow{color:var(--blue);font-weight:bold;font-size:20px}
+.exercise{
+  border:1px solid var(--border);border-radius:12px;
+  padding:17px;margin:14px 0;background:#fff;
+}
+.exercise strong{color:var(--navy)}
+.solution{display:none;background:#edf8f5;border-radius:9px;padding:13px;margin-top:12px}
+button{
+  border:0;background:var(--blue);color:white;padding:10px 16px;
+  border-radius:8px;cursor:pointer;font-weight:700;margin-top:8px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+  background:#f7faff;border:1px solid var(--border);
+  padding:15px;border-radius:11px;margin:13px 0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:15px;padding:13px;border-radius:9px}
+footer{background:var(--navy);color:#d5e4f5;text-align:center;padding:25px;margin-top:40px;font-size:13px}
+.back{
+  display:inline-block;background:var(--navy);color:white;padding:12px 19px;
+  text-decoration:none;border-radius:9px;font-weight:700;margin:10px 0 25px;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{width:100%}
+  nav a{margin:0 12px 0 0}
+  .hero{padding:40px 6%}
+  .card{padding:19px}
+  h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">∑ Matematikë</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Matematikë • Klasa 8 • Kapitulli 14</div>
+    <h1>Vargje lineare me modele figurash</h1>
+    <p>
+      Zbulo si ndërtohen modelet me figura, numëro elementet e tyre
+      dhe gjej rregullin që lidh numrin e figurave me pozicionin në varg.
+    </p>
+    <div class="hero-symbols">●　■　▲　●　■　▲</div>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini">
+      <span class="level">Niveli I – Njohje</span>
+      <p>Identifikon elementet e një modeli figurash dhe përcakton numrin e tyre në secilin hap.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli II – Zbatim</span>
+      <p>Gjen ndryshesën e përbashkët dhe plotëson modele figurash duke zbatuar rregullin e formimit.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli III – Arsyetim</span>
+      <p>Formulon rregulla për numrin e elementeve në një model dhe i përdor ato për të zgjidhur problema.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë është një model figurash?</h2>
+  <p>
+    Një <strong>model figurash</strong> është një renditje figurash ose elementesh
+    që ndërtohet sipas një rregulli të caktuar. Në çdo hap mund të shtohen
+    ose të hiqen elemente.
+  </p>
+  <p>
+    Kur numri i elementeve ndryshon me të njëjtën sasi nga një hap në tjetrin,
+    numrat që përftohen formojnë një varg linear numerik.
+  </p>
+  <h3>Shembulli 1 – Model me pika</h3>
+  <p>Në çdo hap shtohen 2 pika.</p>
+  <div class="figure-row">
+    <div class="figure-card">
+      <strong>Figura 1</strong>
+      <div class="figure">
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="figure-count">2 pika</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 2</strong>
+      <div class="figure">
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="figure-count">4 pika</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 3</strong>
+      <div class="figure">
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="figure-count">6 pika</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 4</strong>
+      <div class="figure">
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="figure-count">8 pika</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Pozicioni i figurës</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><th>Numri i pikave</th><td>2</td><td>4</td><td>6</td><td>8</td></tr>
+    </table>
+  </div>
+  <p>
+    Numri i pikave formon vargun: 2, 4, 6, 8, ...
+    Ndryshesa e përbashkët është 2.
+  </p>
+  <div class="note">
+    Rregulli i modelit: në çdo hap shtohen 2 pika.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Zbulimi i rregullit të modelit</h2>
+  <p>
+    Për të zbuluar rregullin e një modeli figurash, ndjekim këta hapa:
+  </p>
+  <ol>
+    <li>Numërojmë elementet në secilën figurë.</li>
+    <li>Shkruajmë numrat sipas radhës së figurave.</li>
+    <li>Llogarisim ndryshesat ndërmjet numrave të njëpasnjëshëm.</li>
+    <li>Kontrollojmë nëse ndryshesa është e njëjtë.</li>
+    <li>Shprehim rregullin me fjalë ose me një veprim matematikor.</li>
+  </ol>
+  <h3>Shembulli 2 – Model me katrorë</h3>
+  <p>
+    Në çdo figurë shtohet një katror i ri në të njëjtin drejtim.
+  </p>
+  <div class="figure-row">
+    <div class="figure-card">
+      <strong>Figura 1</strong>
+      <div class="figure"><span class="square"></span></div>
+      <div class="figure-count">1 katror</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 2</strong>
+      <div class="figure"><span class="square"></span><span class="square"></span></div>
+      <div class="figure-count">2 katrorë</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 3</strong>
+      <div class="figure"><span class="square"></span><span class="square"></span><span class="square"></span></div>
+      <div class="figure-count">3 katrorë</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 4</strong>
+      <div class="figure">
+        <span class="square"></span><span class="square"></span>
+        <span class="square"></span><span class="square"></span>
+      </div>
+      <div class="figure-count">4 katrorë</div>
+    </div>
+  </div>
+  <p>Vargu numerik është: 1, 2, 3, 4, ...</p>
+  <div class="example">
+    <div class="example-title">Arsyetimi</div>
+    <p>2 − 1 = 1; 3 − 2 = 1; 4 − 3 = 1.</p>
+    <p>Ndryshesa e përbashkët është d = 1.</p>
+    <strong>Rregulli: numri i katrorëve është i barabartë me numrin e figurës.</strong>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Modele ku shtohen disa elemente</h2>
+  <p>
+    Në disa modele, në çdo hap shtohen dy ose më shumë elemente.
+    Edhe në këto raste, nëse shtesa është e njëjtë, formohet një varg linear.
+  </p>
+  <h3>Shembulli 3 – Model me trekëndësha</h3>
+  <p>Në çdo hap shtohen 3 trekëndësha.</p>
+  <div class="figure-row">
+    <div class="figure-card">
+      <strong>Figura 1</strong>
+      <div class="figure"><span class="triangle"></span><span class="triangle"></span></div>
+      <div class="figure-count">2 trekëndësha</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 2</strong>
+      <div class="figure">
+        <span class="triangle"></span><span class="triangle"></span>
+        <span class="triangle"></span><span class="triangle"></span><span class="triangle"></span>
+      </div>
+      <div class="figure-count">5 trekëndësha</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 3</strong>
+      <div class="figure">
+        <span class="triangle"></span><span class="triangle"></span><span class="triangle"></span>
+        <span class="triangle"></span><span class="triangle"></span><span class="triangle"></span>
+        <span class="triangle"></span><span class="triangle"></span>
+      </div>
+      <div class="figure-count">8 trekëndësha</div>
+    </div>
+    <div class="figure-card">
+      <strong>Figura 4</strong>
+      <div class="figure">
+        <span class="triangle"></span><span class="triangle"></span><span class="triangle"></span>
+        <span class="triangle"></span><span class="triangle"></span><span class="triangle"></span>
+        <span class="triangle"></span><span class="triangle"></span><span class="triangle"></span>
+        <span class="triangle"></span><span class="triangle"></span>
+      </div>
+      <div class="figure-count">11 trekëndësha</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-title">Zgjidhja</div>
+    <p>Vargu është: 2, 5, 8, 11, ...</p>
+    <p>5 − 2 = 3; 8 − 5 = 3; 11 − 8 = 3.</p>
+    <p>Ndryshesa e përbashkët është d = 3.</p>
+    <div class="note">
+      Rregulli: në çdo figurë shtohen 3 trekëndësha.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Nga modeli figurativ te modeli numerik</h2>
+  <p>
+    Një model figurash mund të paraqitet me një varg numerik.
+    Kjo na ndihmon të kuptojmë më lehtë mënyrën si ndryshon numri i elementeve.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 4</div>
+    <p>
+      Një model fillon me 5 elemente. Në çdo hap shtohen 4 elemente.
+      Gjej numrin e elementeve në katër figurat e para.
+    </p>
+    <ol class="steps">
+      <li>Figura e parë ka 5 elemente.</li>
+      <li>Figura e dytë ka 5 + 4 = 9 elemente.</li>
+      <li>Figura e tretë ka 9 + 4 = 13 elemente.</li>
+      <li>Figura e katërt ka 13 + 4 = 17 elemente.</li>
+    </ol>
+    <div class="formula">
+      5, 9, 13, 17, ...
+    </div>
+    <strong>Ndryshesa e përbashkët është 4.</strong>
+  </div>
+  <h3>Shembulli 5 – Gjetja e një figure më të largët</h3>
+  <p>
+    Në modelin e mësipërm, sa elemente do të ketë figura e dhjetë?
+  </p>
+  <div class="example">
+    <p>Figura e parë ka 5 elemente.</p>
+    <p>Nga figura e parë deri te figura e dhjetë ka 9 hapa.</p>
+    <p>Në çdo hap shtohen 4 elemente:</p>
+    <div class="formula">
+      5 + 9 × 4 = 5 + 36 = 41
+    </div>
+    <strong>Figura e dhjetë do të ketë 41 elemente.</strong>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Përdorimi i tabelës për të zbuluar rregullin</h2>
+  <p>
+    Tabela na ndihmon të lidhim pozicionin e figurës me numrin e elementeve.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 6</div>
+    <p>Një model figurash paraqitet me tabelën:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Pozicioni i figurës</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+        <tr><th>Numri i elementeve</th><td>7</td><td>10</td><td>13</td><td>16</td><td>19</td></tr>
+      </table>
+    </div>
+    <p>Ndryshesat janë të gjitha 3.</p>
+    <p>Pra, në çdo figurë shtohen 3 elemente.</p>
+    <p>Për të gjetur figurën e gjashtë:</p>
+    <div class="formula">19 + 3 = 22 elemente</div>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Situatë problemore – Rreshtat e karrigeve</h2>
+  <p>
+    Në një sallë, rreshti i parë ka 8 karrige. Çdo rresht pasues ka
+    3 karrige më shumë se rreshti paraardhës.
+  </p>
+  <p><strong>Gjej:</strong></p>
+  <ol>
+    <li>Numrin e karrigeve në katër rreshtat e parë.</li>
+    <li>Numrin e karrigeve në rreshtin e shtatë.</li>
+    <li>Ndryshesën e përbashkët të vargut.</li>
+  </ol>
+  <div class="example">
+    <div class="example-title">Zgjidhja</div>
+    <p>Rreshti i parë: 8 karrige.</p>
+    <p>Rreshti i dytë: 8 + 3 = 11.</p>
+    <p>Rreshti i tretë: 11 + 3 = 14.</p>
+    <p>Rreshti i katërt: 14 + 3 = 17.</p>
+    <div class="formula">8, 11, 14, 17, ...</div>
+    <p>Ndryshesa është d = 3.</p>
+    <p>Rreshti i shtatë:</p>
+    <div class="formula">8 + 6 × 3 = 26</div>
+    <strong>Rreshti i shtatë ka 26 karrige.</strong>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Ushtrime për punë të pavarur</h2>
+  <h3>Niveli I – Njohje dhe kuptim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 1</span>
+    <p>
+      Një model ka 3 pika në figurën e parë, 6 në të dytën,
+      9 në të tretën dhe 12 në të katërtën.
+      Shkruaj vargun numerik dhe gjej ndryshesën.
+    </p>
+    <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s1">
+      Vargu: 3, 6, 9, 12, ...
+      <br>Ndryshesa: d = 3.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 2</span>
+    <p>
+      Në një model, numri i katrorëve është:
+      4, 7, 10, 13, ...
+      Sa katrorë do të ketë figura e pestë?
+    </p>
+    <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s2">
+      Ndryshesa është 3.
+      <br>Figura e pestë: 13 + 3 = <strong>16 katrorë.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 3</span>
+    <p>
+      Një model ka 15 elemente në figurën e parë dhe në çdo hap
+      hiqen 2 elemente. Shkruaj katër kufizat e para.
+    </p>
+    <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s3">
+      15, 13, 11, 9.
+      <br>Ndryshesa është d = −2.
+    </div>
+  </div>
+  <h3>Niveli II – Zbatim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 4</span>
+    <p>
+      Një model figurash paraqitet me vargun:
+      6, 10, 14, 18, ...
+      Gjej ndryshesën dhe numrin e elementeve në figurën e tetë.
+    </p>
+    <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s4">
+      d = 4.
+      <br>Figura e tetë: 6 + 7 × 4 = 6 + 28 = <strong>34 elemente.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 5</span>
+    <p>
+      Në një model, figura e dytë ka 11 elemente dhe figura e pestë
+      ka 23 elemente. Supozohet se modeli është linear.
+      Gjej ndryshesën e përbashkët dhe numrin e elementeve në figurën e parë.
+    </p>
+    <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s5">
+      Nga figura e dytë te e pesta ka 3 hapa.
+      <br>23 − 11 = 12.
+      <br>d = 12 : 3 = 4.
+      <br>Figura e parë: 11 − 4 = <strong>7 elemente.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 6</span>
+    <p>
+      Një model ka këtë numër elementesh:
+      9, 14, 19, 24, ...
+      A është linear? Sa elemente do të ketë figura e dhjetë?
+    </p>
+    <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s6">
+      Ndryshesa është gjithmonë 5, prandaj modeli është linear.
+      <br>Figura e dhjetë: 9 + 9 × 5 = <strong>54 elemente.</strong>
+    </div>
+  </div>
+  <h3>Niveli III – Arsyetim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 7</span>
+    <p>
+      Figura e tretë e një modeli ka 17 elemente, ndërsa figura e shtatë
+      ka 33 elemente. Duke ditur se modeli është linear, gjej:
+      ndryshesën, numrin e elementeve në figurën e parë dhe në figurën e dhjetë.
+    </p>
+    <button onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s7">
+      Nga figura e tretë te e shtata ka 4 hapa.
+      <br>33 − 17 = 16.
+      <br>d = 16 : 4 = 4.
+      <br>Figura e parë: 17 − 2 × 4 = 9.
+      <br>Figura e dhjetë: 9 + 9 × 4 = 45.
+      <br><strong>Përgjigjja: d = 4; figura e parë ka 9 elemente dhe e dhjeta 45.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 8</span>
+    <p>
+      Një model figurash fillon me 12 elemente dhe në çdo hap shtohen
+      5 elemente. Në cilin pozicion modeli do të ketë 47 elemente?
+    </p>
+    <button onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s8">
+      Nga 12 deri në 47 ka 35 elemente shtesë.
+      <br>35 : 5 = 7 hapa.
+      <br>Pozicioni është 7 + 1 = <strong>figura e tetë.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 9</span>
+    <p>
+      Dy modele kanë këto vargje:
+      <br>Modeli A: 4, 7, 10, 13, ...
+      <br>Modeli B: 8, 10, 12, 14, ...
+      <br>Gjej ndryshesën e secilit model. Në cilën figurë do të kenë
+      të dy modelet të njëjtin numër elementesh?
+    </p>
+    <button onclick="toggleSolution('s9')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s9">
+      Modeli A ka ndryshesën 3.
+      <br>Modeli B ka ndryshesën 2.
+      <br>Figura e pestë e A: 4 + 4 × 3 = 16.
+      <br>Figura e pestë e B: 8 + 4 × 2 = 16.
+      <br><strong>Të dy modelet kanë 16 elemente në figurën e pestë.</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë. Çdo përgjigje e saktë vlerësohet me 1 pikë.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Çfarë duhet të bëjmë fillimisht për të analizuar një model figurash?</strong>
+      <label><input type="radio" name="q1" value="a"> Të numërojmë elementet në secilën figurë</label>
+      <label><input type="radio" name="q1" value="b"> Të shumëzojmë të gjitha numrat</label>
+      <label><input type="radio" name="q1" value="c"> Të ndryshojmë renditjen e figurave</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Cila është ndryshesa e vargut 3, 7, 11, 15?</strong>
+      <label><input type="radio" name="q2" value="a"> 3</label>
+      <label><input type="radio" name="q2" value="b"> 4</label>
+      <label><input type="radio" name="q2" value="c"> 5</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Një model fillon me 5 elemente dhe shton 3 në çdo hap. Sa elemente ka figura e katërt?</strong>
+      <label><input type="radio" name="q3" value="a"> 11</label>
+      <label><input type="radio" name="q3" value="b"> 12</label>
+      <label><input type="radio" name="q3" value="c"> 14</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Cili varg mund të përfaqësojë një model linear?</strong>
+      <label><input type="radio" name="q4" value="a"> 2, 5, 8, 11</label>
+      <label><input type="radio" name="q4" value="b"> 2, 5, 9, 14</label>
+      <label><input type="radio" name="q4" value="c"> 1, 2, 4, 8</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Figura e dytë ka 9 elemente dhe ndryshesa është 4. Sa elemente ka figura e parë?</strong>
+      <label><input type="radio" name="q5" value="a"> 5</label>
+      <label><input type="radio" name="q5" value="b"> 13</label>
+      <label><input type="radio" name="q5" value="c"> 4</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Një model fillon me 6 elemente dhe shton 5 në çdo hap. Sa elemente ka figura e shtatë?</strong>
+      <label><input type="radio" name="q6" value="a"> 31</label>
+      <label><input type="radio" name="q6" value="b"> 36</label>
+      <label><input type="radio" name="q6" value="c"> 41</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo kuizin</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje</h2>
+  <ul>
+    <li>Modeli figurativ është renditje figurash sipas një rregulli.</li>
+    <li>Numri i elementeve në secilën figurë formon një varg numerik.</li>
+    <li>Nëse ndryshesa ndërmjet numrave të njëpasnjëshëm është konstante, vargu është linear.</li>
+    <li>Për të zbuluar rregullin, numërojmë elementet dhe krahasojmë ndryshimet.</li>
+    <li>Për të gjetur një figurë më të largët, përcaktojmë sa hapa ka nga figura e parë dhe shumëzojmë me ndryshesën.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>10. Gabime të shpeshta</h2>
+  <ul>
+    <li><strong>Numërimi i gabuar i elementeve:</strong> numëro çdo element vetëm një herë.</li>
+    <li><strong>Ngatërrimi i pozicionit me numrin e elementeve:</strong> figura e katërt nuk do të thotë se ka katër elemente.</li>
+    <li><strong>Harrimi i numrit të hapave:</strong> nga figura e parë te figura e pestë ka katër hapa.</li>
+    <li><strong>Përfundimi pa kontroll:</strong> kontrollo ndryshesat për të vërtetuar nëse modeli është linear.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>11. Detyrë shtëpie</h2>
+  <ol>
+    <li>Një model ka 4, 8, 12, 16 elemente në katër figurat e para. Gjej ndryshesën dhe numrin e elementeve në figurën e shtatë.</li>
+    <li>Një model fillon me 15 elemente dhe në çdo hap shtohen 2. Shkruaj gjashtë kufizat e para.</li>
+    <li>Figura e tretë ka 18 elemente dhe figura e gjashtë ka 30 elemente. Gjej ndryshesën dhe numrin e elementeve në figurën e parë.</li>
+    <li>Një model ka 7 elemente në figurën e parë dhe shton 4 në çdo hap. Në cilin pozicion do të ketë 43 elemente?</li>
+    <li>Shqyrto vargun 5, 9, 14, 20, 27. A është linear? Argumento përgjigjen.</li>
+    <li>Krijo një model me pika ose katrorë që formon një varg linear me ndryshesë 3. Paraqit katër figurat e para dhe shkruaj vargun numerik.</li>
+    <li>Dy modele kanë këto vargje: A: 3, 6, 9, 12, ... dhe B: 7, 9, 11, 13, ... Gjej në cilin pozicion kanë të dy modelet të njëjtin numër elementesh.</li>
+    <li>Formulo një situatë nga jeta e përditshme që mund të paraqitet me një model figurash linear.</li>
+  </ol>
+</section>
+<a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</main>
+<footer>
+  © 2026 EDU SCIENCE | Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function toggleSolution(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const answers={
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"a",
+    q5:"a",
+    q6:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=6;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(unanswered>0){
+    result.style.background="#fff6e8";
+    result.style.color="#805313";
+    result.innerHTML="Ju lutem, plotësoni të gjitha pyetjet. Keni lënë pa përgjigje "+unanswered+" pyetje.";
+    return;
+  }
+  let message="";
+  if(score===6){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë modelet figurative.";
+  }else if(score>=4){
+    message="Rezultat i mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message="Rikthehu te shpjegimet dhe shembujt, pastaj provo përsëri.";
+  }
+  result.style.background="#e9faf7";
+  result.style.color="#075e52";
+  result.innerHTML="Rezultati: "+score+" / 6 pikë.<br>"+message;
+}
+</script>
+</body>
+</html>
