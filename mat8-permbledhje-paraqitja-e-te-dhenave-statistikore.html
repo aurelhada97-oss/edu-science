@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Përmbledhje e paraqitjes së të dhënave statistikore në Matematikë 8 – EDU SCIENCE.">
+<title>Përmbledhje – Paraqitja e të dhënave statistikore | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#24364b;
+  --muted:#63758b;
+  --border:#dce8f3;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f4f8fc;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#1677d2,#45d6c5);
+  display:grid;place-items:center;
+  font-size:25px;font-weight:bold;
+}
+.brand-name{font-size:21px;font-weight:800}
+.brand-name span{color:var(--cyan)}
+.tagline{
+  font-size:12px;color:#c7d9ed;
+  border-left:2px solid var(--cyan);
+  padding-left:10px;margin-top:3px;
+}
+.header-label{font-size:13px;color:#d8e8f8;font-weight:bold}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9d 70%,#1677d2);
+  color:white;padding:52px 7%;position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;width:270px;height:270px;
+  border:1px solid rgba(69,214,197,.35);
+  border-radius:50%;right:7%;top:-105px;
+}
+.hero:after{
+  content:"";position:absolute;width:190px;height:190px;
+  border:1px solid rgba(69,214,197,.3);
+  border-radius:50%;right:10%;top:-65px;
+}
+.hero-content{max-width:1100px;margin:auto;position:relative;z-index:1}
+.eyebrow{
+  color:var(--cyan);font-size:13px;font-weight:bold;
+  letter-spacing:1.4px;text-transform:uppercase;
+}
+.hero h1{font-size:clamp(28px,5vw,45px);line-height:1.2;margin:12px 0}
+.hero p{max-width:720px;color:#e0efff;font-size:17px;margin:0}
+.hero-symbol{
+  position:absolute;right:12%;top:50%;transform:translateY(-50%);
+  font-size:90px;color:rgba(255,255,255,.2);
+}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.section{
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:26px;margin-bottom:23px;
+  box-shadow:0 8px 25px rgba(16,43,80,.08);
+}
+.section h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+.section h3{color:#145b9d;margin:20px 0 8px;font-size:18px}
+.section p{margin:8px 0}
+.intro{
+  border-left:5px solid var(--cyan);background:#f0fbfa;
+  padding:16px 19px;border-radius:9px;
+}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.level{
+  background:#f4f8fc;border:1px solid var(--border);
+  border-radius:12px;padding:16px;
+}
+.level strong{display:block;color:var(--blue);margin-bottom:6px}
+.formula{
+  background:var(--navy);color:white;text-align:center;
+  padding:16px;border-radius:10px;font-size:19px;
+  font-weight:bold;margin:15px 0;
+}
+.note{
+  background:#fff8e8;border-left:4px solid #e9a23b;
+  padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.example{
+  background:#f6faff;border:1px solid var(--border);
+  border-radius:12px;padding:18px;margin:15px 0;
+}
+.step{border-left:3px solid var(--cyan);padding-left:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.chart-wrap{
+  overflow-x:auto;background:#fbfdff;border:1px solid var(--border);
+  border-radius:12px;padding:12px;margin:16px 0;
+}
+.chart-wrap svg{display:block;width:100%;min-width:460px;height:auto}
+.caption{text-align:center;color:var(--muted);font-size:13px}
+.compare{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:15px
+}
+.compare-card{
+  background:#f4f8fc;border:1px solid var(--border);
+  border-radius:12px;padding:16px;
+}
+.compare-card h3{margin-top:0}
+.exercise{
+  border:1px solid var(--border);border-radius:12px;
+  padding:16px;margin:13px 0;
+}
+.exercise strong{color:var(--navy)}
+.solution-btn,.quiz-btn{
+  background:var(--blue);color:white;border:0;
+  border-radius:8px;padding:9px 15px;font-weight:bold;
+  cursor:pointer;margin-top:10px;
+}
+.solution{
+  display:none;background:#eef8ff;border-radius:9px;
+  padding:13px;margin-top:12px;
+}
+.quiz-question{border-bottom:1px solid var(--border);padding:14px 0}
+.quiz-question p{font-weight:bold;color:var(--navy)}
+.quiz-question label{display:block;padding:5px 0;cursor:pointer}
+#quizResult{margin-top:15px;padding:12px;border-radius:9px;font-weight:bold}
+.summary-list li{margin:8px 0}
+.back-wrap{text-align:center;margin:35px 0 50px}
+.back-btn{
+  display:inline-block;background:var(--navy);color:white;
+  padding:13px 25px;border-radius:10px;text-decoration:none;font-weight:bold;
+}
+.back-btn:hover{background:var(--blue)}
+footer{background:var(--navy);color:#c8d9eb;text-align:center;padding:22px;font-size:13px}
+@media(max-width:750px){
+  .levels,.compare{grid-template-columns:1fr}
+  .hero-symbol{font-size:65px;right:4%;opacity:.5}
+  .section{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">∑</div>
+    <div>
+      <div class="brand-name">EDU <span>SCIENCE</span></div>
+      <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+  </div>
+  <div class="header-label">MATEMATIKË · KLASA 8</div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Kapitulli 10 · Statistika</div>
+    <h1>Përmbledhje e paraqitjes së të dhënave statistikore</h1>
+    <p>
+      Krahasojmë mënyrat e ndryshme të paraqitjes së të dhënave:
+      tabelat, diagramet e dendurive, diagramet rrethore dhe grafikët me vija.
+    </p>
+  </div>
+  <div class="hero-symbol">📊</div>
+</section>
+
+<main class="container">
+
+<section class="section">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli bazë</strong>
+      Identifikon format kryesore të paraqitjes së të dhënave statistikore.
+    </div>
+    <div class="level">
+      <strong>Niveli mesatar</strong>
+      Organizon të dhënat në tabela dhe i paraqet në diagrame ose grafikë të përshtatshëm.
+    </div>
+    <div class="level">
+      <strong>Niveli i avancuar</strong>
+      Zgjedh mënyrën e përshtatshme të paraqitjes, interpreton të dhënat dhe argumenton përfundimet.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>1. Çfarë janë të dhënat statistikore?</h2>
+  <div class="intro">
+    Të dhënat statistikore janë informacionet që mbledhim për një grup
+    individësh, objektesh ose dukurish, me qëllim që t'i organizojmë,
+    t'i analizojmë dhe të nxjerrim përfundime.
+  </div>
+
+  <p>
+    Për shembull, mund të mbledhim të dhëna për:
+  </p>
+  <ul>
+    <li>numrin e nxënësve që përdorin mjete të ndryshme transporti;</li>
+    <li>temperaturën e regjistruar gjatë ditës;</li>
+    <li>preferencat e nxënësve për lëndët shkollore;</li>
+    <li>numrin e librave të lexuar gjatë një muaji.</li>
+  </ul>
+
+  <h3>Frekuenca</h3>
+  <p>
+    Frekuenca tregon sa herë paraqitet një vlerë ose kategori në një grup të dhënash.
+  </p>
+
+  <div class="example">
+    Në një klasë me 20 nxënës, 8 nxënës zgjedhin matematikën si lëndën
+    e tyre të preferuar. Frekuenca e kategorisë "Matematikë" është 8.
+  </div>
+</section>
+
+<section class="section">
+  <h2>2. Paraqitja e të dhënave në tabelë</h2>
+  <p>
+    Tabela është një mënyrë e qartë për të organizuar të dhënat në rreshta
+    dhe kolona. Ajo na ndihmon të lexojmë dhe krahasojmë vlerat.
+  </p>
+
+  <h3>Shembull</h3>
+  <p>
+    Në një klasë u pyetën 30 nxënës për mënyrën se si shkojnë në shkollë.
+    Rezultatet ishin:
+  </p>
+
+  <table>
+    <tr><th>Mënyra e transportit</th><th>Frekuenca</th></tr>
+    <tr><td>Në këmbë</td><td>10</td></tr>
+    <tr><td>Autobus</td><td>8</td></tr>
+    <tr><td>Automobil</td><td>7</td></tr>
+    <tr><td>Biçikletë</td><td>5</td></tr>
+    <tr><th>Gjithsej</th><th>30</th></tr>
+  </table>
+
+  <div class="step">
+    Kontrollojmë shumën e frekuencave:
+    10 + 8 + 7 + 5 = 30 nxënës.
+  </div>
+</section>
+
+<section class="section">
+  <h2>3. Diagramet e dendurive për të dhënat e grupuara</h2>
+
+  <p>
+    Kur të dhënat numerike janë të shumta, ato mund të grupohen në intervale.
+    Diagrami i dendurive paraqet shpërndarjen e të dhënave në këto intervale.
+  </p>
+
+  <p>
+    Në diagram, boshti horizontal paraqet intervalet, ndërsa boshti vertikal
+    paraqet dendurinë. Kur intervalet kanë gjerësi të njëjtë, lartësia
+    e shtyllave mund të përfaqësojë drejtpërdrejt frekuencën.
+  </p>
+
+  <h3>Shembull – Koha e kaluar për të arritur në shkollë</h3>
+
+  <table>
+    <tr><th>Koha (minuta)</th><th>Frekuenca</th></tr>
+    <tr><td>0–10</td><td>4</td></tr>
+    <tr><td>10–20</td><td>8</td></tr>
+    <tr><td>20–30</td><td>12</td></tr>
+    <tr><td>30–40</td><td>6</td></tr>
+  </table>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 650 360" role="img" aria-label="Diagram shtyllor i frekuencave për intervalet e kohës">
+      <line x1="65" y1="290" x2="610" y2="290" stroke="#24364b" stroke-width="2"/>
+      <line x1="65" y1="35" x2="65" y2="290" stroke="#24364b" stroke-width="2"/>
+      <g stroke="#e1eaf3" stroke-width="1">
+        <line x1="65" y1="240" x2="610" y2="240"/>
+        <line x1="65" y1="190" x2="610" y2="190"/>
+        <line x1="65" y1="140" x2="610" y2="140"/>
+        <line x1="65" y1="90" x2="610" y2="90"/>
+      </g>
+      <g fill="#52677e" font-size="12" text-anchor="end">
+        <text x="55" y="294">0</text>
+        <text x="55" y="244">3</text>
+        <text x="55" y="194">6</text>
+        <text x="55" y="144">9</text>
+        <text x="55" y="94">12</text>
+      </g>
+      <g fill="#1677d2" stroke="#145b9d" stroke-width="1">
+        <rect x="66" y="223" width="135" height="67"/>
+        <rect x="201" y="157" width="135" height="133"/>
+        <rect x="336" y="90" width="135" height="200"/>
+        <rect x="471" y="190" width="135" height="100"/>
+      </g>
+      <g fill="white" font-size="14" font-weight="bold" text-anchor="middle">
+        <text x="133" y="246">4</text>
+        <text x="268" y="180">8</text>
+        <text x="403" y="114">12</text>
+        <text x="538" y="214">6</text>
+      </g>
+      <g fill="#24364b" font-size="12" text-anchor="middle">
+        <text x="133" y="310">0–10</text>
+        <text x="268" y="310">10–20</text>
+        <text x="403" y="310">20–30</text>
+        <text x="538" y="310">30–40</text>
+      </g>
+      <text x="335" y="345" text-anchor="middle" font-size="13" fill="#24364b">Koha (minuta)</text>
+      <text x="17" y="165" transform="rotate(-90 17 165)" text-anchor="middle" font-size="13" fill="#24364b">Frekuenca</text>
+    </svg>
+    <div class="caption">Paraqitje skematike e frekuencave sipas intervaleve.</div>
+  </div>
+
+  <div class="note">
+    Në këtë shembull intervalet kanë gjerësi të njëjtë, prandaj lartësitë
+    e shtyllave janë në përpjesëtim me frekuencat. Për intervale me gjerësi
+    të ndryshme duhet të përdoret denduria e frekuencës dhe sipërfaqja
+    e shtyllës përfaqëson frekuencën.
+  </div>
+
+  <h3>Çfarë përfundojmë?</h3>
+  <ul>
+    <li>Intervali 20–30 minuta ka frekuencën më të madhe: 12 nxënës.</li>
+    <li>Intervali 0–10 minuta ka frekuencën më të vogël: 4 nxënës.</li>
+    <li>Gjithsej janë marrë në shqyrtim 30 nxënës.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>4. Diagrami rrethor</h2>
+
+  <p>
+    Diagrami rrethor paraqet të dhënat si pjesë të një rrethi.
+    I gjithë rrethi përfaqëson 100% të të dhënave ose 360°.
+  </p>
+
+  <div class="formula">
+    Këndi qendror =
+    (Frekuenca ÷ Gjithsej) × 360°
+  </div>
+
+  <h3>Shembull</h3>
+  <p>
+    Në një grup prej 40 nxënësish, lënda e preferuar u regjistrua si më poshtë:
+  </p>
+
+  <table>
+    <tr><th>Lënda</th><th>Frekuenca</th><th>Përqindja</th><th>Këndi</th></tr>
+    <tr><td>Matematikë</td><td>12</td><td>30%</td><td>108°</td></tr>
+    <tr><td>Fizikë</td><td>8</td><td>20%</td><td>72°</td></tr>
+    <tr><td>Biologji</td><td>10</td><td>25%</td><td>90°</td></tr>
+    <tr><td>Kimi</td><td>6</td><td>15%</td><td>54°</td></tr>
+    <tr><td>Histori</td><td>4</td><td>10%</td><td>36°</td></tr>
+    <tr><th>Gjithsej</th><th>40</th><th>100%</th><th>360°</th></tr>
+  </table>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 520 330" role="img" aria-label="Diagram rrethor i preferencave të nxënësve">
+      <path d="M180 155 L180 45 A110 110 0 0 1 285.7 185.6 Z" fill="#1677d2" stroke="white" stroke-width="2"/>
+      <path d="M180 155 L285.7 185.6 A110 110 0 0 1 145.9 259.6 Z" fill="#45b8c8" stroke="white" stroke-width="2"/>
+      <path d="M180 155 L145.9 259.6 A110 110 0 0 1 75.4 119.4 Z" fill="#45d6c5" stroke="white" stroke-width="2"/>
+      <path d="M180 155 L75.4 119.4 A110 110 0 0 1 91 89.8 Z" fill="#f0b44d" stroke="white" stroke-width="2"/>
+      <path d="M180 155 L91 89.8 A110 110 0 0 1 180 45 Z" fill="#8b7bd8" stroke="white" stroke-width="2"/>
+
+      <g font-size="13" font-weight="bold" fill="white" text-anchor="middle">
+        <text x="220" y="112">30%</text>
+        <text x="231" y="208">20%</text>
+        <text x="121" y="191">25%</text>
+        <text x="104" y="112">15%</text>
+        <text x="148" y="82">10%</text>
+      </g>
+      <g font-size="13" fill="#24364b">
+        <rect x="330" y="65" width="12" height="12" rx="2" fill="#1677d2"/>
+        <text x="350" y="76">Matematikë</text>
+        <rect x="330" y="95" width="12" height="12" rx="2" fill="#45b8c8"/>
+        <text x="350" y="106">Fizikë</text>
+        <rect x="330" y="125" width="12" height="12" rx="2" fill="#45d6c5"/>
+        <text x="350" y="136">Biologji</text>
+        <rect x="330" y="155" width="12" height="12" rx="2" fill="#f0b44d"/>
+        <text x="350" y="166">Kimi</text>
+        <rect x="330" y="185" width="12" height="12" rx="2" fill="#8b7bd8"/>
+        <text x="350" y="196">Histori</text>
+      </g>
+    </svg>
+    <div class="caption">Diagram rrethor – preferencat e nxënësve.</div>
+  </div>
+
+  <div class="note">
+    Diagrami rrethor është veçanërisht i dobishëm kur duam të tregojmë
+    se si ndahet një e tërë në kategori të ndryshme.
+  </div>
+</section>
+
+<section class="section">
+  <h2>5. Grafikët me vija</h2>
+
+  <p>
+    Grafiku me vija përdoret për të treguar ndryshimin e një madhësie
+    në raport me një madhësi tjetër, shpesh gjatë kohës.
+  </p>
+
+  <h3>Shembull – Temperatura gjatë pesë ditëve</h3>
+
+  <table>
+    <tr><th>Dita</th><th>E hënë</th><th>E martë</th><th>E mërkurë</th><th>E enjte</th><th>E premte</th></tr>
+    <tr><th>Temperatura (°C)</th><td>15</td><td>18</td><td>20</td><td>17</td><td>22</td></tr>
+  </table>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 650 350" role="img" aria-label="Grafik me vija për temperaturën gjatë pesë ditëve">
+      <line x1="65" y1="285" x2="610" y2="285" stroke="#24364b" stroke-width="2"/>
+      <line x1="65" y1="35" x2="65" y2="285" stroke="#24364b" stroke-width="2"/>
+      <g stroke="#e1eaf3">
+        <line x1="65" y1="235" x2="610" y2="235"/>
+        <line x1="65" y1="185" x2="610" y2="185"/>
+        <line x1="65" y1="135" x2="610" y2="135"/>
+        <line x1="65" y1="85" x2="610" y2="85"/>
+      </g>
+      <g fill="#52677e" font-size="12" text-anchor="end">
+        <text x="55" y="289">0</text>
+        <text x="55" y="239">5</text>
+        <text x="55" y="189">10</text>
+        <text x="55" y="139">15</text>
+        <text x="55" y="89">20</text>
+        <text x="55" y="39">25</text>
+      </g>
+      <polyline points="90,135 215,105 340,85 465,115 590,65"
+        fill="none" stroke="#1677d2" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#45d6c5" stroke="#145b9d" stroke-width="2">
+        <circle cx="90" cy="135" r="5"/>
+        <circle cx="215" cy="105" r="5"/>
+        <circle cx="340" cy="85" r="5"/>
+        <circle cx="465" cy="115" r="5"/>
+        <circle cx="590" cy="65" r="5"/>
+      </g>
+      <g fill="#102b50" font-size="12" font-weight="bold" text-anchor="middle">
+        <text x="90" y="122">15°</text>
+        <text x="215" y="92">18°</text>
+        <text x="340" y="72">20°</text>
+        <text x="465" y="102">17°</text>
+        <text x="590" y="52">22°</text>
+      </g>
+      <g fill="#52677e" font-size="12" text-anchor="middle">
+        <text x="90" y="307">Hënë</text>
+        <text x="215" y="307">Martë</text>
+        <text x="340" y="307">Mërkurë</text>
+        <text x="465" y="307">Enjte</text>
+        <text x="590" y="307">Premte</text>
+      </g>
+      <text x="335" y="335" text-anchor="middle" font-size="13" fill="#24364b">Dita</text>
+    </svg>
+    <div class="caption">Ndryshimi i temperaturës gjatë pesë ditëve.</div>
+  </div>
+
+  <ul>
+    <li>Temperatura më e lartë ishte të premten: 22°C.</li>
+    <li>Temperatura më e ulët ishte të hënën: 15°C.</li>
+    <li>Të enjten temperatura u ul në krahasim me të mërkurën.</li>
+    <li>Të premten temperatura u rrit përsëri.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>6. Si zgjedhim mënyrën e duhur të paraqitjes?</h2>
+
+  <div class="compare">
+    <div class="compare-card">
+      <h3>📋 Tabela</h3>
+      <p>
+        Përdoret për të organizuar të dhënat dhe për të lexuar vlerat e sakta.
+      </p>
+      <strong>Shembull:</strong> Numri i nxënësve sipas mjeteve të transportit.
+    </div>
+
+    <div class="compare-card">
+      <h3>📊 Diagrami i dendurive</h3>
+      <p>
+        Përdoret për të treguar shpërndarjen e të dhënave numerike në intervale.
+      </p>
+      <strong>Shembull:</strong> Kohët e udhëtimit të nxënësve drejt shkollës.
+    </div>
+
+    <div class="compare-card">
+      <h3>🥧 Diagrami rrethor</h3>
+      <p>
+        Përdoret për të treguar pjesët që përbëjnë një tërësi.
+      </p>
+      <strong>Shembull:</strong> Përqindja e nxënësve sipas lëndës së preferuar.
+    </div>
+
+    <div class="compare-card">
+      <h3>📈 Grafiku me vija</h3>
+      <p>
+        Përdoret për të treguar ndryshimin e një madhësie gjatë kohës.
+      </p>
+      <strong>Shembull:</strong> Ndryshimi i temperaturës gjatë javës.
+    </div>
+  </div>
+
+  <div class="note">
+    Nuk ekziston një paraqitje që është gjithmonë më e mira.
+    Zgjedhja varet nga lloji i të dhënave dhe nga informacioni
+    që duam të theksojmë.
+  </div>
+</section>
+
+<section class="section">
+  <h2>7. Situatë problemore – Aktivitetet e nxënësve</h2>
+
+  <div class="example">
+    <p>
+      Një shkollë pyeti 40 nxënës se cili aktivitet u pëlqen më shumë.
+      Rezultatet janë:
+    </p>
+
+    <table>
+      <tr><th>Aktiviteti</th><th>Numri i nxënësve</th></tr>
+      <tr><td>Sport</td><td>16</td></tr>
+      <tr><td>Lexim</td><td>10</td></tr>
+      <tr><td>Muzikë</td><td>8</td></tr>
+      <tr><td>Teknologji</td><td>6</td></tr>
+      <tr><th>Gjithsej</th><th>40</th></tr>
+    </table>
+
+    <p><strong>Detyrat:</strong></p>
+    <ol>
+      <li>Gjej frekuencën e secilit aktivitet.</li>
+      <li>Llogarit përqindjen që zë secili aktivitet.</li>
+      <li>Llogarit këndin qendror për secilin aktivitet në diagramin rrethor.</li>
+      <li>Cila paraqitje është më e përshtatshme për të treguar pjesën që zë secili aktivitet nga tërësia?</li>
+      <li>Cila kategori ka frekuencën më të vogël?</li>
+    </ol>
+
+    <button class="solution-btn" onclick="toggleSolution('situation',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="situation">
+      <table>
+        <tr><th>Aktiviteti</th><th>Frekuenca</th><th>Përqindja</th><th>Këndi</th></tr>
+        <tr><td>Sport</td><td>16</td><td>40%</td><td>144°</td></tr>
+        <tr><td>Lexim</td><td>10</td><td>25%</td><td>90°</td></tr>
+        <tr><td>Muzikë</td><td>8</td><td>20%</td><td>72°</td></tr>
+        <tr><td>Teknologji</td><td>6</td><td>15%</td><td>54°</td></tr>
+        <tr><th>Gjithsej</th><th>40</th><th>100%</th><th>360°</th></tr>
+      </table>
+      <p>
+        Diagrami rrethor është i përshtatshëm për të paraqitur pjesën
+        që zë secili aktivitet nga tërësia.
+      </p>
+      <p>
+        Kategoria me frekuencën më të vogël është Teknologjia: 6 nxënës.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>8. Ushtrime për përforcim</h2>
+
+  <div class="exercise">
+    <strong>Ushtrimi 1 – Tabela e frekuencave</strong>
+    <p>
+      Në një grup prej 25 nxënësish, 9 preferojnë futbollin,
+      6 basketbollin, 5 volejbollin dhe 5 notin.
+    </p>
+    <ol>
+      <li>Kontrollo nëse shuma e frekuencave është 25.</li>
+      <li>Gjej aktivitetin me frekuencën më të madhe.</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('e1',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="e1">
+      9 + 6 + 5 + 5 = 25. Frekuenca më e madhe është futbolli me 9 nxënës.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <strong>Ushtrimi 2 – Diagrami rrethor</strong>
+    <p>
+      Në një grup prej 50 nxënësish, 15 zgjedhin biologjinë.
+      Gjej përqindjen dhe këndin qendror të kësaj kategorie.
+    </p>
+    <button class="solution-btn" onclick="toggleSolution('e2',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="e2">
+      Përqindja = (15 ÷ 50) × 100 = 30%.
+      Këndi = (15 ÷ 50) × 360° = 108°.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <strong>Ushtrimi 3 – Grafik me vija</strong>
+    <p>
+      Temperatura gjatë tri ditëve ishte 14°C, 18°C dhe 16°C.
+      Gjej ndryshimin ndërmjet temperaturës më të lartë dhe më të ulët.
+    </p>
+    <button class="solution-btn" onclick="toggleSolution('e3',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="e3">
+      Temperatura më e lartë është 18°C dhe më e ulëta 14°C.
+      Ndryshimi = 18 − 14 = 4°C.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <strong>Ushtrimi 4 – Të dhënat e grupuara</strong>
+    <p>
+      Frekuencat e katër intervaleve janë 3, 7, 10 dhe 5.
+      Gjej numrin e përgjithshëm të të dhënave dhe intervalin me frekuencën më të madhe.
+    </p>
+    <button class="solution-btn" onclick="toggleSolution('e4',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="e4">
+      Gjithsej: 3 + 7 + 10 + 5 = 25 të dhëna.
+      Frekuencën më të madhe e ka intervali i tretë: 10.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <strong>Ushtrimi 5 – Zgjedhja e paraqitjes</strong>
+    <p>
+      Për secilën situatë, përcakto paraqitjen më të përshtatshme:
+    </p>
+    <ol>
+      <li>Ndryshimi i temperaturës gjatë një jave.</li>
+      <li>Përqindja e nxënësve sipas mjeteve të transportit.</li>
+      <li>Shpërndarja e gjatësive të nxënësve në intervale.</li>
+    </ol>
+    <button class="solution-btn" onclick="toggleSolution('e5',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="e5">
+      <ol>
+        <li>Grafik me vija.</li>
+        <li>Diagram rrethor.</li>
+        <li>Diagram i dendurive për të dhënat e grupuara.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <strong>Ushtrimi 6 – Mendim kritik</strong>
+    <p>
+      Një nxënës dëshiron të tregojë ndryshimin e temperaturës gjatë
+      një muaji. Ai zgjedh diagramin rrethor.
+      A është kjo zgjedhja më e përshtatshme? Argumento.
+    </p>
+    <button class="solution-btn" onclick="toggleSolution('e6',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="e6">
+      Jo. Grafiku me vija është më i përshtatshëm sepse tregon ndryshimin
+      e temperaturës gjatë kohës. Diagrami rrethor përdoret kryesisht
+      për të paraqitur pjesët e një tërësie.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>9. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+
+  <form id="quizForm">
+
+    <div class="quiz-question">
+      <p>1. Çfarë tregon frekuenca?</p>
+      <label><input type="radio" name="q1" value="a"> Sa herë paraqitet një vlerë ose kategori</label>
+      <label><input type="radio" name="q1" value="b"> Vetëm vlerën më të madhe</label>
+      <label><input type="radio" name="q1" value="c"> Numrin e boshteve në grafik</label>
+    </div>
+
+    <div class="quiz-question">
+      <p>2. Cila paraqitje është më e përshtatshme për të treguar pjesët e një tërësie?</p>
+      <label><input type="radio" name="q2" value="a"> Grafiku me vija</label>
+      <label><input type="radio" name="q2" value="b"> Diagrami rrethor</label>
+      <label><input type="radio" name="q2" value="c"> Boshti numerik</label>
+    </div>
+
+    <div class="quiz-question">
+      <p>3. Sa gradë ka një rreth i plotë?</p>
+      <label><input type="radio" name="q3" value="a"> 180°</label>
+      <label><input type="radio" name="q3" value="b"> 270°</label>
+      <label><input type="radio" name="q3" value="c"> 360°</label>
+    </div>
+
+    <div class="quiz-question">
+      <p>4. Cila paraqitje është më e përshtatshme për ndryshimin e temperaturës gjatë ditëve?</p>
+      <label><input type="radio" name="q4" value="a"> Diagrami rrethor</label>
+      <label><input type="radio" name="q4" value="b"> Grafiku me vija</label>
+      <label><input type="radio" name="q4" value="c"> Tabela e shumëzimit</label>
+    </div>
+
+    <div class="quiz-question">
+      <p>5. Kur të dhënat numerike grupohen në intervale, mund të përdorim:</p>
+      <label><input type="radio" name="q5" value="a"> Diagramin e dendurive</label>
+      <label><input type="radio" name="q5" value="b"> Vetëm diagramin rrethor</label>
+      <label><input type="radio" name="q5" value="c"> Vetëm një figurë gjeometrike</label>
+    </div>
+
+    <button type="button" class="quiz-btn" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="quiz-btn" style="background:#63758b" onclick="resetQuiz()">Rifillo kuizin</button>
+  </form>
+
+  <div id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="section">
+  <h2>10. Përmbledhje përfundimtare</h2>
+  <ul class="summary-list">
+    <li>Të dhënat statistikore mblidhen për të studiuar një grup ose dukuri.</li>
+    <li>Frekuenca tregon sa herë paraqitet një vlerë ose kategori.</li>
+    <li>Tabela organizon të dhënat në rreshta dhe kolona.</li>
+    <li>Diagrami i dendurive paraqet shpërndarjen e të dhënave në intervale.</li>
+    <li>Diagrami rrethor tregon pjesët që përbëjnë një tërësi.</li>
+    <li>Grafiku me vija tregon ndryshimin e një madhësie gjatë kohës.</li>
+    <li>Paraqitja zgjidhet sipas natyrës së të dhënave dhe qëllimit të analizës.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>🏠 Detyrë shtëpie</h2>
+  <p>
+    Pyet 20 persona se cili sport u pëlqen më shumë. Organizo përgjigjet
+    në një tabelë frekuencash dhe:
+  </p>
+  <ol>
+    <li>Paraqiti të dhënat në një diagram rrethor.</li>
+    <li>Llogarit përqindjen e secilës kategori.</li>
+    <li>Gjej kategorinë me frekuencën më të madhe.</li>
+    <li>Shkruaj dy përfundime nga të dhënat.</li>
+    <li>Shpjego pse zgjodhe diagramin rrethor.</li>
+  </ol>
+  <div class="note">
+    Kujdes: Përdor të dhëna reale të mbledhura nga personat që pyet.
+    Kontrollo që shuma e frekuencave të jetë 20 dhe shuma e këndeve
+    të diagramit rrethor të jetë 360°.
+  </div>
+</section>
+
+<div class="back-wrap">
+  <a href="matematike-klasa-8.html" class="back-btn">← Kthehu te Klasa 8</a>
+</div>
+
+</main>
+
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.
+  <br>Matematikë – Klasa 8
+</footer>
+
+<script>
+function toggleSolution(id,button){
+  const box=document.getElementById(id);
+  const visible=box.style.display==="block";
+  box.style.display=visible?"none":"block";
+  button.textContent=visible?"Shfaq zgjidhjen":"Fshih zgjidhjen";
+}
+
+function checkQuiz(){
+  const answers={
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"b",
+    q5:"a"
+  };
+
+  let score=0;
+  let unanswered=0;
+
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(unanswered>0){
+    result.style.background="#fff4df";
+    result.style.color="#805400";
+    result.textContent="Përgjigju të gjitha pyetjeve. Pyetje pa përgjigje: "+unanswered+".";
+    return;
+  }
+
+  result.style.background="#eaf8f2";
+  result.style.color="#176344";
+  result.textContent="Rezultati: "+score+" nga 5 pikë. "+
+    (score===5?"Shkëlqyeshëm!":"Rishiko shpjegimet dhe provo përsëri.");
+}
+
+function resetQuiz(){
+  const result=document.getElementById("quizResult");
+  result.textContent="";
+  result.removeAttribute("style");
+}
+</script>
+
+</body>
+</html>
