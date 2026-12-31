@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso formulat matematikore në klasën e 8-të. Kupto lidhjen ndërmjet ndryshoreve dhe përdor formulat në situata matematikore dhe praktike.">
+<title>Formulat | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+    --navy:#102b50;
+    --blue:#1677d2;
+    --cyan:#45d6c5;
+    --light:#eef5fc;
+    --text:#26364a;
+    --muted:#64748b;
+    --white:#fff;
+    --border:#dce7f2;
+    --green:#15966b;
+    --orange:#f0a43c;
+    --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f8fc;
+    color:var(--text);
+    line-height:1.7;
+}
+header{
+    background:var(--navy);
+    color:white;
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+.logo{
+    font-size:23px;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+    font-size:12px;
+    color:#c9d9ed;
+    border-left:3px solid var(--cyan);
+    padding-left:10px;
+    margin-top:4px;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:18px;
+    font-size:14px;
+    font-weight:bold;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+    background:linear-gradient(120deg,#102b50,#155a9c);
+    color:white;
+    padding:55px 7%;
+    position:relative;
+    overflow:hidden;
+}
+.hero-content{
+    max-width:1100px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+.hero small{
+    color:var(--cyan);
+    font-weight:bold;
+    letter-spacing:1px;
+}
+.hero h1{
+    font-size:clamp(32px,5vw,48px);
+    margin:12px 0;
+}
+.hero p{
+    max-width:650px;
+    color:#e0ebf8;
+    font-size:17px;
+}
+.hero-art{
+    position:absolute;
+    right:9%;
+    top:50%;
+    transform:translateY(-50%);
+    width:230px;
+    height:230px;
+    border:2px solid rgba(69,214,197,.4);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    box-shadow:0 0 50px rgba(69,214,197,.15);
+}
+.hero-art:before,.hero-art:after{
+    content:"";
+    position:absolute;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:50%;
+}
+.hero-art:before{width:175px;height:175px}
+.hero-art:after{width:120px;height:120px}
+.hero-art span{z-index:2;color:var(--cyan)}
+.container{
+    max-width:1150px;
+    margin:35px auto;
+    padding:0 20px;
+}
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
+    margin-bottom:23px;
+    box-shadow:var(--shadow);
+}
+h2{
+    color:var(--navy);
+    font-size:25px;
+    margin-top:0;
+    border-left:5px solid var(--cyan);
+    padding-left:13px;
+}
+h3{color:#155a9c;margin-top:22px}
+p{margin:10px 0}
+.formula{
+    background:#edf6ff;
+    border:1px solid #c9e2fa;
+    border-radius:12px;
+    padding:17px;
+    text-align:center;
+    font-size:23px;
+    font-weight:bold;
+    color:#124f8c;
+    margin:17px 0;
+    overflow-wrap:anywhere;
+}
+.note{
+    background:#eafaf6;
+    border-left:5px solid var(--cyan);
+    padding:15px 18px;
+    border-radius:9px;
+    margin:17px 0;
+}
+.warning{
+    background:#fff7e9;
+    border-left:5px solid var(--orange);
+    padding:15px 18px;
+    border-radius:9px;
+    margin:17px 0;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:17px;
+}
+.mini{
+    background:#f7faff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+}
+.mini h3{margin-top:0}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:15px 0;
+    overflow:hidden;
+}
+th,td{
+    border:1px solid var(--border);
+    padding:11px;
+    text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.step{
+    background:#f7faff;
+    border-left:4px solid var(--blue);
+    padding:13px 16px;
+    margin:12px 0;
+    border-radius:7px;
+}
+.exercise{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+    margin:14px 0;
+    background:#fff;
+}
+.exercise strong{color:var(--navy)}
+.solution{
+    display:none;
+    background:#eefaf5;
+    border-radius:9px;
+    padding:13px;
+    margin-top:12px;
+}
+button{
+    border:0;
+    border-radius:8px;
+    padding:10px 16px;
+    cursor:pointer;
+    font-weight:bold;
+    background:var(--blue);
+    color:white;
+    margin-top:9px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+    background:#f7faff;
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    margin:15px 0;
+}
+.quiz-question label{
+    display:block;
+    margin:8px 0;
+    cursor:pointer;
+}
+#quizResult{
+    font-weight:bold;
+    margin-top:17px;
+    padding:15px;
+    border-radius:9px;
+}
+.levels{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+}
+.level{
+    border-radius:12px;
+    background:#f5f9fe;
+    border-top:4px solid var(--blue);
+    padding:17px;
+}
+.level:nth-child(2){border-color:var(--cyan)}
+.level:nth-child(3){border-color:var(--orange)}
+footer{
+    background:var(--navy);
+    color:#d5e4f4;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+.back{
+    display:inline-block;
+    background:var(--navy);
+    color:white;
+    padding:12px 20px;
+    border-radius:9px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:15px;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:760px){
+    .hero-art{opacity:.15;right:-55px}
+    .grid,.levels{grid-template-columns:1fr}
+    nav a{margin:5px 10px 5px 0}
+    .card{padding:19px}
+    table{font-size:13px}
+    th,td{padding:7px}
+}
+</style>
+</head>
+<body>
+<header>
+    <div>
+        <div class="logo">EDU <span>SCIENCE</span></div>
+        <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+    <nav>
+        <a href="index.html">⌂ Kryefaqja</a>
+        <a href="matematike.html">Matematikë</a>
+        <a href="fizike.html">Fizikë</a>
+    </nav>
+</header>
+<section class="hero">
+    <div class="hero-content">
+        <small>MATEMATIKË • KLASA 8 • KAPITULLI 12</small>
+        <h1>Formulat</h1>
+        <p>
+            Zbulo si shprehen marrëdhëniet matematikore me anë të formulave
+            dhe si përdoren ato për të përshkruar madhësi të ndryshme.
+        </p>
+    </div>
+    <div class="hero-art"><span>F = ma</span></div>
+</section>
+<main class="container">
+<section class="card">
+    <h2>Rezultatet e të nxënit</h2>
+    <div class="levels">
+        <div class="level">
+            <h3>Niveli I – Njohuri</h3>
+            <p>Përkufizon formulën dhe dallon ndryshoret, koeficientët dhe veprimet që e përbëjnë atë.</p>
+        </div>
+        <div class="level">
+            <h3>Niveli II – Zbatim</h3>
+            <p>Interpreton formula të ndryshme dhe përcakton marrëdhënien ndërmjet madhësive.</p>
+        </div>
+        <div class="level">
+            <h3>Niveli III – Arsyetim</h3>
+            <p>Analizon formula në situata problemore dhe ndërton shprehje matematikore për marrëdhënie të dhëna.</p>
+        </div>
+    </div>
+</section>
+<section class="card">
+    <h2>1. Çfarë është formula?</h2>
+    <p>
+        <strong>Formula</strong> është një barazim matematikor që shpreh lidhjen
+        ndërmjet dy ose më shumë madhësive. Në një formulë përdoren numra,
+        veprime matematikore dhe shkronja që përfaqësojnë madhësi të ndryshme.
+    </p>
+    <p>
+        Shkronjat në formula quhen <strong>ndryshore</strong>. Ato mund të
+        përfaqësojnë madhësi që ndryshojnë, si gjatësia, gjerësia, koha,
+        shpejtësia, çmimi ose numri i objekteve.
+    </p>
+    <div class="formula">P = 2(a + b)</div>
+    <p>
+        Kjo formulë shpreh perimetrin e drejtkëndëshit, ku:
+    </p>
+    <ul>
+        <li><strong>P</strong> – perimetri;</li>
+        <li><strong>a</strong> – gjatësia;</li>
+        <li><strong>b</strong> – gjerësia.</li>
+    </ul>
+    <p>
+        Formula tregon se perimetri merret duke mbledhur gjatësinë me gjerësinë
+        dhe shumën duke e shumëzuar me 2.
+    </p>
+    <div class="note">
+        <strong>Kujdes:</strong> Një formulë nuk është thjesht një veprim me numra.
+        Ajo përshkruan një marrëdhënie që mbetet e vlefshme për të gjitha vlerat
+        e lejueshme të ndryshoreve.
+    </div>
+</section>
+<section class="card">
+    <h2>2. Elementet e një formule</h2>
+    <p>Shqyrto formulën:</p>
+    <div class="formula">S = v · t</div>
+    <ul>
+        <li><strong>S</strong> – rruga e përshkuar;</li>
+        <li><strong>v</strong> – shpejtësia;</li>
+        <li><strong>t</strong> – koha;</li>
+        <li><strong>·</strong> – shenja e shumëzimit.</li>
+    </ul>
+    <p>
+        Në këtë formulë, rruga varet nga shpejtësia dhe koha.
+        Nëse shpejtësia mbetet e pandryshuar, rritja e kohës sjell rritjen
+        e rrugës së përshkuar.
+    </p>
+    <div class="grid">
+        <div class="mini">
+            <h3>Ndryshoret</h3>
+            <p>Shkronjat që përfaqësojnë madhësitë, si S, v dhe t.</p>
+        </div>
+        <div class="mini">
+            <h3>Koeficientët</h3>
+            <p>Numrat që shumëzojnë ndryshoret. Për shembull, në 3x + 5, numri 3 është koeficient i x.</p>
+        </div>
+        <div class="mini">
+            <h3>Veprimet</h3>
+            <p>Mbledhja, zbritja, shumëzimi, pjesëtimi dhe fuqizimi.</p>
+        </div>
+        <div class="mini">
+            <h3>Barazimi</h3>
+            <p>Shenja = tregon se shprehjet në të dy anët kanë të njëjtën vlerë.</p>
+        </div>
+    </div>
+</section>
+<section class="card">
+    <h2>3. Formula në matematikë dhe në jetën e përditshme</h2>
+    <h3>a) Syprina e drejtkëndëshit</h3>
+    <div class="formula">A = a · b</div>
+    <p>Syprina llogaritet duke shumëzuar gjatësinë me gjerësinë.</p>
+    <h3>b) Perimetri i katrorit</h3>
+    <div class="formula">P = 4a</div>
+    <p>Perimetri është katërfishi i gjatësisë së brinjës.</p>
+    <h3>c) Shpejtësia mesatare</h3>
+    <div class="formula">v = S / t</div>
+    <p>Shpejtësia mesatare gjendet duke pjesëtuar rrugën me kohën.</p>
+    <h3>d) Kostoja totale</h3>
+    <div class="formula">C = n · p</div>
+    <p>
+        Ku C është kostoja totale, n është numri i produkteve dhe p është
+        çmimi i një produkti.
+    </p>
+    <h3>e) Temperatura në gradë Fahrenheit</h3>
+    <div class="formula">F = (9/5)C + 32</div>
+    <p>
+        Formula shpreh lidhjen ndërmjet temperaturës në gradë Celsius (C)
+        dhe temperaturës në gradë Fahrenheit (F).
+    </p>
+    <div class="warning">
+        <strong>Vërejtje:</strong> Në një formulë fizike, madhësitë duhet të
+        përdoren me njësitë e përshtatshme. Për shembull, në formulën S = v · t,
+        nëse shpejtësia jepet në km/h, koha duhet të jetë në orë që rruga të
+        dalë në kilometra.
+    </div>
+</section>
+<section class="card">
+    <h2>4. Si ndërtohet një formulë?</h2>
+    <p>
+        Për të ndërtuar një formulë, fillimisht përcaktojmë madhësitë që lidhen
+        me njëra-tjetrën dhe më pas shprehim marrëdhënien e tyre me veprime
+        matematikore.
+    </p>
+    <h3>Shembull i zgjidhur 1</h3>
+    <p>
+        Një librari shet fletore me çmim 120 lekë secila.
+        Shprehim me formulë koston totale C për n fletore.
+    </p>
+    <div class="step"><strong>Hapi 1:</strong> Përcaktojmë ndryshoret: C – kostoja totale; n – numri i fletoreve.</div>
+    <div class="step"><strong>Hapi 2:</strong> Çdo fletore kushton 120 lekë.</div>
+    <div class="step"><strong>Hapi 3:</strong> Kostoja totale është numri i fletoreve shumëzuar me çmimin e një fletoreje.</div>
+    <div class="formula">C = 120n</div>
+    <p>
+        Formula vlen për çdo numër fletoreje. Për shembull, për 7 fletore:
+        C = 120 · 7 = 840 lekë.
+    </p>
+    <h3>Shembull i zgjidhur 2</h3>
+    <p>
+        Një drejtkëndësh ka gjatësi a dhe gjerësi b. Shprehim me formulë
+        shumën e syprinës dhe perimetrit të tij.
+    </p>
+    <div class="step"><strong>Hapi 1:</strong> Syprina është A = ab.</div>
+    <div class="step"><strong>Hapi 2:</strong> Perimetri është P = 2(a + b).</div>
+    <div class="step"><strong>Hapi 3:</strong> Shuma e tyre është T = A + P.</div>
+    <div class="formula">T = ab + 2(a + b)</div>
+    <p>
+        Nëse a = 6 cm dhe b = 4 cm:
+    </p>
+    <div class="step">
+        T = 6 · 4 + 2(6 + 4)<br>
+        T = 24 + 2 · 10<br>
+        T = 24 + 20 = 44
+    </div>
+    <p>
+        Pra, vlera numerike e shprehjes është 44. Në këtë rast, nuk duhet
+        të interpretohet si madhësi fizike e vetme, sepse syprina dhe
+        perimetri kanë njësi të ndryshme.
+    </p>
+</section>
+<section class="card">
+    <h2>5. Analizimi i një formule</h2>
+    <p>
+        Një formulë mund të na tregojë se si ndryshon një madhësi kur ndryshon
+        një tjetër. Për shembull:
+    </p>
+    <div class="formula">y = 3x + 2</div>
+    <p>
+        Për çdo vlerë të x, formula përcakton një vlerë të y.
+    </p>
+    <table>
+        <tr><th>x</th><th>3x</th><th>y = 3x + 2</th></tr>
+        <tr><td>0</td><td>0</td><td>2</td></tr>
+        <tr><td>1</td><td>3</td><td>5</td></tr>
+        <tr><td>2</td><td>6</td><td>8</td></tr>
+        <tr><td>4</td><td>12</td><td>14</td></tr>
+    </table>
+    <p>
+        Vërejmë se kur x rritet me 1, y rritet me 3.
+        Numri 3 përcakton koeficientin e ndryshimit të y në varësi të x.
+    </p>
+    <div class="note">
+        Formula mund të përdoret për të llogaritur vlera, për të krahasuar
+        madhësi dhe për të përshkruar modele matematikore.
+    </div>
+</section>
+<section class="card">
+    <h2>6. Situatë problemore</h2>
+    <p>
+        Një kompani transporti kërkon një tarifë fikse prej 250 lekësh për
+        shërbimin dhe 80 lekë për çdo kilometër të përshkuar.
+    </p>
+    <p><strong>a)</strong> Ndërto formulën e kostos totale C për një rrugë prej x kilometrash.</p>
+    <p><strong>b)</strong> Gjej koston për 12 km.</p>
+    <p><strong>c)</strong> Sa kilometra mund të përshkohen me një kosto totale prej 1050 lekësh?</p>
+    <button onclick="toggleSolution('solProblem')">Shfaq zgjidhjen</button>
+    <div class="solution" id="solProblem">
+        <strong>a)</strong> Kostoja përbëhet nga tarifa fikse dhe kostoja për kilometra:
+        <div class="formula">C = 250 + 80x</div>
+        <strong>b)</strong> Për x = 12:
+        <br>C = 250 + 80 · 12 = 250 + 960 = 1210 lekë.
+        <br><br>
+        <strong>c)</strong> Vendosim C = 1050:
+        <br>1050 = 250 + 80x
+        <br>800 = 80x
+        <br>x = 10 km.
+    </div>
+</section>
+<section class="card">
+    <h2>7. Ushtrime për praktikë</h2>
+    <div class="exercise">
+        <strong>Ushtrimi 1 – Bazë</strong>
+        <p>Shkruaj formulën e perimetrit të një trekëndëshi me brinjë a, b dhe c.</p>
+        <button onclick="toggleSolution('s1')">Shfaq përgjigjen</button>
+        <div class="solution" id="s1">P = a + b + c.</div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 2 – Zbatim</strong>
+        <p>
+            Një taksi kërkon 180 lekë tarifë fillestare dhe 70 lekë për çdo
+            kilometër. Shkruaj formulën e kostos C për x kilometra.
+        </p>
+        <button onclick="toggleSolution('s2')">Shfaq përgjigjen</button>
+        <div class="solution" id="s2">C = 180 + 70x.</div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 3 – Zbatim</strong>
+        <p>
+            Për një drejtkëndësh me brinjë a dhe b, ndërto një formulë
+            për diferencën ndërmjet perimetrit dhe dyfishit të syprinës.
+        </p>
+        <button onclick="toggleSolution('s3')">Shfaq përgjigjen</button>
+        <div class="solution" id="s3">
+            P = 2(a + b), A = ab.<br>
+            D = P - 2A = 2(a + b) - 2ab.<br>
+            Shënim: Kjo është diferencë algjebrike e shprehjeve; nëse a dhe b
+            janë gjatësitë në cm, termat kanë njësi të ndryshme.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 4 – Arsyetim</strong>
+        <p>
+            Një numër x shumëzohet me 5 dhe më pas rezultatit i shtohen 3.
+            Shuma e marrë është y. Shkruaj formulën dhe gjej y kur x = -2.
+        </p>
+        <button onclick="toggleSolution('s4')">Shfaq përgjigjen</button>
+        <div class="solution" id="s4">
+            Formula: y = 5x + 3.<br>
+            Për x = -2: y = 5(-2) + 3 = -10 + 3 = -7.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 5 – Sfiduese</strong>
+        <p>
+            Një drejtkëndësh ka gjatësi x + 3 cm dhe gjerësi x cm.
+            Shkruaj formulën e perimetrit në varësi të x dhe thjeshtoje.
+        </p>
+        <button onclick="toggleSolution('s5')">Shfaq përgjigjen</button>
+        <div class="solution" id="s5">
+            P = 2[(x + 3) + x]<br>
+            P = 2(2x + 3)<br>
+            <strong>P = 4x + 6 cm.</strong>
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 6 – Arsyetim i avancuar</strong>
+        <p>
+            Një sallë ka n rreshta me nga 18 karrige dhe 12 vende shtesë.
+            Shkruaj formulën për numrin total të vendeve V.
+            Më pas, përcakto n nëse salla ka 174 vende.
+        </p>
+        <button onclick="toggleSolution('s6')">Shfaq përgjigjen</button>
+        <div class="solution" id="s6">
+            V = 18n + 12.<br>
+            174 = 18n + 12<br>
+            162 = 18n<br>
+            n = 9 rreshta.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 7 – Sfiduese</strong>
+        <p>
+            Një drejtkëndësh ka gjatësi 3x - 1 cm dhe gjerësi x + 2 cm.
+            Shkruaj formulën e perimetrit dhe gjej vlerën e tij kur x = 5.
+        </p>
+        <button onclick="toggleSolution('s7')">Shfaq përgjigjen</button>
+        <div class="solution" id="s7">
+            P = 2[(3x - 1) + (x + 2)]<br>
+            P = 2(4x + 1) = 8x + 2.<br>
+            Për x = 5: P = 8 · 5 + 2 = 42 cm.
+        </div>
+    </div>
+</section>
+<section class="card">
+    <h2>8. Kuiz – Kontrollo njohuritë</h2>
+    <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+    <form id="quizForm">
+        <div class="quiz-question">
+            <strong>1. Çfarë shpreh një formulë matematikore?</strong>
+            <label><input type="radio" name="q1" value="a"> Vetëm një numër</label>
+            <label><input type="radio" name="q1" value="b"> Lidhjen ndërmjet madhësive</label>
+            <label><input type="radio" name="q1" value="c"> Vetëm një veprim mbledhjeje</label>
+        </div>
+        <div class="quiz-question">
+            <strong>2. Cila është formula e perimetrit të katrorit me brinjë a?</strong>
+            <label><input type="radio" name="q2" value="a"> P = a²</label>
+            <label><input type="radio" name="q2" value="b"> P = 4a</label>
+            <label><input type="radio" name="q2" value="c"> P = 2a</label>
+        </div>
+        <div class="quiz-question">
+            <strong>3. Në formulën y = 4x - 3, cili është koeficienti i x?</strong>
+            <label><input type="radio" name="q3" value="a"> -3</label>
+            <label><input type="radio" name="q3" value="b"> 4</label>
+            <label><input type="radio" name="q3" value="c"> 1</label>
+        </div>
+        <div class="quiz-question">
+            <strong>4. Cila formulë shpreh koston totale për n produkte me çmim p secili?</strong>
+            <label><input type="radio" name="q4" value="a"> C = n + p</label>
+            <label><input type="radio" name="q4" value="b"> C = p - n</label>
+            <label><input type="radio" name="q4" value="c"> C = np</label>
+        </div>
+        <div class="quiz-question">
+            <strong>5. Nëse y = 3x + 5 dhe x = -2, sa është y?</strong>
+            <label><input type="radio" name="q5" value="a"> -1</label>
+            <label><input type="radio" name="q5" value="b"> 1</label>
+            <label><input type="radio" name="q5" value="c"> -11</label>
+        </div>
+        <div class="quiz-question">
+            <strong>6. Një drejtkëndësh ka brinjë x dhe x + 4. Cila është formula e perimetrit?</strong>
+            <label><input type="radio" name="q6" value="a"> P = 2x + 4</label>
+            <label><input type="radio" name="q6" value="b"> P = 4x + 8</label>
+            <label><input type="radio" name="q6" value="c"> P = x² + 4</label>
+        </div>
+        <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+        <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo kuizin</button>
+    </form>
+    <div id="quizResult"></div>
+</section>
+<section class="card">
+    <h2>9. Përmbledhje</h2>
+    <ul>
+        <li>Formula është një barazim që shpreh lidhjen ndërmjet madhësive.</li>
+        <li>Shkronjat në formula përfaqësojnë ndryshore.</li>
+        <li>Formula mund të përmbajë numra, ndryshore dhe veprime matematikore.</li>
+        <li>Një formulë mund të përdoret për të llogaritur një madhësi kur njihen të tjerat.</li>
+        <li>Formulat përdoren në matematikë, shkencë, ekonomi dhe në situata të përditshme.</li>
+    </ul>
+</section>
+<section class="card">
+    <h2>10. Gabime që duhet të shmangim</h2>
+    <ul>
+        <li><strong>Ngatërrimi i formulës me një shembull numerik:</strong> formula duhet të shprehë marrëdhënien në përgjithësi.</li>
+        <li><strong>Mosrespektimi i kllapave:</strong> P = 2(a + b) nuk është e njëjtë me 2a + b.</li>
+        <li><strong>Ngatërrimi i madhësive:</strong> çdo shkronjë duhet të ketë kuptim të përcaktuar.</li>
+        <li><strong>Humbja e njësive:</strong> në zbatime praktike, njësitë duhet të jenë të përshtatshme.</li>
+        <li><strong>Ngatërrimi i ndryshores me koeficientin:</strong> te 7x, x është ndryshorja dhe 7 është koeficienti.</li>
+    </ul>
+</section>
+<section class="card">
+    <h2>11. Detyrë shtëpie</h2>
+    <ol>
+        <li>Shkruaj formulën e perimetrit të një trekëndëshi me brinjë a, b dhe c.</li>
+        <li>Një kinema shet bileta me çmim 350 lekë. Ndërto formulën e të ardhurave T për n bileta.</li>
+        <li>Një drejtkëndësh ka gjatësi 2x + 1 dhe gjerësi x - 2. Shkruaj formulën e perimetrit dhe thjeshtoje.</li>
+        <li>Një makinë përshkon rrugën S = 72t. Shpjego kuptimin e numrit 72 dhe përcakto rrugën për 2,5 orë.</li>
+        <li>Një shërbim kushton 300 lekë tarifë fikse dhe 45 lekë për çdo njësi përdorimi. Ndërto formulën dhe gjej numrin e njësive kur kostoja është 750 lekë.</li>
+    </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+    <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</div>
+</main>
+<footer>
+    <strong>EDU SCIENCE</strong>
+    <p>Shkenca përmes dijes dhe teknologjisë.</p>
+    <small>Matematikë 8 • Kapitulli 12 • Formulat</small>
+</footer>
+<script>
+function toggleSolution(id){
+    const el=document.getElementById(id);
+    if(el){
+        el.style.display=el.style.display==="block"?"none":"block";
+    }
+}
+function checkQuiz(){
+    const answers={
+        q1:"b",
+        q2:"b",
+        q3:"b",
+        q4:"c",
+        q5:"a",
+        q6:"b"
+    };
+    let score=0;
+    let unanswered=0;
+    for(const q in answers){
+        const selected=document.querySelector('input[name="'+q+'"]:checked');
+        if(!selected){
+            unanswered++;
+        }else if(selected.value===answers[q]){
+            score++;
+        }
+    }
+    const result=document.getElementById("quizResult");
+    if(unanswered>0){
+        result.style.background="#fff7e9";
+        result.style.color="#80520c";
+        result.innerHTML="Përgjigju të gjitha pyetjeve për të marrë rezultatin. Pyetje pa përgjigje: "+unanswered+".";
+        return;
+    }
+    let message="";
+    if(score===6){
+        message="Shkëlqyeshëm! I ke kuptuar shumë mirë formulat.";
+    }else if(score>=4){
+        message="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+    }else{
+        message="Duhet të përsërisësh shpjegimet dhe shembujt e temës.";
+    }
+    result.style.background=score>=4?"#eafaf2":"#fff1ed";
+    result.style.color=score>=4?"#126b49":"#a33b2d";
+    result.innerHTML="Rezultati: "+score+" / 6 pikë. "+message;
+}
+</script>
+</body>
+</html>
