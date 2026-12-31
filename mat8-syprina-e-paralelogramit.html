@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso si llogaritet syprina e paralelogramit përmes formulave, shembujve të zgjidhur dhe ushtrimeve. EDU SCIENCE.">
+<title>Syprina e paralelogramit | Matematikë 8 - EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --text:#26364a;
+  --muted:#64748b;
+  --light:#f3f7fc;
+  --border:#e2eaf3;
+  --white:#fff;
+  --green:#16865b;
+  --orange:#e58a20;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f5f8fc;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.brand span{color:var(--cyan)}
+.tagline{
+  border-left:3px solid var(--cyan);
+  padding-left:12px;
+  font-size:12px;
+  color:#dceafa;
+}
+.hero{
+  background:linear-gradient(125deg,#102b50,#145a9d);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+  align-items:center;
+}
+.eyebrow{
+  color:var(--cyan);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.2;margin:10px 0}
+.hero p{color:#e2efff;max-width:620px}
+.hero-visual{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;
+  padding:15px;
+}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 5px 20px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:#174e82;margin:20px 0 8px;font-size:18px}
+p{margin:9px 0}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.level{
+  background:var(--light);
+  border-radius:12px;
+  padding:15px;
+  border-top:4px solid var(--blue);
+}
+.level:nth-child(2){border-color:var(--cyan)}
+.level:nth-child(3){border-color:var(--orange)}
+.level strong{display:block;color:var(--navy);margin-bottom:6px}
+.formula{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  border-radius:12px;
+  padding:18px;
+  margin:16px 0;
+  text-align:center;
+}
+.formula .big{font-size:30px;font-weight:800;color:#075da8}
+.note{
+  background:#fff8e9;
+  border-left:4px solid var(--orange);
+  padding:13px 16px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.example{
+  background:#f6f9fd;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+}
+.step{margin:7px 0;padding-left:12px}
+.answer{
+  color:var(--green);
+  font-weight:700;
+}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0;
+}
+details{
+  margin-top:10px;
+  background:#eef8f4;
+  border-radius:8px;
+  padding:10px 13px;
+}
+summary{cursor:pointer;color:var(--green);font-weight:700}
+.quiz-question{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.quiz-question p{font-weight:700}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+button{
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:white;
+  padding:11px 18px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:12px;
+}
+button:hover{background:#105fae}
+#quiz-result{font-weight:700;margin-top:15px}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:12px 19px;
+  border-radius:10px;
+  font-weight:700;
+}
+.back:hover{background:var(--blue)}
+footer{
+  text-align:center;
+  background:var(--navy);
+  color:#dceafa;
+  padding:22px;
+  margin-top:35px;
+  font-size:13px;
+}
+@media(max-width:700px){
+  .hero-inner{grid-template-columns:1fr}
+  .levels{grid-template-columns:1fr}
+  .card{padding:18px}
+  header{padding:15px 5%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Matematikë • Klasa 8 • Kapitulli 11</div>
+      <h1>Syprina e paralelogramit</h1>
+      <p>Mëso si të përcaktosh syprinën e paralelogramit duke përdorur bazën dhe lartësinë përkatëse, përmes figurave, formulave dhe situatave praktike.</p>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 430 260" width="100%" role="img" aria-label="Paralelogram me bazën b dhe lartësinë h">
+        <polygon points="85,190 330,190 265,65 20,65"
+          fill="#45d6c5" fill-opacity=".22" stroke="#65e8dc" stroke-width="3"/>
+        <line x1="85" y1="190" x2="85" y2="65"
+          stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <path d="M85 65 L85 78 L98 78" fill="none" stroke="#fff" stroke-width="2"/>
+        <text x="205" y="218" fill="#fff" font-size="19" text-anchor="middle" font-weight="bold">baza (b)</text>
+        <text x="55" y="130" fill="#fff" font-size="18" text-anchor="middle">h</text>
+        <text x="195" y="115" fill="#fff" font-size="18" text-anchor="middle">Paralelogrami</text>
+        <text x="85" y="45" fill="#45d6c5" font-size="15" text-anchor="middle">Lartësia</text>
+      </svg>
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli bazë</strong>
+      Identifikon bazën dhe lartësinë e paralelogramit dhe njeh formulën e syprinës.
+    </div>
+    <div class="level">
+      <strong>Niveli mesatar</strong>
+      Llogarit syprinën kur njihen baza dhe lartësia përkatëse.
+    </div>
+    <div class="level">
+      <strong>Niveli i avancuar</strong>
+      Zgjidh problema ku duhet të gjejë bazën ose lartësinë duke përdorur syprinën.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë është paralelogrami?</h2>
+  <p>Paralelogrami është një katërkëndësh që ka dy çifte brinjësh të kundërta paralele. Brinjët e kundërta janë të barabarta.</p>
+  <p>Syprina e paralelogramit tregon madhësinë e pjesës së rrafshit që zë figura. Ajo matet me njësi katrore, si cm², m² dhe dm².</p>
+  <h3>Baza dhe lartësia</h3>
+  <ul>
+    <li><strong>Baza (b)</strong> është brinja që zgjedhim si bazë të paralelogramit.</li>
+    <li><strong>Lartësia (h)</strong> është largësia pingule ndërmjet bazës dhe brinjës përballë saj.</li>
+  </ul>
+  <div class="note">
+    Kujdes! Lartësia është gjithmonë pingule me bazën. Ajo nuk është domosdoshmërisht brinja anësore e paralelogramit.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Formula e syprinës së paralelogramit</h2>
+  <p>Syprina e paralelogramit gjendet duke shumëzuar gjatësinë e bazës me lartësinë përkatëse.</p>
+  <div class="formula">
+    <div class="big">S = b · h</div>
+    <p>S – syprina, b – baza, h – lartësia</p>
+  </div>
+  <h3>Pse funksionon kjo formulë?</h3>
+  <p>Nëse presim një trekëndësh nga njëra anë e paralelogramit dhe e vendosim në anën tjetër, mund të formojmë një drejtkëndësh me të njëjtën syprinë.</p>
+  <p>Drejtkëndëshi i formuar ka gjatësi të barabartë me bazën e paralelogramit dhe gjerësi të barabartë me lartësinë. Prandaj syprina është b · h.</p>
+  <div class="formula">
+    <strong>Syprina e paralelogramit = Syprina e drejtkëndëshit</strong>
+    <div class="big">S = b · h</div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Gjetja e syprinës</h3>
+    <p>Një paralelogram ka bazën 12 cm dhe lartësinë 5 cm. Gjeni syprinën.</p>
+    <div class="step">Të dhënat: b = 12 cm; h = 5 cm</div>
+    <div class="step">Formula: S = b · h</div>
+    <div class="step">Zëvendësojmë: S = 12 · 5</div>
+    <div class="step answer">Përgjigjja: S = 60 cm²</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Me njësi në metra</h3>
+    <p>Baza e një paralelogrami është 8 m, ndërsa lartësia 3,5 m. Gjeni syprinën.</p>
+    <div class="step">S = b · h</div>
+    <div class="step">S = 8 · 3,5</div>
+    <div class="step answer">Përgjigjja: S = 28 m²</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Gjetja e lartësisë</h3>
+    <p>Syprina e një paralelogrami është 72 cm² dhe baza është 9 cm. Gjeni lartësinë.</p>
+    <div class="step">S = b · h</div>
+    <div class="step">h = S : b</div>
+    <div class="step">h = 72 : 9</div>
+    <div class="step answer">Përgjigjja: h = 8 cm</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Gjetja e bazës</h3>
+    <p>Një paralelogram ka syprinën 96 m² dhe lartësinë 6 m. Sa është baza?</p>
+    <div class="step">S = b · h</div>
+    <div class="step">b = S : h</div>
+    <div class="step">b = 96 : 6</div>
+    <div class="step answer">Përgjigjja: b = 16 m</div>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Përmbledhje e formulave</h2>
+  <table>
+    <tr>
+      <th>Madhësia që kërkojmë</th>
+      <th>Formula</th>
+    </tr>
+    <tr>
+      <td>Syprina</td>
+      <td><strong>S = b · h</strong></td>
+    </tr>
+    <tr>
+      <td>Baza</td>
+      <td><strong>b = S : h</strong></td>
+    </tr>
+    <tr>
+      <td>Lartësia</td>
+      <td><strong>h = S : b</strong></td>
+    </tr>
+  </table>
+  <p>Njësia e syprinës është gjithmonë njësi katrore.</p>
+</section>
+<section class="card">
+  <h2>5. Ushtrime për përforcimin e njohurive</h2>
+  <div class="exercise">
+    <strong>Ushtrimi 1.</strong> Një paralelogram ka bazën 7 cm dhe lartësinë 4 cm. Gjeni syprinën.
+    <details><summary>Shfaq zgjidhjen</summary>
+      S = b · h = 7 · 4 = <strong>28 cm²</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 2.</strong> Baza e një paralelogrami është 15 cm dhe lartësia 6 cm. Gjeni syprinën.
+    <details><summary>Shfaq zgjidhjen</summary>
+      S = 15 · 6 = <strong>90 cm²</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 3.</strong> Syprina e paralelogramit është 84 cm² dhe baza 12 cm. Gjeni lartësinë.
+    <details><summary>Shfaq zgjidhjen</summary>
+      h = S : b = 84 : 12 = <strong>7 cm</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 4.</strong> Syprina është 120 m² dhe lartësia 10 m. Gjeni bazën.
+    <details><summary>Shfaq zgjidhjen</summary>
+      b = S : h = 120 : 10 = <strong>12 m</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 5.</strong> Një paralelogram ka bazën 9,5 cm dhe lartësinë 4 cm. Gjeni syprinën.
+    <details><summary>Shfaq zgjidhjen</summary>
+      S = 9,5 · 4 = <strong>38 cm²</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 6.</strong> Një paralelogram ka syprinën 150 cm² dhe bazën 15 cm. Sa është lartësia?
+    <details><summary>Shfaq zgjidhjen</summary>
+      h = 150 : 15 = <strong>10 cm</strong>.
+    </details>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Situatë problemore</h2>
+  <p>Një kopsht ka formën e një paralelogrami. Baza e tij është 18 m dhe lartësia përkatëse është 12 m.</p>
+  <p><strong>Pyetje:</strong> Sa metra katrorë është sipërfaqja e kopshtit?</p>
+  <details>
+    <summary>Shfaq zgjidhjen</summary>
+    <p>S = b · h</p>
+    <p>S = 18 · 12</p>
+    <p class="answer">S = 216 m²</p>
+    <p>Kopshti ka sipërfaqe 216 metra katrorë.</p>
+  </details>
+</section>
+<section class="card">
+  <h2>7. Kuiz – Kontrollo njohuritë</h2>
+  <form id="quiz">
+    <div class="quiz-question">
+      <p>1. Cila është formula e syprinës së paralelogramit?</p>
+      <label><input type="radio" name="q1" value="a"> S = 2(b + h)</label>
+      <label><input type="radio" name="q1" value="b"> S = b · h</label>
+      <label><input type="radio" name="q1" value="c"> S = b : h</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Baza është 10 cm dhe lartësia 6 cm. Sa është syprina?</p>
+      <label><input type="radio" name="q2" value="a"> 16 cm²</label>
+      <label><input type="radio" name="q2" value="b"> 60 cm²</label>
+      <label><input type="radio" name="q2" value="c"> 100 cm²</label>
+    </div>
+    <div class="quiz-question">
+      <p>3. Syprina është 48 cm² dhe baza 8 cm. Sa është lartësia?</p>
+      <label><input type="radio" name="q3" value="a"> 6 cm</label>
+      <label><input type="radio" name="q3" value="b"> 8 cm</label>
+      <label><input type="radio" name="q3" value="c"> 40 cm</label>
+    </div>
+    <div class="quiz-question">
+      <p>4. Lartësia e paralelogramit është:</p>
+      <label><input type="radio" name="q4" value="a"> Gjithmonë brinja anësore</label>
+      <label><input type="radio" name="q4" value="b"> Largësia pingule ndërmjet bazës dhe brinjës përballë</label>
+      <label><input type="radio" name="q4" value="c"> Gjithmonë diagonalia</label>
+    </div>
+    <div class="quiz-question">
+      <p>5. Cila është njësia e përshtatshme për syprinën?</p>
+      <label><input type="radio" name="q5" value="a"> cm</label>
+      <label><input type="radio" name="q5" value="b"> cm²</label>
+      <label><input type="radio" name="q5" value="c"> cm³</label>
+    </div>
+    <div class="quiz-question">
+      <p>6. Një paralelogram ka syprinën 90 m² dhe lartësinë 9 m. Sa është baza?</p>
+      <label><input type="radio" name="q6" value="a"> 10 m</label>
+      <label><input type="radio" name="q6" value="b"> 81 m</label>
+      <label><input type="radio" name="q6" value="c"> 99 m</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <div id="quiz-result"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>8. Gabime të shpeshta</h2>
+  <ul>
+    <li><strong>Ngatërrimi i lartësisë me brinjën anësore:</strong> lartësia duhet të jetë pingule me bazën.</li>
+    <li><strong>Përdorimi i formulës së gabuar:</strong> për syprinën përdorim S = b · h, jo formulën e perimetrit.</li>
+    <li><strong>Harresa e njësisë katrore:</strong> përgjigjja duhet të shprehet në cm², m² etj.</li>
+    <li><strong>Mospërputhja e njësive:</strong> para llogaritjes, madhësitë duhet të jenë në njësi të njëjta.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje</h2>
+  <ul>
+    <li>Paralelogrami është katërkëndësh me dy çifte brinjësh të kundërta paralele.</li>
+    <li>Lartësia është largësia pingule ndërmjet bazës dhe brinjës përballë.</li>
+    <li>Syprina llogaritet me formulën S = b · h.</li>
+    <li>Baza gjendet me b = S : h.</li>
+    <li>Lartësia gjendet me h = S : b.</li>
+    <li>Syprina matet me njësi katrore.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>10. Detyrë shtëpie</h2>
+  <ol>
+    <li>Një paralelogram ka bazën 14 cm dhe lartësinë 8 cm. Gjeni syprinën.</li>
+    <li>Syprina e një paralelogrami është 132 cm² dhe baza 11 cm. Gjeni lartësinë.</li>
+    <li>Një paralelogram ka syprinën 180 m² dhe lartësinë 12 m. Gjeni bazën.</li>
+    <li>Shpjegoni me fjalët tuaja pse lartësia duhet të jetë pingule me bazën.</li>
+  </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</div>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"b",
+    q3:"a",
+    q4:"b",
+    q5:"b",
+    q6:"a"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quiz-result");
+  if(unanswered>0){
+    result.style.color="#b45309";
+    result.textContent="Plotëso të gjitha pyetjet. Ke lënë pa përgjigje "+unanswered+" pyetje.";
+    return;
+  }
+  let message="";
+  if(score===6){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score>=4){
+    message="Punë e mirë! Rishiko pyetjet ku gabove.";
+  }else{
+    message="Rikthehu te shpjegimi dhe shembujt, pastaj provo përsëri.";
+  }
+  result.style.color=score>=4?"#16865b":"#b45309";
+  result.textContent="Rezultati: "+score+" nga 6. "+message;
+}
+</script>
+</body>
+</html>
