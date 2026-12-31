@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Zëvendësime të tjera të shkronjave në formula – Matematikë 8, EDU SCIENCE. Shndërrimi i formulave, izolimi i ndryshoreve dhe ushtrime algjebrike.">
+<title>Zëvendësime të tjera të shkronjave në formula | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+    --navy:#102b50;
+    --blue:#1677d2;
+    --cyan:#45d6c5;
+    --text:#26364a;
+    --border:#dce7f2;
+    --orange:#f0a43c;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f8fc;
+    color:var(--text);
+    line-height:1.7;
+}
+header{
+    background:var(--navy);
+    color:white;
+    padding:15px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+    font-size:12px;
+    color:#c9d9ed;
+    border-left:3px solid var(--cyan);
+    padding-left:10px;
+    margin-top:4px;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:16px;
+    font-size:14px;
+    font-weight:bold;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+    background:linear-gradient(120deg,#102b50,#155a9c);
+    color:white;
+    padding:52px 7%;
+    position:relative;
+    overflow:hidden;
+}
+.hero-content{max-width:1100px;margin:auto;position:relative;z-index:2}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(29px,5vw,44px);margin:12px 0}
+.hero p{max-width:700px;color:#e0ebf8;font-size:17px}
+.hero-art{
+    position:absolute;
+    right:9%;
+    top:50%;
+    transform:translateY(-50%);
+    width:225px;height:225px;
+    border:2px solid rgba(69,214,197,.4);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--cyan);
+    font-size:36px;
+    font-weight:bold;
+    box-shadow:0 0 50px rgba(69,214,197,.15);
+}
+.hero-art:before,.hero-art:after{
+    content:"";
+    position:absolute;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:50%;
+}
+.hero-art:before{width:170px;height:170px}
+.hero-art:after{width:115px;height:115px}
+.hero-art span{z-index:2}
+.container{max-width:1150px;margin:35px auto;padding:0 20px}
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
+    margin-bottom:23px;
+    box-shadow:0 8px 25px rgba(16,43,80,.08);
+}
+h2{
+    color:var(--navy);
+    font-size:24px;
+    margin-top:0;
+    border-left:5px solid var(--cyan);
+    padding-left:13px;
+}
+h3{color:#155a9c;margin-top:22px}
+.formula{
+    background:#edf6ff;
+    border:1px solid #c9e2fa;
+    border-radius:11px;
+    padding:16px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#124f8c;
+    margin:15px 0;
+    overflow-wrap:anywhere;
+}
+.note{
+    background:#eafaf6;
+    border-left:5px solid var(--cyan);
+    padding:15px 18px;
+    border-radius:9px;
+    margin:17px 0;
+}
+.warning{
+    background:#fff7e9;
+    border-left:5px solid var(--orange);
+    padding:15px 18px;
+    border-radius:9px;
+    margin:17px 0;
+}
+.step{
+    background:#f7faff;
+    border-left:4px solid var(--blue);
+    padding:13px 16px;
+    margin:11px 0;
+    border-radius:7px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+.mini{
+    background:#f7faff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+}
+.mini h3{margin-top:0}
+.levels{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+}
+.level{
+    background:#f5f9fe;
+    border-top:4px solid var(--blue);
+    border-radius:11px;
+    padding:16px;
+}
+.level:nth-child(2){border-color:var(--cyan)}
+.level:nth-child(3){border-color:var(--orange)}
+.exercise{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+    margin:14px 0;
+}
+.exercise strong{color:var(--navy)}
+.solution{
+    display:none;
+    background:#eefaf5;
+    border-radius:9px;
+    padding:13px;
+    margin-top:12px;
+}
+button{
+    border:0;
+    border-radius:8px;
+    padding:10px 16px;
+    cursor:pointer;
+    font-weight:bold;
+    background:var(--blue);
+    color:white;
+    margin-top:9px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+    background:#f7faff;
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    margin:15px 0;
+}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:17px;padding:15px;border-radius:9px}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.back{
+    display:inline-block;
+    background:var(--navy);
+    color:white;
+    padding:12px 20px;
+    border-radius:9px;
+    text-decoration:none;
+    font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+footer{
+    background:var(--navy);
+    color:#d5e4f4;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+@media(max-width:760px){
+    .hero-art{opacity:.13;right:-55px}
+    .grid,.levels{grid-template-columns:1fr}
+    nav a{margin:5px 10px 5px 0}
+    .card{padding:19px}
+    table{font-size:13px}
+    th,td{padding:7px}
+}
+</style>
+</head>
+<body>
+<header>
+    <div>
+        <div class="logo">EDU <span>SCIENCE</span></div>
+        <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+    <nav>
+        <a href="index.html">⌂ Kryefaqja</a>
+        <a href="matematike.html">Matematikë</a>
+        <a href="fizike.html">Fizikë</a>
+    </nav>
+</header>
+<section class="hero">
+    <div class="hero-content">
+        <small>MATEMATIKË • KLASA 8 • KAPITULLI 12</small>
+        <h1>Zëvendësime të tjera të shkronjave në formula</h1>
+        <p>
+            Mëso si të shprehësh një ndryshore nëpërmjet të tjerave,
+            të shndërrosh formula dhe të përdorësh barazimet për të zgjidhur
+            probleme algjebrike.
+        </p>
+    </div>
+    <div class="hero-art"><span>a = ?</span></div>
+</section>
+<main class="container">
+<section class="card">
+    <h2>Rezultatet e të nxënit</h2>
+    <div class="levels">
+        <div class="level">
+            <h3>Niveli I – Njohuri</h3>
+            <p>Dallon ndryshoren që kërkohet të veçohet dhe identifikon veprimet që lidhin ndryshoret në formulë.</p>
+        </div>
+        <div class="level">
+            <h3>Niveli II – Zbatim</h3>
+            <p>Shndërron formula duke përdorur veprime të kundërta dhe rregullat e barazimeve.</p>
+        </div>
+        <div class="level">
+            <h3>Niveli III – Arsyetim</h3>
+            <p>Shpreh një madhësi nëpërmjet të tjerave dhe zbaton formulat e shndërruara në situata problemore.</p>
+        </div>
+    </div>
+</section>
+<section class="card">
+    <h2>1. Pse shndërrojmë formulat?</h2>
+    <p>
+        Një formulë mund të shprehë lidhjen ndërmjet disa madhësive.
+        Ndonjëherë na duhet të gjejmë një madhësi tjetër nga ajo që
+        paraqitet e vetme në anën e majtë të barazimit.
+    </p>
+    <p>Shqyrto formulën:</p>
+    <div class="formula">S = v · t</div>
+    <p>
+        Kjo formulë shpreh rrugën S në varësi të shpejtësisë v dhe kohës t.
+        Por, nëse kërkojmë shpejtësinë, duhet ta shndërrojmë formulën:
+    </p>
+    <div class="step">S = v · t</div>
+    <div class="step">Pjesëtojmë të dy anët me t.</div>
+    <div class="formula">v = S / t</div>
+    <p>
+        Nëse kërkojmë kohën, pjesëtojmë të dy anët me v:
+    </p>
+    <div class="formula">t = S / v</div>
+    <div class="note">
+        <strong>Ideja kryesore:</strong> Për të veçuar një ndryshore,
+        kryejmë të njëjtin veprim në të dy anët e barazimit, duke ruajtur
+        barazinë. Pjesëtimi me një ndryshore kërkon që ajo të mos jetë zero.
+    </div>
+</section>
+<section class="card">
+    <h2>2. Veprimet e kundërta</h2>
+    <p>
+        Për të veçuar një ndryshore, përdorim veprimin e kundërt me atë
+        që kryhet mbi të.
+    </p>
+    <table>
+        <tr><th>Veprimi</th><th>Veprimi i kundërt</th></tr>
+        <tr><td>Mbledhja (+)</td><td>Zbritja (−)</td></tr>
+        <tr><td>Zbritja (−)</td><td>Mbledhja (+)</td></tr>
+        <tr><td>Shumëzimi (·)</td><td>Pjesëtimi (÷)</td></tr>
+        <tr><td>Pjesëtimi (÷)</td><td>Shumëzimi (·)</td></tr>
+        <tr><td>Fuqia e dytë</td><td>Rrënja katrore, duke marrë parasysh shenjën</td></tr>
+    </table>
+    <h3>Shembull i zgjidhur 1</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">y = x + 7</div>
+    <p>Shprehe x nëpërmjet y.</p>
+    <div class="step">Zbritim 7 nga të dy anët:</div>
+    <div class="step">y - 7 = x</div>
+    <div class="formula">x = y - 7</div>
+    <h3>Shembull i zgjidhur 2</h3>
+    <p>Jepet:</p>
+    <div class="formula">A = 5x</div>
+    <p>Shprehe x nëpërmjet A.</p>
+    <div class="step">Pjesëtojmë të dy anët me 5.</div>
+    <div class="formula">x = A / 5</div>
+    <h3>Shembull i zgjidhur 3</h3>
+    <p>Jepet:</p>
+    <div class="formula">P = 2a + 2b</div>
+    <p>Shprehe a nëpërmjet P dhe b.</p>
+    <div class="step">P = 2a + 2b</div>
+    <div class="step">Zbresim 2b nga të dy anët:</div>
+    <div class="step">P - 2b = 2a</div>
+    <div class="step">Pjesëtojmë të dy anët me 2:</div>
+    <div class="formula">a = (P - 2b) / 2</div>
+    <p>
+        Mund ta shkruajmë edhe në formën:
+    </p>
+    <div class="formula">a = P/2 - b</div>
+</section>
+<section class="card">
+    <h2>3. Shndërrimi i formulave me disa veprime</h2>
+    <h3>Shembull i zgjidhur 4</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">y = 3x - 8</div>
+    <p>Shprehe x nëpërmjet y.</p>
+    <div class="step">Shtojmë 8 në të dy anët:</div>
+    <div class="step">y + 8 = 3x</div>
+    <div class="step">Pjesëtojmë me 3:</div>
+    <div class="formula">x = (y + 8) / 3</div>
+    <h3>Shembull i zgjidhur 5</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">A = (x + 4) / 3</div>
+    <p>Shprehe x nëpërmjet A.</p>
+    <div class="step">Shumëzojmë të dy anët me 3:</div>
+    <div class="step">3A = x + 4</div>
+    <div class="step">Zbresim 4 nga të dy anët:</div>
+    <div class="formula">x = 3A - 4</div>
+    <h3>Shembull i zgjidhur 6</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">C = 2(a + b)</div>
+    <p>Shprehe b nëpërmjet C dhe a.</p>
+    <div class="step">Pjesëtojmë të dy anët me 2:</div>
+    <div class="step">C/2 = a + b</div>
+    <div class="step">Zbresim a nga të dy anët:</div>
+    <div class="formula">b = C/2 - a</div>
+</section>
+<section class="card">
+    <h2>4. Formula me ndryshore në të dy anët</h2>
+    <p>
+        Në disa formula, ndryshorja që kërkojmë shfaqet në të dy anët
+        e barazimit. Në këto raste, fillimisht mbledhim të gjitha termat
+        që përmbajnë atë ndryshore në njërën anë.
+    </p>
+    <h3>Shembull i zgjidhur 7</h3>
+    <p>Jepet:</p>
+    <div class="formula">y = 5x - 2x + 6</div>
+    <p>Shprehe x nëpërmjet y.</p>
+    <div class="step">Bashkojmë termat e ngjashëm:</div>
+    <div class="step">y = 3x + 6</div>
+    <div class="step">Zbresim 6:</div>
+    <div class="step">y - 6 = 3x</div>
+    <div class="formula">x = (y - 6) / 3</div>
+    <h3>Shembull i zgjidhur 8</h3>
+    <p>Jepet:</p>
+    <div class="formula">2x + y = 5x - 9</div>
+    <p>Shprehe x nëpërmjet y.</p>
+    <div class="step">Zbresim 2x nga të dy anët:</div>
+    <div class="step">y = 3x - 9</div>
+    <div class="step">Shtojmë 9:</div>
+    <div class="step">y + 9 = 3x</div>
+    <div class="formula">x = (y + 9) / 3</div>
+</section>
+<section class="card">
+    <h2>5. Formula me fuqi dhe rrënjë</h2>
+    <p>
+        Kur ndryshorja është në katror, mund të përdorim rrënjën katrore
+        për ta veçuar. Duhet të kemi kujdes: rrënja katrore kryesore
+        është jo negative, ndërsa ekuacioni x² = k mund të ketë dy zgjidhje
+        kur k është pozitiv.
+    </p>
+    <h3>Shembull i zgjidhur 9</h3>
+    <p>Jepet:</p>
+    <div class="formula">A = x²</div>
+    <p>Shprehe x nëpërmjet A.</p>
+    <div class="step">Marrim rrënjën katrore të të dy anëve:</div>
+    <div class="formula">x = ±√A</div>
+    <p>
+        Për A ≥ 0, vlerat e mundshme janë x = √A ose x = -√A.
+        Nëse x përfaqëson një gjatësi, atëherë merret vetëm vlera jo negative:
+        x = √A.
+    </p>
+    <h3>Shembull i zgjidhur 10</h3>
+    <p>Jepet:</p>
+    <div class="formula">V = x²h</div>
+    <p>Shprehe x nëpërmjet V dhe h, duke supozuar x ≥ 0 dhe h &gt; 0.</p>
+    <div class="step">Pjesëtojmë të dy anët me h:</div>
+    <div class="step">V/h = x²</div>
+    <div class="step">Marrim rrënjën katrore:</div>
+    <div class="formula">x = √(V/h)</div>
+</section>
+<section class="card">
+    <h2>6. Kontrollimi i formulës së shndërruar</h2>
+    <p>
+        Pas shndërrimit të një formule, mund të kontrollojmë rezultatin
+        duke përdorur vlera konkrete.
+    </p>
+    <h3>Shembull i zgjidhur 11</h3>
+    <p>Jepet:</p>
+    <div class="formula">P = 2a + 2b</div>
+    <p>Kemi gjetur:</p>
+    <div class="formula">a = P/2 - b</div>
+    <p>Kontrollo formulën për P = 30 dhe b = 6.</p>
+    <div class="step">a = 30/2 - 6</div>
+    <div class="step">a = 15 - 6 = 9</div>
+    <p>Kontrollojmë formulën fillestare:</p>
+    <div class="step">P = 2 · 9 + 2 · 6</div>
+    <div class="step">P = 18 + 12 = 30</div>
+    <p>Barazia plotësohet. Pra, shndërrimi është i saktë.</p>
+    <div class="note">
+        Kontrolli me vlera konkrete është një mënyrë e mirë për të zbuluar
+        gabimet, por nuk zëvendëson vërtetimin algjebrik të formulës.
+    </div>
+</section>
+<section class="card">
+    <h2>7. Situatë problemore</h2>
+    <p>
+        Syprina e një drejtkëndëshi jepet nga formula:
+    </p>
+    <div class="formula">A = a · b</div>
+    <p>
+        Një drejtkëndësh ka syprinë 96 cm² dhe gjerësi 8 cm.
+    </p>
+    <p><strong>a)</strong> Shprehe gjatësinë a nëpërmjet A dhe b.</p>
+    <p><strong>b)</strong> Llogarit gjatësinë e drejtkëndëshit.</p>
+    <p><strong>c)</strong> Nëse gjerësia zvogëlohet në 6 cm dhe syprina mbetet e njëjtë, sa bëhet gjatësia?</p>
+    <button onclick="toggleSolution('problem')">Shfaq zgjidhjen</button>
+    <div class="solution" id="problem">
+        <strong>a)</strong><br>
+        A = ab<br>
+        Pjesëtojmë me b:<br>
+        a = A/b.
+        <br><br>
+        <strong>b)</strong><br>
+        a = 96/8 = 12 cm.
+        <br><br>
+        <strong>c)</strong><br>
+        a = 96/6 = 16 cm.
+        <br><br>
+        Kur gjerësia zvogëlohet dhe syprina mbetet e njëjtë,
+        gjatësia rritet.
+    </div>
+</section>
+<section class="card">
+    <h2>8. Ushtrime për praktikë</h2>
+    <div class="exercise">
+        <strong>Ushtrimi 1 – Bazë</strong>
+        <p>Jepet y = x + 12. Shprehe x nëpërmjet y.</p>
+        <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s1">x = y - 12.</div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 2 – Zbatim</strong>
+        <p>Jepet A = 7x. Shprehe x nëpërmjet A dhe gjej x kur A = 84.</p>
+        <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s2">
+            x = A/7.<br>
+            Për A = 84: x = 84/7 = 12.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 3 – Dy veprime</strong>
+        <p>Jepet y = 4x - 11. Shprehe x nëpërmjet y.</p>
+        <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s3">
+            y + 11 = 4x<br>
+            x = (y + 11)/4.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 4 – Formula gjeometrike</strong>
+        <p>
+            Jepet P = 2(a + b). Shprehe b nëpërmjet P dhe a.
+            Pastaj gjej b kur P = 46 cm dhe a = 15 cm.
+        </p>
+        <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s4">
+            P/2 = a + b<br>
+            b = P/2 - a<br>
+            b = 46/2 - 15 = 23 - 15 = 8 cm.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 5 – Ndryshorja në të dy anët</strong>
+        <p>Jepet 3x + 8 = 5x - 6. Shprehe x nëpërmjet numrave të dhënë dhe gjeje vlerën e tij.</p>
+        <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s5">
+            8 + 6 = 5x - 3x<br>
+            14 = 2x<br>
+            x = 7.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 6 – Arsyetim</strong>
+        <p>
+            Jepet formula C = (3x - 5)/2.
+            Shprehe x nëpërmjet C dhe më pas gjej x kur C = 8.
+        </p>
+        <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s6">
+            2C = 3x - 5<br>
+            2C + 5 = 3x<br>
+            x = (2C + 5)/3.<br>
+            Për C = 8:<br>
+            x = (16 + 5)/3 = 21/3 = 7.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 7 – Fuqi</strong>
+        <p>
+            Jepet A = 4x². Shprehe x nëpërmjet A, duke marrë parasysh
+            të dyja zgjidhjet algjebrike.
+        </p>
+        <button onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s7">
+            x² = A/4<br>
+            x = ±√(A/4).<br>
+            Për A ≥ 0.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 8 – Sfiduese</strong>
+        <p>
+            Jepet formula P = 3a - 2b + 5.
+            Shprehe a nëpërmjet P dhe b.
+            Pastaj llogarit a kur P = 26 dhe b = 3.
+        </p>
+        <button onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s8">
+            P - 5 = 3a - 2b<br>
+            P - 5 + 2b = 3a<br>
+            a = (P - 5 + 2b)/3.<br>
+            Për P = 26 dhe b = 3:<br>
+            a = (26 - 5 + 6)/3 = 27/3 = 9.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 9 – Arsyetim i avancuar</strong>
+        <p>
+            Jepet formula e syprinës së trapezit:
+            A = (a + b)h/2.
+            Shprehe h nëpërmjet A, a dhe b.
+            Më pas gjej h kur A = 84 cm², a = 10 cm dhe b = 4 cm.
+        </p>
+        <button onclick="toggleSolution('s9')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s9">
+            2A = (a + b)h<br>
+            h = 2A/(a + b).<br>
+            h = 2 · 84/(10 + 4)<br>
+            h = 168/14 = 12 cm.
+        </div>
+    </div>
+</section>
+<section class="card">
+    <h2>9. Kuiz – Kontrollo njohuritë</h2>
+    <p>Zgjidh alternativën e saktë.</p>
+    <form id="quizForm">
+        <div class="quiz-question">
+            <strong>1. Nëse y = x + 5, atëherë x është:</strong>
+            <label><input type="radio" name="q1" value="a"> x = y + 5</label>
+            <label><input type="radio" name="q1" value="b"> x = y - 5</label>
+            <label><input type="radio" name="q1" value="c"> x = 5 - y</label>
+        </div>
+        <div class="quiz-question">
+            <strong>2. Nëse A = 6x, formula e x është:</strong>
+            <label><input type="radio" name="q2" value="a"> x = A + 6</label>
+            <label><input type="radio" name="q2" value="b"> x = 6A</label>
+            <label><input type="radio" name="q2" value="c"> x = A/6</label>
+        </div>
+        <div class="quiz-question">
+            <strong>3. Nëse y = 4x - 8, atëherë x është:</strong>
+            <label><input type="radio" name="q3" value="a"> x = (y + 8)/4</label>
+            <label><input type="radio" name="q3" value="b"> x = (y - 8)/4</label>
+            <label><input type="radio" name="q3" value="c"> x = 4y + 8</label>
+        </div>
+        <div class="quiz-question">
+            <strong>4. Nëse P = 2a + 2b, shprehja e b është:</strong>
+            <label><input type="radio" name="q4" value="a"> b = P/2 + a</label>
+            <label><input type="radio" name="q4" value="b"> b = P/2 - a</label>
+            <label><input type="radio" name="q4" value="c"> b = P - 2a</label>
+        </div>
+        <div class="quiz-question">
+            <strong>5. Nëse A = x² dhe A = 25, cilat janë vlerat e mundshme të x?</strong>
+            <label><input type="radio" name="q5" value="a"> Vetëm 5</label>
+            <label><input type="radio" name="q5" value="b"> Vetëm -5</label>
+            <label><input type="radio" name="q5" value="c"> 5 dhe -5</label>
+        </div>
+        <div class="quiz-question">
+            <strong>6. Nëse C = (2x + 4)/3, atëherë x është:</strong>
+            <label><input type="radio" name="q6" value="a"> x = (3C - 4)/2</label>
+            <label><input type="radio" name="q6" value="b"> x = (3C + 4)/2</label>
+            <label><input type="radio" name="q6" value="c"> x = 3C - 2</label>
+        </div>
+        <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+        <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo kuizin</button>
+    </form>
+    <div id="quizResult"></div>
+</section>
+<section class="card">
+    <h2>10. Përmbledhje</h2>
+    <ul>
+        <li>Shndërrimi i formulës na lejon të shprehim një ndryshore nëpërmjet të tjerave.</li>
+        <li>Për të veçuar një ndryshore përdorim veprime të kundërta.</li>
+        <li>Çdo veprim duhet të kryhet në të dy anët e barazimit.</li>
+        <li>Kur ndryshorja shfaqet në të dy anët, bashkojmë termat që e përmbajnë.</li>
+        <li>Kur ndryshorja është në katror, mund të dalin dy zgjidhje.</li>
+        <li>Formula e shndërruar mund të kontrollohet duke zëvendësuar vlera konkrete.</li>
+    </ul>
+</section>
+<section class="card">
+    <h2>11. Gabime që duhet të shmangim</h2>
+    <ul>
+        <li>Kryerja e një veprimi vetëm në njërën anë të barazimit.</li>
+        <li>Ndryshimi i gabuar i shenjave gjatë kalimit të termave.</li>
+        <li>Harrimi i kllapave kur kemi një shprehje të tërë në numërues.</li>
+        <li>Ngatërrimi i pjesëtimit me zbritjen.</li>
+        <li>Marrja e vetëm një zgjidhjeje kur ekuacioni përmban x² = k, pa pasur kusht që x të jetë jo negativ.</li>
+        <li>Pjesëtimi me një shprehje që mund të jetë zero, pa shqyrtuar kushtet.</li>
+    </ul>
+</section>
+<section class="card">
+    <h2>12. Detyrë shtëpie</h2>
+    <ol>
+        <li>Jepet y = 7x + 4. Shprehe x nëpërmjet y.</li>
+        <li>Jepet P = 2(a + b). Shprehe a nëpërmjet P dhe b.</li>
+        <li>Jepet C = (5x - 3)/4. Shprehe x nëpërmjet C.</li>
+        <li>Jepet A = 3x². Shprehe x nëpërmjet A dhe shpjego pse dalin dy zgjidhje.</li>
+        <li>Jepet 4x + 7 = 2x - 9. Gjej x duke treguar çdo hap.</li>
+        <li>Syprina e një trekëndëshi është A = bh/2. Shprehe lartësinë h nëpërmjet A dhe b.</li>
+        <li>Jepet T = 2a + 3b - c. Shprehe b nëpërmjet T, a dhe c.</li>
+        <li>Jepet formula A = (a + b)h/2. Shprehe a nëpërmjet A, b dhe h. Përcakto kushtin që duhet të plotësojë h.</li>
+    </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+    <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</div>
+</main>
+<footer>
+    <strong>EDU SCIENCE</strong>
+    <p>Shkenca përmes dijes dhe teknologjisë.</p>
+    <small>Matematikë 8 • Kapitulli 12 • Zëvendësime të tjera të shkronjave në formula</small>
+</footer>
+<script>
+function toggleSolution(id){
+    const el=document.getElementById(id);
+    if(el){
+        el.style.display=el.style.display==="block"?"none":"block";
+    }
+}
+function checkQuiz(){
+    const answers={
+        q1:"b",
+        q2:"c",
+        q3:"a",
+        q4:"b",
+        q5:"c",
+        q6:"b"
+    };
+    let score=0;
+    let unanswered=0;
+    for(const q in answers){
+        const selected=document.querySelector('input[name="'+q+'"]:checked');
+        if(!selected){
+            unanswered++;
+        }else if(selected.value===answers[q]){
+            score++;
+        }
+    }
+    const result=document.getElementById("quizResult");
+    if(unanswered>0){
+        result.style.background="#fff7e9";
+        result.style.color="#80520c";
+        result.innerHTML="Përgjigju të gjitha pyetjeve. Pyetje pa përgjigje: "+unanswered+".";
+        return;
+    }
+    let message="";
+    if(score===6){
+        message="Shkëlqyeshëm! Ke zotëruar shndërrimin e formulave.";
+    }else if(score>=4){
+        message="Punë e mirë! Rishiko hapat e shndërrimit.";
+    }else{
+        message="Përsërit veprimet e kundërta dhe shembujt e zgjidhur.";
+    }
+    result.style.background=score>=4?"#eafaf2":"#fff1ed";
+    result.style.color=score>=4?"#126b49":"#a33b2d";
+    result.innerHTML="Rezultati: "+score+" / 6 pikë. "+message;
+}
+</script>
+</body>
+</html>
