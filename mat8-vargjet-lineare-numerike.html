@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vargjet lineare numerike – Matematikë 8. Mëso rregullin e formimit të vargjeve, ndryshesën e përbashkët dhe zgjidh ushtrime.">
+<title>Vargjet lineare numerike | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce7f2;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.brand{font-size:23px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c5d7ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:5px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9c 65%,#1688c7);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:2px solid rgba(69,214,197,.25);
+  border-radius:50%;
+  width:280px;
+  height:280px;
+  right:8%;
+  top:-100px;
+}
+.hero:after{
+  width:190px;
+  height:190px;
+  right:12%;
+  top:-55px;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,44px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:700px;color:#e2efff;font-size:17px}
+.hero-symbols{
+  font-size:28px;
+  color:var(--cyan);
+  margin-top:20px;
+  letter-spacing:12px;
+  font-weight:bold;
+}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:23px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#145b9c;margin:22px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-left:24px}
+.formula{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  border-radius:9px;
+  padding:14px 17px;
+  margin:15px 0;
+  font-size:17px;
+  overflow-x:auto;
+}
+.note{
+  background:#e9faf7;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff6e8;
+  border-left:4px solid #e9a23b;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.mini{
+  background:#f7faff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+}
+.level{
+  display:inline-block;
+  background:#e5f3ff;
+  color:#145b9c;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:8px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  min-width:430px;
+}
+.table-wrap{overflow-x:auto}
+th,td{
+  border:1px solid var(--border);
+  padding:10px 12px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.example{
+  border:1px solid #cfe2f5;
+  border-radius:12px;
+  padding:17px;
+  margin:15px 0;
+  background:#fbfdff;
+}
+.example-title{font-weight:800;color:#145b9c}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.sequence{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:18px 0;
+}
+.term{
+  min-width:55px;
+  padding:12px 9px;
+  text-align:center;
+  border-radius:10px;
+  background:#eaf3fc;
+  border:1px solid #c9dced;
+  color:var(--navy);
+  font-size:19px;
+  font-weight:800;
+}
+.arrow{color:var(--blue);font-weight:bold;font-size:20px}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+  background:#fff;
+}
+.exercise strong{color:var(--navy)}
+.solution{
+  display:none;
+  background:#edf8f5;
+  border-radius:9px;
+  padding:13px;
+  margin-top:12px;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  margin-top:8px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+  background:#f7faff;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:11px;
+  margin:13px 0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{
+  font-weight:bold;
+  margin-top:15px;
+  padding:13px;
+  border-radius:9px;
+}
+footer{
+  background:var(--navy);
+  color:#d5e4f5;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+  font-size:13px;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:12px 19px;
+  text-decoration:none;
+  border-radius:9px;
+  font-weight:700;
+  margin:10px 0 25px;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{width:100%}
+  nav a{margin:0 12px 0 0}
+  .hero{padding:40px 6%}
+  .card{padding:19px}
+  h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">∑ Matematikë</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Matematikë • Klasa 8 • Kapitulli 14</div>
+    <h1>Vargjet lineare numerike</h1>
+    <p>
+      Zbulo si formohen vargjet numerike, si gjendet ndryshesa ndërmjet
+      kufizave dhe si përcaktohen kufizat që mungojnë në një varg.
+    </p>
+    <div class="hero-symbols">2　5　8　11　14　…</div>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini">
+      <span class="level">Niveli I – Njohje</span>
+      <p>Përkufizon vargun numerik, dallon kufizat dhe përcakton ndryshesën ndërmjet kufizave të njëpasnjëshme.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli II – Zbatim</span>
+      <p>Gjen kufizat që mungojnë dhe vazhdon vargje lineare numerike duke zbatuar rregullin e formimit.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli III – Arsyetim</span>
+      <p>Analizon vargje numerike, zbulon rregullin e tyre dhe zgjidh problema që lidhen me situata praktike.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë është një varg numerik?</h2>
+  <p>
+    Një <strong>varg numerik</strong> është një renditje numrash sipas një
+    rregulli të caktuar. Çdo numër i vargut quhet <strong>kufizë</strong>.
+  </p>
+  <p>Për shembull, shiko vargun:</p>
+  <div class="sequence">
+    <span class="term">3</span>
+    <span class="arrow">→</span>
+    <span class="term">6</span>
+    <span class="arrow">→</span>
+    <span class="term">9</span>
+    <span class="arrow">→</span>
+    <span class="term">12</span>
+    <span class="arrow">→</span>
+    <span class="term">15</span>
+  </div>
+  <p>
+    Në këtë varg, çdo kufizë merret duke i shtuar 3 kufizës pararendëse.
+    Pra, rregulli i formimit është: <strong>shto 3</strong>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Pozicioni</th>
+        <th>1</th>
+        <th>2</th>
+        <th>3</th>
+        <th>4</th>
+        <th>5</th>
+      </tr>
+      <tr>
+        <th>Kufiza</th>
+        <td>3</td>
+        <td>6</td>
+        <td>9</td>
+        <td>12</td>
+        <td>15</td>
+      </tr>
+    </table>
+  </div>
+  <div class="note">
+    Pozicioni tregon vendin që zë një kufizë në varg. Për shembull,
+    numri 9 është kufiza e tretë, ndërsa numri 15 është kufiza e pestë.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Vargjet lineare numerike</h2>
+  <p>
+    Një varg quhet <strong>varg linear numerik</strong> kur ndryshesa
+    ndërmjet çdo dy kufizave të njëpasnjëshme është e njëjtë.
+    Kjo ndryshesë quhet <strong>ndryshesa e përbashkët</strong>.
+  </p>
+  <div class="formula">
+    d = kufiza pasuese − kufiza pararendëse
+  </div>
+  <p>
+    Nëse ndryshesa është pozitive, vargu rritet. Nëse është negative,
+    vargu zvogëlohet. Nëse ndryshesa është zero, të gjitha kufizat janë të barabarta.
+  </p>
+  <h3>Shembulli 1 – Varg rritës</h3>
+  <div class="sequence">
+    <span class="term">4</span><span class="arrow">→</span>
+    <span class="term">9</span><span class="arrow">→</span>
+    <span class="term">14</span><span class="arrow">→</span>
+    <span class="term">19</span><span class="arrow">→</span>
+    <span class="term">24</span>
+  </div>
+  <div class="example">
+    <div class="example-title">Zgjidhja hap pas hapi</div>
+    <ol class="steps">
+      <li>Gjejmë ndryshesën ndërmjet kufizave të para: 9 − 4 = 5.</li>
+      <li>Kontrollojmë kufizat e tjera: 14 − 9 = 5.</li>
+      <li>Vazhdojmë kontrollin: 19 − 14 = 5 dhe 24 − 19 = 5.</li>
+      <li>Ndryshesa është gjithmonë 5.</li>
+    </ol>
+    <div class="formula">
+      d = 5
+    </div>
+    <strong>Pra, vargu është linear dhe rregulli i tij është: shto 5.</strong>
+  </div>
+  <h3>Shembulli 2 – Varg zvogëlues</h3>
+  <div class="sequence">
+    <span class="term">35</span><span class="arrow">→</span>
+    <span class="term">29</span><span class="arrow">→</span>
+    <span class="term">23</span><span class="arrow">→</span>
+    <span class="term">17</span><span class="arrow">→</span>
+    <span class="term">11</span>
+  </div>
+  <div class="example">
+    <div class="example-title">Zgjidhja</div>
+    <p>29 − 35 = −6</p>
+    <p>23 − 29 = −6</p>
+    <p>17 − 23 = −6</p>
+    <p>11 − 17 = −6</p>
+    <div class="formula">d = −6</div>
+    <strong>Rregulli: zbrit 6 nga kufiza pararendëse.</strong>
+  </div>
+  <h3>Shembulli 3 – Varg me ndryshesë zero</h3>
+  <div class="sequence">
+    <span class="term">8</span><span class="arrow">→</span>
+    <span class="term">8</span><span class="arrow">→</span>
+    <span class="term">8</span><span class="arrow">→</span>
+    <span class="term">8</span>
+  </div>
+  <p>
+    Ndryshesa ndërmjet kufizave është 8 − 8 = 0.
+    Ky është gjithashtu varg linear numerik, me ndryshesë të përbashkët zero.
+  </p>
+</section>
+<section class="card">
+  <h2>3. Si përcaktohet nëse një varg është linear?</h2>
+  <p>
+    Për të kontrolluar nëse një varg është linear, llogarisim ndryshesat
+    ndërmjet kufizave të njëpasnjëshme. Nëse ato janë të gjitha të barabarta,
+    vargu është linear.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 4</div>
+    <p>Shqyrto vargun: 2, 5, 9, 14, 20.</p>
+    <p>Llogarisim ndryshesat:</p>
+    <ul>
+      <li>5 − 2 = 3</li>
+      <li>9 − 5 = 4</li>
+      <li>14 − 9 = 5</li>
+      <li>20 − 14 = 6</li>
+    </ul>
+    <div class="warning">
+      Ndryshesat nuk janë të barabarta. Prandaj, ky varg nuk është linear numerik.
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-title">Shembulli 5</div>
+    <p>Shqyrto vargun: 7, 11, 15, 19, 23.</p>
+    <ul>
+      <li>11 − 7 = 4</li>
+      <li>15 − 11 = 4</li>
+      <li>19 − 15 = 4</li>
+      <li>23 − 19 = 4</li>
+    </ul>
+    <div class="note">
+      Të gjitha ndryshesat janë të barabarta me 4.
+      Pra, vargu është linear numerik me ndryshesë të përbashkët d = 4.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Gjetja e kufizave që mungojnë</h2>
+  <p>
+    Kur në një varg mungojnë disa kufiza, përdorim ndryshesën e përbashkët
+    për t'i gjetur ato.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 6</div>
+    <p>Plotëso vargun:</p>
+    <div class="sequence">
+      <span class="term">6</span><span class="arrow">→</span>
+      <span class="term">10</span><span class="arrow">→</span>
+      <span class="term">?</span><span class="arrow">→</span>
+      <span class="term">18</span><span class="arrow">→</span>
+      <span class="term">?</span>
+    </div>
+    <p><strong>Hapi 1:</strong> Gjejmë ndryshesën: 10 − 6 = 4.</p>
+    <p><strong>Hapi 2:</strong> Shtojmë 4 për çdo kufizë pasuese.</p>
+    <ul>
+      <li>Kufiza e tretë: 10 + 4 = 14.</li>
+      <li>Kufiza e pestë: 18 + 4 = 22.</li>
+    </ul>
+    <div class="formula">
+      6, 10, 14, 18, 22
+    </div>
+    <strong>Përgjigjja: kufizat që mungojnë janë 14 dhe 22.</strong>
+  </div>
+  <div class="example">
+    <div class="example-title">Shembulli 7 – Gjetja e ndryshesës nga dy kufiza jo të njëpasnjëshme</div>
+    <p>
+      Në një varg linear, kufiza e dytë është 12 dhe kufiza e pestë është 27.
+      Gjej ndryshesën e përbashkët.
+    </p>
+    <ol class="steps">
+      <li>Nga kufiza e dytë deri te kufiza e pestë ka tri hapa.</li>
+      <li>Ndryshimi i vlerës është 27 − 12 = 15.</li>
+      <li>Ndryshesa për çdo hap është 15 : 3 = 5.</li>
+    </ol>
+    <div class="formula">
+      d = 5
+    </div>
+    <p>Vargu fillon kështu: 7, 12, 17, 22, 27, ...</p>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Situatë problemore – Kursimi javor</h2>
+  <p>
+    Ardi vendos të kursejë para çdo javë. Në javën e parë kursen 20 euro.
+    Çdo javë pasuese kursen 5 euro më shumë se javën pararendëse.
+  </p>
+  <p><strong>Pyetjet:</strong></p>
+  <ol>
+    <li>Sa euro kursen në javën e dytë?</li>
+    <li>Sa euro kursen në javën e pestë?</li>
+    <li>Sa është ndryshesa e përbashkët e vargut?</li>
+    <li>A është ky një varg linear numerik? Argumento.</li>
+  </ol>
+  <div class="example">
+    <div class="example-title">Zgjidhja</div>
+    <p>Java e parë: 20 euro.</p>
+    <p>Çdo javë shtohen 5 euro.</p>
+    <div class="sequence">
+      <span class="term">20</span><span class="arrow">→</span>
+      <span class="term">25</span><span class="arrow">→</span>
+      <span class="term">30</span><span class="arrow">→</span>
+      <span class="term">35</span><span class="arrow">→</span>
+      <span class="term">40</span>
+    </div>
+    <ul>
+      <li>Java e dytë: 25 euro.</li>
+      <li>Java e pestë: 40 euro.</li>
+      <li>Ndryshesa: d = 5 euro.</li>
+      <li>Vargu është linear, sepse çdo javë shuma rritet me të njëjtën vlerë.</li>
+    </ul>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ushtrime për punë të pavarur</h2>
+  <h3>Niveli I – Njohje dhe kuptim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 1</span>
+    <p>Gjej ndryshesën e përbashkët të vargut: 8, 13, 18, 23, 28.</p>
+    <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s1">
+      13 − 8 = 5; 18 − 13 = 5; 23 − 18 = 5.
+      <br><strong>d = 5.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 2</span>
+    <p>Vazhdo vargun me tri kufiza: 42, 36, 30, 24, ...</p>
+    <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s2">
+      Ndryshesa është −6. Kufizat pasuese janë:
+      <strong>18, 12, 6.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 3</span>
+    <p>Plotëso kufizat që mungojnë: 5, 9, __, 17, __, 25.</p>
+    <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s3">
+      Ndryshesa është 4. Vargu i plotë është:
+      <strong>5, 9, 13, 17, 21, 25.</strong>
+    </div>
+  </div>
+  <h3>Niveli II – Zbatim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 4</span>
+    <p>
+      Kontrollo nëse vargu 4, 10, 16, 22, 28 është linear.
+      Gjej ndryshesën e përbashkët dhe shkruaj tri kufizat pasuese.
+    </p>
+    <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s4">
+      Ndryshesat janë:
+      10 − 4 = 6; 16 − 10 = 6; 22 − 16 = 6; 28 − 22 = 6.
+      <br>Vargu është linear me d = 6.
+      <br>Kufizat pasuese janë <strong>34, 40, 46.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 5</span>
+    <p>
+      Në një varg linear, kufiza e tretë është 14 dhe ndryshesa e përbashkët
+      është 4. Gjej pesë kufizat e para.
+    </p>
+    <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s5">
+      Duke zbritur 4 gjejmë kufizat pararendëse:
+      <br>Kufiza e dytë = 14 − 4 = 10.
+      <br>Kufiza e parë = 10 − 4 = 6.
+      <br>Duke shtuar 4 gjejmë kufizat pasuese: 18 dhe 22.
+      <br><strong>Vargu: 6, 10, 14, 18, 22.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 6</span>
+    <p>
+      Në një varg linear, kufiza e dytë është 17 dhe kufiza e gjashtë është 37.
+      Gjej ndryshesën e përbashkët dhe kufizën e parë.
+    </p>
+    <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s6">
+      Nga kufiza e dytë deri te e gjashta ka 4 hapa.
+      <br>37 − 17 = 20.
+      <br>d = 20 : 4 = 5.
+      <br>Kufiza e parë = 17 − 5 = 12.
+      <br><strong>d = 5 dhe kufiza e parë është 12.</strong>
+    </div>
+  </div>
+  <h3>Niveli III – Arsyetim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 7</span>
+    <p>
+      Një varg linear fillon me numrin 7. Kufiza e pestë është 31.
+      Gjej ndryshesën e përbashkët dhe shkruaj shtatë kufizat e para.
+    </p>
+    <button onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s7">
+      Nga kufiza e parë deri te e pesta ka 4 hapa.
+      <br>31 − 7 = 24.
+      <br>d = 24 : 4 = 6.
+      <br>Vargu është:
+      <strong>7, 13, 19, 25, 31, 37, 43.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 8</span>
+    <p>
+      Një varg linear ka kufizën e katërt 18 dhe kufizën e shtatë 6.
+      Gjej ndryshesën e përbashkët dhe tri kufizat e para.
+    </p>
+    <button onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s8">
+      Nga kufiza e katërt deri te e shtata ka 3 hapa.
+      <br>6 − 18 = −12.
+      <br>d = −12 : 3 = −4.
+      <br>Kufiza e tretë = 18 − (−4) = 22.
+      <br>Kufiza e dytë = 22 − (−4) = 26.
+      <br>Kufiza e parë = 26 − (−4) = 30.
+      <br><strong>Tri kufizat e para: 30, 26, 22.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 9</span>
+    <p>
+      Një nxënës pohon se vargu 3, 7, 12, 16, 21 është linear.
+      A është i saktë pohimi i tij? Argumento duke llogaritur ndryshesat.
+    </p>
+    <button onclick="toggleSolution('s9')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s9">
+      Ndryshesat janë:
+      <br>7 − 3 = 4
+      <br>12 − 7 = 5
+      <br>16 − 12 = 4
+      <br>21 − 16 = 5
+      <br>Ndryshesat nuk janë të barabarta.
+      <strong>Pohimi nuk është i saktë; vargu nuk është linear.</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje. Çdo përgjigje e saktë vlerësohet me 1 pikë.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Çfarë është një varg numerik?</strong>
+      <label><input type="radio" name="q1" value="a"> Një renditje numrash sipas një rregulli</label>
+      <label><input type="radio" name="q1" value="b"> Një grup numrash të vendosur rastësisht</label>
+      <label><input type="radio" name="q1" value="c"> Një veprim matematikor</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Cila është ndryshesa e përbashkët e vargut 6, 10, 14, 18?</strong>
+      <label><input type="radio" name="q2" value="a"> 2</label>
+      <label><input type="radio" name="q2" value="b"> 4</label>
+      <label><input type="radio" name="q2" value="c"> 6</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Cila është kufiza pasuese e vargut 31, 26, 21, 16?</strong>
+      <label><input type="radio" name="q3" value="a"> 12</label>
+      <label><input type="radio" name="q3" value="b"> 10</label>
+      <label><input type="radio" name="q3" value="c"> 11</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Cili nga vargjet e mëposhtme është linear?</strong>
+      <label><input type="radio" name="q4" value="a"> 2, 4, 7, 11</label>
+      <label><input type="radio" name="q4" value="b"> 5, 9, 13, 17</label>
+      <label><input type="radio" name="q4" value="c"> 1, 3, 6, 10</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Në një varg linear, kufiza e dytë është 9 dhe ndryshesa është 3. Sa është kufiza e pestë?</strong>
+      <label><input type="radio" name="q5" value="a"> 15</label>
+      <label><input type="radio" name="q5" value="b"> 18</label>
+      <label><input type="radio" name="q5" value="c"> 21</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Nëse ndryshesa e përbashkët është −7, si ndryshon vargu?</strong>
+      <label><input type="radio" name="q6" value="a"> Rritet me 7</label>
+      <label><input type="radio" name="q6" value="b"> Zvogëlohet me 7</label>
+      <label><input type="radio" name="q6" value="c"> Mbetet i pandryshuar</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo kuizin</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>8. Përmbledhje</h2>
+  <ul>
+    <li>Vargu numerik është renditje numrash sipas një rregulli të caktuar.</li>
+    <li>Çdo numër në varg quhet kufizë.</li>
+    <li>Ndryshesa e përbashkët gjendet duke zbritur një kufizë nga kufiza pasuese.</li>
+    <li>Një varg është linear kur ndryshesat ndërmjet kufizave të njëpasnjëshme janë të barabarta.</li>
+    <li>Ndryshesa pozitive tregon varg rritës, ndërsa ndryshesa negative tregon varg zvogëlues.</li>
+    <li>Për të gjetur kufizat që mungojnë, zbatojmë të njëjtën ndryshesë në çdo hap.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>9. Gabime të shpeshta</h2>
+  <ul>
+    <li><strong>Ngatërrimi i kufizave me pozicionet:</strong> numri 12 mund të jetë kufiza e katërt, por pozicioni i tij është 4.</li>
+    <li><strong>Ndryshimi i shenjës:</strong> në vargjet zvogëluese duhet të ruhet shenja negative e ndryshesës.</li>
+    <li><strong>Kontrolli vetëm i dy kufizave:</strong> për të vërtetuar se vargu është linear, duhen kontrolluar të gjitha ndryshesat e njëpasnjëshme.</li>
+    <li><strong>Harrimi i numrit të hapave:</strong> ndërmjet kufizës së dytë dhe së pestë ka tri hapa, jo pesë.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>10. Detyrë shtëpie</h2>
+  <ol>
+    <li>Gjej ndryshesën e përbashkët të vargut: 12, 17, 22, 27, 32.</li>
+    <li>Vazhdo vargun me katër kufiza: 50, 43, 36, 29, ...</li>
+    <li>Plotëso vargun: 11, __, 19, __, 27, 31.</li>
+    <li>Në një varg linear, kufiza e tretë është 16 dhe ndryshesa është 5. Gjej kufizën e parë dhe të gjashtën.</li>
+    <li>Kufiza e dytë e një vargu linear është 8 dhe kufiza e pestë është 23. Gjej ndryshesën dhe kufizën e parë.</li>
+    <li>Shqyrto vargun 2, 6, 11, 17, 24. Përcakto nëse është linear dhe argumento përgjigjen.</li>
+    <li>Një teatër ka 12 vende në rreshtin e parë dhe çdo rresht pasues ka 3 vende më shumë. Sa vende ka rreshti i shtatë?</li>
+    <li>Formulo vetë një varg linear zvogëlues me të paktën gjashtë kufiza dhe shpjego rregullin e formimit.</li>
+  </ol>
+</section>
+<a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</main>
+<footer>
+  © 2026 EDU SCIENCE | Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function toggleSolution(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const answers={
+    q1:"a",
+    q2:"b",
+    q3:"c",
+    q4:"b",
+    q5:"b",
+    q6:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=6;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(unanswered>0){
+    result.style.background="#fff6e8";
+    result.style.color="#805313";
+    result.innerHTML="Ju lutem, plotësoni të gjitha pyetjet. Keni lënë pa përgjigje "+unanswered+" pyetje.";
+    return;
+  }
+  let message="";
+  if(score===6){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë vargjet lineare numerike.";
+  }else if(score>=4){
+    message="Rezultat i mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message="Rikthehu te shpjegimet dhe shembujt, pastaj provo përsëri.";
+  }
+  result.style.background="#e9faf7";
+  result.style.color="#075e52";
+  result.innerHTML="Rezultati: "+score+" / 6 pikë.<br>"+message;
+}
+</script>
+</body>
+</html>
