@@ -18,9 +18,7 @@
     --white:#ffffff;
 }
 
-* {
-    box-sizing:border-box;
-}
+* {box-sizing:border-box;}
 
 body {
     margin:0;
@@ -80,9 +78,7 @@ body {
     font-weight:bold;
 }
 
-.nav-links a:hover {
-    color:var(--cyan);
-}
+.nav-links a:hover {color:var(--cyan);}
 
 /* HERO */
 
@@ -162,7 +158,7 @@ body {
     top:65px;
     left:91px;
     background:linear-gradient(135deg,#59d9f4,#1677d2);
-    transform:rotate(-30deg) skew(0deg,0deg);
+    transform:rotate(-30deg);
     border:2px solid #a6efff;
     box-shadow:inset -18px -10px 0 #0d579e,
                inset 18px 10px 0 #78e5fa;
@@ -312,9 +308,7 @@ body {
     margin-top:4px;
 }
 
-.lesson-list {
-    padding:8px 14px;
-}
+.lesson-list {padding:8px 14px;}
 
 .lesson {
     display:flex;
@@ -324,9 +318,7 @@ body {
     border-bottom:1px solid #edf1f6;
 }
 
-.lesson:last-child {
-    border-bottom:none;
-}
+.lesson:last-child {border-bottom:none;}
 
 .lesson-number {
     min-width:29px;
@@ -345,6 +337,30 @@ body {
     flex:1;
     font-size:14px;
     line-height:1.5;
+}
+
+.lesson-arrow {
+    color:var(--blue);
+    font-size:18px;
+}
+
+.lesson-link {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex:1;
+    color:var(--text);
+    text-decoration:none;
+}
+
+.lesson-link:hover .lesson-name {
+    color:var(--blue);
+    text-decoration:underline;
+}
+
+.lesson-link:hover .lesson-number {
+    background:var(--blue);
+    color:white;
 }
 
 .lesson-arrow {
@@ -451,20 +467,14 @@ footer {
     line-height:1.7;
 }
 
+footer .creator {margin:8px 0 0;}
+
 /* RESPONSIVE */
 
 @media(max-width:850px) {
-    .container {
-        grid-template-columns:1fr;
-    }
-
-    .hero {
-        grid-template-columns:1fr 0.8fr;
-    }
-
-    .hero h1 {
-        font-size:30px;
-    }
+    .container {grid-template-columns:1fr;}
+    .hero {grid-template-columns:1fr 0.8fr;}
+    .hero h1 {font-size:30px;}
 }
 
 @media(max-width:600px) {
@@ -485,39 +495,27 @@ footer {
         padding:35px 18px 15px;
     }
 
-    .hero h1 {
-        font-size:28px;
-    }
+    .hero h1 {font-size:28px;}
 
     .hero p {
         margin-left:auto;
         margin-right:auto;
     }
 
-    .hero-visual {
-        min-height:205px;
-    }
+    .hero-visual {min-height:205px;}
 
-    .geometry-scene {
-        transform:scale(.85);
-    }
+    .geometry-scene {transform:scale(.85);}
 
     .container {
         margin:22px auto;
         padding:0 13px;
     }
 
-    .panel {
-        padding:18px 14px;
-    }
+    .panel {padding:18px 14px;}
 
-    .material-grid {
-        grid-template-columns:1fr 1fr;
-    }
+    .material-grid {grid-template-columns:1fr 1fr;}
 
-    .lesson-name {
-        font-size:13px;
-    }
+    .lesson-name {font-size:13px;}
 }
 </style>
 </head>
@@ -566,240 +564,297 @@ footer {
 
 <main class="container">
 
-    <!-- TEMAT MESIMORE -->
+<section>
 
-    <section>
-        <div class="panel">
-            <h2 class="section-heading">
-                <span class="section-icon">📚</span>
-                Temat mësimore
-            </h2>
+<div class="panel">
+<h2 class="section-heading">
+<span class="section-icon">📚</span>
+Temat mësimore
+</h2>
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    ALGJEBËR – Ekuacionet
-                    <span class="chapter-subtitle">Kapitulli 8</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Zgjidhja e ekuacioneve duke përdorur operatorët e kundërt</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Zgjidhja e ekuacioneve me të panjohurën vetëm nga njëra anë</span></div>
-                    <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Zgjidhja e ekuacioneve me ndryshore në të dyja anët</span></div>
-                    <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Zgjidhja e problemave me shtrim ekuacionesh</span></div>
-                    <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-                </div>
-            </div>
+<!-- KAPITULLI 8 – LIDHJET E TEMAVE -->
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    GJEOMETRI – Ndërtimet dhe kongruenca
-                    <span class="chapter-subtitle">Kapitulli 9</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Ndërtime gjeometrike</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Lartësitë, mesoret dhe përgjysmoret e trekëndëshit</span></div>
-                    <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Kongruenca – kriteri i parë i kongruencës së trekëndëshave</span></div>
-                    <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Kriteri i dytë i kongruencës së trekëndëshave</span></div>
-                    <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Kriteri i tretë i kongruencës së trekëndëshave</span></div>
-                    <div class="lesson"><span class="lesson-number">6</span><span class="lesson-name">Ushtrime me kriteret e kongruencës së trekëndëshave</span></div>
-                    <div class="lesson"><span class="lesson-number">7</span><span class="lesson-name">Rrethi</span></div>
-                    <div class="lesson"><span class="lesson-number">8</span><span class="lesson-name">Shkalla e zvogëlimit</span></div>
-                    <div class="lesson"><span class="lesson-number">9</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-                </div>
-            </div>
+<div class="chapter">
+<div class="chapter-title">
+ALGJEBËR – Ekuacionet
+<span class="chapter-subtitle">Kapitulli 8</span>
+</div>
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    STATISTIKË – Paraqitja e të dhënave
-                    <span class="chapter-subtitle">Kapitulli 10</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Diagramet e dendurive për të dhënat e grupuara</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Diagrami rrethor</span></div>
-                    <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Grafikët me vija</span></div>
-                    <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Përmbledhje e paraqitjes së të dhënave statistikore në mënyra të ndryshme</span></div>
-                    <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-                </div>
-            </div>
+<div class="lesson-list">
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    MATJA – Perimetri dhe syprina
-                    <span class="chapter-subtitle">Kapitulli 11</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Rrethi dhe perimetri i tij</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Syprina e paralelogramit</span></div>
-                    <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Syprina e trekëndëshit</span></div>
-                    <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Syprina e trapezit</span></div>
-                    <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Syprina e qarkut të rrethit</span></div>
-                    <div class="lesson"><span class="lesson-number">6</span><span class="lesson-name">Syprina e figurave të përbëra</span></div>
-                    <div class="lesson"><span class="lesson-number">7</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-                </div>
-            </div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-zgjidhja-e-kuacioneve-operatoret-e-kundert.html">
+<span class="lesson-number">1</span>
+<span class="lesson-name">Zgjidhja e ekuacioneve duke përdorur operatorët e kundërt</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    ALGJEBËR – Formulat
-                    <span class="chapter-subtitle">Kapitulli 12</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Formulat</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Zëvendësimi në formulë i vlerave të ndryshoreve</span></div>
-                    <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Zëvendësime të tjera të shkronjave në formula</span></div>
-                    <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-                </div>
-            </div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-zgjidhja-e-ekuacioneve-me-te-panjohuren-ne-njeren-ane.html">
+<span class="lesson-number">2</span>
+<span class="lesson-name">Zgjidhja e ekuacioneve me të panjohurën vetëm nga njëra anë</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    GJEOMETRI – Shndërrimet gjeometrike
-                    <span class="chapter-subtitle">Kapitulli 13</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Shndërrimet gjeometrike që prodhojnë figura kongruente</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Zmadhimi dhe zvogëlimi</span></div>
-                </div>
-            </div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-zgjidhja-e-ekuacioneve-me-ndryshore-ne-te-dyja-anet.html">
+<span class="lesson-number">3</span>
+<span class="lesson-name">Zgjidhja e ekuacioneve me ndryshore në të dyja anët</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    ALGJEBËR – Koordinatat
-                    <span class="chapter-subtitle">Kapitulli 13</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Koordinatat e mesit të segmentit</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-                </div>
-            </div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-zgjidhja-e-problemave-me-shtrim-ekuacionesh.html">
+<span class="lesson-number">4</span>
+<span class="lesson-name">Zgjidhja e problemave me shtrim ekuacionesh</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
 
-            <div class="chapter">
-                <div class="chapter-title">
-                    ALGJEBËR – Vargjet
-                    <span class="chapter-subtitle">Kapitulli 14</span>
-                </div>
-                <div class="lesson-list">
-                    <div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Vargjet lineare numerike</span></div>
-                    <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Vargje lineare me modele figurash</span></div>
-                    <div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Kufiza e n-të në një varg aritmetik numrash</span></div>
-                    <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
-                </div>
-            </div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-ushtrime-per-perforcimin-e-njohurive-ekuacionet.html">
+<span class="lesson-number">5</span>
+<span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
 
-        </div>
+</div>
+</div>
 
-        <!-- PROJEKTI DHE TESTI -->
+<!-- KAPITULLI 9 -->
 
-        <div class="panel">
-            <h2 class="section-heading">
-                <span class="section-icon">🚀</span>
-                Projekt dhe vlerësim
-            </h2>
+<div class="chapter">
+<div class="chapter-title">
+GJEOMETRI – Ndërtimet dhe kongruenca
+<span class="chapter-subtitle">Kapitulli 9</span>
+</div>
+<div class="lesson-list">
+<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Ndërtime gjeometrike</span></div>
+<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Lartësitë, mesoret dhe përgjysmoret e trekëndëshit</span></div>
+<div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Kongruenca – kriteri i parë i kongruencës së trekëndëshave</span></div>
+<div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Kriteri i dytë i kongruencës së trekëndëshave</span></div>
+<div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Kriteri i tretë i kongruencës së trekëndëshave</span></div>
+<div class="lesson"><span class="lesson-number">6</span><span class="lesson-name">Ushtrime me kriteret e kongruencës së trekëndëshave</span></div>
+<div class="lesson"><span class="lesson-number">7</span><span class="lesson-name">Rrethi</span></div>
+<div class="lesson"><span class="lesson-number">8</span><span class="lesson-name">Shkalla e zvogëlimit</span></div>
+<div class="lesson"><span class="lesson-number">9</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
+</div>
+</div>
 
-            <div class="special-card">
-                <span class="special-label">PROJEKT SMART</span>
-                <h3>Paraqitja dhe përpunimi i të dhënave</h3>
-                <p>
-                    Projekt praktik për mbledhjen, organizimin,
-                    paraqitjen dhe interpretimin e të dhënave
-                    përmes grafikëve dhe diagrameve statistikore.
-                </p>
-            </div>
+<!-- KAPITULLI 10 -->
 
-            <div class="special-card test-card">
-                <span class="special-label">VLERËSIM</span>
-                <h3>Test – Matematikë Klasa 8</h3>
-                <p>
-                    Test për vlerësimin e njohurive dhe aftësive
-                    të fituara gjatë temave mësimore.
-                </p>
-            </div>
-        </div>
-    </section>
+<div class="chapter">
+<div class="chapter-title">
+STATISTIKË – Paraqitja e të dhënave
+<span class="chapter-subtitle">Kapitulli 10</span>
+</div>
+<div class="lesson-list">
+<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Diagramet e dendurive për të dhënat e grupuara</span></div>
+<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Diagrami rrethor</span></div>
+<div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Grafikët me vija</span></div>
+<div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Përmbledhje e paraqitjes së të dhënave statistikore në mënyra të ndryshme</span></div>
+<div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
+</div>
+</div>
 
-    <!-- MATERIALET -->
+<!-- KAPITULLI 11 -->
 
-    <aside>
-        <div class="panel">
-            <h2 class="section-heading">
-                <span class="section-icon">🎓</span>
-                Materiale mësimore
-            </h2>
+<div class="chapter">
+<div class="chapter-title">
+MATJA – Perimetri dhe syprina
+<span class="chapter-subtitle">Kapitulli 11</span>
+</div>
+<div class="lesson-list">
+<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Rrethi dhe perimetri i tij</span></div>
+<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Syprina e paralelogramit</span></div>
+<div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Syprina e trekëndëshit</span></div>
+<div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Syprina e trapezit</span></div>
+<div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Syprina e qarkut të rrethit</span></div>
+<div class="lesson"><span class="lesson-number">6</span><span class="lesson-name">Syprina e figurave të përbëra</span></div>
+<div class="lesson"><span class="lesson-number">7</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
+</div>
+</div>
 
-            <div class="material-grid">
-                <div class="material">
-                    <div class="material-icon">📖</div>
-                    <h3>Shpjegime</h3>
-                    <p>Mësime të qarta dhe shembuj të zgjidhur.</p>
-                    <span class="status">Në përgatitje</span>
-                </div>
+<!-- KAPITULLI 12 -->
 
-                <div class="material">
-                    <div class="material-icon">✏️</div>
-                    <h3>Ushtrime</h3>
-                    <p>Ushtrime për praktikë dhe përforcim.</p>
-                    <span class="status">Në përgatitje</span>
-                </div>
+<div class="chapter">
+<div class="chapter-title">
+ALGJEBËR – Formulat
+<span class="chapter-subtitle">Kapitulli 12</span>
+</div>
+<div class="lesson-list">
+<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Formulat</span></div>
+<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Zëvendësimi në formulë i vlerave të ndryshoreve</span></div>
+<div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Zëvendësime të tjera të shkronjave në formula</span></div>
+<div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
+</div>
+</div>
 
-                <div class="material">
-                    <div class="material-icon">🎬</div>
-                    <h3>Video</h3>
-                    <p>Shpjegime vizuale të koncepteve matematikore.</p>
-                    <span class="status">Në përgatitje</span>
-                </div>
+<!-- KAPITULLI 13 – GJEOMETRI -->
 
-                <div class="material">
-                    <div class="material-icon">🧩</div>
-                    <h3>Kuize</h3>
-                    <p>Sfida për të testuar njohuritë.</p>
-                    <span class="status">Në përgatitje</span>
-                </div>
+<div class="chapter">
+<div class="chapter-title">
+GJEOMETRI – Shndërrimet gjeometrike
+<span class="chapter-subtitle">Kapitulli 13</span>
+</div>
+<div class="lesson-list">
+<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Shndërrimet gjeometrike që prodhojnë figura kongruente</span></div>
+<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Zmadhimi dhe zvogëlimi</span></div>
+</div>
+</div>
 
-                <div class="material">
-                    <div class="material-icon">📄</div>
-                    <h3>Fletë pune</h3>
-                    <p>Materiale për punë individuale dhe në grup.</p>
-                    <span class="status">Në përgatitje</span>
-                </div>
+<!-- KOORDINATAT -->
 
-                <div class="material">
-                    <div class="material-icon">📐</div>
-                    <h3>Gjeometri 3D</h3>
-                    <p>Eksplorim i formave dhe trupave gjeometrikë.</p>
-                    <span class="status">Në përgatitje</span>
-                </div>
-            </div>
-        </div>
+<div class="chapter">
+<div class="chapter-title">
+ALGJEBËR – Koordinatat
+<span class="chapter-subtitle">Kapitulli 13</span>
+</div>
+<div class="lesson-list">
+<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Koordinatat e mesit të segmentit</span></div>
+<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
+</div>
+</div>
 
-        <div class="panel">
-            <h2 class="section-heading">
-                <span class="section-icon">💡</span>
-                Sfida matematikore
-            </h2>
-            <p style="font-size:14px;line-height:1.7;color:#718096;">
-                Matematika nuk është vetëm llogaritje.
-                Ajo na ndihmon të analizojmë, të arsyetojmë
-                dhe të zgjidhim probleme në jetën e përditshme.
-            </p>
-            <div style="background:#edf4fc;padding:15px;border-radius:12px;text-align:center;color:#1677d2;font-size:25px;font-weight:bold;">
-                a² + b² = c²
-            </div>
-            <p style="font-size:12px;color:#718096;text-align:center;">
-                Zbulo lidhjet mes matematikës dhe botës reale!
-            </p>
-        </div>
-    </aside>
+<!-- VARGJET -->
+
+<div class="chapter">
+<div class="chapter-title">
+ALGJEBËR – Vargjet
+<span class="chapter-subtitle">Kapitulli 14</span>
+</div>
+<div class="lesson-list">
+<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Vargjet lineare numerike</span></div>
+<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Vargje lineare me modele figurash</span></div>
+<div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Kufiza e n-të në një varg aritmetik numrash</span></div>
+<div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
+</div>
+</div>
+
+</div>
+
+<!-- PROJEKTI DHE TESTI -->
+
+<div class="panel">
+<h2 class="section-heading">
+<span class="section-icon">🚀</span>
+Projekt dhe vlerësim
+</h2>
+
+<div class="special-card">
+<span class="special-label">PROJEKT SMART</span>
+<h3>Paraqitja dhe përpunimi i të dhënave</h3>
+<p>
+Projekt praktik për mbledhjen, organizimin,
+paraqitjen dhe interpretimin e të dhënave
+përmes grafikëve dhe diagrameve statistikore.
+</p>
+</div>
+
+<div class="special-card test-card">
+<span class="special-label">VLERËSIM</span>
+<h3>Test – Matematikë Klasa 8</h3>
+<p>
+Test për vlerësimin e njohurive dhe aftësive
+të fituara gjatë temave mësimore.
+</p>
+</div>
+</div>
+
+</section>
+
+<!-- MATERIALET -->
+
+<aside>
+
+<div class="panel">
+<h2 class="section-heading">
+<span class="section-icon">🎓</span>
+Materiale mësimore
+</h2>
+
+<div class="material-grid">
+
+<div class="material">
+<div class="material-icon">📖</div>
+<h3>Shpjegime</h3>
+<p>Mësime të qarta dhe shembuj të zgjidhur.</p>
+<span class="status">Në përgatitje</span>
+</div>
+
+<div class="material">
+<div class="material-icon">✏️</div>
+<h3>Ushtrime</h3>
+<p>Ushtrime për praktikë dhe përforcim.</p>
+<span class="status">Në përgatitje</span>
+</div>
+
+<div class="material">
+<div class="material-icon">🎬</div>
+<h3>Video</h3>
+<p>Shpjegime vizuale të koncepteve matematikore.</p>
+<span class="status">Në përgatitje</span>
+</div>
+
+<div class="material">
+<div class="material-icon">🧩</div>
+<h3>Kuize</h3>
+<p>Sfida për të testuar njohuritë.</p>
+<span class="status">Në përgatitje</span>
+</div>
+
+<div class="material">
+<div class="material-icon">📄</div>
+<h3>Fletë pune</h3>
+<p>Materiale për punë individuale dhe në grup.</p>
+<span class="status">Në përgatitje</span>
+</div>
+
+<div class="material">
+<div class="material-icon">📐</div>
+<h3>Gjeometri 3D</h3>
+<p>Eksplorim i formave dhe trupave gjeometrikë.</p>
+<span class="status">Në përgatitje</span>
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<h2 class="section-heading">
+<span class="section-icon">💡</span>
+Sfida matematikore
+</h2>
+<p style="font-size:14px;line-height:1.7;color:#718096;">
+Matematika nuk është vetëm llogaritje.
+Ajo na ndihmon të analizojmë, të arsyetojmë
+dhe të zgjidhim probleme në jetën e përditshme.
+</p>
+<div style="background:#edf4fc;padding:15px;border-radius:12px;text-align:center;color:#1677d2;font-size:25px;font-weight:bold;">
+a² + b² = c²
+</div>
+<p style="font-size:12px;color:#718096;text-align:center;">
+Zbulo lidhjet mes matematikës dhe botës reale!
+</p>
+</div>
+
+</aside>
 
 </main>
 
 <div style="max-width:1250px;margin:0 auto;padding:0 22px 25px;">
-    <a class="back" href="matematike.html">← Kthehu te Matematikë</a>
+<a class="back" href="matematike.html">← Kthehu te Matematikë</a>
 </div>
 
 <footer>
-    <strong>EDU SCIENCE</strong><br>
-    Shkenca përmes dijes dhe teknologjisë.<br>
-    <p class="creator">Krijuar nga Aurel Hada</p>
-    © 2026 EDU SCIENCE
+<strong>EDU SCIENCE</strong><br>
+Shkenca përmes dijes dhe teknologjisë.<br>
+<p class="creator">Krijuar nga Aurel Hada</p>
+© 2026 EDU SCIENCE
 </footer>
 
 </body>
