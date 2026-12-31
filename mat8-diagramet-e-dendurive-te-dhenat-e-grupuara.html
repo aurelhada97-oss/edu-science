@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Diagramet e dendurive për të dhënat e grupuara. Mëso dendurinë, intervalet, ndërtimin dhe interpretimin e histogramit në Matematikë 8.">
+<title>Diagramet e dendurive për të dhënat e grupuara | EDU SCIENCE</title>
+<style>
+:root {
+    --navy:#102b50;
+    --blue:#1677d2;
+    --cyan:#35c6e8;
+    --light:#edf4fc;
+    --text:#26364b;
+    --muted:#718096;
+    --green:#15966b;
+    --orange:#e89a27;
+    --white:#ffffff;
+}
+* {box-sizing:border-box;}
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:var(--text);
+    line-height:1.65;
+}
+.topbar {
+    background:var(--navy);
+    color:white;
+    padding:15px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+.brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    font-size:20px;
+    font-weight:bold;
+}
+.brand-icon {
+    width:42px;
+    height:42px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    font-size:22px;
+}
+.tagline {
+    color:#c5d9ef;
+    font-size:11px;
+    margin-top:3px;
+}
+.back-top {
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    padding:9px 13px;
+    border:1px solid #ffffff55;
+    border-radius:9px;
+}
+.back-top:hover {background:#ffffff18;}
+.hero {
+    background:linear-gradient(120deg,#102b50,#124d82 65%,#1677d2);
+    color:white;
+    padding:42px 7%;
+    position:relative;
+    overflow:hidden;
+}
+.hero-inner {
+    max-width:1150px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+.hero-label {
+    display:inline-block;
+    color:#9ceeff;
+    background:#ffffff18;
+    border:1px solid #ffffff35;
+    border-radius:25px;
+    padding:6px 13px;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+.hero h1 {
+    max-width:780px;
+    font-size:34px;
+    line-height:1.25;
+    margin:17px 0 12px;
+}
+.hero p {
+    max-width:700px;
+    color:#d8e9f8;
+    font-size:15px;
+    margin:0;
+}
+.hero-decoration {
+    position:absolute;
+    right:8%;
+    top:25px;
+    width:190px;
+    height:190px;
+    border:1px solid #ffffff25;
+    border-radius:50%;
+}
+.hero-decoration::before {
+    content:"";
+    position:absolute;
+    inset:25px;
+    border:1px dashed #ffffff55;
+    border-radius:50%;
+}
+.hero-decoration::after {
+    content:"▂ ▅ ▃ ▇";
+    position:absolute;
+    left:30px;
+    top:65px;
+    color:#9ceeff;
+    font-size:27px;
+    letter-spacing:2px;
+}
+.container {
+    max-width:1150px;
+    margin:30px auto;
+    padding:0 20px;
+}
+.panel {
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    margin-bottom:22px;
+    box-shadow:0 5px 22px #102b5010;
+}
+.section-title {
+    color:var(--navy);
+    font-size:21px;
+    margin:0 0 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.section-icon {
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--light);
+    font-size:20px;
+}
+p {margin:10px 0;}
+strong {color:var(--navy);}
+.definition {
+    background:#edf6ff;
+    border-left:4px solid var(--blue);
+    border-radius:10px;
+    padding:16px 18px;
+    margin:16px 0;
+}
+.formula {
+    background:#102b50;
+    color:white;
+    border-radius:12px;
+    padding:17px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin:17px 0;
+    letter-spacing:.3px;
+}
+.formula small {
+    display:block;
+    color:#c5d9ef;
+    font-size:12px;
+    font-weight:normal;
+    margin-top:5px;
+}
+.note {
+    background:#fff7e8;
+    border-left:4px solid var(--orange);
+    padding:14px 16px;
+    border-radius:9px;
+    margin:15px 0;
+}
+.success-note {
+    background:#eaf8f2;
+    border-left:4px solid var(--green);
+    padding:14px 16px;
+    border-radius:9px;
+    margin:15px 0;
+}
+.table-wrap {
+    overflow-x:auto;
+    margin:15px 0;
+}
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:470px;
+    font-size:14px;
+}
+th {
+    background:#eaf2fc;
+    color:var(--navy);
+    text-align:left;
+}
+th,td {
+    padding:11px 12px;
+    border:1px solid #dce6f1;
+}
+tr:nth-child(even) td {background:#f8fbff;}
+.steps {
+    counter-reset:step;
+    list-style:none;
+    padding:0;
+}
+.steps li {
+    counter-increment:step;
+    position:relative;
+    padding:12px 12px 12px 48px;
+    margin:9px 0;
+    background:#f5f8fc;
+    border-radius:10px;
+}
+.steps li::before {
+    content:counter(step);
+    position:absolute;
+    left:12px;
+    top:11px;
+    width:25px;
+    height:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+    color:white;
+    background:var(--blue);
+    font-size:12px;
+    font-weight:bold;
+}
+.chart-box {
+    background:#fbfdff;
+    border:1px solid #dce6f1;
+    border-radius:13px;
+    padding:14px;
+    margin:18px 0;
+}
+.chart-box svg {
+    width:100%;
+    height:auto;
+    display:block;
+}
+.chart-caption {
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:8px;
+}
+.example {
+    border:1px solid #dce8f5;
+    border-radius:13px;
+    padding:18px;
+    margin:15px 0;
+}
+.example h3 {
+    color:var(--blue);
+    font-size:16px;
+    margin:0 0 10px;
+}
+.solution-step {
+    padding:10px 13px;
+    background:#f5f8fc;
+    border-radius:8px;
+    margin:8px 0;
+}
+.result-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+.result-card {
+    background:#f5f8fc;
+    border:1px solid #e2eaf4;
+    border-radius:12px;
+    padding:15px;
+}
+.result-card h3 {
+    color:var(--blue);
+    font-size:14px;
+    margin:0 0 8px;
+}
+.result-card p {
+    font-size:13px;
+    margin:0;
+}
+.exercise {
+    border:1px solid #e0e9f3;
+    border-radius:12px;
+    padding:16px;
+    margin:12px 0;
+}
+.exercise h3 {
+    font-size:15px;
+    color:var(--navy);
+    margin:0 0 8px;
+}
+.solution-button {
+    background:#e8f2ff;
+    color:var(--blue);
+    border:0;
+    padding:9px 13px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:8px;
+}
+.solution-button:hover {background:#d8eaff;}
+.solution {
+    display:none;
+    background:#edf8f3;
+    border-left:3px solid var(--green);
+    padding:12px;
+    margin-top:12px;
+    border-radius:7px;
+    font-size:14px;
+}
+.solution.show {display:block;}
+.quiz-question {
+    background:#f7f9fc;
+    border:1px solid #e3eaf3;
+    border-radius:11px;
+    padding:15px;
+    margin:13px 0;
+}
+.quiz-question p {
+    font-weight:bold;
+    color:var(--navy);
+    margin:0 0 10px;
+}
+.quiz-question label {
+    display:block;
+    font-size:14px;
+    padding:6px 0;
+    cursor:pointer;
+}
+.quiz-question input {margin-right:8px;}
+.quiz-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:17px;
+}
+.quiz-button {
+    border:0;
+    border-radius:9px;
+    padding:11px 17px;
+    background:var(--blue);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+.quiz-button.reset {
+    background:#e9eef5;
+    color:var(--navy);
+}
+#quiz-result {
+    margin-top:15px;
+    padding:13px;
+    border-radius:9px;
+    font-weight:bold;
+    display:none;
+}
+.summary-list li {margin:8px 0;}
+.homework {
+    background:#edf4fc;
+    border-radius:12px;
+    padding:17px 20px;
+}
+footer {
+    background:var(--navy);
+    color:#d5e4f3;
+    text-align:center;
+    padding:24px 15px;
+    font-size:13px;
+}
+footer strong {color:white;}
+@media(max-width:750px) {
+    .hero h1 {font-size:28px;}
+    .hero-decoration {opacity:.3;right:-40px;}
+    .result-grid {grid-template-columns:1fr;}
+    .panel {padding:19px 15px;}
+}
+@media(max-width:520px) {
+    .topbar {
+        padding:13px;
+        flex-direction:column;
+    }
+    .hero {padding:32px 18px;}
+    .hero h1 {font-size:25px;}
+    .container {padding:0 12px;}
+    .formula {font-size:18px;}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <div class="brand">
+            <div class="brand-icon">∑</div>
+            EDU SCIENCE
+        </div>
+        <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+    
+</header>
+<section class="hero">
+    <div class="hero-inner">
+        <span class="hero-label">MATEMATIKË • KLASA 8 • KAPITULLI 10</span>
+        <h1>Diagramet e dendurive për të dhënat e grupuara</h1>
+        <p>
+            Mëso si organizohen të dhënat në intervale, si llogaritet denduria
+            dhe si ndërtohet një histogram për të paraqitur shpërndarjen e tyre.
+        </p>
+    </div>
+    <div class="hero-decoration"></div>
+</section>
+<main class="container">
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">🎯</span>
+        Rezultatet e të nxënit
+    </h2>
+<div class="result-grid">
+    <div class="result-card">
+        <h3>Niveli I – Njohja</h3>
+        <p>
+            Përkufizon të dhënat e grupuara, intervalin klasor,
+            frekuencën dhe dendurinë.
+        </p>
+    </div>
+    <div class="result-card">
+        <h3>Niveli II – Zbatimi</h3>
+        <p>
+            Llogarit gjerësinë e intervaleve dhe dendurinë e tyre,
+            duke ndërtuar një histogram.
+        </p>
+    </div>
+    <div class="result-card">
+        <h3>Niveli III – Arsyetimi</h3>
+        <p>
+            Interpreton diagramin dhe krahason shpërndarjen
+            e të dhënave në intervale të ndryshme.
+        </p>
+    </div>
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">📊</span>
+        1. Çfarë janë të dhënat e grupuara?
+    </h2>
+<p>
+    Kur mbledhim shumë të dhëna numerike, është e vështirë t'i paraqesim
+    të gjitha veçmas. Për këtë arsye, ato mund të organizohen në grupe
+    ose intervale.
+</p>
+<p>
+    Për shembull, nëse regjistrojmë rezultatet e 40 nxënësve në një test,
+    mund t'i ndajmë pikët në intervale si 0–10, 10–20, 20–30 e kështu me radhë.
+</p>
+<div class="definition">
+    <strong>Të dhënat e grupuara</strong> janë të dhëna të organizuara
+    në intervale numerike. Numri i vlerave që ndodhen në secilin interval
+    quhet <strong>frekuencë</strong>.
+</div>
+<p>
+    Çdo interval ka dy kufij. Gjerësia e intervalit përcaktohet
+    duke zbritur kufirin e poshtëm nga kufiri i sipërm.
+</p>
+<div class="formula">
+    Gjerësia e intervalit = Kufiri i sipërm − Kufiri i poshtëm
+</div>
+<div class="example">
+    <h3>Shembull i thjeshtë</h3>
+    <p>Shqyrto intervalin 20–30.</p>
+    <div class="solution-step">
+        Gjerësia = 30 − 20 = <strong>10</strong>
+    </div>
+    <p>
+        Pra, intervali ka gjerësi 10 njësi.
+    </p>
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">📐</span>
+        2. Çfarë është denduria?
+    </h2>
+<p>
+    Kur të gjitha intervalet kanë të njëjtën gjerësi, lartësitë e shtyllave
+    mund të krahasohen drejtpërdrejt sipas frekuencave.
+    Por kur intervalet kanë gjerësi të ndryshme, duhet të përdorim dendurinë.
+</p>
+<div class="definition">
+    <strong>Denduria e frekuencës</strong> tregon sa njësi frekuence
+    i përkasin një njësie të gjerësisë së intervalit.
+</div>
+<div class="formula">
+    Denduria = Frekuenca ÷ Gjerësia e intervalit
+    <small>D = f : g</small>
+</div>
+<p>
+    Ku:
+</p>
+<ul>
+    <li><strong>D</strong> – denduria e frekuencës;</li>
+    <li><strong>f</strong> – frekuenca e intervalit;</li>
+    <li><strong>g</strong> – gjerësia e intervalit.</li>
+</ul>
+<div class="note">
+    <strong>Kujdes!</strong> Denduria nuk është e njëjtë me frekuencën.
+    Kur intervalet kanë gjerësi të ndryshme, lartësia e shtyllës
+    përcaktohet nga denduria, jo thjesht nga frekuenca.
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">🧮</span>
+        3. Shembull i zgjidhur hap pas hapi
+    </h2>
+<p>
+    Në tabelën e mëposhtme paraqiten rezultatet e 46 nxënësve
+    në një test. Pikët janë grupuar në intervale.
+</p>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Intervali i pikëve</th>
+                <th>Gjerësia (g)</th>
+                <th>Frekuenca (f)</th>
+                <th>Denduria (f : g)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0–10</td>
+                <td>10</td>
+                <td>8</td>
+                <td>0,8</td>
+            </tr>
+            <tr>
+                <td>10–20</td>
+                <td>10</td>
+                <td>12</td>
+                <td>1,2</td>
+            </tr>
+            <tr>
+                <td>20–40</td>
+                <td>20</td>
+                <td>16</td>
+                <td>0,8</td>
+            </tr>
+            <tr>
+                <td>40–50</td>
+                <td>10</td>
+                <td>10</td>
+                <td>1,0</td>
+            </tr>
+            <tr>
+                <th>Gjithsej</th>
+                <th>–</th>
+                <th>46</th>
+                <th>–</th>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<h3 style="color:#1677d2;">Llogaritja e dendurive</h3>
+<div class="solution-step">
+    <strong>Intervali 0–10:</strong><br>
+    D = 8 : 10 = <strong>0,8</strong>
+</div>
+<div class="solution-step">
+    <strong>Intervali 10–20:</strong><br>
+    D = 12 : 10 = <strong>1,2</strong>
+</div>
+<div class="solution-step">
+    <strong>Intervali 20–40:</strong><br>
+    D = 16 : 20 = <strong>0,8</strong>
+</div>
+<div class="solution-step">
+    <strong>Intervali 40–50:</strong><br>
+    D = 10 : 10 = <strong>1,0</strong>
+</div>
+<div class="success-note">
+    <strong>Përfundim:</strong> Intervali 10–20 ka dendurinë më të madhe,
+    1,2. Kjo do të thotë se ka përqendrimin më të madh të rezultateve
+    për njësi të gjerësisë së intervalit.
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">📈</span>
+        4. Ndërtimi i diagramit të dendurive
+    </h2>
+<p>
+    Diagrami i dendurive paraqitet me shtylla ngjitur, ku:
+</p>
+<ul>
+    <li>boshti horizontal paraqet intervalet e të dhënave;</li>
+    <li>boshti vertikal paraqet dendurinë;</li>
+    <li>gjerësia e çdo shtylle përfaqëson gjerësinë e intervalit;</li>
+    <li>lartësia e shtyllës përfaqëson dendurinë.</li>
+</ul>
+<div class="chart-box">
+    <svg viewBox="0 0 620 360" role="img" aria-label="Histogram i dendurive për rezultatet e 46 nxënësve">
+        <defs>
+            <linearGradient id="barA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#35c6e8"/>
+                <stop offset="100%" stop-color="#1677d2"/>
+            </linearGradient>
+        </defs>
+        <line x1="65" y1="285" x2="580" y2="285" stroke="#26364b" stroke-width="2"/>
+        <line x1="65" y1="285" x2="65" y2="30" stroke="#26364b" stroke-width="2"/>
+        <g stroke="#dce6f1" stroke-width="1">
+            <line x1="65" y1="225" x2="580" y2="225"/>
+            <line x1="65" y1="165" x2="580" y2="165"/>
+            <line x1="65" y1="105" x2="580" y2="105"/>
+            <line x1="65" y1="45" x2="580" y2="45"/>
+        </g>
+        <g fill="#52657a" font-size="12" text-anchor="end">
+            <text x="55" y="289">0</text>
+            <text x="55" y="229">0,4</text>
+            <text x="55" y="169">0,8</text>
+            <text x="55" y="109">1,2</text>
+            <text x="55" y="49">1,6</text>
+        </g>
+        <rect x="65" y="165" width="103" height="120" fill="url(#barA)" stroke="#ffffff" stroke-width="1"/>
+        <rect x="168" y="105" width="103" height="180" fill="#1677d2" stroke="#ffffff" stroke-width="1"/>
+        <rect x="271" y="165" width="206" height="120" fill="#35a6d8" stroke="#ffffff" stroke-width="1"/>
+        <rect x="477" y="135" width="103" height="150" fill="#1677d2" stroke="#ffffff" stroke-width="1"/>
+        <g fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">
+            <text x="116" y="188">0,8</text>
+            <text x="219" y="128">1,2</text>
+            <text x="374" y="188">0,8</text>
+            <text x="528" y="158">1,0</text>
+        </g>
+        <g fill="#26364b" font-size="12" text-anchor="middle">
+            <text x="116" y="307">0–10</text>
+            <text x="219" y="307">10–20</text>
+            <text x="374" y="307">20–40</text>
+            <text x="528" y="307">40–50</text>
+        </g>
+        <text x="325" y="340" fill="#26364b" font-size="13" text-anchor="middle">Intervalet e pikëve</text>
+        <text x="18" y="165" fill="#26364b" font-size="12" text-anchor="middle" transform="rotate(-90 18 165)">Denduria</text>
+    </svg>
+    <div class="chart-caption">
+        Diagrami i dendurive për tabelën e rezultateve të nxënësve.
+    </div>
+</div>
+<p>
+    Vëre se intervali 20–40 është dy herë më i gjerë se intervalet
+    e tjera. Prandaj edhe shtylla e tij është dy herë më e gjerë,
+    por lartësia e saj është 0,8.
+</p>
+<div class="definition">
+    <strong>Rregull i rëndësishëm:</strong> Në histogramin e dendurive,
+    sipërfaqja e çdo shtylle përfaqëson frekuencën e intervalit.
+    Pra:
+    <div class="formula">
+        Sipërfaqja = Gjerësia × Denduria = Frekuenca
+    </div>
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">🔍</span>
+        5. Si interpretohet diagrami?
+    </h2>
+<p>Kur analizojmë një diagram të dendurive, mund të përgjigjemi në pyetje si:</p>
+<ul>
+    <li>Cili interval ka dendurinë më të madhe?</li>
+    <li>Cili interval ka dendurinë më të vogël?</li>
+    <li>Sa është frekuenca e një intervali?</li>
+    <li>Si ndryshon denduria nga një interval në tjetrin?</li>
+</ul>
+<div class="example">
+    <h3>Shembull interpretimi</h3>
+    <p>
+        Nga diagrami i mësipërm, intervali 10–20 ka dendurinë 1,2,
+        ndërsa intervali 0–10 ka dendurinë 0,8.
+    </p>
+    <p>
+        Kjo tregon se për çdo njësi të gjerësisë, intervali 10–20
+        ka përqendrim më të madh të rezultateve.
+    </p>
+    <p>
+        Megjithatë, denduria më e madhe nuk do të thotë gjithmonë
+        frekuencë më e madhe. Për frekuencën duhet të marrim parasysh
+        edhe gjerësinë e intervalit.
+    </p>
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">🌍</span>
+        6. Situatë problemore
+    </h2>
+<p>
+    Një shkollë regjistroi kohën që 40 nxënës shpenzojnë për të arritur
+    nga shtëpia në shkollë. Të dhënat u grupuan në tabelën e mëposhtme.
+</p>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Koha (minuta)</th>
+                <th>Gjerësia</th>
+                <th>Frekuenca</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>0–5</td><td>5</td><td>6</td></tr>
+            <tr><td>5–15</td><td>10</td><td>18</td></tr>
+            <tr><td>15–30</td><td>15</td><td>12</td></tr>
+            <tr><th>Gjithsej</th><th>–</th><th>36</th></tr>
+        </tbody>
+    </table>
+</div>
+<p><strong>Vërejtje:</strong> Tabela përmban gjithsej 36 nxënës.</p>
+<p><strong>Detyra:</strong></p>
+<ol>
+    <li>Llogarit dendurinë për secilin interval.</li>
+    <li>Gjej intervalin me dendurinë më të madhe.</li>
+    <li>Shpjego pse nuk mund të krahasohen vetëm frekuencat për të përcaktuar lartësinë e shtyllave.</li>
+</ol>
+<button class="solution-button" onclick="toggleSolution('problemSolution',this)">
+    Shfaq zgjidhjen
+</button>
+<div class="solution" id="problemSolution">
+    <strong>Intervali 0–5:</strong> D = 6 : 5 = 1,2<br>
+    <strong>Intervali 5–15:</strong> D = 18 : 10 = 1,8<br>
+    <strong>Intervali 15–30:</strong> D = 12 : 15 = 0,8<br><br>
+    Denduria më e madhe është 1,8 dhe i përket intervalit 5–15.
+    Intervalet kanë gjerësi të ndryshme, prandaj lartësitë e shtyllave
+    duhet të përcaktohen sipas dendurive.
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">✏️</span>
+        7. Ushtrime për praktikë
+    </h2>
+<div class="exercise">
+    <h3>Ushtrimi 1 – Gjerësia e intervalit</h3>
+    <p>Gjej gjerësinë e intervalit 25–40.</p>
+    <button class="solution-button" onclick="toggleSolution('sol1',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol1">
+        g = 40 − 25 = <strong>15</strong>.
+    </div>
+</div>
+<div class="exercise">
+    <h3>Ushtrimi 2 – Llogaritja e dendurisë</h3>
+    <p>Një interval ka frekuencë 24 dhe gjerësi 12. Gjej dendurinë.</p>
+    <button class="solution-button" onclick="toggleSolution('sol2',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol2">
+        D = 24 : 12 = <strong>2</strong>.
+    </div>
+</div>
+<div class="exercise">
+    <h3>Ushtrimi 3 – Gjetja e frekuencës</h3>
+    <p>
+        Një interval ka gjerësi 8 dhe denduri 1,5.
+        Gjej frekuencën.
+    </p>
+    <button class="solution-button" onclick="toggleSolution('sol3',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol3">
+        f = D × g = 1,5 × 8 = <strong>12</strong>.
+    </div>
+</div>
+<div class="exercise">
+    <h3>Ushtrimi 4 – Krahasimi i dendurive</h3>
+    <p>
+        Intervali A ka frekuencë 10 dhe gjerësi 5.
+        Intervali B ka frekuencë 18 dhe gjerësi 15.
+        Cili interval ka denduri më të madhe?
+    </p>
+    <button class="solution-button" onclick="toggleSolution('sol4',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol4">
+        D(A) = 10 : 5 = 2.<br>
+        D(B) = 18 : 15 = 1,2.<br>
+        <strong>Intervali A</strong> ka denduri më të madhe.
+    </div>
+</div>
+<div class="exercise">
+    <h3>Ushtrimi 5 – Interpretimi</h3>
+    <p>
+        Një interval ka gjerësi 20 dhe denduri 0,6.
+        Sa është frekuenca e tij?
+    </p>
+    <button class="solution-button" onclick="toggleSolution('sol5',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol5">
+        f = 20 × 0,6 = <strong>12</strong>.
+    </div>
+</div>
+<div class="exercise">
+    <h3>Ushtrimi 6 – Arsyetimi</h3>
+    <p>
+        Dy intervale kanë të njëjtën denduri. I pari ka gjerësi 10,
+        ndërsa i dyti ka gjerësi 20. Cili ka frekuencë më të madhe?
+    </p>
+    <button class="solution-button" onclick="toggleSolution('sol6',this)">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol6">
+        Meqë frekuenca = denduria × gjerësia, intervali i dytë
+        ka frekuencë dy herë më të madhe.
+    </div>
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">🧠</span>
+        8. Kuiz – Kontrollo njohuritë
+    </h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+<form id="quizForm">
+    <div class="quiz-question">
+        <p>1. Si llogaritet gjerësia e intervalit?</p>
+        <label><input type="radio" name="q1" value="a"> Kufiri i poshtëm − kufiri i sipërm</label>
+        <label><input type="radio" name="q1" value="b"> Kufiri i sipërm − kufiri i poshtëm</label>
+        <label><input type="radio" name="q1" value="c"> Frekuenca × denduria</label>
+    </div>
+    <div class="quiz-question">
+        <p>2. Cila është formula e dendurisë?</p>
+        <label><input type="radio" name="q2" value="a"> D = f : g</label>
+        <label><input type="radio" name="q2" value="b"> D = f × g</label>
+        <label><input type="radio" name="q2" value="c"> D = g : f</label>
+    </div>
+    <div class="quiz-question">
+        <p>3. Një interval ka frekuencë 15 dhe gjerësi 5. Sa është denduria?</p>
+        <label><input type="radio" name="q3" value="a"> 3</label>
+        <label><input type="radio" name="q3" value="b"> 5</label>
+        <label><input type="radio" name="q3" value="c"> 10</label>
+    </div>
+    <div class="quiz-question">
+        <p>4. Në histogramin e dendurive, çfarë përfaqëson lartësia e shtyllës?</p>
+        <label><input type="radio" name="q4" value="a"> Gjerësinë e intervalit</label>
+        <label><input type="radio" name="q4" value="b"> Dendurinë</label>
+        <label><input type="radio" name="q4" value="c"> Numrin e intervaleve</label>
+    </div>
+    <div class="quiz-question">
+        <p>5. Një interval ka gjerësi 10 dhe denduri 1,4. Sa është frekuenca?</p>
+        <label><input type="radio" name="q5" value="a"> 1,4</label>
+        <label><input type="radio" name="q5" value="b"> 10</label>
+        <label><input type="radio" name="q5" value="c"> 14</label>
+    </div>
+    <div class="quiz-actions">
+        <button type="button" class="quiz-button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+        <button type="reset" class="quiz-button reset" onclick="resetQuiz()">Rifillo kuizin</button>
+    </div>
+    <div id="quiz-result" aria-live="polite"></div>
+</form>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">📌</span>
+        9. Përmbledhje
+    </h2>
+<ul class="summary-list">
+    <li>Të dhënat e grupuara organizohen në intervale numerike.</li>
+    <li>Frekuenca tregon numrin e vlerave në një interval.</li>
+    <li>Gjerësia e intervalit gjendet duke zbritur kufirin e poshtëm nga ai i sipërm.</li>
+    <li>Denduria llogaritet duke pjesëtuar frekuencën me gjerësinë.</li>
+    <li>Në histogramin e dendurive, lartësia tregon dendurinë.</li>
+    <li>Sipërfaqja e shtyllës përfaqëson frekuencën.</li>
+</ul>
+<div class="note">
+    <strong>Gabim që duhet shmangur:</strong>
+    Mos e ndërto histogramin me lartësi të barabarta me frekuencat
+    kur intervalet kanë gjerësi të ndryshme.
+</div>
+</section>
+<section class="panel">
+    <h2 class="section-title">
+        <span class="section-icon">🏠</span>
+        10. Detyrë shtëpie
+    </h2>
+<div class="homework">
+    <p>
+        Në një bibliotekë u regjistrua numri i librave të lexuar
+        nga nxënësit gjatë një muaji.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Numri i librave</th>
+                    <th>Frekuenca</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0–2</td><td>6</td></tr>
+                <tr><td>2–6</td><td>12</td></tr>
+                <tr><td>6–10</td><td>16</td></tr>
+                <tr><td>10–12</td><td>8</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p><strong>Kërkohet:</strong></p>
+    <ol>
+        <li>Gjej gjerësinë e secilit interval.</li>
+        <li>Llogarit dendurinë e secilit interval.</li>
+        <li>Ndërto histogramin e dendurive.</li>
+        <li>Gjej intervalin me dendurinë më të madhe.</li>
+        <li>Shpjego pse sipërfaqja e shtyllave lidhet me frekuencën.</li>
+    </ol>
+</div>
+</section>
+<div style="text-align:center;padding:5px 0 20px;">
+    <a class="back-top" style="display:inline-block;background:#102b50;" href="matematike-klasa-8.html">
+        ← Kthehu te Klasa 8
+    </a>
+</div>
+</main>
+<footer>
+    <strong>EDU SCIENCE</strong><br>
+    Shkenca përmes dijes dhe teknologjisë.<br>
+    Matematikë – Klasa 8<br>
+    © 2026 EDU SCIENCE
+</footer>
+<script>
+function toggleSolution(id, button) {
+    const solution = document.getElementById(id);
+    const isVisible = solution.classList.toggle("show");
+    button.textContent = isVisible ? "Fshih zgjidhjen" : "Shfaq zgjidhjen";
+}
+function checkQuiz() {
+    const answers = {
+        q1:"b",
+        q2:"a",
+        q3:"a",
+        q4:"b",
+        q5:"c"
+    };
+    let score = 0;
+    let unanswered = 0;
+    for (let question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+    const result = document.getElementById("quiz-result");
+    result.style.display = "block";
+    if (unanswered > 0) {
+        result.style.background = "#fff4df";
+        result.style.color = "#875b0c";
+        result.textContent =
+            "Ke lënë pa përgjigje " + unanswered +
+            " pyetje. Plotësoji të gjitha para kontrollit.";
+        return;
+    }
+    result.style.background = score >= 4 ? "#eaf8f2" : "#fff4df";
+    result.style.color = score >= 4 ? "#13734f" : "#875b0c";
+    result.textContent =
+        "Rezultati: " + score + " nga 5 pikë. " +
+        (score === 5 ? "Shkëlqyeshëm! I ke kuptuar konceptet." :
+        score >= 4 ? "Shumë mirë! Vazhdo të praktikosh." :
+        score >= 3 ? "Rezultat i mirë, por përsërit disa koncepte." :
+        "Përsërit shpjegimin dhe provo përsëri.");
+}
+function resetQuiz() {
+    const result = document.getElementById("quiz-result");
+    result.style.display = "none";
+    result.textContent = "";
+}
+</script>
+</body>
+</html>
