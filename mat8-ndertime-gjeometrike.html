@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ndërtime gjeometrike – Matematikë 8. Mëso ndërtimin e segmenteve, këndeve, përgjysmores dhe figurave gjeometrike me vizatime dhe ushtrime.">
+<title>Ndërtime gjeometrike | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef6ff;
+ --white:#fff;
+ --text:#24364b;
+ --muted:#65758b;
+ --border:#dce7f2;
+ --green:#15966b;
+ --orange:#f0a43c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{
+ font-size:24px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+.header-sub{
+ font-size:12px;
+ color:#c5d8ee;
+}
+.back{
+ display:inline-block;
+ background:#fff;
+ color:var(--navy);
+ padding:10px 17px;
+ border-radius:25px;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px;
+}
+.back:hover{background:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#1677d2);
+ color:white;
+ padding:55px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero-content{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(27px,4vw,43px);margin:0 0 12px}
+.hero p{max-width:700px;color:#e0efff;font-size:17px}
+.hero-symbols{
+ font-size:35px;
+ letter-spacing:15px;
+ color:#8ce9df;
+ margin-top:20px;
+}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ margin-bottom:22px;
+ box-shadow:0 5px 20px rgba(16,43,80,.06);
+ border:1px solid var(--border);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+.tag{
+ display:inline-block;
+ background:#e3f6f4;
+ color:#087d75;
+ padding:5px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+.note{
+ background:#edf6ff;
+ border-left:5px solid var(--blue);
+ padding:15px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.example{
+ background:#f7faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px;
+ margin:15px 0;
+}
+.formula{
+ background:#eaf8f6;
+ color:#075e59;
+ padding:12px;
+ border-radius:9px;
+ text-align:center;
+ font-weight:bold;
+ font-size:18px;
+ margin:12px 0;
+}
+.diagram{
+ background:#f8fbff;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:15px;
+ text-align:center;
+ margin:15px 0;
+}
+.diagram svg{max-width:100%;height:auto}
+.steps{padding-left:22px}
+.steps li{margin:9px 0}
+.result{
+ border-left:4px solid var(--cyan);
+ padding:10px 14px;
+ margin:10px 0;
+ background:#f5fbfb;
+ border-radius:7px;
+}
+.exercise{
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+ margin:12px 0;
+}
+.solution{
+ display:none;
+ background:#eaf8f1;
+ padding:12px;
+ border-radius:8px;
+ margin-top:10px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:10px 16px;
+ background:var(--blue);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:8px;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin:15px 0;
+}
+.quiz-question label{
+ display:block;
+ padding:7px;
+ cursor:pointer;
+}
+#quiz-result{
+ font-weight:bold;
+ margin-top:15px;
+ padding:12px;
+ border-radius:8px;
+}
+footer{
+ background:var(--navy);
+ color:#d9e8f8;
+ text-align:center;
+ padding:25px;
+ margin-top:40px;
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ .hero{padding:38px 6%}
+ .card{padding:19px}
+ .back{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <span class="tag">MATEMATIKË • KLASA 8 • KAPITULLI 9</span>
+  <h1>Ndërtime gjeometrike</h1>
+  <p>
+   Mëso si të ndërtosh segmente, kënde, përgjysmore dhe figura
+   gjeometrike duke përdorur vizoren dhe kompasin.
+  </p>
+  <div class="hero-symbols">△ ── ∠ ⊥ ◯</div>
+ </div>
+</section>
+<main class="container">
+<section class="card">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Një arkitekt dëshiron të projektojë një kopsht trekëndor.
+  Ai ka përcaktuar gjatësitë e tri anëve, por duhet ta vizatojë
+  figurën me saktësi përpara se të fillojë ndërtimi.
+ </p>
+ <p>
+  Si mund të ndërtohet trekëndëshi vetëm me vizore dhe kompas?
+  Si mund të sigurohemi që gjatësitë dhe këndet janë të sakta?
+ </p>
+ <div class="note">
+  <strong>Problemi kryesor:</strong> Ndërtimet gjeometrike na lejojnë
+  të krijojmë figura të sakta duke përdorur mjete të thjeshta
+  dhe rregulla matematikore.
+ </div>
+</section>
+<section class="card">
+ <h2>2. Çfarë janë ndërtimet gjeometrike?</h2>
+ <p>
+  Ndërtimet gjeometrike janë vizatime të sakta të figurave
+  gjeometrike, të realizuara sipas rregullave matematikore.
+ </p>
+ <h3>Veglat kryesore</h3>
+ <ul>
+  <li><strong>Vizorja:</strong> përdoret për të vizatuar segmente dhe drejtëza.</li>
+  <li><strong>Kompasi:</strong> përdoret për të vizatuar rrathë dhe për të transferuar largësi.</li>
+  <li><strong>Raportori:</strong> përdoret për të matur dhe ndërtuar kënde.</li>
+  <li><strong>Lapsi:</strong> përdoret për vizatime të qarta dhe të sakta.</li>
+ </ul>
+ <div class="diagram">
+  <svg viewBox="0 0 600 160" role="img" aria-label="Ilustrim i vizores, kompasit dhe këndmatësit">
+   <rect x="25" y="45" width="190" height="35" rx="5" fill="#d7eaff" stroke="#1677d2" stroke-width="2"/>
+   <path d="M40 45V58 M60 45V54 M80 45V58 M100 45V54 M120 45V58 M140 45V54 M160 45V58 M180 45V54" stroke="#1677d2" stroke-width="2"/>
+   <text x="120" y="105" text-anchor="middle" font-size="16" fill="#102b50">Vizorja</text>
+   <circle cx="315" cy="42" r="8" fill="#45d6c5"/>
+   <path d="M315 50 L285 120 L315 90 L345 120 Z" fill="none" stroke="#1677d2" stroke-width="5" stroke-linejoin="round"/>
+   <text x="315" y="145" text-anchor="middle" font-size="16" fill="#102b50">Kompasi</text>
+   <path d="M420 105 A75 75 0 0 1 570 105" fill="#d7eaff" stroke="#1677d2" stroke-width="2"/>
+   <path d="M495 105V35 M495 105L548 52" stroke="#1677d2" stroke-width="2"/>
+   <text x="495" y="145" text-anchor="middle" font-size="16" fill="#102b50">Raportori</text>
+  </svg>
+ </div>
+</section>
+<section class="card">
+ <h2>3. Ndërtimi i një segmenti me gjatësi të caktuar</h2>
+ <p>
+  Të ndërtojmë segmentin AB me gjatësi 5 cm.
+ </p>
+ <ol class="steps">
+  <li>Vizato një drejtëz dhe shëno një pikë A.</li>
+  <li>Hap kompasin në largësinë 5 cm, duke përdorur vizoren.</li>
+  <li>Vendos majën e kompasit në pikën A.</li>
+  <li>Shëno pikën B aty ku harku pret drejtëzën.</li>
+  <li>Segmenti AB ka gjatësinë 5 cm.</li>
+ </ol>
+ <div class="diagram">
+  <svg viewBox="0 0 500 125" role="img" aria-label="Segmenti AB me gjatësi 5 centimetra">
+   <line x1="65" y1="65" x2="435" y2="65" stroke="#1677d2" stroke-width="4"/>
+   <circle cx="65" cy="65" r="5" fill="#102b50"/>
+   <circle cx="435" cy="65" r="5" fill="#102b50"/>
+   <text x="65" y="45" text-anchor="middle" fill="#102b50" font-size="18" font-weight="bold">A</text>
+   <text x="435" y="45" text-anchor="middle" fill="#102b50" font-size="18" font-weight="bold">B</text>
+   <text x="250" y="95" text-anchor="middle" fill="#1677d2" font-size="18">5 cm</text>
+  </svg>
+ </div>
+ <div class="formula">AB = 5 cm</div>
+</section>
+<section class="card">
+ <h2>4. Ndërtimi i përgjysmores së një këndi</h2>
+ <p>
+  Përgjysmorja e këndit është gjysmëdrejtëza që e ndan këndin
+  në dy kënde me madhësi të barabartë.
+ </p>
+ <div class="formula">
+  ∠AOB = 60° → ∠AOC = ∠COB = 30°
+ </div>
+ <h3>Hapat e ndërtimit</h3>
+ <ol class="steps">
+  <li>Vizato këndin AOB.</li>
+  <li>Vendos majën e kompasit në kulmin O dhe vizato një hark që pret të dy krahët e këndit.</li>
+  <li>Pa ndryshuar hapjen e kompasit, vendose majën në secilën pikë prerjeje dhe vizato dy harqe që kryqëzohen.</li>
+  <li>Lidh kulmin O me pikën e kryqëzimit të harqeve.</li>
+  <li>Gjysmëdrejtëza e krijuar është përgjysmorja e këndit.</li>
+ </ol>
+ <div class="diagram">
+  <svg viewBox="0 0 500 260" role="img" aria-label="Përgjysmimi i këndit">
+   <line x1="75" y1="205" x2="420" y2="205" stroke="#1677d2" stroke-width="3"/>
+   <line x1="75" y1="205" x2="320" y2="45" stroke="#1677d2" stroke-width="3"/>
+   <line x1="75" y1="205" x2="360" y2="115" stroke="#15966b" stroke-width="4"/>
+   <path d="M125 205 A50 50 0 0 0 116 176" fill="none" stroke="#f0a43c" stroke-width="3"/>
+   <text x="58" y="225" fill="#102b50" font-size="18">O</text>
+   <text x="430" y="210" fill="#102b50" font-size="18">A</text>
+   <text x="325" y="35" fill="#102b50" font-size="18">B</text>
+   <text x="365" y="110" fill="#15966b" font-size="18">C</text>
+   <text x="145" y="175" fill="#15966b" font-size="15">30°</text>
+   <text x="195" y="135" fill="#15966b" font-size="15">30°</text>
+  </svg>
+ </div>
+</section>
+<section class="card">
+ <h2>5. Ndërtimi i pingules në një drejtëz</h2>
+ <p>
+  Dy drejtëza janë pingule kur formojnë katër kënde të drejta,
+  secili me madhësi 90°.
+ </p>
+ <div class="diagram">
+  <svg viewBox="0 0 420 220" role="img" aria-label="Dy drejtëza pingule">
+   <line x1="45" y1="110" x2="375" y2="110" stroke="#1677d2" stroke-width="4"/>
+   <line x1="210" y1="25" x2="210" y2="195" stroke="#15966b" stroke-width="4"/>
+   <rect x="210" y="110" width="20" height="20" fill="none" stroke="#f0a43c" stroke-width="2"/>
+   <text x="225" y="98" fill="#102b50" font-size="18">90°</text>
+   <text x="380" y="115" fill="#102b50" font-size="16">d</text>
+   <text x="220" y="25" fill="#102b50" font-size="16">p</text>
+  </svg>
+ </div>
+ <div class="note">
+  Shënohet: <strong>d ⊥ p</strong>.
+  Kjo do të thotë se drejtëza d është pingule me drejtëzën p.
+ </div>
+</section>
+<section class="card">
+ <h2>6. Ndërtimi i trekëndëshit kur njihen tri anët</h2>
+ <p>
+  Të ndërtojmë trekëndëshin ABC me brinjë:
+  AB = 6 cm, AC = 4 cm dhe BC = 5 cm.
+ </p>
+ <ol class="steps">
+  <li>Vizato segmentin AB = 6 cm.</li>
+  <li>Me qendër në A, vizato një hark me rreze 4 cm.</li>
+  <li>Me qendër në B, vizato një hark me rreze 5 cm.</li>
+  <li>Pika e prerjes së harqeve është C.</li>
+  <li>Lidh A me C dhe B me C.</li>
+ </ol>
+ <div class="diagram">
+  <svg viewBox="0 0 500 260" role="img" aria-label="Trekëndësh me tri brinjë të njohura">
+   <line x1="80" y1="205" x2="420" y2="205" stroke="#1677d2" stroke-width="3"/>
+   <line x1="80" y1="205" x2="245" y2="70" stroke="#1677d2" stroke-width="3"/>
+   <line x1="420" y1="205" x2="245" y2="70" stroke="#1677d2" stroke-width="3"/>
+   <circle cx="80" cy="205" r="5" fill="#102b50"/>
+   <circle cx="420" cy="205" r="5" fill="#102b50"/>
+   <circle cx="245" cy="70" r="5" fill="#102b50"/>
+   <text x="65" y="225" fill="#102b50" font-size="18">A</text>
+   <text x="425" y="225" fill="#102b50" font-size="18">B</text>
+   <text x="245" y="50" fill="#102b50" font-size="18">C</text>
+   <text x="250" y="230" fill="#1677d2" font-size="16">6 cm</text>
+   <text x="135" y="125" fill="#1677d2" font-size="16">4 cm</text>
+   <text x="345" y="125" fill="#1677d2" font-size="16">5 cm</text>
+  </svg>
+ </div>
+ <div class="note">
+  <strong>Kujdes:</strong> Jo çdo tri gjatësi mund të formojnë trekëndësh.
+  Shuma e dy brinjëve më të shkurtra duhet të jetë më e madhe
+  se brinja më e gjatë.
+ </div>
+</section>
+<section class="card">
+ <h2>7. Rezultatet e të nxënit</h2>
+ <div class="result">
+  <strong>Niveli bazë:</strong> Identifikon veglat e nevojshme dhe
+  realizon ndërtime të thjeshta gjeometrike.
+ </div>
+ <div class="result">
+  <strong>Niveli mesatar:</strong> Ndërton segmente, përgjysmore këndesh
+  dhe pingule duke ndjekur hapat e duhur.
+ </div>
+ <div class="result">
+  <strong>Niveli i lartë:</strong> Ndërton trekëndësha me të dhëna të caktuara
+  dhe argumenton saktësinë e ndërtimit.
+ </div>
+</section>
+<section class="card">
+ <h2>8. Ushtrime për praktikë</h2>
+ <div class="exercise">
+  <strong>Ushtrimi 1.</strong>
+  Ndërto një segment AB me gjatësi 7 cm.
+  <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s1">
+   Vizato një drejtëz, shëno pikën A dhe mat 7 cm me vizore.
+   Shëno pikën B. Pra, AB = 7 cm.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 2.</strong>
+  Ndërto përgjysmoren e një këndi prej 80°.
+  <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s2">
+   Përgjysmorja e ndan këndin në dy kënde të barabarta:
+   80° : 2 = 40°.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 3.</strong>
+  A mund të ndërtohet një trekëndësh me brinjë 3 cm, 4 cm dhe 8 cm?
+  <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s3">
+   Jo. Sepse 3 + 4 = 7, që është më e vogël se 8.
+   Nuk plotësohet kushti i trekëndëshit.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 4.</strong>
+  Ndërto trekëndëshin me brinjë 5 cm, 5 cm dhe 6 cm.
+  <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s4">
+   Vizato bazën 6 cm. Nga dy skajet ndërto harqe me rreze 5 cm.
+   Pika e prerjes së harqeve është kulmi i tretë.
+  </div>
+ </div>
+</section>
+<section class="card">
+ <h2>9. Kuiz – Kontrollo njohuritë</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Cila vegël përdoret për të vizatuar rrathë?</strong>
+   <label><input type="radio" name="q1" value="a"> Vizorja</label>
+   <label><input type="radio" name="q1" value="b"> Kompasi</label>
+   <label><input type="radio" name="q1" value="c"> Raportori</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Sa kënde formon përgjysmorja e një këndi?</strong>
+   <label><input type="radio" name="q2" value="a"> Dy kënde të barabarta</label>
+   <label><input type="radio" name="q2" value="b"> Dy kënde të ndryshme</label>
+   <label><input type="radio" name="q2" value="c"> Tri kënde</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Sa është gjysma e një këndi 100°?</strong>
+   <label><input type="radio" name="q3" value="a"> 25°</label>
+   <label><input type="radio" name="q3" value="b"> 40°</label>
+   <label><input type="radio" name="q3" value="c"> 50°</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Sa është madhësia e këndit të drejtë?</strong>
+   <label><input type="radio" name="q4" value="a"> 45°</label>
+   <label><input type="radio" name="q4" value="b"> 90°</label>
+   <label><input type="radio" name="q4" value="c"> 180°</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Cilat gjatësi mund të formojnë trekëndësh?</strong>
+   <label><input type="radio" name="q5" value="a"> 2 cm, 3 cm, 7 cm</label>
+   <label><input type="radio" name="q5" value="b"> 3 cm, 4 cm, 5 cm</label>
+   <label><input type="radio" name="q5" value="c"> 1 cm, 2 cm, 4 cm</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" onclick="document.getElementById('quiz-result').innerHTML=''">Rifillo</button>
+  <div id="quiz-result"></div>
+ </form>
+</section>
+<section class="card">
+ <h2>10. Përmbledhje</h2>
+ <ul>
+  <li>Ndërtimet gjeometrike realizohen me mjete si vizorja dhe kompasi.</li>
+  <li>Segmentet ndërtohen duke përdorur matjen e gjatësisë.</li>
+  <li>Përgjysmorja e ndan këndin në dy kënde të barabarta.</li>
+  <li>Drejtëzat pingule formojnë kënde 90°.</li>
+  <li>Trekëndëshi mund të ndërtohet kur të dhënat plotësojnë kushtet e nevojshme.</li>
+ </ul>
+</section>
+<section class="card">
+ <h2>11. Gabime që duhet të shmangim</h2>
+ <ul>
+  <li>Mos e ndrysho hapjen e kompasit kur duhet të ruash të njëjtën largësi.</li>
+  <li>Mos i ngatërro përgjysmoren dhe mesoren e trekëndëshit.</li>
+  <li>Mos harro të kontrollosh kushtin e trekëndëshit.</li>
+  <li>Mos i vizato harqet pa përcaktuar saktë qendrat dhe rrezet.</li>
+ </ul>
+</section>
+<section class="card">
+ <h2>12. Detyrë shtëpie</h2>
+ <ol>
+  <li>Ndërto një segment me gjatësi 8 cm.</li>
+  <li>Ndërto një kënd 120° dhe përgjysmoren e tij.</li>
+  <li>Ndërto një trekëndësh me brinjë 4 cm, 5 cm dhe 6 cm.</li>
+  <li>Shpjego pse nuk mund të ndërtohet trekëndësh me brinjë 2 cm, 3 cm dhe 6 cm.</li>
+ </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="matematike-klasa-8.html">← Kthehu te Matematikë – Klasa 8</a>
+</div>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <p>Matematikë • Klasa 8</p>
+</footer>
+<script>
+function toggleSolution(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c",q4:"b",q5:"b"};
+ let score=0;
+ let unanswered=0;
+ for(let q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===answers[q]){
+   score++;
+  }
+ }
+ const result=document.getElementById("quiz-result");
+ if(unanswered>0){
+  result.style.background="#fff4df";
+  result.style.color="#8a5600";
+  result.innerHTML="Ke "+unanswered+" pyetje pa përgjigje. Plotëso të gjitha pyetjet!";
+  return;
+ }
+ result.style.background="#eaf8f1";
+ result.style.color="#126b49";
+ result.innerHTML="Rezultati: "+score+" nga 5 pikë. "+
+  (score===5?"Shkëlqyeshëm! Të gjitha përgjigjet janë të sakta.":
+  score>=3?"Mirë! Rishiko pyetjet ku gabove.":
+  "Rishiko shpjegimin dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
