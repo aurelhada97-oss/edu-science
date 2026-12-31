@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Matematikë për klasën e 8-të në EDU SCIENCE. Mëso algjebrën, gjeometrinë, statistikën dhe matjen përmes temave, ushtrimeve dhe aktiviteteve.">
 <title>Matematikë Klasa 8 | EDU SCIENCE</title>
-
 <style>
 :root {
     --navy:#102b50;
@@ -17,18 +15,14 @@
     --muted:#718096;
     --white:#ffffff;
 }
-
 * {box-sizing:border-box;}
-
 body {
     margin:0;
     font-family:Arial,sans-serif;
     background:#f4f7fb;
     color:var(--text);
 }
-
 /* HEADER */
-
 .topbar {
     background:var(--navy);
     color:white;
@@ -38,7 +32,6 @@ body {
     justify-content:space-between;
     gap:20px;
 }
-
 .brand {
     display:flex;
     align-items:center;
@@ -47,7 +40,6 @@ body {
     font-weight:bold;
     letter-spacing:.5px;
 }
-
 .brand-icon {
     width:42px;
     height:42px;
@@ -58,30 +50,24 @@ body {
     justify-content:center;
     font-size:23px;
 }
-
 .tagline {
     font-size:12px;
     color:#c5d9ef;
     margin-top:4px;
 }
-
 .nav-links {
     display:flex;
     gap:24px;
     flex-wrap:wrap;
 }
-
 .nav-links a {
     color:white;
     text-decoration:none;
     font-size:14px;
     font-weight:bold;
 }
-
 .nav-links a:hover {color:var(--cyan);}
-
 /* HERO */
-
 .hero {
     position:relative;
     overflow:hidden;
@@ -94,12 +80,10 @@ body {
     align-items:center;
     gap:25px;
 }
-
 .hero-content {
     position:relative;
     z-index:2;
 }
-
 .hero-label {
     display:inline-block;
     background:#ffffff18;
@@ -111,22 +95,18 @@ body {
     font-weight:bold;
     letter-spacing:1px;
 }
-
 .hero h1 {
     font-size:36px;
     line-height:1.2;
     margin:18px 0 12px;
 }
-
 .hero p {
     max-width:500px;
     line-height:1.7;
     color:#d6e8f8;
     font-size:15px;
 }
-
 /* ILUSTRIMI 3D GJEOMETRIK */
-
 .hero-visual {
     position:relative;
     min-height:230px;
@@ -134,13 +114,11 @@ body {
     align-items:center;
     justify-content:center;
 }
-
 .geometry-scene {
     position:relative;
     width:290px;
     height:220px;
 }
-
 .shape {
     position:absolute;
     display:flex;
@@ -151,7 +129,6 @@ body {
     text-shadow:0 3px 8px #0005;
     filter:drop-shadow(0 12px 12px #06182b55);
 }
-
 .cube {
     width:105px;
     height:105px;
@@ -165,7 +142,6 @@ body {
     border-radius:9px;
     font-size:30px;
 }
-
 .pyramid {
     width:0;
     height:0;
@@ -176,7 +152,6 @@ body {
     border-bottom:91px solid #35c6e8;
     filter:drop-shadow(8px 10px 5px #06182b55);
 }
-
 .pyramid::after {
     content:"";
     position:absolute;
@@ -187,7 +162,6 @@ body {
     background:#1677d2;
     transform:skewY(-27deg);
 }
-
 .sphere {
     width:62px;
     height:62px;
@@ -196,7 +170,6 @@ body {
     border-radius:50%;
     background:radial-gradient(circle at 30% 25%,#b7f6ff,#35c6e8 35%,#1161aa 75%);
 }
-
 .cylinder {
     width:55px;
     height:85px;
@@ -207,7 +180,6 @@ body {
     border-top:12px solid #9ceeff;
     border-bottom:10px solid #0d579e;
 }
-
 .geo-symbol {
     position:absolute;
     color:#9ceeff;
@@ -215,11 +187,9 @@ body {
     font-weight:bold;
     opacity:.8;
 }
-
 .symbol-one {top:12px;right:85px;}
 .symbol-two {bottom:4px;left:25px;}
 .symbol-three {bottom:0;right:95px;}
-
 .hero::before {
     content:"";
     position:absolute;
@@ -230,7 +200,6 @@ body {
     right:2%;
     top:-120px;
 }
-
 .hero::after {
     content:"";
     position:absolute;
@@ -241,9 +210,7 @@ body {
     right:0;
     bottom:-300px;
 }
-
 /* MAIN CONTENT */
-
 .container {
     max-width:1250px;
     margin:35px auto;
@@ -252,7 +219,6 @@ body {
     grid-template-columns:1.25fr .85fr;
     gap:24px;
 }
-
 .panel {
     background:white;
     border-radius:17px;
@@ -260,7 +226,6 @@ body {
     box-shadow:0 5px 22px #102b5010;
     margin-bottom:22px;
 }
-
 .section-heading {
     display:flex;
     align-items:center;
@@ -269,7 +234,6 @@ body {
     color:var(--navy);
     font-size:21px;
 }
-
 .section-icon {
     width:40px;
     height:40px;
@@ -280,9 +244,7 @@ body {
     justify-content:center;
     font-size:21px;
 }
-
 /* KAPITUJT */
-
 .chapter {
     margin-bottom:20px;
     border:1px solid #e5edf7;
@@ -290,7 +252,6 @@ body {
     overflow:hidden;
     background:#fff;
 }
-
 .chapter-title {
     background:#edf4fc;
     padding:14px 16px;
@@ -299,7 +260,6 @@ body {
     font-weight:bold;
     border-left:4px solid var(--blue);
 }
-
 .chapter-subtitle {
     font-size:12px;
     color:var(--muted);
@@ -307,9 +267,7 @@ body {
     display:block;
     margin-top:4px;
 }
-
 .lesson-list {padding:8px 14px;}
-
 .lesson {
     display:flex;
     align-items:center;
@@ -317,9 +275,7 @@ body {
     padding:12px 5px;
     border-bottom:1px solid #edf1f6;
 }
-
 .lesson:last-child {border-bottom:none;}
-
 .lesson-number {
     min-width:29px;
     height:29px;
@@ -332,18 +288,15 @@ body {
     font-size:12px;
     font-weight:bold;
 }
-
 .lesson-name {
     flex:1;
     font-size:14px;
     line-height:1.5;
 }
-
 .lesson-arrow {
     color:var(--blue);
     font-size:18px;
 }
-
 .lesson-link {
     display:flex;
     align-items:center;
@@ -352,55 +305,45 @@ body {
     color:var(--text);
     text-decoration:none;
 }
-
 .lesson-link:hover .lesson-name {
     color:var(--blue);
     text-decoration:underline;
 }
-
 .lesson-link:hover .lesson-number {
     background:var(--blue);
     color:white;
 }
-
 .lesson-arrow {
     color:var(--blue);
     font-size:18px;
 }
-
 /* MATERIALET */
-
 .material-grid {
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:12px;
 }
-
 .material {
     border:1px solid #e5edf7;
     border-radius:13px;
     padding:16px 12px;
     background:#fbfdff;
 }
-
 .material-icon {
     font-size:25px;
     margin-bottom:9px;
 }
-
 .material h3 {
     font-size:14px;
     margin:0 0 7px;
     color:var(--navy);
 }
-
 .material p {
     font-size:12px;
     color:var(--muted);
     margin:0;
     line-height:1.5;
 }
-
 .status {
     display:inline-block;
     margin-top:10px;
@@ -411,9 +354,7 @@ body {
     padding:5px 8px;
     border-radius:20px;
 }
-
 /* PROJEKT DHE TEST */
-
 .special-card {
     border-radius:14px;
     padding:19px;
@@ -421,23 +362,19 @@ body {
     background:linear-gradient(120deg,#102b50,#1677d2);
     color:white;
 }
-
 .special-card.test-card {
     background:linear-gradient(120deg,#174c65,#178da7);
 }
-
 .special-card h3 {
     margin:0 0 9px;
     font-size:17px;
 }
-
 .special-card p {
     font-size:13px;
     line-height:1.6;
     color:#e1effb;
     margin:0;
 }
-
 .special-label {
     display:inline-block;
     font-size:10px;
@@ -446,9 +383,7 @@ body {
     font-weight:bold;
     margin-bottom:9px;
 }
-
 /* BACK AND FOOTER */
-
 .back {
     display:inline-block;
     color:var(--blue);
@@ -457,7 +392,6 @@ body {
     margin:5px 0 15px;
     font-size:14px;
 }
-
 footer {
     background:var(--navy);
     color:#d5e4f3;
@@ -466,62 +400,46 @@ footer {
     font-size:13px;
     line-height:1.7;
 }
-
 footer .creator {margin:8px 0 0;}
-
 /* RESPONSIVE */
-
 @media(max-width:850px) {
     .container {grid-template-columns:1fr;}
     .hero {grid-template-columns:1fr 0.8fr;}
     .hero h1 {font-size:30px;}
 }
-
 @media(max-width:600px) {
     .topbar {
         flex-direction:column;
         text-align:center;
         padding:17px 12px;
     }
-
     .nav-links {
         justify-content:center;
         gap:18px;
     }
-
     .hero {
         grid-template-columns:1fr;
         text-align:center;
         padding:35px 18px 15px;
     }
-
     .hero h1 {font-size:28px;}
-
     .hero p {
         margin-left:auto;
         margin-right:auto;
     }
-
     .hero-visual {min-height:205px;}
-
     .geometry-scene {transform:scale(.85);}
-
     .container {
         margin:22px auto;
         padding:0 13px;
     }
-
     .panel {padding:18px 14px;}
-
     .material-grid {grid-template-columns:1fr 1fr;}
-
     .lesson-name {font-size:13px;}
 }
 </style>
 </head>
-
 <body>
-
 <header class="topbar">
     <div>
         <div class="brand">
@@ -530,14 +448,12 @@ footer .creator {margin:8px 0 0;}
         </div>
         <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
     </div>
-
-    <nav class="nav-links">
-        <a href="index.html">Kryefaqja</a>
-        <a href="matematike.html">Matematikë</a>
-        <a href="fizike.html">Fizikë</a>
-    </nav>
+<nav class="nav-links">
+    <a href="index.html">Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="fizike.html">Fizikë</a>
+</nav>
 </header>
-
 <section class="hero">
     <div class="hero-content">
         <span class="hero-label">MATEMATIKË • KLASA 8</span>
@@ -548,40 +464,32 @@ footer .creator {margin:8px 0 0;}
             shembujve, ushtrimeve dhe sfidave.
         </p>
     </div>
-
-    <div class="hero-visual">
-        <div class="geometry-scene">
-            <div class="shape pyramid"></div>
-            <div class="shape cube">∑</div>
-            <div class="shape cylinder"></div>
-            <div class="shape sphere"></div>
-            <span class="geo-symbol symbol-one">π</span>
-            <span class="geo-symbol symbol-two">△</span>
-            <span class="geo-symbol symbol-three">√</span>
-        </div>
+<div class="hero-visual">
+    <div class="geometry-scene">
+        <div class="shape pyramid"></div>
+        <div class="shape cube">∑</div>
+        <div class="shape cylinder"></div>
+        <div class="shape sphere"></div>
+        <span class="geo-symbol symbol-one">π</span>
+        <span class="geo-symbol symbol-two">△</span>
+        <span class="geo-symbol symbol-three">√</span>
     </div>
+</div>
 </section>
-
 <main class="container">
-
 <section>
-
 <div class="panel">
 <h2 class="section-heading">
 <span class="section-icon">📚</span>
 Temat mësimore
 </h2>
-
 <!-- KAPITULLI 8 – LIDHJET E TEMAVE -->
-
 <div class="chapter">
 <div class="chapter-title">
 ALGJEBËR – Ekuacionet
 <span class="chapter-subtitle">Kapitulli 8</span>
 </div>
-
 <div class="lesson-list">
-
 <div class="lesson">
 <a class="lesson-link" href="mat8-zgjidhja-e-kuacioneve-operatoret-e-kundert.html">
 <span class="lesson-number">1</span>
@@ -589,7 +497,6 @@ ALGJEBËR – Ekuacionet
 </a>
 <span class="lesson-arrow">›</span>
 </div>
-
 <div class="lesson">
 <a class="lesson-link" href="mat8-zgjidhja-e-ekuacioneve-me-te-panjohuren-ne-njeren-ane.html">
 <span class="lesson-number">2</span>
@@ -597,7 +504,6 @@ ALGJEBËR – Ekuacionet
 </a>
 <span class="lesson-arrow">›</span>
 </div>
-
 <div class="lesson">
 <a class="lesson-link" href="mat8-zgjidhja-e-ekuacioneve-me-ndryshore-ne-te-dyja-anet.html">
 <span class="lesson-number">3</span>
@@ -605,7 +511,6 @@ ALGJEBËR – Ekuacionet
 </a>
 <span class="lesson-arrow">›</span>
 </div>
-
 <div class="lesson">
 <a class="lesson-link" href="mat8-zgjidhja-e-problemave-me-shtrim-ekuacionesh.html">
 <span class="lesson-number">4</span>
@@ -613,7 +518,6 @@ ALGJEBËR – Ekuacionet
 </a>
 <span class="lesson-arrow">›</span>
 </div>
-
 <div class="lesson">
 <a class="lesson-link" href="mat8-ushtrime-per-perforcimin-e-njohurive-ekuacionet.html">
 <span class="lesson-number">5</span>
@@ -621,32 +525,81 @@ ALGJEBËR – Ekuacionet
 </a>
 <span class="lesson-arrow">›</span>
 </div>
-
 </div>
 </div>
-
-<!-- KAPITULLI 9 -->
-
+<!-- KAPITULLI 9 – GJEOMETRI: NDËRTIMET DHE KONGRUENCA -->
 <div class="chapter">
 <div class="chapter-title">
 GJEOMETRI – Ndërtimet dhe kongruenca
 <span class="chapter-subtitle">Kapitulli 9</span>
 </div>
 <div class="lesson-list">
-<div class="lesson"><span class="lesson-number">1</span><span class="lesson-name">Ndërtime gjeometrike</span></div>
-<div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Lartësitë, mesoret dhe përgjysmoret e trekëndëshit</span></div>
-<div class="lesson"><span class="lesson-number">3</span><span class="lesson-name">Kongruenca – kriteri i parë i kongruencës së trekëndëshave</span></div>
-<div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Kriteri i dytë i kongruencës së trekëndëshave</span></div>
-<div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Kriteri i tretë i kongruencës së trekëndëshave</span></div>
-<div class="lesson"><span class="lesson-number">6</span><span class="lesson-name">Ushtrime me kriteret e kongruencës së trekëndëshave</span></div>
-<div class="lesson"><span class="lesson-number">7</span><span class="lesson-name">Rrethi</span></div>
-<div class="lesson"><span class="lesson-number">8</span><span class="lesson-name">Shkalla e zvogëlimit</span></div>
-<div class="lesson"><span class="lesson-number">9</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-ndertime-gjeometrike.html">
+<span class="lesson-number">1</span>
+<span class="lesson-name">Ndërtime gjeometrike</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-lartesite-mesoret-dhe-pergjysmoret-e-trekendeshit.html">
+<span class="lesson-number">2</span>
+<span class="lesson-name">Lartësitë, mesoret dhe përgjysmoret e trekëndëshit</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-kongruenca-kriteri-pare-trekendesha.html">
+<span class="lesson-number">3</span>
+<span class="lesson-name">Kongruenca – kriteri i parë i kongruencës së trekëndëshave</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-kongruenca-kriteri-dyte-trekendesha.html">
+<span class="lesson-number">4</span>
+<span class="lesson-name">Kriteri i dytë i kongruencës së trekëndëshave</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-kongruenca-kriteri-trete-trekendesha.html">
+<span class="lesson-number">5</span>
+<span class="lesson-name">Kriteri i tretë i kongruencës së trekëndëshave</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-ushtrime-kriteret-kongruences-trekendesha.html">
+<span class="lesson-number">6</span>
+<span class="lesson-name">Ushtrime me kriteret e kongruencës së trekëndëshave</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-rrethi.html">
+<span class="lesson-number">7</span>
+<span class="lesson-name">Rrethi</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-shkalla-e-zvogelimit.html">
+<span class="lesson-number">8</span>
+<span class="lesson-name">Shkalla e zvogëlimit</span>
+</a>
+<span class="lesson-arrow">›</span>
+</div>
+<div class="lesson">
+<a class="lesson-link" href="mat8-ushtrime-perforcimin-e-njohurive-gjeometri.html">
+<span class="lesson-number">9</span>
+<span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
+</a>
+<span class="lesson-arrow">›</span>
 </div>
 </div>
-
+</div>
 <!-- KAPITULLI 10 -->
-
 <div class="chapter">
 <div class="chapter-title">
 STATISTIKË – Paraqitja e të dhënave
@@ -660,9 +613,7 @@ STATISTIKË – Paraqitja e të dhënave
 <div class="lesson"><span class="lesson-number">5</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
 </div>
 </div>
-
 <!-- KAPITULLI 11 -->
-
 <div class="chapter">
 <div class="chapter-title">
 MATJA – Perimetri dhe syprina
@@ -678,9 +629,7 @@ MATJA – Perimetri dhe syprina
 <div class="lesson"><span class="lesson-number">7</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
 </div>
 </div>
-
 <!-- KAPITULLI 12 -->
-
 <div class="chapter">
 <div class="chapter-title">
 ALGJEBËR – Formulat
@@ -693,9 +642,7 @@ ALGJEBËR – Formulat
 <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
 </div>
 </div>
-
 <!-- KAPITULLI 13 – GJEOMETRI -->
-
 <div class="chapter">
 <div class="chapter-title">
 GJEOMETRI – Shndërrimet gjeometrike
@@ -706,9 +653,7 @@ GJEOMETRI – Shndërrimet gjeometrike
 <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Zmadhimi dhe zvogëlimi</span></div>
 </div>
 </div>
-
 <!-- KOORDINATAT -->
-
 <div class="chapter">
 <div class="chapter-title">
 ALGJEBËR – Koordinatat
@@ -719,9 +664,7 @@ ALGJEBËR – Koordinatat
 <div class="lesson"><span class="lesson-number">2</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
 </div>
 </div>
-
 <!-- VARGJET -->
-
 <div class="chapter">
 <div class="chapter-title">
 ALGJEBËR – Vargjet
@@ -734,17 +677,13 @@ ALGJEBËR – Vargjet
 <div class="lesson"><span class="lesson-number">4</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span></div>
 </div>
 </div>
-
 </div>
-
 <!-- PROJEKTI DHE TESTI -->
-
 <div class="panel">
 <h2 class="section-heading">
 <span class="section-icon">🚀</span>
 Projekt dhe vlerësim
 </h2>
-
 <div class="special-card">
 <span class="special-label">PROJEKT SMART</span>
 <h3>Paraqitja dhe përpunimi i të dhënave</h3>
@@ -754,7 +693,6 @@ paraqitjen dhe interpretimin e të dhënave
 përmes grafikëve dhe diagrameve statistikore.
 </p>
 </div>
-
 <div class="special-card test-card">
 <span class="special-label">VLERËSIM</span>
 <h3>Test – Matematikë Klasa 8</h3>
@@ -764,66 +702,53 @@ të fituara gjatë temave mësimore.
 </p>
 </div>
 </div>
-
 </section>
-
 <!-- MATERIALET -->
-
 <aside>
-
 <div class="panel">
 <h2 class="section-heading">
 <span class="section-icon">🎓</span>
 Materiale mësimore
 </h2>
-
 <div class="material-grid">
-
 <div class="material">
 <div class="material-icon">📖</div>
 <h3>Shpjegime</h3>
 <p>Mësime të qarta dhe shembuj të zgjidhur.</p>
 <span class="status">Në përgatitje</span>
 </div>
-
 <div class="material">
 <div class="material-icon">✏️</div>
 <h3>Ushtrime</h3>
 <p>Ushtrime për praktikë dhe përforcim.</p>
 <span class="status">Në përgatitje</span>
 </div>
-
 <div class="material">
 <div class="material-icon">🎬</div>
 <h3>Video</h3>
 <p>Shpjegime vizuale të koncepteve matematikore.</p>
 <span class="status">Në përgatitje</span>
 </div>
-
 <div class="material">
 <div class="material-icon">🧩</div>
 <h3>Kuize</h3>
 <p>Sfida për të testuar njohuritë.</p>
 <span class="status">Në përgatitje</span>
 </div>
-
 <div class="material">
 <div class="material-icon">📄</div>
 <h3>Fletë pune</h3>
 <p>Materiale për punë individuale dhe në grup.</p>
 <span class="status">Në përgatitje</span>
 </div>
-
 <div class="material">
 <div class="material-icon">📐</div>
 <h3>Gjeometri 3D</h3>
 <p>Eksplorim i formave dhe trupave gjeometrikë.</p>
 <span class="status">Në përgatitje</span>
 </div>
-
 </div>
 </div>
-
 <div class="panel">
 <h2 class="section-heading">
 <span class="section-icon">💡</span>
@@ -841,21 +766,16 @@ a² + b² = c²
 Zbulo lidhjet mes matematikës dhe botës reale!
 </p>
 </div>
-
 </aside>
-
 </main>
-
 <div style="max-width:1250px;margin:0 auto;padding:0 22px 25px;">
 <a class="back" href="matematike.html">← Kthehu te Matematikë</a>
 </div>
-
 <footer>
 <strong>EDU SCIENCE</strong><br>
 Shkenca përmes dijes dhe teknologjisë.<br>
 <p class="creator">Krijuar nga Aurel Hada</p>
 © 2026 EDU SCIENCE
 </footer>
-
 </body>
 </html>
