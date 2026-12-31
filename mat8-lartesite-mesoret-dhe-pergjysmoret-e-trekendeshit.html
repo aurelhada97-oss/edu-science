@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lartësitë, mesoret dhe përgjysmoret e trekëndëshit – Matematikë 8. Shpjegime, figura, shembuj dhe ushtrime interaktive.">
+<title>Lartësitë, mesoret dhe përgjysmoret e trekëndëshit | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef6ff;
+ --white:#fff;
+ --text:#24364b;
+ --muted:#65758b;
+ --border:#dce7f2;
+ --green:#15966b;
+ --orange:#f0a43c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.header-sub{font-size:12px;color:#c5d8ee}
+.back{
+ display:inline-block;
+ background:#fff;
+ color:var(--navy);
+ padding:10px 17px;
+ border-radius:25px;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px;
+}
+.back:hover{background:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#1677d2);
+ color:white;
+ padding:55px 7%;
+}
+.hero-content{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(27px,4vw,43px);margin:12px 0}
+.hero p{max-width:740px;color:#e0efff;font-size:17px}
+.hero-symbols{font-size:35px;letter-spacing:13px;color:#8ce9df;margin-top:20px}
+.tag{
+ display:inline-block;
+ background:#e3f6f4;
+ color:#087d75;
+ padding:5px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ margin-bottom:22px;
+ box-shadow:0 5px 20px rgba(16,43,80,.06);
+ border:1px solid var(--border);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+.note{
+ background:#edf6ff;
+ border-left:5px solid var(--blue);
+ padding:15px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.example{
+ background:#f7faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px;
+ margin:15px 0;
+}
+.formula{
+ background:#eaf8f6;
+ color:#075e59;
+ padding:12px;
+ border-radius:9px;
+ text-align:center;
+ font-weight:bold;
+ font-size:18px;
+ margin:12px 0;
+}
+.diagram{
+ background:#f8fbff;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:15px;
+ text-align:center;
+ margin:15px 0;
+}
+.diagram svg{max-width:100%;height:auto}
+.steps{padding-left:22px}
+.steps li{margin:9px 0}
+.result{
+ border-left:4px solid var(--cyan);
+ padding:10px 14px;
+ margin:10px 0;
+ background:#f5fbfb;
+ border-radius:7px;
+}
+.exercise{
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+ margin:12px 0;
+}
+.solution{
+ display:none;
+ background:#eaf8f1;
+ padding:12px;
+ border-radius:8px;
+ margin-top:10px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:10px 16px;
+ background:var(--blue);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:8px;
+}
+button:hover{background:var(--navy)}
+.quiz-question{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin:15px 0;
+}
+.quiz-question label{display:block;padding:7px;cursor:pointer}
+#quiz-result{font-weight:bold;margin-top:15px;padding:12px;border-radius:8px}
+footer{
+ background:var(--navy);
+ color:#d9e8f8;
+ text-align:center;
+ padding:25px;
+ margin-top:40px;
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ .hero{padding:38px 6%}
+ .card{padding:19px}
+ .back{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <span class="tag">MATEMATIKË • KLASA 8 • KAPITULLI 9</span>
+  <h1>Lartësitë, mesoret dhe përgjysmoret e trekëndëshit</h1>
+  <p>
+   Zbulo tri elemente të rëndësishme të trekëndëshit:
+   lartësinë, mesoren dhe përgjysmoren. Mëso si ndërtohen
+   dhe si dallohen nga njëra-tjetra.
+  </p>
+  <div class="hero-symbols">△ ⊥ ─ ∠</div>
+ </div>
+</section>
+<main class="container">
+<section class="card">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Një inxhinier po projekton një strukturë trekëndore për çatinë
+  e një ndërtese. Ai duhet të përcaktojë lartësinë e trekëndëshit,
+  pikën e mesit të një brinje dhe vijën që ndan një kënd në dy
+  kënde të barabarta.
+ </p>
+ <p>
+  Si mund t'i ndërtojë këto elemente me saktësi?
+  A janë ato e njëjta vijë në çdo trekëndësh?
+ </p>
+ <div class="note">
+  <strong>Pyetja kryesore:</strong> Si dallohen lartësia,
+  mesorja dhe përgjysmorja e një trekëndëshi?
+ </div>
+</section>
+<section class="card">
+ <h2>2. Lartësia e trekëndëshit</h2>
+ <p>
+  <strong>Lartësia e trekëndëshit</strong> është segmenti pingul
+  që nis nga një kulm dhe përfundon në drejtëzën që përmban
+  brinjën përballë tij.
+ </p>
+ <p>
+  Një trekëndësh ka tri lartësi, nga një për secilin kulm.
+ </p>
+ <div class="diagram">
+  <svg viewBox="0 0 500 290" role="img" aria-label="Lartësia e trekëndëshit">
+   <polygon points="75,230 430,230 285,45" fill="#eaf3ff" stroke="#1677d2" stroke-width="3"/>
+   <line x1="285" y1="45" x2="285" y2="230" stroke="#e05252" stroke-width="4" stroke-dasharray="7 4"/>
+   <path d="M285 210 H305 V230" fill="none" stroke="#e05252" stroke-width="2"/>
+   <text x="60" y="250" font-size="18" fill="#102b50">A</text>
+   <text x="435" y="250" font-size="18" fill="#102b50">B</text>
+   <text x="285" y="30" font-size="18" fill="#102b50">C</text>
+   <text x="298" y="145" font-size="17" fill="#e05252">h</text>
+   <text x="300" y="252" font-size="14" fill="#e05252">90°</text>
+  </svg>
+  <p><strong>CH ⊥ AB</strong> – CH është lartësi.</p>
+ </div>
+ <h3>Si ndërtohet lartësia?</h3>
+ <ol class="steps">
+  <li>Zgjedhim kulmin C të trekëndëshit.</li>
+  <li>Gjejmë drejtëzën që përmban brinjën AB.</li>
+  <li>Ndërtojmë pingulen nga C në drejtëzën AB.</li>
+  <li>Pika ku pingulja e pret drejtëzën AB shënohet me H.</li>
+  <li>Segmenti CH është lartësia e trekëndëshit.</li>
+ </ol>
+ <div class="note">
+  Në trekëndëshin këndngushtë, të tria lartësitë ndodhen brenda
+  trekëndëshit. Në trekëndëshin këndgjerë, dy lartësi bien në
+  zgjatimet e brinjëve.
+ </div>
+</section>
+<section class="card">
+ <h2>3. Mesorja e trekëndëshit</h2>
+ <p>
+  <strong>Mesorja</strong> e trekëndëshit është segmenti që lidh
+  një kulm me mesin e brinjës përballë tij.
+ </p>
+ <p>
+  Një trekëndësh ka tri mesore. Të tria mesoret priten në një
+  pikë të vetme, e cila quhet <strong>qendra e rëndesës</strong>
+  ose baricentra.
+ </p>
+ <div class="diagram">
+  <svg viewBox="0 0 500 280" role="img" aria-label="Mesorja e trekëndëshit">
+   <polygon points="70,225 430,225 245,40" fill="#eaf3ff" stroke="#1677d2" stroke-width="3"/>
+   <line x1="245" y1="40" x2="250" y2="225" stroke="#15966b" stroke-width="4"/>
+   <circle cx="250" cy="225" r="5" fill="#15966b"/>
+   <text x="55" y="247" font-size="18" fill="#102b50">A</text>
+   <text x="435" y="247" font-size="18" fill="#102b50">B</text>
+   <text x="245" y="27" font-size="18" fill="#102b50">C</text>
+   <text x="257" y="247" font-size="16" fill="#15966b">M</text>
+   <text x="260" y="140" font-size="17" fill="#15966b">CM</text>
+   <text x="145" y="245" font-size="14" fill="#15966b">AM = MB</text>
+  </svg>
+  <p><strong>AM = MB</strong> – M është mesi i brinjës AB.</p>
+ </div>
+ <h3>Si ndërtohet mesorja?</h3>
+ <ol class="steps">
+  <li>Identifikojmë një kulm të trekëndëshit, për shembull C.</li>
+  <li>Gjejmë mesin M të brinjës AB.</li>
+  <li>Lidhim kulmin C me pikën M.</li>
+  <li>Segmenti CM është mesorja.</li>
+ </ol>
+ <div class="formula">
+  Nëse AB = 10 cm, atëherë AM = MB = 5 cm.
+ </div>
+</section>
+<section class="card">
+ <h2>4. Përgjysmorja e trekëndëshit</h2>
+ <p>
+  <strong>Përgjysmorja e këndit të trekëndëshit</strong> është
+  segmenti që nis nga një kulm dhe ndan këndin e atij kulmi
+  në dy kënde të barabarta, deri te brinja përballë.
+ </p>
+ <p>
+  Një trekëndësh ka tri përgjysmore këndesh. Ato priten në një
+  pikë të vetme, që quhet <strong>qendra e rrethit të brendashkruar</strong>.
+ </p>
+ <div class="diagram">
+  <svg viewBox="0 0 500 280" role="img" aria-label="Përgjysmorja e këndit të trekëndëshit">
+   <polygon points="65,225 435,225 275,45" fill="#eaf3ff" stroke="#1677d2" stroke-width="3"/>
+   <line x1="275" y1="45" x2="275" y2="225" stroke="#f0a43c" stroke-width="4"/>
+   <path d="M250 73 A35 35 0 0 1 300 73" fill="none" stroke="#f0a43c" stroke-width="2"/>
+   <text x="48" y="247" font-size="18" fill="#102b50">A</text>
+   <text x="440" y="247" font-size="18" fill="#102b50">B</text>
+   <text x="275" y="30" font-size="18" fill="#102b50">C</text>
+   <text x="287" y="150" font-size="17" fill="#d88716">CD</text>
+   <text x="250" y="240" font-size="16" fill="#d88716">D</text>
+  </svg>
+  <p><strong>∠ACD = ∠DCB</strong></p>
+ </div>
+ <h3>Si ndërtohet përgjysmorja?</h3>
+ <ol class="steps">
+  <li>Zgjedhim këndin që duam të përgjysmojmë, për shembull këndin C.</li>
+  <li>Ndërtojmë përgjysmoren e këndit me kompas dhe vizore.</li>
+  <li>Shënojmë pikën D ku përgjysmorja pret brinjën AB.</li>
+  <li>Segmenti CD është përgjysmorja e këndit C.</li>
+ </ol>
+</section>
+<section class="card">
+ <h2>5. Dallimi ndërmjet tri elementeve</h2>
+ <div style="overflow-x:auto">
+ <table style="width:100%;border-collapse:collapse;min-width:570px">
+  <thead>
+   <tr style="background:#eaf3ff;color:#102b50">
+    <th style="padding:12px;border:1px solid #dce7f2">Elementi</th>
+    <th style="padding:12px;border:1px solid #dce7f2">Përcaktimi</th>
+    <th style="padding:12px;border:1px solid #dce7f2">Veçoria</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td style="padding:12px;border:1px solid #dce7f2"><strong>Lartësia</strong></td>
+    <td style="padding:12px;border:1px solid #dce7f2">Nga kulmi pingul me brinjën përballë ose zgjatimin e saj.</td>
+    <td style="padding:12px;border:1px solid #dce7f2">Formon kënd 90°.</td>
+   </tr>
+   <tr>
+    <td style="padding:12px;border:1px solid #dce7f2"><strong>Mesorja</strong></td>
+    <td style="padding:12px;border:1px solid #dce7f2">Nga kulmi në mesin e brinjës përballë.</td>
+    <td style="padding:12px;border:1px solid #dce7f2">E ndan brinjën në dy pjesë të barabarta.</td>
+   </tr>
+   <tr>
+    <td style="padding:12px;border:1px solid #dce7f2"><strong>Përgjysmorja</strong></td>
+    <td style="padding:12px;border:1px solid #dce7f2">Nga kulmi duke ndarë këndin në dy kënde të barabarta.</td>
+    <td style="padding:12px;border:1px solid #dce7f2">Ndan këndin në dy pjesë të barabarta.</td>
+   </tr>
+  </tbody>
+ </table>
+ </div>
+ <div class="note">
+  <strong>Mos i ngatërro:</strong> lartësia lidhet me pingulen,
+  mesorja me mesin e brinjës, ndërsa përgjysmorja me ndarjen
+  e këndit në dy pjesë të barabarta.
+ </div>
+</section>
+<section class="card">
+ <h2>6. Veçori të rëndësishme</h2>
+ <h3>Në trekëndëshin dybrinjënjëshëm</h3>
+ <p>
+  Në trekëndëshin dybrinjënjëshëm, segmenti që nis nga kulmi
+  ndërmjet brinjëve të barabarta dhe përfundon në bazë, përgjatë
+  boshtit të simetrisë, është njëkohësisht lartësi, mesore dhe
+  përgjysmore.
+ </p>
+ <div class="diagram">
+  <svg viewBox="0 0 460 250" role="img" aria-label="Trekëndësh dybrinjënjëshëm me lartësi, mesore dhe përgjysmore të përbashkët">
+   <polygon points="75,210 385,210 230,35" fill="#eaf3ff" stroke="#1677d2" stroke-width="3"/>
+   <line x1="230" y1="35" x2="230" y2="210" stroke="#15966b" stroke-width="4"/>
+   <path d="M230 190 H250 V210" fill="none" stroke="#e05252" stroke-width="2"/>
+   <text x="225" y="22" font-size="17" fill="#102b50">C</text>
+   <text x="55" y="230" font-size="17" fill="#102b50">A</text>
+   <text x="390" y="230" font-size="17" fill="#102b50">B</text>
+   <text x="240" y="235" font-size="16" fill="#15966b">M</text>
+  </svg>
+ </div>
+ <h3>Në trekëndëshin barabrinjës</h3>
+ <p>
+  Në trekëndëshin barabrinjës, çdo mesore është njëkohësisht
+  lartësi dhe përgjysmore. Kjo ndodh sepse të tria brinjët
+  dhe të tria këndet janë të barabarta.
+ </p>
+</section>
+<section class="card">
+ <h2>7. Shembuj të zgjidhur</h2>
+ <div class="example">
+  <strong>Shembulli 1 – Gjetja e gjysmës së brinjës</strong>
+  <p>Brinja AB e një trekëndëshi është 14 cm. Mesorja nga kulmi C e pret atë në M. Gjej AM dhe MB.</p>
+  <p>Meqë M është mesi i AB:</p>
+  <div class="formula">AM = MB = 14 : 2 = 7 cm</div>
+  <strong>Përgjigjja:</strong> AM = 7 cm dhe MB = 7 cm.
+ </div>
+ <div class="example">
+  <strong>Shembulli 2 – Llogaritja e këndeve</strong>
+  <p>Përgjysmorja e këndit A formon dy kënde. Nëse këndi A është 76°, gjej madhësinë e secilit kënd.</p>
+  <div class="formula">76° : 2 = 38°</div>
+  <strong>Përgjigjja:</strong> Të dy këndet janë 38°.
+ </div>
+ <div class="example">
+  <strong>Shembulli 3 – Lartësia</strong>
+  <p>Lartësia CH është pingule me AB. Nëse këndi CHB është kënd i drejtë, sa është madhësia e tij?</p>
+  <div class="formula">∠CHB = 90°</div>
+  <strong>Përgjigjja:</strong> 90°, sepse lartësia është pingule me drejtëzën që përmban brinjën AB.
+ </div>
+ <div class="example">
+  <strong>Shembulli 4 – Këndi i trekëndëshit</strong>
+  <p>Në trekëndëshin ABC, këndi A është 50°. Përgjysmorja AD e ndan atë në dy kënde të barabarta. Gjej ∠BAD dhe ∠DAC.</p>
+  <div class="formula">50° : 2 = 25°</div>
+  <strong>Përgjigjja:</strong> ∠BAD = 25° dhe ∠DAC = 25°.
+ </div>
+</section>
+<section class="card">
+ <h2>8. Rezultatet e të nxënit</h2>
+ <div class="result">
+  <strong>Niveli bazë:</strong> Përkufizon lartësinë, mesoren dhe përgjysmoren e trekëndëshit.
+ </div>
+ <div class="result">
+  <strong>Niveli mesatar:</strong> Ndërton lartësitë, mesoret dhe përgjysmoret duke përdorur vizoren, kompasin dhe raportorin.
+ </div>
+ <div class="result">
+  <strong>Niveli i lartë:</strong> Zbaton vetitë e këtyre elementeve për të zgjidhur problema dhe për të argumentuar përfundimet gjeometrike.
+ </div>
+</section>
+<section class="card">
+ <h2>9. Ushtrime për praktikë</h2>
+ <div class="exercise">
+  <strong>Ushtrimi 1.</strong>
+  Brinja AB është 18 cm. M është mesi i saj. Gjej AM dhe MB.
+  <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s1">
+   AM = MB = 18 : 2 = 9 cm.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 2.</strong>
+  Një kënd i trekëndëshit është 84°. Sa është secili kënd pas përgjysmimit?
+  <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s2">
+   84° : 2 = 42°. Secili kënd është 42°.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 3.</strong>
+  Nëse CH është lartësi e trekëndëshit ABC, çfarë këndi formon me drejtëzën AB?
+  <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s3">
+   Formon kënd të drejtë, pra 90°.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 4.</strong>
+  Një trekëndësh ka brinjë 12 cm, 10 cm dhe 8 cm. Sa është gjysma e brinjës më të gjatë?
+  <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s4">
+   12 : 2 = 6 cm. Mesorja e ndan brinjën 12 cm në dy pjesë prej 6 cm.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 5.</strong>
+  Në një trekëndësh këndgjerë, a mund të bjerë një lartësi jashtë trekëndëshit?
+  <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s5">
+   Po. Në trekëndëshin këndgjerë, dy lartësi mund të bien në zgjatimet e brinjëve.
+  </div>
+ </div>
+ <div class="exercise">
+  <strong>Ushtrimi 6.</strong>
+  Në trekëndëshin dybrinjënjëshëm, cilat tri elemente mund të përputhen në segmentin që nis nga kulmi kryesor dhe shkon në bazë?
+  <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s6">
+   Lartësia, mesorja dhe përgjysmorja e këndit të kulmit përputhen në të njëjtin segment.
+  </div>
+ </div>
+</section>
+<section class="card">
+ <h2>10. Kuiz – Kontrollo njohuritë</h2>
+ <p>Zgjidh vetëm një alternativë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Çfarë është lartësia e trekëndëshit?</strong>
+   <label><input type="radio" name="q1" value="a"> Segmenti që lidh dy meset e brinjëve</label>
+   <label><input type="radio" name="q1" value="b"> Segmenti pingul nga një kulm te drejtëza e brinjës përballë</label>
+   <label><input type="radio" name="q1" value="c"> Segmenti që ndan këndin në dy pjesë</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Çfarë bën mesorja?</strong>
+   <label><input type="radio" name="q2" value="a"> Ndan brinjën përballë në dy pjesë të barabarta</label>
+   <label><input type="radio" name="q2" value="b"> Formon gjithmonë kënd 90°</label>
+   <label><input type="radio" name="q2" value="c"> Ndan këndin në tri pjesë</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Çfarë bën përgjysmorja?</strong>
+   <label><input type="radio" name="q3" value="a"> Ndan brinjën në dy pjesë të barabarta</label>
+   <label><input type="radio" name="q3" value="b"> Ndan këndin në dy kënde të barabarta</label>
+   <label><input type="radio" name="q3" value="c"> Formon kënd 180°</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Sa është gjysma e një brinje 16 cm?</strong>
+   <label><input type="radio" name="q4" value="a"> 6 cm</label>
+   <label><input type="radio" name="q4" value="b"> 8 cm</label>
+   <label><input type="radio" name="q4" value="c"> 12 cm</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Sa është gjysma e këndit 110°?</strong>
+   <label><input type="radio" name="q5" value="a"> 55°</label>
+   <label><input type="radio" name="q5" value="b"> 60°</label>
+   <label><input type="radio" name="q5" value="c"> 45°</label>
+  </div>
+  <div class="quiz-question">
+   <strong>6. Në trekëndëshin barabrinjës, mesorja është njëkohësisht:</strong>
+   <label><input type="radio" name="q6" value="a"> Vetëm përgjysmore</label>
+   <label><input type="radio" name="q6" value="b"> Vetëm lartësi</label>
+   <label><input type="radio" name="q6" value="c"> Lartësi dhe përgjysmore</label>
+  </div>
+  <div class="quiz-question">
+   <strong>7. Sa lartësi ka një trekëndësh?</strong>
+   <label><input type="radio" name="q7" value="a"> Një</label>
+   <label><input type="radio" name="q7" value="b"> Dy</label>
+   <label><input type="radio" name="q7" value="c"> Tri</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" onclick="document.getElementById('quiz-result').innerHTML=''">Rifillo</button>
+  <div id="quiz-result"></div>
+ </form>
+</section>
+<section class="card">
+ <h2>11. Përmbledhje</h2>
+ <ul>
+  <li>Lartësia është pingulja e hequr nga një kulm në drejtëzën e brinjës përballë.</li>
+  <li>Mesorja lidh një kulm me mesin e brinjës përballë.</li>
+  <li>Përgjysmorja ndan këndin e një kulmi në dy kënde të barabarta.</li>
+  <li>Çdo trekëndësh ka tri lartësi, tri mesore dhe tri përgjysmore.</li>
+  <li>Në trekëndëshin barabrinjës, mesorja, lartësia dhe përgjysmorja përputhen.</li>
+ </ul>
+</section>
+<section class="card">
+ <h2>12. Gabime që duhet të shmangim</h2>
+ <ul>
+  <li>Të quajmë mesore një segment që nuk përfundon në mesin e brinjës.</li>
+  <li>Të quajmë lartësi një segment që nuk është pingul me drejtëzën e brinjës përballë.</li>
+  <li>Të ngatërrojmë përgjysmoren e këndit me përgjysmoren pingule të një segmenti.</li>
+  <li>Të mendojmë se çdo lartësi duhet të jetë brenda trekëndëshit.</li>
+  <li>Të supozojmë se mesorja dhe lartësia janë gjithmonë i njëjti segment.</li>
+ </ul>
+</section>
+<section class="card">
+ <h2>13. Detyrë shtëpie</h2>
+ <ol>
+  <li>Vizato një trekëndësh çfarëdo dhe ndërto të tria lartësitë.</li>
+  <li>Ndërto mesoren e një brinje 12 cm.</li>
+  <li>Ndërto përgjysmoren e një këndi 90°.</li>
+  <li>Shpjego me fjalët e tua dallimin ndërmjet lartësisë, mesores dhe përgjysmores.</li>
+  <li>Vizato një trekëndësh dybrinjënjëshëm dhe trego segmentin që është njëkohësisht lartësi, mesore dhe përgjysmore e këndit të kulmit.</li>
+ </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="matematike-klasa-8.html">← Kthehu te Matematikë – Klasa 8</a>
+</div>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <p>Matematikë • Klasa 8</p>
+</footer>
+<script>
+function toggleSolution(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+ const answers={
+  q1:"b",
+  q2:"a",
+  q3:"b",
+  q4:"b",
+  q5:"a",
+  q6:"c",
+  q7:"c"
+ };
+ let score=0;
+ let unanswered=0;
+ for(let q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===answers[q]){
+   score++;
+  }
+ }
+ const result=document.getElementById("quiz-result");
+ if(unanswered>0){
+  result.style.background="#fff4df";
+  result.style.color="#8a5600";
+  result.innerHTML="Ke "+unanswered+" pyetje pa përgjigje. Plotëso të gjitha pyetjet!";
+  return;
+ }
+ result.style.background="#eaf8f1";
+ result.style.color="#126b49";
+ result.innerHTML="Rezultati: "+score+" nga 7 pikë. "+
+  (score===7?"Shkëlqyeshëm! Të gjitha përgjigjet janë të sakta.":
+  score>=5?"Shumë mirë! Rishiko pyetjet ku gabove.":
+  score>=3?"Mirë, por duhet të ushtrohesh edhe pak.":
+  "Rishiko shpjegimin dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
