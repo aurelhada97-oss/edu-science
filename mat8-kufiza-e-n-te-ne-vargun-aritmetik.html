@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kufiza e n-të në një varg aritmetik numrash – Matematikë 8, EDU SCIENCE. Mëso formulën, zgjidh shembuj dhe ushtro njohuritë.">
+<title>Kufiza e n-të në një varg aritmetik | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --text:#24364b;
+  --border:#dce7f2;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.brand{font-size:23px;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c5d7ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:5px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9c 65%,#1688c7);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:2px solid rgba(69,214,197,.25);
+  border-radius:50%;
+  width:280px;height:280px;
+  right:8%;top:-100px;
+}
+.hero:after{width:190px;height:190px;right:12%;top:-55px}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+.hero h1{font-size:clamp(29px,5vw,44px);line-height:1.2;margin:12px 0}
+.hero p{max-width:720px;color:#e2efff;font-size:17px}
+.hero-symbols{font-size:29px;color:var(--cyan);margin-top:20px;letter-spacing:9px;font-weight:bold}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.card{
+  background:white;border:1px solid var(--border);border-radius:17px;
+  padding:25px;margin-bottom:23px;box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#145b9c;margin:22px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-left:24px}
+.formula{
+  background:#edf6ff;border-left:4px solid var(--blue);
+  border-radius:9px;padding:14px 17px;margin:15px 0;
+  font-size:18px;overflow-x:auto;
+}
+.note{
+  background:#e9faf7;border-left:4px solid var(--cyan);
+  padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.warning{
+  background:#fff6e8;border-left:4px solid #e9a23b;
+  padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.mini{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.level{
+  display:inline-block;background:#e5f3ff;color:#145b9c;
+  font-weight:700;padding:4px 10px;border-radius:20px;font-size:12px;margin-bottom:8px;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0;min-width:430px}
+.table-wrap{overflow-x:auto}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.example{border:1px solid #cfe2f5;border-radius:12px;padding:17px;margin:15px 0;background:#fbfdff}
+.example-title{font-weight:800;color:#145b9c}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.sequence{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:8px;margin:18px 0;
+}
+.term{
+  min-width:55px;padding:12px 9px;text-align:center;border-radius:10px;
+  background:#eaf3fc;border:1px solid #c9dced;color:var(--navy);
+  font-size:19px;font-weight:800;
+}
+.arrow{color:var(--blue);font-weight:bold;font-size:20px}
+.exercise{
+  border:1px solid var(--border);border-radius:12px;
+  padding:17px;margin:14px 0;background:#fff;
+}
+.exercise strong{color:var(--navy)}
+.solution{display:none;background:#edf8f5;border-radius:9px;padding:13px;margin-top:12px}
+button{
+  border:0;background:var(--blue);color:white;padding:10px 16px;
+  border-radius:8px;cursor:pointer;font-weight:700;margin-top:8px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+  background:#f7faff;border:1px solid var(--border);
+  padding:15px;border-radius:11px;margin:13px 0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:15px;padding:13px;border-radius:9px}
+footer{background:var(--navy);color:#d5e4f5;text-align:center;padding:25px;margin-top:40px;font-size:13px}
+.back{
+  display:inline-block;background:var(--navy);color:white;padding:12px 19px;
+  text-decoration:none;border-radius:9px;font-weight:700;margin:10px 0 25px;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{width:100%}
+  nav a{margin:0 12px 0 0}
+  .hero{padding:40px 6%}
+  .card{padding:19px}
+  h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">∑ Matematikë</a>
+    <a href="fizike.html">⚛ Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Matematikë • Klasa 8 • Kapitulli 14</div>
+    <h1>Kufiza e n-të në një varg aritmetik numrash</h1>
+    <p>
+      Mëso si të ndërtosh formulën e një vargu aritmetik dhe si të gjesh
+      çdo kufizë të tij duke përdorur pozicionin dhe ndryshesën e përbashkët.
+    </p>
+    <div class="hero-symbols">a₁　a₂　a₃　…　aₙ</div>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>🎯 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini">
+      <span class="level">Niveli I – Njohje</span>
+      <p>Përkufizon kufizën e n-të dhe dallon kufizën e parë, pozicionin dhe ndryshesën e përbashkët në një varg aritmetik.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli II – Zbatim</span>
+      <p>Përdor formulën e kufizës së n-të për të gjetur kufiza të caktuara të një vargu aritmetik.</p>
+    </div>
+    <div class="mini">
+      <span class="level">Niveli III – Arsyetim</span>
+      <p>Ndërton formulën e një vargu aritmetik nga të dhënat dhe zgjidh problema që kërkojnë gjetjen e pozicionit ose të ndryshesës.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë është kufiza e n-të?</h2>
+  <p>
+    Në një varg numerik, çdo kufizë ka një pozicion të caktuar.
+    Kufiza e parë shënohet me a₁, e dyta me a₂, e treta me a₃,
+    ndërsa një kufizë në pozicionin n shënohet me aₙ.
+  </p>
+  <p>
+    Shkronja <strong>n</strong> përfaqëson pozicionin e kufizës në varg.
+    Ajo mund të marrë vlerat 1, 2, 3, 4, ...
+  </p>
+  <div class="example">
+    <div class="example-title">Shembull</div>
+    <div class="sequence">
+      <span class="term">5</span><span class="arrow">→</span>
+      <span class="term">8</span><span class="arrow">→</span>
+      <span class="term">11</span><span class="arrow">→</span>
+      <span class="term">14</span><span class="arrow">→</span>
+      <span class="term">17</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Pozicioni</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+        <tr><th>Kufiza</th><td>5</td><td>8</td><td>11</td><td>14</td><td>17</td></tr>
+        <tr><th>Shënimi</th><td>a₁</td><td>a₂</td><td>a₃</td><td>a₄</td><td>a₅</td></tr>
+      </table>
+    </div>
+    <p>
+      Në këtë varg, a₁ = 5, a₂ = 8, a₃ = 11 dhe kështu me radhë.
+      Kërkojmë një mënyrë për të gjetur, për shembull, kufizën e 20-të
+      pa shkruar të gjitha kufizat deri te ajo.
+    </p>
+  </div>
+</section>
+<section class="card">
+  <h2>2. Ndërtimi i formulës së kufizës së n-të</h2>
+  <p>
+    Në një varg aritmetik, çdo kufizë pasuese merret duke i shtuar
+    kufizës pararendëse të njëjtën ndryshesë d.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 1 – Zbulojmë formulën</div>
+    <p>Marrim vargun:</p>
+    <div class="sequence">
+      <span class="term">4</span><span class="arrow">→</span>
+      <span class="term">7</span><span class="arrow">→</span>
+      <span class="term">10</span><span class="arrow">→</span>
+      <span class="term">13</span><span class="arrow">→</span>
+      <span class="term">16</span>
+    </div>
+    <p>Kufiza e parë është a₁ = 4 dhe ndryshesa është d = 3.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Pozicioni</th><th>Shprehja</th><th>Vlera</th></tr>
+        <tr><td>1</td><td>4</td><td>4</td></tr>
+        <tr><td>2</td><td>4 + 1 × 3</td><td>7</td></tr>
+        <tr><td>3</td><td>4 + 2 × 3</td><td>10</td></tr>
+        <tr><td>4</td><td>4 + 3 × 3</td><td>13</td></tr>
+        <tr><td>5</td><td>4 + 4 × 3</td><td>16</td></tr>
+      </table>
+    </div>
+    <p>
+      Vërejmë se për të gjetur kufizën e dytë shtojmë një herë ndryshesën,
+      për të tretën e shtojmë dy herë, për të katërtën tri herë.
+    </p>
+    <p>
+      Prandaj, për kufizën në pozicionin n, ndryshesa shtohet n − 1 herë.
+    </p>
+  </div>
+  <div class="formula">
+    <strong>Formula e kufizës së n-të:</strong>
+    <br>
+    aₙ = a₁ + (n − 1) · d
+  </div>
+  <div class="note">
+    Ku:
+    <ul>
+      <li>aₙ – kufiza që kërkojmë;</li>
+      <li>a₁ – kufiza e parë e vargut;</li>
+      <li>n – pozicioni i kufizës;</li>
+      <li>d – ndryshesa e përbashkët.</li>
+    </ul>
+  </div>
+  <div class="warning">
+    Kujdes! Në formulë përdoret n − 1, jo n, sepse nga kufiza e parë
+    deri te kufiza e n-të ka gjithsej n − 1 hapa.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Gjetja e një kufize të caktuar</h2>
+  <p>
+    Kur njohim kufizën e parë, ndryshesën dhe pozicionin e kërkuar,
+    zëvendësojmë vlerat në formulë.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 2</div>
+    <p>Gjej kufizën e 12-të të vargut: 3, 7, 11, 15, ...</p>
+    <ol class="steps">
+      <li>Kufiza e parë është a₁ = 3.</li>
+      <li>Ndryshesa është d = 7 − 3 = 4.</li>
+      <li>Pozicioni i kërkuar është n = 12.</li>
+      <li>Zëvendësojmë në formulë:</li>
+    </ol>
+    <div class="formula">
+      a₁₂ = 3 + (12 − 1) · 4
+      <br>
+      a₁₂ = 3 + 11 · 4
+      <br>
+      a₁₂ = 3 + 44
+      <br>
+      <strong>a₁₂ = 47</strong>
+    </div>
+    <strong>Përgjigjja: Kufiza e 12-të është 47.</strong>
+  </div>
+  <div class="example">
+    <div class="example-title">Shembulli 3 – Varg zvogëlues</div>
+    <p>Gjej kufizën e 9-të të vargut: 40, 35, 30, 25, ...</p>
+    <ol class="steps">
+      <li>a₁ = 40.</li>
+      <li>d = 35 − 40 = −5.</li>
+      <li>n = 9.</li>
+      <li>Zëvendësojmë në formulë:</li>
+    </ol>
+    <div class="formula">
+      a₉ = 40 + (9 − 1) · (−5)
+      <br>
+      a₉ = 40 + 8 · (−5)
+      <br>
+      a₉ = 40 − 40
+      <br>
+      <strong>a₉ = 0</strong>
+    </div>
+    <strong>Përgjigjja: Kufiza e 9-të është 0.</strong>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Gjetja e ndryshesës ose e kufizës së parë</h2>
+  <p>
+    Formula mund të përdoret edhe kur nuk kërkohet drejtpërdrejt kufiza e n-të.
+    Nëse njohim disa nga vlerat, mund të gjejmë ndryshesën ose kufizën e parë.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 4 – Gjetja e ndryshesës</div>
+    <p>
+      Në një varg aritmetik, kufiza e parë është 6 dhe kufiza e tetë është 34.
+      Gjej ndryshesën e përbashkët.
+    </p>
+    <ol class="steps">
+      <li>a₁ = 6, a₈ = 34 dhe n = 8.</li>
+      <li>Përdorim formulën: aₙ = a₁ + (n − 1)d.</li>
+      <li>Zëvendësojmë:</li>
+    </ol>
+    <div class="formula">
+      34 = 6 + (8 − 1)d
+      <br>
+      34 = 6 + 7d
+      <br>
+      28 = 7d
+      <br>
+      <strong>d = 4</strong>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-title">Shembulli 5 – Gjetja e kufizës së parë</div>
+    <p>
+      Në një varg aritmetik, ndryshesa është 3 dhe kufiza e gjashtë është 22.
+      Gjej kufizën e parë.
+    </p>
+    <div class="formula">
+      a₆ = a₁ + (6 − 1) · 3
+      <br>
+      22 = a₁ + 15
+      <br>
+      a₁ = 22 − 15
+      <br>
+      <strong>a₁ = 7</strong>
+    </div>
+    <p>Pra, vargu fillon me 7 dhe vazhdon: 7, 10, 13, 16, 19, 22, ...</p>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Gjetja e pozicionit të një kufize</h2>
+  <p>
+    Ndonjëherë njohim një kufizë dhe duam të gjejmë se në cilin pozicion ndodhet.
+    Për këtë përdorim formulën dhe zgjidhim ekuacionin për n.
+  </p>
+  <div class="example">
+    <div class="example-title">Shembulli 6</div>
+    <p>
+      Në vargun 5, 9, 13, 17, ... në cilin pozicion ndodhet numri 41?
+    </p>
+    <ol class="steps">
+      <li>a₁ = 5, d = 4 dhe aₙ = 41.</li>
+      <li>Vendosim vlerat në formulë:</li>
+    </ol>
+    <div class="formula">
+      41 = 5 + (n − 1) · 4
+      <br>
+      41 − 5 = 4(n − 1)
+      <br>
+      36 = 4(n − 1)
+      <br>
+      9 = n − 1
+      <br>
+      <strong>n = 10</strong>
+    </div>
+    <p>Numri 41 është kufiza e dhjetë e vargut.</p>
+  </div>
+  <div class="warning">
+    Nëse vlera e n-së nuk del numër natyror pozitiv, atëherë numri i dhënë
+    nuk është kufizë e vargut për pozicionet 1, 2, 3, ...
+  </div>
+</section>
+<section class="card">
+  <h2>6. Situatë problemore – Shkallët e një tribune</h2>
+  <p>
+    Një tribunë ka 10 vende në rreshtin e parë. Çdo rresht pasues ka
+    4 vende më shumë se rreshti pararendës.
+  </p>
+  <p><strong>Gjej:</strong></p>
+  <ol>
+    <li>Numrin e vendeve në rreshtin e tetë.</li>
+    <li>Numrin e vendeve në rreshtin e dymbëdhjetë.</li>
+    <li>Në cilin rresht do të ketë 50 vende?</li>
+  </ol>
+  <div class="example">
+    <div class="example-title">Zgjidhja</div>
+    <p>Kemi:</p>
+    <ul>
+      <li>a₁ = 10</li>
+      <li>d = 4</li>
+    </ul>
+    <p><strong>1. Rreshti i tetë:</strong></p>
+    <div class="formula">
+      a₈ = 10 + (8 − 1) · 4
+      <br>
+      a₈ = 10 + 28 = <strong>38 vende</strong>
+    </div>
+    <p><strong>2. Rreshti i dymbëdhjetë:</strong></p>
+    <div class="formula">
+      a₁₂ = 10 + (12 − 1) · 4
+      <br>
+      a₁₂ = 10 + 44 = <strong>54 vende</strong>
+    </div>
+    <p><strong>3. Rreshti që ka 50 vende:</strong></p>
+    <div class="formula">
+      50 = 10 + (n − 1) · 4
+      <br>
+      40 = 4(n − 1)
+      <br>
+      10 = n − 1
+      <br>
+      <strong>n = 11</strong>
+    </div>
+    <p>Pra, rreshti i njëmbëdhjetë ka 50 vende.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Ushtrime për punë të pavarur</h2>
+  <h3>Niveli I – Njohje dhe kuptim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 1</span>
+    <p>
+      Për vargun 4, 7, 10, 13, ... përcakto kufizën e parë dhe ndryshesën.
+    </p>
+    <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s1">
+      a₁ = 4.
+      <br>d = 7 − 4 = <strong>3.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 2</span>
+    <p>
+      Gjej kufizën e shtatë të vargut 2, 6, 10, 14, ...
+    </p>
+    <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s2">
+      a₁ = 2, d = 4, n = 7.
+      <br>a₇ = 2 + (7 − 1) · 4 = 2 + 24.
+      <br><strong>a₇ = 26.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 3</span>
+    <p>
+      Gjej kufizën e dhjetë të vargut 30, 27, 24, 21, ...
+    </p>
+    <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s3">
+      a₁ = 30, d = −3.
+      <br>a₁₀ = 30 + (10 − 1) · (−3)
+      <br>a₁₀ = 30 − 27 = <strong>3.</strong>
+    </div>
+  </div>
+  <h3>Niveli II – Zbatim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 4</span>
+    <p>
+      Në një varg aritmetik, a₁ = 8 dhe d = 5.
+      Gjej kufizën e pesëmbëdhjetë.
+    </p>
+    <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s4">
+      a₁₅ = 8 + (15 − 1) · 5
+      <br>a₁₅ = 8 + 70
+      <br><strong>a₁₅ = 78.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 5</span>
+    <p>
+      Në një varg aritmetik, kufiza e parë është 12 dhe kufiza e nëntë është 44.
+      Gjej ndryshesën e përbashkët.
+    </p>
+    <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s5">
+      44 = 12 + (9 − 1)d
+      <br>44 = 12 + 8d
+      <br>32 = 8d
+      <br><strong>d = 4.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 6</span>
+    <p>
+      Në një varg aritmetik, ndryshesa është 6 dhe kufiza e shtatë është 41.
+      Gjej kufizën e parë.
+    </p>
+    <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s6">
+      41 = a₁ + (7 − 1) · 6
+      <br>41 = a₁ + 36
+      <br><strong>a₁ = 5.</strong>
+    </div>
+  </div>
+  <h3>Niveli III – Arsyetim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 7</span>
+    <p>
+      Në vargun 7, 12, 17, 22, ... gjej në cilin pozicion ndodhet numri 82.
+      Paraqit zgjidhjen me ekuacion.
+    </p>
+    <button onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s7">
+      82 = 7 + (n − 1) · 5
+      <br>75 = 5(n − 1)
+      <br>15 = n − 1
+      <br><strong>n = 16.</strong>
+      <br>Numri 82 është kufiza e gjashtëmbëdhjetë.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 8</span>
+    <p>
+      Në një varg aritmetik, kufiza e katërt është 19 dhe kufiza e dhjetë
+      është 43. Gjej kufizën e parë dhe ndryshesën e përbashkët.
+    </p>
+    <button onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s8">
+      Nga kufiza e katërt te e dhjeta ka 6 hapa.
+      <br>43 − 19 = 24.
+      <br>d = 24 : 6 = 4.
+      <br>19 = a₁ + (4 − 1) · 4
+      <br>19 = a₁ + 12
+      <br><strong>a₁ = 7 dhe d = 4.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 9</span>
+    <p>
+      Dy vargje aritmetike kanë formulat:
+      <br>Vargu A: aₙ = 3 + 4(n − 1)
+      <br>Vargu B: bₙ = 15 + 2(n − 1)
+      <br>Gjej në cilin pozicion kanë të njëjtën kufizë dhe përcakto vlerën e saj.
+    </p>
+    <button onclick="toggleSolution('s9')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s9">
+      Barazojmë formulat:
+      <br>3 + 4(n − 1) = 15 + 2(n − 1)
+      <br>4n − 1 = 2n + 13
+      <br>2n = 14
+      <br>n = 7.
+      <br>Kufiza e përbashkët:
+      <br>a₇ = 3 + 4 · 6 = 27.
+      <br><strong>Të dy vargjet kanë kufizën 27 në pozicionin e shtatë.</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë. Çdo përgjigje e saktë vlerësohet me 1 pikë.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Cila është formula e kufizës së n-të?</strong>
+      <label><input type="radio" name="q1" value="a"> aₙ = a₁ + n · d</label>
+      <label><input type="radio" name="q1" value="b"> aₙ = a₁ + (n − 1) · d</label>
+      <label><input type="radio" name="q1" value="c"> aₙ = a₁ · d</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Në formulën aₙ = a₁ + (n − 1)d, çfarë përfaqëson n?</strong>
+      <label><input type="radio" name="q2" value="a"> Ndryshesën</label>
+      <label><input type="radio" name="q2" value="b"> Kufizën e parë</label>
+      <label><input type="radio" name="q2" value="c"> Pozicionin e kufizës</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Nëse a₁ = 5 dhe d = 3, sa është a₆?</strong>
+      <label><input type="radio" name="q3" value="a"> 17</label>
+      <label><input type="radio" name="q3" value="b"> 20</label>
+      <label><input type="radio" name="q3" value="c"> 23</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Nëse a₁ = 20 dhe d = −2, sa është a₅?</strong>
+      <label><input type="radio" name="q4" value="a"> 12</label>
+      <label><input type="radio" name="q4" value="b"> 10</label>
+      <label><input type="radio" name="q4" value="c"> 8</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Nëse a₁ = 4 dhe a₇ = 28, sa është ndryshesa?</strong>
+      <label><input type="radio" name="q5" value="a"> 3</label>
+      <label><input type="radio" name="q5" value="b"> 4</label>
+      <label><input type="radio" name="q5" value="c"> 5</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Në vargun 6, 10, 14, 18, ... në cilin pozicion ndodhet numri 42?</strong>
+      <label><input type="radio" name="q6" value="a"> 9</label>
+      <label><input type="radio" name="q6" value="b"> 10</label>
+      <label><input type="radio" name="q6" value="c"> 11</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo kuizin</button>
+    <div id="quizResult"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje</h2>
+  <ul>
+    <li>Kufiza e n-të është kufiza që ndodhet në pozicionin n të vargut.</li>
+    <li>Formula e kufizës së n-të është aₙ = a₁ + (n − 1) · d.</li>
+    <li>a₁ është kufiza e parë, n është pozicioni dhe d është ndryshesa e përbashkët.</li>
+    <li>Formula përdoret për të gjetur një kufizë pa shkruar të gjitha kufizat pararendëse.</li>
+    <li>Formula mund të përdoret edhe për të gjetur ndryshesën, kufizën e parë ose pozicionin e një kufize.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>10. Gabime të shpeshta</h2>
+  <ul>
+    <li><strong>Përdorimi i n në vend të n − 1:</strong> nga kufiza e parë deri te kufiza e n-të ka n − 1 hapa.</li>
+    <li><strong>Ngatërrimi i shenjës së ndryshesës:</strong> në varg zvogëlues d është negative.</li>
+    <li><strong>Harrimi i kllapave:</strong> në shprehjen (n − 1) · d duhet të llogaritet fillimisht n − 1.</li>
+    <li><strong>Ngatërrimi i kufizës me pozicionin:</strong> a₁₀ është vlera e kufizës së dhjetë, ndërsa 10 është pozicioni i saj.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>11. Detyrë shtëpie</h2>
+  <ol>
+    <li>Gjej kufizën e 18-të të vargut 5, 9, 13, 17, ...</li>
+    <li>Në një varg aritmetik, a₁ = 12 dhe d = −3. Gjej a₁₁.</li>
+    <li>Nëse a₁ = 7 dhe a₉ = 39, gjej ndryshesën e përbashkët.</li>
+    <li>Nëse d = 5 dhe a₈ = 42, gjej kufizën e parë.</li>
+    <li>Në vargun 4, 10, 16, 22, ... gjej në cilin pozicion ndodhet numri 70.</li>
+    <li>Një varg aritmetik ka kufizën e tretë 14 dhe kufizën e tetë 34. Gjej kufizën e parë dhe ndryshesën.</li>
+    <li>Dy vargje kanë formulat aₙ = 2 + 3(n − 1) dhe bₙ = 10 + (n − 1). Gjej pozicionin ku kanë të njëjtën kufizë.</li>
+    <li>Një sallë ka 15 karrige në rreshtin e parë dhe çdo rresht pasues ka 4 karrige më shumë. Sa karrige ka rreshti i dymbëdhjetë?</li>
+  </ol>
+</section>
+<a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</main>
+<footer>
+  © 2026 EDU SCIENCE | Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function toggleSolution(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"c",
+    q3:"b",
+    q4:"a",
+    q5:"b",
+    q6:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=6;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(unanswered>0){
+    result.style.background="#fff6e8";
+    result.style.color="#805313";
+    result.innerHTML="Ju lutem, plotësoni të gjitha pyetjet. Keni lënë pa përgjigje "+unanswered+" pyetje.";
+    return;
+  }
+  let message="";
+  if(score===6){
+    message="Shkëlqyeshëm! E ke kuptuar shumë mirë formulën e kufizës së n-të.";
+  }else if(score>=4){
+    message="Rezultat i mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message="Rikthehu te shembujt e zgjidhur dhe provo përsëri.";
+  }
+  result.style.background="#e9faf7";
+  result.style.color="#075e52";
+  result.innerHTML="Rezultati: "+score+" / 6 pikë.<br>"+message;
+}
+</script>
+</body>
+</html>
