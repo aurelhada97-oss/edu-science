@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kriteri i tretë i kongruencës së trekëndëshave BBB. Shpjegime, figura, shembuj të zgjidhur me vërtetim, ushtrime dhe kuiz për Matematikën 8.">
+<title>Kriteri i tretë i kongruencës së trekëndëshave | EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f1f7fd;
+ --white:#fff;
+ --text:#26384d;
+ --green:#16865c;
+ --orange:#f59e0b;
+ --red:#dc5151;
+ --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f4f8fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.back{
+ color:white;
+ text-decoration:none;
+ background:#ffffff18;
+ border:1px solid #ffffff45;
+ padding:9px 15px;
+ border-radius:9px;
+ font-size:14px;
+}
+.back:hover{background:var(--blue)}
+.hero{
+ padding:55px 7%;
+ background:linear-gradient(120deg,#102b50,#145b9c 70%,#1683c9);
+ color:white;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"△";
+ position:absolute;
+ right:8%;
+ top:-55px;
+ font-size:250px;
+ color:#ffffff12;
+ font-weight:bold;
+}
+.hero-content{max-width:1050px;position:relative;z-index:1}
+.tag{
+ display:inline-block;
+ background:#45d6c522;
+ border:1px solid #45d6c577;
+ color:#9ff8ec;
+ padding:5px 13px;
+ border-radius:20px;
+ font-size:13px;
+ margin-bottom:12px;
+}
+.hero h1{
+ font-size:clamp(27px,4vw,43px);
+ line-height:1.2;
+ margin:8px 0 15px;
+ max-width:850px;
+}
+.hero p{max-width:760px;color:#e3efff;font-size:17px}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+section{
+ background:white;
+ padding:27px;
+ border-radius:16px;
+ margin-bottom:23px;
+ box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155b9b;margin-top:22px}
+p{margin:10px 0}
+.intro{font-size:17px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.card{
+ background:var(--light);
+ border:1px solid #dceafa;
+ padding:17px;
+ border-radius:12px;
+}
+.card strong{color:var(--navy)}
+.formula{
+ background:#eaf7ff;
+ border-left:5px solid var(--blue);
+ padding:18px;
+ border-radius:10px;
+ margin:18px 0;
+ text-align:center;
+ font-size:18px;
+ font-weight:bold;
+ color:var(--navy);
+}
+.note{
+ background:#fff8e8;
+ border-left:5px solid var(--orange);
+ padding:15px;
+ border-radius:9px;
+ margin:15px 0;
+}
+.success{
+ background:#eaf8f1;
+ border-left:5px solid var(--green);
+ padding:15px;
+ border-radius:9px;
+ margin:15px 0;
+}
+.diagram{
+ background:#f8fbff;
+ border:1px solid #dceafa;
+ border-radius:13px;
+ padding:18px 10px;
+ margin:18px 0;
+ text-align:center;
+}
+.diagram svg{width:100%;max-width:650px;height:auto}
+.diagram-caption{font-size:15px;color:var(--navy);font-weight:bold}
+.proof{
+ background:#f7faff;
+ border:1px solid #dceafa;
+ border-radius:12px;
+ padding:18px;
+ margin:15px 0;
+}
+.steps{padding-left:22px}
+.steps li{margin:8px 0}
+.exercise{
+ border:1px solid #dceafa;
+ border-radius:12px;
+ padding:17px;
+ margin:14px 0;
+ background:#fbfdff;
+}
+.solution-btn,.option,.check-btn{
+ border:0;
+ border-radius:8px;
+ padding:10px 15px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:bold;
+}
+.solution-btn{background:var(--navy);color:white;margin-top:8px}
+.solution{
+ display:none;
+ background:#eaf8f1;
+ padding:13px;
+ border-radius:8px;
+ margin-top:12px;
+}
+.quiz-question{
+ padding:17px;
+ border:1px solid #dceafa;
+ border-radius:12px;
+ margin:15px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:8px 0;
+ background:#edf4fb;
+ color:var(--text);
+ border:1px solid #d8e5f3;
+}
+.option:hover{background:#dcecff}
+.option.correct{background:#d8f5e5;border-color:#16865c}
+.option.wrong{background:#ffe1e1;border-color:#dc5151}
+.feedback{font-weight:bold;margin-top:8px}
+.check-btn{background:var(--blue);color:white;margin-top:12px}
+.result{font-weight:bold;font-size:18px;margin-top:15px}
+footer{
+ text-align:center;
+ padding:28px 15px;
+ color:#dceaff;
+ background:var(--navy);
+}
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:600px){
+ header{padding:13px 5%}
+ .hero{padding:40px 6%}
+ section{padding:20px}
+ .hero p{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</header>
+
+<div class="hero">
+ <div class="hero-content">
+  <span class="tag">MATEMATIKË · KLASA 8 · KAPITULLI 9</span>
+  <h1>Kriteri i tretë i kongruencës së trekëndëshave</h1>
+  <p>
+   Mëso si të vërtetosh kongruencën e dy trekëndëshave duke krahasuar
+   gjatësitë e tri brinjëve përkatëse.
+  </p>
+ </div>
+</div>
+
+<main>
+
+<section>
+ <h2>1. Rikujtojmë njohuritë</h2>
+ <p class="intro">
+  Deri tani kemi mësuar dy kritere të kongruencës:
+  BKB (Brinjë-Kënd-Brinjë) dhe KBK (Kënd-Brinjë-Kënd).
+  Në këtë temë do të studiojmë kriterin e tretë, i cili bazohet
+  vetëm te gjatësitë e brinjëve të trekëndëshave.
+ </p>
+ <div class="grid">
+  <div class="card">
+   <strong>📏 Brinja e parë</strong>
+   <p>Krahasojmë gjatësinë e një çifti brinjësh përkatëse.</p>
+  </div>
+  <div class="card">
+   <strong>📏 Brinja e dytë</strong>
+   <p>Krahasojmë gjatësinë e çiftit të dytë të brinjëve.</p>
+  </div>
+  <div class="card">
+   <strong>📐 Brinja e tretë</strong>
+   <p>Krahasojmë edhe çiftin e tretë të brinjëve.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>2. Kriteri i tretë i kongruencës – BBB</h2>
+
+ <p>
+  Kriteri i tretë i kongruencës quhet
+  <strong>Brinjë-Brinjë-Brinjë (BBB)</strong>.
+ </p>
+
+ <div class="formula">
+  Nëse tri brinjët e një trekëndëshi janë përkatësisht të barabarta
+  me tri brinjët e një trekëndëshi tjetër, atëherë këta trekëndësha
+  janë kongruentë.
+ </div>
+
+ <h3>Figura ilustruese</h3>
+
+ <div class="diagram">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Dy trekëndësha kongruentë me tri palë brinjë të shënuara si të barabarta">
+
+   <!-- Trekëndëshi i parë -->
+   <path d="M65 220 L155 55 L255 220 Z"
+    fill="#dceeff" fill-opacity=".6"
+    stroke="#1677d2" stroke-width="3.5"
+    stroke-linejoin="round"/>
+
+   <!-- Trekëndëshi i dytë -->
+   <path d="M365 220 L455 55 L555 220 Z"
+    fill="#dceeff" fill-opacity=".6"
+    stroke="#1677d2" stroke-width="3.5"
+    stroke-linejoin="round"/>
+
+   <!-- Një shenjë për brinjët AB dhe DE -->
+   <path d="M103 134 L119 143"
+    stroke="#16865c" stroke-width="4"/>
+   <path d="M403 134 L419 143"
+    stroke="#16865c" stroke-width="4"/>
+
+   <!-- Dy shenja për brinjët BC dhe EF -->
+   <path d="M203 133 L218 123 M209 142 L224 132"
+    stroke="#e59b24" stroke-width="3.5"/>
+   <path d="M503 133 L518 123 M509 142 L524 132"
+    stroke="#e59b24" stroke-width="3.5"/>
+
+   <!-- Tri shenja për bazat AC dhe DF -->
+   <path d="M155 211 L155 229 M165 211 L165 229 M175 211 L175 229"
+    stroke="#9b59b6" stroke-width="3"/>
+   <path d="M455 211 L455 229 M465 211 L465 229 M475 211 L475 229"
+    stroke="#9b59b6" stroke-width="3"/>
+
+   <!-- Kulmet -->
+   <g fill="#102b50" font-size="17" font-weight="bold">
+    <text x="48" y="241">A</text>
+    <text x="149" y="40">B</text>
+    <text x="260" y="241">C</text>
+    <text x="348" y="241">D</text>
+    <text x="449" y="40">E</text>
+    <text x="560" y="241">F</text>
+   </g>
+
+   <!-- Emërtimet e brinjëve -->
+   <g font-size="14" font-weight="bold">
+    <text x="72" y="112" fill="#16865c">AB</text>
+    <text x="214" y="112" fill="#bd790c">BC</text>
+    <text x="145" y="258" fill="#9b59b6">AC</text>
+
+    <text x="372" y="112" fill="#16865c">DE</text>
+    <text x="514" y="112" fill="#bd790c">EF</text>
+    <text x="445" y="258" fill="#9b59b6">DF</text>
+   </g>
+
+   <g fill="#102b50" font-size="14" font-weight="bold">
+    <text x="110" y="280">ΔABC</text>
+    <text x="410" y="280">ΔDEF</text>
+   </g>
+  </svg>
+
+  <p class="diagram-caption">
+   AB = DE, BC = EF dhe AC = DF
+  </p>
+  <p>
+   Shenjat me ngjyra tregojnë tri palët e brinjëve përkatëse
+   që kanë gjatësi të barabartë.
+  </p>
+ </div>
+
+ <p>Në figurë kemi:</p>
+ <ul>
+  <li>AB = DE</li>
+  <li>BC = EF</li>
+  <li>AC = DF</li>
+ </ul>
+
+ <div class="success">
+  Prandaj, sipas kriterit BBB:
+  <strong>ΔABC ≅ ΔDEF.</strong>
+ </div>
+
+ <div class="note">
+  <strong>Kujdes!</strong> Nuk është e nevojshme të dimë masat e këndeve.
+  Nëse tri palët e brinjëve përkatëse janë të barabarta, kongruenca
+  vërtetohet sipas kriterit BBB.
+ </div>
+</section>
+
+<section>
+ <h2>3. Shembuj të zgjidhur</h2>
+
+ <h3>Shembulli 1 – Vërtetimi i kongruencës</h3>
+
+ <p>
+  Janë dhënë dy trekëndëshat ABC dhe DEF, ku:
+ </p>
+ <div class="card">
+  <ul>
+   <li>AB = DE = 5 cm</li>
+   <li>BC = EF = 7 cm</li>
+   <li>AC = DF = 8 cm</li>
+  </ul>
+ </div>
+
+ <p><strong>Kërkohet:</strong> Të vërtetohet se ΔABC ≅ ΔDEF.</p>
+
+ <div class="diagram">
+  <svg viewBox="0 0 560 245" role="img" aria-label="Dy trekëndësha me brinjë përkatëse 5, 7 dhe 8 centimetra">
+   <path d="M45 190 L115 65 L245 190 Z"
+    fill="#e7f2ff" stroke="#1677d2" stroke-width="3"/>
+   <path d="M315 190 L385 65 L515 190 Z"
+    fill="#e7f2ff" stroke="#1677d2" stroke-width="3"/>
+
+   <g fill="#102b50" font-size="15" font-weight="bold">
+    <text x="29" y="208">A</text>
+    <text x="108" y="51">B</text>
+    <text x="250" y="208">C</text>
+    <text x="299" y="208">D</text>
+    <text x="378" y="51">E</text>
+    <text x="520" y="208">F</text>
+   </g>
+
+   <g fill="#16865c" font-size="14" font-weight="bold">
+    <text x="50" y="112">5 cm</text>
+    <text x="180" y="112">7 cm</text>
+    <text x="125" y="215">8 cm</text>
+
+    <text x="320" y="112">5 cm</text>
+    <text x="450" y="112">7 cm</text>
+    <text x="395" y="215">8 cm</text>
+   </g>
+  </svg>
+ </div>
+
+ <h3>Vërtetimi</h3>
+
+ <div class="proof">
+  <p><strong>Të dhënat:</strong></p>
+  <p>
+   AB = DE = 5 cm;
+   BC = EF = 7 cm;
+   AC = DF = 8 cm.
+  </p>
+
+  <p><strong>Vërtetimi:</strong></p>
+  <ol class="steps">
+   <li>Brinja AB është e barabartë me brinjën DE.</li>
+   <li>Brinja BC është e barabartë me brinjën EF.</li>
+   <li>Brinja AC është e barabartë me brinjën DF.</li>
+   <li>Pra, të tria brinjët e trekëndëshit të parë janë përkatësisht të barabarta me tri brinjët e trekëndëshit të dytë.</li>
+  </ol>
+
+  <div class="formula">
+   AB = DE; BC = EF; AC = DF
+  </div>
+
+  <div class="success">
+   <strong>Përfundimi:</strong>
+   ΔABC ≅ ΔDEF sipas kriterit të tretë të kongruencës (BBB).
+  </div>
+ </div>
+
+ <h3>Shembulli 2 – Gjetja e një brinje dhe vërtetimi</h3>
+
+ <p>
+  Në trekëndëshat ABC dhe DEF jepen:
+ </p>
+ <ul>
+  <li>AB = DE = 6 cm</li>
+  <li>BC = EF = 9 cm</li>
+  <li>AC = 2x + 2 cm</li>
+  <li>DF = 12 cm</li>
+ </ul>
+
+ <p>
+  Dihet se trekëndëshat janë kongruentë sipas kriterit BBB.
+  Gjeni vlerën e x.
+ </p>
+
+ <div class="proof">
+  <p><strong>Zgjidhja:</strong></p>
+
+  <p>
+   Meqë trekëndëshat janë kongruentë, brinjët përkatëse AC dhe DF
+   janë të barabarta.
+  </p>
+
+  <div class="formula">
+   AC = DF
+  </div>
+
+  <p>
+   Zëvendësojmë vlerat:
+  </p>
+
+  <div class="formula">
+   2x + 2 = 12
+  </div>
+
+  <p>
+   2x = 12 − 2
+  </p>
+  <p>
+   2x = 10
+  </p>
+  <p>
+   x = 10 : 2 = 5
+  </p>
+
+  <div class="success">
+   <strong>Përgjigjja:</strong> x = 5.
+   Kontrolli: AC = 2 · 5 + 2 = 12 cm = DF.
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>4. Situatë problemore</h2>
+
+ <p>
+  Një punëtor po ndërton dy mbajtëse metalike në formë trekëndëshi.
+  Për të kontrolluar nëse ato janë identike, mat tri brinjët e secilës.
+ </p>
+
+ <div class="grid">
+  <div class="card">
+   <strong>Mbajtësja e parë</strong>
+   <ul>
+    <li>Brinja e parë: 6 cm</li>
+    <li>Brinja e dytë: 8 cm</li>
+    <li>Brinja e tretë: 10 cm</li>
+   </ul>
+  </div>
+  <div class="card">
+   <strong>Mbajtësja e dytë</strong>
+   <ul>
+    <li>Brinja e parë: 6 cm</li>
+    <li>Brinja e dytë: 8 cm</li>
+    <li>Brinja e tretë: 10 cm</li>
+   </ul>
+  </div>
+ </div>
+
+ <h3>Pyetje për diskutim</h3>
+ <ol>
+  <li>A janë të barabarta tri palët e brinjëve përkatëse?</li>
+  <li>Cili kriter mund të përdoret për të vërtetuar kongruencën?</li>
+  <li>A mund të përputhen plotësisht dy mbajtëset?</li>
+ </ol>
+
+ <div class="success">
+  <strong>Zgjidhje:</strong>
+  Të tri brinjët përkatëse janë të barabarta:
+  6 cm = 6 cm, 8 cm = 8 cm dhe 10 cm = 10 cm.
+  Prandaj, trekëndëshat janë kongruentë sipas kriterit BBB.
+ </div>
+</section>
+
+<section>
+ <h2>5. Rezultatet e të nxënit</h2>
+
+ <div class="grid">
+  <div class="card">
+   <strong>Niveli bazë</strong>
+   <p>
+    Përkufizon kriterin BBB dhe identifikon tri palët e brinjëve
+    përkatëse në dy trekëndësha.
+   </p>
+  </div>
+  <div class="card">
+   <strong>Niveli mesatar</strong>
+   <p>
+    Zbaton kriterin BBB për të vërtetuar kongruencën e dy trekëndëshave
+    duke krahasuar gjatësitë e brinjëve.
+   </p>
+  </div>
+  <div class="card">
+   <strong>Niveli i avancuar</strong>
+   <p>
+    Zgjidh problema dhe ndërton vërtetime gjeometrike duke përdorur
+    kriterin BBB dhe barazinë e brinjëve përkatëse.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>6. Ushtrime për praktikë</h2>
+
+ <div class="exercise">
+  <strong>Ushtrimi 1.</strong>
+  Në dy trekëndësha kemi:
+  AB = DE = 4 cm, BC = EF = 6 cm dhe AC = DF = 7 cm.
+  Vërtetoni se trekëndëshat janë kongruentë.
+  <br>
+  <button class="solution-btn" onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s1">
+   Të tria brinjët përkatëse janë të barabarta.
+   Prandaj ΔABC ≅ ΔDEF sipas kriterit BBB.
+  </div>
+ </div>
+
+ <div class="exercise">
+  <strong>Ushtrimi 2.</strong>
+  Dy trekëndësha kanë brinjët përkatëse me gjatësi 5 cm, 6 cm dhe 9 cm.
+  A janë kongruentë? Argumentoni.
+  <br>
+  <button class="solution-btn" onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s2">
+   Po. Tri brinjët e njërit trekëndësh janë përkatësisht të barabarta
+   me tri brinjët e tjetrit. Zbatohet kriteri BBB.
+  </div>
+ </div>
+
+ <div class="exercise">
+  <strong>Ushtrimi 3.</strong>
+  Në dy trekëndësha kemi:
+  AB = DE = 8 cm, BC = EF = 10 cm, por AC = 7 cm dhe DF = 9 cm.
+  A mund të vërtetohet kongruenca sipas BBB?
+  <br>
+  <button class="solution-btn" onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s3">
+   Jo. Brinjët e treta nuk janë të barabarta:
+   AC ≠ DF. Prandaj nuk plotësohen kushtet e kriterit BBB.
+  </div>
+ </div>
+
+ <div class="exercise">
+  <strong>Ushtrimi 4.</strong>
+  Dy trekëndësha janë kongruentë. Njëra brinjë e trekëndëshit të parë
+  është 3x + 1 cm, ndërsa brinja përkatëse e trekëndëshit të dytë është
+  16 cm. Gjeni x.
+  <br>
+  <button class="solution-btn" onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+  <div class="solution" id="s4">
+   Brinjët përkatëse të trekëndëshave kongruentë janë të barabarta.
+   3x + 1 = 16.
+   3x = 15.
+   x = 5.
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>7. Kuiz – Kontrollo njohuritë</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+
+ <div class="quiz-question" data-answer="c">
+  <strong>1. Çfarë do të thotë BBB?</strong>
+  <button class="option" data-value="a">Brinjë-Kënd-Brinjë</button>
+  <button class="option" data-value="b">Kënd-Brinjë-Kënd</button>
+  <button class="option" data-value="c">Brinjë-Brinjë-Brinjë</button>
+  <div class="feedback"></div>
+ </div>
+
+ <div class="quiz-question" data-answer="b">
+  <strong>2. Sa brinjë përkatëse duhet të jenë të barabarta për kriterin BBB?</strong>
+  <button class="option" data-value="a">Dy</button>
+  <button class="option" data-value="b">Tri</button>
+  <button class="option" data-value="c">Vetëm një</button>
+  <div class="feedback"></div>
+ </div>
+
+ <div class="quiz-question" data-answer="a">
+  <strong>3. Nëse AB = DE, BC = EF dhe AC = DF, atëherë:</strong>
+  <button class="option" data-value="a">ΔABC ≅ ΔDEF sipas BBB</button>
+  <button class="option" data-value="b">Trekëndëshat kanë vetëm një kënd të barabartë</button>
+  <button class="option" data-value="c">Nuk mund të nxjerrim asnjë përfundim</button>
+  <div class="feedback"></div>
+ </div>
+
+ <div class="quiz-question" data-answer="c">
+  <strong>4. A duhet të dimë këndet për të zbatuar kriterin BBB?</strong>
+  <button class="option" data-value="a">Po, duhet të dimë të tre këndet</button>
+  <button class="option" data-value="b">Po, duhet të dimë dy kënde</button>
+  <button class="option" data-value="c">Jo, mjafton barazia e tri brinjëve përkatëse</button>
+  <div class="feedback"></div>
+ </div>
+
+ <div class="quiz-question" data-answer="b">
+  <strong>5. Nëse dy brinjë përkatëse janë të barabarta, por e treta jo, a zbatohet BBB?</strong>
+  <button class="option" data-value="a">Po, gjithmonë</button>
+  <button class="option" data-value="b">Jo</button>
+  <button class="option" data-value="c">Vetëm në trekëndëshat kënddrejtë</button>
+  <div class="feedback"></div>
+ </div>
+
+ <button class="check-btn" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+ <div class="result" id="quizResult"></div>
+</section>
+
+<section>
+ <h2>8. Përmbledhje</h2>
+
+ <div class="success">
+  <ul>
+   <li>Kriteri i tretë i kongruencës quhet BBB – Brinjë-Brinjë-Brinjë.</li>
+   <li>Duhet të jenë të barabarta tri palët e brinjëve përkatëse.</li>
+   <li>Nuk është e nevojshme të njihen këndet.</li>
+   <li>Nëse plotësohen kushtet e kriterit, trekëndëshat janë kongruentë.</li>
+  </ul>
+ </div>
+
+ <h3>Gabime që duhet të shmangim</h3>
+ <ul>
+  <li>Të krahasojmë brinjë që nuk janë përkatëse.</li>
+  <li>Të mendojmë se mjafton barazia e vetëm dy brinjëve.</li>
+  <li>Të ngatërrojmë kongruencën me ngjashmërinë.</li>
+  <li>Të mos kontrollojmë përputhjen e kulmeve përkatëse.</li>
+ </ul>
+</section>
+
+<section>
+ <h2>9. Detyrë shtëpie</h2>
+ <ol>
+  <li>Shkruani kriterin e tretë të kongruencës me fjalët tuaja.</li>
+  <li>Vizatoni dy trekëndësha me brinjë përkatëse 4 cm, 6 cm dhe 8 cm. Shënoni barazitë.</li>
+  <li>
+   Në dy trekëndësha kemi brinjët përkatëse 5 cm, 7 cm dhe 9 cm.
+   Vërtetoni kongruencën sipas BBB.
+  </li>
+  <li>
+   Shpjegoni ndryshimin ndërmjet kritereve BKB, KBK dhe BBB.
+  </li>
+ </ol>
+</section>
+
+<section style="text-align:center">
+ <a class="back" style="display:inline-block;background:#102b50"
+    href="matematike-klasa-8.html">
+  ← Kthehu te Matematikë – Klasa 8
+ </a>
+</section>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <a href="matematike-klasa-8.html">Matematikë – Klasa 8</a>
+</footer>
+
+<script>
+function toggleSolution(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+document.querySelectorAll(".quiz-question").forEach(question=>{
+ question.querySelectorAll(".option").forEach(option=>{
+  option.addEventListener("click",()=>{
+   question.querySelectorAll(".option").forEach(btn=>{
+    btn.classList.remove("correct","wrong");
+   });
+   question.dataset.selected=option.dataset.value;
+   question.querySelector(".feedback").textContent="";
+   option.classList.add("correct");
+  });
+ });
+});
+
+function checkQuiz(){
+ const questions=[...document.querySelectorAll(".quiz-question")];
+ let score=0;
+
+ questions.forEach(question=>{
+  const selected=question.dataset.selected;
+  const correct=question.dataset.answer;
+  const feedback=question.querySelector(".feedback");
+
+  question.querySelectorAll(".option").forEach(option=>{
+   option.classList.remove("correct","wrong");
+
+   if(option.dataset.value===correct){
+    option.classList.add("correct");
+   }else if(option.dataset.value===selected){
+    option.classList.add("wrong");
+   }
+  });
+
+  if(selected===correct){
+   score++;
+   feedback.textContent="Saktë! Përgjigje e drejtë.";
+   feedback.style.color="#16865c";
+  }else if(!selected){
+   feedback.textContent="Nuk ke zgjedhur përgjigje.";
+   feedback.style.color="#dc5151";
+  }else{
+   feedback.textContent="Përgjigje e pasaktë. Shiko alternativën e gjelbër.";
+   feedback.style.color="#dc5151";
+  }
+ });
+
+ document.getElementById("quizResult").textContent=
+ "Rezultati: "+score+" nga "+questions.length+
+ ". "+(score===questions.length?"Shkëlqyeshëm!":"Rishiko shpjegimin dhe provo përsëri.");
+}
+</script>
+
+</body>
+</html>
