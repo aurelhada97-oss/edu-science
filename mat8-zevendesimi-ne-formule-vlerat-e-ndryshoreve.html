@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Zëvendësimi i vlerave të ndryshoreve në formula – Matematikë 8, EDU SCIENCE. Shembuj të zgjidhur, ushtrime dhe kuiz interaktiv.">
+<title>Zëvendësimi në formulë | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+    --navy:#102b50;
+    --blue:#1677d2;
+    --cyan:#45d6c5;
+    --light:#eef5fc;
+    --text:#26364a;
+    --muted:#64748b;
+    --border:#dce7f2;
+    --green:#15966b;
+    --orange:#f0a43c;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f8fc;
+    color:var(--text);
+    line-height:1.7;
+}
+header{
+    background:var(--navy);
+    color:white;
+    padding:15px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+    font-size:12px;
+    color:#c9d9ed;
+    border-left:3px solid var(--cyan);
+    padding-left:10px;
+    margin-top:4px;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:16px;
+    font-size:14px;
+    font-weight:bold;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+    background:linear-gradient(120deg,#102b50,#155a9c);
+    color:white;
+    padding:52px 7%;
+    position:relative;
+    overflow:hidden;
+}
+.hero-content{max-width:1100px;margin:auto;position:relative;z-index:2}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(30px,5vw,45px);margin:12px 0}
+.hero p{max-width:680px;color:#e0ebf8;font-size:17px}
+.hero-art{
+    position:absolute;
+    right:10%;
+    top:50%;
+    transform:translateY(-50%);
+    width:220px;
+    height:220px;
+    border:2px solid rgba(69,214,197,.45);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    color:var(--cyan);
+    font-weight:bold;
+    box-shadow:0 0 50px rgba(69,214,197,.15);
+}
+.hero-art:before{
+    content:"";
+    position:absolute;
+    width:160px;height:160px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50%;
+}
+.hero-art:after{
+    content:"";
+    position:absolute;
+    width:100px;height:100px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50%;
+}
+.hero-art span{z-index:2}
+.container{max-width:1150px;margin:35px auto;padding:0 20px}
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
+    margin-bottom:23px;
+    box-shadow:0 8px 25px rgba(16,43,80,.08);
+}
+h2{
+    color:var(--navy);
+    font-size:24px;
+    margin-top:0;
+    border-left:5px solid var(--cyan);
+    padding-left:13px;
+}
+h3{color:#155a9c;margin-top:22px}
+.formula{
+    background:#edf6ff;
+    border:1px solid #c9e2fa;
+    border-radius:11px;
+    padding:16px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#124f8c;
+    margin:15px 0;
+    overflow-wrap:anywhere;
+}
+.note{
+    background:#eafaf6;
+    border-left:5px solid var(--cyan);
+    padding:15px 18px;
+    border-radius:9px;
+    margin:17px 0;
+}
+.warning{
+    background:#fff7e9;
+    border-left:5px solid var(--orange);
+    padding:15px 18px;
+    border-radius:9px;
+    margin:17px 0;
+}
+.step{
+    background:#f7faff;
+    border-left:4px solid var(--blue);
+    padding:13px 16px;
+    margin:11px 0;
+    border-radius:7px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+.mini{
+    background:#f7faff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+}
+.mini h3{margin-top:0}
+.levels{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+}
+.level{
+    background:#f5f9fe;
+    border-top:4px solid var(--blue);
+    border-radius:11px;
+    padding:16px;
+}
+.level:nth-child(2){border-color:var(--cyan)}
+.level:nth-child(3){border-color:var(--orange)}
+.exercise{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+    margin:14px 0;
+}
+.exercise strong{color:var(--navy)}
+.solution{
+    display:none;
+    background:#eefaf5;
+    border-radius:9px;
+    padding:13px;
+    margin-top:12px;
+}
+button{
+    border:0;
+    border-radius:8px;
+    padding:10px 16px;
+    cursor:pointer;
+    font-weight:bold;
+    background:var(--blue);
+    color:white;
+    margin-top:9px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+    background:#f7faff;
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    margin:15px 0;
+}
+.quiz-question label{display:block;margin:8px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:17px;padding:15px;border-radius:9px}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.back{
+    display:inline-block;
+    background:var(--navy);
+    color:white;
+    padding:12px 20px;
+    border-radius:9px;
+    text-decoration:none;
+    font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+footer{
+    background:var(--navy);
+    color:#d5e4f4;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+@media(max-width:760px){
+    .hero-art{opacity:.13;right:-55px}
+    .grid,.levels{grid-template-columns:1fr}
+    nav a{margin:5px 10px 5px 0}
+    .card{padding:19px}
+    table{font-size:13px}
+    th,td{padding:7px}
+}
+</style>
+</head>
+<body>
+<header>
+    <div>
+        <div class="logo">EDU <span>SCIENCE</span></div>
+        <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+    <nav>
+        <a href="index.html">⌂ Kryefaqja</a>
+        <a href="matematike.html">Matematikë</a>
+        <a href="fizike.html">Fizikë</a>
+    </nav>
+</header>
+<section class="hero">
+    <div class="hero-content">
+        <small>MATEMATIKË • KLASA 8 • KAPITULLI 12</small>
+        <h1>Zëvendësimi në formulë i vlerave të ndryshoreve</h1>
+        <p>
+            Mëso si të zëvendësosh ndryshoret me vlera konkrete, të respektosh
+            radhën e veprimeve dhe të llogaritësh saktë vlerën e një formule.
+        </p>
+    </div>
+    <div class="hero-art"><span>f(a,b)</span></div>
+</section>
+<main class="container">
+<section class="card">
+    <h2>Rezultatet e të nxënit</h2>
+    <div class="levels">
+        <div class="level">
+            <h3>Niveli I – Njohuri</h3>
+            <p>Shpjegon kuptimin e zëvendësimit dhe dallon vlerat që duhet të vendosen në formulë.</p>
+        </div>
+        <div class="level">
+            <h3>Niveli II – Zbatim</h3>
+            <p>Zëvendëson vlera pozitive, negative, thyesore dhe dhjetore në formula dhe kryen veprimet sipas radhës.</p>
+        </div>
+        <div class="level">
+            <h3>Niveli III – Arsyetim</h3>
+            <p>Zbaton formula me disa ndryshore në situata problemore dhe analizon rezultatet e përftuara.</p>
+        </div>
+    </div>
+</section>
+<section class="card">
+    <h2>1. Çfarë do të thotë zëvendësim në formulë?</h2>
+    <p>
+        <strong>Zëvendësimi në formulë</strong> është procesi gjatë të cilit
+        ndryshoret zëvendësohen me vlera të dhëna dhe më pas kryhen veprimet
+        matematikore për të gjetur vlerën e formulës.
+    </p>
+    <p>Shqyrto formulën:</p>
+    <div class="formula">A = a · b</div>
+    <p>
+        Nëse a = 8 dhe b = 5, zëvendësojmë secilën ndryshore me vlerën përkatëse:
+    </p>
+    <div class="step">A = 8 · 5</div>
+    <div class="step">A = 40</div>
+    <p>Pra, vlera e formulës është 40 njësi katrore.</p>
+    <div class="note">
+        <strong>Rregulli kryesor:</strong> Zëvendëso çdo ndryshore me vlerën e
+        dhënë, duke ruajtur veprimet dhe strukturën e formulës.
+    </div>
+</section>
+<section class="card">
+    <h2>2. Rendi i veprimeve gjatë zëvendësimit</h2>
+    <p>Gjatë llogaritjes së një formule zbatojmë këtë rend:</p>
+    <ol>
+        <li>Veprimet brenda kllapave.</li>
+        <li>Fuqizimet dhe rrënjët.</li>
+        <li>Shumëzimi dhe pjesëtimi, nga e majta në të djathtë.</li>
+        <li>Mbledhja dhe zbritja, nga e majta në të djathtë.</li>
+    </ol>
+    <h3>Shembull i zgjidhur 1</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">P = 2(a + b)</div>
+    <p>Gjej P kur a = 7,5 cm dhe b = 3,5 cm.</p>
+    <div class="step">Zëvendësojmë: P = 2(7,5 + 3,5)</div>
+    <div class="step">Llogarisim kllapat: P = 2 · 11</div>
+    <div class="step">Shumëzojmë: P = 22 cm</div>
+    <p><strong>Përgjigjja:</strong> Perimetri është 22 cm.</p>
+    <h3>Shembull i zgjidhur 2</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">y = 3x² - 2x + 4</div>
+    <p>Gjej y kur x = -2.</p>
+    <div class="step">Zëvendësojmë: y = 3(-2)² - 2(-2) + 4</div>
+    <div class="step">Llogarisim fuqinë: y = 3 · 4 + 4 + 4</div>
+    <div class="step">Kryejmë shumëzimin: y = 12 + 4 + 4</div>
+    <div class="step">Mbledhim: y = 20</div>
+    <p><strong>Përgjigjja:</strong> y = 20.</p>
+    <div class="warning">
+        <strong>Kujdes me numrat negativë!</strong>
+        Shprehja (-2)² = 4, ndërsa -2² = -4.
+        Kllapat janë të domosdoshme kur vlera negative zëvendëson një ndryshore
+        që ngrihet në fuqi.
+    </div>
+</section>
+<section class="card">
+    <h2>3. Zëvendësimi i numrave negativë</h2>
+    <p>
+        Kur një ndryshore merr vlerë negative, vendosim vlerën në kllapa.
+        Kjo shmang ngatërrimet me shenjat dhe fuqitë.
+    </p>
+    <h3>Shembull i zgjidhur 3</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">T = 2x - 3y + xy</div>
+    <p>Gjej T kur x = -3 dhe y = 2.</p>
+    <div class="step">T = 2(-3) - 3(2) + (-3)(2)</div>
+    <div class="step">T = -6 - 6 - 6</div>
+    <div class="step">T = -18</div>
+    <p><strong>Përgjigjja:</strong> T = -18.</p>
+    <h3>Shembull i zgjidhur 4</h3>
+    <p>Jepet:</p>
+    <div class="formula">M = (a - b)² + 2ab</div>
+    <p>Gjej M kur a = -2 dhe b = 5.</p>
+    <div class="step">M = (-2 - 5)² + 2(-2)(5)</div>
+    <div class="step">M = (-7)² - 20</div>
+    <div class="step">M = 49 - 20</div>
+    <div class="step">M = 29</div>
+</section>
+<section class="card">
+    <h2>4. Zëvendësimi i numrave thyesorë dhe dhjetorë</h2>
+    <p>
+        Kur ndryshoret kanë vlera thyesore ose dhjetore, zëvendësimi kryhet
+        në të njëjtën mënyrë. Duhet të ruajmë saktësinë e llogaritjeve.
+    </p>
+    <h3>Shembull i zgjidhur 5 – Thyesa</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">R = 2a + 3b</div>
+    <p>Gjej R kur a = 1/2 dhe b = 2/3.</p>
+    <div class="step">R = 2 · 1/2 + 3 · 2/3</div>
+    <div class="step">R = 1 + 2</div>
+    <div class="step">R = 3</div>
+    <h3>Shembull i zgjidhur 6 – Numra dhjetorë</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">Q = 4x² - 3y</div>
+    <p>Gjej Q kur x = 1,5 dhe y = 2,4.</p>
+    <div class="step">Q = 4 · (1,5)² - 3 · 2,4</div>
+    <div class="step">Q = 4 · 2,25 - 7,2</div>
+    <div class="step">Q = 9 - 7,2</div>
+    <div class="step">Q = 1,8</div>
+    <div class="note">
+        Për të shmangur gabimet, është mirë të mos rrumbullakosim rezultatet
+        e ndërmjetme. Rrumbullakimi bëhet vetëm në fund, kur kërkohet.
+    </div>
+</section>
+<section class="card">
+    <h2>5. Formula me disa ndryshore</h2>
+    <p>
+        Në disa formula, vlera e madhësisë së kërkuar varet nga tri ose më shumë
+        ndryshore. Në këtë rast duhet të zëvendësojmë secilën ndryshore me
+        vlerën përkatëse.
+    </p>
+    <h3>Shembull i zgjidhur 7</h3>
+    <p>Jepet formula e vëllimit të kuboidit:</p>
+    <div class="formula">V = a · b · h</div>
+    <p>
+        Gjej vëllimin kur a = 4,5 cm, b = 3 cm dhe h = 2 cm.
+    </p>
+    <div class="step">V = 4,5 · 3 · 2</div>
+    <div class="step">V = 13,5 · 2</div>
+    <div class="step">V = 27 cm³</div>
+    <h3>Shembull i zgjidhur 8</h3>
+    <p>Jepet formula:</p>
+    <div class="formula">E = m · g · h</div>
+    <p>
+        Gjej E kur m = 2,5 kg, g = 10 N/kg dhe h = 4 m.
+    </p>
+    <div class="step">E = 2,5 · 10 · 4</div>
+    <div class="step">E = 25 · 4</div>
+    <div class="step">E = 100 J</div>
+    <p>
+        Formula përdoret për energjinë potenciale gravitacionale pranë
+        sipërfaqes së Tokës, kur g merret konstante.
+    </p>
+</section>
+<section class="card">
+    <h2>6. Situatë problemore</h2>
+    <p>
+        Një kompani organizon transportin e mallrave. Kostoja totale përbëhet
+        nga një tarifë fikse prej 450 lekësh dhe 35 lekë për çdo kilometër.
+        Formula është:
+    </p>
+    <div class="formula">C = 450 + 35d</div>
+    <p>
+        Ku C është kostoja totale dhe d është largësia në kilometra.
+    </p>
+    <p><strong>a)</strong> Gjej koston për një largësi prej 18,5 km.</p>
+    <p><strong>b)</strong> Gjej koston për 32 km.</p>
+    <p><strong>c)</strong> Sa është diferenca ndërmjet dy kostove?</p>
+    <p><strong>d)</strong> Nëse kostoja është 1500 lekë, sa kilometra janë përshkuar?</p>
+    <button onclick="toggleSolution('problem')">Shfaq zgjidhjen</button>
+    <div class="solution" id="problem">
+        <strong>a)</strong><br>
+        C = 450 + 35 · 18,5<br>
+        C = 450 + 647,5 = 1097,5 lekë.
+        <br><br>
+        <strong>b)</strong><br>
+        C = 450 + 35 · 32 = 450 + 1120 = 1570 lekë.
+        <br><br>
+        <strong>c)</strong><br>
+        1570 - 1097,5 = 472,5 lekë.
+        <br><br>
+        <strong>d)</strong><br>
+        1500 = 450 + 35d<br>
+        1050 = 35d<br>
+        d = 30 km.
+    </div>
+</section>
+<section class="card">
+    <h2>7. Ushtrime për praktikë</h2>
+    <div class="exercise">
+        <strong>Ushtrimi 1 – Zbatim</strong>
+        <p>
+            Jepet formula P = 2(a + b). Gjej P kur a = 12,5 cm dhe b = 7,5 cm.
+        </p>
+        <button onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s1">
+            P = 2(12,5 + 7,5) = 2 · 20 = 40 cm.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 2 – Numra negativë</strong>
+        <p>
+            Jepet y = 2x² - 3x + 1. Gjej y kur x = -3.
+        </p>
+        <button onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s2">
+            y = 2(-3)² - 3(-3) + 1<br>
+            y = 2 · 9 + 9 + 1<br>
+            y = 28.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 3 – Thyesa</strong>
+        <p>
+            Jepet A = 3x - 2y. Gjej A kur x = 3/4 dhe y = 1/2.
+        </p>
+        <button onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s3">
+            A = 3 · 3/4 - 2 · 1/2<br>
+            A = 9/4 - 1<br>
+            A = 9/4 - 4/4 = 5/4.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 4 – Fuqi dhe kllapa</strong>
+        <p>
+            Jepet M = (a + b)² - 2ab. Gjej M kur a = 4 dhe b = -2.
+        </p>
+        <button onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s4">
+            M = (4 - 2)² - 2 · 4 · (-2)<br>
+            M = 2² + 16<br>
+            M = 4 + 16 = 20.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 5 – Formula me tri ndryshore</strong>
+        <p>
+            Jepet V = a · b · h. Gjej V kur a = 2,4 cm, b = 5 cm dhe h = 3,5 cm.
+        </p>
+        <button onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s5">
+            V = 2,4 · 5 · 3,5<br>
+            V = 12 · 3,5<br>
+            V = 42 cm³.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 6 – Arsyetim</strong>
+        <p>
+            Jepet formula T = 5x - 2y + z².
+            Gjej T kur x = -2, y = 3 dhe z = -4.
+        </p>
+        <button onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s6">
+            T = 5(-2) - 2(3) + (-4)²<br>
+            T = -10 - 6 + 16<br>
+            T = 0.
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 7 – Situatë problemore</strong>
+        <p>
+            Syprina e një trapezi jepet nga formula
+            A = (a + b)h / 2. Gjej syprinën kur a = 8,5 cm,
+            b = 5,5 cm dhe h = 4 cm.
+        </p>
+        <button onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s7">
+            A = (8,5 + 5,5) · 4 / 2<br>
+            A = 14 · 4 / 2<br>
+            A = 56 / 2 = 28 cm².
+        </div>
+    </div>
+    <div class="exercise">
+        <strong>Ushtrimi 8 – Sfiduese</strong>
+        <p>
+            Jepet formula K = 2a² - 3ab + b².
+            Gjej K për a = -1,5 dhe b = 2.
+            Shkruaj të gjitha hapat e llogaritjes.
+        </p>
+        <button onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+        <div class="solution" id="s8">
+            K = 2(-1,5)² - 3(-1,5)(2) + 2²<br>
+            K = 2 · 2,25 + 9 + 4<br>
+            K = 4,5 + 9 + 4<br>
+            K = 17,5.
+        </div>
+    </div>
+</section>
+<section class="card">
+    <h2>8. Kuiz – Kontrollo njohuritë</h2>
+    <p>Zgjidh alternativën e saktë.</p>
+    <form id="quizForm">
+        <div class="quiz-question">
+            <strong>1. Nëse A = ab, a = 6 dhe b = 4, sa është A?</strong>
+            <label><input type="radio" name="q1" value="a"> 10</label>
+            <label><input type="radio" name="q1" value="b"> 24</label>
+            <label><input type="radio" name="q1" value="c"> 20</label>
+        </div>
+        <div class="quiz-question">
+            <strong>2. Nëse x = -3, sa është (-x)²?</strong>
+            <label><input type="radio" name="q2" value="a"> -9</label>
+            <label><input type="radio" name="q2" value="b"> 6</label>
+            <label><input type="radio" name="q2" value="c"> 9</label>
+        </div>
+        <div class="quiz-question">
+            <strong>3. Nëse y = 2x² + 1 dhe x = -2, sa është y?</strong>
+            <label><input type="radio" name="q3" value="a"> 9</label>
+            <label><input type="radio" name="q3" value="b"> -7</label>
+            <label><input type="radio" name="q3" value="c"> 5</label>
+        </div>
+        <div class="quiz-question">
+            <strong>4. Nëse A = 3a - 2b, a = 1/2 dhe b = 1, sa është A?</strong>
+            <label><input type="radio" name="q4" value="a"> -1/2</label>
+            <label><input type="radio" name="q4" value="b"> 1/2</label>
+            <label><input type="radio" name="q4" value="c"> 3/2</label>
+        </div>
+        <div class="quiz-question">
+            <strong>5. Nëse V = abh, a = 2, b = 3 dhe h = 4, sa është V?</strong>
+            <label><input type="radio" name="q5" value="a"> 9</label>
+            <label><input type="radio" name="q5" value="b"> 24</label>
+            <label><input type="radio" name="q5" value="c"> 12</label>
+        </div>
+        <div class="quiz-question">
+            <strong>6. Nëse T = 2x - y², x = -2 dhe y = -3, sa është T?</strong>
+            <label><input type="radio" name="q6" value="a"> -13</label>
+            <label><input type="radio" name="q6" value="b"> 13</label>
+            <label><input type="radio" name="q6" value="c"> -5</label>
+        </div>
+        <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+        <button type="reset" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo kuizin</button>
+    </form>
+    <div id="quizResult"></div>
+</section>
+<section class="card">
+    <h2>9. Përmbledhje</h2>
+    <ul>
+        <li>Zëvendësimi do të thotë të vendosësh vlerat e dhëna në vend të ndryshoreve.</li>
+        <li>Çdo ndryshore duhet të zëvendësohet me vlerën e saj përkatëse.</li>
+        <li>Vlerat negative vendosen në kllapa, sidomos kur kanë fuqi.</li>
+        <li>Gjatë llogaritjes respektohet radha e veprimeve.</li>
+        <li>Kur formula përmban disa ndryshore, zëvendësohen të gjitha.</li>
+        <li>Njësitë matëse duhet të jenë të përshtatshme dhe të shënohen në rezultat.</li>
+    </ul>
+</section>
+<section class="card">
+    <h2>10. Gabime që duhet të shmangim</h2>
+    <ul>
+        <li>Harrimi i kllapave gjatë zëvendësimit të numrave negativë.</li>
+        <li>Kryerja e mbledhjes para shumëzimit kur nuk ka kllapa.</li>
+        <li>Ngatërrimi i (-3)² me -3².</li>
+        <li>Zëvendësimi i vetëm disa ndryshoreve dhe lënia e të tjerave pa vlera.</li>
+        <li>Rrumbullakimi i parakohshëm i rezultateve me numra dhjetorë.</li>
+        <li>Harrimi i njësive matëse në situatat praktike.</li>
+    </ul>
+</section>
+<section class="card">
+    <h2>11. Detyrë shtëpie</h2>
+    <ol>
+        <li>Jepet P = 2(a + b). Gjej P kur a = 8,75 cm dhe b = 4,25 cm.</li>
+        <li>Jepet y = 4x² - 3x - 2. Gjej y kur x = -2.</li>
+        <li>Jepet M = 2a - 3b + ab. Gjej M kur a = -2 dhe b = 1/2.</li>
+        <li>Jepet V = abh. Gjej V kur a = 3,2 cm, b = 2,5 cm dhe h = 4 cm.</li>
+        <li>Një kompani kërkon 600 lekë tarifë fikse dhe 45 lekë për çdo kilometër. Kostoja jepet nga C = 600 + 45d. Gjej koston për 24 km dhe largësinë kur kostoja është 1950 lekë.</li>
+        <li>Jepet F = 2x² - 3xy + y². Gjej F kur x = -1,5 dhe y = 2. Trego të gjitha hapat.</li>
+    </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+    <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</div>
+</main>
+<footer>
+    <strong>EDU SCIENCE</strong>
+    <p>Shkenca përmes dijes dhe teknologjisë.</p>
+    <small>Matematikë 8 • Kapitulli 12 • Zëvendësimi në formulë</small>
+</footer>
+<script>
+function toggleSolution(id){
+    const el=document.getElementById(id);
+    if(el){
+        el.style.display=el.style.display==="block"?"none":"block";
+    }
+}
+function checkQuiz(){
+    const answers={
+        q1:"b",
+        q2:"c",
+        q3:"a",
+        q4:"a",
+        q5:"b",
+        q6:"a"
+    };
+    let score=0;
+    let unanswered=0;
+    for(const q in answers){
+        const selected=document.querySelector('input[name="'+q+'"]:checked');
+        if(!selected){
+            unanswered++;
+        }else if(selected.value===answers[q]){
+            score++;
+        }
+    }
+    const result=document.getElementById("quizResult");
+    if(unanswered>0){
+        result.style.background="#fff7e9";
+        result.style.color="#80520c";
+        result.innerHTML="Përgjigju të gjitha pyetjeve. Pyetje pa përgjigje: "+unanswered+".";
+        return;
+    }
+    let message="";
+    if(score===6){
+        message="Shkëlqyeshëm! I ke kuptuar shumë mirë zëvendësimet në formula.";
+    }else if(score>=4){
+        message="Punë e mirë! Rishiko llogaritjet ku ke gabuar.";
+    }else{
+        message="Përsërit shembujt e zgjidhur dhe provo përsëri.";
+    }
+    result.style.background=score>=4?"#eafaf2":"#fff1ed";
+    result.style.color=score>=4?"#126b49":"#a33b2d";
+    result.innerHTML="Rezultati: "+score+" / 6 pikë. "+message;
+}
+</script>
+</body>
+</html>
