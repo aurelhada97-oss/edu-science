@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 8 – Rrethi. Mëso elementet e rrethit, rrezen, diametrin, kordën, harkun dhe perimetrin e rrethit përmes shembujve dhe ushtrimeve.">
+<title>Rrethi | Matematikë 8 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f6fc;
+  --white:#ffffff;
+  --text:#26384d;
+  --muted:#64748b;
+  --border:#dce6f1;
+  --green:#16865b;
+  --orange:#e58b25;
+  --red:#d94b4b;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.back{
+  text-decoration:none;
+  color:white;
+  border:1px solid rgba(255,255,255,.4);
+  padding:9px 15px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#145da3);
+  color:white;
+  padding:48px 7%;
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  align-items:center;
+  gap:30px;
+}
+.hero h1{
+  font-size:clamp(30px,4vw,43px);
+  margin:0 0 12px;
+}
+.hero p{font-size:17px;color:#e0edff;max-width:650px}
+.hero-art{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.hero-art svg{width:min(100%,290px);height:auto}
+.container{
+  width:min(1100px,92%);
+  margin:30px auto 55px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:23px;
+  box-shadow:var(--shadow);
+}
+h2{
+  color:var(--navy);
+  font-size:25px;
+  margin:0 0 15px;
+}
+h3{color:#145da3;margin:20px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-left:24px}
+.formula{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  padding:14px 18px;
+  border-radius:8px;
+  margin:15px 0;
+  font-size:18px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.note{
+  background:#eafaf5;
+  border-left:5px solid var(--green);
+  padding:13px 17px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff6e9;
+  border-left:5px solid var(--orange);
+  padding:13px 17px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.diagram{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  margin:18px auto;
+  max-width:560px;
+  text-align:center;
+}
+.diagram svg{width:100%;height:auto;max-height:300px}
+.caption{font-size:13px;color:var(--muted);margin-top:5px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.result{
+  background:#f7fbff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+}
+.result strong{color:var(--blue);display:block;margin-bottom:5px}
+.example{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:16px 0;
+  background:#fcfdff;
+}
+.solution{
+  background:#f0f8ff;
+  padding:13px 16px;
+  border-radius:8px;
+  margin-top:12px;
+}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+}
+details{
+  margin-top:12px;
+  background:#f1f7fd;
+  padding:12px 15px;
+  border-radius:8px;
+}
+summary{
+  cursor:pointer;
+  color:var(--blue);
+  font-weight:bold;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 18px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+button:hover{background:#105da8}
+.quiz-question{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  margin:14px 0;
+}
+.quiz-question label{
+  display:block;
+  margin:7px 0;
+  cursor:pointer;
+}
+#quizResult{
+  font-weight:bold;
+  margin-top:15px;
+  padding:13px;
+  border-radius:8px;
+}
+footer{
+  background:var(--navy);
+  color:#dceaff;
+  text-align:center;
+  padding:22px;
+  font-size:14px;
+}
+footer .back{display:inline-block;margin-top:10px}
+@media(max-width:750px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:35px 6%}
+  .hero-art{order:-1}
+  .grid{grid-template-columns:1fr}
+  .card{padding:19px}
+  header{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  
+</header>
+<section class="hero">
+  <div>
+    <h1>Rrethi</h1>
+    <p>
+      Zbulo elementet kryesore të rrethit, marrëdhënien ndërmjet rrezes
+      dhe diametrit, si dhe mënyrën e llogaritjes së perimetrit të tij.
+    </p>
+    <p><strong>Matematikë – Klasa 8 | Gjeometri</strong></p>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 300 250" role="img" aria-label="Rreth me qendër, rreze dhe diametër">
+      <circle cx="150" cy="125" r="90" fill="#ffffff" fill-opacity=".08"
+              stroke="#45d6c5" stroke-width="4"/>
+      <line x1="60" y1="125" x2="240" y2="125"
+            stroke="#ffffff" stroke-width="3"/>
+      <line x1="150" y1="125" x2="213" y2="61"
+            stroke="#ffcf70" stroke-width="4"/>
+      <circle cx="150" cy="125" r="5" fill="#ffffff"/>
+      <circle cx="213" cy="61" r="5" fill="#ffcf70"/>
+      <text x="139" y="146" fill="white" font-size="14">O</text>
+      <text x="218" y="57" fill="#ffcf70" font-size="14">A</text>
+      <text x="72" y="114" fill="white" font-size="14">B</text>
+      <text x="228" y="114" fill="white" font-size="14">C</text>
+      <text x="177" y="84" fill="#ffcf70" font-size="14">r</text>
+      <text x="145" y="115" fill="white" font-size="12"> </text>
+    </svg>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="result">
+      <strong>Niveli I – Njohja</strong>
+      Përkufizon rrethin dhe dallon qendrën, rrezen, diametrin, kordën dhe harkun.
+    </div>
+    <div class="result">
+      <strong>Niveli II – Zbatimi</strong>
+      Përdor lidhjen ndërmjet rrezes dhe diametrit për të zgjidhur ushtrime.
+    </div>
+    <div class="result">
+      <strong>Niveli III – Arsyetimi</strong>
+      Zbaton formulën e perimetrit të rrethit në situata praktike dhe argumenton zgjidhjen.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>2. Çfarë është rrethi?</h2>
+  <p>
+    <strong>Rrethi</strong> është bashkësia e të gjitha pikave të planit që
+    ndodhen në të njëjtën largësi nga një pikë e caktuar, e quajtur
+    <strong>qendër</strong>.
+  </p>
+  <p>
+    Pjesa e planit e kufizuar nga një vijë rrethore quhet
+    <strong>disk</strong>. Vija që kufizon diskun quhet
+    <strong>vijë rrethore</strong>.
+  </p>
+  <div class="diagram">
+    <svg viewBox="0 0 500 290" role="img" aria-label="Elementet e rrethit">
+      <circle cx="235" cy="145" r="105" fill="#dff2ff" stroke="#1677d2" stroke-width="3"/>
+      <line x1="130" y1="145" x2="340" y2="145" stroke="#102b50" stroke-width="3"/>
+      <line x1="235" y1="145" x2="309" y2="70" stroke="#e58b25" stroke-width="4"/>
+      <line x1="170" y1="70" x2="300" y2="80" stroke="#16865b" stroke-width="4"/>
+      <circle cx="235" cy="145" r="4" fill="#102b50"/>
+      <circle cx="309" cy="70" r="4" fill="#e58b25"/>
+      <text x="220" y="165" font-size="17" fill="#102b50" font-weight="bold">O</text>
+      <text x="315" y="66" font-size="17" fill="#e58b25" font-weight="bold">A</text>
+      <text x="115" y="137" font-size="16" fill="#102b50">B</text>
+      <text x="345" y="137" font-size="16" fill="#102b50">C</text>
+      <text x="270" y="105" font-size="16" fill="#e58b25" font-weight="bold">r</text>
+      <text x="235" y="38" font-size="14" fill="#16865b">Kordë</text>
+      <text x="235" y="180" font-size="13" fill="#102b50">Diametri BC</text>
+    </svg>
+    <div class="caption">Skemë ilustruese e elementeve të rrethit.</div>
+  </div>
+  <h3>Elementet kryesore</h3>
+  <ul>
+    <li><strong>Qendra (O):</strong> pika fikse nga e cila maten largësitë deri te pikat e vijës rrethore.</li>
+    <li><strong>Rrezja (r):</strong> segmenti që bashkon qendrën me një pikë të vijës rrethore.</li>
+    <li><strong>Diametri (d):</strong> korda që kalon nëpër qendër. Ai është korda më e gjatë e rrethit.</li>
+    <li><strong>Korda:</strong> segmenti që bashkon dy pika të vijës rrethore.</li>
+    <li><strong>Harku:</strong> pjesa e vijës rrethore ndërmjet dy pikave të saj.</li>
+  </ul>
+  <div class="formula">
+    d = 2r &nbsp;&nbsp;&nbsp; dhe &nbsp;&nbsp;&nbsp; r = d : 2
+  </div>
+  <div class="note">
+    Çdo diametër është kordë, por jo çdo kordë është diametër.
+    Diametri kalon gjithmonë nëpër qendër.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Rrezja dhe diametri</h2>
+  <p>
+    Diametri përbëhet nga dy rreze të vendosura në të njëjtën vijë të drejtë,
+    në anë të kundërta të qendrës. Prandaj diametri është dyfishi i rrezes.
+  </p>
+  <div class="diagram">
+    <svg viewBox="0 0 500 190" role="img" aria-label="Diametri përbëhet nga dy rreze">
+      <circle cx="250" cy="95" r="70" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+      <line x1="180" y1="95" x2="320" y2="95" stroke="#e58b25" stroke-width="4"/>
+      <circle cx="250" cy="95" r="4" fill="#102b50"/>
+      <text x="165" y="83" font-size="15" fill="#102b50">A</text>
+      <text x="326" y="83" font-size="15" fill="#102b50">B</text>
+      <text x="243" y="116" font-size="15" fill="#102b50">O</text>
+      <text x="205" y="82" font-size="14" fill="#e58b25">r</text>
+      <text x="285" y="82" font-size="14" fill="#e58b25">r</text>
+      <text x="225" y="155" font-size="15" fill="#102b50" font-weight="bold">AB = d = 2r</text>
+    </svg>
+    <div class="caption">AB është diametër dhe AO = OB = r.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 1 – Gjetja e diametrit</h3>
+    <p>Një rreth ka rreze 6 cm. Gjeni diametrin e tij.</p>
+    <div class="solution">
+      <strong>Zgjidhja:</strong>
+      <p>Dimë se r = 6 cm.</p>
+      <p>d = 2r</p>
+      <p>d = 2 · 6 = 12 cm</p>
+      <strong>Përgjigje: Diametri është 12 cm.</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Gjetja e rrezes</h3>
+    <p>Diametri i një rrethi është 18 cm. Gjeni rrezen.</p>
+    <div class="solution">
+      <strong>Zgjidhja:</strong>
+      <p>Dimë se d = 18 cm.</p>
+      <p>r = d : 2</p>
+      <p>r = 18 : 2 = 9 cm</p>
+      <strong>Përgjigje: Rrezja është 9 cm.</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Perimetri i rrethit</h2>
+  <p>
+    Perimetri i rrethit është gjatësia e vijës rrethore, pra gjatësia
+    e vijës që e kufizon diskun.
+  </p>
+  <p>
+    Për të gjetur perimetrin përdorim numrin matematikor
+    <strong>π (pi)</strong>, i cili është afërsisht 3,14.
+  </p>
+  <div class="formula">
+    P = 2 · π · r
+  </div>
+  <div class="formula">
+    P = π · d
+  </div>
+  <p>
+    Ku:
+  </p>
+  <ul>
+    <li>P – perimetri i rrethit;</li>
+    <li>r – rrezja;</li>
+    <li>d – diametri;</li>
+    <li>π ≈ 3,14.</li>
+  </ul>
+  <div class="example">
+    <h3>Shembulli 3 – Perimetri kur njihet rrezja</h3>
+    <p>Gjeni perimetrin e një rrethi me rreze 5 cm. Përdorni π = 3,14.</p>
+    <div class="solution">
+      <p>Formula: P = 2 · π · r</p>
+      <p>P = 2 · 3,14 · 5</p>
+      <p>P = 31,4 cm</p>
+      <strong>Përgjigje: Perimetri është 31,4 cm.</strong>
+    </div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Perimetri kur njihet diametri</h3>
+    <p>Një rreth ka diametër 12 cm. Gjeni perimetrin e tij.</p>
+    <div class="solution">
+      <p>Formula: P = π · d</p>
+      <p>P = 3,14 · 12</p>
+      <p>P = 37,68 cm</p>
+      <strong>Përgjigje: Perimetri është 37,68 cm.</strong>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Situatë problemore</h2>
+  <p>
+    Në oborrin e shkollës do të ndërtohet një shteg rrethor rreth një
+    lulishteje. Lulishtja ka diametër 8 m. Sa metra shteg nevojiten
+    për të përshkuar një herë të gjithë kufirin e saj?
+  </p>
+  <div class="diagram">
+    <svg viewBox="0 0 440 250" role="img" aria-label="Lulishtja rrethore me diametër 8 metra">
+      <circle cx="220" cy="120" r="85" fill="#d9f3e5" stroke="#16865b" stroke-width="5"/>
+      <line x1="135" y1="120" x2="305" y2="120" stroke="#102b50" stroke-width="3"/>
+      <circle cx="220" cy="120" r="4" fill="#102b50"/>
+      <text x="115" y="110" fill="#102b50" font-size="15">A</text>
+      <text x="310" y="110" fill="#102b50" font-size="15">B</text>
+      <text x="210" y="143" fill="#102b50" font-size="15">O</text>
+      <text x="185" y="108" fill="#102b50" font-size="15" font-weight="bold">8 m</text>
+      <text x="220" y="225" text-anchor="middle" fill="#16865b" font-size="14">Lulishtja rrethore</text>
+    </svg>
+  </div>
+  <div class="solution">
+    <strong>Hapi 1:</strong> Identifikojmë të dhënat.
+    <p>d = 8 m dhe π = 3,14.</p>
+    <strong>Hapi 2:</strong> Zgjedhim formulën.
+    <p>P = π · d</p>
+    <strong>Hapi 3:</strong> Zëvendësojmë.
+    <p>P = 3,14 · 8 = 25,12 m</p>
+    <strong>Përgjigje:</strong> Nevojiten 25,12 metra shteg për një rrotullim të plotë.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ushtrime për të punuar</h2>
+  <div class="exercise">
+    <strong>Ushtrimi 1.</strong>
+    Një rreth ka rreze 7 cm. Gjeni diametrin.
+    <div class="diagram">
+      <svg viewBox="0 0 340 160" role="img" aria-label="Rreth me rreze 7 centimetra">
+        <circle cx="170" cy="80" r="58" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+        <line x1="170" y1="80" x2="228" y2="80" stroke="#e58b25" stroke-width="4"/>
+        <circle cx="170" cy="80" r="4" fill="#102b50"/>
+        <text x="155" y="100" fill="#102b50">O</text>
+        <text x="191" y="68" fill="#e58b25" font-weight="bold">7 cm</text>
+      </svg>
+    </div>
+    <details>
+      <summary>Shfaq zgjidhjen</summary>
+      <p>d = 2r = 2 · 7 = 14 cm.</p>
+      <strong>Përgjigje: 14 cm.</strong>
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 2.</strong>
+    Diametri i një rrethi është 24 cm. Gjeni rrezen.
+    <div class="diagram">
+      <svg viewBox="0 0 340 160" role="img" aria-label="Rreth me diametër 24 centimetra">
+        <circle cx="170" cy="80" r="58" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+        <line x1="112" y1="80" x2="228" y2="80" stroke="#16865b" stroke-width="4"/>
+        <circle cx="170" cy="80" r="4" fill="#102b50"/>
+        <text x="102" y="68" fill="#102b50">A</text>
+        <text x="232" y="68" fill="#102b50">B</text>
+        <text x="150" y="65" fill="#16865b" font-weight="bold">24 cm</text>
+      </svg>
+    </div>
+    <details>
+      <summary>Shfaq zgjidhjen</summary>
+      <p>r = d : 2 = 24 : 2 = 12 cm.</p>
+      <strong>Përgjigje: 12 cm.</strong>
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 3.</strong>
+    Gjeni perimetrin e rrethit me rreze 4 cm. Përdorni π = 3,14.
+    <div class="diagram">
+      <svg viewBox="0 0 340 160" role="img" aria-label="Rreth me rreze 4 centimetra">
+        <circle cx="170" cy="80" r="58" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+        <line x1="170" y1="80" x2="228" y2="80" stroke="#e58b25" stroke-width="4"/>
+        <circle cx="170" cy="80" r="4" fill="#102b50"/>
+        <text x="155" y="100" fill="#102b50">O</text>
+        <text x="190" y="68" fill="#e58b25" font-weight="bold">4 cm</text>
+      </svg>
+    </div>
+    <details>
+      <summary>Shfaq zgjidhjen</summary>
+      <p>P = 2 · π · r</p>
+      <p>P = 2 · 3,14 · 4 = 25,12 cm.</p>
+      <strong>Përgjigje: 25,12 cm.</strong>
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 4.</strong>
+    Një rreth ka diametër 15 cm. Gjeni perimetrin e tij duke përdorur π = 3,14.
+    <div class="diagram">
+      <svg viewBox="0 0 340 160" role="img" aria-label="Rreth me diametër 15 centimetra">
+        <circle cx="170" cy="80" r="58" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+        <line x1="112" y1="80" x2="228" y2="80" stroke="#16865b" stroke-width="4"/>
+        <circle cx="170" cy="80" r="4" fill="#102b50"/>
+        <text x="145" y="65" fill="#16865b" font-weight="bold">15 cm</text>
+      </svg>
+    </div>
+    <details>
+      <summary>Shfaq zgjidhjen</summary>
+      <p>P = π · d = 3,14 · 15 = 47,1 cm.</p>
+      <strong>Përgjigje: 47,1 cm.</strong>
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 5.</strong>
+    Perimetri i një rrethi është 62,8 cm. Gjeni diametrin. Përdorni π = 3,14.
+    <div class="diagram">
+      <svg viewBox="0 0 340 160" role="img" aria-label="Rreth me perimetër të njohur">
+        <circle cx="170" cy="80" r="58" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+        <text x="170" y="76" text-anchor="middle" fill="#102b50" font-size="15">P = 62,8 cm</text>
+        <text x="170" y="96" text-anchor="middle" fill="#1677d2" font-size="13">Gjej d</text>
+      </svg>
+    </div>
+    <details>
+      <summary>Shfaq zgjidhjen</summary>
+      <p>P = π · d</p>
+      <p>d = P : π = 62,8 : 3,14 = 20 cm.</p>
+      <strong>Përgjigje: 20 cm.</strong>
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>Ushtrimi 6.</strong>
+    Një biçikletë ka rrotë me diametër 70 cm. Sa centimetra përshkon biçikleta kur rrota kryen një rrotullim të plotë? Përdorni π = 3,14.
+    <div class="diagram">
+      <svg viewBox="0 0 340 190" role="img" aria-label="Rrotë biçiklete me diametër 70 centimetra">
+        <circle cx="170" cy="85" r="65" fill="#f3f8ff" stroke="#1677d2" stroke-width="5"/>
+        <circle cx="170" cy="85" r="7" fill="#102b50"/>
+        <line x1="170" y1="20" x2="170" y2="150" stroke="#8ba9c7" stroke-width="2"/>
+        <line x1="105" y1="85" x2="235" y2="85" stroke="#8ba9c7" stroke-width="2"/>
+        <line x1="170" y1="85" x2="170" y2="20" stroke="#e58b25" stroke-width="3"/>
+        <text x="180" y="54" fill="#e58b25" font-size="13">r</text>
+        <text x="170" y="178" text-anchor="middle" fill="#102b50" font-size="14">d = 70 cm</text>
+      </svg>
+    </div>
+    <details>
+      <summary>Shfaq zgjidhjen</summary>
+      <p>Një rrotullim i plotë përshkon një gjatësi të barabartë me perimetrin e rrotës.</p>
+      <p>P = π · d = 3,14 · 70 = 219,8 cm.</p>
+      <strong>Përgjigje: 219,8 cm.</strong>
+    </details>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh vetëm një alternativë për secilën pyetje dhe pastaj kliko “Kontrollo përgjigjet”.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Si quhet segmenti që bashkon qendrën me një pikë të vijës rrethore?</strong>
+      <label><input type="radio" name="q1" value="a"> Korda</label>
+      <label><input type="radio" name="q1" value="b"> Rrezja</label>
+      <label><input type="radio" name="q1" value="c"> Diametri</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Cila është lidhja e saktë ndërmjet diametrit dhe rrezes?</strong>
+      <label><input type="radio" name="q2" value="a"> d = r : 2</label>
+      <label><input type="radio" name="q2" value="b"> d = r + 2</label>
+      <label><input type="radio" name="q2" value="c"> d = 2r</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Nëse rrezja është 8 cm, sa është diametri?</strong>
+      <label><input type="radio" name="q3" value="a"> 16 cm</label>
+      <label><input type="radio" name="q3" value="b"> 4 cm</label>
+      <label><input type="radio" name="q3" value="c"> 8 cm</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Cila formulë përdoret për perimetrin kur njihet diametri?</strong>
+      <label><input type="radio" name="q4" value="a"> P = 2 + d</label>
+      <label><input type="radio" name="q4" value="b"> P = π · d</label>
+      <label><input type="radio" name="q4" value="c"> P = d : 2</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Një rreth ka diametër 10 cm. Sa është perimetri i tij, nëse π = 3,14?</strong>
+      <label><input type="radio" name="q5" value="a"> 31,4 cm</label>
+      <label><input type="radio" name="q5" value="b"> 15,7 cm</label>
+      <label><input type="radio" name="q5" value="c"> 20 cm</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()" style="background:#64748b;margin-left:7px">Rifillo</button>
+  </form>
+  <div id="quizResult" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>8. Përmbledhje</h2>
+  <ul>
+    <li>Rrethi përcaktohet nga qendra dhe rrezja.</li>
+    <li>Rrezja bashkon qendrën me një pikë të vijës rrethore.</li>
+    <li>Diametri është korda që kalon nëpër qendër.</li>
+    <li>Diametri është dyfishi i rrezes: d = 2r.</li>
+    <li>Perimetri i rrethit llogaritet me formulën P = 2πr ose P = πd.</li>
+    <li>Vlera e përafërt e π është 3,14.</li>
+  </ul>
+  <div class="warning">
+    <strong>Kujdes nga gabimet e shpeshta!</strong>
+    <ul>
+      <li>Mos e ngatërro rrezen me diametrin.</li>
+      <li>Mos përdor formulën e perimetrit pa përcaktuar më parë rrezen ose diametrin.</li>
+      <li>Mos harro njësinë matëse në përgjigje.</li>
+      <li>Perimetri mat gjatësinë e vijës rrethore, jo sipërfaqen e diskut.</li>
+    </ul>
+  </div>
+</section>
+<section class="card">
+  <h2>9. Detyrë shtëpie</h2>
+  <ol>
+    <li>Një rreth ka rreze 9 cm. Gjeni diametrin dhe perimetrin.</li>
+    <li>Diametri i një rrethi është 16 m. Gjeni rrezen dhe perimetrin.</li>
+    <li>Një shatërvan ka formë rrethore dhe diametër 6 m. Sa metra është gjatësia e kufirit të tij?</li>
+    <li>Perimetri i një rrethi është 94,2 cm. Gjeni diametrin dhe rrezen. Përdorni π = 3,14.</li>
+  </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="matematike-klasa-8.html" style="display:inline-block;background:#102b50">
+    ← Kthehu te Klasa 8
+  </a>
+</div>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.
+  <br>
+  
+</footer>
+<script>
+function checkQuiz(){
+  const answers = {
+    q1:"b",
+    q2:"c",
+    q3:"a",
+    q4:"b",
+    q5:"a"
+  };
+  let score = 0;
+  let unanswered = 0;
+  for(const question in answers){
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    if(!selected){
+      unanswered++;
+    }else if(selected.value === answers[question]){
+      score++;
+    }
+  }
+  const result = document.getElementById("quizResult");
+  if(unanswered > 0){
+    result.style.background = "#fff6e9";
+    result.style.color = "#8a570e";
+    result.textContent = "Përgjigju të gjitha pyetjeve përpara se të kontrollosh kuizin. Pyetje pa përgjigje: " + unanswered + ".";
+    return;
+  }
+  let message = "";
+  if(score === 5){
+    message = "Shkëlqyeshëm! I ke kuptuar shumë mirë konceptet.";
+  }else if(score >= 3){
+    message = "Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    message = "Duhet të përsëritësh shpjegimin dhe shembujt e temës.";
+  }
+  result.style.background = score >= 3 ? "#eafaf5" : "#fff0f0";
+  result.style.color = score >= 3 ? "#16865b" : "#b52f2f";
+  result.textContent = "Rezultati: " + score + " nga 5 pikë. " + message;
+}
+function resetQuiz(){
+  const result = document.getElementById("quizResult");
+  result.textContent = "";
+  result.removeAttribute("style");
+}
+</script>
+</body>
+</html>
