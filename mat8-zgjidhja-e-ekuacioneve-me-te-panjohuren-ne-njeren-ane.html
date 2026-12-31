@@ -1,0 +1,1540 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Zgjidhja e ekuacioneve me të panjohurën vetëm nga njëra anë. Teori, shembuj të zgjidhur, ushtrime dhe test interaktiv për Matematikën 8.">
+<title>Ekuacionet me të panjohurën në njërën anë | EDU SCIENCE</title>
+
+<style>
+:root {
+    --navy:#102b50;
+    --blue:#1677d2;
+    --cyan:#35c6e8;
+    --light:#edf4fc;
+    --text:#26364b;
+    --muted:#718096;
+    --white:#ffffff;
+    --green:#15966b;
+    --orange:#e69a28;
+}
+
+* {box-sizing:border-box;}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:var(--text);
+}
+
+.topbar {
+    background:var(--navy);
+    color:white;
+    padding:16px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.brand-icon {
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+}
+
+.tagline {
+    font-size:12px;
+    color:#c5d9ef;
+    margin-top:4px;
+}
+
+.nav-links {
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+}
+
+.nav-links a {
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.nav-links a:hover {color:var(--cyan);}
+
+.hero {
+    position:relative;
+    overflow:hidden;
+    min-height:300px;
+    padding:42px 7%;
+    background:linear-gradient(120deg,#102b50,#124d82 65%,#1677d2);
+    color:white;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:25px;
+}
+
+.hero-content {position:relative;z-index:2;}
+
+.hero-label {
+    display:inline-block;
+    background:#ffffff18;
+    border:1px solid #ffffff35;
+    padding:8px 14px;
+    border-radius:30px;
+    color:#8de7ff;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.hero h1 {
+    font-size:34px;
+    line-height:1.25;
+    margin:17px 0 12px;
+}
+
+.hero p {
+    max-width:570px;
+    line-height:1.7;
+    color:#d6e8f8;
+    font-size:15px;
+}
+
+.hero-visual {
+    min-height:220px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.equation-scene {
+    width:300px;
+    height:210px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.equation-card {
+    background:linear-gradient(145deg,#ffffff,#d9f5ff);
+    color:var(--navy);
+    border-radius:20px;
+    padding:25px;
+    font-size:27px;
+    font-weight:bold;
+    box-shadow:0 18px 40px #06182b55;
+    transform:rotate(-5deg);
+    z-index:2;
+    white-space:nowrap;
+}
+
+.math-symbol {
+    position:absolute;
+    color:#9ceeff;
+    font-size:30px;
+    font-weight:bold;
+    opacity:.85;
+}
+
+.symbol-one {top:8px;right:24px;}
+.symbol-two {bottom:12px;left:15px;}
+.symbol-three {top:25px;left:18px;}
+.symbol-four {bottom:10px;right:18px;}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    width:330px;
+    height:330px;
+    border:1px solid #ffffff20;
+    border-radius:50%;
+    right:2%;
+    top:-120px;
+}
+
+.container {
+    max-width:1150px;
+    margin:32px auto;
+    padding:0 20px;
+}
+
+.panel {
+    background:white;
+    border-radius:17px;
+    padding:25px;
+    box-shadow:0 5px 22px #102b5010;
+    margin-bottom:22px;
+}
+
+.section-heading {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0 0 20px;
+    color:var(--navy);
+    font-size:21px;
+}
+
+.section-icon {
+    width:40px;
+    height:40px;
+    background:var(--light);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+h3 {color:var(--navy);}
+
+p {
+    line-height:1.75;
+    font-size:14px;
+}
+
+.muted {color:var(--muted);}
+
+.info-box {
+    background:#edf7ff;
+    border-left:4px solid var(--blue);
+    border-radius:10px;
+    padding:15px 18px;
+    margin:17px 0;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.warning-box {
+    background:#fff7e8;
+    border-left:4px solid var(--orange);
+    border-radius:10px;
+    padding:15px 18px;
+    margin:17px 0;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.success-box {
+    background:#eaf8f1;
+    border-left:4px solid var(--green);
+    border-radius:10px;
+    padding:15px 18px;
+    margin:17px 0;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.math {
+    background:#f0f6fd;
+    border:1px solid #dce9f7;
+    padding:13px;
+    border-radius:10px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    color:var(--navy);
+    margin:12px 0;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+
+.step {
+    border:1px solid #e3ebf5;
+    border-radius:12px;
+    padding:15px;
+    margin:12px 0;
+    background:#fff;
+}
+
+.step strong {color:var(--blue);}
+
+.step .math {
+    margin-bottom:0;
+    background:#f8fbff;
+}
+
+.two-columns {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.mini-card {
+    background:#fbfdff;
+    border:1px solid #e5edf7;
+    border-radius:13px;
+    padding:17px;
+}
+
+.mini-card h3 {
+    margin-top:0;
+    font-size:16px;
+}
+
+.mini-card .math {font-size:18px;}
+
+.tag {
+    display:inline-block;
+    background:#e5f2ff;
+    color:var(--blue);
+    border-radius:20px;
+    padding:5px 10px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.objective {
+    display:flex;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid #edf1f6;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.objective:last-child {border-bottom:none;}
+
+.level {
+    min-width:34px;
+    height:34px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:white;
+    background:var(--blue);
+}
+
+.level.mid {background:#15966b;}
+.level.high {background:#a66bcb;}
+
+.exercise {
+    background:#fbfdff;
+    border:1px solid #e5edf7;
+    padding:17px;
+    border-radius:12px;
+    margin:12px 0;
+}
+
+.exercise h3 {
+    margin:0 0 10px;
+    font-size:15px;
+}
+
+.answer {
+    margin-top:12px;
+    padding:12px;
+    background:#eaf8f1;
+    color:#126c4d;
+    border-radius:8px;
+    font-size:13px;
+    line-height:1.8;
+    display:none;
+}
+
+button {
+    border:none;
+    cursor:pointer;
+    background:var(--blue);
+    color:white;
+    border-radius:8px;
+    padding:10px 15px;
+    font-size:13px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+button:hover {filter:brightness(.93);}
+
+button.secondary {
+    background:#e5f2ff;
+    color:var(--blue);
+}
+
+button.green {background:var(--green);}
+
+.simulator {
+    background:linear-gradient(135deg,#102b50,#174e82);
+    border-radius:16px;
+    padding:23px;
+    color:white;
+}
+
+.simulator h3 {color:white;}
+.simulator p {color:#d6e8f8;}
+
+.simulator .math {
+    background:#ffffff;
+    color:var(--navy);
+    border:none;
+    font-size:24px;
+}
+
+.sim-controls {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    margin-top:15px;
+}
+
+.sim-controls input {
+    width:100%;
+    max-width:130px;
+    padding:11px;
+    border:2px solid #b8d7ef;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.sim-controls button {
+    background:var(--cyan);
+    color:var(--navy);
+}
+
+.sim-result {
+    margin-top:15px;
+    padding:14px;
+    border-radius:10px;
+    background:#ffffff17;
+    color:white;
+    line-height:1.7;
+}
+
+.question {
+    border:1px solid #e5edf7;
+    border-radius:12px;
+    padding:17px;
+    margin:15px 0;
+}
+
+.question h3 {
+    font-size:15px;
+    margin:0 0 12px;
+}
+
+.option {
+    display:block;
+    background:#f7faff;
+    border:1px solid #e3ebf5;
+    border-radius:8px;
+    padding:11px;
+    margin:8px 0;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.option:hover {background:#eaf3ff;}
+.option input {margin-right:8px;}
+
+#testResult {
+    display:none;
+    margin-top:18px;
+    padding:18px;
+    border-radius:12px;
+    background:#edf7ff;
+    color:var(--navy);
+    font-weight:bold;
+    line-height:1.8;
+}
+
+.progress {
+    height:9px;
+    background:#e7eef6;
+    border-radius:10px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.progress-bar {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));
+    transition:width .3s;
+}
+
+.back {
+    display:inline-block;
+    color:var(--blue);
+    font-weight:bold;
+    text-decoration:none;
+    margin:5px 0 25px;
+    font-size:14px;
+}
+
+footer {
+    background:var(--navy);
+    color:#d5e4f3;
+    text-align:center;
+    padding:25px 15px;
+    font-size:13px;
+    line-height:1.7;
+}
+
+@media(max-width:750px) {
+    .topbar {
+        flex-direction:column;
+        text-align:center;
+        padding:16px 12px;
+    }
+
+    .nav-links {justify-content:center;gap:15px;}
+
+    .hero {
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:35px 18px 15px;
+    }
+
+    .hero h1 {font-size:28px;}
+    .hero p {margin:auto;}
+    .hero-visual {min-height:190px;}
+    .equation-scene {transform:scale(.85);}
+
+    .container {padding:0 12px;margin:20px auto;}
+    .panel {padding:18px 14px;}
+    .two-columns {grid-template-columns:1fr;}
+    .section-heading {font-size:19px;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <div class="brand">
+            <div class="brand-icon">∑</div>
+            EDU SCIENCE
+        </div>
+        <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+
+    <nav class="nav-links">
+        <a href="index.html">Kryefaqja</a>
+        <a href="matematike.html">Matematikë</a>
+        <a href="fizike.html">Fizikë</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-label">MATEMATIKË • KLASA 8 • KAPITULLI 8</span>
+        <h1>Zgjidhja e ekuacioneve me të panjohurën vetëm nga njëra anë</h1>
+        <p>
+            Mëso të zgjidhësh ekuacione ku ndryshorja shfaqet
+            vetëm në njërën anë të barazimit. Përdor veprimet
+            e kundërta, vetinë e shpërndarjes dhe ruaj barazinë
+            në çdo hap të zgjidhjes.
+        </p>
+    </div>
+
+    <div class="hero-visual">
+        <div class="equation-scene">
+            <span class="math-symbol symbol-one">+</span>
+            <span class="math-symbol symbol-two">÷</span>
+            <span class="math-symbol symbol-three">−</span>
+            <span class="math-symbol symbol-four">×</span>
+            <div class="equation-card">4x + 7 = 31</div>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+
+<!-- HYRJE -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">🎯</span>
+        Çfarë do të mësojmë?
+    </h2>
+
+    <p>
+        Në temën e parë mësuam të zgjidhim ekuacione duke përdorur
+        operatorët e kundërt. Tani do të punojmë me ekuacione që
+        përmbajnë më shumë se një veprim, por ku ndryshorja ndodhet
+        vetëm në njërën anë të barazimit.
+    </p>
+
+    <div class="info-box">
+        <strong>Vëzhgo:</strong>
+        <div class="math">5x + 8 = 33</div>
+        Ndryshorja x ndodhet vetëm në anën e majtë.
+        Në anën e djathtë kemi vetëm numrin 33.
+        Qëllimi është të gjejmë vlerën e x.
+    </div>
+
+    <h3>Rezultatet e të nxënit</h3>
+
+    <div class="objective">
+        <span class="level">1</span>
+        <div>
+            <strong>Niveli bazë:</strong>
+            Identifikon ndryshoren dhe veprimet që kryhen me të në një ekuacion.
+        </div>
+    </div>
+
+    <div class="objective">
+        <span class="level mid">2</span>
+        <div>
+            <strong>Niveli mesatar:</strong>
+            Zgjidh ekuacione me disa veprime dhe me kllapa duke përdorur operatorët e kundërt.
+        </div>
+    </div>
+
+    <div class="objective">
+        <span class="level high">3</span>
+        <div>
+            <strong>Niveli i lartë:</strong>
+            Zgjidh ekuacione më të ndërlikuara, kontrollon rezultatet dhe argumenton hapat e përdorur.
+        </div>
+    </div>
+</section>
+
+<!-- SITUATA PROBLEMORE -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">🔍</span>
+        Situatë problemore
+    </h2>
+
+    <p>
+        Një librari shet fletore me çmim 3 euro secila.
+        Një nxënës blen disa fletore dhe paguan gjithashtu
+        5 euro për një libër. Në total paguan 29 euro.
+    </p>
+
+    <p><strong>Sa fletore bleu nxënësi?</strong></p>
+
+    <p>
+        Le të jetë x numri i fletoreve.
+        Çmimi i fletoreve është 3x euro.
+        Shtojmë edhe 5 euro për librin.
+    </p>
+
+    <div class="math">3x + 5 = 29</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Zbresim 5 nga të dy anët.
+        <div class="math">3x = 29 − 5</div>
+        <div class="math">3x = 24</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Pjesëtojmë të dy anët me 3.
+        <div class="math">x = 24 : 3</div>
+        <div class="math">x = 8</div>
+    </div>
+
+    <div class="success-box">
+        <strong>Përgjigjja:</strong> Nxënësi bleu 8 fletore.
+        Kontrolli: 3 × 8 + 5 = 24 + 5 = 29 euro.
+    </div>
+</section>
+
+<!-- TEORIA -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">📖</span>
+        Shpjegimi teorik
+    </h2>
+
+    <h3>1. Çfarë kuptojmë me ekuacion me të panjohurën në njërën anë?</h3>
+
+    <p>
+        Është një ekuacion ku ndryshorja paraqitet vetëm në njërën
+        anë të barazimit, ndërsa ana tjetër përmban një numër
+        ose një shprehje pa ndryshore.
+    </p>
+
+    <div class="two-columns">
+        <div class="mini-card">
+            <span class="tag">Shembull 1</span>
+            <div class="math">4x + 6 = 30</div>
+            <p>Ndryshorja ndodhet vetëm në anën e majtë.</p>
+        </div>
+
+        <div class="mini-card">
+            <span class="tag">Shembull 2</span>
+            <div class="math">50 = 5x − 10</div>
+            <p>Ndryshorja ndodhet vetëm në anën e djathtë.</p>
+        </div>
+    </div>
+
+    <h3>2. Si zgjidhen ekuacionet me dy veprime?</h3>
+
+    <p>
+        Kur ndryshorja shoqërohet me dy veprime, i zhbëjmë ato
+        në rendin e kundërt të kryerjes së tyre.
+    </p>
+
+    <div class="info-box">
+        Për shembull, në ekuacionin 4x + 9 = 37:
+        <br>
+        Fillimisht heqim mbledhjen me 9.
+        <br>
+        Më pas heqim shumëzimin me 4.
+    </div>
+
+    <h3>3. Vetia e shpërndarjes</h3>
+
+    <p>
+        Kur një numër shumëzon një shprehje në kllapa,
+        ai shumëzon secilin prej kufizave brenda kllapës.
+    </p>
+
+    <div class="math">a(b + c) = ab + ac</div>
+
+    <div class="math">3(x + 4) = 3x + 12</div>
+
+    <p>
+        Në zgjidhjen e ekuacioneve mund të përdorim këtë veti
+        për të hequr kllapat përpara se të vazhdojmë.
+    </p>
+
+    <h3>4. Rregullat që duhet të mbajmë mend</h3>
+
+    <div class="step">
+        <strong>Mbledhja:</strong>
+        <div class="math">x + a = b → x = b − a</div>
+    </div>
+
+    <div class="step">
+        <strong>Zbritja:</strong>
+        <div class="math">x − a = b → x = b + a</div>
+    </div>
+
+    <div class="step">
+        <strong>Shumëzimi:</strong>
+        <div class="math">ax = b → x = b : a</div>
+    </div>
+
+    <div class="step">
+        <strong>Pjesëtimi:</strong>
+        <div class="math">x : a = b → x = ab</div>
+    </div>
+
+    <div class="warning-box">
+        <strong>Kujdes:</strong>
+        Nëse ndryshorja ndodhet në anën e djathtë,
+        zbatojmë të njëjtat rregulla. Nuk është e nevojshme
+        ta zhvendosim ndryshoren në anën e majtë.
+    </div>
+</section>
+
+<!-- SHEMBUJ -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">✏️</span>
+        Shembuj të zgjidhur hap pas hapi
+    </h2>
+
+    <h3>Shembulli 1 – Ekuacion me mbledhje dhe shumëzim</h3>
+
+    <div class="math">5x + 7 = 32</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Zbresim 7 nga të dy anët.
+        <div class="math">5x = 32 − 7</div>
+        <div class="math">5x = 25</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Pjesëtojmë me 5.
+        <div class="math">x = 25 : 5</div>
+        <div class="math">x = 5</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 5 × 5 + 7 = 32.
+        Zgjidhja është x = 5.
+    </div>
+
+    <h3>Shembulli 2 – Ekuacion me zbritje dhe shumëzim</h3>
+
+    <div class="math">7x − 9 = 40</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Shtojmë 9 në të dy anët.
+        <div class="math">7x = 40 + 9</div>
+        <div class="math">7x = 49</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Pjesëtojmë me 7.
+        <div class="math">x = 49 : 7</div>
+        <div class="math">x = 7</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 7 × 7 − 9 = 49 − 9 = 40.
+    </div>
+
+    <h3>Shembulli 3 – Ekuacion me pjesëtim dhe mbledhje</h3>
+
+    <div class="math">x : 4 + 6 = 15</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Zbresim 6.
+        <div class="math">x : 4 = 15 − 6</div>
+        <div class="math">x : 4 = 9</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Shumëzojmë me 4.
+        <div class="math">x = 9 × 4</div>
+        <div class="math">x = 36</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 36 : 4 + 6 = 9 + 6 = 15.
+    </div>
+
+    <h3>Shembulli 4 – Ekuacion me kllapa</h3>
+
+    <div class="math">3(x + 4) = 30</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Pjesëtojmë të dy anët me 3.
+        <div class="math">x + 4 = 30 : 3</div>
+        <div class="math">x + 4 = 10</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Zbresim 4.
+        <div class="math">x = 10 − 4</div>
+        <div class="math">x = 6</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 3(6 + 4) = 3 × 10 = 30.
+    </div>
+
+    <h3>Shembulli 5 – Heqja e kllapave</h3>
+
+    <div class="math">2(x + 5) + 4 = 28</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Zbatojmë vetinë e shpërndarjes.
+        <div class="math">2x + 10 + 4 = 28</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Bashkojmë kufizat e ngjashme.
+        <div class="math">2x + 14 = 28</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 3.</strong> Zbresim 14.
+        <div class="math">2x = 14</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 4.</strong> Pjesëtojmë me 2.
+        <div class="math">x = 7</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 2(7 + 5) + 4 = 24 + 4 = 28.
+    </div>
+
+    <h3>Shembulli 6 – Ndryshorja në anën e djathtë</h3>
+
+    <div class="math">45 = 5x + 10</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Zbresim 10 nga të dy anët.
+        <div class="math">45 − 10 = 5x</div>
+        <div class="math">35 = 5x</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Pjesëtojmë me 5.
+        <div class="math">35 : 5 = x</div>
+        <div class="math">x = 7</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 45 = 5 × 7 + 10 = 45.
+    </div>
+
+    <h3>Shembulli 7 – Ekuacion me numra negativë</h3>
+
+    <div class="math">4x − 15 = −3</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Shtojmë 15 në të dy anët.
+        <div class="math">4x = −3 + 15</div>
+        <div class="math">4x = 12</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Pjesëtojmë me 4.
+        <div class="math">x = 12 : 4 = 3</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 4 × 3 − 15 = 12 − 15 = −3.
+    </div>
+
+    <h3>Shembulli 8 – Ekuacion me shumëzim të kllapës</h3>
+
+    <div class="math">5(2x − 3) = 35</div>
+
+    <div class="step">
+        <strong>Hapi 1.</strong> Pjesëtojmë me 5.
+        <div class="math">2x − 3 = 7</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 2.</strong> Shtojmë 3.
+        <div class="math">2x = 10</div>
+    </div>
+
+    <div class="step">
+        <strong>Hapi 3.</strong> Pjesëtojmë me 2.
+        <div class="math">x = 5</div>
+    </div>
+
+    <div class="success-box">
+        Kontrolli: 5(2 × 5 − 3) = 5 × 7 = 35.
+    </div>
+</section>
+
+<!-- SIMULIMI -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">🧩</span>
+        Laboratori interaktiv – Zgjidh ekuacionin
+    </h2>
+
+    <p>
+        Në këtë laborator do të shfaqen ekuacione të ndryshme.
+        Gjej vlerën e x dhe kontrollo nëse përgjigjja jote është e saktë.
+    </p>
+
+    <div class="simulator">
+        <h3>Gjej vlerën e ndryshores</h3>
+        <p>Zgjidh ekuacionin:</p>
+
+        <div class="math" id="simEquation">4x + 8 = 28</div>
+
+        <p id="simHint">Cilin veprim duhet të kryesh fillimisht?</p>
+
+        <div class="sim-controls">
+            <input type="number" id="simAnswer" placeholder="Vlera e x">
+            <button onclick="checkSimulation()">Kontrollo</button>
+            <button onclick="newSimulation()">Ekuacion tjetër</button>
+        </div>
+
+        <div class="sim-result" id="simResult">
+            Shkruaj vlerën e x dhe kontrollo përgjigjen.
+        </div>
+    </div>
+</section>
+
+<!-- USHTRIME -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">📝</span>
+        Ushtrime për përforcim
+    </h2>
+
+    <h3>Niveli I – Bazë</h3>
+    <p class="muted">Zgjidh ekuacionet duke përdorur operatorët e kundërt.</p>
+
+    <div class="exercise">
+        <h3>1. 2x + 5 = 17</h3>
+        <button class="secondary" onclick="showAnswer('a1')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a1">
+            2x = 17 − 5 = 12.
+            <br>x = 12 : 2 = 6.
+            <br>Kontrolli: 2 × 6 + 5 = 17.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>2. 4x − 7 = 21</h3>
+        <button class="secondary" onclick="showAnswer('a2')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a2">
+            4x = 21 + 7 = 28.
+            <br>x = 28 : 4 = 7.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>3. x : 3 + 4 = 12</h3>
+        <button class="secondary" onclick="showAnswer('a3')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a3">
+            x : 3 = 12 − 4 = 8.
+            <br>x = 8 × 3 = 24.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>4. 6x + 9 = 45</h3>
+        <button class="secondary" onclick="showAnswer('a4')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a4">
+            6x = 45 − 9 = 36.
+            <br>x = 36 : 6 = 6.
+        </div>
+    </div>
+
+    <h3>Niveli II – Mesatar</h3>
+    <p class="muted">Përdor vetinë e shpërndarjes dhe zgjidh ekuacionet me disa veprime.</p>
+
+    <div class="exercise">
+        <h3>5. 3(x + 2) = 24</h3>
+        <button class="secondary" onclick="showAnswer('a5')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a5">
+            x + 2 = 24 : 3 = 8.
+            <br>x = 8 − 2 = 6.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>6. 4(x − 3) = 20</h3>
+        <button class="secondary" onclick="showAnswer('a6')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a6">
+            x − 3 = 20 : 4 = 5.
+            <br>x = 5 + 3 = 8.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>7. 2x + 5 = 3x − 10</h3>
+        <button class="secondary" onclick="showAnswer('a7')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a7">
+            Ky ekuacion ka ndryshoren në të dyja anët.
+            Ai i përket temës së tretë të kapitullit.
+            Nuk zgjidhet si ekuacion me ndryshoren vetëm në njërën anë.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>8. 5(2x + 1) = 45</h3>
+        <button class="secondary" onclick="showAnswer('a8')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a8">
+            2x + 1 = 45 : 5 = 9.
+            <br>2x = 9 − 1 = 8.
+            <br>x = 8 : 2 = 4.
+        </div>
+    </div>
+
+    <h3>Niveli III – I avancuar</h3>
+    <p class="muted">Arsyeto dhe zgjidh duke treguar të gjithë hapat.</p>
+
+    <div class="exercise">
+        <h3>9. 3(2x − 4) + 6 = 30</h3>
+        <button class="secondary" onclick="showAnswer('a9')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a9">
+            6x − 12 + 6 = 30.
+            <br>6x − 6 = 30.
+            <br>6x = 36.
+            <br>x = 6.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>10. 4(x + 3) − 8 = 28</h3>
+        <button class="secondary" onclick="showAnswer('a10')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a10">
+            4x + 12 − 8 = 28.
+            <br>4x + 4 = 28.
+            <br>4x = 24.
+            <br>x = 6.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>11. 2(3x + 5) − 4 = 32</h3>
+        <button class="secondary" onclick="showAnswer('a11')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a11">
+            6x + 10 − 4 = 32.
+            <br>6x + 6 = 32.
+            <br>6x = 26.
+            <br>x = 26 : 6 = 13/3.
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>12. 60 = 5(2x + 2)</h3>
+        <button class="secondary" onclick="showAnswer('a12')">Shfaq zgjidhjen</button>
+        <div class="answer" id="a12">
+            60 : 5 = 2x + 2.
+            <br>12 = 2x + 2.
+            <br>10 = 2x.
+            <br>x = 5.
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEMA -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">🌍</span>
+        Zbatime në situata reale
+    </h2>
+
+    <h3>Problema 1 – Blerja e librave</h3>
+
+    <p>
+        Një nxënës bleu 4 libra me të njëjtin çmim dhe pagoi
+        edhe 6 euro për një fletore. Gjithsej pagoi 34 euro.
+        Sa kushtonte një libër?
+    </p>
+
+    <div class="step">
+        Le të jetë x çmimi i një libri.
+        <div class="math">4x + 6 = 34</div>
+        <div class="math">4x = 28</div>
+        <div class="math">x = 7</div>
+    </div>
+
+    <div class="success-box">
+        Një libër kushtonte 7 euro.
+    </div>
+
+    <h3>Problema 2 – Kursimi</h3>
+
+    <p>
+        Arditi kishte një shumë parash. Çdo javë kursen 10 euro.
+        Pas 4 javësh, duke përfshirë edhe 20 euro që kishte
+        fillimisht, arriti në 60 euro. Sa para kishte fillimisht?
+    </p>
+
+    <div class="step">
+        Le të jetë x shuma fillestare.
+        <div class="math">x + 4 × 10 = 60</div>
+        <div class="math">x + 40 = 60</div>
+        <div class="math">x = 20</div>
+    </div>
+
+    <div class="success-box">
+        Arditi kishte fillimisht 20 euro.
+    </div>
+
+    <h3>Problema 3 – Drejtkëndëshi</h3>
+
+    <p>
+        Gjatësia e një drejtkëndëshi është 3 herë më e madhe
+        se gjerësia e tij. Nëse gjerësisë i shtojmë 2 cm,
+        marrim 10 cm. Gjej gjerësinë.
+    </p>
+
+    <button class="secondary" onclick="showAnswer('problem3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="problem3">
+        x + 2 = 10.
+        <br>x = 10 − 2 = 8 cm.
+        <br>Gjerësia është 8 cm.
+        <br>Gjatësia është 3 × 8 = 24 cm.
+    </div>
+</section>
+
+<!-- GABIME -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">⚠️</span>
+        Gabime që duhet të shmangim
+    </h2>
+
+    <div class="warning-box">
+        <strong>Gabimi 1 – Renditja e gabuar e veprimeve.</strong>
+        <br>
+        Në 4x + 8 = 28 nuk pjesëtojmë menjëherë me 4.
+        Fillimisht zbresim 8.
+        <br>
+        Saktë: 4x = 20 dhe x = 5.
+    </div>
+
+    <div class="warning-box">
+        <strong>Gabimi 2 – Shpërndarja jo e plotë.</strong>
+        <br>
+        Gabim: 3(x + 4) = 3x + 4.
+        <br>
+        Saktë: 3(x + 4) = 3x + 12.
+    </div>
+
+    <div class="warning-box">
+        <strong>Gabimi 3 – Mosruajtja e barazisë.</strong>
+        <br>
+        Çdo veprim duhet kryer në të dy anët e ekuacionit.
+    </div>
+
+    <div class="warning-box">
+        <strong>Gabimi 4 – Moskontrollimi.</strong>
+        <br>
+        Pas gjetjes së vlerës së x, zëvendësojmë në ekuacionin fillestar.
+    </div>
+</section>
+
+<!-- PERMBLEDHJE -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">📌</span>
+        Përmbledhje
+    </h2>
+
+    <p>
+        Për zgjidhjen e ekuacioneve me të panjohurën vetëm në njërën anë:
+    </p>
+
+    <div class="step">
+        1. Heqim kllapat, kur është e nevojshme.
+    </div>
+
+    <div class="step">
+        2. Bashkojmë kufizat e ngjashme.
+    </div>
+
+    <div class="step">
+        3. Përdorim veprimet e kundërta për të izoluar ndryshoren.
+    </div>
+
+    <div class="step">
+        4. Kryejmë të njëjtin veprim në të dy anët.
+    </div>
+
+    <div class="step">
+        5. Kontrollojmë zgjidhjen në ekuacionin fillestar.
+    </div>
+
+    <div class="info-box">
+        <strong>Mbaj mend:</strong>
+        Ndryshorja mund të jetë në anën e majtë ose të djathtë.
+        E rëndësishme është që ajo të shfaqet vetëm në njërën anë
+        të ekuacionit.
+    </div>
+</section>
+
+<!-- TEST -->
+
+<section class="panel" id="test">
+    <h2 class="section-heading">
+        <span class="section-icon">🏆</span>
+        Test interaktiv – Kontrollo njohuritë
+    </h2>
+
+    <p>
+        Përgjigju 10 pyetjeve. Çdo përgjigje e saktë vlen 10 pikë.
+    </p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <h3>1. Në ekuacionin 4x + 5 = 25, cili është hapi i parë?</h3>
+            <label class="option"><input type="radio" name="q1" value="a"> Pjesëtojmë me 4</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Zbresim 5</label>
+            <label class="option"><input type="radio" name="q1" value="c"> Shumëzojmë me 5</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Zgjidh: 3x + 6 = 24.</h3>
+            <label class="option"><input type="radio" name="q2" value="a"> x = 6</label>
+            <label class="option"><input type="radio" name="q2" value="b"> x = 10</label>
+            <label class="option"><input type="radio" name="q2" value="c"> x = 8</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Zgjidh: 5x − 10 = 30.</h3>
+            <label class="option"><input type="radio" name="q3" value="a"> x = 4</label>
+            <label class="option"><input type="radio" name="q3" value="b"> x = 8</label>
+            <label class="option"><input type="radio" name="q3" value="c"> x = 10</label>
+        </div>
+
+        <div class="question">
+            <h3>4. Zgjidh: x : 5 + 3 = 11.</h3>
+            <label class="option"><input type="radio" name="q4" value="a"> x = 40</label>
+            <label class="option"><input type="radio" name="q4" value="b"> x = 55</label>
+            <label class="option"><input type="radio" name="q4" value="c"> x = 35</label>
+        </div>
+
+        <div class="question">
+            <h3>5. Sa është 3(x + 4) pas heqjes së kllapave?</h3>
+            <label class="option"><input type="radio" name="q5" value="a"> 3x + 4</label>
+            <label class="option"><input type="radio" name="q5" value="b"> 3x + 12</label>
+            <label class="option"><input type="radio" name="q5" value="c"> x + 12</label>
+        </div>
+
+        <div class="question">
+            <h3>6. Zgjidh: 2(x + 5) = 30.</h3>
+            <label class="option"><input type="radio" name="q6" value="a"> x = 10</label>
+            <label class="option"><input type="radio" name="q6" value="b"> x = 15</label>
+            <label class="option"><input type="radio" name="q6" value="c"> x = 20</label>
+        </div>
+
+        <div class="question">
+            <h3>7. Zgjidh: 4x − 12 = −4.</h3>
+            <label class="option"><input type="radio" name="q7" value="a"> x = 2</label>
+            <label class="option"><input type="radio" name="q7" value="b"> x = −2</label>
+            <label class="option"><input type="radio" name="q7" value="c"> x = 4</label>
+        </div>
+
+        <div class="question">
+            <h3>8. Zgjidh: 5(2x + 1) = 45.</h3>
+            <label class="option"><input type="radio" name="q8" value="a"> x = 5</label>
+            <label class="option"><input type="radio" name="q8" value="b"> x = 4</label>
+            <label class="option"><input type="radio" name="q8" value="c"> x = 3</label>
+        </div>
+
+        <div class="question">
+            <h3>9. Në ekuacionin 50 = 5x + 10, sa është x?</h3>
+            <label class="option"><input type="radio" name="q9" value="a"> x = 8</label>
+            <label class="option"><input type="radio" name="q9" value="b"> x = 10</label>
+            <label class="option"><input type="radio" name="q9" value="c"> x = 12</label>
+        </div>
+
+        <div class="question">
+            <h3>10. Zgjidh: 3(2x − 1) + 3 = 30.</h3>
+            <label class="option"><input type="radio" name="q10" value="a"> x = 4</label>
+            <label class="option"><input type="radio" name="q10" value="b"> x = 5</label>
+            <label class="option"><input type="radio" name="q10" value="c"> x = 6</label>
+        </div>
+
+        <button type="button" class="green" onclick="checkTest()">
+            Përfundo testin
+        </button>
+
+        <button type="button" class="secondary" onclick="resetTest()">
+            Rifillo testin
+        </button>
+
+    </form>
+
+    <div id="testResult"></div>
+</section>
+
+<!-- DETYRA -->
+
+<section class="panel">
+    <h2 class="section-heading">
+        <span class="section-icon">🏠</span>
+        Detyrë shtëpie
+    </h2>
+
+    <div class="exercise">
+        <strong>Niveli bazë</strong>
+        <p>
+            1. 3x + 4 = 19
+            <br>2. 6x − 8 = 28
+            <br>3. x : 7 + 5 = 12
+        </p>
+    </div>
+
+    <div class="exercise">
+        <strong>Niveli mesatar</strong>
+        <p>
+            4. 4(x + 2) = 32
+            <br>5. 3(x − 5) = 21
+            <br>6. 2x + 7 = 31
+        </p>
+    </div>
+
+    <div class="exercise">
+        <strong>Niveli i avancuar</strong>
+        <p>
+            7. 3(2x + 4) − 6 = 36
+            <br>8. 5(x − 2) + 10 = 35
+            <br>9. 2(3x − 4) + 5 = 31
+        </p>
+    </div>
+</section>
+
+<a class="back" href="matematike-klasa-8.html">
+    ← Kthehu te temat e Matematikës 8
+</a>
+
+</main>
+
+<footer>
+    <strong>EDU SCIENCE</strong><br>
+    Shkenca përmes dijes dhe teknologjisë.<br>
+    <p>Krijuar nga Aurel Hada</p>
+    © 2026 EDU SCIENCE
+</footer>
+
+<script>
+
+/* SHFAQJA E ZGJIDHJEVE */
+
+function showAnswer(id) {
+    const element = document.getElementById(id);
+    element.style.display =
+        element.style.display === "block" ? "none" : "block";
+}
+
+/* SIMULIMI INTERAKTIV */
+
+const simulations = [
+    {a:4,b:28,c:8,answer:5,sign:"+"},
+    {a:5,b:40,c:10,answer:10,sign:"−"},
+    {a:3,b:24,c:6,answer:6,sign:"+"},
+    {a:2,b:30,c:6,answer:9,sign:"−"},
+    {a:6,b:42,c:12,answer:5,sign:"+"},
+    {a:4,b:36,c:8,answer:7,sign:"−"}
+];
+
+let currentSimulation = 0;
+
+function displaySimulation() {
+    const s = simulations[currentSimulation];
+
+    document.getElementById("simEquation").textContent =
+        s.a + "x " + s.sign + " " + s.c + " = " + s.b;
+
+    document.getElementById("simAnswer").value = "";
+
+    document.getElementById("simResult").textContent =
+        "Shkruaj vlerën e x dhe kontrollo përgjigjen.";
+
+    document.getElementById("simHint").textContent =
+        "Kryej fillimisht veprimin e kundërt të mbledhjes ose zbritjes.";
+}
+
+function checkSimulation() {
+    const value = document.getElementById("simAnswer").value;
+    const result = document.getElementById("simResult");
+    const s = simulations[currentSimulation];
+
+    if(value.trim() === "") {
+        result.textContent = "Shkruaj fillimisht vlerën e x.";
+        return;
+    }
+
+    if(Number(value) === s.answer) {
+        result.textContent =
+            "Saktë! x = " + s.answer +
+            ". Ke zbatuar me sukses veprimet e kundërta.";
+    } else {
+        result.textContent =
+            "Përgjigjja nuk është e saktë. Rishiko hapat dhe provo përsëri.";
+    }
+}
+
+function newSimulation() {
+    currentSimulation = (currentSimulation + 1) % simulations.length;
+    displaySimulation();
+}
+
+displaySimulation();
+
+/* TESTI INTERAKTIV */
+
+const correctAnswers = {
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"a",
+    q5:"b",
+    q6:"a",
+    q7:"a",
+    q8:"b",
+    q9:"a",
+    q10:"b"
+};
+
+function updateProgress() {
+    let answered = 0;
+
+    for(let i=1;i<=10;i++) {
+        if(document.querySelector('input[name="q'+i+'"]:checked')) {
+            answered++;
+        }
+    }
+
+    document.getElementById("progressBar").style.width =
+        (answered / 10 * 100) + "%";
+}
+
+document.querySelectorAll("#quizForm input").forEach(input => {
+    input.addEventListener("change",updateProgress);
+});
+
+function checkTest() {
+    let score = 0;
+    let answered = 0;
+
+    for(let i=1;i<=10;i++) {
+        const selected = document.querySelector(
+            'input[name="q'+i+'"]:checked'
+        );
+
+        if(selected) {
+            answered++;
+
+            if(selected.value === correctAnswers["q"+i]) {
+                score += 10;
+            }
+        }
+    }
+
+    const result = document.getElementById("testResult");
+    result.style.display = "block";
+
+    let evaluation = "";
+
+    if(score >= 90) {
+        evaluation = "Shkëlqyeshëm! Ke zotëruar shumë mirë temën.";
+    } else if(score >= 70) {
+        evaluation = "Shumë mirë! Vazhdo të ushtrohesh.";
+    } else if(score >= 50) {
+        evaluation = "Mirë! Rishiko shembujt dhe provo përsëri.";
+    } else {
+        evaluation = "Nevojitet më shumë praktikë. Rikthehu te shpjegimet.";
+    }
+
+    result.innerHTML =
+        "Përgjigje të dhëna: " + answered + "/10<br>" +
+        "Pikët: " + score + "/100<br>" +
+        evaluation;
+
+    result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetTest() {
+    document.getElementById("quizForm").reset();
+    document.getElementById("testResult").style.display = "none";
+    document.getElementById("progressBar").style.width = "0%";
+}
+
+</script>
+
+</body>
+</html>
