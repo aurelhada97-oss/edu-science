@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test i përgjithshëm i Matematikës 8 – EDU SCIENCE. Vlerësim për kapitujt 8–14.">
+<title>Testi i Përgjithshëm – Matematikë 8 | EDU SCIENCE</title>
+<style>
+:root {
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f6fc;
+  --white:#fff;
+  --text:#26384d;
+  --green:#168653;
+  --red:#d64545;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.6;
+}
+header {
+  background:linear-gradient(120deg,#102b50,#145da0);
+  color:white;
+  padding:22px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo {
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span {
+  color:var(--cyan);
+}
+.tagline {
+  font-size:12px;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+.nav-link {
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  padding:9px 15px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:9px;
+}
+.hero {
+  background:linear-gradient(135deg,#102b50,#1677d2);
+  color:white;
+  text-align:center;
+  padding:48px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.hero h1 {
+  font-size:clamp(26px,4vw,38px);
+  margin:0 0 10px;
+}
+.hero p {
+  max-width:750px;
+  margin:0 auto;
+  color:#e2efff;
+}
+.hero-symbols {
+  font-size:32px;
+  color:#8ee9e0;
+  margin-bottom:12px;
+  letter-spacing:14px;
+}
+.container {
+  width:min(1000px,92%);
+  margin:30px auto;
+}
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+.info-card {
+  background:white;
+  padding:18px;
+  border-radius:14px;
+  box-shadow:0 4px 14px rgba(16,43,80,.07);
+  border-top:4px solid var(--blue);
+}
+.info-card strong {
+  display:block;
+  color:var(--navy);
+  margin-bottom:5px;
+}
+.instructions {
+  background:#e5f4ff;
+  border-left:5px solid var(--blue);
+  padding:17px 20px;
+  border-radius:10px;
+  margin-bottom:25px;
+}
+.progress-wrap {
+  background:#dce7f2;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0 25px;
+}
+.progress {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transition:.3s;
+}
+.question {
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  margin-bottom:17px;
+  box-shadow:0 4px 14px rgba(16,43,80,.06);
+  border:1px solid #e5edf6;
+}
+.question h3 {
+  color:var(--navy);
+  font-size:17px;
+  margin:0 0 12px;
+}
+.chapter-label {
+  display:inline-block;
+  background:#e5f4ff;
+  color:#145da0;
+  font-size:12px;
+  font-weight:bold;
+  padding:4px 10px;
+  border-radius:20px;
+  margin-bottom:9px;
+}
+.option {
+  display:block;
+  padding:10px 12px;
+  margin:8px 0;
+  border:1px solid #dce5ef;
+  border-radius:9px;
+  cursor:pointer;
+  transition:.2s;
+}
+.option:hover {
+  background:#f0f8ff;
+  border-color:var(--blue);
+}
+.option input {
+  margin-right:9px;
+  accent-color:var(--blue);
+}
+.option.correct {
+  background:#e5f7ee;
+  border-color:var(--green);
+}
+.option.wrong {
+  background:#fff0f0;
+  border-color:var(--red);
+}
+.explanation {
+  display:none;
+  margin-top:12px;
+  padding:11px 13px;
+  background:#f2f7fc;
+  border-radius:8px;
+  font-size:14px;
+}
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0;
+}
+button {
+  border:0;
+  border-radius:10px;
+  padding:13px 22px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+.submit-btn {
+  background:var(--blue);
+  color:white;
+}
+.submit-btn:hover {
+  background:#105da9;
+}
+.reset-btn {
+  background:#e4ebf3;
+  color:var(--navy);
+}
+button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+.result {
+  display:none;
+  background:white;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(16,43,80,.1);
+  margin:25px 0;
+}
+.result h2 {
+  color:var(--navy);
+}
+.score {
+  font-size:42px;
+  font-weight:800;
+  color:var(--blue);
+  margin:10px 0;
+}
+.result-message {
+  font-size:18px;
+  font-weight:bold;
+}
+.result-details {
+  margin-top:15px;
+  color:#52657a;
+}
+footer {
+  background:var(--navy);
+  color:#dce9f7;
+  text-align:center;
+  padding:22px;
+  margin-top:40px;
+  font-size:13px;
+}
+@media(max-width:600px) {
+  header {
+    padding:18px 5%;
+  }
+  .question {
+    padding:17px;
+  }
+  .actions button {
+    width:100%;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <a class="nav-link" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</header>
+<section class="hero">
+  <div class="hero-symbols">∑　π　√　△　∞</div>
+  <h1>Testi i Përgjithshëm – Matematikë 8</h1>
+  <p>
+    Vlerëso njohuritë dhe aftësitë e fituara në kapitujt
+    8–14 të programit të Matematikës.
+  </p>
+</section>
+<main class="container">
+  <div class="info-grid">
+    <div class="info-card">
+      <strong>Numri i pyetjeve</strong>
+      24 pyetje
+    </div>
+    <div class="info-card">
+      <strong>Pikët maksimale</strong>
+      24 pikë
+    </div>
+    <div class="info-card">
+      <strong>Lloji i testit</strong>
+      Pyetje me alternativa
+    </div>
+    <div class="info-card">
+      <strong>Vlerësimi</strong>
+      Automatik
+    </div>
+  </div>
+  <div class="instructions">
+    <strong>Udhëzime:</strong>
+    <ul>
+      <li>Lexo me kujdes çdo pyetje.</li>
+      <li>Zgjidh vetëm një alternativë për secilën pyetje.</li>
+      <li>Çdo përgjigje e saktë vlerësohet me 1 pikë.</li>
+      <li>Përgjigjja e gabuar ose e paplotësuar vlerësohet me 0 pikë.</li>
+      <li>Në fund shtyp butonin <strong>“Përfundo testin”</strong> për të parë rezultatin dhe shpjegimet.</li>
+    </ul>
+  </div>
+  <h2 style="color:#102b50;">Pyetjet e testit</h2>
+  <div id="progressText">Pyetje të plotësuara: 0 / 24</div>
+  <div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+  </div>
+  <form id="testForm">
+    <div id="questionsContainer"></div>
+    <div class="actions">
+      <button type="button" class="submit-btn" id="submitBtn" onclick="finishTest()">
+        Përfundo testin
+      </button>
+      <button type="button" class="reset-btn" onclick="resetTest()">
+        Rifillo testin
+      </button>
+    </div>
+  </form>
+  <section class="result" id="result">
+    <h2>Rezultati i testit</h2>
+    <div class="score" id="score"></div>
+    <div class="result-message" id="resultMessage"></div>
+    <div class="result-details" id="resultDetails"></div>
+  </section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+const questions = [
+  // KAPITULLI 8 – EKUACIONET
+  {
+    chapter:"Kapitulli 8 – Ekuacionet",
+    question:"1. Cila është zgjidhja e ekuacionit x + 9 = 24?",
+    options:["x = 13","x = 15","x = 33","x = 16"],
+    correct:1,
+    explanation:"Zbresim 9 nga të dy anët: x = 24 − 9 = 15."
+  },
+  {
+    chapter:"Kapitulli 8 – Ekuacionet",
+    question:"2. Zgjidh ekuacionin 3x + 5 = 20.",
+    options:["x = 4","x = 5","x = 6","x = 7"],
+    correct:1,
+    explanation:"3x = 20 − 5 = 15, prandaj x = 15 : 3 = 5."
+  },
+  {
+    chapter:"Kapitulli 8 – Ekuacionet",
+    question:"3. Cili ekuacion përfaqëson situatën: një numër i shtuar me 8 jep 26?",
+    options:["x − 8 = 26","8x = 26","x + 8 = 26","x : 8 = 26"],
+    correct:2,
+    explanation:"Numrin e panjohur e shënojmë me x. Shtimi i 8 jep ekuacionin x + 8 = 26."
+  },
+  // KAPITULLI 9 – NDËRTIMET DHE KONGRUENCA
+  {
+    chapter:"Kapitulli 9 – Ndërtimet dhe kongruenca",
+    question:"4. Si quhet segmenti që del nga një kulm i trekëndëshit dhe është pingul me drejtëzën që përmban brinjën përballë?",
+    options:["Mesore","Lartësi","Përgjysmore","Rreze"],
+    correct:1,
+    explanation:"Lartësia e trekëndëshit është segmenti pingul nga një kulm në drejtëzën që përmban brinjën përballë."
+  },
+  {
+    chapter:"Kapitulli 9 – Ndërtimet dhe kongruenca",
+    question:"5. Cili nga kushtet e mëposhtme është një kriter kongruence i trekëndëshave?",
+    options:[
+      "Dy trekëndësha kanë vetëm një kënd të barabartë",
+      "Dy trekëndësha kanë tri brinjët përkatëse të barabarta",
+      "Dy trekëndësha kanë vetëm sipërfaqe të barabartë",
+      "Dy trekëndësha kanë vetëm perimetër të barabartë"
+    ],
+    correct:1,
+    explanation:"Barazia e tri brinjëve përkatëse është kriteri i parë i kongruencës (BBB)."
+  },
+  {
+    chapter:"Kapitulli 9 – Ndërtimet dhe kongruenca",
+    question:"6. Një segment me gjatësi 12 cm paraqitet në një vizatim me shkallë zvogëlimi 1 : 3. Sa është gjatësia e tij në vizatim?",
+    options:["36 cm","9 cm","4 cm","6 cm"],
+    correct:2,
+    explanation:"Në shkallën 1 : 3, gjatësia në vizatim është 12 : 3 = 4 cm."
+  },
+  // KAPITULLI 10 – PARAQITJA E TË DHËNAVE
+  {
+    chapter:"Kapitulli 10 – Paraqitja e të dhënave",
+    question:"7. Cili diagram përdoret zakonisht për të paraqitur pjesët e një të tëre në përqindje ose kënde?",
+    options:["Diagrami rrethor","Grafiku me vija","Diagrami me shtylla","Boshti numerik"],
+    correct:0,
+    explanation:"Diagrami rrethor paraqet pjesët e një të tëre si sektorë të rrethit."
+  },
+  {
+    chapter:"Kapitulli 10 – Paraqitja e të dhënave",
+    question:"8. Sa gradë ka këndi i një sektori që përfaqëson 25% të të dhënave në diagramin rrethor?",
+    options:["45°","60°","90°","120°"],
+    correct:2,
+    explanation:"25% e 360° është 0,25 × 360° = 90°."
+  },
+  {
+    chapter:"Kapitulli 10 – Paraqitja e të dhënave",
+    question:"9. Cili grafik është më i përshtatshëm për të treguar ndryshimin e temperaturës gjatë disa ditëve?",
+    options:["Diagrami rrethor","Grafiku me vija","Diagrami i Venit","Figura gjeometrike"],
+    correct:1,
+    explanation:"Grafiku me vija është i përshtatshëm për të paraqitur ndryshimet e një madhësie me kalimin e kohës."
+  },
+  // KAPITULLI 11 – PERIMETRI DHE SYPRINA
+  {
+    chapter:"Kapitulli 11 – Perimetri dhe syprina",
+    question:"10. Një rreth ka rreze 5 cm. Sa është perimetri i tij? Përdor π ≈ 3,14.",
+    options:["15,7 cm","31,4 cm","78,5 cm","10 cm"],
+    correct:1,
+    explanation:"P = 2πr = 2 × 3,14 × 5 = 31,4 cm."
+  },
+  {
+    chapter:"Kapitulli 11 – Perimetri dhe syprina",
+    question:"11. Një paralelogram ka bazën 12 cm dhe lartësinë 5 cm. Sa është syprina?",
+    options:["17 cm²","30 cm²","60 cm²","120 cm²"],
+    correct:2,
+    explanation:"S = b × h = 12 × 5 = 60 cm²."
+  },
+  {
+    chapter:"Kapitulli 11 – Perimetri dhe syprina",
+    question:"12. Një trapez ka baza 10 cm dhe 6 cm, ndërsa lartësinë 4 cm. Sa është syprina?",
+    options:["24 cm²","32 cm²","40 cm²","64 cm²"],
+    correct:1,
+    explanation:"S = ((10 + 6) × 4) / 2 = 32 cm²."
+  },
+  // KAPITULLI 12 – FORMULAT
+  {
+    chapter:"Kapitulli 12 – Formulat",
+    question:"13. Në formulën S = a × b, nëse a = 7 dhe b = 4, sa është S?",
+    options:["11","21","28","32"],
+    correct:2,
+    explanation:"Zëvendësojmë vlerat: S = 7 × 4 = 28."
+  },
+  {
+    chapter:"Kapitulli 12 – Formulat",
+    question:"14. Nga formula P = 2a + 2b, cila është shprehja e a?",
+    options:["a = P − 2b","a = (P − 2b) / 2","a = P + 2b","a = 2P − b"],
+    correct:1,
+    explanation:"P = 2a + 2b. Zbresim 2b: P − 2b = 2a. Pjesëtojmë me 2: a = (P − 2b) / 2."
+  },
+  {
+    chapter:"Kapitulli 12 – Formulat",
+    question:"15. Në formulën v = s / t, nëse s = 120 km dhe t = 2 orë, sa është v?",
+    options:["30 km/orë","60 km/orë","120 km/orë","240 km/orë"],
+    correct:1,
+    explanation:"v = s / t = 120 / 2 = 60 km/orë."
+  },
+  // KAPITULLI 13 – SHNDËRRIMET GJEOMETRIKE
+  {
+    chapter:"Kapitulli 13 – Shndërrimet gjeometrike",
+    question:"16. Cili shndërrim gjeometrik ruan formën dhe madhësinë e figurës?",
+    options:["Zmadhimi","Zvogëlimi","Rrotullimi","Ndryshimi i përmasave vetëm në një drejtim"],
+    correct:2,
+    explanation:"Rrotullimi është shndërrim izometrik: ruan gjatësitë, këndet dhe madhësinë e figurës."
+  },
+  {
+    chapter:"Kapitulli 13 – Shndërrimet gjeometrike",
+    question:"17. Një figurë zmadhohet me koeficient 2. Një brinjë me gjatësi 5 cm sa do të jetë pas zmadhimit?",
+    options:["2,5 cm","7 cm","10 cm","25 cm"],
+    correct:2,
+    explanation:"Gjatësia e re = 5 × 2 = 10 cm."
+  },
+  {
+    chapter:"Kapitulli 13 – Shndërrimet gjeometrike",
+    question:"18. Dy figura janë kongruente kur:",
+    options:[
+      "Kanë vetëm të njëjtën ngjyrë",
+      "Kanë të njëjtën formë dhe madhësi",
+      "Kanë vetëm të njëjtin perimetër",
+      "Kanë vetëm një brinjë të barabartë"
+    ],
+    correct:1,
+    explanation:"Figurat kongruente kanë formë dhe madhësi të njëjtë; ato mund të përputhen plotësisht."
+  },
+  // KAPITULLI 13 – KOORDINATAT
+  {
+    chapter:"Kapitulli 13 – Koordinatat",
+    question:"19. Cilat janë koordinatat e mesit të segmentit me skaje A(2, 4) dhe B(6, 8)?",
+    options:["(4, 6)","(8, 12)","(2, 2)","(3, 5)"],
+    correct:0,
+    explanation:"Mesi është M((2 + 6)/2, (4 + 8)/2) = M(4, 6)."
+  },
+  {
+    chapter:"Kapitulli 13 – Koordinatat",
+    question:"20. Cila është abshisa e pikës P(−3, 5)?",
+    options:["5","−3","3","−5"],
+    correct:1,
+    explanation:"Abshisa është koordinata e parë, pra −3."
+  },
+  {
+    chapter:"Kapitulli 13 – Koordinatat",
+    question:"21. Pika A(1, 2) dhe B(5, 2) kanë të njëjtën ordinatë. Sa është gjatësia e segmentit AB?",
+    options:["2 njësi","4 njësi","5 njësi","6 njësi"],
+    correct:1,
+    explanation:"Pikat kanë të njëjtën ordinatë, prandaj segmenti është horizontal. AB = |5 − 1| = 4 njësi."
+  },
+  // KAPITULLI 14 – VARGJET
+  {
+    chapter:"Kapitulli 14 – Vargjet",
+    question:"22. Cili është numri që vjen më pas në vargun 3, 7, 11, 15, ...?",
+    options:["17","18","19","20"],
+    correct:2,
+    explanation:"Diferenca është 4. Numri pasues është 15 + 4 = 19."
+  },
+  {
+    chapter:"Kapitulli 14 – Vargjet",
+    question:"23. Cila është diferenca e vargut aritmetik 12, 9, 6, 3, ...?",
+    options:["3","−3","−6","6"],
+    correct:1,
+    explanation:"Diferenca është 9 − 12 = −3."
+  },
+  {
+    chapter:"Kapitulli 14 – Vargjet",
+    question:"24. Vargu aritmetik fillon me 4 dhe ka diferencë 3. Sa është kufiza e 6-të?",
+    options:["16","17","19","22"],
+    correct:2,
+    explanation:"aₙ = a₁ + (n − 1)d. Pra a₆ = 4 + 5 × 3 = 19."
+  }
+];
+const container = document.getElementById("questionsContainer");
+const progressText = document.getElementById("progressText");
+const progress = document.getElementById("progress");
+function renderQuestions() {
+  container.innerHTML = "";
+  questions.forEach((q,index) => {
+    const card = document.createElement("section");
+    card.className = "question";
+    card.id = "question-" + index;
+    const label = document.createElement("div");
+    label.className = "chapter-label";
+    label.textContent = q.chapter;
+    const heading = document.createElement("h3");
+    heading.textContent = q.question;
+    card.appendChild(label);
+    card.appendChild(heading);
+    q.options.forEach((option,optIndex) => {
+      const optionLabel = document.createElement("label");
+      optionLabel.className = "option";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "q" + index;
+      radio.value = optIndex;
+      radio.addEventListener("change", updateProgress);
+      optionLabel.appendChild(radio);
+      optionLabel.appendChild(document.createTextNode(option));
+      card.appendChild(optionLabel);
+    });
+    const explanation = document.createElement("div");
+    explanation.className = "explanation";
+    explanation.id = "explanation-" + index;
+    explanation.textContent = q.explanation;
+    card.appendChild(explanation);
+    container.appendChild(card);
+  });
+}
+function updateProgress() {
+  let answered = 0;
+  questions.forEach((q,index) => {
+    if(document.querySelector('input[name="q' + index + '"]:checked')) {
+      answered++;
+    }
+  });
+  progressText.textContent = "Pyetje të plotësuara: " + answered + " / " + questions.length;
+  progress.style.width = (answered / questions.length * 100) + "%";
+}
+function finishTest() {
+  const submitBtn = document.getElementById("submitBtn");
+  if(submitBtn.disabled) return;
+  let score = 0;
+  let unanswered = 0;
+  questions.forEach((q,index) => {
+    const selected = document.querySelector('input[name="q' + index + '"]:checked');
+    const card = document.getElementById("question-" + index);
+    const options = card.querySelectorAll(".option");
+    options.forEach((option,optIndex) => {
+      option.classList.remove("correct","wrong");
+      if(optIndex === q.correct) {
+        option.classList.add("correct");
+      }
+    });
+    if(!selected) {
+      unanswered++;
+    } else if(Number(selected.value) === q.correct) {
+      score++;
+    } else {
+      options[Number(selected.value)].classList.add("wrong");
+    }
+    document.getElementById("explanation-" + index).style.display = "block";
+  });
+  const percentage = Math.round(score / questions.length * 100);
+  let message = "";
+  if(percentage >= 90) {
+    message = "Shkëlqyeshëm! Ke treguar zotërim shumë të mirë të njohurive.";
+  } else if(percentage >= 75) {
+    message = "Shumë mirë! Ke njohuri të mira, por mund të përmirësosh disa pjesë.";
+  } else if(percentage >= 60) {
+    message = "Mirë! Rishiko temat ku ke gabuar për të forcuar njohuritë.";
+  } else if(percentage >= 40) {
+    message = "Ke nevojë për më shumë ushtrime dhe përsëritje të koncepteve.";
+  } else {
+    message = "Rikthehu te temat mësimore dhe puno përsëri me shembujt e ushtrimet.";
+  }
+  document.getElementById("score").textContent =
+    score + " / " + questions.length + " pikë";
+  document.getElementById("resultMessage").textContent = message;
+  document.getElementById("resultDetails").textContent =
+    "Përqindja e përgjigjeve të sakta: " + percentage + "%." +
+    " Pyetje pa përgjigje: " + unanswered + ".";
+  document.getElementById("result").style.display = "block";
+  submitBtn.disabled = true;
+  document.querySelectorAll("#testForm input").forEach(input => {
+    input.disabled = true;
+  });
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+function resetTest() {
+  document.getElementById("testForm").reset();
+  document.querySelectorAll(".option").forEach(option => {
+    option.classList.remove("correct","wrong");
+  });
+  document.querySelectorAll(".explanation").forEach(item => {
+    item.style.display = "none";
+  });
+  document.querySelectorAll("#testForm input").forEach(input => {
+    input.disabled = false;
+  });
+  document.getElementById("submitBtn").disabled = false;
+  document.getElementById("result").style.display = "none";
+  updateProgress();
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+renderQuestions();
+updateProgress();
+</script>
+</body>
+</html>
