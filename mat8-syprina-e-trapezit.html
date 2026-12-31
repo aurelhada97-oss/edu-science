@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Syprina e trapezit – Matematikë Klasa 8, EDU SCIENCE.">
+<title>Syprina e trapezit | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --accent:#45d6c5;
+  --text:#26364a;
+  --light:#f3f7fc;
+  --border:#e2eaf3;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#f5f8fc;line-height:1.65}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:21px;font-weight:800}
+.logo span{color:var(--accent)}
+.tagline{border-left:3px solid var(--accent);padding-left:12px;font-size:12px}
+.hero{background:linear-gradient(125deg,#102b50,#145a9d);color:white;padding:45px 7%}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(29px,4vw,42px);line-height:1.2}
+.hero p{color:#e2efff}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+.visual{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:12px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:23px;margin-bottom:20px;box-shadow:0 5px 18px rgba(16,43,80,.04)}
+h2{color:var(--navy);font-size:22px;margin:0 0 14px}
+h3{color:#174e82;font-size:18px;margin:18px 0 8px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{background:var(--light);border-top:4px solid var(--blue);border-radius:10px;padding:14px}
+.level:nth-child(2){border-color:var(--accent)}
+.level:nth-child(3){border-color:#e58a20}
+.level strong{display:block;color:var(--navy)}
+.formula{background:#eaf5ff;border-left:5px solid var(--blue);border-radius:10px;padding:17px;text-align:center;margin:15px 0}
+.formula strong{font-size:27px;color:#075da8}
+.note{background:#fff8e9;border-left:4px solid #e58a20;padding:12px 15px;border-radius:8px;margin:15px 0}
+.example{background:#f6f9fd;border:1px solid var(--border);border-radius:11px;padding:16px;margin:13px 0}
+.exercise{border:1px solid var(--border);border-radius:11px;padding:14px;margin:12px 0}
+details{background:#eef8f4;padding:10px 13px;border-radius:8px;margin-top:9px}
+summary{cursor:pointer;color:#16865b;font-weight:bold}
+.quiz-question{padding:13px 0;border-bottom:1px solid var(--border)}
+.quiz-question p{font-weight:bold}
+.quiz-question label{display:block;margin:6px 0}
+button{background:var(--blue);color:white;border:0;padding:11px 18px;border-radius:9px;cursor:pointer;font-weight:bold;margin-top:12px}
+#quiz-result{font-weight:bold;margin-top:14px}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:12px 19px;border-radius:9px;font-weight:bold}
+footer{background:var(--navy);color:#dceafa;text-align:center;padding:20px;margin-top:30px;font-size:13px}
+@media(max-width:700px){.hero-inner{grid-template-columns:1fr}.levels{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Matematikë • Klasa 8 • Kapitulli 11</div>
+      <h1>Syprina e trapezit</h1>
+      <p>Mëso si të llogaritësh syprinën e trapezit duke përdorur bazat paralele dhe lartësinë e tij.</p>
+    </div>
+    <div class="visual">
+      <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="Trapez me bazat a dhe b dhe lartësinë h">
+        <polygon points="105,55 315,55 365,205 55,205" fill="#45d6c5" fill-opacity=".2" stroke="#65e8dc" stroke-width="3"/>
+        <line x1="105" y1="55" x2="105" y2="205" stroke="white" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <path d="M105 205 L105 190 L120 190" fill="none" stroke="white" stroke-width="2"/>
+        <text x="210" y="40" fill="white" font-size="18" text-anchor="middle">a</text>
+        <text x="210" y="232" fill="white" font-size="18" text-anchor="middle">b</text>
+        <text x="80" y="135" fill="white" font-size="18">h</text>
+      </svg>
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli bazë</strong>
+      Identifikon bazat paralele dhe lartësinë e trapezit.
+    </div>
+    <div class="level">
+      <strong>Niveli mesatar</strong>
+      Llogarit syprinën e trapezit duke përdorur formulën.
+    </div>
+    <div class="level">
+      <strong>Niveli i avancuar</strong>
+      Gjen një nga bazat ose lartësinë dhe zgjidh problema praktike.
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë është trapezi?</h2>
+  <p>Trapezi është katërkëndësh që ka një çift brinjësh të kundërta paralele. Këto brinjë quhen baza të trapezit.</p>
+  <ul>
+    <li><strong>Baza e madhe (a)</strong> – baza me gjatësi më të madhe.</li>
+    <li><strong>Baza e vogël (b)</strong> – baza me gjatësi më të vogël.</li>
+    <li><strong>Lartësia (h)</strong> – largësia pingule ndërmjet dy bazave paralele.</li>
+  </ul>
+  <div class="note">
+    Lartësia e trapezit nuk është domosdoshmërisht brinja anësore. Ajo duhet të jetë pingule me të dyja bazat.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Formula e syprinës së trapezit</h2>
+  <p>Syprina e trapezit gjendet duke mbledhur gjatësitë e dy bazave, duke shumëzuar shumën me lartësinë dhe duke pjesëtuar prodhimin me 2.</p>
+  <div class="formula">
+    <strong>S = ((a + b) · h) / 2</strong>
+    <p>S – syprina; a dhe b – bazat; h – lartësia</p>
+  </div>
+  <p>Formula mund të kuptohet edhe duke bashkuar dy trapezë të njëjtë për të formuar një paralelogram me bazë a + b dhe lartësi h. Syprina e një trapezi është gjysma e syprinës së këtij paralelogrami.</p>
+</section>
+<section class="card">
+  <h2>3. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Gjetja e syprinës</h3>
+    <p>Një trapez ka bazat 12 cm dhe 8 cm, ndërsa lartësinë 5 cm. Gjeni syprinën.</p>
+    <p>Të dhënat: a = 12 cm; b = 8 cm; h = 5 cm</p>
+    <p>S = ((a + b) · h) / 2</p>
+    <p>S = ((12 + 8) · 5) / 2</p>
+    <p>S = 20 · 5 / 2 = 100 / 2</p>
+    <p><strong>Përgjigjja: S = 50 cm²</strong></p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Me numra dhjetorë</h3>
+    <p>Bazat e një trapezi janë 9,5 cm dhe 6,5 cm. Lartësia është 4 cm. Gjeni syprinën.</p>
+    <p>S = ((9,5 + 6,5) · 4) / 2</p>
+    <p>S = (16 · 4) / 2</p>
+    <p>S = 64 / 2</p>
+    <p><strong>Përgjigjja: S = 32 cm²</strong></p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Gjetja e lartësisë</h3>
+    <p>Syprina e trapezit është 60 cm². Bazat janë 14 cm dhe 10 cm. Gjeni lartësinë.</p>
+    <p>S = ((a + b) · h) / 2</p>
+    <p>h = (2 · S) / (a + b)</p>
+    <p>h = (2 · 60) / (14 + 10)</p>
+    <p>h = 120 / 24</p>
+    <p><strong>Përgjigjja: h = 5 cm</strong></p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Gjetja e bazës së panjohur</h3>
+    <p>Syprina e një trapezi është 72 cm². Njëra bazë është 10 cm dhe lartësia 8 cm. Gjeni bazën tjetër.</p>
+    <p>S = ((a + b) · h) / 2</p>
+    <p>2S = (a + b) · h</p>
+    <p>a + b = (2 · 72) / 8 = 18</p>
+    <p>b = 18 - 10</p>
+    <p><strong>Përgjigjja: b = 8 cm</strong></p>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Ushtrime</h2>
+  <div class="exercise">
+    <strong>1.</strong> Bazat e trapezit janë 10 cm dhe 6 cm, ndërsa lartësia 4 cm. Gjeni syprinën.
+    <details><summary>Shfaq zgjidhjen</summary>
+      S = ((10 + 6) · 4) / 2 = 64 / 2 = <strong>32 cm²</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>2.</strong> Bazat janë 15 cm dhe 9 cm, ndërsa lartësia 6 cm. Gjeni syprinën.
+    <details><summary>Shfaq zgjidhjen</summary>
+      S = ((15 + 9) · 6) / 2 = 144 / 2 = <strong>72 cm²</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>3.</strong> Syprina është 90 cm², bazat janë 12 cm dhe 18 cm. Gjeni lartësinë.
+    <details><summary>Shfaq zgjidhjen</summary>
+      h = (2 · 90) / (12 + 18) = 180 / 30 = <strong>6 cm</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>4.</strong> Syprina është 100 m², njëra bazë është 12 m dhe lartësia 8 m. Gjeni bazën tjetër.
+    <details><summary>Shfaq zgjidhjen</summary>
+      a + b = (2 · 100) / 8 = 25.
+      Baza tjetër = 25 - 12 = <strong>13 m</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>5.</strong> Bazat janë 7,5 cm dhe 4,5 cm, ndërsa lartësia 6 cm. Gjeni syprinën.
+    <details><summary>Shfaq zgjidhjen</summary>
+      S = ((7,5 + 4,5) · 6) / 2 = 72 / 2 = <strong>36 cm²</strong>.
+    </details>
+  </div>
+  <div class="exercise">
+    <strong>6.</strong> Syprina është 84 cm². Bazat janë 10 cm dhe 14 cm. Gjeni lartësinë.
+    <details><summary>Shfaq zgjidhjen</summary>
+      h = (2 · 84) / (10 + 14) = 168 / 24 = <strong>7 cm</strong>.
+    </details>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Situatë problemore</h2>
+  <p>Një parcelë ka formën e një trapezi. Baza e madhe është 24 m, baza e vogël 16 m dhe lartësia 10 m.</p>
+  <p><strong>Sa metra katrorë është sipërfaqja e parcelës?</strong></p>
+  <details>
+    <summary>Shfaq zgjidhjen</summary>
+    <p>S = ((a + b) · h) / 2</p>
+    <p>S = ((24 + 16) · 10) / 2</p>
+    <p>S = 400 / 2</p>
+    <p><strong>Përgjigjja: 200 m²</strong></p>
+  </details>
+</section>
+<section class="card">
+  <h2>6. Kuiz</h2>
+  <form id="quiz">
+    <div class="quiz-question">
+      <p>1. Cila është formula e syprinës së trapezit?</p>
+      <label><input type="radio" name="q1" value="a"> S = a · b</label>
+      <label><input type="radio" name="q1" value="b"> S = ((a + b) · h) / 2</label>
+      <label><input type="radio" name="q1" value="c"> S = (a + b) · h</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Bazat janë 10 cm dhe 6 cm, lartësia 5 cm. Sa është syprina?</p>
+      <label><input type="radio" name="q2" value="a"> 40 cm²</label>
+      <label><input type="radio" name="q2" value="b"> 80 cm²</label>
+      <label><input type="radio" name="q2" value="c"> 30 cm²</label>
+    </div>
+    <div class="quiz-question">
+      <p>3. Cila madhësi është pingule me bazat?</p>
+      <label><input type="radio" name="q3" value="a"> Lartësia</label>
+      <label><input type="radio" name="q3" value="b"> Brinja anësore</label>
+      <label><input type="radio" name="q3" value="c"> Diagonalja</label>
+    </div>
+    <div class="quiz-question">
+      <p>4. Syprina është 60 cm² dhe shuma e bazave është 20 cm. Sa është lartësia?</p>
+      <label><input type="radio" name="q4" value="a"> 3 cm</label>
+      <label><input type="radio" name="q4" value="b"> 6 cm</label>
+      <label><input type="radio" name="q4" value="c"> 12 cm</label>
+    </div>
+    <div class="quiz-question">
+      <p>5. Syprina e trapezit matet me:</p>
+      <label><input type="radio" name="q5" value="a"> Njësi gjatësie</label>
+      <label><input type="radio" name="q5" value="b"> Njësi katrore</label>
+      <label><input type="radio" name="q5" value="c"> Njësi kubike</label>
+    </div>
+    <div class="quiz-question">
+      <p>6. Bazat janë 8 cm dhe 12 cm, lartësia 7 cm. Sa është syprina?</p>
+      <label><input type="radio" name="q6" value="a"> 70 cm²</label>
+      <label><input type="radio" name="q6" value="b"> 140 cm²</label>
+      <label><input type="radio" name="q6" value="c"> 56 cm²</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <div id="quiz-result"></div>
+  </form>
+</section>
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="matematike-klasa-8.html">← Kthehu te Klasa 8</a>
+</div>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"c",
+    q3:"a",
+    q4:"b",
+    q5:"b",
+    q6:"a"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quiz-result");
+  if(unanswered>0){
+    result.style.color="#b45309";
+    result.textContent="Plotëso të gjitha pyetjet. Ke lënë pa përgjigje "+unanswered+" pyetje.";
+    return;
+  }
+  result.style.color=score>=4?"#16865b":"#b45309";
+  result.textContent="Rezultati: "+score+" nga 6."+
+    (score===6?" Shkëlqyeshëm!":
+    score>=4?" Punë e mirë! Rishiko pyetjet ku gabove.":
+    " Rishiko shpjegimin dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
