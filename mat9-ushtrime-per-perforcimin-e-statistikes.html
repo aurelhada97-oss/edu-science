@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive në statistikë për klasën e 9-të. Moda, mesatarja, korelacioni dhe krahasimi i shpërndarjeve.">
+<title>Ushtrime për përforcimin e statistikës | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --navy2:#173d6b;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26384d;
+  --muted:#64758b;
+  --border:#dce7f2;
+  --green:#16845b;
+  --red:#c33b4b;
+  --orange:#e59a32;
+  --shadow:0 12px 35px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:46px;height:46px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:white;font-size:25px;font-weight:bold;
+}
+.brand-name{font-size:21px;font-weight:800;letter-spacing:.5px}
+.brand-name span{color:var(--cyan)}
+.brand small{
+  display:block;color:#c7d8eb;font-size:11px;
+  border-left:3px solid var(--cyan);
+  padding-left:8px;margin-top:3px;
+}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#e8f3ff;text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{color:var(--cyan)}
+.hero{
+  position:relative;overflow:hidden;
+  padding:58px 7% 65px;
+  background:linear-gradient(120deg,#102b50,#145b9c 70%,#1684c8);
+  color:white;
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;border-radius:50%;
+  border:1px solid rgba(69,214,197,.25);
+  pointer-events:none;
+}
+.hero:before{width:360px;height:360px;right:-80px;top:-150px}
+.hero:after{width:230px;height:230px;right:20px;top:-80px}
+.hero-inner{
+  max-width:1150px;margin:auto;
+  display:grid;grid-template-columns:1.5fr .8fr;
+  gap:35px;align-items:center;position:relative;z-index:1;
+}
+.eyebrow{
+  color:var(--cyan);font-weight:bold;
+  text-transform:uppercase;letter-spacing:2px;font-size:12px;
+}
+.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.16;margin:12px 0}
+.hero p{max-width:700px;color:#e1efff;font-size:17px}
+.hero-visual{min-height:210px;display:grid;place-items:center}
+.chart-card{
+  width:min(100%,300px);padding:20px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:22px;background:rgba(255,255,255,.10);
+  backdrop-filter:blur(5px);
+}
+.chart-card strong{display:block;margin-bottom:12px;color:white}
+.mini-bars{
+  height:105px;display:flex;align-items:end;gap:12px;
+  border-bottom:1px solid rgba(255,255,255,.55);padding:0 8px;
+}
+.mini-bars i{
+  flex:1;border-radius:7px 7px 0 0;
+  background:linear-gradient(var(--cyan),#62aaff);
+}
+.mini-labels{
+  display:flex;justify-content:space-around;
+  color:#dceeff;font-size:11px;margin-top:7px;
+}
+main{max-width:1120px;margin:35px auto;padding:0 20px}
+section{margin:28px 0}
+.section-title{
+  color:var(--navy);font-size:25px;margin:0 0 16px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-title:before{
+  content:"";width:6px;height:27px;
+  background:var(--cyan);border-radius:5px;
+}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:18px;padding:24px;
+  box-shadow:var(--shadow);margin-bottom:18px;
+}
+.card h3{color:var(--navy);margin:0 0 12px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.info{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:18px;
+}
+.info b{display:block;color:var(--blue);margin-bottom:7px}
+.info p{margin:0;font-size:14px}
+.callout{
+  background:#edf7ff;border-left:5px solid var(--blue);
+  padding:16px 19px;border-radius:10px;margin:16px 0;
+}
+.warning{
+  background:#fff8e9;border-left:5px solid var(--orange);
+  padding:15px 18px;border-radius:10px;margin:15px 0;
+}
+.formula{
+  background:#f0f7ff;border:1px dashed #9bbde0;
+  border-radius:12px;padding:14px;text-align:center;
+  color:var(--navy);font-size:18px;font-weight:bold;margin:14px 0;
+}
+.math{font-family:Georgia,serif;font-size:1.08em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+tr:nth-child(even) td{background:#f9fbfe}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{
+  counter-increment:step;position:relative;
+  padding:10px 10px 10px 48px;margin:8px 0;
+  background:#f6f9fd;border-radius:10px;
+}
+.steps li:before{
+  content:counter(step);position:absolute;left:12px;top:9px;
+  width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;background:var(--blue);
+  color:white;font-weight:bold;font-size:13px;
+}
+.exercise{
+  border:1px solid var(--border);border-radius:14px;
+  padding:18px;margin:14px 0;background:#fff;
+}
+.level{
+  display:inline-block;font-size:11px;font-weight:bold;
+  padding:4px 10px;border-radius:20px;
+  background:#eaf3ff;color:#1767ad;margin-bottom:8px;
+}
+.solution{
+  display:none;background:#effaf5;border-left:4px solid var(--green);
+  padding:13px 15px;border-radius:9px;margin-top:12px;
+}
+.solution.show{display:block}
+button{
+  border:0;border-radius:9px;padding:10px 15px;
+  background:var(--blue);color:white;font-weight:bold;
+  cursor:pointer;transition:.2s;
+}
+button:hover{background:#0d5da8;transform:translateY(-1px)}
+button.light{background:#e8f2fc;color:var(--navy)}
+.quiz-question{padding:17px 0;border-bottom:1px solid var(--border)}
+.quiz-question:last-child{border:0}
+.quiz-question p{font-weight:bold;color:var(--navy);margin:0 0 9px}
+.quiz-question label{
+  display:block;padding:7px 10px;margin:5px 0;
+  border-radius:8px;background:#f6f9fd;cursor:pointer;
+}
+.quiz-question label:hover{background:#eaf3ff}
+.quiz-question input{margin-right:8px}
+#quizResult,#simResult{
+  margin-top:16px;padding:15px;border-radius:10px;display:none;
+}
+.good{background:#eaf8f1;color:#126b49}
+.bad{background:#fff0f1;color:#a32e3e}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.sim-grid label{display:block;font-weight:bold;color:var(--navy);margin-bottom:7px}
+textarea{
+  width:100%;min-height:85px;padding:12px;
+  border:1px solid #cbd9e8;border-radius:10px;
+  font:inherit;resize:vertical;
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:#f0f6fd;border-radius:10px;padding:12px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;color:var(--navy);font-size:18px}
+.boxplot{
+  background:#f8fbff;border:1px solid var(--border);
+  border-radius:12px;padding:15px;margin-top:12px;
+}
+.boxplot svg{width:100%;height:auto;display:block}
+footer{
+  margin-top:45px;padding:28px 20px;text-align:center;
+  color:#d9e8f7;background:var(--navy);
+}
+footer strong{color:var(--cyan)}
+.back{
+  display:inline-block;text-decoration:none;
+  background:var(--navy);color:white;
+  padding:12px 19px;border-radius:10px;font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{min-height:150px}
+  .info-grid{grid-template-columns:1fr}
+  .sim-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  header{padding:13px 5%}
+  nav{gap:12px}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">∑</div>
+    <div>
+      <div class="brand-name">EDU <span>SCIENCE</span></div>
+      <small>Shkenca përmes dijes dhe teknologjisë</small>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+    <a href="#ushtrimet">Ushtrimet</a>
+    <a href="#kuizi">Kuizi</a>
+  </nav>
+</header>
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Matematikë · Klasa 9 · Kapitulli 3</div>
+      <h1>Ushtrime për përforcimin e njohurive në statistikë</h1>
+      <p>
+        Nga të dhënat te përfundimet: interpreto skatergrafikët,
+        analizo korelacionin dhe krahaso shpërndarjet duke përdorur
+        tregues statistikorë.
+      </p>
+    </div>
+    <div class="hero-visual">
+      <div class="chart-card">
+        <strong>Analiza e të dhënave</strong>
+        <div class="mini-bars">
+          <i style="height:35%"></i>
+          <i style="height:58%"></i>
+          <i style="height:45%"></i>
+          <i style="height:82%"></i>
+          <i style="height:68%"></i>
+          <i style="height:95%"></i>
+        </div>
+        <div class="mini-labels">
+          <span>A</span><span>B</span><span>C</span>
+          <span>D</span><span>E</span><span>F</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<main>
+<section>
+  <h2 class="section-title">Situata problemore</h2>
+  <div class="card">
+    <h3>A mjafton mesatarja për të krahasuar dy grupe?</h3>
+    <p>
+      Dy klasa kanë marrë këto rezultate në një test matematike.
+      Duam të kuptojmë nëse performanca e tyre është e ngjashme.
+    </p>
+    <table>
+      <tr><th>Klasa A</th><th>Klasa B</th></tr>
+      <tr>
+        <td>7, 8, 8, 9, 9, 10, 12</td>
+        <td>4, 6, 8, 9, 10, 12, 14</td>
+      </tr>
+    </table>
+    <p>
+      Të dyja klasat kanë të njëjtën mesatare, por rezultatet e tyre
+      nuk janë të shpërndara në të njëjtën mënyrë. Për të bërë një
+      krahasim më të plotë, duhet të shqyrtojmë edhe modën dhe
+      treguesit e shpërndarjes.
+    </p>
+    <div class="callout">
+      <strong>Pyetja kryesore:</strong>
+      Si mund të kemi të njëjtën mesatare, por shpërndarje të ndryshme
+      të rezultateve?
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Rezultatet e të nxënit</h2>
+  <div class="info-grid">
+    <div class="info">
+      <b>Niveli bazë</b>
+      <p>Identifikon të dhënat, llogarit mesataren dhe modën, si dhe lexon një skatergrafik të thjeshtë.</p>
+    </div>
+    <div class="info">
+      <b>Niveli mesatar</b>
+      <p>Llogarit kuartilet dhe amplitudën ndërkuartilore, interpreton korelacionin dhe krahason dy grupe të dhënash.</p>
+    </div>
+    <div class="info">
+      <b>Niveli i avancuar</b>
+      <p>Argumenton përfundime duke kombinuar treguesit statistikorë, vlerëson vlerat ekstreme dhe dallon korelacionin nga shkakësia.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Përmbledhje e koncepteve kryesore</h2>
+  <div class="card">
+    <h3>1. Mesatarja aritmetike</h3>
+    <p>
+      Mesatarja aritmetike gjendet duke pjesëtuar shumën e të gjitha
+      vlerave me numrin e tyre.
+    </p>
+    <div class="formula">
+      Mesatarja = Shuma e vlerave / Numri i vlerave
+    </div>
+    <h3>2. Moda (mode)</h3>
+    <p>
+      Moda është vlera që paraqitet më shpesh në një grup të dhënash.
+      Një grup mund të ketë një modë, disa moda ose të mos ketë modë,
+      nëse të gjitha vlerat paraqiten me të njëjtën frekuencë.
+    </p>
+    <div class="callout">
+      <strong>Shembull:</strong>
+      Në grupin 4, 5, 5, 6, 7, 8, moda është 5, sepse paraqitet dy herë,
+      ndërsa vlerat e tjera paraqiten vetëm një herë.
+    </div>
+    <h3>3. Amplituda dhe amplituda ndërkuartilore</h3>
+    <div class="formula">
+      Amplituda = Vlera maksimale − Vlera minimale
+    </div>
+    <div class="formula">
+      IQR = Q<sub>3</sub> − Q<sub>1</sub>
+    </div>
+    <p>
+      Kuartili i parë, Q<sub>1</sub>, dhe kuartili i tretë,
+      Q<sub>3</sub>, ndajnë të dhënat e renditura në katër pjesë.
+      IQR përshkruan shtrirjen e gjysmës qendrore të të dhënave.
+    </p>
+    <div class="warning">
+      Në shembujt e kësaj faqeje përdoret metoda e medianës së gjysmave
+      për përcaktimin e kuartileve. Kur numri i vlerave është tek,
+      vlera qendrore nuk përfshihet në asnjërën gjysmë.
+      Mund të përdoren edhe konventa të tjera sipas programit shkollor.
+    </div>
+    <h3>4. Korelacioni</h3>
+    <p>
+      Korelacioni përshkruan lidhjen që mund të vërehet ndërmjet dy
+      ndryshoreve në një grup të dhënash.
+    </p>
+    <ul>
+      <li><strong>Pozitiv:</strong> kur një ndryshore rritet, edhe tjetra priret të rritet.</li>
+      <li><strong>Negativ:</strong> kur një ndryshore rritet, tjetra priret të zvogëlohet.</li>
+      <li><strong>Pa korelacion të dukshëm:</strong> nuk vërehet një prirje e qartë lineare.</li>
+    </ul>
+    <p>
+      Sa më afër të jenë pikat me një prirje lineare, aq më e fortë
+      është lidhja lineare. Korelacioni nuk provon se një ndryshore
+      shkakton ndryshimin e tjetrës.
+    </p>
+    <h3>5. Skatergrafiku</h3>
+    <p>
+      Skatergrafiku paraqet çifte vlerash (x, y) në planin koordinativ.
+      Çdo pikë përfaqëson një çift të dhënash. Drejtimi dhe shpërndarja
+      e pikave ndihmojnë në identifikimin e korelacionit.
+    </p>
+    <div class="warning">
+      <strong>Kujdes me box-plotin:</strong>
+      Box-ploti përdor pesë vlera: minimumin, Q<sub>1</sub>,
+      medianën, Q<sub>3</sub> dhe maksimumin.
+      Mediana nuk zëvendësohet me modën në këtë grafik.
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Shembuj të zgjidhur</h2>
+  <div class="card">
+    <h3>Shembulli 1 – Analizimi i një shpërndarjeje</h3>
+    <p>Janë regjistruar pikët e shtatë nxënësve:</p>
+    <div class="formula">6, 7, 8, 8, 9, 10, 15</div>
+    <ol class="steps">
+      <li>
+        <strong>Mesatarja:</strong>
+        Shuma është 63 dhe numri i vlerave është 7.
+        Mesatarja = 63 / 7 = 9.
+      </li>
+      <li>
+        <strong>Moda:</strong>
+        Vlera 8 paraqitet dy herë, ndërsa të tjerat vetëm një herë.
+        Prandaj moda = 8.
+      </li>
+      <li>
+        <strong>Amplituda:</strong>
+        15 − 6 = 9.
+      </li>
+      <li>
+        <strong>Kuartili i parë:</strong>
+        Gjysma e poshtme është 6, 7, 8.
+        Prandaj Q<sub>1</sub> = 7.
+      </li>
+      <li>
+        <strong>Kuartili i tretë:</strong>
+        Gjysma e sipërme është 9, 10, 15.
+        Prandaj Q<sub>3</sub> = 10.
+      </li>
+      <li>
+        <strong>IQR:</strong>
+        10 − 7 = 3.
+      </li>
+    </ol>
+    <table>
+      <tr><th>Treguesi</th><th>Rezultati</th></tr>
+      <tr><td>Mesatarja</td><td>9</td></tr>
+      <tr><td>Moda</td><td>8</td></tr>
+      <tr><td>Amplituda</td><td>9</td></tr>
+      <tr><td>Q<sub>1</sub></td><td>7</td></tr>
+      <tr><td>Q<sub>3</sub></td><td>10</td></tr>
+      <tr><td>IQR</td><td>3</td></tr>
+    </table>
+    <div class="callout">
+      <strong>Interpretim:</strong>
+      Vlera 15 e rrit mesataren. Moda është 8, pra kjo është pikëzimi
+      që paraqitet më shpesh. Gjysma qendrore e të dhënave shtrihet
+      nga 7 deri në 10 pikë.
+    </div>
+  </div>
+  <div class="card">
+    <h3>Shembulli 2 – Krahasimi i dy grupeve</h3>
+    <p>Dy grupe kanë marrë këto rezultate:</p>
+    <table>
+      <tr><th>Grupi A</th><th>Grupi B</th></tr>
+      <tr>
+        <td>7, 8, 8, 9, 9, 10, 12</td>
+        <td>4, 6, 8, 9, 10, 12, 14</td>
+      </tr>
+    </table>
+    <p><strong>Grupi A:</strong></p>
+    <ul>
+      <li>Mesatarja = 63 / 7 = 9.</li>
+      <li>Moda = 8 dhe 9, sepse të dyja paraqiten nga dy herë.</li>
+      <li>Amplituda = 12 − 7 = 5.</li>
+      <li>Q<sub>1</sub> = 8 dhe Q<sub>3</sub> = 10.</li>
+      <li>IQR = 10 − 8 = 2.</li>
+    </ul>
+    <p><strong>Grupi B:</strong></p>
+    <ul>
+      <li>Mesatarja = 63 / 7 = 9.</li>
+      <li>Nuk ka modë, sepse të gjitha vlerat paraqiten vetëm një herë.</li>
+      <li>Amplituda = 14 − 4 = 10.</li>
+      <li>Q<sub>1</sub> = 6 dhe Q<sub>3</sub> = 12.</li>
+      <li>IQR = 12 − 6 = 6.</li>
+    </ul>
+    <table>
+      <tr><th>Treguesi</th><th>Grupi A</th><th>Grupi B</th></tr>
+      <tr><td>Mesatarja</td><td>9</td><td>9</td></tr>
+      <tr><td>Moda</td><td>8 dhe 9</td><td>Nuk ka</td></tr>
+      <tr><td>Amplituda</td><td>5</td><td>10</td></tr>
+      <tr><td>Q<sub>1</sub></td><td>8</td><td>6</td></tr>
+      <tr><td>Q<sub>3</sub></td><td>10</td><td>12</td></tr>
+      <tr><td>IQR</td><td>2</td><td>6</td></tr>
+    </table>
+    <div class="callout">
+      <strong>Përfundim:</strong>
+      Të dy grupet kanë të njëjtën mesatare, por grupi B ka shpërndarje
+      më të gjerë. Grupi A ka rezultate më të përqendruara.
+      Moda na tregon se në grupin A vlerat 8 dhe 9 përsëriten më shpesh.
+    </div>
+  </div>
+  <div class="card">
+    <h3>Shembulli 3 – Interpretimi i korelacionit</h3>
+    <p>
+      Në një studim janë regjistruar orët e ushtrimit dhe pikët e marra
+      në një test nga disa nxënës.
+    </p>
+    <table>
+      <tr>
+        <th>Orët e ushtrimit (x)</th>
+        <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
+      </tr>
+      <tr>
+        <th>Pikët (y)</th>
+        <td>52</td><td>61</td><td>68</td><td>76</td><td>85</td>
+      </tr>
+    </table>
+    <p>
+      Kur orët e ushtrimit rriten, pikët kanë prirje të rriten.
+      Kjo tregon korelacion pozitiv.
+    </p>
+    <div class="warning">
+      Nuk mund të pohojmë vetëm nga ky grafik se ushtrimi është shkaku
+      i vetëm i rezultateve më të larta. Mund të ndikojnë edhe faktorë
+      të tjerë, si njohuritë paraprake, mënyra e të mësuarit dhe
+      vështirësia e testit.
+    </div>
+  </div>
+</section>
+<section id="ushtrimet">
+  <h2 class="section-title">Ushtrime për punë të pavarur</h2>
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <h3>Ushtrimi 1 – Treguesit statistikorë</h3>
+    <p>
+      Janë dhënë vlerat: 4, 6, 7, 7, 8, 10, 14.
+      Gjej mesataren, modën dhe amplitudën.
+    </p>
+    <button class="light" onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s1">
+      Shuma është 56 dhe numri i vlerave është 7.
+      Mesatarja = 56 / 7 = 8.
+      Moda = 7.
+      Amplituda = 14 − 4 = 10.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli bazë</span>
+    <h3>Ushtrimi 2 – Përcaktimi i modës</h3>
+    <p>
+      Numri i librave të lexuar nga shtatë nxënës është:
+      2, 3, 3, 4, 4, 4, 8.
+      Gjej modën dhe mesataren.
+    </p>
+    <button class="light" onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s2">
+      Moda është 4, sepse paraqitet tri herë.
+      Mesatarja = (2 + 3 + 3 + 4 + 4 + 4 + 8) / 7
+      = 28 / 7 = 4.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <h3>Ushtrimi 3 – Kuartilet dhe IQR</h3>
+    <p>
+      Për grupin 3, 5, 6, 7, 8, 9, 12, përcakto
+      Q<sub>1</sub>, Q<sub>3</sub> dhe IQR.
+    </p>
+    <button class="light" onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s3">
+      Gjysma e poshtme është 3, 5, 6, prandaj Q₁ = 5.
+      Gjysma e sipërme është 8, 9, 12, prandaj Q₃ = 9.
+      IQR = 9 − 5 = 4.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <h3>Ushtrimi 4 – Krahasimi i shpërndarjeve</h3>
+    <p>
+      Grupi A: 10, 11, 12, 12, 13, 14, 15.
+      Grupi B: 5, 8, 10, 12, 14, 16, 19.
+      Llogarit amplitudën e secilit grup dhe shpjego cili ka
+      shpërndarje më të gjerë.
+    </p>
+    <button class="light" onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s4">
+      Grupi A: amplituda = 15 − 10 = 5.
+      Grupi B: amplituda = 19 − 5 = 14.
+      Grupi B ka amplitudë më të madhe, pra vlerat e tij shtrihen
+      në një interval më të gjerë.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli mesatar</span>
+    <h3>Ushtrimi 5 – Korelacioni</h3>
+    <p>
+      Në një skatergrafik, pikat shfaqin prirje të përgjithshme
+      zbritëse nga e majta në të djathtë. Çfarë lloj korelacioni
+      paraqitet?
+    </p>
+    <button class="light" onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s5">
+      Paraqitet korelacion negativ. Në përgjithësi, kur njëra
+      ndryshore rritet, tjetra priret të zvogëlohet.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli i avancuar</span>
+    <h3>Ushtrimi 6 – Analizë dhe argumentim</h3>
+    <p>
+      Dy grupe kanë të njëjtën mesatare 20. Grupi A ka amplitudë 6,
+      ndërsa grupi B ka amplitudë 18. A mund të përfundojmë se grupi A
+      ka patjetër edhe IQR më të vogël? Argumentoje përgjigjen.
+    </p>
+    <button class="light" onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s6">
+      Jo. Amplituda përshkruan largësinë midis vlerës minimale dhe
+      maksimale, ndërsa IQR përshkruan shtrirjen e 50% të vlerave
+      qendrore. Një amplitudë më e vogël nuk garanton vetvetiu një
+      IQR më të vogël. Duhet të njihen edhe kuartilet.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli i avancuar</span>
+    <h3>Ushtrimi 7 – Vlerësimi kritik i një përfundimi</h3>
+    <p>
+      Një studim vëren se nxënësit që përdorin më shumë internet
+      kanë rezultate më të larta në një test. Një nxënës përfundon:
+      “Përdorimi i internetit i shkakton rezultatet më të larta”.
+      A është ky përfundim i justifikuar?
+    </p>
+    <button class="light" onclick="toggleSolution('s7')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s7">
+      Jo. Të dhënat mund të tregojnë korelacion, por jo domosdoshmërisht
+      shkakësi. Mund të ndikojnë faktorë të tjerë, si mënyra e përdorimit
+      të internetit, koha e studimit, burimet mësimore dhe njohuritë
+      paraprake.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level">Niveli i avancuar</span>
+    <h3>Ushtrimi 8 – Përfundim statistikor</h3>
+    <p>
+      Një grup ka Q<sub>1</sub> = 12 dhe Q<sub>3</sub> = 16.
+      Një grup tjetër ka Q<sub>1</sub> = 10 dhe Q<sub>3</sub> = 20.
+      Cili grup ka gjysmën qendrore të të dhënave më të përqendruar?
+    </p>
+    <button class="light" onclick="toggleSolution('s8')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s8">
+      Grupi i parë ka IQR = 16 − 12 = 4.
+      Grupi i dytë ka IQR = 20 − 10 = 10.
+      Grupi i parë ka gjysmën qendrore më të përqendruar,
+      sepse IQR i tij është më i vogël.
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Laborator interaktiv – Krahaso dy grupe të dhënash</h2>
+  <div class="card">
+    <p>
+      Shkruaj vlerat e dy grupeve, të ndara me presje.
+      Sistemi do t'i rendisë dhe do të llogarisë mesataren,
+      modën, minimumin, maksimumin, amplitudën, kuartilet
+      dhe IQR.
+    </p>
+    <div class="sim-grid">
+      <div>
+        <label for="dataA">Grupi A (4–20 vlera)</label>
+        <textarea id="dataA">7, 8, 8, 9, 9, 10, 12</textarea>
+      </div>
+      <div>
+        <label for="dataB">Grupi B (4–20 vlera)</label>
+        <textarea id="dataB">4, 6, 8, 9, 10, 12, 14</textarea>
+      </div>
+    </div>
+    <p><button type="button" onclick="analyzeData()">Analizo dhe krahaso</button></p>
+    <div id="simError" class="bad"></div>
+    <div id="simResult"></div>
+  </div>
+</section>
+<section id="kuizi">
+  <h2 class="section-title">Kuiz për vlerësimin e njohurive</h2>
+  <div class="card">
+    <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+    <form id="quizForm">
+      <div class="quiz-question">
+        <p>1. Cila është mesatarja e numrave 4, 6, 8, 10?</p>
+        <label><input type="radio" name="q1" value="a"> 6</label>
+        <label><input type="radio" name="q1" value="b"> 7</label>
+        <label><input type="radio" name="q1" value="c"> 8</label>
+      </div>
+      <div class="quiz-question">
+        <p>2. Cila është moda e grupit 3, 5, 7, 7, 9, 11?</p>
+        <label><input type="radio" name="q2" value="a"> 5</label>
+        <label><input type="radio" name="q2" value="b"> 7</label>
+        <label><input type="radio" name="q2" value="c"> 9</label>
+      </div>
+      <div class="quiz-question">
+        <p>3. Amplituda e grupit 2, 4, 7, 12 është:</p>
+        <label><input type="radio" name="q3" value="a"> 10</label>
+        <label><input type="radio" name="q3" value="b"> 12</label>
+        <label><input type="radio" name="q3" value="c"> 14</label>
+      </div>
+      <div class="quiz-question">
+        <p>4. Nëse Q₁ = 6 dhe Q₃ = 14, sa është IQR?</p>
+        <label><input type="radio" name="q4" value="a"> 8</label>
+        <label><input type="radio" name="q4" value="b"> 20</label>
+        <label><input type="radio" name="q4" value="c"> 6</label>
+      </div>
+      <div class="quiz-question">
+        <p>5. Një skatergrafik me prirje rritëse tregon:</p>
+        <label><input type="radio" name="q5" value="a"> Korelacion negativ</label>
+        <label><input type="radio" name="q5" value="b"> Korelacion pozitiv</label>
+        <label><input type="radio" name="q5" value="c"> Gjithmonë mungesë korelacioni</label>
+      </div>
+      <div class="quiz-question">
+        <p>6. Cili tregues përshkruan shtrirjen e 50% të të dhënave qendrore?</p>
+        <label><input type="radio" name="q6" value="a"> Mesatarja</label>
+        <label><input type="radio" name="q6" value="b"> Amplituda</label>
+        <label><input type="radio" name="q6" value="c"> IQR</label>
+      </div>
+      <div class="quiz-question">
+        <p>7. Në grupin 2, 3, 3, 4, 5, 5, 6, moda është:</p>
+        <label><input type="radio" name="q7" value="a"> 3 dhe 5</label>
+        <label><input type="radio" name="q7" value="b"> 4</label>
+        <label><input type="radio" name="q7" value="c"> 6</label>
+      </div>
+      <div class="quiz-question">
+        <p>8. Korelacioni ndërmjet dy ndryshoreve provon gjithmonë shkakësi?</p>
+        <label><input type="radio" name="q8" value="a"> Po</label>
+        <label><input type="radio" name="q8" value="b"> Jo</label>
+        <label><input type="radio" name="q8" value="c"> Vetëm kur të dhënat janë pozitive</label>
+      </div>
+      <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+      <button type="reset" class="light" onclick="resetQuiz()">Rifillo kuizin</button>
+    </form>
+    <div id="quizResult"></div>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Përmbledhje e kapitullit</h2>
+  <div class="card">
+    <ul>
+      <li>Mesatarja aritmetike tregon vlerën mesatare të të dhënave.</li>
+      <li>Moda tregon vlerën ose vlerat që paraqiten më shpesh.</li>
+      <li>Amplituda mat largësinë midis vlerës më të madhe dhe më të vogël.</li>
+      <li>IQR mat shtrirjen e gjysmës qendrore të të dhënave.</li>
+      <li>Skatergrafiku paraqet lidhjen ndërmjet dy ndryshoreve.</li>
+      <li>Korelacioni mund të jetë pozitiv, negativ ose pa prirje lineare të dukshme.</li>
+      <li>Krahasimi i shpërndarjeve kërkon më shumë se një tregues statistikor.</li>
+      <li>Korelacioni nuk është provë e shkakësisë.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2 class="section-title">Detyrë shtëpie</h2>
+  <div class="card">
+    <p>
+      <strong>Detyra 1.</strong>
+      Mblidh të dhënat e një grupi prej të paktën 7 personash në një
+      aktivitet të zgjedhur, duke ruajtur anonimitetin e tyre.
+      Rendit të dhënat dhe llogarit mesataren, modën dhe amplitudën.
+    </p>
+    <p>
+      <strong>Detyra 2.</strong>
+      Përcakto Q<sub>1</sub>, Q<sub>3</sub> dhe IQR për të dhënat
+      e mbledhura. Shpjego çfarë tregojnë këto vlera.
+    </p>
+    <p>
+      <strong>Detyra 3.</strong>
+      Krijo dy grupe me të njëjtën mesatare, por me shpërndarje të
+      ndryshme. Paraqit llogaritjet dhe shpjego dallimin.
+    </p>
+    <p>
+      <strong>Detyra 4.</strong>
+      Gjej dy ndryshore që mund të kenë korelacion. Përshkruaj
+      çfarë prirjeje pret të vëresh dhe pse kjo nuk provon
+      domosdoshmërisht shkakësi.
+    </p>
+  </div>
+</section>
+<div style="text-align:center;margin:40px 0">
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function toggleSolution(id){
+  const el=document.getElementById(id);
+  el.classList.toggle("show");
+}
+function parseValues(id){
+  const raw=document.getElementById(id).value.trim();
+  if(!raw){
+    throw new Error("Plotëso të dy grupet me të dhëna.");
+  }
+  const parts=raw.split(/[,;\s]+/).filter(Boolean);
+  if(parts.length<4 || parts.length>20){
+    throw new Error("Çdo grup duhet të përmbajë nga 4 deri në 20 vlera.");
+  }
+  const values=parts.map(x=>{
+    const n=Number(x.replace(",","."));
+    if(!Number.isFinite(n)){
+      throw new Error("U gjet një vlerë jo numerike: "+x);
+    }
+    return n;
+  });
+  return values.sort((a,b)=>a-b);
+}
+function medianForQuartiles(arr){
+  const n=arr.length;
+  const mid=Math.floor(n/2);
+  if(n%2===1){
+    return arr[mid];
+  }
+  return (arr[mid-1]+arr[mid])/2;
+}
+function calculateMode(arr){
+  const counts=new Map();
+  arr.forEach(value=>{
+    counts.set(value,(counts.get(value)||0)+1);
+  });
+  const highest=Math.max(...counts.values());
+  if(highest===1){
+    return {
+      label:"Nuk ka modë",
+      values:[]
+    };
+  }
+  const modes=[...counts.entries()]
+    .filter(entry=>entry[1]===highest)
+    .map(entry=>entry[0])
+    .sort((a,b)=>a-b);
+  return {
+    label:modes.map(fmt).join(", "),
+    values:modes
+  };
+}
+function calculate(arr){
+  const n=arr.length;
+  const sum=arr.reduce((a,b)=>a+b,0);
+  let lower;
+  let upper;
+  if(n%2===0){
+    lower=arr.slice(0,n/2);
+    upper=arr.slice(n/2);
+  }else{
+    lower=arr.slice(0,Math.floor(n/2));
+    upper=arr.slice(Math.floor(n/2)+1);
+  }
+  const q1=medianForQuartiles(lower);
+  const q3=medianForQuartiles(upper);
+  return {
+    sorted:arr,
+    mean:sum/n,
+    mode:calculateMode(arr),
+    min:arr[0],
+    max:arr[n-1],
+    range:arr[n-1]-arr[0],
+    q1:q1,
+    q3:q3,
+    iqr:q3-q1
+  };
+}
+function fmt(n){
+  return Number(n.toFixed(2)).toString();
+}
+function statCard(label,value){
+  return `<div class="stat">
+    <small>${label}</small>
+    <strong>${value}</strong>
+  </div>`;
+}
+function createBoxplot(a,b){
+  const allMin=Math.min(a.min,b.min);
+  const allMax=Math.max(a.max,b.max);
+  const span=allMax-allMin || 1;
+  const x=value=>35+((value-allMin)/span)*530;
+  function row(d,y,color,name){
+    return `
+      <text x="8" y="${y+4}" font-size="12" fill="#173d6b">${name}</text>
+      <line x1="${x(d.min)}" y1="${y}"
+            x2="${x(d.max)}" y2="${y}"
+            stroke="${color}" stroke-width="2"/>
+      <line x1="${x(d.min)}" y1="${y-9}"
+            x2="${x(d.min)}" y2="${y+9}"
+            stroke="${color}" stroke-width="2"/>
+      <line x1="${x(d.max)}" y1="${y-9}"
+            x2="${x(d.max)}" y2="${y+9}"
+            stroke="${color}" stroke-width="2"/>
+      <rect x="${x(d.q1)}" y="${y-13}"
+            width="${Math.max(1,x(d.q3)-x(d.q1))}"
+            height="26"
+            fill="${color}" fill-opacity=".22"
+            stroke="${color}" stroke-width="2" rx="4"/>
+      <line x1="${x(d.boxMedian)}" y1="${y-13}"
+            x2="${x(d.boxMedian)}" y2="${y+13}"
+            stroke="#102b50" stroke-width="3"/>
+    `;
+  }
+  let ticks="";
+  for(let i=0;i<=5;i++){
+    const value=allMin+span*i/5;
+    const xx=35+i*106;
+    ticks+=`
+      <line x1="${xx}" y1="18" x2="${xx}" y2="105"
+            stroke="#dce7f2" stroke-dasharray="3 4"/>
+      <text x="${xx}" y="125" text-anchor="middle"
+            font-size="10" fill="#64758b">${fmt(value)}</text>
+    `;
+  }
+  return `
+    <div class="boxplot">
+      <strong>Diagrami krahasues – box-plot</strong>
+      <p style="font-size:12px;color:#64758b;margin:3px 0 8px">
+        Kutia paraqet Q₁–Q₃. Vija brenda saj është mediana.
+        Skajet tregojnë minimumin dhe maksimumin.
+      </p>
+      <svg viewBox="0 0 580 140" role="img"
+           aria-label="Diagram box plot për dy grupe">
+        ${ticks}
+        ${row(a,43,"#1677d2","A")}
+        ${row(b,88,"#16845b","B")}
+      </svg>
+    </div>
+  `;
+}
+function analyzeData(){
+  const error=document.getElementById("simError");
+  const result=document.getElementById("simResult");
+  error.style.display="none";
+  result.style.display="none";
+  try{
+    const A=calculate(parseValues("dataA"));
+    const B=calculate(parseValues("dataB"));
+    function groupHTML(name,d){
+      return `
+        <h3>${name}</h3>
+        <p>
+          <strong>Të dhënat e renditura:</strong>
+          ${d.sorted.map(fmt).join(", ")}
+        </p>
+        <div class="stats">
+          ${statCard("Mesatarja",fmt(d.mean))}
+          ${statCard("Moda",d.mode.label)}
+          ${statCard("Minimumi",fmt(d.min))}
+          ${statCard("Maksimumi",fmt(d.max))}
+          ${statCard("Amplituda",fmt(d.range))}
+          ${statCard("Q₁",fmt(d.q1))}
+          ${statCard("Q₃",fmt(d.q3))}
+          ${statCard("IQR",fmt(d.iqr))}
+        </div>
+      `;
+    }
+    let interpretation="";
+    if(A.iqr<B.iqr){
+      interpretation="Grupi A ka gjysmën qendrore më të përqendruar, sepse IQR i tij është më i vogël.";
+    }else if(B.iqr<A.iqr){
+      interpretation="Grupi B ka gjysmën qendrore më të përqendruar, sepse IQR i tij është më i vogël.";
+    }else{
+      interpretation="Të dy grupet kanë të njëjtën amplitudë ndërkuartilore.";
+    }
+    result.innerHTML=
+      groupHTML("Grupi A",A)+
+      groupHTML("Grupi B",B)+
+      createBoxplot(
+        {...A,boxMedian:medianForQuartiles(A.sorted)},
+        {...B,boxMedian:medianForQuartiles(B.sorted)}
+      )+
+      `
+      <div class="callout">
+        <strong>Krahasimi:</strong><br>
+        ${interpretation}<br>
+        Amplituda: A = ${fmt(A.range)}, B = ${fmt(B.range)}.<br>
+        Mesatarja: A = ${fmt(A.mean)}, B = ${fmt(B.mean)}.<br>
+        Moda e grupit A: ${A.mode.label}.<br>
+        Moda e grupit B: ${B.mode.label}.
+      </div>
+      <p style="font-size:13px;color:#64758b">
+        Kujdes: box-ploti paraqet minimumin, Q₁, medianën,
+        Q₃ dhe maksimumin. Ai nuk paraqet modën ose mesataren.
+      </p>
+      `;
+    result.className="good";
+    result.style.display="block";
+  }catch(e){
+    error.textContent=e.message;
+    error.style.display="block";
+  }
+}
+const answers={
+  q1:"b",
+  q2:"b",
+  q3:"a",
+  q4:"a",
+  q5:"b",
+  q6:"c",
+  q7:"a",
+  q8:"b"
+};
+function checkQuiz(){
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=8;i++){
+    const selected=document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  if(unanswered){
+    result.className="bad";
+    result.innerHTML=
+      `Ke lënë pa përgjigjur ${unanswered} pyetje. Plotëso të gjitha pyetjet dhe kontrollo përsëri.`;
+    return;
+  }
+  let message="";
+  if(score===8){
+    message="Shkëlqyeshëm! I ke zotëruar konceptet kryesore.";
+  }else if(score>=6){
+    message="Rezultat shumë i mirë. Rishiko pyetjet ku ke gabuar.";
+  }else if(score>=4){
+    message="Ke kuptuar një pjesë të koncepteve, por nevojitet më shumë përforcim.";
+  }else{
+    message="Rikthehu te përmbledhja dhe shembujt e zgjidhur, pastaj provo përsëri.";
+  }
+  result.className=score>=6?"good":"bad";
+  result.innerHTML=`<strong>Rezultati: ${score}/8</strong><br>${message}`;
+}
+function resetQuiz(){
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+  result.innerHTML="";
+}
+</script>
+</body>
+</html>
