@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prizmat dhe cilindrat – Matematikë 9. Mëso vëllimin, syprinën anësore dhe syprinën e plotë me shembuj dhe kalkulator interaktiv.">
+<title>Prizmat dhe cilindrat | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --text:#26384d;
+  --muted:#62758a;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#16865b;
+  --orange:#e99a32;
+  --shadow:0 10px 30px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f8fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c8d9ed;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:3px;
+}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{
+  color:#e7f2ff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#155a9d 70%,#1677d2);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:35px;
+}
+.hero h1{
+  font-size:clamp(30px,4vw,44px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{color:#dcecff;max-width:650px}
+.eyebrow{
+  display:inline-block;
+  background:rgba(69,214,197,.15);
+  color:#8ff5e8;
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.hero-visual{
+  min-height:220px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.hero-visual svg{width:100%;max-width:390px;height:auto}
+.container{max-width:1150px;margin:35px auto;padding:0 20px}
+.section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:27px;
+  margin-bottom:25px;
+  box-shadow:var(--shadow);
+}
+.section h2{
+  color:var(--navy);
+  font-size:25px;
+  margin-bottom:15px;
+}
+.section h3{color:#155a9d;margin:20px 0 8px}
+.section p{margin:9px 0}
+.section ul,.section ol{padding-left:23px;margin:10px 0}
+.section li{margin:6px 0}
+.intro{
+  border-left:4px solid var(--cyan);
+  background:#f0fbfa;
+  padding:16px 19px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.level-card{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  background:#fbfdff;
+}
+.level-card strong{color:var(--blue);display:block;margin-bottom:7px}
+.formula{
+  background:#edf5ff;
+  border:1px solid #d5e6f8;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:#123e70;
+}
+.note{
+  background:#fff8e9;
+  border-left:4px solid var(--orange);
+  padding:13px 16px;
+  border-radius:7px;
+  margin:15px 0;
+}
+.example{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:15px 0;
+}
+.example h3{margin-top:0}
+.step{
+  padding:7px 0;
+  border-bottom:1px dashed #d9e3ed;
+}
+.step:last-child{border-bottom:0}
+.diagram{
+  text-align:center;
+  padding:15px;
+  background:#f8fbff;
+  border-radius:12px;
+  margin:15px 0;
+}
+.diagram svg{max-width:100%;height:auto}
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.calc{
+  background:linear-gradient(135deg,#edf6ff,#f4fbff);
+  border:1px solid #cfe2f5;
+  border-radius:14px;
+  padding:20px;
+}
+.calc label{
+  display:block;
+  font-weight:bold;
+  color:var(--navy);
+  margin:12px 0 5px;
+}
+.calc input,.calc select{
+  width:100%;
+  padding:11px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:16px;
+  background:white;
+}
+.calc button,.quiz button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 18px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+}
+.calc button:hover,.quiz button:hover{background:var(--navy)}
+.result{
+  margin-top:15px;
+  padding:15px;
+  border-radius:9px;
+  background:#e7f8f2;
+  color:#125c43;
+  display:none;
+}
+.result strong{display:block;margin:5px 0}
+.exercise{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:12px 0;
+  background:#fcfdff;
+}
+.exercise strong{color:var(--blue)}
+.quiz-question{
+  padding:15px;
+  margin:12px 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.quiz-question p{font-weight:bold;margin-bottom:8px}
+.quiz-question label{display:block;margin:5px 0;cursor:pointer}
+.quiz input{margin-right:7px}
+#quizResult{
+  margin-top:15px;
+  font-weight:bold;
+  padding:14px;
+  border-radius:9px;
+  display:none;
+}
+.summary{
+  background:#edf8f7;
+  border:1px solid #c9eae5;
+  padding:18px;
+  border-radius:12px;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:12px 20px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:5px 0 30px;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#d5e5f5;
+  text-align:center;
+  padding:24px;
+  font-size:13px;
+}
+@media(max-width:800px){
+  .hero-inner,.two-col{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:40px 6%}
+  .hero-visual{min-height:160px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">MATEMATIKË · KLASA 9</span>
+      <h1>Prizmat dhe cilindrat</h1>
+      <p>
+        Zbulo si ndërtohen prizmat dhe cilindrat, si llogaritet
+        vëllimi i tyre dhe sa material nevojitet për të ndërtuar
+        sipërfaqen e plotë të këtyre trupave gjeometrikë.
+      </p>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 400 245" role="img" aria-label="Ilustrim i një prizmi dhe një cilindri">
+        <g stroke="#8ff5e8" stroke-width="2.5" fill="none">
+          <path d="M35 95 L115 55 L185 95 L105 135 Z" fill="#1677d2"/>
+          <path d="M35 95 L35 180 L105 220 L105 135" fill="#155a9d"/>
+          <path d="M105 135 L185 95 L185 180 L105 220" fill="#0e477f"/>
+          <path d="M185 95 L185 180"/>
+          <path d="M35 180 L115 140 L185 180" stroke-dasharray="5 5"/>
+        </g>
+        <g stroke="#8ff5e8" stroke-width="2.5">
+          <path d="M245 75 C245 45 335 45 335 75 L335 185 C335 215 245 215 245 185 Z" fill="#1677d2"/>
+          <ellipse cx="290" cy="75" rx="45" ry="18" fill="#2495db"/>
+          <path d="M245 185 C245 215 335 215 335 185" fill="none"/>
+          <path d="M290 75 L290 185" stroke="#d7fffb" stroke-dasharray="5 5"/>
+          <path d="M290 75 L330 75" stroke="#d7fffb"/>
+        </g>
+        <g fill="white" font-size="13" font-family="Arial">
+          <text x="70" y="35">Prizmi</text>
+          <text x="270" y="30">Cilindri</text>
+          <text x="298" y="68">r</text>
+          <text x="300" y="137">h</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="section">
+  <h2>1. Situatë problemore</h2>
+  <div class="intro">
+    Një kompani prodhon dy lloje ambalazhesh: një kuti në formë
+    prizmi drejtkëndor dhe një kuti cilindrike. Të dyja kanë të
+    njëjtën lartësi, por forma të ndryshme të bazës.
+    <br><br>
+    Si mund të përcaktojmë sa hapësirë mund të mbajë secila kuti?
+    Sa material duhet për të ndërtuar sipërfaqen e tyre?
+  </div>
+  <p>
+    Për t'iu përgjigjur këtyre pyetjeve, duhet të kuptojmë dy madhësi
+    kryesore: <strong>vëllimin</strong> dhe
+    <strong>syprinën e sipërfaqes së plotë</strong>.
+  </p>
+</section>
+<section class="section">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="level-card">
+      <strong>Niveli bazë</strong>
+      Identifikon prizmat dhe cilindrat, dallon bazat dhe lartësinë
+      dhe përdor formulat për vëllimin.
+    </div>
+    <div class="level-card">
+      <strong>Niveli mesatar</strong>
+      Llogarit syprinën anësore dhe të plotë të prizmit dhe cilindrit
+      në situata konkrete.
+    </div>
+    <div class="level-card">
+      <strong>Niveli i avancuar</strong>
+      Zgjidh problema me disa hapa, përcakton përmasa të panjohura
+      dhe krahason trupa sipas vëllimit dhe syprinës.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>3. Prizmat</h2>
+  <p>
+    <strong>Prizmi</strong> është trup gjeometrik që ka dy baza
+    shumëkëndore kongruente dhe paralele. Faqet anësore të një
+    prizmi të drejtë janë drejtkëndësha.
+  </p>
+  <h3>Elementet e prizmit</h3>
+  <ul>
+    <li><strong>Bazat:</strong> dy shumëkëndësha të njëjtë dhe paralelë.</li>
+    <li><strong>Faqet anësore:</strong> faqet që lidhin brinjët përkatëse të bazave.</li>
+    <li><strong>Lartësia (h):</strong> largësia pingule ndërmjet dy bazave.</li>
+    <li><strong>Brinjët:</strong> segmentet që kufizojnë faqet e trupit.</li>
+  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 440 230" width="440" role="img" aria-label="Prizëm trekëndor me bazat dhe lartësinë">
+      <g fill="#d8efff" stroke="#1677d2" stroke-width="2.5">
+        <path d="M65 155 L130 45 L195 155 Z"/>
+        <path d="M235 155 L300 45 L365 155 Z"/>
+        <path d="M65 155 L235 155 L365 155 L195 155" fill="#b9dcf7" opacity=".5"/>
+        <path d="M130 45 L300 45 L365 155 L195 155" fill="#c5e5fb"/>
+        <path d="M65 155 L235 155 L300 45 L130 45" fill="#e7f5ff"/>
+      </g>
+      <g stroke="#e99a32" stroke-width="2.5" stroke-dasharray="5 4">
+        <path d="M130 45 L300 45"/>
+      </g>
+      <g fill="#102b50" font-size="14" font-weight="bold">
+        <text x="75" y="180">Baza</text>
+        <text x="300" y="180">Baza</text>
+        <text x="205" y="35">h</text>
+      </g>
+    </svg>
+    <p><strong>Prizëm trekëndor</strong> – ka dy baza trekëndore dhe tri faqe anësore.</p>
+  </div>
+  <h3>Vëllimi i prizmit</h3>
+  <p>
+    Vëllimi tregon hapësirën që zë trupi. Për çdo prizëm,
+    vëllimi gjendet duke shumëzuar syprinën e bazës me lartësinë.
+  </p>
+  <div class="formula">V = S<sub>b</sub> · h</div>
+  <p>
+    Ku S<sub>b</sub> është syprina e bazës dhe h është lartësia
+    e prizmit.
+  </p>
+  <h3>Syprina anësore dhe syprina e plotë</h3>
+  <p>
+    Për një prizëm të drejtë, syprina anësore është prodhimi i
+    perimetrit të bazës me lartësinë.
+  </p>
+  <div class="formula">S<sub>a</sub> = P<sub>b</sub> · h</div>
+  <p>
+    Syprina e plotë përfshin dy bazat dhe të gjitha faqet anësore.
+  </p>
+  <div class="formula">S<sub>p</sub> = 2S<sub>b</sub> + S<sub>a</sub></div>
+  <div class="note">
+    <strong>Kujdes:</strong> Formula S<sub>a</sub> = P<sub>b</sub> · h
+    përdoret për prizmin e drejtë. Për një prizëm të pjerrët,
+    syprina anësore nuk llogaritet në përgjithësi me këtë formulë.
+  </div>
+  <h3>Shembull i zgjidhur 1 – Prizëm drejtkëndor</h3>
+  <div class="example">
+    <p>
+      Një prizëm drejtkëndor ka gjatësi 8 cm, gjerësi 5 cm
+      dhe lartësi 12 cm. Gjej vëllimin dhe syprinën e plotë.
+    </p>
+    <div class="step"><strong>Hapi 1 – Syprina e bazës:</strong><br>
+      S<sub>b</sub> = 8 · 5 = 40 cm²
+    </div>
+    <div class="step"><strong>Hapi 2 – Vëllimi:</strong><br>
+      V = 40 · 12 = 480 cm³
+    </div>
+    <div class="step"><strong>Hapi 3 – Perimetri i bazës:</strong><br>
+      P<sub>b</sub> = 2(8 + 5) = 26 cm
+    </div>
+    <div class="step"><strong>Hapi 4 – Syprina anësore:</strong><br>
+      S<sub>a</sub> = 26 · 12 = 312 cm²
+    </div>
+    <div class="step"><strong>Hapi 5 – Syprina e plotë:</strong><br>
+      S<sub>p</sub> = 2 · 40 + 312 = 392 cm²
+    </div>
+    <p><strong>Përfundim:</strong> V = 480 cm³ dhe S<sub>p</sub> = 392 cm².</p>
+  </div>
+</section>
+<section class="section">
+  <h2>4. Cilindri</h2>
+  <p>
+    <strong>Cilindri rrethor i drejtë</strong> është trup gjeometrik
+    që ka dy baza rrethore kongruente dhe paralele. Sipërfaqja anësore
+    e tij, kur shpaloset, formon një drejtkëndësh.
+  </p>
+  <h3>Elementet e cilindrit</h3>
+  <ul>
+    <li><strong>Bazat:</strong> dy rrathë të barabartë.</li>
+    <li><strong>Rrezja (r):</strong> rrezja e bazës rrethore.</li>
+    <li><strong>Diametri (d):</strong> d = 2r.</li>
+    <li><strong>Lartësia (h):</strong> largësia pingule ndërmjet bazave.</li>
+  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 380 240" width="380" role="img" aria-label="Cilindër me rreze dhe lartësi">
+      <g stroke="#1677d2" stroke-width="2.5">
+        <path d="M95 55 C95 25 285 25 285 55 L285 185 C285 215 95 215 95 185 Z" fill="#dceeff"/>
+        <ellipse cx="190" cy="55" rx="95" ry="30" fill="#b9dcf7"/>
+        <path d="M95 185 C95 215 285 215 285 185" fill="none"/>
+        <path d="M190 55 L270 55" stroke="#e99a32" stroke-width="3"/>
+        <path d="M190 55 L190 185" stroke="#16865b" stroke-dasharray="5 4" stroke-width="3"/>
+      </g>
+      <g fill="#102b50" font-size="15" font-weight="bold">
+        <text x="225" y="43">r</text>
+        <text x="200" y="125">h</text>
+      </g>
+    </svg>
+  </div>
+  <h3>Vëllimi i cilindrit</h3>
+  <p>
+    Baza e cilindrit është rreth. Syprina e saj është πr².
+    Prandaj, vëllimi gjendet duke shumëzuar syprinën e bazës
+    me lartësinë.
+  </p>
+  <div class="formula">V = πr²h</div>
+  <h3>Syprina anësore e cilindrit</h3>
+  <p>
+    Kur sipërfaqja anësore e cilindrit shpaloset, formon një
+    drejtkëndësh. Njëra brinjë e tij është lartësia h, ndërsa
+    tjetra është perimetri i bazës 2πr.
+  </p>
+  <div class="formula">S<sub>a</sub> = 2πrh</div>
+  <h3>Syprina e plotë e cilindrit</h3>
+  <p>
+    Syprina e plotë përbëhet nga sipërfaqja anësore dhe dy bazat rrethore.
+  </p>
+  <div class="formula">S<sub>p</sub> = 2πrh + 2πr²</div>
+  <div class="formula">S<sub>p</sub> = 2πr(h + r)</div>
+  <div class="note">
+    Në llogaritjet me rrethin përdorim π ≈ 3,14, përveç rasteve
+    kur kërkohet një përafrim më i saktë.
+  </div>
+  <h3>Shembull i zgjidhur 2 – Cilindër</h3>
+  <div class="example">
+    <p>
+      Një cilindër ka rreze 4 cm dhe lartësi 10 cm.
+      Gjej vëllimin, syprinën anësore dhe syprinën e plotë.
+      Përdor π = 3,14.
+    </p>
+    <div class="step"><strong>Hapi 1 – Syprina e bazës:</strong><br>
+      S<sub>b</sub> = 3,14 · 4² = 3,14 · 16 = 50,24 cm²
+    </div>
+    <div class="step"><strong>Hapi 2 – Vëllimi:</strong><br>
+      V = 50,24 · 10 = 502,4 cm³
+    </div>
+    <div class="step"><strong>Hapi 3 – Syprina anësore:</strong><br>
+      S<sub>a</sub> = 2 · 3,14 · 4 · 10 = 251,2 cm²
+    </div>
+    <div class="step"><strong>Hapi 4 – Syprina e plotë:</strong><br>
+      S<sub>p</sub> = 251,2 + 2 · 50,24 = 351,68 cm²
+    </div>
+    <p><strong>Përfundim:</strong></p>
+    <ul>
+      <li>V = 502,4 cm³</li>
+      <li>S<sub>a</sub> = 251,2 cm²</li>
+      <li>S<sub>p</sub> = 351,68 cm²</li>
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <h2>5. Krahasimi i prizmit me cilindrin</h2>
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;min-width:550px">
+      <thead>
+        <tr style="background:#eaf3fc;color:#102b50">
+          <th style="padding:12px;border:1px solid #dce7f2;text-align:left">Madhësia</th>
+          <th style="padding:12px;border:1px solid #dce7f2;text-align:left">Prizmi i drejtë</th>
+          <th style="padding:12px;border:1px solid #dce7f2;text-align:left">Cilindri i drejtë</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce7f2">Syprina e bazës</td>
+          <td style="padding:12px;border:1px solid #dce7f2">S<sub>b</sub></td>
+          <td style="padding:12px;border:1px solid #dce7f2">πr²</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce7f2">Vëllimi</td>
+          <td style="padding:12px;border:1px solid #dce7f2">S<sub>b</sub> · h</td>
+          <td style="padding:12px;border:1px solid #dce7f2">πr²h</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce7f2">Syprina anësore</td>
+          <td style="padding:12px;border:1px solid #dce7f2">P<sub>b</sub> · h</td>
+          <td style="padding:12px;border:1px solid #dce7f2">2πrh</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;border:1px solid #dce7f2">Syprina e plotë</td>
+          <td style="padding:12px;border:1px solid #dce7f2">2S<sub>b</sub> + P<sub>b</sub>h</td>
+          <td style="padding:12px;border:1px solid #dce7f2">2πr² + 2πrh</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="intro">
+    Të dy trupat kanë të njëjtin parim për vëllimin:
+    <strong>syprina e bazës shumëzohet me lartësinë.</strong>
+    Ndryshimi qëndron te forma dhe llogaritja e bazës.
+  </div>
+</section>
+<section class="section">
+  <h2>6. Kalkulator interaktiv</h2>
+  <p>
+    Zgjidh trupin gjeometrik, vendos përmasat dhe kliko
+    “Llogarit” për të marrë vëllimin dhe syprinën.
+  </p>
+  <div class="two-col">
+    <div class="calc">
+      <h3>Prizëm drejtkëndor</h3>
+      <p>Vendos gjatësinë, gjerësinë dhe lartësinë.</p>
+      <label for="length">Gjatësia (a)</label>
+      <input type="number" id="length" min="0" step="any" value="8">
+      <label for="width">Gjerësia (b)</label>
+      <input type="number" id="width" min="0" step="any" value="5">
+      <label for="heightP">Lartësia (h)</label>
+      <input type="number" id="heightP" min="0" step="any" value="12">
+      <label for="unitP">Njësia</label>
+      <select id="unitP">
+        <option value="mm">mm</option>
+        <option value="cm" selected>cm</option>
+        <option value="dm">dm</option>
+        <option value="m">m</option>
+      </select>
+      <button type="button" onclick="calculatePrism()">Llogarit prizmin</button>
+      <div class="result" id="prismResult" aria-live="polite"></div>
+    </div>
+    <div class="calc">
+      <h3>Cilindër</h3>
+      <p>Vendos rrezen dhe lartësinë.</p>
+      <label for="radius">Rrezja (r)</label>
+      <input type="number" id="radius" min="0" step="any" value="4">
+      <label for="heightC">Lartësia (h)</label>
+      <input type="number" id="heightC" min="0" step="any" value="10">
+      <label for="unitC">Njësia</label>
+      <select id="unitC">
+        <option value="mm">mm</option>
+        <option value="cm" selected>cm</option>
+        <option value="dm">dm</option>
+        <option value="m">m</option>
+      </select>
+      <button type="button" onclick="calculateCylinder()">Llogarit cilindrin</button>
+      <div class="result" id="cylinderResult" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="note">
+    Kalkulatori përdor vlerën e plotë të numrit π nga JavaScript.
+    Prandaj rezultatet e cilindrit mund të ndryshojnë pak nga
+    shembujt ku përdoret π = 3,14.
+  </div>
+</section>
+<section class="section">
+  <h2>7. Ushtrime për përforcim</h2>
+  <div class="exercise">
+    <strong>Niveli bazë</strong>
+    <ol>
+      <li>Një prizëm ka syprinën e bazës 24 cm² dhe lartësinë 7 cm.
+        Gjej vëllimin.</li>
+      <li>Një cilindër ka rreze 3 cm dhe lartësi 5 cm.
+        Gjej vëllimin duke përdorur π = 3,14.</li>
+      <li>Sa baza ka një prizëm? Po një cilindër?</li>
+    </ol>
+  </div>
+  <div class="exercise">
+    <strong>Niveli mesatar</strong>
+    <ol>
+      <li>Një prizëm i drejtë ka bazë drejtkëndore me përmasa
+        9 cm dhe 4 cm, ndërsa lartësia është 6 cm.
+        Gjej syprinën anësore dhe syprinën e plotë.</li>
+      <li>Një cilindër ka diametër 10 cm dhe lartësi 8 cm.
+        Gjej vëllimin dhe syprinën anësore.</li>
+      <li>Një prizëm ka vëllim 360 cm³ dhe syprinë baze 30 cm².
+        Gjej lartësinë.</li>
+    </ol>
+  </div>
+  <div class="exercise">
+    <strong>Niveli i avancuar</strong>
+    <ol>
+      <li>
+        Një cilindër ka vëllim 628 cm³ dhe lartësi 5 cm.
+        Duke përdorur π = 3,14, përcakto rrezen e bazës.
+      </li>
+      <li>
+        Një kuti në formë prizmi drejtkëndor ka përmasa
+        12 cm, 8 cm dhe 10 cm. Një tjetër kuti cilindrike ka
+        rreze 4 cm dhe lartësi 10 cm. Krahaso vëllimet e tyre.
+      </li>
+      <li>
+        Një cilindër ka rreze 6 cm. Nëse lartësia dyfishohet,
+        si ndryshon vëllimi? Argumento përgjigjen duke përdorur formulën.
+      </li>
+    </ol>
+  </div>
+  <div class="note">
+    Për ushtrimet e avancuara, mos u mjafto vetëm me rezultatin.
+    Shkruaj formulën, zëvendëso të dhënat dhe argumento çdo hap.
+  </div>
+</section>
+<section class="section quiz">
+  <h2>8. Kontrollo njohuritë – Kuiz</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <div class="quiz-question">
+    <p>1. Si llogaritet vëllimi i prizmit?</p>
+    <label><input type="radio" name="q1" value="a"> V = P<sub>b</sub> · h</label>
+    <label><input type="radio" name="q1" value="b"> V = S<sub>b</sub> · h</label>
+    <label><input type="radio" name="q1" value="c"> V = 2S<sub>b</sub> + h</label>
+  </div>
+  <div class="quiz-question">
+    <p>2. Cila është formula e vëllimit të cilindrit?</p>
+    <label><input type="radio" name="q2" value="a"> V = 2πrh</label>
+    <label><input type="radio" name="q2" value="b"> V = πr²h</label>
+    <label><input type="radio" name="q2" value="c"> V = πr²</label>
+  </div>
+  <div class="quiz-question">
+    <p>3. Një prizëm ka S<sub>b</sub> = 20 cm² dhe h = 6 cm. Sa është vëllimi?</p>
+    <label><input type="radio" name="q3" value="a"> 120 cm³</label>
+    <label><input type="radio" name="q3" value="b"> 26 cm³</label>
+    <label><input type="radio" name="q3" value="c"> 60 cm³</label>
+  </div>
+  <div class="quiz-question">
+    <p>4. Cila është formula e syprinës anësore të cilindrit?</p>
+    <label><input type="radio" name="q4" value="a"> S<sub>a</sub> = πr²h</label>
+    <label><input type="radio" name="q4" value="b"> S<sub>a</sub> = 2πr²</label>
+    <label><input type="radio" name="q4" value="c"> S<sub>a</sub> = 2πrh</label>
+  </div>
+  <div class="quiz-question">
+    <p>5. Një cilindër ka rreze 2 cm dhe lartësi 5 cm. Sa është vëllimi, me π = 3,14?</p>
+    <label><input type="radio" name="q5" value="a"> 31,4 cm³</label>
+    <label><input type="radio" name="q5" value="b"> 62,8 cm³</label>
+    <label><input type="radio" name="q5" value="c"> 20 cm³</label>
+  </div>
+  <div class="quiz-question">
+    <p>6. Syprina e plotë e një prizmi të drejtë gjendet me formulën:</p>
+    <label><input type="radio" name="q6" value="a"> S<sub>p</sub> = S<sub>b</sub> + P<sub>b</sub>h</label>
+    <label><input type="radio" name="q6" value="b"> S<sub>p</sub> = 2S<sub>b</sub> + P<sub>b</sub>h</label>
+    <label><input type="radio" name="q6" value="c"> S<sub>p</sub> = S<sub>b</sub> · h</label>
+  </div>
+  <div class="quiz-question">
+    <p>7. Nëse rrezja e cilindrit dyfishohet dhe lartësia mbetet e pandryshuar, vëllimi:</p>
+    <label><input type="radio" name="q7" value="a"> Dyfishohet</label>
+    <label><input type="radio" name="q7" value="b"> Katërfishohet</label>
+    <label><input type="radio" name="q7" value="c"> Nuk ndryshon</label>
+  </div>
+  <div class="quiz-question">
+    <p>8. Cila është njësia e matjes së vëllimit?</p>
+    <label><input type="radio" name="q8" value="a"> cm</label>
+    <label><input type="radio" name="q8" value="b"> cm²</label>
+    <label><input type="radio" name="q8" value="c"> cm³</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="quizResult" aria-live="polite"></div>
+</section>
+<section class="section">
+  <h2>9. Përmbledhje</h2>
+  <div class="summary">
+    <ul>
+      <li>Prizmi ka dy baza shumëkëndore kongruente dhe paralele.</li>
+      <li>Cilindri ka dy baza rrethore kongruente dhe paralele.</li>
+      <li>Vëllimi i prizmit: V = S<sub>b</sub> · h.</li>
+      <li>Vëllimi i cilindrit: V = πr²h.</li>
+      <li>Syprina anësore e prizmit të drejtë: S<sub>a</sub> = P<sub>b</sub> · h.</li>
+      <li>Syprina e plotë e prizmit: S<sub>p</sub> = 2S<sub>b</sub> + S<sub>a</sub>.</li>
+      <li>Syprina anësore e cilindrit: S<sub>a</sub> = 2πrh.</li>
+      <li>Syprina e plotë e cilindrit: S<sub>p</sub> = 2πr(h + r).</li>
+      <li>Vëllimi matet me njësi kubike, ndërsa syprina me njësi katrore.</li>
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <h2>10. Detyrë shtëpie</h2>
+  <ol>
+    <li>
+      Një prizëm i drejtë ka bazë katrore me brinjë 6 cm
+      dhe lartësi 15 cm. Llogarit vëllimin dhe syprinën e plotë.
+    </li>
+    <li>
+      Një cilindër ka rreze 5 cm dhe lartësi 12 cm.
+      Llogarit vëllimin dhe syprinën e plotë duke përdorur π = 3,14.
+    </li>
+    <li>
+      Një rezervuar cilindrik ka diametër 2 m dhe lartësi 3 m.
+      Gjej vëllimin e tij në metra kub.
+    </li>
+    <li>
+      Shpjego pse, kur rrezja e cilindrit dyfishohet dhe lartësia
+      mbetet e njëjtë, vëllimi katërfishohet.
+    </li>
+  </ol>
+</section>
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+  <br>Material edukativ për Matematikë 9.
+</footer>
+<script>
+function getPositiveNumber(id){
+  const value = Number(document.getElementById(id).value);
+  if(!Number.isFinite(value) || value <= 0) return null;
+  return value;
+}
+function formatNumber(value){
+  return value.toLocaleString("sq-AL",{
+    maximumFractionDigits:4
+  });
+}
+function calculatePrism(){
+  const a = getPositiveNumber("length");
+  const b = getPositiveNumber("width");
+  const h = getPositiveNumber("heightP");
+  const unit = document.getElementById("unitP").value;
+  const result = document.getElementById("prismResult");
+  if(a === null || b === null || h === null){
+    result.style.display = "block";
+    result.style.background = "#fff1ed";
+    result.style.color = "#9b3525";
+    result.innerHTML = "Vendos vlera pozitive për të gjitha përmasat.";
+    return;
+  }
+  const baseArea = a*b;
+  const basePerimeter = 2*(a+b);
+  const volume = baseArea*h;
+  const lateral = basePerimeter*h;
+  const total = 2*baseArea+lateral;
+  result.style.display = "block";
+  result.style.background = "#e7f8f2";
+  result.style.color = "#125c43";
+  result.innerHTML = `
+    <strong>Rezultatet:</strong>
+    Syprina e bazës = ${formatNumber(baseArea)} ${unit}²<br>
+    Perimetri i bazës = ${formatNumber(basePerimeter)} ${unit}<br>
+    Vëllimi = ${formatNumber(volume)} ${unit}³<br>
+    Syprina anësore = ${formatNumber(lateral)} ${unit}²<br>
+    Syprina e plotë = ${formatNumber(total)} ${unit}²
+  `;
+}
+function calculateCylinder(){
+  const r = getPositiveNumber("radius");
+  const h = getPositiveNumber("heightC");
+  const unit = document.getElementById("unitC").value;
+  const result = document.getElementById("cylinderResult");
+  if(r === null || h === null){
+    result.style.display = "block";
+    result.style.background = "#fff1ed";
+    result.style.color = "#9b3525";
+    result.innerHTML = "Vendos vlera pozitive për rrezen dhe lartësinë.";
+    return;
+  }
+  const baseArea = Math.PI*r*r;
+  const volume = baseArea*h;
+  const lateral = 2*Math.PI*r*h;
+  const total = lateral+2*baseArea;
+  result.style.display = "block";
+  result.style.background = "#e7f8f2";
+  result.style.color = "#125c43";
+  result.innerHTML = `
+    <strong>Rezultatet:</strong>
+    Syprina e bazës = ${formatNumber(baseArea)} ${unit}²<br>
+    Vëllimi = ${formatNumber(volume)} ${unit}³<br>
+    Syprina anësore = ${formatNumber(lateral)} ${unit}²<br>
+    Syprina e plotë = ${formatNumber(total)} ${unit}²
+  `;
+}
+function checkQuiz(){
+  const answers = {
+    q1:"b",
+    q2:"b",
+    q3:"a",
+    q4:"c",
+    q5:"b",
+    q6:"b",
+    q7:"b",
+    q8:"c"
+  };
+  let score = 0;
+  let unanswered = 0;
+  for(const [question,correct] of Object.entries(answers)){
+    const selected = document.querySelector(
+      `input[name="${question}"]:checked`
+    );
+    if(!selected){
+      unanswered++;
+    }else if(selected.value === correct){
+      score++;
+    }
+  }
+  const result = document.getElementById("quizResult");
+  result.style.display = "block";
+  if(unanswered > 0){
+    result.style.background = "#fff8e9";
+    result.style.color = "#81520c";
+    result.innerHTML =
+      `Ke lënë pa përgjigjur ${unanswered} pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin përfundimtar.`;
+    return;
+  }
+  let message = "";
+  if(score === 8){
+    message = "Shkëlqyeshëm! I ke zotëruar shumë mirë konceptet.";
+  }else if(score >= 6){
+    message = "Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  }else if(score >= 4){
+    message = "Rezultat mesatar. Kthehu te formulat dhe shembujt.";
+  }else{
+    message = "Duhet më shumë përforcim. Rilexo shpjegimet dhe provo përsëri.";
+  }
+  result.style.background = score >= 6 ? "#e7f8f2" : "#fff1ed";
+  result.style.color = score >= 6 ? "#125c43" : "#9b3525";
+  result.innerHTML = `Rezultati: ${score}/8. ${message}`;
+}
+</script>
+</body>
+</html>
