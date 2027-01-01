@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test përmbledhës i Matematikës 9 – Gjeometria në hapësirë dhe Matja.">
+<title>Test Përmbledhës | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef5fc;
+ --white:#fff;
+ --text:#26384d;
+ --muted:#65758a;
+ --green:#168653;
+ --red:#d83c4b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f6fb;
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:linear-gradient(110deg,#102b50,#145a9e);
+ color:white;
+ padding:20px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+header small{display:block;color:#c9e8ff;font-size:12px}
+.back{
+ text-decoration:none;
+ background:#ffffff18;
+ border:1px solid #ffffff55;
+ color:white;
+ padding:9px 15px;
+ border-radius:9px;
+ font-weight:bold;
+}
+.hero{
+ background:linear-gradient(120deg,#102b50,#176db5);
+ color:white;
+ padding:45px 7%;
+ text-align:center;
+}
+.hero h1{margin:0 0 12px;font-size:clamp(26px,4vw,39px)}
+.hero p{max-width:760px;margin:auto;color:#d9edff}
+.container{max-width:1050px;margin:28px auto;padding:0 16px}
+.info,.section,.question,.result{
+ background:white;
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:20px;
+ box-shadow:0 5px 18px #102b5010;
+}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:12px;
+}
+.info label{display:block;font-weight:bold;margin-bottom:5px}
+.info input{
+ width:100%;padding:11px;border:1px solid #ccd7e4;
+ border-radius:8px;font-size:15px;
+}
+.section-title{
+ color:var(--navy);
+ border-left:5px solid var(--cyan);
+ padding-left:12px;
+ margin:0 0 15px;
+ font-size:22px;
+}
+.instructions{
+ background:#eaf5ff;
+ border-left:4px solid var(--blue);
+ padding:14px 17px;
+ border-radius:8px;
+}
+.question{border:1px solid #e3eaf2}
+.qhead{
+ display:flex;justify-content:space-between;gap:10px;
+ color:var(--navy);font-weight:bold;
+ margin-bottom:9px;
+}
+.points{font-size:12px;color:var(--blue);white-space:nowrap}
+.options{display:grid;gap:9px;margin-top:12px}
+.options label{
+ display:flex;gap:9px;align-items:flex-start;
+ padding:10px 12px;border:1px solid #e1e8f0;
+ border-radius:9px;cursor:pointer;
+}
+.options label:hover{background:#f1f8ff}
+input[type=radio]{margin-top:5px;accent-color:var(--blue)}
+.short-answer{
+ width:100%;max-width:420px;
+ padding:11px;border:1px solid #cbd6e2;
+ border-radius:8px;font-size:15px;margin-top:10px;
+}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+button{
+ border:0;border-radius:9px;padding:13px 20px;
+ background:var(--blue);color:white;font-weight:bold;
+ font-size:15px;cursor:pointer;
+}
+button:hover{filter:brightness(.94)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+.secondary{background:var(--navy)}
+.result{display:none;border-top:5px solid var(--cyan)}
+.result h2{color:var(--navy)}
+.score{font-size:34px;font-weight:800;color:var(--blue)}
+.feedback{padding:12px;border-radius:9px;margin:8px 0}
+.correct{background:#e8f7ef;color:#126b43}
+.incorrect{background:#fff0f0;color:#a82c3a}
+footer{
+ text-align:center;padding:25px;color:#718096;
+ background:#e8eff7;margin-top:35px;font-size:13px;
+}
+@media(max-width:600px){
+ header{padding:16px}
+ .hero{padding:35px 18px}
+ .info,.section,.question,.result{padding:17px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë.</small>
+ </div>
+ <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</header>
+<section class="hero">
+ <h1>TEST PËRMBLEDHËS – MATEMATIKË 9</h1>
+ <p>Gjeometria në hapësirë dhe Matja – vlerëso njohuritë, arsyetimin matematikor dhe aftësinë për të zbatuar formulat në situata praktike.</p>
+</section>
+<main class="container">
+<section class="info">
+ <h2 class="section-title">Të dhënat e nxënësit</h2>
+ <div class="info-grid">
+  <div>
+   <label for="student">Emri dhe mbiemri</label>
+   <input id="student" type="text" placeholder="Shkruaj emrin">
+  </div>
+  <div>
+   <label for="class">Klasa</label>
+   <input id="class" type="text" value="IX">
+  </div>
+  <div>
+   <label for="date">Data</label>
+   <input id="date" type="date">
+  </div>
+ </div>
+</section>
+<section class="section">
+ <h2 class="section-title">Udhëzime për testin</h2>
+ <div class="instructions">
+  <ul>
+   <li>Testi përmban 20 pyetje.</li>
+   <li>Çdo pyetje vlerësohet me 5 pikë. Totali është 100 pikë.</li>
+   <li>Lexo me kujdes kërkesën përpara se të zgjedhësh përgjigjen.</li>
+   <li>Në pyetjet me llogaritje, përdor hapat e zgjidhjes në fletoren tënde.</li>
+   <li>Për llogaritjet me rrethin përdor π = 3,14, përveç rasteve kur kërkohet ndryshe.</li>
+   <li>Pyetjet me alternativa korrigjohen automatikisht.</li>
+  </ul>
+ </div>
+</section>
+<section class="section">
+ <h2 class="section-title">Pjesa I – Gjeometria në hapësirë</h2>
+ <p>Trupat gjeometrikë, vetitë, simetria dhe ndërtimet gjeometrike.</p>
+</section>
+<div class="question" data-q="1" data-answer="b">
+ <div class="qhead"><span>1. Cila nga alternativat përshkruan saktë një prizëm?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q1" value="a"> Ka vetëm një bazë rrethore dhe një sipërfaqe të lakuar.</label>
+  <label><input type="radio" name="q1" value="b"> Ka dy baza shumëkëndore kongruente dhe paralele.</label>
+  <label><input type="radio" name="q1" value="c"> Ka vetëm faqe trekëndore.</label>
+  <label><input type="radio" name="q1" value="d"> Ka gjithmonë vetëm pesë faqe.</label>
+ </div>
+</div>
+<div class="question" data-q="2" data-answer="c">
+ <div class="qhead"><span>2. Sa faqe, brinjë dhe kulme ka një kub?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q2" value="a"> 6 faqe, 8 brinjë, 12 kulme.</label>
+  <label><input type="radio" name="q2" value="b"> 8 faqe, 12 brinjë, 6 kulme.</label>
+  <label><input type="radio" name="q2" value="c"> 6 faqe, 12 brinjë, 8 kulme.</label>
+  <label><input type="radio" name="q2" value="d"> 4 faqe, 8 brinjë, 4 kulme.</label>
+ </div>
+</div>
+<div class="question" data-q="3" data-answer="a">
+ <div class="qhead"><span>3. Çfarë është rrafshi i simetrisë i një trupi gjeometrik?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q3" value="a"> Rrafshi që e ndan trupin në dy pjesë pasqyrimisht të barabarta.</label>
+  <label><input type="radio" name="q3" value="b"> Rrafshi që kalon gjithmonë nëpër një kulm.</label>
+  <label><input type="radio" name="q3" value="c"> Rrafshi që e ndan trupin në dy pjesë me vëllime të ndryshme.</label>
+  <label><input type="radio" name="q3" value="d"> Çdo rrafsh që kalon nëpër trup.</label>
+ </div>
+</div>
+<div class="question" data-q="4" data-answer="d">
+ <div class="qhead"><span>4. Sa plane simetrie ka kubi?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q4" value="a"> 3</label>
+  <label><input type="radio" name="q4" value="b"> 6</label>
+  <label><input type="radio" name="q4" value="c"> 8</label>
+  <label><input type="radio" name="q4" value="d"> 9</label>
+ </div>
+</div>
+<div class="question" data-q="5" data-answer="b">
+ <div class="qhead"><span>5. Për të ndërtuar një drejtëz pingule me një drejtëz të dhënë në një pikë që ndodhet mbi të, duhet të sigurohemi që këndi i formuar të jetë:</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q5" value="a"> 45°</label>
+  <label><input type="radio" name="q5" value="b"> 90°</label>
+  <label><input type="radio" name="q5" value="c"> 120°</label>
+  <label><input type="radio" name="q5" value="d"> 180°</label>
+ </div>
+</div>
+<div class="question" data-q="6" data-answer="c">
+ <div class="qhead"><span>6. Nga një pikë P jashtë drejtëzës d ndërtohet pingulja PH me drejtëzën d. Pika H quhet:</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q6" value="a"> Qendra e drejtëzës.</label>
+  <label><input type="radio" name="q6" value="b"> Kulmi i këndit.</label>
+  <label><input type="radio" name="q6" value="c"> Këmba e pingules.</label>
+  <label><input type="radio" name="q6" value="d"> Mesorja e drejtëzës.</label>
+ </div>
+</div>
+<div class="question" data-q="7" data-answer="a">
+ <div class="qhead"><span>7. Cila është shuma e këndeve të brendshme të një shumëkëndëshi me 7 brinjë?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q7" value="a"> 900°</label>
+  <label><input type="radio" name="q7" value="b"> 720°</label>
+  <label><input type="radio" name="q7" value="c"> 1080°</label>
+  <label><input type="radio" name="q7" value="d"> 540°</label>
+ </div>
+</div>
+<div class="question" data-q="8" data-answer="d">
+ <div class="qhead"><span>8. Në një hartë me shkallë zvogëlimi 1 : 50 000, një largësi paraqitet 4 cm. Sa është largësia reale?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q8" value="a"> 200 m</label>
+  <label><input type="radio" name="q8" value="b"> 500 m</label>
+  <label><input type="radio" name="q8" value="c"> 1 km</label>
+  <label><input type="radio" name="q8" value="d"> 2 km</label>
+ </div>
+</div>
+<section class="section">
+ <h2 class="section-title">Pjesa II – Teorema e Pitagorës</h2>
+ <p>Teorema, zbatimet e saj dhe zgjidhja e problemave me trekëndësha kënddrejtë.</p>
+</section>
+<div class="question" data-q="9" data-answer="c">
+ <div class="qhead"><span>9. Cila formulë shpreh Teoremën e Pitagorës për një trekëndësh kënddrejtë?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q9" value="a"> a + b = c</label>
+  <label><input type="radio" name="q9" value="b"> a² + c² = b²</label>
+  <label><input type="radio" name="q9" value="c"> a² + b² = c²</label>
+  <label><input type="radio" name="q9" value="d"> a² − b² = c²</label>
+ </div>
+</div>
+<div class="question" data-q="10" data-answer="b">
+ <div class="qhead"><span>10. Një trekëndësh kënddrejtë ka katetet 9 cm dhe 12 cm. Gjej hipotenuzën.</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q10" value="a"> 13 cm</label>
+  <label><input type="radio" name="q10" value="b"> 15 cm</label>
+  <label><input type="radio" name="q10" value="c"> 18 cm</label>
+  <label><input type="radio" name="q10" value="d"> 21 cm</label>
+ </div>
+</div>
+<div class="question" data-q="11" data-answer="a">
+ <div class="qhead"><span>11. Një shkallë 10 m e gjatë mbështetet në një mur. Këmba e saj është 6 m larg murit. Në çfarë lartësie prek shkalla murin?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q11" value="a"> 8 m</label>
+  <label><input type="radio" name="q11" value="b"> 7 m</label>
+  <label><input type="radio" name="q11" value="c"> 9 m</label>
+  <label><input type="radio" name="q11" value="d"> 4 m</label>
+ </div>
+</div>
+<div class="question" data-q="12" data-answer="d">
+ <div class="qhead"><span>12. Një drejtkëndësh ka përmasa 8 cm dhe 15 cm. Sa është gjatësia e diagonalës?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q12" value="a"> 16 cm</label>
+  <label><input type="radio" name="q12" value="b"> 18 cm</label>
+  <label><input type="radio" name="q12" value="c"> 20 cm</label>
+  <label><input type="radio" name="q12" value="d"> 17 cm</label>
+ </div>
+</div>
+<section class="section">
+ <h2 class="section-title">Pjesa III – Syprina dhe vëllimi</h2>
+ <p>Matja e sipërfaqeve dhe hapësirës së zënë nga trupat gjeometrikë.</p>
+</section>
+<div class="question" data-q="13" data-answer="b">
+ <div class="qhead"><span>13. Sa është syprina e një drejtkëndëshi me gjatësi 12 cm dhe gjerësi 7 cm?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q13" value="a"> 38 cm²</label>
+  <label><input type="radio" name="q13" value="b"> 84 cm²</label>
+  <label><input type="radio" name="q13" value="c"> 19 cm²</label>
+  <label><input type="radio" name="q13" value="d"> 168 cm²</label>
+ </div>
+</div>
+<div class="question" data-q="14" data-answer="c">
+ <div class="qhead"><span>14. Një trekëndësh ka bazën 14 cm dhe lartësinë përkatëse 9 cm. Sa është syprina e tij?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q14" value="a"> 126 cm²</label>
+  <label><input type="radio" name="q14" value="b"> 46 cm²</label>
+  <label><input type="radio" name="q14" value="c"> 63 cm²</label>
+  <label><input type="radio" name="q14" value="d"> 23 cm²</label>
+ </div>
+</div>
+<div class="question" data-q="15" data-answer="a">
+ <div class="qhead"><span>15. Një kub ka brinjën 5 cm. Sa është vëllimi i tij?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q15" value="a"> 125 cm³</label>
+  <label><input type="radio" name="q15" value="b"> 25 cm³</label>
+  <label><input type="radio" name="q15" value="c"> 100 cm³</label>
+  <label><input type="radio" name="q15" value="d"> 150 cm³</label>
+ </div>
+</div>
+<section class="section">
+ <h2 class="section-title">Pjesa IV – Rrethi dhe qarku</h2>
+ <p>Perimetri i rrethit, syprina e qarkut dhe përdorimi i formulave.</p>
+</section>
+<div class="question" data-q="16" data-answer="c">
+ <div class="qhead"><span>16. Një rreth ka diametrin 14 cm. Sa është perimetri i tij, duke përdorur π = 3,14?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q16" value="a"> 21,98 cm</label>
+  <label><input type="radio" name="q16" value="b"> 28 cm</label>
+  <label><input type="radio" name="q16" value="c"> 43,96 cm</label>
+  <label><input type="radio" name="q16" value="d"> 153,86 cm</label>
+ </div>
+</div>
+<div class="question" data-q="17" data-answer="b">
+ <div class="qhead"><span>17. Një qark ka rrezen 6 cm. Sa është syprina e tij, duke përdorur π = 3,14?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q17" value="a"> 37,68 cm²</label>
+  <label><input type="radio" name="q17" value="b"> 113,04 cm²</label>
+  <label><input type="radio" name="q17" value="c"> 18,84 cm²</label>
+  <label><input type="radio" name="q17" value="d"> 226,08 cm²</label>
+ </div>
+</div>
+<section class="section">
+ <h2 class="section-title">Pjesa V – Prizmat dhe cilindrat</h2>
+ <p>Vëllimi dhe syprina e përgjithshme e trupave gjeometrikë.</p>
+</section>
+<div class="question" data-q="18" data-answer="a">
+ <div class="qhead"><span>18. Një prizëm i drejtë ka syprinën e bazës 24 cm² dhe lartësinë 10 cm. Sa është vëllimi?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q18" value="a"> 240 cm³</label>
+  <label><input type="radio" name="q18" value="b"> 120 cm³</label>
+  <label><input type="radio" name="q18" value="c"> 34 cm³</label>
+  <label><input type="radio" name="q18" value="d"> 480 cm³</label>
+ </div>
+</div>
+<div class="question" data-q="19" data-answer="d">
+ <div class="qhead"><span>19. Një cilindër ka rrezen 3 cm dhe lartësinë 10 cm. Sa është vëllimi i tij, duke përdorur π = 3,14?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q19" value="a"> 94,2 cm³</label>
+  <label><input type="radio" name="q19" value="b"> 188,4 cm³</label>
+  <label><input type="radio" name="q19" value="c"> 31,4 cm³</label>
+  <label><input type="radio" name="q19" value="d"> 282,6 cm³</label>
+ </div>
+</div>
+<div class="question" data-q="20" data-answer="c">
+ <div class="qhead"><span>20. Çfarë ndodh me vëllimin e cilindrit kur rrezja e bazës dyfishohet, ndërsa lartësia mbetet e pandryshuar?</span><span class="points">5 pikë</span></div>
+ <div class="options">
+  <label><input type="radio" name="q20" value="a"> Dyfishohet.</label>
+  <label><input type="radio" name="q20" value="b"> Trefishohet.</label>
+  <label><input type="radio" name="q20" value="c"> Katërfishohet.</label>
+  <label><input type="radio" name="q20" value="d"> Mbetet i pandryshuar.</label>
+ </div>
+</div>
+  <section class="section">
+ <h2 class="section-title">Pjesa VI – Statistikë</h2>
+ <p>Skatergrafi, korelacioni dhe krahasimi i shpërndarjeve të të dhënave.</p>
+</section>
+
+<div class="question" data-q="21" data-answer="b">
+ <div class="qhead">
+  <span>21. Çfarë paraqet një skatergraf?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q21" value="a"> Të dhënat e renditura vetëm sipas madhësisë.</label>
+  <label><input type="radio" name="q21" value="b"> Çiftet e të dhënave të paraqitura si pika në një sistem koordinativ.</label>
+  <label><input type="radio" name="q21" value="c"> Vetëm frekuencat e një dukurie.</label>
+  <label><input type="radio" name="q21" value="d"> Shumën e të gjitha vlerave të një grupi.</label>
+ </div>
+</div>
+
+<div class="question" data-q="22" data-answer="c">
+ <div class="qhead">
+  <span>22. Kur pikat në një skatergraf kanë prirje të përgjithshme për t'u ngjitur nga e majta në të djathtë, çfarë korelacioni kemi?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q22" value="a"> Korelacion negativ.</label>
+  <label><input type="radio" name="q22" value="b"> Nuk ka korelacion.</label>
+  <label><input type="radio" name="q22" value="c"> Korelacion pozitiv.</label>
+  <label><input type="radio" name="q22" value="d"> Korelacion i pamundur.</label>
+ </div>
+</div>
+
+<div class="question" data-q="23" data-answer="a">
+ <div class="qhead">
+  <span>23. Në një skatergraf, pikat janë të shpërndara pa një prirje të dallueshme. Çfarë mund të përfundojmë?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q23" value="a"> Nuk duket një lidhje e qartë korelacioni.</label>
+  <label><input type="radio" name="q23" value="b"> Ekziston gjithmonë korelacion pozitiv.</label>
+  <label><input type="radio" name="q23" value="c"> Ekziston gjithmonë korelacion negativ.</label>
+  <label><input type="radio" name="q23" value="d"> Të gjitha vlerat janë të barabarta.</label>
+ </div>
+</div>
+
+<div class="question" data-q="24" data-answer="d">
+ <div class="qhead">
+  <span>24. Një skatergraf tregon se sa më shumë orë të studiojë një nxënës, aq më i lartë priret të jetë rezultati i tij. Cili pohim është më i saktë?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q24" value="a"> Studimi nuk lidhet në asnjë mënyrë me rezultatin.</label>
+  <label><input type="radio" name="q24" value="b"> Korelacioni provon se studimi është shkaku i vetëm i rezultatit.</label>
+  <label><input type="radio" name="q24" value="c"> Ekziston korelacion negativ.</label>
+  <label><input type="radio" name="q24" value="d"> Ekziston një prirje pozitive, por korelacioni nuk provon vetvetiu shkakësinë.</label>
+ </div>
+</div>
+
+<div class="question" data-q="25" data-answer="b">
+ <div class="qhead">
+  <span>25. Çfarë tregon mediana e një grupi të dhënash të renditura?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q25" value="a"> Vlerën që paraqitet më shpesh.</label>
+  <label><input type="radio" name="q25" value="b"> Vlerën e mesit, që ndan të dhënat në dy pjesë me numër të barabartë vlerash.</label>
+  <label><input type="radio" name="q25" value="c"> Diferencën ndërmjet vlerës më të madhe dhe më të vogël.</label>
+  <label><input type="radio" name="q25" value="d"> Shumën e të gjitha vlerave.</label>
+ </div>
+</div>
+
+<div class="question" data-q="26" data-answer="c">
+ <div class="qhead">
+  <span>26. Gjej modën e të dhënave: 4, 6, 7, 6, 8, 9, 6, 10.</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q26" value="a"> 4</label>
+  <label><input type="radio" name="q26" value="b"> 7</label>
+  <label><input type="radio" name="q26" value="c"> 6</label>
+  <label><input type="radio" name="q26" value="d"> 10</label>
+ </div>
+</div>
+
+<div class="question" data-q="27" data-answer="a">
+ <div class="qhead">
+  <span>27. Dy grupe të dhënash kanë të njëjtën medianë, por grupi A ka shtrirje më të madhe se grupi B. Çfarë tregon kjo?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q27" value="a"> Të dhënat e grupit A janë më të përhapura ndërmjet vlerës më të vogël dhe më të madhe.</label>
+  <label><input type="radio" name="q27" value="b"> Të gjitha vlerat e dy grupeve janë të njëjta.</label>
+  <label><input type="radio" name="q27" value="c"> Grupi A ka domosdoshmërisht mesatare më të madhe.</label>
+  <label><input type="radio" name="q27" value="d"> Grupi B ka gjithmonë më shumë të dhëna.</label>
+ </div>
+</div>
+
+<div class="question" data-q="28" data-answer="d">
+ <div class="qhead">
+  <span>28. Gjej shtrirjen e të dhënave: 12, 15, 18, 21, 27, 30.</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q28" value="a"> 12</label>
+  <label><input type="radio" name="q28" value="b"> 15</label>
+  <label><input type="radio" name="q28" value="c"> 21</label>
+  <label><input type="radio" name="q28" value="d"> 18</label>
+ </div>
+</div>
+
+<div class="question" data-q="29" data-answer="b">
+ <div class="qhead">
+  <span>29. Dy grupe kanë të njëjtën mesatare, por njëri grup ka vlera shumë më të larguara nga njëra-tjetra. Cili tregues ndihmon për të krahasuar përhapjen e të dhënave?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q29" value="a"> Vetëm moda.</label>
+  <label><input type="radio" name="q29" value="b"> Shtrirja dhe masat e tjera të shpërndarjes.</label>
+  <label><input type="radio" name="q29" value="c"> Vetëm numri i të dhënave.</label>
+  <label><input type="radio" name="q29" value="d"> Vetëm vlera më e vogël.</label>
+ </div>
+</div>
+
+<div class="question" data-q="30" data-answer="c">
+ <div class="qhead">
+  <span>30. Cili pohim dallon saktë medianën nga moda?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q30" value="a"> Mediana është gjithmonë vlera më e madhe, ndërsa moda më e vogla.</label>
+  <label><input type="radio" name="q30" value="b"> Mediana dhe moda janë gjithmonë e njëjta vlerë.</label>
+  <label><input type="radio" name="q30" value="c"> Mediana është vlera qendrore e të dhënave të renditura, ndërsa moda është vlera që shfaqet më shpesh.</label>
+  <label><input type="radio" name="q30" value="d"> Moda është diferenca ndërmjet vlerës më të madhe dhe më të vogël.</label>
+ </div>
+</div>
+<section class="section">
+ <h2 class="section-title">Përfundimi i testit</h2>
+ <p>Kontrollo nëse ke dhënë përgjigje për të gjitha pyetjet. Pas përfundimit, shtyp butonin për të marrë rezultatin.</p>
+ <div class="actions">
+  <button onclick="gradeTest()">Përfundo testin dhe shiko rezultatin</button>
+  <button class="secondary" onclick="resetTest()">Rifillo testin</button>
+ </div>
+</section>
+<section class="result" id="result">
+ <h2>Rezultati i testit</h2>
+ <div id="studentResult"></div>
+ <div class="score" id="score"></div>
+ <p id="grade"></p>
+ <div id="details"></div>
+ <p class="hint">Vlerësimi është orientues dhe bazohet në pikët e fituara.</p>
+ <button class="secondary" onclick="window.print()">Printo rezultatin</button>
+</section>
+</main>
+<footer>
+EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+<section class="section">
+ <h2 class="section-title">Pjesa VI – Statistikë</h2>
+ <p>Skatergrafi, korelacioni dhe krahasimi i shpërndarjeve të të dhënave.</p>
+</section>
+<div class="question" data-q="21" data-answer="b">
+ <div class="qhead">
+  <span>21. Çfarë paraqet një skatergraf?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q21" value="a"> Të dhënat e renditura vetëm sipas madhësisë.</label>
+  <label><input type="radio" name="q21" value="b"> Çiftet e të dhënave të paraqitura si pika në një sistem koordinativ.</label>
+  <label><input type="radio" name="q21" value="c"> Vetëm frekuencat e një dukurie.</label>
+  <label><input type="radio" name="q21" value="d"> Shumën e të gjitha vlerave të një grupi.</label>
+ </div>
+</div>
+<div class="question" data-q="22" data-answer="c">
+ <div class="qhead">
+  <span>22. Kur pikat në një skatergraf kanë prirje të përgjithshme për t'u ngjitur nga e majta në të djathtë, çfarë korelacioni kemi?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q22" value="a"> Korelacion negativ.</label>
+  <label><input type="radio" name="q22" value="b"> Nuk ka korelacion.</label>
+  <label><input type="radio" name="q22" value="c"> Korelacion pozitiv.</label>
+  <label><input type="radio" name="q22" value="d"> Korelacion i pamundur.</label>
+ </div>
+</div>
+<div class="question" data-q="23" data-answer="a">
+ <div class="qhead">
+  <span>23. Në një skatergraf, pikat janë të shpërndara pa një prirje të dallueshme. Çfarë mund të përfundojmë?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q23" value="a"> Nuk duket një lidhje e qartë korelacioni.</label>
+  <label><input type="radio" name="q23" value="b"> Ekziston gjithmonë korelacion pozitiv.</label>
+  <label><input type="radio" name="q23" value="c"> Ekziston gjithmonë korelacion negativ.</label>
+  <label><input type="radio" name="q23" value="d"> Të gjitha vlerat janë të barabarta.</label>
+ </div>
+</div>
+<div class="question" data-q="24" data-answer="d">
+ <div class="qhead">
+  <span>24. Një skatergraf tregon se sa më shumë orë të studiojë një nxënës, aq më i lartë priret të jetë rezultati i tij. Cili pohim është më i saktë?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q24" value="a"> Studimi nuk lidhet në asnjë mënyrë me rezultatin.</label>
+  <label><input type="radio" name="q24" value="b"> Korelacioni provon se studimi është shkaku i vetëm i rezultatit.</label>
+  <label><input type="radio" name="q24" value="c"> Ekziston korelacion negativ.</label>
+  <label><input type="radio" name="q24" value="d"> Ekziston një prirje pozitive, por korelacioni nuk provon vetvetiu shkakësinë.</label>
+ </div>
+</div>
+<div class="question" data-q="25" data-answer="b">
+ <div class="qhead">
+  <span>25. Çfarë tregon mediana e një grupi të dhënash të renditura?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q25" value="a"> Vlerën që paraqitet më shpesh.</label>
+  <label><input type="radio" name="q25" value="b"> Vlerën e mesit, që ndan të dhënat në dy pjesë me numër të barabartë vlerash.</label>
+  <label><input type="radio" name="q25" value="c"> Diferencën ndërmjet vlerës më të madhe dhe më të vogël.</label>
+  <label><input type="radio" name="q25" value="d"> Shumën e të gjitha vlerave.</label>
+ </div>
+</div>
+<div class="question" data-q="26" data-answer="c">
+ <div class="qhead">
+  <span>26. Gjej modën e të dhënave: 4, 6, 7, 6, 8, 9, 6, 10.</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q26" value="a"> 4</label>
+  <label><input type="radio" name="q26" value="b"> 7</label>
+  <label><input type="radio" name="q26" value="c"> 6</label>
+  <label><input type="radio" name="q26" value="d"> 10</label>
+ </div>
+</div>
+<div class="question" data-q="27" data-answer="a">
+ <div class="qhead">
+  <span>27. Dy grupe të dhënash kanë të njëjtën medianë, por grupi A ka shtrirje më të madhe se grupi B. Çfarë tregon kjo?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q27" value="a"> Të dhënat e grupit A janë më të përhapura ndërmjet vlerës më të vogël dhe më të madhe.</label>
+  <label><input type="radio" name="q27" value="b"> Të gjitha vlerat e dy grupeve janë të njëjta.</label>
+  <label><input type="radio" name="q27" value="c"> Grupi A ka domosdoshmërisht mesatare më të madhe.</label>
+  <label><input type="radio" name="q27" value="d"> Grupi B ka gjithmonë më shumë të dhëna.</label>
+ </div>
+</div>
+<div class="question" data-q="28" data-answer="d">
+ <div class="qhead">
+  <span>28. Gjej shtrirjen e të dhënave: 12, 15, 18, 21, 27, 30.</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q28" value="a"> 12</label>
+  <label><input type="radio" name="q28" value="b"> 15</label>
+  <label><input type="radio" name="q28" value="c"> 21</label>
+  <label><input type="radio" name="q28" value="d"> 18</label>
+ </div>
+</div>
+<div class="question" data-q="29" data-answer="b">
+ <div class="qhead">
+  <span>29. Dy grupe kanë të njëjtën mesatare, por njëri grup ka vlera shumë më të larguara nga njëra-tjetra. Cili tregues ndihmon për të krahasuar përhapjen e të dhënave?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q29" value="a"> Vetëm moda.</label>
+  <label><input type="radio" name="q29" value="b"> Shtrirja dhe masat e tjera të shpërndarjes.</label>
+  <label><input type="radio" name="q29" value="c"> Vetëm numri i të dhënave.</label>
+  <label><input type="radio" name="q29" value="d"> Vetëm vlera më e vogël.</label>
+ </div>
+</div>
+<div class="question" data-q="30" data-answer="c">
+ <div class="qhead">
+  <span>30. Cili pohim dallon saktë medianën nga moda?</span>
+  <span class="points">5 pikë</span>
+ </div>
+ <div class="options">
+  <label><input type="radio" name="q30" value="a"> Mediana është gjithmonë vlera më e madhe, ndërsa moda më e vogla.</label>
+  <label><input type="radio" name="q30" value="b"> Mediana dhe moda janë gjithmonë e njëjta vlerë.</label>
+  <label><input type="radio" name="q30" value="c"> Mediana është vlera qendrore e të dhënave të renditura, ndërsa moda është vlera që shfaqet më shpesh.</label>
+  <label><input type="radio" name="q30" value="d"> Moda është diferenca ndërmjet vlerës më të madhe dhe më të vogël.</label>
+ </div>
+</div>
+
+Përditëso edhe JavaScript-in e korrigjimit automatik duke zëvendësuar objektin answers dhe funksionin gradeTest() me këtë version:
+
+const answers = {
+ q1:"b", q2:"c", q3:"a", q4:"d", q5:"b",
+ q6:"c", q7:"a", q8:"d", q9:"c", q10:"b",
+ q11:"a", q12:"d", q13:"b", q14:"c", q15:"a",
+ q16:"c", q17:"b", q18:"a", q19:"d", q20:"c",
+ q21:"b", q22:"c", q23:"a", q24:"d", q25:"b",
+ q26:"c", q27:"a", q28:"d", q29:"b", q30:"c"
+};
+function gradeTest(){
+ const total=30;
+ let correct=0;
+ let unanswered=0;
+ const details=document.getElementById("details");
+ details.innerHTML="";
+ for(let i=1;i<=total;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  const item=document.querySelector('[data-q="'+i+'"]');
+  const title=item.querySelector(".qhead span").textContent;
+  const line=document.createElement("div");
+  line.className="feedback";
+  if(!selected){
+   unanswered++;
+   line.classList.add("incorrect");
+   line.textContent="Pyetja "+i+": Pa përgjigje.";
+  }else if(selected.value===answers["q"+i]){
+   correct++;
+   line.classList.add("correct");
+   line.textContent="Pyetja "+i+": Përgjigje e saktë.";
+  }else{
+   line.classList.add("incorrect");
+   line.textContent="Pyetja "+i+": Përgjigje e pasaktë. "+title;
+  }
+  details.appendChild(line);
+ }
+ const points=correct*100/total;
+ let gradeText="";
+ if(points>=90) gradeText="Shkëlqyeshëm – zotërim shumë i mirë i njohurive.";
+ else if(points>=80) gradeText="Shumë mirë – njohuri të qëndrueshme.";
+ else if(points>=70) gradeText="Mirë – ka vend për përmirësim.";
+ else if(points>=60) gradeText="Mjaftueshëm – nevojitet përforcim.";
+ else gradeText="Nevojitet përforcim i mëtejshëm.";
+ const name=document.getElementById("student").value.trim() || "Nxënësi";
+ document.getElementById("studentResult").textContent="Nxënësi: "+name;
+ document.getElementById("score").textContent=
+  correct+" / "+total+" përgjigje të sakta – "+points.toFixed(1)+" pikë";
+ document.getElementById("grade").textContent=
+  gradeText+" Pa përgjigje: "+unanswered+".";
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.scrollIntoView({behavior:"smooth"});
+}
+
+Rezultati i ri: 30 pyetje, 150 pikë në total nëse ruan 5 pikë për pyetje. Për ta mbajtur totalin 100 pikë, duhet të ndryshosh pikëzimin në kod; funksioni i mësipërm e llogarit rezultatin në shkallën 100.
+</script>
+</body>
+</html>
