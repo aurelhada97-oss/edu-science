@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë 9 – Ndërtimi i shumëkëndëshave. Ndërtime gjeometrike, simulime interaktive dhe ushtrime të zgjidhura.">
+<title>Ndërtimi i shumëkëndëshave | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --white:#fff;
+  --text:#26384d;
+  --muted:#66788d;
+  --border:#dce7f1;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo{
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:var(--cyan);
+  color:var(--navy);
+  font-size:25px;
+}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+  color:white;text-decoration:none;
+  font-size:14px;font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#102b50,#145b9e 65%,#1684c5);
+  color:white;
+  padding:55px 7% 60px;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:2px solid rgba(69,214,197,.2);
+  border-radius:50%;
+  width:260px;height:260px;
+  right:8%;top:-100px;
+}
+.hero:after{
+  width:170px;height:170px;
+  right:11%;top:-55px;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:680px;color:#e2efff;font-size:17px}
+.hero-symbols{
+  margin-top:22px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.hero-symbols span{
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);
+  padding:7px 13px;border-radius:20px;
+  font-size:14px;
+}
+.container{max-width:1100px;margin:auto;padding:30px 5% 60px}
+.back{
+  display:inline-block;
+  color:var(--blue);
+  font-weight:700;
+  text-decoration:none;
+  margin-bottom:20px;
+}
+.back:hover{text-decoration:underline}
+.section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+}
+.section h2{
+  color:var(--navy);
+  margin:0 0 15px;
+  font-size:25px;
+}
+.section h3{color:#145b9e;margin-top:23px}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  padding:14px 17px;
+  border-radius:8px;
+  margin:15px 0;
+  font-size:17px;
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#e9faf7;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff6e7;
+  border-left:4px solid #e6a23c;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin:17px 0;
+}
+.mini-card{
+  background:#f7faff;
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:13px;
+}
+.mini-card h3{margin:0 0 8px;font-size:18px}
+.mini-card .symbol{
+  font-size:30px;color:var(--blue);font-weight:800;
+}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{
+  counter-increment:step;
+  position:relative;
+  padding:12px 12px 12px 53px;
+  margin:9px 0;
+  background:#f6f9fd;
+  border-radius:10px;
+}
+.steps li:before{
+  content:counter(step);
+  position:absolute;left:12px;top:10px;
+  width:28px;height:28px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--blue);color:white;font-weight:bold;
+}
+.diagram{
+  display:block;
+  width:100%;
+  max-width:570px;
+  height:auto;
+  margin:18px auto;
+  background:#fbfdff;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.simulator{
+  background:#f6faff;
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:14px;
+  margin:18px 0;
+}
+.simulator h3{margin-top:0}
+.controls{
+  display:flex;gap:15px;flex-wrap:wrap;
+  align-items:center;margin:12px 0;
+}
+.control{
+  flex:1 1 180px;
+  min-width:160px;
+}
+.control label{
+  display:block;font-weight:700;
+  color:var(--navy);font-size:14px;
+}
+input[type=range]{width:100%;accent-color:var(--blue);margin-top:8px}
+button{
+  border:0;border-radius:9px;
+  padding:10px 15px;
+  background:var(--blue);color:white;
+  font-weight:700;cursor:pointer;
+  font-size:14px;
+}
+button:hover{background:#0d5fae}
+button.secondary{background:var(--navy)}
+button.light{background:#e1edf8;color:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.sim-status{
+  background:white;border:1px solid var(--border);
+  border-radius:9px;padding:12px;margin-top:12px;
+  min-height:48px;
+}
+svg text{font-family:Arial,sans-serif}
+.canvas-wrap{width:100%;overflow:hidden}
+.sim-svg{
+  display:block;width:100%;height:auto;
+  background:white;border:1px solid var(--border);
+  border-radius:10px;touch-action:pan-y;
+}
+.solution{
+  background:#f8fbff;border:1px solid var(--border);
+  padding:16px;border-radius:12px;margin:13px 0;
+}
+.solution strong{color:var(--navy)}
+.exercise{
+  padding:15px 17px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  margin:12px 0;
+  background:#fff;
+}
+.exercise h4{margin:0 0 8px;color:#145b9e}
+.answer{
+  display:none;
+  margin-top:10px;
+  padding:10px 12px;
+  background:#e9faf7;
+  border-radius:8px;
+}
+.show-answer{margin-top:8px}
+.quiz-question{
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+.quiz-question p{font-weight:700}
+.quiz-question label{
+  display:block;margin:7px 0;
+  cursor:pointer;
+}
+#quizResult{
+  margin-top:17px;padding:15px;
+  border-radius:10px;display:none;
+  font-weight:700;
+}
+.summary li{margin:7px 0}
+footer{
+  background:var(--navy);color:#dceaff;
+  text-align:center;padding:25px 15px;
+  font-size:14px;
+}
+@media(max-width:600px){
+  header{padding:13px 5%}
+  nav{gap:10px}
+  nav a{font-size:12px}
+  .hero{padding:38px 6% 45px}
+  .container{padding:20px 4% 40px}
+  .section{padding:18px}
+  .section h2{font-size:22px}
+  .controls{gap:9px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">∑</div>
+    <div>EDU <span>SCIENCE</span></div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Matematikë · Klasa 9 · Kapitulli 1</div>
+    <h1>Ndërtimi i shumëkëndëshave</h1>
+    <p>
+      Eksplorojmë ndërtimin gjeometrik të shumëkëndëshave,
+      vetitë e tyre dhe përdorimin e vizores e kompasit për
+      të krijuar figura të sakta.
+    </p>
+    <div class="hero-symbols">
+      <span>△ Trekëndëshi</span>
+      <span>□ Katrori</span>
+      <span>⬠ Pesëkëndëshi</span>
+      <span>⬡ Gjashtëkëndëshi</span>
+    </div>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+<section class="section">
+  <h2>1. Çfarë është shumëkëndëshi?</h2>
+  <p>
+    Shumëkëndëshi është një figurë e rrafshët, e mbyllur,
+    e kufizuar nga segmente të drejtëza që quhen brinjë.
+    Segmentet lidhen në skajet e tyre dhe formojnë kulmet
+    e shumëkëndëshit.
+  </p>
+  <p>
+    Një shumëkëndësh ka po aq brinjë sa ka kulme.
+    Ai quhet sipas numrit të brinjëve që përmban.
+  </p>
+  <div class="grid">
+    <div class="mini-card">
+      <div class="symbol">△</div>
+      <h3>Trekëndëshi</h3>
+      <p>3 brinjë dhe 3 kulme.</p>
+    </div>
+    <div class="mini-card">
+      <div class="symbol">□</div>
+      <h3>Katërkëndëshi</h3>
+      <p>4 brinjë dhe 4 kulme.</p>
+    </div>
+    <div class="mini-card">
+      <div class="symbol">⬠</div>
+      <h3>Pesëkëndëshi</h3>
+      <p>5 brinjë dhe 5 kulme.</p>
+    </div>
+    <div class="mini-card">
+      <div class="symbol">⬡</div>
+      <h3>Gjashtëkëndëshi</h3>
+      <p>6 brinjë dhe 6 kulme.</p>
+    </div>
+  </div>
+  <h3>Shumëkëndëshat e rregullt dhe të parregullt</h3>
+  <p>
+    Shumëkëndëshi i rregullt ka të gjitha brinjët të barabarta
+    dhe të gjitha këndet e brendshme të barabarta.
+    Nëse nuk plotësohen të dyja këto kushte, shumëkëndëshi
+    është i parregullt.
+  </p>
+  <svg class="diagram" viewBox="0 0 560 210" role="img" aria-label="Krahasimi i shumëkëndëshit të rregullt dhe të parregullt">
+    <polygon points="135,30 205,80 178,160 92,160 65,80"
+      fill="#dff5f3" stroke="#1677d2" stroke-width="3"/>
+    <polygon points="395,35 475,65 450,155 365,170 335,90"
+      fill="#fff0d9" stroke="#e29b35" stroke-width="3"/>
+    <text x="135" y="190" text-anchor="middle" font-size="14" fill="#102b50" font-weight="bold">I rregullt</text>
+    <text x="405" y="190" text-anchor="middle" font-size="14" fill="#102b50" font-weight="bold">I parregullt</text>
+  </svg>
+  <div class="note">
+    <strong>Kujdes:</strong> Një shumëkëndësh me brinjë të barabarta
+    nuk është domosdoshmërisht i rregullt. Duhet të jenë të barabarta
+    edhe këndet e tij të brendshme.
+  </div>
+</section>
+<section class="section">
+  <h2>2. Vetitë që na ndihmojnë në ndërtim</h2>
+  <h3>Shuma e këndeve të brendshme</h3>
+  <p>
+    Një shumëkëndësh me n brinjë mund të ndahet në
+    (n − 2) trekëndësha duke tërhequr diagonalet nga një kulm.
+    Meqë shuma e këndeve të një trekëndëshi është 180°,
+    shuma e këndeve të brendshme të shumëkëndëshit është:
+  </p>
+  <div class="formula">
+    S = (n − 2) · 180°
+  </div>
+  <h3>Këndi i brendshëm i shumëkëndëshit të rregullt</h3>
+  <p>
+    Kur shumëkëndëshi është i rregullt, të gjitha këndet e
+    brendshme janë të barabarta. Prandaj:
+  </p>
+  <div class="formula">
+    α = [(n − 2) · 180°] / n
+  </div>
+  <h3>Këndi i jashtëm</h3>
+  <p>
+    Në një shumëkëndësh të rregullt, këndet e jashtme janë
+    të barabarta dhe shuma e tyre është 360°.
+  </p>
+  <div class="formula">
+    β = 360° / n
+  </div>
+  <div class="grid">
+    <div class="mini-card">
+      <h3>Trekëndëshi i rregullt</h3>
+      <p>n = 3</p>
+      <p>α = 60°</p>
+      <p>β = 120°? Jo. Këndi i jashtëm është 120°? </p>
+    </div>
+    <div class="mini-card">
+      <h3>Katrori</h3>
+      <p>n = 4</p>
+      <p>α = 90°</p>
+      <p>β = 90°</p>
+    </div>
+    <div class="mini-card">
+      <h3>Pesëkëndëshi i rregullt</h3>
+      <p>n = 5</p>
+      <p>α = 108°</p>
+      <p>β = 72°</p>
+    </div>
+    <div class="mini-card">
+      <h3>Gjashtëkëndëshi i rregullt</h3>
+      <p>n = 6</p>
+      <p>α = 120°</p>
+      <p>β = 60°</p>
+    </div>
+  </div>
+  <div class="note">
+    Për trekëndëshin e rregullt, këndi i brendshëm është 60°,
+    ndërsa këndi i jashtëm është 120°.
+  </div>
+</section>
+<section class="section">
+  <h2>3. Ndërtimi i shumëkëndëshave të rregullt</h2>
+  <p>
+    Për të ndërtuar një shumëkëndësh të rregullt, duhet të
+    përcaktojmë numrin e brinjëve, gjatësinë e brinjës ose
+    rrezen e rrethit rrethshkrues dhe këndet përkatëse.
+  </p>
+  <h3>Ndërtimi i trekëndëshit barabrinjës</h3>
+  <p>
+    Trekëndëshi barabrinjës ka tri brinjë të barabarta dhe
+    tri kënde prej 60°.
+  </p>
+  <ol class="steps">
+    <li>Vizatojmë segmentin AB me gjatësinë e kërkuar.</li>
+    <li>Me qendër në A dhe rreze AB vizatojmë një hark.</li>
+    <li>Me qendër në B dhe po të njëjtën rreze vizatojmë një hark tjetër.</li>
+    <li>Pika e prerjes së harqeve është kulmi C.</li>
+    <li>Bashkojmë A me C dhe B me C. Përftojmë trekëndëshin barabrinjës ABC.</li>
+  </ol>
+  <svg class="diagram" viewBox="0 0 500 260" role="img" aria-label="Ndërtimi i trekëndëshit barabrinjës">
+    <line x1="100" y1="205" x2="400" y2="205" stroke="#1677d2" stroke-width="3"/>
+    <path d="M100 205 A150 150 0 0 1 250 55" fill="none" stroke="#45b99e" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M400 205 A150 150 0 0 0 250 55" fill="none" stroke="#45b99e" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="100" y1="205" x2="250" y2="55" stroke="#1677d2" stroke-width="3"/>
+    <line x1="400" y1="205" x2="250" y2="55" stroke="#1677d2" stroke-width="3"/>
+    <circle cx="100" cy="205" r="4" fill="#102b50"/>
+    <circle cx="400" cy="205" r="4" fill="#102b50"/>
+    <circle cx="250" cy="55" r="4" fill="#102b50"/>
+    <text x="85" y="225" font-size="16" fill="#102b50">A</text>
+    <text x="405" y="225" font-size="16" fill="#102b50">B</text>
+    <text x="250" y="40" font-size="16" fill="#102b50">C</text>
+  </svg>
+  <h3>Ndërtimi i katrorit</h3>
+  <p>
+    Katrori ka katër brinjë të barabarta dhe katër kënde të
+    drejta. Diagonalet e tij janë të barabarta, pingule dhe
+    përgjysmojnë njëra-tjetrën.
+  </p>
+  <ol class="steps">
+    <li>Vizatojmë segmentin AB me gjatësinë e dhënë.</li>
+    <li>Ndërtojmë drejtëza pingule me AB në pikat A dhe B.</li>
+    <li>Në të njëjtën anë të AB shënojmë AD = AB dhe BC = AB.</li>
+    <li>Bashkojmë pikat C dhe D.</li>
+    <li>Kontrollojmë që të katër këndet janë 90° dhe të gjitha brinjët janë të barabarta.</li>
+  </ol>
+  <h3>Ndërtimi i pesëkëndëshit të rregullt</h3>
+  <p>
+    Pesëkëndëshi i rregullt ka pesë brinjë të barabarta.
+    Shuma e këndeve të brendshme është:
+  </p>
+  <div class="formula">
+    S = (5 − 2) · 180° = 540°
+  </div>
+  <p>
+    Këndi i brendshëm është 108°, ndërsa këndi i jashtëm
+    është 72°. Për ndërtimin e tij mund të përdorim
+    rrethin rrethshkrues dhe të ndajmë rrethin në pesë
+    harqe të barabarta nga 72°.
+  </p>
+  <div class="warning">
+    Jo çdo shumëkëndësh i rregullt mund të ndërtohet saktësisht
+    vetëm me vizore dhe kompas. Për shembull, pesëkëndëshi i
+    rregullt mund të ndërtohet, ndërsa shumëkëndëshi i rregullt
+    me 7 brinjë nuk mund të ndërtohet saktësisht me këto mjete
+    klasike. Në simulimin më poshtë përdorim llogaritje gjeometrike
+    për të paraqitur figurat.
+  </div>
+</section>
+<section class="section">
+  <h2>4. Simulim interaktiv – Ndërto shumëkëndëshin</h2>
+  <p>
+    Ndrysho numrin e brinjëve dhe rrezen e rrethit rrethshkrues.
+    Vëzhgo si ndryshon figura dhe si pozicionohen kulmet në rreth.
+  </p>
+  <div class="simulator">
+    <h3>Laboratori i shumëkëndëshave</h3>
+    <div class="controls">
+      <div class="control">
+        <label for="sides">Numri i brinjëve: <strong id="sideValue">5</strong></label>
+        <input type="range" id="sides" min="3" max="12" value="5">
+      </div>
+      <div class="control">
+        <label for="radius">Rrezja: <strong id="radiusValue">120</strong> njësi</label>
+        <input type="range" id="radius" min="65" max="145" value="120">
+      </div>
+      <div class="control">
+        <label for="rotation">Rrotullimi: <strong id="rotationValue">0°</strong></label>
+        <input type="range" id="rotation" min="-30" max="30" value="0">
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <svg id="polygonSVG" class="sim-svg" viewBox="0 0 440 350" aria-label="Simulim i shumëkëndëshit të rregullt">
+        <circle id="circumcircle" cx="220" cy="170" r="120"
+          fill="none" stroke="#a8bfd5" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <polygon id="regularPolygon" points=""
+          fill="#dff5f3" stroke="#1677d2" stroke-width="3"/>
+        <g id="vertices"></g>
+        <circle cx="220" cy="170" r="3" fill="#102b50"/>
+        <text x="230" y="185" font-size="12" fill="#102b50">O</text>
+      </svg>
+    </div>
+    <div class="sim-status" id="polygonInfo"></div>
+    <div class="controls">
+      <button id="showDiagonals" class="secondary">Shfaq diagonalet</button>
+      <button id="showAngles" class="light">Shfaq këndet</button>
+      <button id="resetPolygon" class="light">Rivendos</button>
+    </div>
+    <div class="sim-status" id="polygonDetails">
+      Zgjidh numrin e brinjëve për të eksploruar figurën.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>5. Simulim – Ndërtimi i gjashtëkëndëshit me kompas</h2>
+  <p>
+    Gjashtëkëndëshi i rregullt mund të ndërtohet duke përdorur
+    një veti të rëndësishme: brinja e gjashtëkëndëshit të
+    rregullt të brendashkruar në një rreth është e barabartë
+    me rrezen e rrethit.
+  </p>
+  <div class="formula">
+    AB = BC = CD = DE = EF = FA = R
+  </div>
+  <div class="simulator">
+    <h3>Ndërtimi hap pas hapi</h3>
+    <div class="canvas-wrap">
+      <svg id="hexSVG" class="sim-svg" viewBox="0 0 440 350" aria-label="Ndërtimi i gjashtëkëndëshit të rregullt">
+        <circle cx="220" cy="170" r="115" fill="none"
+          stroke="#a8bfd5" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <g id="hexArcs"></g>
+        <polygon id="hexPolygon" points="" fill="#dff5f3"
+          stroke="#1677d2" stroke-width="3"/>
+        <g id="hexPoints"></g>
+        <line x1="220" y1="170" x2="335" y2="170"
+          stroke="#e29b35" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="220" cy="170" r="3" fill="#102b50"/>
+        <text x="230" y="184" fill="#102b50" font-size="12">O</text>
+      </svg>
+    </div>
+    <div class="controls">
+      <button id="hexPrev" class="light">← Hapi para</button>
+      <button id="hexNext">Hapi tjetër →</button>
+      <button id="hexReset" class="secondary">Nga fillimi</button>
+    </div>
+    <div class="sim-status" id="hexStatus">
+      Hapi 0: Fillimisht kemi rrethin dhe përcaktojmë rrezen.
+    </div>
+  </div>
+  <h3>Shpjegimi matematikor</h3>
+  <p>
+    Duke përdorur kompasin me hapje të barabartë me rrezen,
+    shënojmë njëri pas tjetrit gjashtë pika në rreth.
+    Këto pika ndajnë rrethin në gjashtë harqe të barabarta.
+  </p>
+  <p>
+    Këndi qendror për secilin hark është:
+  </p>
+  <div class="formula">
+    360° : 6 = 60°
+  </div>
+  <p>
+    Trekëndëshat e formuar nga dy rreze dhe një brinjë e
+    gjashtëkëndëshit janë barabrinjës. Prandaj çdo brinjë
+    e gjashtëkëndëshit është e barabartë me rrezen.
+  </p>
+</section>
+<section class="section">
+  <h2>6. Shembuj të zgjidhur</h2>
+  <div class="solution">
+    <strong>Shembulli 1 – Këndi i brendshëm i një shumëkëndëshi të rregullt</strong>
+    <p>
+      Gjeni këndin e brendshëm të një tetëkëndëshi të rregullt.
+    </p>
+    <p><strong>Zgjidhje:</strong></p>
+    <p>Numri i brinjëve është n = 8.</p>
+    <p>S = (8 − 2) · 180° = 6 · 180° = 1080°.</p>
+    <p>Meqë tetëkëndëshi është i rregullt:</p>
+    <p>α = 1080° : 8 = 135°.</p>
+    <p><strong>Përgjigje: Çdo kënd i brendshëm është 135°.</strong></p>
+  </div>
+  <div class="solution">
+    <strong>Shembulli 2 – Gjetja e numrit të brinjëve</strong>
+    <p>
+      Një shumëkëndësh i rregullt ka kënd të jashtëm 45°.
+      Sa brinjë ka ai?
+    </p>
+    <p><strong>Zgjidhje:</strong></p>
+    <p>β = 360° : n</p>
+    <p>45° = 360° : n</p>
+    <p>n = 360° : 45° = 8.</p>
+    <p><strong>Përgjigje: Shumëkëndëshi ka 8 brinjë.</strong></p>
+  </div>
+  <div class="solution">
+    <strong>Shembulli 3 – Gjetja e brinjës së gjashtëkëndëshit</strong>
+    <p>
+      Një gjashtëkëndësh i rregullt është i brendashkruar
+      në një rreth me rreze 7 cm. Gjeni perimetrin e tij.
+    </p>
+    <p><strong>Zgjidhje:</strong></p>
+    <p>
+      Brinja e gjashtëkëndëshit të rregullt të brendashkruar
+      është e barabartë me rrezen e rrethit.
+    </p>
+    <p>a = R = 7 cm</p>
+    <p>P = 6 · a = 6 · 7 = 42 cm.</p>
+    <p><strong>Përgjigje: Perimetri është 42 cm.</strong></p>
+  </div>
+  <div class="solution">
+    <strong>Shembulli 4 – Kontrolli i mundësisë së ndërtimit</strong>
+    <p>
+      Një nxënës pretendon se një shumëkëndësh i rregullt
+      me kënd të brendshëm 150° është gjashtëkëndësh.
+      A është i saktë pretendimi?
+    </p>
+    <p><strong>Zgjidhje:</strong></p>
+    <p>
+      Për shumëkëndëshin e rregullt:
+      α = [(n − 2) · 180°] / n.
+    </p>
+    <p>150° = 180° − 360°/n</p>
+    <p>360°/n = 30°</p>
+    <p>n = 360° : 30° = 12.</p>
+    <p>
+      Pra, figura është dymbëdhjetëkëndësh i rregullt,
+      jo gjashtëkëndësh.
+    </p>
+    <p><strong>Përgjigje: Pretendimi është i pasaktë.</strong></p>
+  </div>
+</section>
+<section class="section">
+  <h2>7. Ushtrime për përforcimin e njohurive</h2>
+  <h3>Niveli bazë</h3>
+  <div class="exercise">
+    <h4>1. Plotësoni</h4>
+    <p>
+      Një shtatëkëndësh ka ______ brinjë dhe ______ kulme.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a1')">Shfaq përgjigjen</button>
+    <div class="answer" id="a1">7 brinjë dhe 7 kulme.</div>
+  </div>
+  <div class="exercise">
+    <h4>2. Llogaritni</h4>
+    <p>
+      Gjeni shumën e këndeve të brendshme të një gjashtëkëndëshi.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a2">
+      S = (6 − 2) · 180° = 720°.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>3. Gjeni këndin</h4>
+    <p>
+      Sa është këndi i brendshëm i një pesëkëndëshi të rregullt?
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a3">
+      S = 540°. α = 540° : 5 = 108°.
+    </div>
+  </div>
+  <h3>Niveli mesatar</h3>
+  <div class="exercise">
+    <h4>4. Përcaktoni numrin e brinjëve</h4>
+    <p>
+      Një shumëkëndësh i rregullt ka kënd të jashtëm 30°.
+      Gjeni numrin e brinjëve.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a4')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a4">
+      n = 360° : 30° = 12 brinjë.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>5. Gjeni perimetrin</h4>
+    <p>
+      Një pesëkëndësh i rregullt ka brinjën 8,4 cm.
+      Gjeni perimetrin.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a5')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a5">
+      P = 5 · 8,4 = 42 cm.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>6. Argumentoni</h4>
+    <p>
+      Pse këndi i jashtëm i një gjashtëkëndëshi të rregullt
+      është 60°?
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a6')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a6">
+      Shuma e këndeve të jashtme është 360°.
+      Meqë janë gjashtë kënde të barabarta:
+      360° : 6 = 60°.
+    </div>
+  </div>
+  <h3>Niveli i avancuar</h3>
+  <div class="exercise">
+    <h4>7. Problem me arsyetim</h4>
+    <p>
+      Një shumëkëndësh i rregullt ka shumën e këndeve të
+      brendshme 1980°. Gjeni numrin e brinjëve dhe masën
+      e secilit kënd të brendshëm.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a7')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a7">
+      (n − 2) · 180° = 1980°.
+      n − 2 = 11, prandaj n = 13.
+      α = 1980° : 13 ≈ 152,31°.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>8. Problem me rrethin rrethshkrues</h4>
+    <p>
+      Një gjashtëkëndësh i rregullt ka perimetrin 54 cm.
+      Gjeni rrezen e rrethit rrethshkrues.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a8')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a8">
+      a = 54 : 6 = 9 cm.
+      Në gjashtëkëndëshin e rregullt të brendashkruar,
+      R = a. Prandaj R = 9 cm.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>9. Ndërtim gjeometrik</h4>
+    <p>
+      Ndërtoni një trekëndësh barabrinjës me brinjë 6 cm
+      duke përdorur vetëm vizore dhe kompas. Shpjegoni
+      pse ndërtimi garanton tri brinjë të barabarta.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a9')">Shfaq argumentimin</button>
+    <div class="answer" id="a9">
+      Vizatohet AB = 6 cm. Me qendër A dhe B vizatohen
+      harqe me rreze 6 cm. Pika e prerjes C plotëson
+      AC = 6 cm dhe BC = 6 cm. Meqë AB = 6 cm,
+      atëherë AB = AC = BC.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>8. Situatë problemore</h2>
+  <p>
+    Një arkitekt planifikon një hapësirë pushimi në formën
+    e një gjashtëkëndëshi të rregullt. Hapësira duhet të
+    rrethohet me një bordurë dhe në qendër do të vendoset
+    një strukturë rrethore.
+  </p>
+  <p>
+    Nëse rrezja e strukturës rrethore është 5 m dhe
+    gjashtëkëndëshi është i brendashkruar në këtë rreth:
+  </p>
+  <ol>
+    <li>Gjeni gjatësinë e secilës brinjë të gjashtëkëndëshit.</li>
+    <li>Gjeni gjatësinë e bordurës që nevojitet për ta rrethuar.</li>
+    <li>Gjeni masën e këndit të brendshëm të gjashtëkëndëshit.</li>
+    <li>Argumentoni pse të gjashtë brinjët janë të barabarta.</li>
+  </ol>
+  <div class="note">
+    <strong>Zgjidhje orientuese:</strong><br>
+    a = R = 5 m.<br>
+    P = 6 · 5 = 30 m.<br>
+    α = [(6 − 2) · 180°] : 6 = 120°.<br>
+    Secila brinjë është e barabartë me rrezen,
+    sepse gjashtëkëndëshi i rregullt ndahet në gjashtë
+    trekëndësha barabrinjës me kulm në qendrën e rrethit.
+  </div>
+</section>
+<section class="section">
+  <h2>9. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <p>1. Sa është shuma e këndeve të brendshme të një pesëkëndëshi?</p>
+      <label><input type="radio" name="q1" value="a"> 360°</label>
+      <label><input type="radio" name="q1" value="b"> 540°</label>
+      <label><input type="radio" name="q1" value="c"> 720°</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Sa është këndi i jashtëm i një dhjetëkëndëshi të rregullt?</p>
+      <label><input type="radio" name="q2" value="a"> 36°</label>
+      <label><input type="radio" name="q2" value="b"> 45°</label>
+      <label><input type="radio" name="q2" value="c"> 72°</label>
+    </div>
+    <div class="quiz-question">
+      <p>3. Sa është këndi i brendshëm i një gjashtëkëndëshi të rregullt?</p>
+      <label><input type="radio" name="q3" value="a"> 108°</label>
+      <label><input type="radio" name="q3" value="b"> 120°</label>
+      <label><input type="radio" name="q3" value="c"> 135°</label>
+    </div>
+    <div class="quiz-question">
+      <p>4. Një shumëkëndësh i rregullt ka kënd të jashtëm 40°. Sa brinjë ka?</p>
+      <label><input type="radio" name="q4" value="a"> 8</label>
+      <label><input type="radio" name="q4" value="b"> 9</label>
+      <label><input type="radio" name="q4" value="c"> 10</label>
+    </div>
+    <div class="quiz-question">
+      <p>5. Sa është perimetri i një tetëkëndëshi të rregullt me brinjë 4 cm?</p>
+      <label><input type="radio" name="q5" value="a"> 24 cm</label>
+      <label><input type="radio" name="q5" value="b"> 32 cm</label>
+      <label><input type="radio" name="q5" value="c"> 36 cm</label>
+    </div>
+    <div class="quiz-question">
+      <p>6. Sa është këndi qendror i një gjashtëkëndëshi të rregullt të brendashkruar?</p>
+      <label><input type="radio" name="q6" value="a"> 45°</label>
+      <label><input type="radio" name="q6" value="b"> 60°</label>
+      <label><input type="radio" name="q6" value="c"> 90°</label>
+    </div>
+    <div class="quiz-question">
+      <p>7. Cila veti lidh brinjën e gjashtëkëndëshit të rregullt me rrezen e rrethit rrethshkrues?</p>
+      <label><input type="radio" name="q7" value="a"> Brinja është dyfishi i rrezes.</label>
+      <label><input type="radio" name="q7" value="b"> Brinja është gjysma e rrezes.</label>
+      <label><input type="radio" name="q7" value="c"> Brinja është e barabartë me rrezen.</label>
+    </div>
+    <div class="quiz-question">
+      <p>8. Cili kusht duhet të plotësohet që një shumëkëndësh të jetë i rregullt?</p>
+      <label><input type="radio" name="q8" value="a"> Të ketë vetëm brinjë të barabarta.</label>
+      <label><input type="radio" name="q8" value="b"> Të ketë brinjë dhe kënde të barabarta.</label>
+      <label><input type="radio" name="q8" value="c"> Të ketë vetëm kënde të barabarta.</label>
+    </div>
+    <button type="submit">Kontrollo përgjigjet</button>
+    <button type="button" class="light" onclick="resetQuiz()">Rifillo kuizin</button>
+  </form>
+  <div id="quizResult"></div>
+</section>
+<section class="section">
+  <h2>10. Përmbledhje</h2>
+  <ul class="summary">
+    <li>Shumëkëndëshi është figurë e mbyllur e formuar nga segmente të drejtëza.</li>
+    <li>Shumëkëndëshi i rregullt ka brinjë dhe kënde të barabarta.</li>
+    <li>Shuma e këndeve të brendshme është S = (n − 2) · 180°.</li>
+    <li>Këndi i brendshëm i shumëkëndëshit të rregullt është α = [(n − 2) · 180°] / n.</li>
+    <li>Këndi i jashtëm i shumëkëndëshit të rregullt është β = 360° / n.</li>
+    <li>Gjashtëkëndëshi i rregullt i brendashkruar ka brinjën të barabartë me rrezen e rrethit.</li>
+    <li>Vizorja dhe kompasi përdoren për ndërtime të sakta gjeometrike.</li>
+  </ul>
+</section>
+<section class="section">
+  <h2>11. Detyrë shtëpie</h2>
+  <ol>
+    <li>Ndërtoni një trekëndësh barabrinjës me brinjë 5 cm.</li>
+    <li>Ndërtoni një katror me brinjë 4 cm dhe vizatoni diagonalet e tij.</li>
+    <li>Llogaritni këndin e brendshëm të një nëntëkëndëshi të rregullt.</li>
+    <li>Një shumëkëndësh i rregullt ka kënd të brendshëm 160°. Gjeni numrin e brinjëve.</li>
+    <li>Shpjegoni me argumentim pse brinja e gjashtëkëndëshit të rregullt të brendashkruar në rreth është e barabartë me rrezen.</li>
+  </ol>
+</section>
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+/* SHFAQJA E PËRGJIGJEVE */
+function toggleAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+/* SIMULIMI I SHUMËKËNDËSHIT */
+const sides=document.getElementById("sides");
+const radius=document.getElementById("radius");
+const rotation=document.getElementById("rotation");
+const polygon=document.getElementById("regularPolygon");
+const circumcircle=document.getElementById("circumcircle");
+const vertices=document.getElementById("vertices");
+const polygonInfo=document.getElementById("polygonInfo");
+const polygonDetails=document.getElementById("polygonDetails");
+let diagonalsVisible=false;
+let anglesVisible=false;
+function polygonPoints(n,r,rot){
+  const cx=220,cy=170;
+  const pts=[];
+  for(let i=0;i<n;i++){
+    const a=(-Math.PI/2)+(2*Math.PI*i/n)+(rot*Math.PI/180);
+    pts.push({
+      x:cx+r*Math.cos(a),
+      y:cy+r*Math.sin(a)
+    });
+  }
+  return pts;
+}
+function updatePolygon(){
+  const n=Number(sides.value);
+  const r=Number(radius.value);
+  const rot=Number(rotation.value);
+  const pts=polygonPoints(n,r,rot);
+  document.getElementById("sideValue").textContent=n;
+  document.getElementById("radiusValue").textContent=r;
+  document.getElementById("rotationValue").textContent=rot+"°";
+  polygon.setAttribute("points",pts.map(p=>p.x+","+p.y).join(" "));
+  circumcircle.setAttribute("r",r);
+  vertices.innerHTML="";
+  pts.forEach((p,i)=>{
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",p.x);
+    c.setAttribute("cy",p.y);
+    c.setAttribute("r","4");
+    c.setAttribute("fill","#e29b35");
+    vertices.appendChild(c);
+    const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+    t.setAttribute("x",p.x+7);
+    t.setAttribute("y",p.y-7);
+    t.setAttribute("font-size","12");
+    t.setAttribute("font-weight","bold");
+    t.setAttribute("fill","#102b50");
+    t.textContent=String.fromCharCode(65+i);
+    vertices.appendChild(t);
+  });
+  const sum=(n-2)*180;
+  const internal=sum/n;
+  const external=360/n;
+  polygonInfo.innerHTML=
+    "<strong>"+n+"-këndësh i rregullt</strong><br>"+
+    "Shuma e këndeve të brendshme: "+sum+"°<br>"+
+    "Çdo kënd i brendshëm: "+internal.toFixed(2)+"°<br>"+
+    "Çdo kënd i jashtëm: "+external.toFixed(2)+"°";
+  let extra="";
+  if(diagonalsVisible){
+    for(let i=0;i<n;i++){
+      for(let j=i+1;j<n;j++){
+        if(j===i+1 || (i===0 && j===n-1)) continue;
+        const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+        line.setAttribute("x1",pts[i].x);
+        line.setAttribute("y1",pts[i].y);
+        line.setAttribute("x2",pts[j].x);
+        line.setAttribute("y2",pts[j].y);
+        line.setAttribute("stroke","#e29b35");
+        line.setAttribute("stroke-width","1.5");
+        line.setAttribute("stroke-dasharray","4 4");
+        vertices.appendChild(line);
+      }
+    }
+    extra+=" Diagonalet janë shfaqur.";
+  }
+  if(anglesVisible){
+    extra+=" Këndi i brendshëm në çdo kulm është "+internal.toFixed(2)+"°.";
+  }
+  polygonDetails.textContent=extra || "Ndrysho parametrat për të vëzhguar figurën.";
+}
+[sides,radius,rotation].forEach(el=>el.addEventListener("input",updatePolygon));
+document.getElementById("showDiagonals").addEventListener("click",function(){
+  diagonalsVisible=!diagonalsVisible;
+  this.textContent=diagonalsVisible?"Fshih diagonalet":"Shfaq diagonalet";
+  updatePolygon();
+});
+document.getElementById("showAngles").addEventListener("click",function(){
+  anglesVisible=!anglesVisible;
+  this.textContent=anglesVisible?"Fshih informacionin e këndeve":"Shfaq këndet";
+  updatePolygon();
+});
+document.getElementById("resetPolygon").addEventListener("click",()=>{
+  sides.value=5;
+  radius.value=120;
+  rotation.value=0;
+  diagonalsVisible=false;
+  anglesVisible=false;
+  document.getElementById("showDiagonals").textContent="Shfaq diagonalet";
+  document.getElementById("showAngles").textContent="Shfaq këndet";
+  updatePolygon();
+});
+/* SIMULIMI I GJASHTËKËNDËSHIT */
+const hexPolygon=document.getElementById("hexPolygon");
+const hexPoints=document.getElementById("hexPoints");
+const hexArcs=document.getElementById("hexArcs");
+const hexStatus=document.getElementById("hexStatus");
+let hexStep=0;
+const hexDescriptions=[
+  "Hapi 0: Vizatojmë rrethin dhe përcaktojmë qendrën O. Hapja e kompasit do të jetë e barabartë me rrezen.",
+  "Hapi 1: Shënojmë pikën A në rreth. Ajo do të jetë kulmi i parë i gjashtëkëndëshit.",
+  "Hapi 2: Pa ndryshuar hapjen e kompasit, me qendër në A shënojmë pikën B në rreth.",
+  "Hapi 3: Përsërisim veprimin me qendër në B dhe shënojmë pikën C.",
+  "Hapi 4: Me të njëjtën hapje shënojmë pikën D.",
+  "Hapi 5: Vazhdojmë ndërtimin duke shënuar pikën E.",
+  "Hapi 6: Shënojmë pikën F. Kemi përftuar gjashtë pika të baraslarguara në rreth.",
+  "Hapi 7: Bashkojmë kulmet A, B, C, D, E dhe F. Përftojmë gjashtëkëndëshin e rregullt."
+];
+function renderHex(){
+  const cx=220,cy=170,r=115;
+  const pts=[];
+  for(let i=0;i<6;i++){
+    const a=-Math.PI/2+i*Math.PI/3;
+    pts.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)});
+  }
+  hexPoints.innerHTML="";
+  hexArcs.innerHTML="";
+  const visibleCount=hexStep===0?0:Math.min(hexStep,6);
+  const visiblePts=pts.slice(0,visibleCount);
+  if(hexStep>=7){
+    hexPolygon.setAttribute("points",pts.map(p=>p.x+","+p.y).join(" "));
+  }else if(hexStep>=2){
+    hexPolygon.setAttribute("points",visiblePts.map(p=>p.x+","+p.y).join(" "));
+  }else{
+    hexPolygon.setAttribute("points","");
+  }
+  visiblePts.forEach((p,i)=>{
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",p.x);
+    c.setAttribute("cy",p.y);
+    c.setAttribute("r","5");
+    c.setAttribute("fill","#e29b35");
+    hexPoints.appendChild(c);
+    const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+    t.setAttribute("x",p.x+8);
+    t.setAttribute("y",p.y-8);
+    t.setAttribute("font-size","13");
+    t.setAttribute("font-weight","bold");
+    t.setAttribute("fill","#102b50");
+    t.textContent=String.fromCharCode(65+i);
+    hexPoints.appendChild(t);
+  });
+  if(hexStep>=7){
+    pts.forEach((p,i)=>{
+      const next=pts[(i+1)%6];
+      const midX=(p.x+next.x)/2;
+      const midY=(p.y+next.y)/2;
+      const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+      line.setAttribute("x1",cx);
+      line.setAttribute("y1",cy);
+      line.setAttribute("x2",midX);
+      line.setAttribute("y2",midY);
+      line.setAttribute("stroke","#45b99e");
+      line.setAttribute("stroke-width","1.3");
+      line.setAttribute("stroke-dasharray","4 4");
+      hexArcs.appendChild(line);
+    });
+  }
+  hexStatus.textContent=hexDescriptions[hexStep];
+  document.getElementById("hexPrev").disabled=hexStep===0;
+  document.getElementById("hexNext").disabled=hexStep===7;
+}
+document.getElementById("hexNext").addEventListener("click",()=>{
+  if(hexStep<7){hexStep++;renderHex();}
+});
+document.getElementById("hexPrev").addEventListener("click",()=>{
+  if(hexStep>0){hexStep--;renderHex();}
+});
+document.getElementById("hexReset").addEventListener("click",()=>{
+  hexStep=0;renderHex();
+});
+/* KUIZI */
+const answers={
+  q1:"b",
+  q2:"a",
+  q3:"b",
+  q4:"b",
+  q5:"b",
+  q6:"b",
+  q7:"c",
+  q8:"b"
+};
+document.getElementById("quizForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=8;i++){
+    const selected=this.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  if(unanswered>0){
+    result.style.background="#fff6e7";
+    result.textContent="Ke lënë pa përgjigje "+unanswered+" pyetje. Plotëso të gjitha pyetjet dhe kontrollo përsëri.";
+    return;
+  }
+  let message="";
+  if(score===8) message="Shkëlqyeshëm! I ke zotëruar shumë mirë konceptet.";
+  else if(score>=6) message="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  else if(score>=4) message="Rezultat mesatar. Kthehu te shpjegimet dhe provo përsëri.";
+  else message="Duhet më shumë përforcim. Rishiko formulat dhe simulimet.";
+  result.style.background=score>=6?"#e9faf7":"#fff6e7";
+  result.innerHTML="Rezultati: "+score+" / 8<br>"+message;
+});
+function resetQuiz(){
+  document.getElementById("quizForm").reset();
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+}
+updatePolygon();
+renderHex();
+</script>
+</body>
+</html>
