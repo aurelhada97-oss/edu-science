@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Skatergrafi dhe korelacioni – Matematikë 9 në EDU SCIENCE. Eksploro të dhënat, interpreto grafikët dhe zbulo lidhjet statistikore përmes simulimeve interaktive.">
+<title>Skatergrafi dhe Korelacioni | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#35c5e8;
+  --light:#edf4fc;
+  --text:#26364b;
+  --muted:#718096;
+  --green:#16a085;
+  --orange:#f0a43c;
+  --red:#e05b65;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:16px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-size:23px;font-weight:bold;
+}
+.brand h1{font-size:21px;letter-spacing:1px}
+.tagline{font-size:12px;color:#c7d9ed}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap}
+.nav-links a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+.nav-links a:hover{color:var(--cyan)}
+.hero{
+  position:relative;overflow:hidden;
+  padding:48px 7%;
+  min-height:350px;
+  display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:30px;color:white;
+  background:
+    radial-gradient(circle at 80% 35%,rgba(53,197,232,.23),transparent 28%),
+    linear-gradient(120deg,#102b50,#145b9b 65%,#1677d2);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;opacity:.12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+.hero-content,.hero-visual{position:relative;z-index:1}
+.hero-label{
+  display:inline-block;padding:6px 14px;border-radius:30px;
+  background:rgba(53,197,232,.16);
+  border:1px solid rgba(53,197,232,.5);
+  color:#8de8ff;font-size:12px;font-weight:bold;margin-bottom:15px;
+}
+.hero h2{font-size:clamp(29px,4vw,45px);line-height:1.15;margin-bottom:15px}
+.hero p{max-width:530px;color:#d9e9f8;font-size:16px}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.hero-visual svg{width:100%;max-width:450px;height:auto;filter:drop-shadow(0 12px 20px rgba(0,0,0,.2))}
+.container{width:88%;max-width:1250px;margin:32px auto}
+.panel{
+  background:white;border:1px solid #e5edf6;border-radius:19px;
+  padding:25px;margin-bottom:23px;
+  box-shadow:0 7px 25px rgba(16,43,80,.06);
+}
+.section-title{
+  display:flex;align-items:center;gap:11px;
+  color:var(--navy);font-size:22px;margin-bottom:18px;
+  padding-bottom:12px;border-bottom:2px solid #eaf1f8;
+}
+.section-title span{
+  width:39px;height:39px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:#e5f3ff;color:var(--blue);font-size:20px;
+}
+h3{color:var(--navy)}
+p{margin-bottom:11px}
+.intro-box{
+  background:linear-gradient(135deg,#e9f5ff,#f6fbff);
+  border-left:5px solid var(--blue);
+  padding:20px;border-radius:13px;margin-bottom:20px;
+}
+.intro-box h3{margin-bottom:9px;color:var(--blue)}
+.question{
+  background:#fff8e9;border:1px solid #f4dfb2;
+  padding:15px;border-radius:12px;margin-top:13px;
+}
+.question strong{color:#946318}
+.results{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+}
+.result{
+  padding:17px;border-radius:13px;background:#f5f8fc;
+  border:1px solid #e6eef7;
+}
+.result .level{
+  display:inline-block;padding:4px 9px;border-radius:20px;
+  background:#e1f1ff;color:var(--blue);
+  font-size:11px;font-weight:bold;margin-bottom:9px;
+}
+.result p{font-size:13px;margin:0}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info-card{
+  background:#f5f8fc;border:1px solid #e5edf6;
+  padding:19px;border-radius:14px;
+}
+.info-card h3{font-size:17px;margin-bottom:9px}
+.info-card p{font-size:14px}
+.formula-box{
+  text-align:center;background:#102b50;color:#8de8ff;
+  padding:17px;border-radius:13px;font-size:21px;
+  font-weight:bold;margin:15px 0;
+}
+.note{
+  background:#eef8f6;border-left:4px solid var(--green);
+  padding:14px;border-radius:9px;margin:13px 0;font-size:14px;
+}
+.warning{
+  background:#fff4ed;border-left:4px solid var(--orange);
+  padding:14px;border-radius:9px;margin:13px 0;font-size:14px;
+}
+.example{
+  background:#f8fbff;border:1px solid #dce9f7;
+  border-radius:14px;padding:19px;margin:15px 0;
+}
+.example h3{font-size:17px;margin-bottom:9px;color:var(--blue)}
+.step{
+  padding:10px 13px;margin:8px 0;border-left:3px solid var(--cyan);
+  background:white;border-radius:7px;font-size:14px;
+}
+.table-wrap{overflow-x:auto;margin:13px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #dce6f1;padding:10px;text-align:center}
+th{background:#eaf4ff;color:var(--navy)}
+tr:nth-child(even) td{background:#f8fbff}
+.chart-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  align-items:center;margin-top:15px;
+}
+.chart-card{
+  background:#f7faff;border:1px solid #e2ebf5;
+  padding:13px;border-radius:14px;
+}
+.chart-card svg{width:100%;height:auto;display:block}
+.chart-caption{text-align:center;font-size:12px;color:var(--muted);margin-top:7px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:10px}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.simulator{
+  background:linear-gradient(135deg,#f0f7ff,#f8fbff);
+  border:1px solid #dbe9f7;border-radius:16px;padding:20px;
+}
+.simulator h3{font-size:19px;margin-bottom:8px}
+.simulator p{font-size:14px}
+.sim-controls{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+button{
+  border:0;border-radius:9px;padding:11px 16px;
+  font-weight:bold;font-size:13px;cursor:pointer;
+  transition:.2s;
+}
+button:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--blue);color:white}
+.btn-secondary{background:#e2effc;color:var(--navy)}
+.btn-green{background:var(--green);color:white}
+.btn-orange{background:#f0a43c;color:#fff}
+.sim-chart{
+  background:white;border:1px solid #dce7f3;
+  border-radius:13px;padding:10px;margin-top:13px;
+}
+.sim-chart svg{width:100%;height:auto;display:block}
+.sim-result{
+  padding:14px;border-radius:11px;background:#e9f5ff;
+  margin-top:13px;font-size:14px;
+}
+.sim-result strong{color:var(--blue)}
+.sim-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;
+}
+.stat{
+  background:white;border:1px solid #e1eaf4;border-radius:10px;
+  text-align:center;padding:12px;
+}
+.stat strong{display:block;font-size:19px;color:var(--blue)}
+.stat span{font-size:11px;color:var(--muted)}
+.exercise{
+  padding:17px;border:1px solid #e2eaf4;
+  border-radius:13px;margin:12px 0;background:#fbfdff;
+}
+.exercise h3{font-size:16px;margin-bottom:8px}
+.level-tag{
+  display:inline-block;padding:4px 9px;border-radius:20px;
+  font-size:11px;font-weight:bold;margin-bottom:8px;
+}
+.basic{background:#e7f6ee;color:#168354}
+.medium{background:#fff4d9;color:#9a6b13}
+.advanced{background:#fce9ed;color:#b73f51}
+.solution{
+  margin-top:10px;padding:12px;background:#eef8f6;
+  border-radius:9px;font-size:13px;display:none;
+}
+.solution.show{display:block}
+.quiz-question{
+  padding:16px;border:1px solid #e1eaf4;
+  border-radius:12px;margin:13px 0;background:#fbfdff;
+}
+.quiz-question p{font-weight:bold;margin-bottom:9px}
+.quiz-question label{display:block;padding:5px 0;font-size:14px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+.quiz-feedback{font-size:13px;margin-top:7px;font-weight:bold}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.score-box{
+  display:none;background:#eaf5ff;border:1px solid #c9e3fa;
+  border-radius:13px;padding:18px;margin-top:17px;text-align:center;
+}
+.score-box strong{font-size:27px;color:var(--blue)}
+.summary-list{padding-left:22px}
+.summary-list li{margin:8px 0}
+footer{
+  background:var(--navy);color:white;text-align:center;
+  padding:27px 15px;margin-top:40px;
+}
+footer h3{color:white;font-size:19px}
+footer p{color:#c7d9ed;font-size:13px;margin:5px 0}
+.back{
+  display:inline-block;margin-top:22px;color:var(--blue);
+  text-decoration:none;font-weight:bold;font-size:14px;
+}
+.back:hover{text-decoration:underline}
+@media(max-width:850px){
+  .container{width:92%}
+  .results{grid-template-columns:1fr}
+  .content-grid,.chart-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .topbar{flex-direction:column;text-align:center;padding:15px}
+  .nav-links{justify-content:center;gap:16px}
+  .hero{grid-template-columns:1fr;text-align:center;padding:36px 6%}
+  .hero p{margin:auto}
+  .hero-visual svg{max-width:340px}
+  .panel{padding:18px}
+  .sim-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">📊</div>
+    <div>
+      <h1>EDU SCIENCE</h1>
+      <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html">Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="fizike.html">Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-label">MATEMATIKË • KLASA 9 • KAPITULLI 3</span>
+    <h2>Zbulo lidhjet që fshihen në të dhëna!</h2>
+    <p>
+      A lidhet koha e studimit me rezultatin në test?
+      A rritet temperatura kur rritet shitja e akulloreve?
+      Përdor skatergrafin për të zbuluar modele, për të analizuar
+      të dhënat dhe për të interpretuar korelacionin.
+    </p>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 440 300" role="img" aria-label="Skatergraf me pika dhe vijë prirjeje">
+      <defs>
+        <linearGradient id="lineGlow" x1="0" x2="1">
+          <stop offset="0%" stop-color="#35c5e8"/>
+          <stop offset="100%" stop-color="#ffd166"/>
+        </linearGradient>
+      </defs>
+      <rect x="30" y="15" width="380" height="250" rx="18" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.18)"/>
+      <g stroke="rgba(255,255,255,.19)" stroke-width="1">
+        <path d="M65 45V235 M115 45V235 M165 45V235 M215 45V235 M265 45V235 M315 45V235 M365 45V235"/>
+        <path d="M65 45H385 M65 85H385 M65 125H385 M65 165H385 M65 205H385"/>
+      </g>
+      <path d="M65 235H390 M65 235V35" stroke="#dceeff" stroke-width="3"/>
+      <path d="M85 215L355 60" stroke="url(#lineGlow)" stroke-width="4" stroke-dasharray="8 5"/>
+      <g fill="#8de8ff" stroke="#fff" stroke-width="2">
+        <circle cx="95" cy="208" r="6"/><circle cx="125" cy="195" r="6"/>
+        <circle cx="155" cy="183" r="6"/><circle cx="185" cy="166" r="6"/>
+        <circle cx="215" cy="151" r="6"/><circle cx="245" cy="135" r="6"/>
+        <circle cx="275" cy="119" r="6"/><circle cx="305" cy="99" r="6"/>
+        <circle cx="345" cy="75" r="6"/>
+      </g>
+      <text x="218" y="285" fill="#d9e9f8" font-size="13" text-anchor="middle">Ndryshorja X</text>
+      <text x="18" y="140" fill="#d9e9f8" font-size="13" transform="rotate(-90 18 140)" text-anchor="middle">Ndryshorja Y</text>
+      <text x="285" y="42" fill="#ffd166" font-size="13" font-weight="bold">Prirje pozitive ↗</text>
+    </svg>
+  </div>
+</section>
+<main class="container">
+<section class="panel">
+  <h2 class="section-title"><span>🎯</span> Situata problemore – A ekziston një lidhje?</h2>
+  <div class="intro-box">
+    <h3>Eksperimenti i klasës</h3>
+    <p>
+      Një grup nxënësish regjistroi sa orë studion secili gjatë javës
+      dhe pikët që mori në një test matematike. Ata duan të kuptojnë
+      nëse nxënësit që studiojnë më shumë priren të marrin rezultate më të larta.
+    </p>
+    <p>
+      Të dhënat e mëposhtme janë shembull ilustrues, jo rezultate të një studimi real.
+    </p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Nxënësi</th><th>Orë studimi (X)</th><th>Pikët në test (Y)</th></tr>
+      <tr><td>A</td><td>1</td><td>42</td></tr>
+      <tr><td>B</td><td>2</td><td>48</td></tr>
+      <tr><td>C</td><td>3</td><td>55</td></tr>
+      <tr><td>D</td><td>4</td><td>59</td></tr>
+      <tr><td>E</td><td>5</td><td>67</td></tr>
+      <tr><td>F</td><td>6</td><td>72</td></tr>
+      <tr><td>G</td><td>7</td><td>78</td></tr>
+    </table>
+  </div>
+  <div class="question">
+    <strong>Mendo:</strong>
+    <p>
+      Çfarë modeli vëren në të dhëna? A mund të themi se ekziston
+      një lidhje ndërmjet orëve të studimit dhe pikëve në test?
+      Si mund ta paraqesim këtë lidhje në mënyrë vizuale?
+    </p>
+  </div>
+  <p style="margin-top:15px">
+    Për t'iu përgjigjur këtyre pyetjeve, përdorim një grafik të veçantë
+    të quajtur <strong>skatergraf</strong>.
+  </p>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>🏁</span> Rezultatet e të nxënit</h2>
+  <div class="results">
+    <div class="result">
+      <span class="level">Niveli bazë</span>
+      <p>
+        Përkufizon skatergrafin, identifikon dy ndryshoret
+        dhe vendos pikat në sistemin koordinativ sipas çifteve të të dhënave.
+      </p>
+    </div>
+    <div class="result">
+      <span class="level">Niveli mesatar</span>
+      <p>
+        Interpreton korelacionin pozitiv, negativ dhe mungesën e
+        korelacionit; përshkruan drejtimin dhe forcën e lidhjes së dukshme.
+      </p>
+    </div>
+    <div class="result">
+      <span class="level">Niveli i avancuar</span>
+      <p>
+        Analizon shpërndarjen e pikave, vlerëson vijën e prirjes,
+        dallon pikat e veçuara dhe argumenton kufizimet e përfundimeve statistikore.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>📘</span> 1. Çfarë është skatergrafi?</h2>
+  <p>
+    <strong>Skatergrafi</strong> (grafiku i shpërndarjes) është një paraqitje
+    grafike e të dhënave që përdoret për të studiuar lidhjen ndërmjet
+    dy ndryshoreve numerike.
+  </p>
+  <p>
+    Çdo individ ose objekt përfaqësohet nga një pikë në planin koordinativ.
+    Koordinatat e pikës janë vlerat e dy ndryshoreve:
+  </p>
+  <div class="formula-box">(x, y) = (vlera e ndryshores X, vlera e ndryshores Y)</div>
+  <div class="content-grid">
+    <div class="info-card">
+      <h3>Ndryshorja X</h3>
+      <p>
+        Vendoset zakonisht në boshtin horizontal. Në shembullin tonë
+        përfaqëson numrin e orëve të studimit.
+      </p>
+    </div>
+    <div class="info-card">
+      <h3>Ndryshorja Y</h3>
+      <p>
+        Vendoset zakonisht në boshtin vertikal. Në shembullin tonë
+        përfaqëson pikët e marra në test.
+      </p>
+    </div>
+  </div>
+  <h3 style="margin-top:20px">Si ndërtohet një skatergraf?</h3>
+  <div class="step"><strong>Hapi 1:</strong> Përcakto dy ndryshoret që do të krahasohen.</div>
+  <div class="step"><strong>Hapi 2:</strong> Vendos ndryshoren e parë në boshtin horizontal dhe të dytën në boshtin vertikal.</div>
+  <div class="step"><strong>Hapi 3:</strong> Zgjidh shkallëzimin e përshtatshëm për të dy boshtet dhe emërtoji me njësitë përkatëse.</div>
+  <div class="step"><strong>Hapi 4:</strong> Për çdo çift të dhënash (x, y), vendos një pikë në koordinatat përkatëse.</div>
+  <div class="step"><strong>Hapi 5:</strong> Vëzhgo shpërndarjen e pikave dhe identifiko modelin e përgjithshëm.</div>
+  <div class="note">
+    <strong>Kujdes:</strong> Në skatergraf nuk bashkojmë pikat njëra pas tjetrës
+    me segmente si në grafikun vijor. Pikat paraqesin çifte të dhënash të veçanta.
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>📈</span> 2. Çfarë është korelacioni?</h2>
+  <p>
+    <strong>Korelacioni</strong> përshkruan drejtimin dhe shkallën e lidhjes
+    që vërehet ndërmjet dy ndryshoreve numerike.
+    Ai na ndihmon të kuptojmë nëse ndryshimi i njërës ndryshore
+    shoqërohet me një model të caktuar ndryshimi të tjetrës.
+  </p>
+  <div class="content-grid">
+    <div class="info-card">
+      <h3 style="color:#168354">Korelacion pozitiv ↗</h3>
+      <p>
+        Kur vlerat e X rriten, vlerat e Y priren të rriten gjithashtu.
+        Pikat kanë prirje të shpërndahen nga poshtë-majtas drejt lart-djathtas.
+      </p>
+      <svg viewBox="0 0 240 155" style="width:100%;margin-top:10px">
+        <path d="M25 10V130H225" fill="none" stroke="#7890a8" stroke-width="2"/>
+        <path d="M35 119L207 24" stroke="#16a085" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <g fill="#16a085">
+          <circle cx="42" cy="113" r="4"/><circle cx="65" cy="100" r="4"/>
+          <circle cx="83" cy="91" r="4"/><circle cx="108" cy="82" r="4"/>
+          <circle cx="132" cy="65" r="4"/><circle cx="155" cy="57" r="4"/>
+          <circle cx="183" cy="38" r="4"/><circle cx="207" cy="28" r="4"/>
+        </g>
+      </svg>
+      <p><strong>Shembull:</strong> Orët e studimit dhe pikët në test mund të kenë korelacion pozitiv.</p>
+    </div>
+    <div class="info-card">
+      <h3 style="color:#d65b62">Korelacion negativ ↘</h3>
+      <p>
+        Kur vlerat e X rriten, vlerat e Y priren të ulen.
+        Pikat kanë prirje të shpërndahen nga lart-majtas drejt poshtë-djathtas.
+      </p>
+      <svg viewBox="0 0 240 155" style="width:100%;margin-top:10px">
+        <path d="M25 10V130H225" fill="none" stroke="#7890a8" stroke-width="2"/>
+        <path d="M35 25L207 118" stroke="#e05b65" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <g fill="#e05b65">
+          <circle cx="42" cy="30" r="4"/><circle cx="65" cy="42" r="4"/>
+          <circle cx="83" cy="51" r="4"/><circle cx="108" cy="65" r="4"/>
+          <circle cx="132" cy="77" r="4"/><circle cx="155" cy="90" r="4"/>
+          <circle cx="183" cy="104" r="4"/><circle cx="207" cy="115" r="4"/>
+        </g>
+      </svg>
+      <p><strong>Shembull:</strong> Shpejtësia mesatare dhe koha e nevojshme për të përshkuar një distancë fikse.</p>
+    </div>
+    <div class="info-card">
+      <h3 style="color:#a36b16">Pa korelacion të dukshëm</h3>
+      <p>
+        Nuk vërehet një prirje e qartë lineare ndërmjet dy ndryshoreve.
+        Pikat janë të shpërndara pa drejtim të dallueshëm.
+      </p>
+      <svg viewBox="0 0 240 155" style="width:100%;margin-top:10px">
+        <path d="M25 10V130H225" fill="none" stroke="#7890a8" stroke-width="2"/>
+        <g fill="#e0a13c">
+          <circle cx="42" cy="38" r="4"/><circle cx="65" cy="105" r="4"/>
+          <circle cx="83" cy="57" r="4"/><circle cx="108" cy="91" r="4"/>
+          <circle cx="132" cy="28" r="4"/><circle cx="155" cy="110" r="4"/>
+          <circle cx="183" cy="64" r="4"/><circle cx="207" cy="45" r="4"/>
+        </g>
+      </svg>
+      <p><strong>Shembull:</strong> Numri i këpucëve dhe rezultati në një test matematike.</p>
+    </div>
+    <div class="info-card">
+      <h3 style="color:var(--blue)">Forca e korelacionit</h3>
+      <p>
+        Sa më pranë një modeli të drejtëzës të jenë pikat, aq më e fortë
+        është lidhja lineare. Sa më të shpërndara të jenë, aq më e dobët
+        është lidhja lineare.
+      </p>
+      <p style="margin-top:12px">
+        Korelacioni mund të jetë pozitiv ose negativ dhe mund të jetë
+        i fortë, i moderuar apo i dobët.
+      </p>
+    </div>
+  </div>
+  <div class="note">
+    <strong>Ideja kryesore:</strong> Drejtimi tregon nëse dy ndryshoret priren
+    të rriten së bashku apo në drejtime të kundërta. Forca tregon sa e
+    rregullt dhe e ngushtë është prirja e pikave rreth modelit linear.
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>🧭</span> 3. Vija e prirjes</h2>
+  <p>
+    Në një skatergraf, mund të vizatojmë një <strong>vijë të prirjes</strong>
+    për të treguar drejtimin e përgjithshëm të të dhënave.
+    Ajo nuk duhet të kalojë patjetër nëpër çdo pikë.
+  </p>
+  <div class="chart-layout">
+    <div class="chart-card">
+      <svg viewBox="0 0 330 230" aria-label="Skatergraf me vijë prirjeje pozitive">
+        <path d="M35 15V195H310" fill="none" stroke="#607d98" stroke-width="2"/>
+        <g stroke="#dce7f2" stroke-width="1">
+          <path d="M35 55H310 M35 95H310 M35 135H310 M35 175H310"/>
+          <path d="M85 15V195 M135 15V195 M185 15V195 M235 15V195 M285 15V195"/>
+        </g>
+        <path d="M50 175L290 30" stroke="#1677d2" stroke-width="3" stroke-dasharray="7 4"/>
+        <g fill="#35a9d6">
+          <circle cx="60" cy="168" r="5"/><circle cx="83" cy="151" r="5"/>
+          <circle cx="105" cy="151" r="5"/><circle cx="126" cy="124" r="5"/>
+          <circle cx="151" cy="121" r="5"/><circle cx="172" cy="105" r="5"/>
+          <circle cx="194" cy="93" r="5"/><circle cx="218" cy="77" r="5"/>
+          <circle cx="241" cy="65" r="5"/><circle cx="272" cy="45" r="5"/>
+        </g>
+        <text x="170" y="220" font-size="12" fill="#52677e" text-anchor="middle">X</text>
+        <text x="13" y="110" font-size="12" fill="#52677e" transform="rotate(-90 13 110)">Y</text>
+      </svg>
+      <div class="chart-caption">Pikat ndjekin një prirje përgjithësisht pozitive.</div>
+    </div>
+    <div>
+      <h3>Si e vizatojmë?</h3>
+      <p>
+        Vija e prirjes vendoset në mënyrë që të përfaqësojë sa më mirë
+        modelin e përgjithshëm të pikave. Në një shpërndarje të përafërt,
+        përpiqemi që pikat të jenë relativisht të balancuara në të dy anët e vijës.
+      </p>
+      <p>
+        Ajo shërben për të përshkruar prirjen, jo për të dhënë një vlerë
+        të saktë për çdo pikë.
+      </p>
+      <div class="warning">
+        <strong>Kujdes:</strong> Mos e ngatërro vijën e prirjes me një vijë
+        që bashkon të gjitha pikat sipas radhës.
+      </div>
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>🧠</span> 4. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Analizimi i të dhënave</h3>
+    <p>
+      Të dhënat tregojnë orët e studimit dhe pikët e marra në test.
+      Përcakto llojin e korelacionit.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Orë studimi (X)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+        <tr><th>Pikët (Y)</th><td>40</td><td>48</td><td>53</td><td>62</td><td>68</td><td>75</td></tr>
+      </table>
+    </div>
+    <div class="step"><strong>Hapi 1:</strong> Vlerat e X rriten nga 1 në 6 orë.</div>
+    <div class="step"><strong>Hapi 2:</strong> Vlerat e Y rriten përgjithësisht nga 40 në 75 pikë.</div>
+    <div class="step"><strong>Hapi 3:</strong> Në skatergraf, pikat do të kenë prirje nga poshtë-majtas drejt lart-djathtas.</div>
+    <div class="note"><strong>Përfundim:</strong> Të dhënat tregojnë korelacion pozitiv. Kjo nuk provon vetvetiu se studimi është shkaku i vetëm i rezultateve më të larta.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Korelacion negativ</h3>
+    <p>
+      Një automjet përshkon një distancë fikse prej 120 km.
+      Regjistrohet koha e udhëtimit për shpejtësi të ndryshme.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Shpejtësia (km/orë)</th><td>30</td><td>40</td><td>60</td><td>80</td><td>120</td></tr>
+        <tr><th>Koha (orë)</th><td>4</td><td>3</td><td>2</td><td>1.5</td><td>1</td></tr>
+      </table>
+    </div>
+    <div class="step"><strong>Hapi 1:</strong> Shpejtësia rritet.</div>
+    <div class="step"><strong>Hapi 2:</strong> Koha e udhëtimit zvogëlohet.</div>
+    <div class="step"><strong>Hapi 3:</strong> Pikat formojnë prirje zbritëse.</div>
+    <div class="note"><strong>Përfundim:</strong> Ekziston korelacion negativ. Në këtë situatë, për distancë fikse, lidhja përshkruhet nga formula \(t=120/v\).</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Identifikimi i një pike të veçuar</h3>
+    <p>
+      Në një grup të dhënash për orët e studimit dhe pikët në test,
+      shumica e nxënësve ndjekin një prirje pozitive. Një nxënës studion
+      5 orë, por merr vetëm 25 pikë, ndërsa të tjerët me kohë të ngjashme
+      marrin rezultate dukshëm më të larta.
+    </p>
+    <div class="step"><strong>Vëzhgimi:</strong> Pika (5,25) është larg modelit të përgjithshëm të pikave.</div>
+    <div class="step"><strong>Interpretimi:</strong> Ajo mund të jetë një pikë e veçuar (outlier).</div>
+    <div class="step"><strong>Analiza:</strong> Duhet të kontrollojmë nëse të dhënat janë regjistruar saktë dhe të shqyrtojmë faktorë të tjerë.</div>
+    <div class="note">
+      Një pikë e veçuar nuk duhet hequr automatikisht. Ajo mund të përmbajë informacion të rëndësishëm.
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>🔬</span> 5. Laboratori interaktiv – Eksploro korelacionin</h2>
+  <div class="simulator">
+    <h3>Ndrysho të dhënat dhe vëzhgo modelin!</h3>
+    <p>
+      Zgjidh një grup të dhënash. Pikat në grafik ndryshojnë sipas
+      zgjedhjes tënde. Analizo drejtimin dhe shpërndarjen e tyre.
+    </p>
+    <div class="sim-controls">
+      <button class="btn-primary" onclick="loadData('positive')">Korelacion pozitiv</button>
+      <button class="btn-secondary" onclick="loadData('negative')">Korelacion negativ</button>
+      <button class="btn-secondary" onclick="loadData('none')">Pa korelacion të dukshëm</button>
+      <button class="btn-secondary" onclick="loadData('weak')">Korelacion i dobët</button>
+    </div>
+    <div class="sim-chart">
+      <svg id="scatterPlot" viewBox="0 0 440 300" role="img" aria-label="Skatergraf interaktiv">
+        <g id="plotGrid"></g>
+        <path d="M48 20V255H420" fill="none" stroke="#52677e" stroke-width="2"/>
+        <g id="plotPoints"></g>
+        <path id="trendLine" d="" stroke="#1677d2" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+        <text x="235" y="287" font-size="13" text-anchor="middle" fill="#52677e">Ndryshorja X</text>
+        <text x="15" y="140" font-size="13" text-anchor="middle" fill="#52677e" transform="rotate(-90 15 140)">Ndryshorja Y</text>
+      </svg>
+    </div>
+    <div class="sim-result" id="simResult">
+      <strong>Udhëzim:</strong> Zgjidh një nga butonat për të parë shpërndarjen e pikave.
+    </div>
+    <div class="sim-stats">
+      <div class="stat"><strong id="pointCount">0</strong><span>Numri i pikave</span></div>
+      <div class="stat"><strong id="direction">—</strong><span>Drejtimi i lidhjes</span></div>
+      <div class="stat"><strong id="strength">—</strong><span>Forca e lidhjes</span></div>
+    </div>
+  </div>
+  <div class="simulator" style="margin-top:20px">
+    <h3>Ndërto skatergrafin tënd</h3>
+    <p>
+      Shto çifte të dhënash numerike dhe vëzhgo si ndryshon grafiku.
+      Vlerat X dhe Y duhet të jenë ndërmjet 0 dhe 10.
+    </p>
+    <div class="content-grid">
+      <div>
+        <label for="inputX"><strong>Vlera X</strong></label>
+        <input id="inputX" type="number" min="0" max="10" step="1" value="5"
+          style="width:100%;padding:11px;border:1px solid #ccd9e7;border-radius:8px;margin:7px 0 12px">
+      </div>
+      <div>
+        <label for="inputY"><strong>Vlera Y</strong></label>
+        <input id="inputY" type="number" min="0" max="10" step="1" value="6"
+          style="width:100%;padding:11px;border:1px solid #ccd9e7;border-radius:8px;margin:7px 0 12px">
+      </div>
+    </div>
+    <div class="sim-controls">
+      <button class="btn-green" onclick="addPoint()">Shto pikën</button>
+      <button class="btn-secondary" onclick="resetCustom()">Rivendos grafikun</button>
+    </div>
+    <div class="sim-chart">
+      <svg id="customPlot" viewBox="0 0 440 300" role="img" aria-label="Grafiku i krijuar nga nxënësi">
+        <g id="customGrid"></g>
+        <path d="M48 20V255H420" fill="none" stroke="#52677e" stroke-width="2"/>
+        <g id="customPoints"></g>
+        <text x="235" y="287" font-size="13" text-anchor="middle" fill="#52677e">X</text>
+        <text x="15" y="140" font-size="13" text-anchor="middle" fill="#52677e" transform="rotate(-90 15 140)">Y</text>
+      </svg>
+    </div>
+    <div class="sim-result" id="customResult">Shto të paktën dy pika për të filluar analizën.</div>
+    <div class="table-wrap">
+      <table id="customTable">
+        <tr><th>Nr.</th><th>X</th><th>Y</th></tr>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>🧪</span> 6. Veprimtari praktike – A lidhen dy ndryshore?</h2>
+  <div class="intro-box">
+    <h3>Detyra kërkimore</h3>
+    <p>
+      Në grupe, mblidhni të dhëna për të paktën 8 nxënës.
+      Regjistroni dy ndryshore numerike, për shembull:
+      numrin e orëve të aktivitetit fizik në javë dhe kohën e kaluar
+      para ekranit gjatë ditës.
+    </p>
+  </div>
+  <div class="step"><strong>1.</strong> Përcaktoni dy ndryshoret dhe njësitë e matjes.</div>
+  <div class="step"><strong>2.</strong> Mblidhni të dhënat në mënyrë të rregullt dhe pa ndryshuar vlerat.</div>
+  <div class="step"><strong>3.</strong> Ndërtoni një tabelë me çiftet (X,Y).</div>
+  <div class="step"><strong>4.</strong> Paraqitini të dhënat në një skatergraf.</div>
+  <div class="step"><strong>5.</strong> Përshkruani drejtimin, forcën e dukshme të lidhjes dhe pikat e veçuara.</div>
+  <div class="step"><strong>6.</strong> Shkruani një përfundim dhe tregoni nëse të dhënat mjaftojnë për të mbështetur pretendimin tuaj.</div>
+  <div class="warning">
+    Mos nxirrni përfundime shkak-pasojë vetëm nga korelacioni.
+    Për shembull, nëse dy ndryshore lidhen, kjo nuk provon se njëra shkakton tjetrën.
+    Mund të ndikojnë edhe faktorë të tjerë.
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>✏️</span> 7. Ushtrime për përforcimin e njohurive</h2>
+  <div class="exercise">
+    <span class="level-tag basic">Niveli bazë</span>
+    <h3>Ushtrimi 1</h3>
+    <p>
+      Çfarë paraqet një skatergraf dhe sa ndryshore numerike krahasohen
+      në një skatergraf të zakonshëm?
+    </p>
+    <button class="btn-secondary" onclick="toggleSolution('s1')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s1">
+      Skatergrafi paraqet lidhjen ndërmjet dy ndryshoreve numerike.
+      Çdo pikë përfaqëson një çift vlerash (X,Y).
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level-tag basic">Niveli bazë</span>
+    <h3>Ushtrimi 2</h3>
+    <p>
+      Përcakto llojin e korelacionit:
+      <br>a) Kur rritet temperatura, rritet zakonisht shitja e akulloreve.
+      <br>b) Kur rritet shpejtësia, zvogëlohet koha për të përshkuar një distancë fikse.
+      <br>c) Numri i këpucëve dhe rezultati në një test matematike.
+    </p>
+    <button class="btn-secondary" onclick="toggleSolution('s2')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s2">
+      a) Pozitiv. b) Negativ. c) Nuk pritet korelacion i dukshëm.
+      Këto janë interpretime të situatave, jo ligje universale për çdo grup të dhënash.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level-tag medium">Niveli mesatar</span>
+    <h3>Ushtrimi 3</h3>
+    <p>
+      Të dhënat për numrin e librave të lexuar dhe pikët në një vlerësim
+      janë: (1,45), (2,50), (3,58), (4,63), (5,70), (6,74).
+      <br>a) Ndërto skatergrafin.
+      <br>b) Përcakto drejtimin e korelacionit.
+      <br>c) Përshkruaj prirjen e pikave.
+    </p>
+    <button class="btn-secondary" onclick="toggleSolution('s3')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s3">
+      a) Vendos çiftet në sistemin koordinativ.
+      b) Korelacion pozitiv.
+      c) Pikat kanë prirje të ngjiten nga poshtë-majtas drejt lart-djathtas.
+      Të dhënat tregojnë lidhje pozitive, por nuk provojnë se leximi është
+      shkaku i vetëm i rezultateve.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level-tag medium">Niveli mesatar</span>
+    <h3>Ushtrimi 4</h3>
+    <p>
+      Në një skatergraf, pikat janë shumë pranë një vije që zbret
+      nga e majta në të djathtë.
+      <br>a) Çfarë lloj korelacioni paraqitet?
+      <br>b) A është lidhja e fortë apo e dobët?
+      <br>c) Çfarë do të thotë kjo për dy ndryshoret?
+    </p>
+    <button class="btn-secondary" onclick="toggleSolution('s4')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s4">
+      a) Korelacion negativ.
+      b) I fortë, sepse pikat janë pranë një modeli linear.
+      c) Kur një ndryshore rritet, tjetra priret të ulet.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level-tag advanced">Niveli i avancuar</span>
+    <h3>Ushtrimi 5 – Analizë kritike</h3>
+    <p>
+      Një studim tregon se në muajt kur rritet shitja e akulloreve,
+      rritet edhe numri i personave që shkojnë në pishinë.
+      Një nxënës përfundon se ngrënia e akullores i bën njerëzit të shkojnë në pishinë.
+      A është përfundimi i vlefshëm? Argumento.
+    </p>
+    <button class="btn-secondary" onclick="toggleSolution('s5')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s5">
+      Jo. Korelacioni nuk provon shkakësi.
+      Një faktor i tretë, si temperatura e lartë gjatë verës,
+      mund të ndikojë si te shitja e akulloreve, ashtu edhe te vizitat në pishinë.
+    </div>
+  </div>
+  <div class="exercise">
+    <span class="level-tag advanced">Niveli i avancuar</span>
+    <h3>Ushtrimi 6 – Pika e veçuar</h3>
+    <p>
+      Të dhënat janë: (1,20), (2,30), (3,40), (4,50), (5,60), (6,10).
+      <br>a) Cila pikë duket e veçuar?
+      <br>b) Si ndikon ajo në modelin e përgjithshëm?
+      <br>c) Çfarë duhet të bëjmë përpara se ta përjashtojmë?
+    </p>
+    <button class="btn-secondary" onclick="toggleSolution('s6')">Shfaq zgjidhjen</button>
+    <div class="solution" id="s6">
+      a) Pika (6,10).
+      b) Ajo nuk ndjek prirjen pozitive të pikave të tjera dhe mund ta dobësojë
+      lidhjen lineare të dukshme.
+      c) Duhet të kontrollojmë saktësinë e matjes dhe të shqyrtojmë kontekstin.
+      Nuk duhet ta heqim pa arsye.
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>📝</span> 8. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë për secilën pyetje. Në fund merr vlerësimin automatik.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <p>1. Çfarë paraqet një skatergraf?</p>
+      <label><input type="radio" name="q1" value="a"> Një ndryshore të vetme me kalimin e kohës</label>
+      <label><input type="radio" name="q1" value="b"> Lidhjen ndërmjet dy ndryshoreve numerike</label>
+      <label><input type="radio" name="q1" value="c"> Vetëm pjesët e një tërësie</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Kur X rritet dhe Y priret të rritet, kemi:</p>
+      <label><input type="radio" name="q2" value="a"> Korelacion pozitiv</label>
+      <label><input type="radio" name="q2" value="b"> Korelacion negativ</label>
+      <label><input type="radio" name="q2" value="c"> Mungesë të domosdoshme të korelacionit</label>
+    </div>
+    <div class="quiz-question">
+      <p>3. Kur X rritet dhe Y priret të ulet, kemi:</p>
+      <label><input type="radio" name="q3" value="a"> Korelacion pozitiv</label>
+      <label><input type="radio" name="q3" value="b"> Korelacion negativ</label>
+      <label><input type="radio" name="q3" value="c"> Gjithmonë lidhje të përsosur</label>
+    </div>
+    <div class="quiz-question">
+      <p>4. Çfarë tregon një grup pikash shumë pranë një vije të drejtë?</p>
+      <label><input type="radio" name="q4" value="a"> Lidhje lineare të fortë</label>
+      <label><input type="radio" name="q4" value="b"> Mungesë të të dhënave</label>
+      <label><input type="radio" name="q4" value="c"> Gjithmonë lidhje shkak-pasojë</label>
+    </div>
+    <div class="quiz-question">
+      <p>5. Çfarë është vija e prirjes?</p>
+      <label><input type="radio" name="q5" value="a"> Vijë që bashkon çdo pikë sipas radhës</label>
+      <label><input type="radio" name="q5" value="b"> Vijë që paraqet prirjen e përgjithshme të pikave</label>
+      <label><input type="radio" name="q5" value="c"> Boshti horizontal</label>
+    </div>
+    <div class="quiz-question">
+      <p>6. Çfarë është një pikë e veçuar?</p>
+      <label><input type="radio" name="q6" value="a"> Një pikë që ndodhet larg modelit të përgjithshëm</label>
+      <label><input type="radio" name="q6" value="b"> Çdo pikë që ndodhet në vijën e prirjes</label>
+      <label><input type="radio" name="q6" value="c"> Pika me koordinata zero</label>
+    </div>
+    <div class="quiz-question">
+      <p>7. Nëse dy ndryshore kanë korelacion, kjo do të thotë se:</p>
+      <label><input type="radio" name="q7" value="a"> Njëra shkakton patjetër tjetrën</label>
+      <label><input type="radio" name="q7" value="b"> Ekziston një lidhje statistikore e vërejtur ndërmjet tyre</label>
+      <label><input type="radio" name="q7" value="c"> Të dyja kanë të njëjtat vlera</label>
+    </div>
+    <div class="quiz-question">
+      <p>8. Cili çift ndryshoresh mund të ketë korelacion negativ?</p>
+      <label><input type="radio" name="q8" value="a"> Shpejtësia dhe koha për një distancë fikse</label>
+      <label><input type="radio" name="q8" value="b"> Temperatura dhe shitja e akulloreve</label>
+      <label><input type="radio" name="q8" value="c"> Gjatësia e një brinje dhe perimetri i katrorit</label>
+    </div>
+    <div class="quiz-question">
+      <p>9. Çfarë duhet të bëjmë me një pikë të veçuar?</p>
+      <label><input type="radio" name="q9" value="a"> Ta heqim gjithmonë</label>
+      <label><input type="radio" name="q9" value="b"> Ta injorojmë pa e kontrolluar</label>
+      <label><input type="radio" name="q9" value="c"> Të kontrollojmë të dhënat dhe kontekstin</label>
+    </div>
+    <div class="quiz-question">
+      <p>10. Në një skatergraf, çdo pikë përfaqëson:</p>
+      <label><input type="radio" name="q10" value="a"> Një çift vlerash (X,Y)</label>
+      <label><input type="radio" name="q10" value="b"> Vetëm vlerën e X</label>
+      <label><input type="radio" name="q10" value="c"> Vetëm mesataren e të dhënave</label>
+    </div>
+    <div class="quiz-actions">
+      <button type="button" class="btn-primary" onclick="gradeQuiz()">Vlerëso përgjigjet</button>
+      <button type="reset" class="btn-secondary" onclick="resetQuiz()">Rivendos kuizin</button>
+    </div>
+    <div class="score-box" id="scoreBox">
+      <p>Rezultati yt</p>
+      <strong id="scoreValue">0/10</strong>
+      <p id="scoreMessage"></p>
+    </div>
+  </form>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>💡</span> 9. Përmbledhje e mësimit</h2>
+  <ul class="summary-list">
+    <li>Skatergrafi paraqet lidhjen ndërmjet dy ndryshoreve numerike.</li>
+    <li>Çdo pikë përfaqëson një çift të dhënash (X,Y).</li>
+    <li>Korelacioni pozitiv tregon prirje që të dy ndryshoret të rriten së bashku.</li>
+    <li>Korelacioni negativ tregon prirje që njëra ndryshore të rritet ndërsa tjetra ulet.</li>
+    <li>Mungesa e korelacionit të dukshëm do të thotë se nuk shihet një prirje e qartë lineare.</li>
+    <li>Forca e lidhjes varet nga sa afër një modeli linear shpërndahen pikat.</li>
+    <li>Vija e prirjes përfaqëson modelin e përgjithshëm të të dhënave.</li>
+    <li>Korelacioni nuk provon domosdoshmërisht shkakësi.</li>
+  </ul>
+</section>
+<section class="panel">
+  <h2 class="section-title"><span>🏡</span> Detyrë shtëpie</h2>
+  <p>
+    Zgjidh dy ndryshore numerike që mendon se mund të kenë lidhje.
+    Mblidh të paktën 8 çifte të dhënash dhe:
+  </p>
+  <ol class="summary-list">
+    <li>Paraqiti të dhënat në një tabelë.</li>
+    <li>Ndërto një skatergraf me boshtet dhe njësitë e shënuara.</li>
+    <li>Përshkruaj drejtimin e korelacionit.</li>
+    <li>Vlerëso nëse lidhja duket e fortë apo e dobët.</li>
+    <li>Shkruaj një përfundim dhe shpjego pse korelacioni nuk provon vetvetiu shkakësi.</li>
+  </ol>
+  <div class="note">
+    <strong>Sfidë:</strong> Gjej një pikë të veçuar ose një rast që nuk ndjek
+    prirjen e përgjithshme. Shpjego si ndikon ajo në interpretimin e grafikut.
+  </div>
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</section>
+</main>
+<footer>
+  <h3>EDU SCIENCE</h3>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>Matematikë 9 – Statistikë</p>
+  <p>© 2026 EDU SCIENCE</p>
+</footer>
+<script>
+const datasets={
+  positive:{
+    points:[[1,2],[2,2.7],[3,3.2],[4,4.1],[5,4.8],[6,5.4],[7,6.3],[8,7.1],[9,8.2]],
+    direction:"Pozitiv",
+    strength:"I fortë",
+    description:"Pikat kanë prirje të qartë rritëse. Kur X rritet, Y priret të rritet gjithashtu."
+  },
+  negative:{
+    points:[[1,8.7],[2,7.8],[3,7.1],[4,6.2],[5,5.3],[6,4.8],[7,3.7],[8,2.9],[9,2]],
+    direction:"Negativ",
+    strength:"I fortë",
+    description:"Pikat kanë prirje zbritëse. Kur X rritet, Y priret të ulet."
+  },
+  none:{
+    points:[[1,8],[2,3],[3,6],[4,9],[5,2],[6,7],[7,4],[8,8.5],[9,3.5]],
+    direction:"I paqartë",
+    strength:"I dobët",
+    description:"Nuk vërehet një prirje e qartë lineare në këtë grup të dhënash."
+  },
+  weak:{
+    points:[[1,3.5],[2,7],[3,4],[4,6.5],[5,3],[6,8],[7,5],[8,8.5],[9,6]],
+    direction:"Pozitiv",
+    strength:"I dobët",
+    description:"Ka një prirje të lehtë rritëse, por pikat janë mjaft të shpërndara."
+  }
+};
+function drawGrid(id){
+  const group=document.getElementById(id);
+  if(!group)return;
+  let html="";
+  for(let i=0;i<=10;i++){
+    const x=48+i*36;
+    const y=255-i*23.5;
+    html+=`<path d="M${x} 20V255" stroke="#e3ebf4" stroke-width="1"/>`;
+    html+=`<path d="M48 ${y}H408" stroke="#e3ebf4" stroke-width="1"/>`;
+    if(i%2===0){
+      html+=`<text x="${x}" y="272" font-size="10" text-anchor="middle" fill="#718096">${i}</text>`;
+      html+=`<text x="37" y="${y+3}" font-size="10" text-anchor="end" fill="#718096">${i}</text>`;
+    }
+  }
+  group.innerHTML=html;
+}
+function mapX(x){return 48+x*36}
+function mapY(y){return 255-y*23.5}
+function loadData(type){
+  const data=datasets[type];
+  const points=document.getElementById("plotPoints");
+  points.innerHTML=data.points.map(p=>
+    `<circle cx="${mapX(p[0])}" cy="${mapY(p[1])}" r="5.5" fill="#1677d2" stroke="#fff" stroke-width="1.5"/>`
+  ).join("");
+  let trend="";
+  if(type==="positive"||type==="weak"){
+    trend=`M${mapX(1)} ${mapY(2.3)}L${mapX(9)} ${mapY(7.8)}`;
+  }else if(type==="negative"){
+    trend=`M${mapX(1)} ${mapY(8.5)}L${mapX(9)} ${mapY(1.8)}`;
+  }
+  document.getElementById("trendLine").setAttribute("d",trend);
+  document.getElementById("pointCount").textContent=data.points.length;
+  document.getElementById("direction").textContent=data.direction;
+  document.getElementById("strength").textContent=data.strength;
+  document.getElementById("simResult").innerHTML="<strong>Interpretimi:</strong> "+data.description;
+}
+let customPoints=[];
+function drawCustom(){
+  const group=document.getElementById("customPoints");
+  group.innerHTML=customPoints.map(p=>
+    `<circle cx="${mapX(p[0])}" cy="${mapY(p[1])}" r="6" fill="#16a085" stroke="#fff" stroke-width="1.5"/>`
+  ).join("");
+  let table='<tr><th>Nr.</th><th>X</th><th>Y</th></tr>';
+  customPoints.forEach((p,i)=>{
+    table+=`<tr><td>${i+1}</td><td>${p[0]}</td><td>${p[1]}</td></tr>`;
+  });
+  document.getElementById("customTable").innerHTML=table;
+  const result=document.getElementById("customResult");
+  if(customPoints.length<2){
+    result.textContent="Shto të paktën dy pika për të filluar analizën.";
+  }else{
+    const n=customPoints.length;
+    const meanX=customPoints.reduce((s,p)=>s+p[0],0)/n;
+    const meanY=customPoints.reduce((s,p)=>s+p[1],0)/n;
+    let numerator=0,denX=0,denY=0;
+    customPoints.forEach(p=>{
+      numerator+=(p[0]-meanX)*(p[1]-meanY);
+      denX+=(p[0]-meanX)**2;
+      denY+=(p[1]-meanY)**2;
+    });
+    const r=(denX===0||denY===0)?null:numerator/Math.sqrt(denX*denY);
+    if(r===null){
+      result.innerHTML="<strong>Analiza:</strong> Nuk mund të vlerësohet lidhja lineare kur njëra ndryshore nuk ndryshon.";
+    }else{
+      let direction=r>0.15?"pozitiv":r< -0.15?"negativ":"shumë i dobët ose pa lidhje lineare të dukshme";
+      let strength=Math.abs(r)>=0.7?"e fortë":Math.abs(r)>=0.4?"e moderuar": "e dobët";
+      result.innerHTML=`<strong>Analiza orientuese:</strong> Korelacioni linear i llogaritur është r ≈ ${r.toFixed(2)}. Drejtimi: ${direction}. Forca: ${strength}. Ky vlerësim bazohet në pikët që ke shtuar.`;
+    }
+  }
+}
+function addPoint(){
+  const x=Number(document.getElementById("inputX").value);
+  const y=Number(document.getElementById("inputY").value);
+  if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>10||y<0||y>10){
+    alert("Vendos vlera nga 0 deri në 10 për të dy ndryshoret.");
+    return;
+  }
+  customPoints.push([x,y]);
+  drawCustom();
+}
+function resetCustom(){
+  customPoints=[];
+  drawCustom();
+  document.getElementById("inputX").value=5;
+  document.getElementById("inputY").value=6;
+}
+function toggleSolution(id){
+  document.getElementById(id).classList.toggle("show");
+}
+const correctAnswers={
+  q1:"b",q2:"a",q3:"b",q4:"a",q5:"b",
+  q6:"a",q7:"b",q8:"a",q9:"c",q10:"a"
+};
+function gradeQuiz(){
+  let score=0;
+  let unanswered=0;
+  Object.keys(correctAnswers).forEach((q)=>{
+    const selected=document.querySelector(`input[name="${q}"]:checked`);
+    const question=document.querySelector(`input[name="${q}"]`).closest(".quiz-question");
+    let feedback=question.querySelector(".quiz-feedback");
+    if(!feedback){
+      feedback=document.createElement("div");
+      feedback.className="quiz-feedback";
+      question.appendChild(feedback);
+    }
+    if(!selected){
+      unanswered++;
+      feedback.style.color="#b7791f";
+      feedback.textContent="Nuk ke zgjedhur përgjigje.";
+    }else if(selected.value===correctAnswers[q]){
+      score++;
+      feedback.style.color="#168354";
+      feedback.textContent="Saktë!";
+    }else{
+      feedback.style.color="#c2414b";
+      feedback.textContent="Përgjigjja e saktë është alternativa "+correctAnswers[q].toUpperCase()+".";
+    }
+  });
+  const box=document.getElementById("scoreBox");
+  box.style.display="block";
+  document.getElementById("scoreValue").textContent=score+"/10";
+  let message="";
+  if(score===10)message="Shkëlqyeshëm! I ke zotëruar konceptet e mësimit.";
+  else if(score>=8)message="Shumë mirë! Rishiko vetëm pyetjet ku gabove.";
+  else if(score>=5)message="Rezultat i mirë, por duhet të përforcosh disa koncepte.";
+  else message="Rikthehu te shpjegimet dhe provo përsëri.";
+  if(unanswered>0)message+=" Ke lënë pa përgjigje "+unanswered+" pyetje.";
+  document.getElementById("scoreMessage").textContent=message;
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function resetQuiz(){
+  setTimeout(()=>{
+    document.querySelectorAll(".quiz-feedback").forEach(el=>el.remove());
+    document.getElementById("scoreBox").style.display="none";
+  },0);
+}
+drawGrid("plotGrid");
+drawGrid("customGrid");
+loadData("positive");
+drawCustom();
+</script>
+</body>
+</html>
