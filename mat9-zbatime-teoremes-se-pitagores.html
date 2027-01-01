@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mësim interaktiv për zbatimet e teoremës së Pitagorës në matematikë, klasa 9. Shembuj të zgjidhur, simulime dhe ushtrime praktike.">
+<title>Zbatime të teoremës së Pitagorës | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --white:#fff;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f2;
+  --green:#16865d;
+  --orange:#e58a21;
+  --red:#d94b4b;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  border-left:3px solid var(--cyan);
+  padding-left:12px;
+  font-size:12px;
+  color:#d5e8fa;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:55px 7%;
+  color:white;
+  background:
+    radial-gradient(circle at 85% 25%,rgba(69,214,197,.23),transparent 25%),
+    linear-gradient(120deg,#102b50,#145b9d);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"a² + b² = c²";
+  position:absolute;
+  right:6%;
+  bottom:10px;
+  font-size:clamp(30px,6vw,70px);
+  font-weight:800;
+  color:rgba(255,255,255,.09);
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero .label{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1.5px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(28px,4vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:720px;color:#e0edfa}
+.container{width:min(1100px,90%);margin:30px auto}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155b9e;margin-top:22px}
+p{margin:10px 0}
+.formula{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  border-radius:10px;
+  padding:17px;
+  text-align:center;
+  margin:18px 0;
+  font-size:23px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.note{
+  background:#eafaf6;
+  border-left:4px solid var(--cyan);
+  border-radius:9px;
+  padding:14px 17px;
+  margin:16px 0;
+}
+.warning{
+  background:#fff6e9;
+  border-left:4px solid var(--orange);
+  padding:14px 17px;
+  border-radius:9px;
+  margin:16px 0;
+}
+.steps{
+  background:#f5f8fc;
+  border-radius:12px;
+  padding:16px 20px;
+  margin:12px 0;
+}
+.steps p{margin:7px 0}
+.math{
+  font-family:Georgia,serif;
+  font-size:18px;
+  color:#123d6a;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.mini-card{
+  border:1px solid var(--border);
+  background:#fbfdff;
+  border-radius:13px;
+  padding:17px;
+}
+.mini-card h3{margin-top:0}
+.level{
+  display:inline-block;
+  font-size:12px;
+  padding:3px 10px;
+  border-radius:20px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+.basic{background:#e4f5eb;color:#14764c}
+.medium{background:#e5f1ff;color:#155b9e}
+.advanced{background:#fff0df;color:#a65a08}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+button:hover{background:#105da8}
+button.secondary{background:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number]{
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  width:100%;
+  max-width:180px;
+  font-size:16px;
+}
+select{
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:15px;
+}
+.simulator{
+  background:#f5faff;
+  border:1px solid #d5e6f6;
+  border-radius:14px;
+  padding:20px;
+  margin:18px 0;
+}
+.sim-controls{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px;
+}
+.sim-value{
+  font-weight:bold;
+  color:var(--blue);
+  font-size:18px;
+}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.result{
+  background:#eafaf6;
+  color:#126b4c;
+  border-radius:10px;
+  padding:13px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.quiz-question{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.quiz-question label{
+  display:block;
+  margin:7px 0;
+  cursor:pointer;
+}
+.quiz-question input{margin-right:8px}
+.feedback{font-weight:bold;margin-top:7px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+footer{
+  margin-top:45px;
+  background:var(--navy);
+  color:#dceafa;
+  padding:25px 6%;
+  text-align:center;
+  font-size:13px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:650px){
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px 8px;display:inline-block}
+  .tagline{border:0;padding:0}
+  .card{padding:19px}
+  .hero{padding:42px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="label">MATEMATIKË • KLASA 9 • KAPITULLI 2</div>
+    <h1>Zbatime të teoremës së Pitagorës</h1>
+    <p>
+      Si mund të llogarisim një largësi që nuk mund ta masim drejtpërdrejt?
+      Si gjejmë diagonalën e një drejtkëndëshi, largësinë ndërmjet dy pikave
+      ose gjatësinë e një kablloje? Në këtë mësim do të përdorim teoremën
+      e Pitagorës për të zgjidhur situata konkrete.
+    </p>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>1. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini-card">
+      <span class="level basic">Niveli bazë</span>
+      <p>Identifikon trekëndëshin kënddrejtë në situata praktike dhe dallon katetet nga hipotenuza.</p>
+      <p>Zbaton formulën e Pitagorës për të gjetur një brinjë të panjohur.</p>
+    </div>
+    <div class="mini-card">
+      <span class="level medium">Niveli mesatar</span>
+      <p>Përdor teoremën për të llogaritur diagonalet e drejtkëndëshave dhe largësitë ndërmjet pikave në plan.</p>
+      <p>Modelon një situatë reale me anë të një trekëndëshi kënddrejtë.</p>
+    </div>
+    <div class="mini-card">
+      <span class="level advanced">Niveli i avancuar</span>
+      <p>Zgjidh problema me disa hapa, duke ndërtuar vetë modelin matematikor.</p>
+      <p>Arsyeton zgjedhjen e formulës dhe kontrollon nëse rezultati ka kuptim në kontekstin e problemit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Situatë problemore: Shtegu diagonal në park</h2>
+
+  <p>
+    Një park ka formë drejtkëndëshi. Gjatësia e tij është 40 m dhe gjerësia
+    30 m. Për të shkurtuar rrugën, bashkia dëshiron të ndërtojë një shteg
+    të drejtë diagonal nga njëri kënd i parkut te këndi përballë.
+  </p>
+
+  <p><strong>Pyetja:</strong> Sa metra do të jetë shtegu diagonal?</p>
+
+  <svg viewBox="0 0 600 300" role="img" aria-label="Park drejtkëndor me brinjë 40 metra dhe 30 metra dhe diagonalë">
+    <rect x="105" y="35" width="390" height="225" rx="2" fill="#e4f4e9" stroke="#16865d" stroke-width="3"/>
+    <line x1="105" y1="260" x2="495" y2="35" stroke="#1677d2" stroke-width="4"/>
+    <text x="300" y="285" text-anchor="middle" fill="#102b50" font-size="17" font-weight="bold">40 m</text>
+    <text x="75" y="150" text-anchor="middle" fill="#102b50" font-size="17" font-weight="bold">30 m</text>
+    <text x="310" y="125" fill="#1677d2" font-size="18" font-weight="bold" transform="rotate(-30 310 125)">Diagonalja d</text>
+    <text x="115" y="25" fill="#16865d" font-size="13">A</text>
+    <text x="500" y="25" fill="#16865d" font-size="13">B</text>
+    <text x="500" y="278" fill="#16865d" font-size="13">C</text>
+    <text x="88" y="278" fill="#16865d" font-size="13">D</text>
+  </svg>
+
+  <h3>Modelimi matematikor</h3>
+  <p>
+    Diagonalja e drejtkëndëshit formon një trekëndësh kënddrejtë me dy
+    brinjët e tij. Brinjët 30 m dhe 40 m janë katetet, ndërsa diagonalja
+    është hipotenuza.
+  </p>
+
+  <div class="steps">
+    <p><strong>Hapi 1.</strong> Shënojmë katetet: a = 30 m dhe b = 40 m.</p>
+    <p><strong>Hapi 2.</strong> Shënojmë diagonalën me d.</p>
+    <p><strong>Hapi 3.</strong> Zbatojmë teoremën e Pitagorës:</p>
+    <p class="math">d² = 30² + 40²</p>
+    <p class="math">d² = 900 + 1600 = 2500</p>
+    <p class="math">d = √2500 = 50 m</p>
+  </div>
+
+  <div class="result">
+    Përgjigjja: Shtegu diagonal do të jetë 50 metra i gjatë.
+  </div>
+
+  <div class="note">
+    <strong>Interpretimi:</strong> Në vend që të përshkojmë dy brinjët e parkut
+    me gjatësi gjithsej 70 m, shtegu diagonal ka gjatësi 50 m. Pra, rruga
+    shkurtohet me 20 m.
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Si zbatohet teorema në situata praktike?</h2>
+
+  <div class="formula">a² + b² = c²</div>
+
+  <p>
+    Teorema e Pitagorës zbatohet vetëm kur kemi një trekëndësh kënddrejtë.
+    Në çdo problem duhet të përcaktojmë fillimisht këndin e drejtë dhe
+    brinjët që formojnë trekëndëshin.
+  </p>
+
+  <h3>A. Diagonalja e drejtkëndëshit</h3>
+  <p>
+    Nëse njohim gjatësinë dhe gjerësinë e një drejtkëndëshi, diagonalja
+    gjendet duke i konsideruar këto dy brinjë si katete.
+  </p>
+  <div class="formula">d = √(a² + b²)</div>
+
+  <h3>B. Largësia ndërmjet dy pikave në planin koordinativ</h3>
+  <p>
+    Për dy pika A(x₁,y₁) dhe B(x₂,y₂), ndryshimi horizontal është
+    |x₂ − x₁| dhe ndryshimi vertikal është |y₂ − y₁|.
+    Këto formojnë katetet e një trekëndëshi kënddrejtë.
+  </p>
+  <div class="formula">
+    AB = √[(x₂ − x₁)² + (y₂ − y₁)²]
+  </div>
+
+  <h3>C. Kablloja e lidhur me një shtyllë</h3>
+  <p>
+    Kur një kabllo lidhet nga maja e një shtylle vertikale në një pikë
+    të tokës, formohet një trekëndësh kënddrejtë. Lartësia e shtyllës
+    dhe largësia horizontale janë katetet; kablloja është hipotenuza.
+  </p>
+</section>
+
+<section class="card">
+  <h2>4. Shembuj të zgjidhur</h2>
+
+  <h3>Shembulli 1 – Diagonalja e një drejtkëndëshi</h3>
+  <p>
+    Një drejtkëndësh ka gjatësi 8 cm dhe gjerësi 6 cm. Gjeni diagonalën.
+  </p>
+  <div class="steps">
+    <p>d² = 8² + 6²</p>
+    <p>d² = 64 + 36 = 100</p>
+    <p>d = √100 = 10 cm</p>
+  </div>
+  <p><strong>Përfundim:</strong> Diagonalja është 10 cm.</p>
+
+  <h3>Shembulli 2 – Largësia në planin koordinativ</h3>
+  <p>
+    Janë dhënë pikat A(2, 3) dhe B(8, 11). Gjeni largësinë AB.
+  </p>
+  <div class="steps">
+    <p>Ndryshimi horizontal: 8 − 2 = 6</p>
+    <p>Ndryshimi vertikal: 11 − 3 = 8</p>
+    <p>AB² = 6² + 8²</p>
+    <p>AB² = 36 + 64 = 100</p>
+    <p>AB = √100 = 10 njësi</p>
+  </div>
+  <p><strong>Përfundim:</strong> Largësia ndërmjet pikave është 10 njësi.</p>
+
+  <h3>Shembulli 3 – Gjatësia e kabllos</h3>
+  <p>
+    Një shtyllë është 12 m e lartë. Një kabllo lidh majën e saj me një
+    pikë në tokë, e cila ndodhet 16 m larg bazës së shtyllës.
+    Sa është gjatësia e kabllos?
+  </p>
+  <div class="steps">
+    <p>c² = 12² + 16²</p>
+    <p>c² = 144 + 256 = 400</p>
+    <p>c = √400 = 20 m</p>
+  </div>
+  <p><strong>Përfundim:</strong> Kablloja është 20 m e gjatë.</p>
+
+  <h3>Shembulli 4 – Përmasat e një ekrani</h3>
+  <p>
+    Një ekran ka gjerësi 48 cm dhe lartësi 36 cm. Gjeni diagonalën.
+  </p>
+  <div class="steps">
+    <p>d² = 48² + 36²</p>
+    <p>d² = 2304 + 1296 = 3600</p>
+    <p>d = √3600 = 60 cm</p>
+  </div>
+  <p><strong>Përfundim:</strong> Diagonalja e ekranit është 60 cm.</p>
+
+  <h3>Shembulli 5 – Gjetja e një kateti</h3>
+  <p>
+    Një trekëndësh kënddrejtë ka hipotenuzën 25 cm dhe njërin katet
+    7 cm. Gjeni katetin tjetër.
+  </p>
+  <div class="steps">
+    <p>a² + 7² = 25²</p>
+    <p>a² = 625 − 49 = 576</p>
+    <p>a = √576 = 24 cm</p>
+  </div>
+  <p><strong>Përfundim:</strong> Kateti tjetër është 24 cm.</p>
+
+  <h3>Shembulli 6 – Pika me koordinata negative</h3>
+  <p>
+    Janë dhënë A(−2, 1) dhe B(4, 9). Gjeni largësinë ndërmjet tyre.
+  </p>
+  <div class="steps">
+    <p>Δx = 4 − (−2) = 6</p>
+    <p>Δy = 9 − 1 = 8</p>
+    <p>AB = √(6² + 8²) = √100 = 10</p>
+  </div>
+  <p><strong>Përfundim:</strong> Largësia është 10 njësi.</p>
+</section>
+
+<section class="card">
+  <h2>5. Simulim interaktiv – Diagonalja e drejtkëndëshit</h2>
+  <p>
+    Ndryshoni gjatësinë dhe gjerësinë e drejtkëndëshit. Vëzhgoni se si
+    ndryshon diagonalja dhe kontrolloni lidhjen ndërmjet tri gjatësive.
+  </p>
+
+  <div class="simulator">
+    <div class="sim-controls">
+      <div>
+        <label for="length">Gjatësia: <span class="sim-value" id="lengthValue">40</span> m</label>
+        <input type="range" id="length" min="5" max="60" value="40">
+      </div>
+      <div>
+        <label for="width">Gjerësia: <span class="sim-value" id="widthValue">30</span> m</label>
+        <input type="range" id="width" min="5" max="45" value="30">
+      </div>
+    </div>
+
+    <svg id="rectangleSvg" viewBox="0 0 600 330" role="img" aria-label="Simulim i diagonalës së drejtkëndëshit">
+      <rect id="rectangleShape" x="80" y="35" width="390" height="225" fill="#e4f4e9" stroke="#16865d" stroke-width="3"/>
+      <line id="diagonalLine" x1="80" y1="260" x2="470" y2="35" stroke="#1677d2" stroke-width="4"/>
+      <text id="lengthLabel" x="275" y="290" text-anchor="middle" fill="#102b50" font-size="18">40 m</text>
+      <text id="widthLabel" x="50" y="150" text-anchor="middle" fill="#102b50" font-size="18">30 m</text>
+      <text id="diagonalLabel" x="280" y="135" fill="#1677d2" font-size="18" font-weight="bold">d = 50 m</text>
+    </svg>
+
+    <div class="result" id="diagonalResult">
+      Diagonalja: 50 m
+    </div>
+    <p id="calculationText" class="math" style="text-align:center">
+      d² = 40² + 30² = 2500
+    </p>
+  </div>
+
+  <div class="note">
+    <strong>Vëzhgoni:</strong> Kur rritet njëra brinjë dhe tjetra mbetet
+    e pandryshuar, diagonalja rritet. Diagonalja është gjithmonë më e
+    madhe se secila prej dy brinjëve të drejtkëndëshit.
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Veprimtari praktike – Mat dhe llogarit</h2>
+
+  <p><strong>Qëllimi:</strong> Të përdorim teoremën e Pitagorës për të
+  përcaktuar diagonalën e një objekti drejtkëndor.</p>
+
+  <h3>Materialet</h3>
+  <ul>
+    <li>Vizore ose metër matës;</li>
+    <li>Fletore dhe laps;</li>
+    <li>Kalkulator.</li>
+  </ul>
+
+  <h3>Veprimet</h3>
+  <ol>
+    <li>Zgjidhni një objekt drejtkëndor, si tavolinë, fletë ose dërrasë.</li>
+    <li>Matni gjatësinë dhe gjerësinë e tij.</li>
+    <li>Shënoni matjet në fletore.</li>
+    <li>Llogaritni diagonalën me formulën e Pitagorës.</li>
+    <li>Nëse është e mundur, matni edhe diagonalën drejtpërdrejt.</li>
+    <li>Krahasoni vlerën e matur me vlerën e llogaritur.</li>
+  </ol>
+
+  <div class="warning">
+    <strong>Pyetje për diskutim:</strong> Pse mund të ketë një ndryshim
+    të vogël ndërmjet diagonalës së llogaritur dhe asaj të matur?
+    Merrni parasysh saktësinë e instrumentit dhe gabimet gjatë matjes.
+  </div>
+
+  <h3>Tabela e rezultateve</h3>
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;text-align:center">
+      <tr style="background:#eaf2fb">
+        <th style="padding:10px;border:1px solid #dce7f2">Objekti</th>
+        <th style="padding:10px;border:1px solid #dce7f2">Gjatësia</th>
+        <th style="padding:10px;border:1px solid #dce7f2">Gjerësia</th>
+        <th style="padding:10px;border:1px solid #dce7f2">Diagonalja e llogaritur</th>
+      </tr>
+      <tr>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+      </tr>
+      <tr>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+        <td style="padding:10px;border:1px solid #dce7f2">________</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Ushtrime për përforcimin e njohurive</h2>
+
+  <h3><span class="level basic">Niveli bazë</span></h3>
+  <ol>
+    <li>Një drejtkëndësh ka brinjët 9 cm dhe 12 cm. Gjeni diagonalën.</li>
+    <li>Një trekëndësh kënddrejtë ka katetet 5 cm dhe 12 cm. Gjeni hipotenuzën.</li>
+    <li>Një trekëndësh kënddrejtë ka hipotenuzën 13 cm dhe një katet 5 cm. Gjeni katetin tjetër.</li>
+  </ol>
+
+  <h3><span class="level medium">Niveli mesatar</span></h3>
+  <ol>
+    <li>
+      Një shkallë 10 m e gjatë mbështetet në një mur. Baza e saj është
+      6 m larg murit. Në çfarë lartësie prek shkalla murin?
+    </li>
+    <li>
+      Gjeni largësinë ndërmjet pikave A(−3, 2) dhe B(5, 8).
+    </li>
+    <li>
+      Një fushë drejtkëndore ka diagonalën 65 m dhe njërën brinjë 33 m.
+      Gjeni brinjën tjetër.
+    </li>
+  </ol>
+
+  <h3><span class="level advanced">Niveli i avancuar</span></h3>
+  <ol>
+    <li>
+      Një drejtkëndësh ka diagonalën 41 cm dhe njërën brinjë 9 cm.
+      Gjeni brinjën tjetër dhe syprinën e drejtkëndëshit.
+    </li>
+    <li>
+      Një drejtkëndësh ka diagonalën 25 cm. Njëra brinjë është 5 cm
+      më e shkurtër se tjetra. Gjeni përmasat e drejtkëndëshit.
+    </li>
+    <li>
+      Një shteg përbëhet nga dy segmente pingule me gjatësi 72 m dhe
+      54 m. Projektohet një shteg i drejtë që lidh skajet e tyre.
+      Sa metra do të jetë shtegu i ri dhe sa metra rrugë do të kursehen?
+    </li>
+  </ol>
+
+  <h3>Zgjidhje orientuese për ushtrimet</h3>
+  <div class="steps">
+    <p><strong>Niveli bazë:</strong></p>
+    <p>1. d = √(9² + 12²) = √225 = 15 cm.</p>
+    <p>2. c = √(5² + 12²) = √169 = 13 cm.</p>
+    <p>3. a = √(13² − 5²) = √144 = 12 cm.</p>
+
+    <p><strong>Niveli mesatar:</strong></p>
+    <p>1. h = √(10² − 6²) = √64 = 8 m.</p>
+    <p>2. AB = √[8² + 6²] = √100 = 10 njësi.</p>
+    <p>3. b = √(65² − 33²) = √3136 = 56 m.</p>
+
+    <p><strong>Niveli i avancuar:</strong></p>
+    <p>
+      1. Brinja tjetër:
+      b = √(41² − 9²) = √1600 = 40 cm.
+      Syprina: S = 9 · 40 = 360 cm².
+    </p>
+    <p>
+      2. Le të jetë x brinja më e vogël. Atëherë brinja tjetër është x + 5.
+      Sipas teoremës së Pitagorës:
+    </p>
+    <p>x² + (x + 5)² = 25²</p>
+    <p>x² + x² + 10x + 25 = 625</p>
+    <p>2x² + 10x − 600 = 0</p>
+    <p>x² + 5x − 300 = 0</p>
+    <p>(x − 15)(x + 20) = 0</p>
+    <p>x = 15 ose x = −20.</p>
+    <p>
+      Meqë gjatësia duhet të jetë pozitive, x = 15 cm.
+      Brinja tjetër është 15 + 5 = 20 cm.
+    </p>
+    <p>
+      Kontrolli: 15² + 20² = 225 + 400 = 625 = 25².
+      Përmasat janë 15 cm dhe 20 cm.
+    </p>
+    <p>
+      3. Shtegu i ri:
+      d = √(72² + 54²) = √8100 = 90 m.
+      Rruga e mëparshme ishte 72 + 54 = 126 m.
+      Kursimi: 126 − 90 = 36 m.
+    </p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidhni alternativën e saktë për secilën pyetje.</p>
+
+  <form id="quizForm">
+
+    <div class="quiz-question" data-answer="b">
+      <strong>1. Një drejtkëndësh ka brinjët 6 cm dhe 8 cm. Sa është diagonalja?</strong>
+      <label><input type="radio" name="q1" value="a"> 12 cm</label>
+      <label><input type="radio" name="q1" value="b"> 10 cm</label>
+      <label><input type="radio" name="q1" value="c"> 14 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <strong>2. Një shkallë 13 m e gjatë vendoset 5 m larg murit. Sa lart arrin?</strong>
+      <label><input type="radio" name="q2" value="a"> 8 m</label>
+      <label><input type="radio" name="q2" value="b"> 10 m</label>
+      <label><input type="radio" name="q2" value="c"> 12 m</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <strong>3. Cila formulë përdoret për diagonalën e drejtkëndëshit?</strong>
+      <label><input type="radio" name="q3" value="a"> d = √(a² + b²)</label>
+      <label><input type="radio" name="q3" value="b"> d = a + b</label>
+      <label><input type="radio" name="q3" value="c"> d = a² + b²</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <strong>4. Pikat A(1, 2) dhe B(4, 6) kanë largësi:</strong>
+      <label><input type="radio" name="q4" value="a"> 4 njësi</label>
+      <label><input type="radio" name="q4" value="b"> 5 njësi</label>
+      <label><input type="radio" name="q4" value="c"> 7 njësi</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <strong>5. Një trekëndësh kënddrejtë ka hipotenuzën 17 cm dhe një katet 8 cm. Kateti tjetër është:</strong>
+      <label><input type="radio" name="q5" value="a"> 9 cm</label>
+      <label><input type="radio" name="q5" value="b"> 12 cm</label>
+      <label><input type="radio" name="q5" value="c"> 15 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <strong>6. Në një trekëndësh kënddrejtë, hipotenuza është:</strong>
+      <label><input type="radio" name="q6" value="a"> Brinja përballë këndit të drejtë</label>
+      <label><input type="radio" name="q6" value="b"> Brinja më e shkurtër</label>
+      <label><input type="radio" name="q6" value="c"> Njëra nga katetet</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <strong>7. Një drejtkëndësh ka diagonalën 25 cm dhe një brinjë 7 cm. Brinja tjetër është:</strong>
+      <label><input type="radio" name="q7" value="a"> 18 cm</label>
+      <label><input type="radio" name="q7" value="b"> 24 cm</label>
+      <label><input type="radio" name="q7" value="c"> 20 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <strong>8. Një shteg me dy segmente pingule 9 m dhe 12 m zëvendësohet me një segment të drejtë. Sa është gjatësia e segmentit të ri?</strong>
+      <label><input type="radio" name="q8" value="a"> 21 m</label>
+      <label><input type="radio" name="q8" value="b"> 14 m</label>
+      <label><input type="radio" name="q8" value="c"> 15 m</label>
+      <div class="feedback"></div>
+    </div>
+
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo kuizin</button>
+    <div id="quizResult" class="result" style="display:none"></div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>9. Problem përmbyllës – Projektimi i një rruge</h2>
+
+  <p>
+    Një zonë rekreative ka formë drejtkëndore me gjatësi 72 m dhe gjerësi
+    54 m. Aktualisht, për të shkuar nga njëri kënd te këndi përballë,
+    vizitorët përshkojnë dy segmente pingule përgjatë brinjëve.
+    Bashkia propozon ndërtimin e një shtegu diagonal.
+  </p>
+
+  <p><strong>Detyrat:</strong></p>
+  <ol>
+    <li>Paraqitni situatën me një skicë.</li>
+    <li>Identifikoni katetet dhe hipotenuzën.</li>
+    <li>Llogaritni gjatësinë e shtegut diagonal.</li>
+    <li>Gjeni sa metra rrugë kursehen krahasuar me rrugën e mëparshme.</li>
+    <li>Shpjegoni pse teorema e Pitagorës është e përshtatshme për këtë situatë.</li>
+  </ol>
+
+  <div class="steps">
+    <p>Diagonalja:</p>
+    <p>d² = 72² + 54²</p>
+    <p>d² = 5184 + 2916 = 8100</p>
+    <p>d = 90 m</p>
+    <p>Rruga e mëparshme: 72 + 54 = 126 m.</p>
+    <p>Kursimi: 126 − 90 = 36 m.</p>
+  </div>
+
+  <div class="result">
+    Shtegu diagonal do të jetë 90 m dhe do të kursehen 36 m për çdo kalim.
+  </div>
+</section>
+
+<section class="card">
+  <h2>10. Përmbledhje dhe detyrë shtëpie</h2>
+
+  <ul>
+    <li>Teorema e Pitagorës zbatohet në trekëndëshat kënddrejtë.</li>
+    <li>Diagonalja e drejtkëndëshit është hipotenuza e trekëndëshit të formuar nga dy brinjët e tij.</li>
+    <li>Largësia ndërmjet dy pikave në planin koordinativ mund të gjendet me teoremën e Pitagorës.</li>
+    <li>Në problema praktike duhet të identifikojmë saktë katetet dhe hipotenuzën.</li>
+    <li>Rezultati matematikor duhet interpretuar sipas situatës konkrete dhe njësive matëse.</li>
+  </ul>
+
+  <h3>Detyrë shtëpie</h3>
+  <ol>
+    <li>
+      Një oborr drejtkëndor ka përmasa 24 m dhe 10 m. Gjeni diagonalën
+      dhe shpjegoni çfarë paraqet ajo në këtë situatë.
+    </li>
+    <li>
+      Një kabllo 25 m e gjatë lidh majën e një shtylle me tokën.
+      Pika e lidhjes në tokë është 15 m larg bazës së shtyllës.
+      Gjeni lartësinë e shtyllës.
+    </li>
+    <li>
+      Gjeni largësinë ndërmjet pikave A(−4, −1) dhe B(2, 7).
+    </li>
+    <li>
+      Hartoni një problem nga jeta e përditshme ku mund të zbatohet
+      teorema e Pitagorës. Paraqiteni me skicë dhe zgjidheni.
+    </li>
+  </ol>
+</section>
+
+<div style="text-align:center;margin:35px 0">
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+
+</main>
+
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+  <br>Material mësimor për Matematikë 9.
+</footer>
+
+<script>
+const lengthInput = document.getElementById("length");
+const widthInput = document.getElementById("width");
+
+function updateSimulation(){
+  const a = Number(lengthInput.value);
+  const b = Number(widthInput.value);
+  const d = Math.sqrt(a*a+b*b);
+
+  document.getElementById("lengthValue").textContent = a;
+  document.getElementById("widthValue").textContent = b;
+
+  const maxW = 420;
+  const maxH = 220;
+  const scale = Math.min(maxW/a,maxH/b);
+
+  const w = a*scale;
+  const h = b*scale;
+  const x = 80;
+  const y = 35 + (220-h);
+
+  const rect = document.getElementById("rectangleShape");
+  rect.setAttribute("x",x);
+  rect.setAttribute("y",y);
+  rect.setAttribute("width",w);
+  rect.setAttribute("height",h);
+
+  const line = document.getElementById("diagonalLine");
+  line.setAttribute("x1",x);
+  line.setAttribute("y1",y+h);
+  line.setAttribute("x2",x+w);
+  line.setAttribute("y2",y);
+
+  const lengthLabel = document.getElementById("lengthLabel");
+  lengthLabel.setAttribute("x",x+w/2);
+  lengthLabel.setAttribute("y",y+h+27);
+  lengthLabel.textContent = a+" m";
+
+  const widthLabel = document.getElementById("widthLabel");
+  widthLabel.setAttribute("x",x-25);
+  widthLabel.setAttribute("y",y+h/2);
+  widthLabel.textContent = b+" m";
+
+  const diagonalLabel = document.getElementById("diagonalLabel");
+  diagonalLabel.setAttribute("x",x+w/2-30);
+  diagonalLabel.setAttribute("y",y+h/2-10);
+  diagonalLabel.textContent = "d = "+d.toFixed(2)+" m";
+
+  document.getElementById("diagonalResult").textContent =
+    "Diagonalja: "+d.toFixed(2)+" m";
+
+  document.getElementById("calculationText").textContent =
+    "d² = "+a+"² + "+b+"² = "+(a*a+b*b)+
+    "  ⇒  d = √"+(a*a+b*b)+" = "+d.toFixed(2)+" m";
+}
+
+lengthInput.addEventListener("input",updateSimulation);
+widthInput.addEventListener("input",updateSimulation);
+updateSimulation();
+
+function checkQuiz(){
+  const questions = document.querySelectorAll(".quiz-question");
+  let score = 0;
+  let answered = 0;
+
+  questions.forEach((question,index)=>{
+    const correct = question.dataset.answer;
+    const selected = question.querySelector("input:checked");
+    const feedback = question.querySelector(".feedback");
+
+    if(selected){
+      answered++;
+      if(selected.value===correct){
+        score++;
+        feedback.textContent="Saktë!";
+        feedback.className="feedback correct";
+      }else{
+        feedback.textContent="Gabim. Rishiko zgjidhjen dhe provo përsëri.";
+        feedback.className="feedback incorrect";
+      }
+    }else{
+      feedback.textContent="Nuk është dhënë përgjigje.";
+      feedback.className="feedback incorrect";
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+  result.style.display="block";
+
+  let message="";
+  if(score===8){
+    message="Shkëlqyeshëm! I ke kuptuar shumë mirë zbatimet e teoremës.";
+  }else if(score>=6){
+    message="Rezultat shumë i mirë! Rishiko pyetjet ku gabove.";
+  }else if(score>=4){
+    message="Ke një bazë të mirë, por duhet të përforcosh zbatimin e formulës.";
+  }else{
+    message="Rikthehu te shembujt e zgjidhur dhe provo përsëri.";
+  }
+
+  result.innerHTML="Rezultati: "+score+" / 8 pikë. "+
+    "Përgjigje të dhëna: "+answered+" / 8.<br>"+message;
+}
+
+function resetQuiz(){
+  document.querySelectorAll(".feedback").forEach(feedback=>{
+    feedback.textContent="";
+    feedback.className="feedback";
+  });
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+  result.textContent="";
+}
+</script>
+
+</body>
+</html>
