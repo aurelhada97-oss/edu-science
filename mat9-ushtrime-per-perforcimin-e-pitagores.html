@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive mbi teoremën e Pitagorës. Matematikë klasa 9, EDU SCIENCE.">
+<title>Ushtrime për përforcimin e njohurive | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --border:#dce7f2;
+  --green:#16865d;
+  --orange:#e58a21;
+  --red:#d94b4b;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+  border-left:3px solid var(--cyan);
+  padding-left:12px;
+  font-size:12px;
+  color:#d5e8fa;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:55px 7%;
+  color:white;
+  background:
+    radial-gradient(circle at 85% 25%,rgba(69,214,197,.23),transparent 25%),
+    linear-gradient(120deg,#102b50,#145b9d);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"a² + b² = c²";
+  position:absolute;
+  right:6%;
+  bottom:10px;
+  font-size:clamp(30px,6vw,70px);
+  font-weight:800;
+  color:rgba(255,255,255,.09);
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero .label{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1.5px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(28px,4vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:740px;color:#e0edfa}
+.container{width:min(1100px,90%);margin:30px auto}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155b9e;margin-top:22px}
+.formula{
+  background:#eaf5ff;
+  border-left:5px solid var(--blue);
+  border-radius:10px;
+  padding:17px;
+  text-align:center;
+  margin:18px 0;
+  font-size:22px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.note{
+  background:#eafaf6;
+  border-left:4px solid var(--cyan);
+  border-radius:9px;
+  padding:14px 17px;
+  margin:16px 0;
+}
+.warning{
+  background:#fff6e9;
+  border-left:4px solid var(--orange);
+  padding:14px 17px;
+  border-radius:9px;
+  margin:16px 0;
+}
+.steps{
+  background:#f5f8fc;
+  border-radius:12px;
+  padding:16px 20px;
+  margin:12px 0;
+}
+.steps p{margin:7px 0}
+.math{font-family:Georgia,serif;font-size:18px;color:#123d6a}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.mini-card{
+  border:1px solid var(--border);
+  background:#fbfdff;
+  border-radius:13px;
+  padding:17px;
+}
+.level{
+  display:inline-block;
+  font-size:12px;
+  padding:3px 10px;
+  border-radius:20px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+.basic{background:#e4f5eb;color:#14764c}
+.medium{background:#e5f1ff;color:#155b9e}
+.advanced{background:#fff0df;color:#a65a08}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+button:hover{background:#105da8}
+button.secondary{background:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number]{
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  width:100%;
+  max-width:180px;
+  font-size:16px;
+}
+.simulator{
+  background:#f5faff;
+  border:1px solid #d5e6f6;
+  border-radius:14px;
+  padding:20px;
+  margin:18px 0;
+}
+.sim-controls{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px;
+}
+.sim-value{font-weight:bold;color:var(--blue);font-size:18px}
+.result{
+  background:#eafaf6;
+  color:#126b4c;
+  border-radius:10px;
+  padding:13px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.quiz-question{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.quiz-question input{margin-right:8px}
+.feedback{font-weight:bold;margin-top:7px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+footer{
+  margin-top:45px;
+  background:var(--navy);
+  color:#dceafa;
+  padding:25px 6%;
+  text-align:center;
+  font-size:13px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+@media(max-width:650px){
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px 8px;display:inline-block}
+  .tagline{border:0;padding:0}
+  .card{padding:19px}
+  .hero{padding:42px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="label">MATEMATIKË • KLASA 9 • KAPITULLI 2</div>
+    <h1>Ushtrime për përforcimin e njohurive</h1>
+    <p>
+      Përforco njohuritë mbi teoremën e Pitagorës përmes ushtrimeve,
+      problemave të integruara, simulimeve dhe një testi përmbledhës.
+      Analizo, arsyeto dhe kontrollo çdo rezultat.
+    </p>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>1. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini-card">
+      <span class="level basic">Niveli bazë</span>
+      <p>Identifikon katetet dhe hipotenuzën në trekëndëshin kënddrejtë.</p>
+      <p>Llogarit brinjën e panjohur duke zbatuar saktë teoremën e Pitagorës.</p>
+    </div>
+    <div class="mini-card">
+      <span class="level medium">Niveli mesatar</span>
+      <p>Zbaton teoremën në problema me diagonale, largësi dhe lartësi.</p>
+      <p>Ndërton modele gjeometrike nga përshkrime tekstuale.</p>
+    </div>
+    <div class="mini-card">
+      <span class="level advanced">Niveli i avancuar</span>
+      <p>Zgjidh problema që kërkojnë disa hapa dhe përdorim të ekuacioneve.</p>
+      <p>Argumenton zgjidhjen dhe kontrollon vlefshmërinë e saj matematikore.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Përsëritje e koncepteve kryesore</h2>
+
+  <h3>Teorema e Pitagorës</h3>
+  <p>
+    Në një trekëndësh kënddrejtë, shuma e katrorëve të dy kateteve
+    është e barabartë me katrorin e hipotenuzës.
+  </p>
+  <div class="formula">a² + b² = c²</div>
+
+  <h3>Gjetja e hipotenuzës</h3>
+  <div class="formula">c = √(a² + b²)</div>
+
+  <h3>Gjetja e një kateti</h3>
+  <div class="formula">a = √(c² − b²)</div>
+
+  <h3>Diagonalja e drejtkëndëshit</h3>
+  <div class="formula">d = √(gjatësia² + gjerësia²)</div>
+
+  <h3>Largësia ndërmjet dy pikave</h3>
+  <div class="formula">
+    AB = √[(x₂ − x₁)² + (y₂ − y₁)²]
+  </div>
+
+  <div class="warning">
+    Mos e përdor formulën pa identifikuar më parë këndin e drejtë.
+    Teorema e Pitagorës nuk zbatohet drejtpërdrejt në çdo trekëndësh.
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Ushtrime të shpejta – Gjej brinjën e panjohur</h2>
+
+  <div class="grid">
+    <div class="mini-card">
+      <h3>Ushtrimi A</h3>
+      <p>Katetet janë 8 cm dhe 15 cm. Gjeni hipotenuzën.</p>
+      <div class="steps">
+        <p>c² = 8² + 15²</p>
+        <p>c² = 64 + 225 = 289</p>
+        <p>c = 17 cm</p>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h3>Ushtrimi B</h3>
+      <p>Hipotenuza është 25 cm dhe një katet është 7 cm. Gjeni katetin tjetër.</p>
+      <div class="steps">
+        <p>b² = 25² − 7²</p>
+        <p>b² = 625 − 49 = 576</p>
+        <p>b = 24 cm</p>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h3>Ushtrimi C</h3>
+      <p>Katetet janë 10 cm dhe 10 cm. Gjeni hipotenuzën.</p>
+      <div class="steps">
+        <p>c² = 10² + 10² = 200</p>
+        <p>c = √200 = 10√2 cm</p>
+        <p>c ≈ 14,14 cm</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Laborator interaktiv – Eksploro teoremën</h2>
+  <p>
+    Ndrysho gjatësitë e kateteve dhe vëzhgo se si ndryshon hipotenuza.
+    Përdor vlerat për të kontrolluar marrëdhënien matematikore.
+  </p>
+
+  <div class="simulator">
+    <div class="sim-controls">
+      <div>
+        <label for="aRange">Kateti a: <span class="sim-value" id="aValue">6</span> cm</label>
+        <input type="range" id="aRange" min="1" max="30" value="6">
+      </div>
+      <div>
+        <label for="bRange">Kateti b: <span class="sim-value" id="bValue">8</span> cm</label>
+        <input type="range" id="bRange" min="1" max="30" value="8">
+      </div>
+    </div>
+
+    <svg viewBox="0 0 600 330" role="img" aria-label="Trekëndësh kënddrejtë interaktiv">
+      <polygon id="tri" points="100,260 340,260 100,100"
+        fill="#e4f4e9" stroke="#16865d" stroke-width="3"/>
+      <line id="hyp" x1="100" y1="100" x2="340" y2="260"
+        stroke="#1677d2" stroke-width="4"/>
+      <path d="M100 240 L120 240 L120 260"
+        fill="none" stroke="#e58a21" stroke-width="3"/>
+      <text id="aText" x="220" y="290" text-anchor="middle"
+        fill="#102b50" font-size="18">6 cm</text>
+      <text id="bText" x="65" y="180" text-anchor="middle"
+        fill="#102b50" font-size="18">8 cm</text>
+      <text id="cText" x="240" y="150"
+        fill="#1677d2" font-size="18" font-weight="bold">10 cm</text>
+    </svg>
+
+    <div class="result" id="simResult">Hipotenuza = 10 cm</div>
+    <p class="math" id="simFormula" style="text-align:center">
+      c² = 6² + 8² = 100
+    </p>
+  </div>
+
+  <h3>Eksperiment matematikor</h3>
+  <ol>
+    <li>Vendos a = 6 dhe b = 8. Gjej hipotenuzën.</li>
+    <li>Dyfisho të dy katetet. Çfarë ndodh me hipotenuzën?</li>
+    <li>Mbaj katetin a të pandryshuar dhe rrit b. Si ndryshon c?</li>
+    <li>Provo vlera të ndryshme dhe shkruaj një përfundim.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>5. Laborator interaktiv – A mund të formohet trekëndëshi kënddrejtë?</h2>
+
+  <p>
+    Jep tri gjatësi dhe kontrollo nëse ato mund të jenë brinjët e
+    një trekëndëshi kënddrejtë. Programi kontrollon nëse shuma e
+    katrorëve të dy brinjëve më të shkurtra është e barabartë me
+    katrorin e brinjës më të gjatë.
+  </p>
+
+  <div class="simulator">
+    <div class="sim-controls">
+      <div>
+        <label for="side1">Brinja 1 (cm)</label>
+        <input type="number" id="side1" min="0.1" step="0.1" value="6">
+      </div>
+      <div>
+        <label for="side2">Brinja 2 (cm)</label>
+        <input type="number" id="side2" min="0.1" step="0.1" value="8">
+      </div>
+      <div>
+        <label for="side3">Brinja 3 (cm)</label>
+        <input type="number" id="side3" min="0.1" step="0.1" value="10">
+      </div>
+    </div>
+    <button type="button" onclick="checkTriangle()" style="margin-top:15px">
+      Kontrollo brinjët
+    </button>
+    <div id="triangleCheckResult" class="result">
+      Provo të dhënat e dhëna.
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Kujdes:</strong> Që tri gjatësi të formojnë trekëndësh,
+    shuma e dy brinjëve më të shkurtra duhet të jetë më e madhe
+    se brinja më e gjatë. Vetëm pas këtij kontrolli zbatohet
+    kriteri i Pitagorës.
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Problem i integruar – Projektimi i një parku</h2>
+
+  <p>
+    Një park drejtkëndor ka gjatësi 60 m dhe gjerësi 25 m.
+    Në park planifikohet një shteg diagonal. Në njërin kënd
+    ndodhet një pikë ndriçimi, ndërsa në këndin përballë do të
+    vendoset një pajisje tjetër.
+  </p>
+
+  <svg viewBox="0 0 600 300" role="img" aria-label="Plan i parkut me shteg diagonal">
+    <rect x="90" y="40" width="420" height="175"
+      fill="#e4f4e9" stroke="#16865d" stroke-width="3"/>
+    <line x1="90" y1="215" x2="510" y2="40"
+      stroke="#1677d2" stroke-width="4"/>
+    <circle cx="90" cy="215" r="7" fill="#e58a21"/>
+    <circle cx="510" cy="40" r="7" fill="#e58a21"/>
+    <text x="300" y="245" text-anchor="middle" fill="#102b50" font-size="17">60 m</text>
+    <text x="60" y="130" text-anchor="middle" fill="#102b50" font-size="17">25 m</text>
+    <text x="290" y="110" fill="#1677d2" font-size="17" font-weight="bold"
+      transform="rotate(-23 290 110)">Shtegu diagonal</text>
+  </svg>
+
+  <h3>Detyrat</h3>
+  <ol>
+    <li>Gjeni gjatësinë e shtegut diagonal.</li>
+    <li>Nëse një punëtor ecën fillimisht përgjatë gjatësisë dhe më pas gjerësisë, sa metra përshkon?</li>
+    <li>Sa metra rrugë kursehen duke përdorur shtegun diagonal?</li>
+    <li>Nëse shtegu ndërtohet me pllaka që mbulojnë 0,5 m gjatësi secila, sa pllaka nevojiten përgjatë shtegut, duke supozuar se ato vendosen njëra pas tjetrës pa hapësira?</li>
+  </ol>
+
+  <h3>Zgjidhja</h3>
+  <div class="steps">
+    <p><strong>1. Diagonalja:</strong></p>
+    <p>d² = 60² + 25²</p>
+    <p>d² = 3600 + 625 = 4225</p>
+    <p>d = √4225 = 65 m</p>
+
+    <p><strong>2. Rruga përgjatë brinjëve:</strong></p>
+    <p>60 + 25 = 85 m</p>
+
+    <p><strong>3. Kursimi:</strong></p>
+    <p>85 − 65 = 20 m</p>
+
+    <p><strong>4. Numri i pllakave:</strong></p>
+    <p>65 ÷ 0,5 = 130 pllaka</p>
+  </div>
+
+  <div class="result">
+    Diagonalja është 65 m, rruga shkurtohet me 20 m dhe nevojiten
+    130 pllaka me gjatësi 0,5 m secila.
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Ushtrime të diferencuara</h2>
+
+  <h3><span class="level basic">Niveli bazë</span></h3>
+  <ol>
+    <li>Katetet e një trekëndëshi kënddrejtë janë 12 cm dhe 16 cm. Gjeni hipotenuzën.</li>
+    <li>Hipotenuza është 15 cm dhe një katet është 9 cm. Gjeni katetin tjetër.</li>
+    <li>Një drejtkëndësh ka brinjët 7 cm dhe 24 cm. Gjeni diagonalën.</li>
+    <li>Një kabllo 17 m e gjatë fiksohet 8 m larg bazës së një shtylle. Gjeni lartësinë e shtyllës.</li>
+  </ol>
+
+  <h3><span class="level medium">Niveli mesatar</span></h3>
+  <ol>
+    <li>Një fushë ka formë drejtkëndëshi me përmasa 39 m dhe 52 m. Gjeni diagonalën.</li>
+    <li>Gjeni largësinë ndërmjet pikave A(−2, 3) dhe B(4, 11).</li>
+    <li>Një trekëndësh kënddrejtë ka hipotenuzën 29 cm dhe njërin katet 20 cm. Gjeni katetin tjetër.</li>
+    <li>Një shkallë 15 m e gjatë prek murin në lartësinë 12 m. Sa larg murit ndodhet baza e shkallës?</li>
+  </ol>
+
+  <h3><span class="level advanced">Niveli i avancuar</span></h3>
+  <ol>
+    <li>
+      Një drejtkëndësh ka perimetër 70 cm dhe diagonalë 25 cm.
+      Gjeni përmasat e tij.
+    </li>
+    <li>
+      Një trekëndësh kënddrejtë ka sipërfaqe 150 cm² dhe hipotenuzë 25 cm.
+      Gjeni katetet, duke ditur se njëri katet është 5 cm më i madh se tjetri.
+    </li>
+    <li>
+      Një pikë A ndodhet në koordinatat (−4, 2), ndërsa pika B në
+      (8, 7). Një pikë C ndodhet në (8, 2). Tregoni se trekëndëshi
+      ABC është kënddrejtë dhe gjeni sipërfaqen e tij.
+    </li>
+    <li>
+      Një drejtkëndësh ka diagonalën 50 cm. Brinjët e tij janë në
+      raportin 3 : 4. Gjeni përmasat dhe syprinën.
+    </li>
+  </ol>
+
+  <h3>Zgjidhje orientuese</h3>
+  <div class="steps">
+    <p><strong>Niveli bazë:</strong></p>
+    <p>1. c = √(12² + 16²) = √400 = 20 cm.</p>
+    <p>2. b = √(15² − 9²) = √144 = 12 cm.</p>
+    <p>3. d = √(7² + 24²) = √625 = 25 cm.</p>
+    <p>4. h = √(17² − 8²) = √225 = 15 m.</p>
+
+    <p><strong>Niveli mesatar:</strong></p>
+    <p>1. d = √(39² + 52²) = √4225 = 65 m.</p>
+    <p>2. AB = √(6² + 8²) = 10 njësi.</p>
+    <p>3. b = √(29² − 20²) = √441 = 21 cm.</p>
+    <p>4. a = √(15² − 12²) = √81 = 9 m.</p>
+
+    <p><strong>Niveli i avancuar:</strong></p>
+    <p>
+      1. Le të jenë brinjët a dhe b.
+      Nga perimetri: 2(a+b)=70, pra a+b=35.
+      Nga diagonalja: a²+b²=625.
+      (a+b)²=a²+2ab+b².
+      1225=625+2ab, prandaj ab=300.
+      Dy numrat me shumën 35 dhe prodhimin 300 janë 15 dhe 20.
+      Përmasat janë 15 cm dhe 20 cm.
+    </p>
+    <p>
+      2. Le të jetë a kateti më i vogël dhe a+5 kateti tjetër.
+      Nga sipërfaqja:
+      a(a+5)/2=150.
+      a²+5a−300=0.
+      (a−15)(a+20)=0.
+      a=15 cm, kateti tjetër 20 cm.
+      Kontrolli: √(15²+20²)=25 cm.
+    </p>
+    <p>
+      3. AC është horizontal me gjatësi 12 njësi dhe BC është vertikal
+      me gjatësi 5 njësi. Prandaj AC ⟂ BC dhe trekëndëshi është
+      kënddrejtë në C.
+      Sipërfaqja = (12·5)/2 = 30 njësi katrore.
+    </p>
+    <p>
+      4. Raporti 3:4 jep brinjët 3k dhe 4k.
+      Diagonalja është 5k sipas Pitagorës.
+      5k=50, prandaj k=10.
+      Brinjët janë 30 cm dhe 40 cm.
+      Syprina = 30·40 = 1200 cm².
+    </p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Test përmbledhës – Kapitulli 2</h2>
+  <p>
+    Testi përmban 12 pyetje. Çdo përgjigje e saktë vlerësohet me
+    1 pikë. Rezultati maksimal është 12 pikë.
+  </p>
+
+  <form id="testForm">
+
+    <div class="quiz-question" data-answer="c">
+      <strong>1. Në trekëndëshin kënddrejtë me katete 9 cm dhe 12 cm, hipotenuza është:</strong>
+      <label><input type="radio" name="t1" value="a"> 14 cm</label>
+      <label><input type="radio" name="t1" value="b"> 16 cm</label>
+      <label><input type="radio" name="t1" value="c"> 15 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <strong>2. Nëse hipotenuza është 25 cm dhe një katet 7 cm, kateti tjetër është:</strong>
+      <label><input type="radio" name="t2" value="a"> 18 cm</label>
+      <label><input type="radio" name="t2" value="b"> 24 cm</label>
+      <label><input type="radio" name="t2" value="c"> 20 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <strong>3. Diagonalja e drejtkëndëshit me brinjë 15 cm dhe 20 cm është:</strong>
+      <label><input type="radio" name="t3" value="a"> 25 cm</label>
+      <label><input type="radio" name="t3" value="b"> 30 cm</label>
+      <label><input type="radio" name="t3" value="c"> 35 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <strong>4. Largësia ndërmjet pikave A(1,2) dhe B(7,10) është:</strong>
+      <label><input type="radio" name="t4" value="a"> 8 njësi</label>
+      <label><input type="radio" name="t4" value="b"> 9 njësi</label>
+      <label><input type="radio" name="t4" value="c"> 10 njësi</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <strong>5. Një shkallë 13 m e gjatë vendoset 5 m larg murit. Lartësia ku arrin është:</strong>
+      <label><input type="radio" name="t5" value="a"> 10 m</label>
+      <label><input type="radio" name="t5" value="b"> 12 m</label>
+      <label><input type="radio" name="t5" value="c"> 11 m</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <strong>6. Cila nga treshet e mëposhtme mund të jetë treshe e brinjëve të një trekëndëshi kënddrejtë?</strong>
+      <label><input type="radio" name="t6" value="a"> 8, 15, 17</label>
+      <label><input type="radio" name="t6" value="b"> 5, 6, 8</label>
+      <label><input type="radio" name="t6" value="c"> 7, 9, 12</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <strong>7. Një drejtkëndësh ka diagonalën 25 cm dhe njërën brinjë 15 cm. Brinja tjetër është:</strong>
+      <label><input type="radio" name="t7" value="a"> 10 cm</label>
+      <label><input type="radio" name="t7" value="b"> 18 cm</label>
+      <label><input type="radio" name="t7" value="c"> 20 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <strong>8. Një trekëndësh kënddrejtë ka katetet 10 cm dhe 10 cm. Hipotenuza është:</strong>
+      <label><input type="radio" name="t8" value="a"> 20 cm</label>
+      <label><input type="radio" name="t8" value="b"> 10√2 cm</label>
+      <label><input type="radio" name="t8" value="c"> 15 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <strong>9. Një drejtkëndësh ka perimetër 70 cm dhe diagonalë 25 cm. Brinjët janë:</strong>
+      <label><input type="radio" name="t9" value="a"> 15 cm dhe 20 cm</label>
+      <label><input type="radio" name="t9" value="b"> 10 cm dhe 25 cm</label>
+      <label><input type="radio" name="t9" value="c"> 12 cm dhe 23 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <strong>10. Një pikë lëviz 9 m horizontalisht dhe 12 m vertikalisht. Largësia e drejtpërdrejtë është:</strong>
+      <label><input type="radio" name="t10" value="a"> 18 m</label>
+      <label><input type="radio" name="t10" value="b"> 20 m</label>
+      <label><input type="radio" name="t10" value="c"> 15 m</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <strong>11. Nëse njëri katet është më i madh se tjetri, atëherë:</strong>
+      <label><input type="radio" name="t11" value="a"> Hipotenuza është e barabartë me katetin më të madh</label>
+      <label><input type="radio" name="t11" value="b"> Hipotenuza është më e madhe se të dy katetet</label>
+      <label><input type="radio" name="t11" value="c"> Hipotenuza është më e vogël se kateti më i madh</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <strong>12. Një trekëndësh ka katetet 20 cm dhe 21 cm. Hipotenuza është:</strong>
+      <label><input type="radio" name="t12" value="a"> 29 cm</label>
+      <label><input type="radio" name="t12" value="b"> 28 cm</label>
+      <label><input type="radio" name="t12" value="c"> 30 cm</label>
+      <div class="feedback"></div>
+    </div>
+
+    <button type="button" onclick="gradeTest()">Vlerëso testin</button>
+    <button type="reset" class="secondary" onclick="resetTest()">Rifillo testin</button>
+    <div id="testResult" class="result" style="display:none"></div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>9. Sfidë përfundimtare – Projektimi i një strukture</h2>
+
+  <p>
+    Një inxhinier po projekton një platformë drejtkëndore me gjatësi
+    9 m dhe gjerësi 12 m. Platforma do të përforcohet me një shufër
+    metalike që lidh dy kënde të kundërta.
+  </p>
+
+  <p><strong>Detyrat:</strong></p>
+  <ol>
+    <li>Gjeni gjatësinë e shufrës metalike.</li>
+    <li>Nëse shufra ndahet në dy pjesë të barabarta nga pika e mesit të saj, sa është gjatësia e secilës pjesë?</li>
+    <li>Nëse çmimi i një metri shufër është 18 euro, sa kushton shufra e plotë?</li>
+    <li>Argumentoni pse diagonalja e platformës është më e shkurtër se rruga përgjatë dy brinjëve.</li>
+  </ol>
+
+  <div class="steps">
+    <p>d² = 9² + 12² = 81 + 144 = 225</p>
+    <p>d = 15 m</p>
+    <p>Secila gjysmë: 15 ÷ 2 = 7,5 m</p>
+    <p>Kostoja: 15 · 18 = 270 euro</p>
+  </div>
+
+  <div class="result">
+    Shufra duhet të jetë 15 m e gjatë dhe kushton 270 euro.
+  </div>
+</section>
+
+<section class="card">
+  <h2>10. Përmbledhje përfundimtare e kapitullit</h2>
+
+  <p>
+    Në këtë kapitull u trajtua përdorimi i teoremës së Pitagorës
+    në situata të ndryshme matematikore dhe praktike.
+  </p>
+
+  <ul>
+    <li>Identifikimi i kateteve dhe hipotenuzës.</li>
+    <li>Llogaritja e hipotenuzës dhe e kateteve.</li>
+    <li>Gjetja e diagonales së drejtkëndëshit.</li>
+    <li>Llogaritja e largësisë ndërmjet dy pikave në planin koordinativ.</li>
+    <li>Zgjidhja e problemave praktike me lartësi dhe largësi.</li>
+    <li>Modelimi i problemave me ekuacione algjebrike.</li>
+    <li>Kontrolli i rezultateve dhe interpretimi i tyre.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Mesazhi kryesor:</strong> Teorema e Pitagorës nuk është vetëm
+    një formulë për llogaritjen e brinjëve. Ajo është një mjet matematikor
+    për të modeluar dhe zgjidhur probleme që lidhen me largësitë,
+    përmasat dhe ndërtimet në botën reale.
+  </div>
+</section>
+
+<div style="text-align:center;margin:35px 0">
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+
+</main>
+
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+  <br>Material mësimor për Matematikë 9.
+</footer>
+
+<script>
+const aRange=document.getElementById("aRange");
+const bRange=document.getElementById("bRange");
+
+function updateSimulation(){
+  const a=Number(aRange.value);
+  const b=Number(bRange.value);
+  const c=Math.sqrt(a*a+b*b);
+
+  document.getElementById("aValue").textContent=a;
+  document.getElementById("bValue").textContent=b;
+
+  const scale=Math.min(300/a,190/b);
+  const w=a*scale;
+  const h=b*scale;
+  const x=100;
+  const y=260-h;
+
+  document.getElementById("tri").setAttribute(
+    "points",`${x},260 ${x+w},260 ${x},${y}`
+  );
+
+  const hyp=document.getElementById("hyp");
+  hyp.setAttribute("x1",x);
+  hyp.setAttribute("y1",y);
+  hyp.setAttribute("x2",x+w);
+  hyp.setAttribute("y2",260);
+
+  const aText=document.getElementById("aText");
+  aText.setAttribute("x",x+w/2);
+  aText.setAttribute("y",290);
+  aText.textContent=a+" cm";
+
+  const bText=document.getElementById("bText");
+  bText.setAttribute("x",x-35);
+  bText.setAttribute("y",y+h/2);
+  bText.textContent=b+" cm";
+
+  const cText=document.getElementById("cText");
+  cText.setAttribute("x",x+w/2+10);
+  cText.setAttribute("y",y+h/2-15);
+  cText.textContent=c.toFixed(2)+" cm";
+
+  document.getElementById("simResult").textContent=
+    "Hipotenuza = "+c.toFixed(2)+" cm";
+
+  document.getElementById("simFormula").textContent=
+    "c² = "+a+"² + "+b+"² = "+(a*a+b*b)+
+    "  ⇒  c = "+c.toFixed(2)+" cm";
+}
+
+aRange.addEventListener("input",updateSimulation);
+bRange.addEventListener("input",updateSimulation);
+updateSimulation();
+
+function checkTriangle(){
+  const values=[
+    Number(document.getElementById("side1").value),
+    Number(document.getElementById("side2").value),
+    Number(document.getElementById("side3").value)
+  ];
+
+  const result=document.getElementById("triangleCheckResult");
+
+  if(values.some(v=>!Number.isFinite(v)||v<=0)){
+    result.textContent="Vendos tri gjatësi pozitive.";
+    return;
+  }
+
+  values.sort((x,y)=>x-y);
+  const a=values[0];
+  const b=values[1];
+  const c=values[2];
+
+  if(a+b<=c){
+    result.textContent=
+      "Këto gjatësi nuk formojnë trekëndësh, sepse shuma e dy brinjëve më të shkurtra nuk është më e madhe se brinja më e gjatë.";
+    return;
+  }
+
+  const left=a*a+b*b;
+  const right=c*c;
+  const difference=Math.abs(left-right);
+  const tolerance=1e-9*Math.max(1,left,right);
+
+  if(difference<=tolerance){
+    result.textContent=
+      "Po! Formohet një trekëndësh kënddrejtë. Kontrolli: "+
+      a+"² + "+b+"² = "+left+" = "+c+"².";
+  }else{
+    result.textContent=
+      "Formohet trekëndësh, por nuk është kënddrejtë. "+
+      a+"² + "+b+"² = "+left+", ndërsa "+c+"² = "+right+".";
+  }
+}
+
+function gradeTest(){
+  const questions=document.querySelectorAll("#testForm .quiz-question");
+  let score=0;
+  let answered=0;
+
+  questions.forEach(question=>{
+    const correct=question.dataset.answer;
+    const selected=question.querySelector("input:checked");
+    const feedback=question.querySelector(".feedback");
+
+    if(selected){
+      answered++;
+      if(selected.value===correct){
+        score++;
+        feedback.textContent="Saktë!";
+        feedback.className="feedback correct";
+      }else{
+        feedback.textContent="Gabim. Kontrollo zgjidhjen.";
+        feedback.className="feedback incorrect";
+      }
+    }else{
+      feedback.textContent="Pa përgjigje.";
+      feedback.className="feedback incorrect";
+    }
+  });
+
+  let evaluation="";
+  if(score>=11){
+    evaluation="Shkëlqyeshëm! Ke përvetësuar shumë mirë kapitullin.";
+  }else if(score>=9){
+    evaluation="Shumë mirë! Ke një përvetësim të qëndrueshëm të njohurive.";
+  }else if(score>=7){
+    evaluation="Mirë! Përforco problemat ku ke pasur vështirësi.";
+  }else if(score>=5){
+    evaluation="Ke nevojë për përsëritje dhe më shumë ushtrime.";
+  }else{
+    evaluation="Rikthehu te shpjegimet dhe shembujt e kapitullit.";
+  }
+
+  const result=document.getElementById("testResult");
+  result.style.display="block";
+  result.innerHTML="Rezultati: "+score+" / 12 pikë.<br>"+
+    "Përgjigje të dhëna: "+answered+" / 12.<br>"+evaluation;
+}
+
+function resetTest(){
+  document.querySelectorAll("#testForm .feedback").forEach(feedback=>{
+    feedback.textContent="";
+    feedback.className="feedback";
+  });
+
+  const result=document.getElementById("testResult");
+  result.style.display="none";
+  result.textContent="";
+}
+</script>
+
+</body>
+</html>
