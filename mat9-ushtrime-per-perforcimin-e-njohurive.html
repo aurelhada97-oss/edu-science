@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë 9 – Ushtrime për përforcimin e njohurive në gjeometrinë në hapësirë, ndërtimet gjeometrike dhe shkallën e hartave.">
+<title>Ushtrime për përforcimin e njohurive | Matematikë 9</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --text:#26384d;
+ --muted:#66788d;
+ --border:#dce7f1;
+ --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:22px;
+ font-weight:800;
+}
+.logo{
+ width:43px;height:43px;
+ display:grid;place-items:center;
+ border-radius:13px;
+ background:var(--cyan);
+ color:var(--navy);
+ font-size:25px;
+}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#145b9e 65%,#1684c5);
+ color:white;
+ padding:50px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"3D  △  ⊥  1:n";
+ position:absolute;
+ right:3%;bottom:5px;
+ font-size:clamp(30px,6vw,65px);
+ font-weight:800;
+ color:rgba(255,255,255,.09);
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.eyebrow{
+ color:var(--cyan);
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.hero h1{font-size:clamp(29px,5vw,43px);line-height:1.2;margin:12px 0}
+.hero p{max-width:690px;color:#e2efff;font-size:17px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tags span{
+ border:1px solid rgba(255,255,255,.3);
+ background:rgba(255,255,255,.1);
+ padding:7px 13px;
+ border-radius:20px;
+ font-size:13px;
+}
+.container{max-width:1100px;margin:auto;padding:30px 5% 60px}
+.back{display:inline-block;color:var(--blue);font-weight:700;text-decoration:none;margin-bottom:20px}
+.back:hover{text-decoration:underline}
+.section{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:25px;
+ margin:22px 0;
+ box-shadow:0 8px 25px rgba(16,43,80,.07);
+}
+.section h2{color:var(--navy);margin:0 0 15px;font-size:25px}
+.section h3{color:#145b9e;margin-top:23px}
+p{margin:10px 0}
+.formula{
+ background:#edf6ff;
+ border-left:4px solid var(--blue);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:13px 0;
+ font-size:16px;
+}
+.note{
+ background:#e9faf7;
+ border-left:4px solid var(--cyan);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.warning{
+ background:#fff6e7;
+ border-left:4px solid #e6a23c;
+ padding:13px 16px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px;
+ margin:16px 0;
+}
+.card{
+ background:#f7faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+}
+.card h3{margin:0 0 7px;font-size:17px}
+.card .symbol{font-size:26px;color:var(--blue);font-weight:800}
+.exercise{
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+ margin:13px 0;
+ background:#fff;
+}
+.exercise h4{margin:0 0 8px;color:#145b9e;font-size:16px}
+.answer{
+ display:none;
+ background:#e9faf7;
+ border-radius:8px;
+ padding:12px;
+ margin-top:12px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:10px 15px;
+ background:var(--blue);
+ color:white;
+ font-weight:700;
+ cursor:pointer;
+ font-size:14px;
+}
+button:hover{background:#0d5fae}
+button.light{background:#e1edf8;color:var(--navy)}
+button.dark{background:var(--navy)}
+input[type=number],input[type=text],select{
+ width:100%;
+ padding:10px;
+ border:1px solid #bdcede;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+ color:var(--text);
+}
+input[type=range]{width:100%;accent-color:var(--blue)}
+label{font-weight:600}
+.controls{display:flex;gap:15px;flex-wrap:wrap;margin:12px 0}
+.control{flex:1 1 190px}
+.control label{display:block;font-size:14px;color:var(--navy)}
+.simulator{
+ background:#f6faff;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:18px;
+ margin:17px 0;
+}
+.simulator h3{margin-top:0}
+.sim-status{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:12px;
+ margin-top:12px;
+ min-height:45px;
+}
+svg.diagram{
+ width:100%;
+ max-width:650px;
+ height:auto;
+ display:block;
+ margin:16px auto;
+ background:#fbfdff;
+ border:1px solid var(--border);
+ border-radius:12px;
+}
+.quiz-question{
+ padding:14px 0;
+ border-bottom:1px solid var(--border);
+}
+.quiz-question p{font-weight:700}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer;font-weight:400}
+#quizResult{
+ display:none;
+ margin-top:16px;
+ padding:15px;
+ border-radius:10px;
+ font-weight:700;
+}
+footer{
+ background:var(--navy);
+ color:#dceaff;
+ text-align:center;
+ padding:25px 15px;
+ font-size:14px;
+}
+@media(max-width:600px){
+ header{padding:13px 5%}
+ nav{gap:10px}
+ nav a{font-size:12px}
+ .hero{padding:38px 6%}
+ .container{padding:20px 4% 40px}
+ .section{padding:18px}
+ .section h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">∑</div>
+  <div>EDU <span>SCIENCE</span></div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-9.html">Matematikë 9</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">MATEMATIKË · KLASA 9 · KAPITULLI 1</div>
+  <h1>Ushtrime për përforcimin e njohurive</h1>
+  <p>
+   Zbato njohuritë e gjeometrisë në hapësirë dhe të ndërtimeve
+   gjeometrike. Analizo, argumentoi dhe zgjidh probleme që
+   ndërthurin konceptet e të gjithë kapitullit.
+  </p>
+  <div class="tags">
+   <span>Trupa 3D</span>
+   <span>Simetria</span>
+   <span>Pingulësia</span>
+   <span>Shumëkëndëshat</span>
+   <span>Shkalla e hartave</span>
+  </div>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+<section class="section">
+ <h2>1. Përmbledhje e koncepteve kryesore</h2>
+ <p>
+  Para se të kalosh te ushtrimet, rikujto përkufizimet,
+  vetitë dhe marrëdhëniet matematikore të kapitullit.
+ </p>
+ <div class="grid">
+  <div class="card">
+   <div class="symbol">3D</div>
+   <h3>Trupat gjeometrikë</h3>
+   <p>
+    Trupat kanë gjatësi, gjerësi dhe lartësi. Vëllimi mat
+    hapësirën që zënë, ndërsa syprina mat sipërfaqen e tyre.
+   </p>
+  </div>
+  <div class="card">
+   <div class="symbol">↔</div>
+   <h3>Simetria</h3>
+   <p>
+    Një plan simetrie e ndan trupin në dy pjesë që përputhen
+    kur pasqyrohen ndaj atij plani.
+   </p>
+  </div>
+  <div class="card">
+   <div class="symbol">⊥</div>
+   <h3>Drejtëzat pingule</h3>
+   <p>
+    Dy drejtëza janë pingule kur formojnë kënd 90°.
+    Largësia e pikës nga drejtëza matet përgjatë pingules.
+   </p>
+  </div>
+  <div class="card">
+   <div class="symbol">⬡</div>
+   <h3>Shumëkëndëshat</h3>
+   <p>
+    Shumëkëndëshi është figurë e rrafshët e kufizuar nga
+    segmente. Shuma e këndeve të brendshme është
+    (n − 2) · 180°.
+   </p>
+  </div>
+  <div class="card">
+   <div class="symbol">1:n</div>
+   <h3>Shkalla e hartës</h3>
+   <p>
+    Raporti i largësisë në hartë me largësinë reale,
+    të shprehura në të njëjtën njësi matëse.
+   </p>
+  </div>
+ </div>
+ <div class="formula">
+  Shuma e këndeve të brendshme të një shumëkëndëshi:
+  S = (n − 2) · 180°
+ </div>
+ <div class="formula">
+  Largësia reale = Largësia në hartë · n
+ </div>
+ <div class="formula">
+  Largësia e pikës nga drejtëza = gjatësia e segmentit pingul
+ </div>
+</section>
+<section class="section">
+ <h2>2. Ushtrime – Niveli bazë</h2>
+ <p>
+  Ushtrimet e këtij niveli kontrollojnë kuptimin e
+  përkufizimeve dhe zbatimin e drejtpërdrejtë të vetive.
+ </p>
+ <div class="exercise">
+  <h4>Ushtrimi 1 – Trupat gjeometrikë</h4>
+  <p>
+   Një prizëm i drejtë ka bazë trekëndore. Sa faqe, brinjë
+   dhe kulme ka ky trup? Argumentoni përgjigjen duke u
+   mbështetur në ndërtimin e prizmit.
+  </p>
+  <button class="light" onclick="toggleAnswer('a1')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a1">
+   Prizmi trekëndor ka:
+   <ul>
+    <li>5 faqe: 2 baza trekëndore dhe 3 faqe anësore;</li>
+    <li>9 brinjë: 3 në bazën e parë, 3 në bazën e dytë dhe 3 lidhëse;</li>
+    <li>6 kulme: 3 në secilën bazë.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 2 – Planet e simetrisë</h4>
+  <p>
+   Një kub ka gjashtë faqe katrore të barabarta.
+   Shpjegoni pse plani që kalon nëpër meset e katër
+   brinjëve paralele të kubit mund të jetë plan simetrie.
+  </p>
+  <button class="light" onclick="toggleAnswer('a2')">Shfaq argumentimin</button>
+  <div class="answer" id="a2">
+   Plani kalon nëpër qendrën e kubit dhe e ndan atë në dy
+   pjesë të barabarta. Pasqyrimi i njërës pjesë ndaj planit
+   e përputh atë me pjesën tjetër. Prandaj është plan simetrie.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 3 – Drejtëzat pingule</h4>
+  <p>
+   Pika P ndodhet jashtë drejtëzës d. Nga P ndërtohet
+   pingulja PH me drejtëzën d. Nëse PH = 7 cm, sa është
+   largësia e pikës P nga drejtëza d?
+  </p>
+  <button class="light" onclick="toggleAnswer('a3')">Shfaq përgjigjen</button>
+  <div class="answer" id="a3">
+   Largësia e pikës nga drejtëza është gjatësia e pingules.
+   Prandaj largësia është 7 cm.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 4 – Shumëkëndëshat</h4>
+  <p>
+   Gjeni shumën e këndeve të brendshme të një shtatëkëndëshi.
+  </p>
+  <button class="light" onclick="toggleAnswer('a4')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a4">
+   n = 7.
+   S = (7 − 2) · 180° = 5 · 180° = 900°.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 5 – Shkalla e hartës</h4>
+  <p>
+   Në një hartë me shkallë 1 : 50 000, largësia ndërmjet
+   dy pikave është 3,6 cm. Gjeni largësinë reale në kilometra.
+  </p>
+  <button class="light" onclick="toggleAnswer('a5')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a5">
+   d = 3,6 · 50 000 = 180 000 cm.
+   180 000 cm = 1 800 m = 1,8 km.
+  </div>
+ </div>
+</section>
+<section class="section">
+ <h2>3. Ushtrime – Niveli mesatar</h2>
+ <div class="exercise">
+  <h4>Ushtrimi 6 – Vëllimi dhe syprina e prizmit</h4>
+  <p>
+   Një prizëm i drejtë ka bazë drejtkëndore me përmasa
+   6 cm dhe 4 cm. Lartësia e prizmit është 10 cm.
+  </p>
+  <ol>
+   <li>Gjeni syprinën e bazës.</li>
+   <li>Gjeni vëllimin e prizmit.</li>
+   <li>Gjeni syprinën e plotë të prizmit.</li>
+  </ol>
+  <button class="light" onclick="toggleAnswer('a6')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a6">
+   Syprina e bazës:
+   Sᵦ = 6 · 4 = 24 cm².
+   <br><br>
+   Vëllimi:
+   V = Sᵦ · h = 24 · 10 = 240 cm³.
+   <br><br>
+   Syprina e plotë:
+   Sₚ = 2 · 24 + 2(6 + 4) · 10
+   = 48 + 200 = 248 cm².
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 7 – Simetria e kubit</h4>
+  <p>
+   Një kub ka brinjë 6 cm. Një plan kalon nëpër qendrën
+   e kubit dhe është paralel me dy faqe të kundërta.
+  </p>
+  <ol>
+   <li>Çfarë figure formon prerja e kubit me këtë plan?</li>
+   <li>Gjeni sipërfaqen e prerjes.</li>
+   <li>Shpjegoni pse plani është plan simetrie.</li>
+  </ol>
+  <button class="light" onclick="toggleAnswer('a7')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a7">
+   Prerja është katror me brinjë 6 cm.
+   Sipërfaqja është 6 · 6 = 36 cm².
+   Plani kalon në mes të kubit dhe ndan dy pjesë
+   të barabarta e të pasqyruara.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 8 – Largësia pingule dhe Pitagora</h4>
+  <p>
+   Nga pika P jashtë drejtëzës d ndërtohet pingulja PH.
+   Në drejtëzën d merret pika A e tillë që HA = 12 cm.
+   Nëse PA = 13 cm, gjeni largësinë e P nga d.
+  </p>
+  <button class="light" onclick="toggleAnswer('a8')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a8">
+   Trekëndëshi PHA është kënddrejtë në H.
+   Sipas teoremës së Pitagorës:
+   <br>
+   PH² = PA² − HA² = 13² − 12²
+   = 169 − 144 = 25.
+   <br>
+   PH = 5 cm.
+   <br>
+   Largësia e P nga drejtëza është 5 cm.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 9 – Këndet e shumëkëndëshit</h4>
+  <p>
+   Një shumëkëndësh i rregullt ka kënd të brendshëm
+   150°. Përcaktoni numrin e brinjëve të tij.
+  </p>
+  <button class="light" onclick="toggleAnswer('a9')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a9">
+   Këndi i jashtëm është:
+   180° − 150° = 30°.
+   <br>
+   Shuma e këndeve të jashtme të një shumëkëndëshi
+   është 360°.
+   <br>
+   n = 360° : 30° = 12.
+   <br>
+   Shumëkëndëshi është dymbëdhjetëkëndësh i rregullt.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 10 – Shkalla e hartës</h4>
+  <p>
+   Një rrugë ka gjatësi reale 27 km. Në hartë ajo paraqitet
+   me 9 cm. Gjeni shkallën e hartës.
+  </p>
+  <button class="light" onclick="toggleAnswer('a10')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a10">
+   27 km = 2 700 000 cm.
+   <br>
+   Raporti = 9 : 2 700 000.
+   <br>
+   Pjesëtojmë me 9:
+   1 : 300 000.
+  </div>
+ </div>
+</section>
+<section class="section">
+ <h2>4. Ushtrime – Niveli i avancuar</h2>
+ <div class="exercise">
+  <h4>Ushtrimi 11 – Analizë e trupit gjeometrik</h4>
+  <p>
+   Një prizëm i drejtë ka bazë trekëndore kënddrejtë,
+   me katete 6 cm dhe 8 cm. Lartësia e prizmit është 12 cm.
+  </p>
+  <ol>
+   <li>Gjeni hipotenuzën e bazës.</li>
+   <li>Gjeni syprinën e bazës.</li>
+   <li>Gjeni vëllimin e prizmit.</li>
+   <li>Gjeni syprinën e plotë.</li>
+  </ol>
+  <button class="light" onclick="toggleAnswer('a11')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a11">
+   Hipotenuza:
+   c = √(6² + 8²) = √100 = 10 cm.
+   <br><br>
+   Syprina e bazës:
+   Sᵦ = (6 · 8)/2 = 24 cm².
+   <br><br>
+   Vëllimi:
+   V = 24 · 12 = 288 cm³.
+   <br><br>
+   Perimetri i bazës:
+   P = 6 + 8 + 10 = 24 cm.
+   <br><br>
+   Syprina e plotë:
+   Sₚ = 2 · 24 + 24 · 12
+   = 48 + 288 = 336 cm².
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 12 – Ndërtimi dhe argumentimi i pingules</h4>
+  <p>
+   Segmenti AB ka gjatësi 16 cm. Pika P ndodhet në
+   përgjysmoren pingule të AB dhe PA = 10 cm.
+  </p>
+  <ol>
+   <li>Argumentoni pse këmba e pingules nga P në AB është mesi i AB.</li>
+   <li>Gjeni largësinë e P nga AB.</li>
+   <li>Shpjegoni pse pika P mund të ndodhet në njërën ose në tjetrën anë të AB.</li>
+  </ol>
+  <button class="light" onclick="toggleAnswer('a12')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a12">
+   Meqë P ndodhet në përgjysmoren pingule të AB, ajo është
+   baraslarguar nga A dhe B. Këmba H e pingules është mesi i AB.
+   <br><br>
+   AH = 16 : 2 = 8 cm.
+   <br>
+   Në trekëndëshin PHA:
+   PH² = 10² − 8² = 100 − 64 = 36.
+   <br>
+   PH = 6 cm.
+   <br><br>
+   Ka dy pozicione simetrike të mundshme për P:
+   në njërën ose në tjetrën anë të drejtëzës AB,
+   të dyja në largësi 6 cm nga AB.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 13 – Shumëkëndësh i rregullt</h4>
+  <p>
+   Një shumëkëndësh i rregullt ka 15 brinjë.
+  </p>
+  <ol>
+   <li>Gjeni shumën e këndeve të brendshme.</li>
+   <li>Gjeni masën e një këndi të brendshëm.</li>
+   <li>Gjeni masën e një këndi të jashtëm.</li>
+   <li>Sa boshte simetrie ka?</li>
+  </ol>
+  <button class="light" onclick="toggleAnswer('a13')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a13">
+   S = (15 − 2) · 180° = 2340°.
+   <br>
+   Këndi i brendshëm:
+   2340° : 15 = 156°.
+   <br>
+   Këndi i jashtëm:
+   180° − 156° = 24°.
+   <br>
+   Një pesëmbëdhjetëkëndësh i rregullt ka 15 boshte simetrie.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 14 – Problemi i hartës me dy rrugë</h4>
+  <p>
+   Në një hartë me shkallë 1 : 200 000, një udhëtar
+   ka dy mundësi:
+  </p>
+  <ul>
+   <li>Rruga A: 7,5 cm në hartë.</li>
+   <li>Rruga B: 4 cm + 4,2 cm në hartë.</li>
+  </ul>
+  <ol>
+   <li>Gjeni gjatësinë reale të secilës rrugë.</li>
+   <li>Cila rrugë është më e shkurtër?</li>
+   <li>Sa kilometra është diferenca?</li>
+  </ol>
+  <button class="light" onclick="toggleAnswer('a14')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a14">
+   Rruga A:
+   7,5 · 200 000 = 1 500 000 cm = 15 km.
+   <br><br>
+   Rruga B:
+   4 + 4,2 = 8,2 cm.
+   <br>
+   8,2 · 200 000 = 1 640 000 cm = 16,4 km.
+   <br><br>
+   Rruga A është më e shkurtër.
+   Diferenca është 16,4 − 15 = 1,4 km.
+  </div>
+ </div>
+ <div class="exercise">
+  <h4>Ushtrimi 15 – Problem i kombinuar</h4>
+  <p>
+   Një objekt ka formën e një prizmi të drejtë me bazë
+   katrore. Brinja e bazës është 5 cm dhe lartësia është
+   12 cm. Objekti paraqitet në një vizatim teknik me
+   shkallë 1 : 2.
+  </p>
+  <ol>
+   <li>Gjeni vëllimin e objektit real.</li>
+   <li>Gjeni syprinën e plotë të tij.</li>
+   <li>Sa centimetra do të jetë brinja e bazës në vizatim?</li>
+   <li>Sa centimetra do të jetë lartësia në vizatim?</li>
+  </ol>
+  <button class="light" onclick="toggleAnswer('a15')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a15">
+   Syprina e bazës:
+   5 · 5 = 25 cm².
+   <br>
+   Vëllimi:
+   25 · 12 = 300 cm³.
+   <br>
+   Syprina e plotë:
+   2 · 25 + 4 · 5 · 12 = 50 + 240 = 290 cm².
+   <br>
+   Shkalla 1 : 2 do të thotë se përmasat e vizatimit
+   janë gjysma e përmasave reale.
+   <br>
+   Brinja në vizatim = 2,5 cm.
+   <br>
+   Lartësia në vizatim = 6 cm.
+  </div>
+ </div>
+</section>
+<section class="section">
+ <h2>5. Laborator interaktiv – Ndrysho shumëkëndëshin</h2>
+ <p>
+  Ndrysho numrin e brinjëve dhe vëzhgo si ndryshon figura,
+  numri i diagonaleve dhe shuma e këndeve të brendshme.
+ </p>
+ <div class="simulator">
+  <h3>Eksploruesi i shumëkëndëshave</h3>
+  <div class="controls">
+   <div class="control">
+    <label for="polySides">Numri i brinjëve: <strong id="polyValue">5</strong></label>
+    <input type="range" id="polySides" min="3" max="12" value="5">
+   </div>
+  </div>
+  <svg id="polySvg" class="diagram" viewBox="0 0 420 310" aria-label="Shumëkëndësh interaktiv">
+   <polygon id="polyShape" points="" fill="#d8efff" stroke="#1677d2" stroke-width="3"/>
+   <g id="polyVertices"></g>
+  </svg>
+  <div class="sim-status" id="polyInfo"></div>
+ </div>
+</section>
+<section class="section">
+ <h2>6. Laborator interaktiv – Ndërto një pingule</h2>
+ <p>
+  Lëviz pikën P dhe vëzhgo se si ndryshon largësia e saj
+  nga drejtëza. Segmenti PH mbetet gjithmonë pingul me d.
+ </p>
+ <div class="simulator">
+  <h3>Distanca më e shkurtër nga një pikë te drejtëza</h3>
+  <div class="controls">
+   <div class="control">
+    <label for="pointY">Lartësia e pikës P: <strong id="pointYValue">90</strong> njësi</label>
+    <input type="range" id="pointY" min="25" max="150" value="90">
+   </div>
+   <div class="control">
+    <label for="pointX">Pozicioni horizontal i P</label>
+    <input type="range" id="pointX" min="100" max="330" value="220">
+   </div>
+  </div>
+  <svg class="diagram" viewBox="0 0 440 230" aria-label="Pika P dhe pingulja ndaj drejtëzës d">
+   <line x1="25" y1="190" x2="415" y2="190" stroke="#102b50" stroke-width="3"/>
+   <text x="410" y="178" font-size="14" fill="#102b50">d</text>
+   <line id="perpLine" x1="220" y1="100" x2="220" y2="190" stroke="#1677d2" stroke-width="3"/>
+   <path id="rightAngle" d="M220 178 L232 178 L232 190" fill="none" stroke="#e39b25" stroke-width="2"/>
+   <circle id="movingPoint" cx="220" cy="100" r="7" fill="#1677d2"/>
+   <circle id="footPoint" cx="220" cy="190" r="5" fill="#45b99e"/>
+   <text id="pointLabel" x="232" y="94" fill="#102b50" font-size="14" font-weight="bold">P</text>
+   <text id="footLabel" x="232" y="210" fill="#102b50" font-size="14">H</text>
+   <text x="30" y="215" font-size="12" fill="#66788d">Drejtëza d</text>
+  </svg>
+  <div class="sim-status" id="perpInfo"></div>
+ </div>
+</section>
+<section class="section">
+ <h2>7. Test përmbledhës i kapitullit</h2>
+ <p>
+  Testi përmban 12 pyetje nga të gjitha temat e kapitullit.
+  Çdo përgjigje e saktë vlerësohet me 1 pikë.
+ </p>
+ <form id="quizForm">
+  <div class="quiz-question">
+   <p>1. Sa kulme ka një prizëm me bazë pesëkëndore?</p>
+   <label><input type="radio" name="q1" value="a"> 5</label>
+   <label><input type="radio" name="q1" value="b"> 10</label>
+   <label><input type="radio" name="q1" value="c"> 15</label>
+  </div>
+  <div class="quiz-question">
+   <p>2. Sa faqe ka një prizëm trekëndor?</p>
+   <label><input type="radio" name="q2" value="a"> 4</label>
+   <label><input type="radio" name="q2" value="b"> 5</label>
+   <label><input type="radio" name="q2" value="c"> 6</label>
+  </div>
+  <div class="quiz-question">
+   <p>3. Çfarë këndi formojnë dy drejtëza pingule?</p>
+   <label><input type="radio" name="q3" value="a"> 45°</label>
+   <label><input type="radio" name="q3" value="b"> 90°</label>
+   <label><input type="radio" name="q3" value="c"> 180°</label>
+  </div>
+  <div class="quiz-question">
+   <p>4. Sa është shuma e këndeve të brendshme të një tetëkëndëshi?</p>
+   <label><input type="radio" name="q4" value="a"> 900°</label>
+   <label><input type="radio" name="q4" value="b"> 1080°</label>
+   <label><input type="radio" name="q4" value="c"> 1260°</label>
+  </div>
+  <div class="quiz-question">
+   <p>5. Sa diagonale ka një gjashtëkëndësh?</p>
+   <label><input type="radio" name="q5" value="a"> 6</label>
+   <label><input type="radio" name="q5" value="b"> 9</label>
+   <label><input type="radio" name="q5" value="c"> 12</label>
+  </div>
+  <div class="quiz-question">
+   <p>6. Një plan simetrie e ndan trupin në:</p>
+   <label><input type="radio" name="q6" value="a"> Dy pjesë të barabarta dhe të pasqyruara</label>
+   <label><input type="radio" name="q6" value="b"> Dy pjesë me vëllime të ndryshme</label>
+   <label><input type="radio" name="q6" value="c"> Tri pjesë të barabarta</label>
+  </div>
+  <div class="quiz-question">
+   <p>7. Nëse PA = 13 cm dhe AH = 5 cm, ndërsa PH ⟂ AH, sa është PH?</p>
+   <label><input type="radio" name="q7" value="a"> 8 cm</label>
+   <label><input type="radio" name="q7" value="b"> 12 cm</label>
+   <label><input type="radio" name="q7" value="c"> 18 cm</label>
+  </div>
+  <div class="quiz-question">
+   <p>8. Sa boshte simetrie ka një gjashtëkëndësh i rregullt?</p>
+   <label><input type="radio" name="q8" value="a"> 3</label>
+   <label><input type="radio" name="q8" value="b"> 6</label>
+   <label><input type="radio" name="q8" value="c"> 12</label>
+  </div>
+  <div class="quiz-question">
+   <p>9. Në shkallën 1 : 100 000, 1 cm përfaqëson:</p>
+   <label><input type="radio" name="q9" value="a"> 100 m</label>
+   <label><input type="radio" name="q9" value="b"> 1 km</label>
+   <label><input type="radio" name="q9" value="c"> 10 km</label>
+  </div>
+  <div class="quiz-question">
+   <p>10. Në shkallën 1 : 50 000, sa është largësia reale për 8 cm?</p>
+   <label><input type="radio" name="q10" value="a"> 2 km</label>
+   <label><input type="radio" name="q10" value="b"> 4 km</label>
+   <label><input type="radio" name="q10" value="c"> 8 km</label>
+  </div>
+  <div class="quiz-question">
+   <p>11. Një shumëkëndësh i rregullt ka kënd të jashtëm 45°. Sa brinjë ka?</p>
+   <label><input type="radio" name="q11" value="a"> 6</label>
+   <label><input type="radio" name="q11" value="b"> 8</label>
+   <label><input type="radio" name="q11" value="c"> 10</label>
+  </div>
+  <div class="quiz-question">
+   <p>12. Cila është formula e vëllimit të një prizmi të drejtë?</p>
+   <label><input type="radio" name="q12" value="a"> V = Sᵦ · h</label>
+   <label><input type="radio" name="q12" value="b"> V = 2Sᵦ + h</label>
+   <label><input type="radio" name="q12" value="c"> V = Pᵦ · h²</label>
+  </div>
+  <button type="submit">Kontrollo testin</button>
+  <button type="button" class="light" onclick="resetQuiz()">Rifillo testin</button>
+ </form>
+ <div id="quizResult"></div>
+</section>
+<section class="section">
+ <h2>8. Vlerësimi i rezultateve</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>0–4 pikë</h3>
+   <p>Duhet të rikthehesh te përkufizimet, vetitë dhe shembujt bazë.</p>
+  </div>
+  <div class="card">
+   <h3>5–8 pikë</h3>
+   <p>Ke përvetësuar një pjesë të mirë të koncepteve. Përforco zbatimet dhe arsyetimin.</p>
+  </div>
+  <div class="card">
+   <h3>9–10 pikë</h3>
+   <p>Ke arritur rezultate shumë të mira. Puno më tej me problemet e avancuara.</p>
+  </div>
+  <div class="card">
+   <h3>11–12 pikë</h3>
+   <p>Ke zotëruar shumë mirë njohuritë e kapitullit.</p>
+  </div>
+ </div>
+ <div class="note">
+  Vlerësimi i testit është orientues. Për të vlerësuar plotësisht
+  arritjet, duhet të merren parasysh edhe zgjidhjet me argumentim,
+  ndërtimet gjeometrike dhe shpjegimet e nxënësit.
+ </div>
+</section>
+<section class="section">
+ <h2>9. Sfida përfundimtare – Projektim dhe arsyetim</h2>
+ <p>
+  Një arkitekt po projekton një objekt me bazë katrore,
+  të vendosur në një planimetri. Objekti ka lartësi 8 m
+  dhe brinjë të bazës 6 m.
+ </p>
+ <ol>
+  <li>Paraqitni objektin me një skicë tredimensionale.</li>
+  <li>Gjeni vëllimin e tij.</li>
+  <li>Përcaktoni një plan simetrie të objektit dhe argumentoni zgjedhjen.</li>
+  <li>Në planimetri me shkallë 1 : 200, sa centimetra do të jetë brinja e bazës?</li>
+  <li>Nëse në planimetri ndërtohet një segment pingul me një brinjë të bazës, shpjegoni çfarë këndi formon ai me atë brinjë.</li>
+ </ol>
+ <div class="warning">
+  Në këtë problem nuk mjafton vetëm të gjeni rezultatet numerike.
+  Paraqitni skicën, shpjegoni zgjedhjet dhe argumentoni
+  marrëdhëniet gjeometrike që përdorni.
+ </div>
+</section>
+<section class="section">
+ <h2>10. Përfundimi i kapitullit</h2>
+ <p>
+  Përmes këtij kapitulli ke punuar me objekte tredimensionale,
+  simetrinë hapësinore, ndërtimet me vizore dhe kompas,
+  vetitë e shumëkëndëshave dhe përpjesëtimin në harta.
+ </p>
+ <p>
+  Tani duhet të jesh në gjendje jo vetëm të përdorësh formulat,
+  por edhe të shpjegosh pse funksionojnë, të argumentosh
+  përfundimet dhe të zbatosh njohuritë në situata praktike.
+ </p>
+ <div class="note">
+  <strong>Objektivi përfundimtar:</strong>
+  Të lidhësh përfytyrimin hapësinor, ndërtimin gjeometrik,
+  arsyetimin dhe llogaritjen matematikore në zgjidhjen
+  e problemeve.
+ </div>
+</section>
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</main>
+<footer>
+ EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function toggleAnswer(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+/* SIMULIMI I SHUMËKËNDËSHIT */
+const polySides=document.getElementById("polySides");
+const polyValue=document.getElementById("polyValue");
+const polyShape=document.getElementById("polyShape");
+const polyVertices=document.getElementById("polyVertices");
+const polyInfo=document.getElementById("polyInfo");
+function updatePolygon(){
+ const n=Number(polySides.value);
+ const cx=210,cy=150,r=105;
+ const points=[];
+ let vertexMarkup="";
+ for(let i=0;i<n;i++){
+  const angle=-Math.PI/2+2*Math.PI*i/n;
+  const x=cx+r*Math.cos(angle);
+  const y=cy+r*Math.sin(angle);
+  points.push(x.toFixed(2)+","+y.toFixed(2));
+  vertexMarkup+=
+   '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#102b50"/>'+
+   '<text x="'+(x+7)+'" y="'+(y-7)+'" font-size="12" fill="#102b50">'+(i+1)+'</text>';
+ }
+ polyShape.setAttribute("points",points.join(" "));
+ polyVertices.innerHTML=vertexMarkup;
+ polyValue.textContent=n;
+ const diagonals=n*(n-3)/2;
+ const angleSum=(n-2)*180;
+ const interior=angleSum/n;
+ polyInfo.innerHTML=
+  "<strong>Numri i brinjëve:</strong> "+n+
+  "<br><strong>Numri i diagonaleve:</strong> "+diagonals+
+  "<br><strong>Shuma e këndeve të brendshme:</strong> "+angleSum+"°"+
+  "<br><strong>Këndi i brendshëm (kur është i rregullt):</strong> "+interior.toFixed(2)+"°";
+}
+polySides.addEventListener("input",updatePolygon);
+/* SIMULIMI I PINGULES */
+const pointY=document.getElementById("pointY");
+const pointX=document.getElementById("pointX");
+const movingPoint=document.getElementById("movingPoint");
+const footPoint=document.getElementById("footPoint");
+const perpLine=document.getElementById("perpLine");
+const rightAngle=document.getElementById("rightAngle");
+const pointLabel=document.getElementById("pointLabel");
+const footLabel=document.getElementById("footLabel");
+const pointYValue=document.getElementById("pointYValue");
+const perpInfo=document.getElementById("perpInfo");
+function updatePerpendicular(){
+ const x=Number(pointX.value);
+ const height=Number(pointY.value);
+ const y=190-height;
+ movingPoint.setAttribute("cx",x);
+ movingPoint.setAttribute("cy",y);
+ footPoint.setAttribute("cx",x);
+ perpLine.setAttribute("x1",x);
+ perpLine.setAttribute("y1",y);
+ perpLine.setAttribute("x2",x);
+ rightAngle.setAttribute("d",
+  "M"+x+" 178 L"+(x+12)+" 178 L"+(x+12)+" 190"
+ );
+ pointLabel.setAttribute("x",x+11);
+ pointLabel.setAttribute("y",y-9);
+ footLabel.setAttribute("x",x+10);
+ pointYValue.textContent=height;
+ perpInfo.innerHTML=
+  "<strong>Largësia e pikës P nga drejtëza d:</strong> "+
+  height+" njësi.<br>"+
+  "PH është pingule me d, prandaj këndi ndërmjet tyre është 90°.";
+}
+pointY.addEventListener("input",updatePerpendicular);
+pointX.addEventListener("input",updatePerpendicular);
+/* TESTI PËRMBLEDHËS */
+const correctAnswers={
+ q1:"b",q2:"b",q3:"b",q4:"b",
+ q5:"b",q6:"a",q7:"b",q8:"b",
+ q9:"b",q10:"b",q11:"b",q12:"a"
+};
+document.getElementById("quizForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ let score=0;
+ let unanswered=0;
+ for(let i=1;i<=12;i++){
+  const selected=this.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===correctAnswers["q"+i]){
+   score++;
+  }
+ }
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+ if(unanswered>0){
+  result.style.background="#fff6e7";
+  result.textContent="Ke lënë pa përgjigje "+unanswered+
+   " pyetje. Plotëso testin për të marrë rezultatin.";
+  return;
+ }
+ let level="";
+ if(score>=11) level="Shkëlqyeshëm! Ke zotëruar shumë mirë kapitullin.";
+ else if(score>=9) level="Shumë mirë! Ke përvetësuar pjesën më të madhe të njohurive.";
+ else if(score>=5) level="Rezultat i mirë, por duhet të përforcosh disa koncepte.";
+ else level="Rikthehu te shpjegimet dhe puno përsëri me ushtrimet bazë.";
+ result.style.background=score>=9?"#e9faf7":"#fff6e7";
+ result.innerHTML="<strong>Rezultati: "+score+" / 12 pikë</strong><br>"+level;
+});
+function resetQuiz(){
+ document.getElementById("quizForm").reset();
+ const result=document.getElementById("quizResult");
+ result.style.display="none";
+}
+updatePolygon();
+updatePerpendicular();
+</script>
+</body>
+</html>
