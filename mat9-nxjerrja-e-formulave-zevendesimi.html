@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nxjerrja e formulave dhe zëvendësimi i shkronjave në formula – Matematikë 9, EDU SCIENCE.">
+<title>Nxjerrja e formulave dhe zëvendësimi | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f7fd;
+  --text:#25364b;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce8f3;
+  --green:#15803d;
+  --red:#dc2626;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f4f8fc;
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#145da2);
+  color:white;
+  padding:55px 8%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"ƒ  x ²  √  π";
+  position:absolute;
+  right:5%;
+  top:30px;
+  font-size:55px;
+  color:rgba(255,255,255,.10);
+  font-weight:bold;
+  transform:rotate(-10deg);
+  max-width:45%;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.2;margin:14px 0}
+.hero p{font-size:17px;max-width:700px;color:#e2efff}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#145da2;margin-top:22px}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border-left:5px solid var(--blue);
+  border-radius:9px;
+  padding:16px;
+  margin:15px 0;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.note{
+  background:#e9faf6;
+  border-left:5px solid var(--cyan);
+  padding:14px 17px;
+  border-radius:8px;
+  margin:16px 0;
+}
+.example{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:15px 0;
+}
+.step{
+  margin:9px 0;
+  padding-left:12px;
+  border-left:3px solid var(--cyan);
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+input{
+  width:100%;
+  max-width:220px;
+  padding:11px;
+  border:1px solid #b9cadd;
+  border-radius:8px;
+  font-size:16px;
+  margin:5px 0 12px;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px 19px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+button:hover{background:var(--navy)}
+.result{
+  margin-top:12px;
+  padding:12px;
+  border-radius:8px;
+  background:#edf6ff;
+  font-weight:bold;
+  min-height:45px;
+}
+.exercise{
+  padding:15px;
+  border-bottom:1px solid var(--border);
+}
+.exercise:last-child{border-bottom:0}
+footer{
+  text-align:center;
+  background:var(--navy);
+  color:#dceaff;
+  padding:25px 15px;
+  margin-top:40px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  background:#1677d2;
+  padding:11px 17px;
+  border-radius:8px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+.back:hover{background:#102b50}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{width:100%}
+  nav a{margin:0 12px 0 0;display:inline-block}
+  .hero{padding:40px 6%}
+  .card{padding:19px}
+  table{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <small>MATEMATIKË • KLASA 9 • ALGJEBËR</small>
+    <h1>Nxjerrja e formulave dhe zëvendësimi i shkronjave në formula</h1>
+    <p>Mësojmë si të shprehim një marrëdhënie matematikore me anë të formulave dhe si t'i përdorim ato për të gjetur vlera të panjohura.</p>
+  </div>
+</section>
+
+<main class="container">
+
+<a class="back" href="matematike-klasa-9.html">← Kthehu te temat e klasës 9</a>
+
+<section class="card">
+<h2>1. Situatë problemore</h2>
+
+<p>Një kompani transporti llogarit distancën që përshkon një automjet duke ditur shpejtësinë dhe kohën e udhëtimit.</p>
+
+<p>Nëse automjeti lëviz me shpejtësi të pandryshueshme prej 60 km/h për 3 orë, si mund ta llogarisim distancën pa bërë matje të drejtpërdrejtë?</p>
+
+<div class="note">
+<strong>Pyetja kryesore:</strong> Si mund ta shprehim këtë marrëdhënie me një formulë matematikore që mund të përdoret edhe kur ndryshojnë shpejtësia ose koha?
+</div>
+
+<p>Nevojitet një formulë që lidh tri madhësi: distancën, shpejtësinë dhe kohën.</p>
+</section>
+
+<section class="card">
+<h2>2. Çfarë është formula?</h2>
+
+<p>Një <strong>formulë</strong> është një barazim matematikor që shpreh marrëdhënien ndërmjet dy ose më shumë madhësive.</p>
+
+<p>Në formula përdorim shkronja për të përfaqësuar madhësi të ndryshme. Këto shkronja quhen ndryshore ose simbole të madhësive.</p>
+
+<div class="formula">s = v · t</div>
+
+<p>Ku:</p>
+<ul>
+<li><strong>s</strong> – distanca e përshkuar;</li>
+<li><strong>v</strong> – shpejtësia;</li>
+<li><strong>t</strong> – koha e udhëtimit.</li>
+</ul>
+
+<p>Formula tregon se distanca gjendet duke shumëzuar shpejtësinë me kohën.</p>
+
+<h3>Formula dhe shprehja algjebrike</h3>
+<p>Një shprehje algjebrike përmban numra, shkronja dhe veprime matematikore, ndërsa formula shpreh një marrëdhënie ndërmjet madhësive.</p>
+
+<div class="example">
+<strong>Shembull:</strong>
+<ul>
+<li>3a + 5 është një shprehje algjebrike.</li>
+<li>A = a · b është një formulë për syprinën e drejtkëndëshit.</li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Si ndërtohet një formulë?</h2>
+
+<p>Për të ndërtuar një formulë nga një situatë, duhet të identifikojmë madhësitë që lidhen me njëra-tjetrën dhe veprimin matematikor që i lidh ato.</p>
+
+<h3>Shembulli 1 – Syprina e drejtkëndëshit</h3>
+
+<p>Syprina e drejtkëndëshit është prodhimi i gjatësisë me gjerësinë.</p>
+
+<div class="formula">A = a · b</div>
+
+<p>Ku A është syprina, a është gjatësia dhe b është gjerësia.</p>
+
+<h3>Shembulli 2 – Perimetri i drejtkëndëshit</h3>
+
+<p>Perimetri është shuma e të katër brinjëve. Meqenëse dy brinjë janë me gjatësi a dhe dy të tjera me gjatësi b, kemi:</p>
+
+<div class="formula">P = a + b + a + b</div>
+<div class="formula">P = 2a + 2b = 2(a + b)</div>
+
+<h3>Shembulli 3 – Dendësia</h3>
+
+<p>Dendësia e një trupi përcaktohet si raporti i masës me vëllimin.</p>
+
+<div class="formula">ρ = m / V</div>
+
+<p>Ku ρ është dendësia, m është masa dhe V është vëllimi.</p>
+
+<div class="note">
+<strong>Kujdes:</strong> Në ndërtimin e formulave duhet të dallojmë saktë madhësitë dhe njësitë matëse. Për shembull, nëse masa jepet në kilogramë dhe vëllimi në metra kub, dendësia shprehet në kg/m³.
+</div>
+</section>
+
+<section class="card">
+<h2>4. Zëvendësimi i shkronjave në formula</h2>
+
+<p>Zëvendësimi do të thotë të vendosim vlerat numerike përkatëse në vend të shkronjave të formulës dhe më pas të kryejmë veprimet.</p>
+
+<h3>Hapat që duhet të ndjekim</h3>
+<ol>
+<li>Shkruajmë formulën.</li>
+<li>Identifikojmë vlerat që na janë dhënë.</li>
+<li>Zëvendësojmë çdo shkronjë me vlerën përkatëse.</li>
+<li>Kryejmë veprimet sipas radhës së tyre.</li>
+<li>Shkruajmë rezultatin me njësinë matëse të saktë.</li>
+</ol>
+
+<div class="example">
+<h3>Shembulli 4 – Llogaritja e syprinës</h3>
+<p>Një drejtkëndësh ka gjatësi 12 cm dhe gjerësi 7 cm. Gjejmë syprinën e tij.</p>
+
+<div class="step"><strong>Hapi 1.</strong> Formula:</div>
+<div class="formula">A = a · b</div>
+
+<div class="step"><strong>Hapi 2.</strong> Të dhënat:</div>
+<p>a = 12 cm, b = 7 cm</p>
+
+<div class="step"><strong>Hapi 3.</strong> Zëvendësimi:</div>
+<div class="formula">A = 12 · 7</div>
+
+<div class="step"><strong>Hapi 4.</strong> Llogaritja:</div>
+<div class="formula">A = 84 cm²</div>
+
+<p><strong>Përgjigje:</strong> Syprina e drejtkëndëshit është 84 cm².</p>
+</div>
+
+<div class="example">
+<h3>Shembulli 5 – Llogaritja e distancës</h3>
+<p>Një automjet lëviz me shpejtësi 72 km/h për 2,5 orë. Sa kilometra përshkon?</p>
+
+<p>Formula:</p>
+<div class="formula">s = v · t</div>
+
+<p>Zëvendësojmë:</p>
+<div class="formula">s = 72 · 2,5</div>
+
+<p>Llogarisim:</p>
+<div class="formula">s = 180 km</div>
+
+<p><strong>Përgjigje:</strong> Automjeti përshkon 180 km.</p>
+</div>
+
+<div class="example">
+<h3>Shembulli 6 – Llogaritja e dendësisë</h3>
+<p>Një trup ka masë 540 g dhe vëllim 200 cm³. Gjej dendësinë e tij.</p>
+
+<p>Formula:</p>
+<div class="formula">ρ = m / V</div>
+
+<p>Zëvendësojmë:</p>
+<div class="formula">ρ = 540 / 200</div>
+
+<p>Rezultati:</p>
+<div class="formula">ρ = 2,7 g/cm³</div>
+
+<p><strong>Përgjigje:</strong> Dendësia e trupit është 2,7 g/cm³.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Kujdes me radhën e veprimeve</h2>
+
+<p>Kur zëvendësojmë shkronjat në formula, duhet të respektojmë radhën e veprimeve matematikore:</p>
+
+<ol>
+<li>Veprimet brenda kllapave.</li>
+<li>Fuqizimi dhe rrënjëzimi.</li>
+<li>Shumëzimi dhe pjesëtimi, nga e majta në të djathtë.</li>
+<li>Mbledhja dhe zbritja, nga e majta në të djathtë.</li>
+</ol>
+
+<div class="example">
+<strong>Shembull:</strong> Jepet formula A = 2(a + b). Nëse a = 8 dhe b = 5, gjejmë A.
+
+<div class="formula">A = 2(8 + 5)</div>
+<div class="formula">A = 2 · 13</div>
+<div class="formula">A = 26</div>
+
+<p>Nuk duhet të shumëzojmë fillimisht 2 me 8 dhe pastaj të harrojmë të shumëzojmë edhe 5 me 2. Kllapat tregojnë se shuma duhet të kryhet e para.</p>
+</div>
+
+<div class="note">
+<strong>Rregull i rëndësishëm:</strong> Nëse një madhësi jepet në një njësi tjetër nga ajo që kërkon formula, fillimisht bëjmë shndërrimin e njësive.
+</div>
+</section>
+
+<section class="card">
+<h2>6. Situatë praktike – Llogaritja e kostos</h2>
+
+<p>Një familje dëshiron të shtrojë me pllaka dyshemenë e një dhome drejtkëndore. Dhoma ka gjatësi 6 m dhe gjerësi 4 m. Çmimi i një metri katror pllakash është 1 500 lekë.</p>
+
+<p>Fillimisht ndërtojmë formulën e syprinës:</p>
+<div class="formula">A = a · b</div>
+
+<p>Zëvendësojmë:</p>
+<div class="formula">A = 6 · 4 = 24 m²</div>
+
+<p>Kostoja gjendet duke shumëzuar syprinën me çmimin për një metër katror.</p>
+<div class="formula">K = A · ç</div>
+<div class="formula">K = 24 · 1500 = 36 000 lekë</div>
+
+<p><strong>Përfundim:</strong> Kostoja e pllakave është 36 000 lekë, pa përfshirë shpenzime të tjera si transporti ose montimi.</p>
+</section>
+
+<section class="card">
+<h2>7. Provo vetë – Kalkulatori i formulave</h2>
+
+<p>Zgjidh një formulë dhe vendos vlerat numerike. Kalkulatori do të kryejë zëvendësimin dhe llogaritjen.</p>
+
+<label for="formulaType"><strong>Zgjidh formulën:</strong></label><br>
+<select id="formulaType" onchange="updateCalculator()" style="padding:11px;border:1px solid #b9cadd;border-radius:8px;font-size:15px;max-width:100%">
+<option value="area">Syprina e drejtkëndëshit: A = a · b</option>
+<option value="perimeter">Perimetri: P = 2(a + b)</option>
+<option value="distance">Distanca: s = v · t</option>
+<option value="density">Dendësia: ρ = m / V</option>
+</select>
+
+<div id="fields" style="margin-top:20px"></div>
+<button onclick="calculate()">Llogarit rezultatin</button>
+<div class="result" id="calcResult">Rezultati do të shfaqet këtu.</div>
+
+<script>
+function updateCalculator(){
+ const type=document.getElementById("formulaType").value;
+ const fields=document.getElementById("fields");
+ const data={
+  area:[["a","Gjatësia (cm)"],["b","Gjerësia (cm)"]],
+  perimeter:[["a","Gjatësia (cm)"],["b","Gjerësia (cm)"]],
+  distance:[["v","Shpejtësia (km/h)"],["t","Koha (h)"]],
+  density:[["m","Masa (g)"],["V","Vëllimi (cm³)"]]
+ };
+ fields.innerHTML=data[type].map(x=>
+ `<label for="v_${x[0]}"><strong>${x[1]}</strong></label><br>
+ <input type="number" id="v_${x[0]}" step="any" min="0" placeholder="Vendos vlerën"><br>`
+ ).join("");
+ document.getElementById("calcResult").textContent="Rezultati do të shfaqet këtu.";
+}
+function calculate(){
+ const type=document.getElementById("formulaType").value;
+ const ids={
+  area:["a","b"],perimeter:["a","b"],
+  distance:["v","t"],density:["m","V"]
+ }[type];
+ const vals=ids.map(id=>Number(document.getElementById("v_"+id).value));
+ if(ids.some(id=>document.getElementById("v_"+id).value.trim()==="") ||
+ vals.some(x=>!Number.isFinite(x) || x<0)){
+  document.getElementById("calcResult").textContent="Plotëso të gjitha fushat me vlera numerike jo negative.";
+  return;
+ }
+ if(type==="density" && vals[1]===0){
+  document.getElementById("calcResult").textContent="Vëllimi nuk mund të jetë zero.";
+  return;
+ }
+ let result,formula,unit;
+ if(type==="area"){
+  result=vals[0]*vals[1];formula=`A = ${vals[0]} · ${vals[1]}`;unit="cm²";
+ }else if(type==="perimeter"){
+  result=2*(vals[0]+vals[1]);formula=`P = 2(${vals[0]} + ${vals[1]})`;unit="cm";
+ }else if(type==="distance"){
+  result=vals[0]*vals[1];formula=`s = ${vals[0]} · ${vals[1]}`;unit="km";
+ }else{
+  result=vals[0]/vals[1];formula=`ρ = ${vals[0]} / ${vals[1]}`;unit="g/cm³";
+ }
+ document.getElementById("calcResult").innerHTML=
+ `Zëvendësimi: ${formula}<br>Rezultati: ${Number(result.toFixed(6))} ${unit}`;
+}
+updateCalculator();
+</script>
+</section>
+
+<section class="card">
+<h2>8. Ushtrime për përforcim</h2>
+
+<div class="exercise">
+<strong>Ushtrimi 1.</strong>
+<p>Shkruaj formulën për syprinën e një trekëndëshi, duke përdorur shkronjat b për bazën dhe h për lartësinë.</p>
+<p>Pastaj llogarit syprinën kur b = 14 cm dhe h = 8 cm.</p>
+</div>
+
+<div class="exercise">
+<strong>Ushtrimi 2.</strong>
+<p>Një drejtkëndësh ka gjatësi 15 cm dhe gjerësi 9 cm.</p>
+<p>a) Shkruaj formulën e perimetrit.</p>
+<p>b) Zëvendëso vlerat.</p>
+<p>c) Llogarit perimetrin.</p>
+</div>
+
+<div class="exercise">
+<strong>Ushtrimi 3.</strong>
+<p>Një çiklist lëviz me shpejtësi 18 km/h për 1,5 orë.</p>
+<p>a) Shkruaj formulën që lidh distancën, shpejtësinë dhe kohën.</p>
+<p>b) Zëvendëso vlerat.</p>
+<p>c) Gjej distancën e përshkuar.</p>
+</div>
+
+<div class="exercise">
+<strong>Ushtrimi 4.</strong>
+<p>Një trup ka masë 780 g dhe vëllim 300 cm³. Duke përdorur formulën e dendësisë, llogarit dendësinë e trupit.</p>
+</div>
+
+<div class="exercise">
+<strong>Ushtrimi 5 – Nivel i avancuar.</strong>
+<p>Syprina e një drejtkëndëshi jepet nga formula A = a · b.</p>
+<p>Nëse a = 2x + 3 dhe b = 5 cm, shkruaj shprehjen e syprinës në varësi të x. Pastaj llogarit syprinën kur x = 4 cm.</p>
+</div>
+
+<div class="exercise">
+<strong>Ushtrimi 6 – Zbatim praktik.</strong>
+<p>Një dhomë ka gjatësi 5,5 m dhe gjerësi 3,2 m. Për çdo metër katror dyshemeje nevojiten 8 pllaka.</p>
+<p>a) Shkruaj formulën për syprinën e dhomës.</p>
+<p>b) Gjej syprinën.</p>
+<p>c) Ndërto formulën për numrin e pllakave duke përdorur shkronjën n.</p>
+<p>d) Llogarit numrin e pllakave që nevojiten, duke supozuar se nuk ka humbje gjatë prerjes.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>9. Kontrollo njohuritë</h2>
+
+<p><strong>1. Cila formulë paraqet syprinën e drejtkëndëshit?</strong></p>
+<label><input type="radio" name="q1" value="a"> A = 2(a + b)</label><br>
+<label><input type="radio" name="q1" value="b"> A = a · b</label><br>
+<label><input type="radio" name="q1" value="c"> A = a + b</label>
+
+<p><strong>2. Nëse s = v · t, v = 20 km/h dhe t = 3 h, sa është s?</strong></p>
+<label><input type="radio" name="q2" value="a"> 23 km</label><br>
+<label><input type="radio" name="q2" value="b"> 60 km</label><br>
+<label><input type="radio" name="q2" value="c"> 17 km</label>
+
+<p><strong>3. Në formulën ρ = m/V, çfarë duhet të bëjmë për të gjetur dendësinë?</strong></p>
+<label><input type="radio" name="q3" value="a"> Të shumëzojmë masën me vëllimin</label><br>
+<label><input type="radio" name="q3" value="b"> Të mbledhim masën me vëllimin</label><br>
+<label><input type="radio" name="q3" value="c"> Të pjesëtojmë masën me vëllimin</label>
+
+<p><strong>4. Nëse P = 2(a + b), a = 6 cm dhe b = 4 cm, sa është P?</strong></p>
+<label><input type="radio" name="q4" value="a"> 20 cm</label><br>
+<label><input type="radio" name="q4" value="b"> 10 cm</label><br>
+<label><input type="radio" name="q4" value="c"> 24 cm</label>
+
+<button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<div class="result" id="quizResult">Përgjigjet e tua do të kontrollohen këtu.</div>
+</section>
+
+<section class="card">
+<h2>10. Përmbledhje e mësimit</h2>
+
+<ul>
+<li>Formula shpreh marrëdhënien matematikore ndërmjet madhësive.</li>
+<li>Shkronjat në formula përfaqësojnë madhësi ose ndryshore.</li>
+<li>Një formulë mund të ndërtohet duke përkthyer një marrëdhënie nga fjalët në simbole matematikore.</li>
+<li>Zëvendësimi bëhet duke vendosur vlerat numerike në vend të shkronjave.</li>
+<li>Veprimet kryhen sipas radhës së saktë matematikore.</li>
+<li>Rezultati duhet të shoqërohet me njësinë matëse përkatëse.</li>
+</ul>
+
+<div class="note">
+<strong>Detyrë shtëpie:</strong> Krijo një situatë praktike ku përdoret një formulë matematikore. Shkruaj formulën, përcakto kuptimin e shkronjave, vendos vlera numerike dhe zgjidhe hap pas hapi.
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>© 2027 EDU SCIENCE | Krijuar nga Aurel Hada</p>
+</footer>
+
+<script>
+function checkQuiz(){
+ const answers={q1:"b",q2:"b",q3:"c",q4:"a"};
+ let score=0;
+ let unanswered=0;
+ for(const q in answers){
+  const selected=document.querySelector(`input[name="${q}"]:checked`);
+  if(!selected) unanswered++;
+  else if(selected.value===answers[q]) score++;
+ }
+ const result=document.getElementById("quizResult");
+ if(unanswered){
+  result.textContent=`Ke lënë pa përgjigje ${unanswered} pyetje. Plotësoji të gjitha për të parë rezultatin.`;
+  return;
+ }
+ let message=`Rezultati: ${score} nga 4 përgjigje të sakta. `;
+ if(score===4) message+="Shkëlqyeshëm! I ke kuptuar konceptet.";
+ else if(score>=2) message+="Mirë, por rishiko pyetjet ku ke gabuar.";
+ else message+="Rikthehu te shpjegimi dhe provo përsëri.";
+ result.textContent=message;
+}
+</script>
+
+</body>
+</html>
