@@ -1,14 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="description" content="Matematikë për klasën e 9-të në EDU SCIENCE. Mësime, shpjegime, ushtrime dhe veprimtari matematikore.">
-
 <title>Matematikë Klasa 9 | EDU SCIENCE</title>
-
 <style>
 :root {
   --navy:#102b50;
@@ -19,20 +15,17 @@
   --muted:#718096;
   --white:#ffffff;
 }
-
 * {
   box-sizing:border-box;
   margin:0;
   padding:0;
 }
-
 body {
   font-family:Arial, sans-serif;
   background:#f3f7fc;
   color:var(--text);
   line-height:1.6;
 }
-
 /* HEADER */
 .topbar {
   background:var(--navy);
@@ -43,13 +36,11 @@ body {
   align-items:center;
   gap:20px;
 }
-
 .brand {
   display:flex;
   align-items:center;
   gap:12px;
 }
-
 .brand-icon {
   width:43px;
   height:43px;
@@ -62,34 +53,28 @@ body {
   font-weight:bold;
   color:white;
 }
-
 .brand h1 {
   font-size:21px;
   letter-spacing:1px;
 }
-
 .tagline {
   font-size:12px;
   color:#c7d9ed;
 }
-
 .nav-links {
   display:flex;
   gap:24px;
   flex-wrap:wrap;
 }
-
 .nav-links a {
   color:white;
   text-decoration:none;
   font-size:14px;
   font-weight:bold;
 }
-
 .nav-links a:hover {
   color:var(--cyan);
 }
-
 /* HERO */
 .hero {
   position:relative;
@@ -105,7 +90,6 @@ body {
   gap:25px;
   color:white;
 }
-
 .hero::before {
   content:"";
   position:absolute;
@@ -117,13 +101,11 @@ body {
   background-size:35px 35px;
   pointer-events:none;
 }
-
 .hero-content,
 .hero-visual {
   position:relative;
   z-index:1;
 }
-
 .hero-label {
   display:inline-block;
   background:rgba(53,197,232,.18);
@@ -135,25 +117,21 @@ body {
   font-weight:bold;
   margin-bottom:15px;
 }
-
 .hero h2 {
   font-size:clamp(28px,4vw,43px);
   line-height:1.15;
   margin-bottom:15px;
 }
-
 .hero p {
   max-width:510px;
   color:#d9e9f8;
   font-size:16px;
 }
-
 .hero-visual {
   display:flex;
   justify-content:center;
   align-items:center;
 }
-
 .pythagoras-svg {
   width:100%;
   max-width:420px;
@@ -161,7 +139,6 @@ body {
   overflow:visible;
   filter:drop-shadow(0 12px 18px rgba(0,0,0,.2));
 }
-
 /* MAIN CONTENT */
 .container {
   width:86%;
@@ -172,7 +149,6 @@ body {
   gap:25px;
   align-items:start;
 }
-
 .panel {
   background:white;
   border-radius:19px;
@@ -180,7 +156,6 @@ body {
   box-shadow:0 7px 25px rgba(16,43,80,.07);
   border:1px solid #e5edf6;
 }
-
 .section-heading {
   display:flex;
   align-items:center;
@@ -189,7 +164,6 @@ body {
   padding-bottom:13px;
   border-bottom:2px solid #eaf1f8;
 }
-
 .section-heading span {
   width:37px;
   height:37px;
@@ -201,21 +175,17 @@ body {
   justify-content:center;
   font-size:19px;
 }
-
 .section-heading h2 {
   font-size:21px;
   color:var(--navy);
 }
-
 /* TOPIC GROUPS */
 .topic-group {
   margin-bottom:23px;
 }
-
 .topic-group:last-child {
   margin-bottom:0;
 }
-
 .topic-group h3 {
   font-size:17px;
   color:var(--blue);
@@ -223,13 +193,11 @@ body {
   padding-left:11px;
   border-left:4px solid var(--cyan);
 }
-
 .lesson-list {
   display:flex;
   flex-direction:column;
   gap:9px;
 }
-
 .lesson {
   display:flex;
   align-items:center;
@@ -240,13 +208,21 @@ body {
   border-radius:12px;
   transition:.2s;
 }
-
 .lesson:hover {
   background:#eaf5ff;
   border-color:#b9dcfa;
   transform:translateX(3px);
 }
-
+/* LINKS FOR LESSONS */
+a.lesson {
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+a.lesson:focus-visible {
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
 .lesson-icon {
   flex-shrink:0;
   width:34px;
@@ -259,26 +235,22 @@ body {
   color:var(--blue);
   font-size:17px;
 }
-
 .lesson-name {
   font-size:14px;
   font-weight:600;
   color:#34465d;
 }
-
 .lesson-arrow {
   margin-left:auto;
   color:#8ba5c0;
   font-size:18px;
 }
-
 /* MATERIALS */
 .material-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
 }
-
 .material {
   background:#f5f8fc;
   border:1px solid #e8eff7;
@@ -286,23 +258,19 @@ body {
   padding:15px;
   min-height:112px;
 }
-
 .material-icon {
   font-size:23px;
   margin-bottom:5px;
 }
-
 .material h3 {
   font-size:14px;
   color:var(--navy);
   margin-bottom:5px;
 }
-
 .material p {
   font-size:12px;
   color:var(--muted);
 }
-
 .status {
   display:inline-block;
   margin-top:8px;
@@ -313,7 +281,6 @@ body {
   padding:4px 8px;
   border-radius:20px;
 }
-
 /* PYTHAGORAS BOX */
 .pythagoras-box {
   margin-top:22px;
@@ -322,18 +289,15 @@ body {
   background:linear-gradient(135deg,#102b50,#176bb0);
   color:white;
 }
-
 .pythagoras-box h3 {
   font-size:18px;
   margin-bottom:8px;
 }
-
 .pythagoras-box p {
   color:#d6e8f8;
   font-size:13px;
   margin-bottom:12px;
 }
-
 .formula {
   text-align:center;
   font-size:25px;
@@ -343,7 +307,6 @@ body {
   background:rgba(255,255,255,.09);
   border-radius:10px;
 }
-
 /* TEST */
 .test-card {
   margin-top:18px;
@@ -352,18 +315,15 @@ body {
   border:1px solid #f4dfb2;
   border-radius:13px;
 }
-
 .test-card h3 {
   color:#9a6718;
   font-size:16px;
   margin-bottom:5px;
 }
-
 .test-card p {
   font-size:13px;
   color:#796344;
 }
-
 .test-status {
   display:inline-block;
   margin-top:8px;
@@ -374,7 +334,6 @@ body {
   font-size:10px;
   font-weight:bold;
 }
-
 /* BACK LINK */
 .back {
   display:inline-block;
@@ -384,11 +343,9 @@ body {
   font-weight:bold;
   font-size:14px;
 }
-
 .back:hover {
   text-decoration:underline;
 }
-
 /* FOOTER */
 footer {
   background:#102b50;
@@ -397,95 +354,76 @@ footer {
   padding:27px 15px;
   margin-top:45px;
 }
-
 footer h3 {
   font-size:19px;
   margin-bottom:5px;
 }
-
 footer p {
   color:#c7d9ed;
   font-size:13px;
 }
-
 /* RESPONSIVE */
 @media(max-width:900px) {
   .container {
     width:90%;
     grid-template-columns:1fr;
   }
-
   .hero {
     grid-template-columns:1fr 1fr;
   }
 }
-
 @media(max-width:650px) {
   .topbar {
     flex-direction:column;
     text-align:center;
     padding:15px;
   }
-
   .brand {
     justify-content:center;
   }
-
   .nav-links {
     justify-content:center;
     gap:18px;
   }
-
   .hero {
     grid-template-columns:1fr;
     text-align:center;
     padding:35px 6%;
   }
-
   .hero p {
     margin:auto;
   }
-
   .hero-visual {
     margin-top:12px;
   }
-
   .pythagoras-svg {
     max-width:330px;
   }
-
   .container {
     width:92%;
     margin:22px auto;
   }
-
   .panel {
     padding:18px;
   }
-
   .material-grid {
     grid-template-columns:1fr 1fr;
   }
 }
-
 @media(max-width:390px) {
   .material-grid {
     grid-template-columns:1fr;
   }
-
   .lesson {
     padding:10px;
   }
-
   .lesson-name {
     font-size:13px;
   }
 }
 </style>
 </head>
-
 <body>
-
 <header class="topbar">
   <div class="brand">
     <div class="brand-icon">√</div>
@@ -494,14 +432,12 @@ footer p {
       <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
     </div>
   </div>
-
   <nav class="nav-links">
     <a href="index.html">Kryefaqja</a>
     <a href="matematike.html">Matematikë</a>
     <a href="fizike.html">Fizikë</a>
   </nav>
 </header>
-
 <section class="hero">
   <div class="hero-content">
     <span class="hero-label">MATEMATIKË • KLASA 9</span>
@@ -512,50 +448,35 @@ footer p {
       përmes shembujve dhe zbatimeve praktike.
     </p>
   </div>
-
   <div class="hero-visual">
     <svg class="pythagoras-svg"
          viewBox="0 0 400 290"
          xmlns="http://www.w3.org/2000/svg"
          role="img"
          aria-label="Shkallë e mbështetur në mur që formon trekëndësh kënddrejtë">
-
-      <!-- Muri -->
       <path d="M65 25 V235"
             stroke="#dceeff"
             stroke-width="8"
             stroke-linecap="round"/>
-
-      <!-- Toka -->
       <path d="M65 235 H350"
             stroke="#dceeff"
             stroke-width="8"
             stroke-linecap="round"/>
-
-      <!-- Trekëndëshi kënddrejtë -->
       <path d="M65 55 L65 235 L300 235 Z"
             fill="rgba(53,197,232,.15)"
             stroke="none"/>
-
-      <!-- Kateti vertikal -->
       <path d="M65 55 V235"
             stroke="#53d6f5"
             stroke-width="4"
             stroke-linecap="round"/>
-
-      <!-- Kateti horizontal -->
       <path d="M65 235 H300"
             stroke="#53d6f5"
             stroke-width="4"
             stroke-linecap="round"/>
-
-      <!-- Hipotenuza c: lidh saktësisht dy skajet -->
       <path d="M65 55 L300 235"
             stroke="#ffffff"
             stroke-width="7"
             stroke-linecap="round"/>
-
-      <!-- Shkalla, e vendosur mbi hipotenuzën -->
       <g stroke="#ffd166" stroke-width="3.5" stroke-linecap="round">
         <path d="M65 55 L300 235"/>
         <path d="M91 75 L78 92"/>
@@ -566,67 +487,74 @@ footer p {
         <path d="M231 182 L218 199"/>
         <path d="M259 204 L246 221"/>
       </g>
-
-      <!-- Këndi i drejtë -->
       <path d="M65 213 H87 V235"
             fill="none"
             stroke="#ffffff"
             stroke-width="3"/>
-
-      <!-- Etiketa e katetit a -->
       <text x="35" y="145"
             fill="#8de8ff"
             font-size="20"
             font-weight="bold">a</text>
-
-      <!-- Etiketa e katetit b -->
       <text x="175" y="265"
             fill="#8de8ff"
             font-size="20"
             font-weight="bold">b</text>
-
-      <!-- Etiketa c, pranë hipotenuzës -->
       <text x="190" y="105"
             fill="#ffffff"
             font-size="23"
             font-weight="bold"
             transform="rotate(37.5 190 105)">c</text>
-
-      <!-- Shënimi i këndit të drejtë -->
       <text x="91" y="210"
             fill="#ffffff"
             font-size="13">90°</text>
-
-      <!-- Pikat fundore -->
       <circle cx="65" cy="55" r="5" fill="#ffd166"/>
       <circle cx="65" cy="235" r="5" fill="#ffd166"/>
       <circle cx="300" cy="235" r="5" fill="#ffd166"/>
-
     </svg>
   </div>
 </section>
-
 <main class="container">
-
   <!-- TEMAT -->
   <section class="panel">
     <div class="section-heading">
       <span>📚</span>
       <h2>Temat mësimore</h2>
     </div>
-
     <div class="topic-group">
       <h3>Gjeometri në hapësirë</h3>
       <div class="lesson-list">
-        <div class="lesson"><span class="lesson-icon">◇</span><span class="lesson-name">Trupat gjeometrikë 3D</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">◇</span><span class="lesson-name">Planet e simetrisë për trupat 3D</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">📐</span><span class="lesson-name">Ndërtime drejtëzash pingule</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">△</span><span class="lesson-name">Ndërtimi i shumëkëndëshave</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">🗺️</span><span class="lesson-name">Shkalla e zvogëlimit në harta</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+        <a class="lesson" href="mat9-trupat-gjeometrike-3d.html">
+          <span class="lesson-icon">◇</span>
+          <span class="lesson-name">Trupat gjeometrikë 3D</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-planet-e-simetrise-per-trupat-3d.html">
+          <span class="lesson-icon">◇</span>
+          <span class="lesson-name">Planet e simetrisë për trupat 3D</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-ndertime-drejtezash-pingule.html">
+          <span class="lesson-icon">📐</span>
+          <span class="lesson-name">Ndërtime drejtëzash pingule</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-ndertimi-i-shumekendesheve.html">
+          <span class="lesson-icon">△</span>
+          <span class="lesson-name">Ndërtimi i shumëkëndëshave</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-shkalla-e-zvogelimit-ne-harta.html">
+          <span class="lesson-icon">🗺️</span>
+          <span class="lesson-name">Shkalla e zvogëlimit në harta</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-ushtrime-per-perforcimin-e-njohurive.html">
+          <span class="lesson-icon">✏️</span>
+          <span class="lesson-name">Ushtrime për përforcimin e njohurive</span>
+          <span class="lesson-arrow">›</span>
+        </a>
       </div>
     </div>
-
     <div class="topic-group">
       <h3>Matja</h3>
       <div class="lesson-list">
@@ -636,7 +564,6 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-
     <div class="topic-group">
       <h3>Statistikë</h3>
       <div class="lesson-list">
@@ -645,7 +572,6 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-
     <div class="topic-group">
       <h3>Matja</h3>
       <div class="lesson-list">
@@ -656,7 +582,6 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-
     <div class="topic-group">
       <h3>Algjebër</h3>
       <div class="lesson-list">
@@ -668,7 +593,6 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-
     <div class="topic-group">
       <h3>Shndërrime gjeometrike</h3>
       <div class="lesson-list">
@@ -679,7 +603,6 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-
     <div class="topic-group">
       <h3>Algjebër</h3>
       <div class="lesson-list">
@@ -689,7 +612,6 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-
     <div class="topic-group">
       <h3>Probabilitet</h3>
       <div class="lesson-list">
@@ -699,22 +621,18 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-
     <div class="test-card">
       <h3>📝 Test</h3>
       <p>Test vlerësues për temat e zhvilluara.</p>
       <span class="test-status">Në përgatitje</span>
     </div>
-
   </section>
-
   <!-- MATERIALET -->
   <aside class="panel">
     <div class="section-heading">
       <span>🎓</span>
       <h2>Materiale mësimore</h2>
     </div>
-
     <div class="material-grid">
       <div class="material">
         <div class="material-icon">📖</div>
@@ -722,35 +640,30 @@ footer p {
         <p>Materiale teorike për temat mësimore.</p>
         <span class="status">Në përgatitje</span>
       </div>
-
       <div class="material">
         <div class="material-icon">🧮</div>
         <h3>Ushtrime</h3>
         <p>Ushtrime të zgjidhura dhe për praktikë.</p>
         <span class="status">Në përgatitje</span>
       </div>
-
       <div class="material">
         <div class="material-icon">🎬</div>
         <h3>Video mësimore</h3>
         <p>Shpjegime vizuale dhe shembuj praktikë.</p>
         <span class="status">Në përgatitje</span>
       </div>
-
       <div class="material">
         <div class="material-icon">📄</div>
         <h3>Fletë pune</h3>
         <p>Materiale për punë individuale.</p>
         <span class="status">Në përgatitje</span>
       </div>
-
       <div class="material">
         <div class="material-icon">💻</div>
         <h3>Aktivitete interaktive</h3>
         <p>Eksplorim dhe zbatim i njohurive.</p>
         <span class="status">Në përgatitje</span>
       </div>
-
       <div class="material">
         <div class="material-icon">🏆</div>
         <h3>Kuize</h3>
@@ -758,7 +671,6 @@ footer p {
         <span class="status">Në përgatitje</span>
       </div>
     </div>
-
     <div class="pythagoras-box">
       <h3>Matematika në jetën reale</h3>
       <p>
@@ -768,18 +680,14 @@ footer p {
       </p>
       <div class="formula">a² + b² = c²</div>
     </div>
-
     <a class="back" href="matematike.html">← Kthehu te Matematikë</a>
   </aside>
-
 </main>
-
 <footer>
   <h3>EDU SCIENCE</h3>
   <p>Shkenca përmes dijes dhe teknologjisë.</p>
   <p class="creator">Krijuar nga Aurel Hada</p>
   <p>© 2026 EDU SCIENCE</p>
 </footer>
-
 </body>
 </html>
