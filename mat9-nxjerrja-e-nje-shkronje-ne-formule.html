@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nxjerrja e një shkronje në varësi të të tjerave në formulë – Matematikë 9, EDU SCIENCE.">
+<title>Nxjerrja e një shkronje në formulë | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f1f7fd;--text:#25364b;--muted:#64748b;
+ --border:#dce8f3;--green:#15803d;--red:#dc2626;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:var(--text);line-height:1.7}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#145da2);color:white;padding:55px 8%;position:relative;overflow:hidden}
+.hero:after{content:"x = ?   ƒ   a²   √";position:absolute;right:4%;top:35px;font-size:45px;color:rgba(255,255,255,.10);font-weight:bold;transform:rotate(-10deg)}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.2;margin:14px 0}
+.hero p{font-size:17px;max-width:720px;color:#e2efff}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:25px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#145da2;margin-top:22px}
+.formula{background:#edf6ff;border-left:5px solid var(--blue);border-radius:9px;padding:16px;margin:15px 0;text-align:center;font-size:22px;font-weight:bold;color:var(--navy);overflow-wrap:anywhere}
+.note{background:#e9faf6;border-left:5px solid var(--cyan);padding:14px 17px;border-radius:8px;margin:16px 0}
+.example{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:18px;margin:15px 0}
+.step{margin:10px 0;padding-left:12px;border-left:3px solid var(--cyan)}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+input[type=number],input[type=text]{width:100%;max-width:230px;padding:11px;border:1px solid #b9cadd;border-radius:8px;font-size:16px;margin:5px 0 12px}
+button{background:var(--blue);color:white;border:0;padding:11px 19px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button:hover{background:var(--navy)}
+.result{margin-top:12px;padding:12px;border-radius:8px;background:#edf6ff;font-weight:bold;min-height:45px}
+.exercise{padding:15px;border-bottom:1px solid var(--border)}
+.exercise:last-child{border-bottom:0}
+.back{display:inline-block;text-decoration:none;color:white;background:#1677d2;padding:11px 17px;border-radius:8px;font-weight:bold;margin-bottom:20px}
+footer{text-align:center;background:var(--navy);color:#dceaff;padding:25px 15px;margin-top:40px}
+@media(max-width:650px){header{padding:15px 5%}nav{width:100%}nav a{margin:0 12px 0 0;display:inline-block}.hero{padding:40px 6%}.card{padding:19px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-9.html">Matematikë 9</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <small>MATEMATIKË • KLASA 9 • ALGJEBËR</small>
+  <h1>Nxjerrja e një shkronje në varësi të të tjerave në formulë</h1>
+  <p>Mësojmë të transformojmë formulat algjebrike për të veçuar ndryshoren që kërkojmë.</p>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te temat e klasës 9</a>
+<section class="card">
+<h2>1. Situatë problemore</h2>
+<p>Një kopsht ka formë drejtkëndore. Dimë që syprina e tij është 48 m² dhe gjerësia është 6 m. Duam të gjejmë gjatësinë.</p>
+<p>Formula e syprinës është:</p>
+<div class="formula">A = a · b</div>
+<p>Në këtë rast njohim A dhe b, por nuk njohim a. Prandaj duhet ta transformojmë formulën në mënyrë që shkronja a të mbetet e vetme në njërën anë të barazimit.</p>
+<div class="note"><strong>Ideja kryesore:</strong> Nuk ndryshojmë vlerën e barazimit. Kryejmë të njëjtin veprim në të dyja anët, derisa të veçojmë shkronjën që kërkojmë.</div>
+</section>
+<section class="card">
+<h2>2. Çfarë do të thotë të nxjerrim një shkronjë?</h2>
+<p>Të nxjerrësh një shkronjë në varësi të të tjerave do të thotë të transformosh një formulë për ta shprehur atë shkronjë të vetme në njërën anë të barazimit.</p>
+<p>Për shembull, nga formula:</p>
+<div class="formula">A = a · b</div>
+<p>mund të nxjerrim a:</p>
+<div class="formula">a = A / b</div>
+<p>Ose mund të nxjerrim b:</p>
+<div class="formula">b = A / a</div>
+<p>Pra, e njëjta formulë mund të rishkruhet në forma të ndryshme, në varësi të madhësisë që kërkojmë.</p>
+</section>
+<section class="card">
+<h2>3. Parimi i veprimeve të kundërta</h2>
+<p>Për të veçuar një ndryshore, përdorim veprimin e kundërt të veprimit që e shoqëron atë.</p>
+<table>
+<tr><th>Veprimi në formulë</th><th>Veprimi i kundërt</th></tr>
+<tr><td>Mbledhja (+)</td><td>Zbritja (−)</td></tr>
+<tr><td>Zbritja (−)</td><td>Mbledhja (+)</td></tr>
+<tr><td>Shumëzimi (·)</td><td>Pjesëtimi (÷)</td></tr>
+<tr><td>Pjesëtimi (÷)</td><td>Shumëzimi (·)</td></tr>
+<tr><td>Fuqizimi me katror</td><td>Rrënjëzimi katror</td></tr>
+</table>
+<div class="note"><strong>Rregull:</strong> Çdo veprim që kryejmë në njërën anë të barazimit duhet ta kryejmë edhe në anën tjetër.</div>
+</section>
+<section class="card">
+<h2>4. Nxjerrja e një shkronje në formula të thjeshta</h2>
+<div class="example">
+<h3>Shembulli 1 – Formula e syprinës</h3>
+<p>Jepet formula A = a · b. Nxirr a në varësi të A dhe b.</p>
+<div class="step">Nisim nga formula:</div>
+<div class="formula">A = a · b</div>
+<div class="step">Pjesëtojmë të dyja anët me b:</div>
+<div class="formula">A / b = (a · b) / b</div>
+<div class="step">Thjeshtojmë:</div>
+<div class="formula">a = A / b</div>
+<p><strong>Përfundim:</strong> Gjatësia gjendet duke pjesëtuar syprinën me gjerësinë.</p>
+</div>
+<div class="example">
+<h3>Shembulli 2 – Formula e perimetrit</h3>
+<p>Jepet formula e perimetrit të drejtkëndëshit:</p>
+<div class="formula">P = 2(a + b)</div>
+<p>Nxirr a në varësi të P dhe b.</p>
+<div class="step">Pjesëtojmë të dyja anët me 2:</div>
+<div class="formula">P / 2 = a + b</div>
+<div class="step">Zbresim b nga të dyja anët:</div>
+<div class="formula">P / 2 − b = a</div>
+<div class="formula">a = P / 2 − b</div>
+<p>Kemi veçuar a.</p>
+</div>
+<div class="example">
+<h3>Shembulli 3 – Formula e shpejtësisë</h3>
+<p>Jepet formula:</p>
+<div class="formula">s = v · t</div>
+<p>Nxirr v në varësi të s dhe t.</p>
+<div class="step">Pjesëtojmë të dyja anët me t:</div>
+<div class="formula">s / t = (v · t) / t</div>
+<div class="formula">v = s / t</div>
+<p><strong>Përfundim:</strong> Shpejtësia është raporti i distancës me kohën.</p>
+</div>
+<div class="example">
+<h3>Shembulli 4 – Formula me mbledhje</h3>
+<p>Jepet formula:</p>
+<div class="formula">y = x + 7</div>
+<p>Nxirr x në varësi të y.</p>
+<div class="step">Zbresim 7 nga të dyja anët:</div>
+<div class="formula">y − 7 = x + 7 − 7</div>
+<div class="formula">x = y − 7</div>
+</div>
+</section>
+<section class="card">
+<h2>5. Formula me disa veprime</h2>
+<p>Kur ndryshorja që kërkojmë është pjesë e një shprehjeje me disa veprime, i zbatojmë veprimet e kundërta në rend të kundërt me atë të veprimeve fillestare.</p>
+<div class="example">
+<h3>Shembulli 5 – Shumëzim dhe mbledhje</h3>
+<p>Jepet formula:</p>
+<div class="formula">y = 3x + 5</div>
+<p>Nxirr x.</p>
+<div class="step">Së pari zbresim 5 nga të dyja anët:</div>
+<div class="formula">y − 5 = 3x</div>
+<div class="step">Pastaj pjesëtojmë të dyja anët me 3:</div>
+<div class="formula">x = (y − 5) / 3</div>
+<p>Ky është transformimi i kërkuar.</p>
+</div>
+<div class="example">
+<h3>Shembulli 6 – Shprehje me kllapa</h3>
+<p>Jepet formula:</p>
+<div class="formula">C = 2πr</div>
+<p>Nxirr r.</p>
+<div class="step">Pjesëtojmë të dyja anët me 2π:</div>
+<div class="formula">C / (2π) = (2πr) / (2π)</div>
+<div class="formula">r = C / (2π)</div>
+<p>Kështu mund të gjejmë rrezen kur njohim perimetrin e rrethit.</p>
+</div>
+<div class="example">
+<h3>Shembulli 7 – Ndryshorja në një thyesë</h3>
+<p>Jepet formula:</p>
+<div class="formula">q = a / b</div>
+<p>Nxirr a.</p>
+<div class="step">Shumëzojmë të dyja anët me b:</div>
+<div class="formula">q · b = (a / b) · b</div>
+<div class="formula">a = qb</div>
+<p>Vërejmë se pjesëtimi me b u anulua nga shumëzimi me b.</p>
+</div>
+</section>
+<section class="card">
+<h2>6. Formula me dy ndryshore në të njëjtën anë</h2>
+<p>Duhet të kemi kujdes kur ndryshorja që kërkojmë shfaqet në më shumë se një pjesë të formulës. Në këto raste, fillimisht mbledhim termat që përmbajnë atë ndryshore.</p>
+<div class="example">
+<h3>Shembulli 8 – Nxjerrja e x</h3>
+<p>Jepet:</p>
+<div class="formula">y = 2x + 3x + 4</div>
+<p>Mbledhim termat e ngjashëm:</p>
+<div class="formula">y = 5x + 4</div>
+<p>Zbresim 4:</p>
+<div class="formula">y − 4 = 5x</div>
+<p>Pjesëtojmë me 5:</p>
+<div class="formula">x = (y − 4) / 5</div>
+</div>
+<div class="example">
+<h3>Shembulli 9 – Nxjerrja e një ndryshoreje në të dy anët</h3>
+<p>Jepet formula:</p>
+<div class="formula">3x + 2y = 12</div>
+<p>Nxirr x në varësi të y.</p>
+<div class="step">Zbresim 2y nga të dyja anët:</div>
+<div class="formula">3x = 12 − 2y</div>
+<div class="step">Pjesëtojmë me 3:</div>
+<div class="formula">x = (12 − 2y) / 3</div>
+</div>
+</section>
+<section class="card">
+<h2>7. Zbatim praktik – Ndryshimi i formulës së kostos</h2>
+<p>Një kompani shet një produkt me çmim të pandryshueshëm për njësi. Kostoja totale përbëhet nga një pagesë fikse dhe pagesa për njësitë e blera.</p>
+<p>Formula është:</p>
+<div class="formula">K = F + p · n</div>
+<p>Ku K është kostoja totale, F pagesa fikse, p çmimi për njësi dhe n numri i njësive.</p>
+<p>Duam të gjejmë sa njësi janë blerë, pra të nxjerrim n.</p>
+<div class="step">Zbresim F nga të dyja anët:</div>
+<div class="formula">K − F = p · n</div>
+<div class="step">Pjesëtojmë me p:</div>
+<div class="formula">n = (K − F) / p</div>
+<p>Nëse K = 1700 lekë, F = 200 lekë dhe p = 150 lekë:</p>
+<div class="formula">n = (1700 − 200) / 150</div>
+<div class="formula">n = 1500 / 150 = 10</div>
+<p><strong>Përfundim:</strong> Janë blerë 10 njësi.</p>
+</section>
+<section class="card">
+<h2>8. Gabime të zakonshme</h2>
+<table>
+<tr><th>Gabimi</th><th>Forma e saktë</th></tr>
+<tr><td>y = 3x + 5 ⇒ x = y − 5</td><td>x = (y − 5) / 3</td></tr>
+<tr><td>A = ab ⇒ a = A · b</td><td>a = A / b</td></tr>
+<tr><td>P = 2(a+b) ⇒ a = P/2 + b</td><td>a = P/2 − b</td></tr>
+</table>
+<div class="note">
+Mos e ndrysho vetëm njërën anë të barazimit. Veprimet duhet të ruajnë barazinë. Gjithashtu, kur pjesëtojmë me një shkronjë, ajo nuk duhet të jetë zero.
+</div>
+</section>
+<section class="card">
+<h2>9. Ushtrime të drejtuara</h2>
+<div class="exercise">
+<strong>Ushtrimi 1.</strong>
+<p>Nga formula A = a · b, nxirr b në varësi të A dhe a.</p>
+<button onclick="showAnswer('a1')">Shfaq zgjidhjen</button>
+<div class="result" id="a1" hidden>b = A / a. Pjesëtojmë të dyja anët e barazimit me a.</div>
+</div>
+<div class="exercise">
+<strong>Ushtrimi 2.</strong>
+<p>Nga formula P = 2(a+b), nxirr b.</p>
+<button onclick="showAnswer('a2')">Shfaq zgjidhjen</button>
+<div class="result" id="a2" hidden>b = P/2 − a.</div>
+</div>
+<div class="exercise">
+<strong>Ushtrimi 3.</strong>
+<p>Nga formula y = 5x − 8, nxirr x.</p>
+<button onclick="showAnswer('a3')">Shfaq zgjidhjen</button>
+<div class="result" id="a3" hidden>y + 8 = 5x, prandaj x = (y + 8)/5.</div>
+</div>
+<div class="exercise">
+<strong>Ushtrimi 4.</strong>
+<p>Nga formula C = 2πr, nxirr π.</p>
+<button onclick="showAnswer('a4')">Shfaq zgjidhjen</button>
+<div class="result" id="a4" hidden>π = C/(2r), për r ≠ 0.</div>
+</div>
+</section>
+<section class="card">
+<h2>10. Ushtrime për punë të pavarur</h2>
+<div class="exercise">
+<strong>Niveli I – Bazë</strong>
+<ol>
+<li>Nga formula s = v · t, nxirr t.</li>
+<li>Nga formula A = a · b, nxirr a.</li>
+<li>Nga formula y = x + 12, nxirr x.</li>
+<li>Nga formula P = 2(a+b), nxirr a.</li>
+</ol>
+</div>
+<div class="exercise">
+<strong>Niveli II – Mesatar</strong>
+<ol>
+<li>Nga formula y = 4x + 9, nxirr x.</li>
+<li>Nga formula K = F + pn, nxirr p.</li>
+<li>Nga formula ρ = m/V, nxirr V.</li>
+<li>Nga formula T = 2a + 3b, nxirr b.</li>
+</ol>
+</div>
+<div class="exercise">
+<strong>Niveli III – Avancuar</strong>
+<ol>
+<li>Nga formula 5x − 2y = 3, nxirr x.</li>
+<li>Nga formula 3a + 4b = 2a + 10, nxirr a.</li>
+<li>Nga formula Q = (a+b)/c, nxirr b.</li>
+<li>Nga formula M = 2x + 3y − 5, nxirr y.</li>
+</ol>
+</div>
+</section>
+<section class="card">
+<h2>11. Kontrollo njohuritë</h2>
+<p>Zgjidh alternativën e saktë.</p>
+<div class="exercise">
+<strong>1. Nga A = a · b, cila është forma e a?</strong><br>
+<label><input type="radio" name="q1" value="a"> a = A · b</label><br>
+<label><input type="radio" name="q1" value="b"> a = A / b</label><br>
+<label><input type="radio" name="q1" value="c"> a = A + b</label>
+</div>
+<div class="exercise">
+<strong>2. Nga y = 3x + 6, cila është forma e x?</strong><br>
+<label><input type="radio" name="q2" value="a"> x = (y − 6)/3</label><br>
+<label><input type="radio" name="q2" value="b"> x = 3(y − 6)</label><br>
+<label><input type="radio" name="q2" value="c"> x = y/3 + 6</label>
+</div>
+<div class="exercise">
+<strong>3. Nga P = 2(a+b), cila është forma e b?</strong><br>
+<label><input type="radio" name="q3" value="a"> b = P/2 + a</label><br>
+<label><input type="radio" name="q3" value="b"> b = P − 2a</label><br>
+<label><input type="radio" name="q3" value="c"> b = P/2 − a</label>
+</div>
+<div class="exercise">
+<strong>4. Nga 4x + 2y = 16, cila është forma e x?</strong><br>
+<label><input type="radio" name="q4" value="a"> x = (16 − 2y)/4</label><br>
+<label><input type="radio" name="q4" value="b"> x = 16 − 2y/4</label><br>
+<label><input type="radio" name="q4" value="c"> x = (16 + 2y)/4</label>
+</div>
+<button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<div class="result" id="quizResult">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+<h2>12. Përmbledhje e mësimit</h2>
+<ul>
+<li>Nxjerrja e një shkronje do të thotë ta veçojmë atë në njërën anë të formulës.</li>
+<li>Përdorim veprimet e kundërta për të eliminuar veprimet që shoqërojnë ndryshoren.</li>
+<li>Çdo veprim duhet kryer në të dyja anët e barazimit.</li>
+<li>Kur kemi disa veprime, i zhbëjmë në rend të kundërt.</li>
+<li>Kur ndryshorja shfaqet disa herë, fillimisht grupojmë termat e ngjashëm.</li>
+<li>Kontrollojmë kushtet e formulës, veçanërisht kur pjesëtojmë me një ndryshore.</li>
+</ul>
+<div class="note">
+<strong>Detyrë shtëpie:</strong> Zgjidh të gjitha ushtrimet e nivelit II dhe III. Për çdo ushtrim, shkruaj veprimet e kryera në të dyja anët e barazimit dhe kontrollo rezultatin duke e zëvendësuar në formulën fillestare.
+</div>
+</section>
+</main>
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>© 2027 EDU SCIENCE | Krijuar nga Aurel Hada</p>
+</footer>
+<script>
+function showAnswer(id){
+ const el=document.getElementById(id);
+ el.hidden=!el.hidden;
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c",q4:"a"};
+ let score=0,unanswered=0;
+ for(const q in answers){
+  const selected=document.querySelector(`input[name="${q}"]:checked`);
+  if(!selected)unanswered++;
+  else if(selected.value===answers[q])score++;
+ }
+ const result=document.getElementById("quizResult");
+ if(unanswered){
+  result.textContent=`Ke lënë pa përgjigje ${unanswered} pyetje. Plotësoji të gjitha.`;
+  return;
+ }
+ result.textContent=`Rezultati: ${score} nga 4 përgjigje të sakta. `+
+ (score===4?"Shkëlqyeshëm!":score>=2?"Mirë! Rishiko gabimet.":"Rikthehu te shembujt dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
