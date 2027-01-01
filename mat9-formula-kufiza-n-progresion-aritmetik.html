@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Formula për kufizën e n-të të progresionit aritmetik. Matematikë 9, EDU SCIENCE.">
+<title>Formula për kufizën e n-të të një progresioni aritmetik | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f2f7fc;--text:#24364b;--border:#dce7f1;
+ --green:#15966b;--orange:#f0a43a;--red:#d9534f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+header{background:var(--navy);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:24px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#1264ad);color:white;padding:55px 7%;position:relative;overflow:hidden}
+.hero:after{content:"aₙ = a₁ + (n − 1)d";position:absolute;right:3%;top:35px;font-size:clamp(23px,4vw,48px);font-weight:800;color:rgba(255,255,255,.09);transform:rotate(-7deg)}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:12px 0}
+.hero p{max-width:720px;color:#e1edfa;font-size:17px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.panel{background:white;border:1px solid var(--border);border-radius:17px;padding:26px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155c9f;margin-top:23px}
+p{margin:10px 0}
+.formula{background:#eaf5ff;border-left:5px solid var(--blue);padding:15px 18px;border-radius:9px;margin:15px 0;font-size:19px;font-weight:700;color:#123f70;text-align:center}
+.note{background:#e9faf5;border-left:5px solid var(--green);padding:14px 17px;border-radius:9px;margin:15px 0}
+.warning{background:#fff6e8;border-left:5px solid var(--orange);padding:14px 17px;border-radius:9px;margin:15px 0}
+.steps{background:#f6f9fc;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin:13px 0}
+.sequence{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:20px 0}
+.term{background:#eaf5ff;color:#124c83;border:2px solid #b9d9f4;border-radius:12px;padding:12px 17px;min-width:55px;text-align:center;font-size:20px;font-weight:bold}
+.arrow{color:var(--blue);font-size:22px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:17px}
+.card strong{color:var(--navy)}
+.level{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#eaf5ff;color:#155c9f;margin-bottom:8px}
+button{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer;font-weight:bold;margin:6px 4px 6px 0}
+button:hover{background:#105ca5}
+button.secondary{background:#536b85}
+input{padding:10px;border:1px solid #bdcddd;border-radius:8px;font-size:16px;max-width:100%;width:100%}
+.result{background:#f0f8ff;padding:13px;border-radius:9px;margin-top:12px;min-height:42px}
+.question{border:1px solid var(--border);padding:16px;border-radius:11px;margin:14px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:11px;text-align:center}
+th{background:#eaf5ff;color:#124c83}
+footer{background:var(--navy);color:#dce8f5;text-align:center;padding:25px 15px;margin-top:35px}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:11px 17px;border-radius:9px;font-weight:bold}
+@media(max-width:600px){header{padding:15px 5%}nav{gap:11px}.hero{padding:40px 6%}.panel{padding:19px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-9.html">Klasa 9</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <small>MATEMATIKË 9 · ALGJEBË</small>
+  <h1>Formula për kufizën e n-të të një progresioni aritmetik</h1>
+  <p>
+   Mëso si të përcaktosh kufizën e çdo pozicioni në një progresion
+   aritmetik, të gjesh diferencën dhe të zgjidhësh problema me formulën.
+  </p>
+ </div>
+</section>
+<main class="container">
+<section class="panel">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Në një sallë shfaqjesh, rreshti i parë ka 14 vende. Çdo rresht
+  pasues ka 3 vende më shumë se rreshti paraardhës.
+ </p>
+ <div class="sequence">
+  <span class="term">14</span><span class="arrow">→</span>
+  <span class="term">17</span><span class="arrow">→</span>
+  <span class="term">20</span><span class="arrow">→</span>
+  <span class="term">23</span><span class="arrow">→</span>
+  <span class="term">26</span>
+ </div>
+ <p>
+  Sa vende ka rreshti i 25-të? Në vend që të shkruajmë të gjitha
+  25 kufizat, mund të përdorim një formulë të përgjithshme.
+ </p>
+ <div class="note">
+  Kjo është një situatë e progresionit aritmetik: çdo kufizë
+  ndryshon nga paraardhësja me të njëjtën vlerë.
+ </div>
+</section>
+<section class="panel">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="card"><strong>Niveli bazë</strong><p>Përcakton nëse një varg është progresion aritmetik dhe gjen diferencën e tij.</p></div>
+  <div class="card"><strong>Niveli mesatar</strong><p>Përdor formulën e kufizës së n-të për të gjetur kufiza të caktuara.</p></div>
+  <div class="card"><strong>Niveli i avancuar</strong><p>Zgjidh problema ku kërkohet kufiza e parë, diferenca ose pozicioni i një kufize.</p></div>
+ </div>
+</section>
+<section class="panel">
+ <h2>3. Çfarë është progresioni aritmetik?</h2>
+ <p>
+  Një varg quhet <strong>progresion aritmetik</strong> kur ndryshimi
+  ndërmjet çdo kufize dhe kufizës paraardhëse është i njëjtë.
+  Ky ndryshim quhet <strong>diferenca e progresionit</strong>
+  dhe shënohet me d.
+ </p>
+ <div class="formula">d = a₂ − a₁ = a₃ − a₂ = a₄ − a₃ = ...</div>
+ <h3>Shembull</h3>
+ <div class="formula">7, 11, 15, 19, 23, ...</div>
+ <p>
+  Llogarisim diferencat:
+ </p>
+ <ul>
+  <li>11 − 7 = 4</li>
+  <li>15 − 11 = 4</li>
+  <li>19 − 15 = 4</li>
+  <li>23 − 19 = 4</li>
+ </ul>
+ <p>
+  Diferenca është gjithmonë 4, prandaj vargu është progresion aritmetik
+  me d = 4.
+ </p>
+ <h3>Progresion aritmetik zbritës</h3>
+ <div class="formula">30, 25, 20, 15, 10, ...</div>
+ <p>
+  Diferenca është:
+ </p>
+ <div class="formula">d = 25 − 30 = −5</div>
+ <p>
+  Diferenca negative tregon se kufizat zvogëlohen.
+ </p>
+ <h3>Progresion me diferencë zero</h3>
+ <div class="formula">6, 6, 6, 6, 6, ...</div>
+ <p>
+  Në këtë rast d = 0 dhe të gjitha kufizat janë të barabarta.
+ </p>
+</section>
+<section class="panel">
+ <h2>4. Formula e kufizës së n-të</h2>
+ <p>
+  Le të jetë a₁ kufiza e parë dhe d diferenca e progresionit.
+  Për të kaluar nga kufiza e parë te kufiza e dytë, shtojmë d.
+  Për të kaluar te e treta, shtojmë d edhe një herë.
+ </p>
+ <div class="steps">
+  <p>Kufiza e parë:</p>
+  <p>a₁</p>
+  <p>Kufiza e dytë:</p>
+  <p>a₂ = a₁ + d</p>
+  <p>Kufiza e tretë:</p>
+  <p>a₃ = a₁ + d + d = a₁ + 2d</p>
+  <p>Kufiza e katërt:</p>
+  <p>a₄ = a₁ + 3d</p>
+  <p>Kufiza e pestë:</p>
+  <p>a₅ = a₁ + 4d</p>
+ </div>
+ <p>
+  Vërejmë se për të arritur te kufiza e n-të, diferenca d shtohet
+  gjithsej n − 1 herë.
+ </p>
+ <div class="formula">aₙ = a₁ + (n − 1)d</div>
+ <p><strong>Kuptimi i simboleve:</strong></p>
+ <ul>
+  <li>aₙ – kufiza që kërkojmë;</li>
+  <li>a₁ – kufiza e parë e progresionit;</li>
+  <li>n – pozicioni i kufizës;</li>
+  <li>d – diferenca e progresionit.</li>
+ </ul>
+ <div class="warning">
+  Mos e ngatërro n me numrin e kufizave që janë shtuar.
+  Nga kufiza e parë deri te kufiza e n-të, diferenca shtohet n − 1 herë.
+ </div>
+</section>
+<section class="panel">
+ <h2>5. Shembuj të zgjidhur</h2>
+ <h3>Shembulli 1 – Gjetja e kufizës së largët</h3>
+ <p>
+  Në progresionin 4, 7, 10, 13, ... gjej kufizën e 20-të.
+ </p>
+ <div class="steps">
+  <p><strong>Të dhënat:</strong></p>
+  <p>a₁ = 4, d = 3, n = 20.</p>
+  <p><strong>Formula:</strong></p>
+  <p>aₙ = a₁ + (n − 1)d</p>
+  <p><strong>Zëvendësojmë:</strong></p>
+  <p>a₂₀ = 4 + (20 − 1) × 3</p>
+  <p>a₂₀ = 4 + 19 × 3</p>
+  <p>a₂₀ = 4 + 57</p>
+  <p><strong>a₂₀ = 61</strong></p>
+ </div>
+ <h3>Shembulli 2 – Progresion zbritës</h3>
+ <p>Gjej kufizën e 15-të të vargut 50, 46, 42, 38, ...</p>
+ <div class="steps">
+  <p>a₁ = 50</p>
+  <p>d = 46 − 50 = −4</p>
+  <p>n = 15</p>
+  <p>a₁₅ = 50 + (15 − 1) × (−4)</p>
+  <p>a₁₅ = 50 + 14 × (−4)</p>
+  <p>a₁₅ = 50 − 56</p>
+  <p><strong>a₁₅ = −6</strong></p>
+ </div>
+ <h3>Shembulli 3 – Gjetja e diferencës</h3>
+ <p>
+  Në një progresion aritmetik a₁ = 9 dhe a₁₂ = 53.
+  Gjej diferencën d.
+ </p>
+ <div class="steps">
+  <p>aₙ = a₁ + (n − 1)d</p>
+  <p>53 = 9 + (12 − 1)d</p>
+  <p>53 = 9 + 11d</p>
+  <p>53 − 9 = 11d</p>
+  <p>44 = 11d</p>
+  <p><strong>d = 4</strong></p>
+ </div>
+ <h3>Shembulli 4 – Gjetja e kufizës së parë</h3>
+ <p>
+  Në një progresion aritmetik, a₁₀ = 38 dhe d = 3.
+  Gjej kufizën e parë.
+ </p>
+ <div class="steps">
+  <p>aₙ = a₁ + (n − 1)d</p>
+  <p>38 = a₁ + (10 − 1) × 3</p>
+  <p>38 = a₁ + 27</p>
+  <p>a₁ = 38 − 27</p>
+  <p><strong>a₁ = 11</strong></p>
+ </div>
+ <h3>Shembulli 5 – Gjetja e pozicionit</h3>
+ <p>
+  Në progresionin 5, 9, 13, 17, ... në cilin pozicion ndodhet
+  kufiza 61?
+ </p>
+ <div class="steps">
+  <p>a₁ = 5, d = 4, aₙ = 61.</p>
+  <p>61 = 5 + (n − 1) × 4</p>
+  <p>61 − 5 = 4(n − 1)</p>
+  <p>56 = 4(n − 1)</p>
+  <p>14 = n − 1</p>
+  <p><strong>n = 15</strong></p>
+  <p>Pra, 61 është kufiza e 15-të.</p>
+ </div>
+ <h3>Shembulli 6 – Kontrolli nëse një numër është kufizë</h3>
+ <p>
+  A është numri 100 kufizë e progresionit 8, 13, 18, 23, ...?
+ </p>
+ <div class="steps">
+  <p>a₁ = 8 dhe d = 5.</p>
+  <p>100 = 8 + (n − 1) × 5</p>
+  <p>92 = 5(n − 1)</p>
+  <p>18,4 = n − 1</p>
+  <p>n = 19,4</p>
+  <p>
+   Pozicioni duhet të jetë numër natyror. Meqë 19,4 nuk është
+   numër natyror, 100 nuk është kufizë e këtij progresioni.
+  </p>
+ </div>
+</section>
+<section class="panel">
+ <h2>6. Zbatime në situata reale</h2>
+ <h3>Problemi 1 – Shkallët e një tribune</h3>
+ <p>
+  Tribuna ka 12 vende në rreshtin e parë. Çdo rresht pasues
+  ka 4 vende më shumë. Sa vende ka rreshti i 18-të?
+ </p>
+ <div class="steps">
+  <p>a₁ = 12, d = 4, n = 18.</p>
+  <p>a₁₈ = 12 + (18 − 1) × 4</p>
+  <p>a₁₈ = 12 + 68</p>
+  <p><strong>a₁₈ = 80 vende.</strong></p>
+ </div>
+ <h3>Problemi 2 – Kursimi mujor</h3>
+ <p>
+  Një nxënës kursen 20 euro në muajin e parë. Çdo muaj pasues
+  kursen 5 euro më shumë se muajin paraardhës.
+  Sa euro kursen në muajin e 12-të?
+ </p>
+ <div class="steps">
+  <p>a₁ = 20, d = 5, n = 12.</p>
+  <p>a₁₂ = 20 + 11 × 5</p>
+  <p><strong>a₁₂ = 75 euro.</strong></p>
+  <p>
+   Kujdes: 75 euro është shuma e kursyer vetëm në muajin e 12-të,
+   jo shuma e përgjithshme e kursimeve.
+  </p>
+ </div>
+</section>
+<section class="panel">
+ <h2>7. Simulim interaktiv – Llogarit kufizën e n-të</h2>
+ <p>
+  Vendos kufizën e parë, diferencën dhe pozicionin. Llogaritësi
+  do të zbatojë formulën e progresionit aritmetik.
+ </p>
+ <div class="grid">
+  <div>
+   <label for="a1">Kufiza e parë (a₁):</label>
+   <input type="number" id="a1" value="5">
+  </div>
+  <div>
+   <label for="d">Diferenca (d):</label>
+   <input type="number" id="d" value="3">
+  </div>
+  <div>
+   <label for="n">Pozicioni (n):</label>
+   <input type="number" id="n" value="10" min="1" step="1">
+  </div>
+ </div>
+ <button onclick="calculateTerm()">Llogarit kufizën</button>
+ <button class="secondary" onclick="resetCalculator()">Rivendos</button>
+ <div class="result" id="calculatorResult" aria-live="polite"></div>
+</section>
+<section class="panel">
+ <h2>8. Ushtrime të diferencuara</h2>
+ <h3>Niveli I – Bazë</h3>
+ <span class="level">Zbatim i drejtpërdrejtë</span>
+ <ol>
+  <li>Gjej diferencën e progresionit: 6, 10, 14, 18, ...</li>
+  <li>Gjej kufizën e 10-të të progresionit 3, 8, 13, 18, ...</li>
+  <li>Gjej kufizën e 12-të të progresionit 40, 37, 34, 31, ...</li>
+  <li>Nëse a₁ = 7 dhe d = 5, gjej a₁₅.</li>
+ </ol>
+ <h3>Niveli II – Mesatar</h3>
+ <span class="level">Gjetja e të panjohurës</span>
+ <ol>
+  <li>Në një progresion aritmetik a₁ = 12 dhe a₉ = 44. Gjej d.</li>
+  <li>Në një progresion a₁ = 18 dhe d = −2. Gjej pozicionin e kufizës −10.</li>
+  <li>Një progresion ka a₁₆ = 62 dhe d = 4. Gjej a₁.</li>
+  <li>A është 73 kufizë e progresionit 4, 9, 14, 19, ...? Arsyeto përgjigjen.</li>
+ </ol>
+ <h3>Niveli III – I avancuar</h3>
+ <span class="level">Arsyetim dhe problematika</span>
+ <ol>
+  <li>
+   Në një progresion aritmetik a₅ = 17 dhe a₁₃ = 49.
+   Gjej diferencën dhe kufizën e parë.
+  </li>
+  <li>
+   Në një progresion aritmetik a₇ = 31 dhe a₁₅ = 63.
+   Gjej formulën e përgjithshme dhe a₂₅.
+  </li>
+  <li>
+   Dy progresione kanë kufizat:
+   aₙ = 4n + 3 dhe bₙ = 7n − 12.
+   Gjej pozicionin ku kufizat janë të barabarta.
+  </li>
+  <li>
+   Një sallë ka 15 vende në rreshtin e parë dhe 3 vende më shumë
+   në çdo rresht pasues. Në cilin rresht do të ketë 72 vende?
+  </li>
+  <li>
+   Në një progresion aritmetik, kufiza e 4-t është 19 dhe kufiza
+   e 10-të është 43. Përcakto nëse numri 75 është kufizë e këtij
+   progresioni.
+  </li>
+ </ol>
+</section>
+<section class="panel">
+ <h2>9. Test interaktiv</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="question">
+   <p><strong>1.</strong> Cila është formula e kufizës së n-të të progresionit aritmetik?</p>
+   <label><input type="radio" name="q1" value="a"> aₙ = a₁ + nd</label>
+   <label><input type="radio" name="q1" value="b"> aₙ = a₁ + (n − 1)d</label>
+   <label><input type="radio" name="q1" value="c"> aₙ = a₁ × (n − 1)d</label>
+  </div>
+  <div class="question">
+   <p><strong>2.</strong> Cila është diferenca e vargut 8, 13, 18, 23, ...?</p>
+   <label><input type="radio" name="q2" value="a"> 4</label>
+   <label><input type="radio" name="q2" value="b"> 5</label>
+   <label><input type="radio" name="q2" value="c"> 6</label>
+  </div>
+  <div class="question">
+   <p><strong>3.</strong> Nëse a₁ = 4 dhe d = 3, sa është a₁₀?</p>
+   <label><input type="radio" name="q3" value="a"> 28</label>
+   <label><input type="radio" name="q3" value="b"> 31</label>
+   <label><input type="radio" name="q3" value="c"> 34</label>
+  </div>
+  <div class="question">
+   <p><strong>4.</strong> Progresioni 20, 16, 12, 8, ... ka diferencën:</p>
+   <label><input type="radio" name="q4" value="a"> 4</label>
+   <label><input type="radio" name="q4" value="b"> −4</label>
+   <label><input type="radio" name="q4" value="c"> −5</label>
+  </div>
+  <div class="question">
+   <p><strong>5.</strong> Nëse a₁ = 6 dhe d = 4, sa është a₁₂?</p>
+   <label><input type="radio" name="q5" value="a"> 46</label>
+   <label><input type="radio" name="q5" value="b"> 50</label>
+   <label><input type="radio" name="q5" value="c"> 54</label>
+  </div>
+  <div class="question">
+   <p><strong>6.</strong> Nëse a₁ = 10 dhe a₆ = 30, sa është diferenca?</p>
+   <label><input type="radio" name="q6" value="a"> 4</label>
+   <label><input type="radio" name="q6" value="b"> 5</label>
+   <label><input type="radio" name="q6" value="c"> 6</label>
+  </div>
+  <div class="question">
+   <p><strong>7.</strong> Nëse a₁ = 3 dhe d = 5, cili është pozicioni i kufizës 48?</p>
+   <label><input type="radio" name="q7" value="a"> 9</label>
+   <label><input type="radio" name="q7" value="b"> 10</label>
+   <label><input type="radio" name="q7" value="c"> 11</label>
+  </div>
+  <div class="question">
+   <p><strong>8.</strong> Nëse a₁₀ = 42 dhe d = 3, sa është a₁?</p>
+   <label><input type="radio" name="q8" value="a"> 12</label>
+   <label><input type="radio" name="q8" value="b"> 15</label>
+   <label><input type="radio" name="q8" value="c"> 18</label>
+  </div>
+  <div class="question">
+   <p><strong>9.</strong> A është 50 kufizë e progresionit 2, 6, 10, 14, ...?</p>
+   <label><input type="radio" name="q9" value="a"> Po, kufiza e 13-të</label>
+   <label><input type="radio" name="q9" value="b"> Jo</label>
+   <label><input type="radio" name="q9" value="c"> Po, kufiza e 12-të</label>
+  </div>
+  <div class="question">
+   <p><strong>10.</strong> Nëse a₄ = 14 dhe d = 3, sa është a₁₀?</p>
+   <label><input type="radio" name="q10" value="a"> 29</label>
+   <label><input type="radio" name="q10" value="b"> 30</label>
+   <label><input type="radio" name="q10" value="c"> 32</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Vlerëso testin</button>
+  <button type="reset" class="secondary" onclick="document.getElementById('quizResult').innerHTML=''">Pastro përgjigjet</button>
+ </form>
+ <div class="result" id="quizResult" aria-live="polite"></div>
+</section>
+<section class="panel">
+ <h2>10. Përmbledhje e mësimit</h2>
+ <ul>
+  <li>Progresioni aritmetik ka diferencë të pandryshueshme.</li>
+  <li>Diferenca llogaritet me d = a₂ − a₁.</li>
+  <li>Formula e kufizës së n-të është aₙ = a₁ + (n − 1)d.</li>
+  <li>Për të gjetur kufizën, zëvendësojmë n me pozicionin e kërkuar.</li>
+  <li>Për të gjetur pozicionin, zgjidhim ekuacionin që del nga formula.</li>
+  <li>Një numër është kufizë e progresionit vetëm nëse pozicioni i tij del numër natyror pozitiv.</li>
+ </ul>
+ <div class="note">
+  **Mbaj mend:** Numri n − 1 tregon sa herë duhet të shtohet
+  diferenca për të kaluar nga kufiza e parë te kufiza e n-të.
+ </div>
+</section>
+<section class="panel">
+ <h2>11. Detyrë shtëpie</h2>
+ <ol>
+  <li>Gjej kufizën e 30-të të progresionit 11, 15, 19, 23, ...</li>
+  <li>Në një progresion aritmetik a₁ = 25 dhe a₁₄ = 64. Gjej diferencën.</li>
+  <li>Në progresionin 7, 12, 17, 22, ... gjej pozicionin e kufizës 102.</li>
+  <li>Një progresion ka a₆ = 23 dhe a₁₄ = 55. Gjej formulën e kufizës së n-të.</li>
+  <li>Një sallë ka 18 vende në rreshtin e parë dhe 4 vende më shumë në çdo rresht pasues. Gjej numrin e vendeve në rreshtin e 25-të.</li>
+ </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <p>© 2027 EDU SCIENCE</p>
+</footer>
+<script>
+function calculateTerm(){
+ const a1=Number(document.getElementById("a1").value);
+ const d=Number(document.getElementById("d").value);
+ const n=Number(document.getElementById("n").value);
+ const result=document.getElementById("calculatorResult");
+ if(!Number.isFinite(a1)||!Number.isFinite(d)||!Number.isInteger(n)||n<1){
+  result.textContent="Kontrollo të dhënat: n duhet të jetë numër i plotë pozitiv.";
+  return;
+ }
+ const value=a1+(n-1)*d;
+ result.innerHTML="<strong>Formula:</strong> aₙ = a₁ + (n − 1)d"+
+ "<p>aₙ = "+a1+" + ("+n+" − 1) × ("+d+")</p>"+
+ "<p>aₙ = "+a1+" + "+(n-1)*d+"</p>"+
+ "<strong>Rezultati: a₍"+n+"₎ = "+value+"</strong>";
+}
+function resetCalculator(){
+ document.getElementById("a1").value=5;
+ document.getElementById("d").value=3;
+ document.getElementById("n").value=10;
+ calculateTerm();
+}
+const answers={
+ q1:"b",q2:"b",q3:"b",q4:"b",q5:"a",
+ q6:"a",q7:"b",q8:"b",q9:"b",q10:"a"
+};
+function checkQuiz(){
+ let score=0,unanswered=0;
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){unanswered++;continue;}
+  if(selected.value===answers["q"+i])score++;
+ }
+ const result=document.getElementById("quizResult");
+ if(unanswered){
+  result.innerHTML="<strong style='color:#d9534f'>Ke lënë pa përgjigje "+unanswered+" pyetje. Plotësoji të gjitha.</strong>";
+  return;
+ }
+ let message=score>=9?"Shkëlqyeshëm! E ke zotëruar temën.":score>=7?"Shumë mirë! Përsërit pyetjet ku gabove.":score>=5?"Rezultat i kënaqshëm, por duhet të ushtrohesh më shumë.":"Rishiko formulën dhe shembujt e zgjidhur.";
+ result.innerHTML="<strong>Rezultati: "+score+"/10 pikë.</strong><br>"+message;
+}
+calculateTerm();
+</script>
+</body>
+</html>
