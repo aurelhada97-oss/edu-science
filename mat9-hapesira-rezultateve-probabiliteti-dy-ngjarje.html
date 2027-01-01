@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 9 – Hapësira e rezultateve dhe probabiliteti për dy ngjarje që ndodhin njëkohësisht.">
+<title>Hapësira e rezultateve dhe probabiliteti | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f2;
+  --green:#16865b;
+  --red:#d64545;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:21px;
+  font-weight:bold;
+}
+.logo-icon{
+  background:var(--blue);
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1765a9);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero .tag{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(28px,5vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:720px;color:#e0edfa;font-size:17px}
+.hero-symbol{
+  position:absolute;
+  right:8%;
+  top:20px;
+  font-size:150px;
+  opacity:.12;
+}
+.container{
+  max-width:1050px;
+  margin:35px auto;
+  padding:0 18px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:#155c9d;margin-top:22px}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border-left:5px solid var(--blue);
+  padding:17px;
+  border-radius:10px;
+  margin:17px 0;
+  text-align:center;
+  font-size:21px;
+  font-weight:bold;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#eafaf5;
+  border-left:5px solid var(--green);
+  padding:15px;
+  border-radius:9px;
+  margin:17px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:5px solid #e59a27;
+  padding:15px;
+  border-radius:9px;
+  margin:17px 0;
+}
+.example{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:17px 0;
+  background:#fbfdff;
+}
+.step{
+  background:#f0f6fc;
+  padding:11px 14px;
+  border-radius:8px;
+  margin:9px 0;
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.exercise{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:11px;
+  margin:13px 0;
+}
+.exercise label{display:block;margin:7px 0;cursor:pointer}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 19px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:10px;
+}
+button:hover{background:#105da8}
+.result{font-weight:bold;margin-top:12px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+input[type="number"]{
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:7px;
+  width:120px;
+  font-size:16px;
+}
+footer{
+  background:var(--navy);
+  color:#d8e6f5;
+  text-align:center;
+  padding:24px;
+  margin-top:45px;
+  font-size:14px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin:5px 10px 0 0;display:inline-block}
+  .hero{padding:40px 6%}
+  .hero-symbol{font-size:95px;right:3%}
+  .card{padding:19px}
+  table{font-size:13px}
+  th,td{padding:7px 4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon">∑</div>
+    <div>EDU <span>SCIENCE</span></div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="fizike.html">Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">MATEMATIKË • KLASA 9 • PROBABILITET</div>
+    <h1>Hapësira e rezultateve dhe probabiliteti për dy ngjarje që ndodhin njëkohësisht</h1>
+    <p>
+      Si përcaktohen të gjitha rezultatet e mundshme të një prove?
+      Si gjejmë rezultatet që plotësojnë dy kushte njëkohësisht?
+      Eksplorojmë hapësirën e rezultateve dhe probabilitetin e prerjes së dy ngjarjeve.
+    </p>
+  </div>
+  <div class="hero-symbol">🎯</div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situatë problemore</h2>
+  <p>
+    Një nxënës hedh një zar të rregullt me gjashtë faqe.
+    Ai dëshiron të gjejë probabilitetin që të dalë një numër
+    <strong>çift dhe më i madh se 3</strong>.
+  </p>
+  <p>Për të zgjidhur problemin, përcaktojmë dy ngjarje:</p>
+  <ul>
+    <li><strong>A:</strong> Del një numër çift.</li>
+    <li><strong>B:</strong> Del një numër më i madh se 3.</li>
+  </ul>
+  <p>Hapësira e të gjitha rezultateve të mundshme është:</p>
+  <div class="formula">Ω = {1, 2, 3, 4, 5, 6}</div>
+  <p>Ngjarjet përkatëse janë:</p>
+  <div class="formula">
+    A = {2, 4, 6}<br>
+    B = {4, 5, 6}
+  </div>
+  <p>
+    Kërkohet që të plotësohen të dy kushtet njëkohësisht.
+    Rezultatet që plotësojnë të dyja janë 4 dhe 6.
+  </p>
+  <div class="formula">
+    A ∩ B = {4, 6}
+  </div>
+  <div class="note">
+    <strong>Përfundim:</strong> Dy ngjarjet ndodhin njëkohësisht
+    kur rezultati i provës u përket të dyja ngjarjeve.
+    Në këtë shembull, probabiliteti është 2/6 = 1/3.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Hapësira e rezultateve</h2>
+  <p>
+    <strong>Hapësira e rezultateve</strong> është bashkësia që përmban
+    të gjitha rezultatet e mundshme të një prove rastësore.
+    Zakonisht shënohet me Ω.
+  </p>
+  <h3>Shembulli 1 – Hedhja e një monedhe</h3>
+  <p>
+    Kur hedhim një monedhë një herë, mund të marrim dy rezultate:
+  </p>
+  <div class="formula">Ω = {K, S}</div>
+  <ul>
+    <li>K – del koka.</li>
+    <li>S – del shqiponja.</li>
+  </ul>
+  <p>Numri i rezultateve të mundshme është 2.</p>
+  <h3>Shembulli 2 – Hedhja e një zari</h3>
+  <div class="formula">Ω = {1, 2, 3, 4, 5, 6}</div>
+  <p>
+    Numri i rezultateve të mundshme është 6.
+    Nëse zari është i rregullt, të gjitha rezultatet kanë
+    probabilitet të njëjtë.
+  </p>
+  <h3>Shembulli 3 – Hedhja e dy monedhave</h3>
+  <p>
+    Kur hedhim dy monedha njëkohësisht, çdo rezultat përshkruhet
+    nga çifti i rezultateve të monedhës së parë dhe të dytë.
+  </p>
+  <table>
+    <tr>
+      <th>Monedha e parë</th>
+      <th>Monedha e dytë</th>
+      <th>Rezultati</th>
+    </tr>
+    <tr><td>K</td><td>K</td><td>(K, K)</td></tr>
+    <tr><td>K</td><td>S</td><td>(K, S)</td></tr>
+    <tr><td>S</td><td>K</td><td>(S, K)</td></tr>
+    <tr><td>S</td><td>S</td><td>(S, S)</td></tr>
+  </table>
+  <div class="formula">
+    Ω = {(K,K), (K,S), (S,K), (S,S)}
+  </div>
+  <p>
+    Kemi gjithsej 4 rezultate të mundshme.
+    Vërejmë se (K,S) dhe (S,K) janë rezultate të ndryshme,
+    sepse tregojnë se cila monedhë dha kokën dhe cila shqiponjën.
+  </p>
+  <div class="note">
+    <strong>Mbaje mend:</strong> Kur kryhen dy prova, rezultatet
+    mund të paraqiten me çifte të renditura. Çdo çift përshkruan
+    një rezultat të mundshëm të përbashkët.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Dy ngjarje që ndodhin njëkohësisht</h2>
+  <p>
+    Dy ngjarje A dhe B ndodhin njëkohësisht kur realizohet
+    një rezultat që u përket të dyja ngjarjeve.
+    Kjo ngjarje e përbashkët quhet <strong>prerja e A dhe B</strong>
+    dhe shënohet A ∩ B.
+  </p>
+  <div class="formula">A ∩ B = rezultatet e përbashkëta të A dhe B</div>
+  <h3>Shembull 1 – Dy kushte në hedhjen e një zari</h3>
+  <p>
+    Hidhet një zar i rregullt. Gjej probabilitetin që numri
+    të jetë çift dhe më i madh se 3.
+  </p>
+  <div class="step"><strong>Hapi 1:</strong> Shkruajmë hapësirën e rezultateve.</div>
+  <p>Ω = {1, 2, 3, 4, 5, 6}</p>
+  <div class="step"><strong>Hapi 2:</strong> Përcaktojmë ngjarjet.</div>
+  <p>
+    A = {2, 4, 6} – numër çift.<br>
+    B = {4, 5, 6} – numër më i madh se 3.
+  </p>
+  <div class="step"><strong>Hapi 3:</strong> Gjejmë rezultatet e përbashkëta.</div>
+  <p>A ∩ B = {4, 6}</p>
+  <div class="step"><strong>Hapi 4:</strong> Llogarisim probabilitetin.</div>
+  <div class="formula">
+    P(A ∩ B) = 2/6 = 1/3
+  </div>
+  <div class="note">
+    <strong>Përgjigjja:</strong> Probabiliteti që të dalë numër
+    çift dhe më i madh se 3 është 1/3.
+  </div>
+  <h3>Shembull 2 – Dy monedha</h3>
+  <p>
+    Hidhen dy monedha të rregullta. Gjej probabilitetin që
+    të dyja të japin kokë.
+  </p>
+  <p>Hapësira e rezultateve:</p>
+  <div class="formula">
+    Ω = {(K,K), (K,S), (S,K), (S,S)}
+  </div>
+  <p>
+    Përcaktojmë:
+  </p>
+  <ul>
+    <li>A: Monedha e parë jep kokë.</li>
+    <li>B: Monedha e dytë jep kokë.</li>
+  </ul>
+  <p>Rezultati i vetëm që plotëson të dyja kushtet është (K,K).</p>
+  <div class="formula">
+    A ∩ B = {(K,K)}
+  </div>
+  <div class="formula">
+    P(A ∩ B) = 1/4
+  </div>
+  <p>
+    Pra, probabiliteti që të dyja monedhat të japin kokë është 1/4.
+  </p>
+</section>
+<section class="card">
+  <h2>4. Formula e probabilitetit të prerjes</h2>
+  <p>
+    Kur të gjitha rezultatet e hapësirës së rezultateve janë
+    njësoj të mundshme, probabiliteti i një ngjarjeje gjendet
+    duke pjesëtuar numrin e rezultateve të favorshme me numrin
+    e përgjithshëm të rezultateve.
+  </p>
+  <div class="formula">
+    P(A ∩ B) =
+    Numri i rezultateve të përbashkëta /
+    Numri i përgjithshëm i rezultateve
+  </div>
+  <p>
+    Nëse shënojmë me n(A ∩ B) numrin e rezultateve të përbashkëta
+    dhe me n(Ω) numrin e të gjitha rezultateve, atëherë:
+  </p>
+  <div class="formula">
+    P(A ∩ B) = n(A ∩ B) / n(Ω)
+  </div>
+  <h3>Shembull 3 – Hedhja e një zari</h3>
+  <p>
+    Gjej probabilitetin që në hedhjen e një zari të dalë
+    një numër çift dhe shumëfish i numrit 3.
+  </p>
+  <p>
+    A = {2, 4, 6} – numër çift.<br>
+    B = {3, 6} – shumëfish i numrit 3.
+  </p>
+  <p>Rezultati i përbashkët është vetëm 6:</p>
+  <div class="formula">
+    A ∩ B = {6}
+  </div>
+  <div class="formula">
+    P(A ∩ B) = 1/6
+  </div>
+  <p>
+    Pra, probabiliteti është 1/6.
+  </p>
+  <div class="warning">
+    <strong>Kujdes:</strong> Mos ngatërro prerjen A ∩ B me bashkimin
+    A ∪ B. Prerja kërkon që të dyja kushtet të plotësohen
+    njëkohësisht. Bashkimi kërkon që të plotësohet të paktën
+    njëri prej kushteve.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Kur mund të shumëzojmë probabilitetet?</h2>
+  <p>
+    Në disa situata, dy ngjarje janë të pavarura.
+    Kjo do të thotë se ndodhja e njërës nuk ndikon në probabilitetin
+    e ndodhjes së tjetrës.
+  </p>
+  <p>
+    Për dy ngjarje të pavarura përdoret formula:
+  </p>
+  <div class="formula">
+    P(A ∩ B) = P(A) × P(B)
+  </div>
+  <h3>Shembull 4 – Hedhja e dy monedhave</h3>
+  <p>
+    Hidhen dy monedha të rregullta. Gjej probabilitetin që
+    monedha e parë dhe monedha e dytë të japin kokë.
+  </p>
+  <p>
+    A: Monedha e parë jep kokë.<br>
+    B: Monedha e dytë jep kokë.
+  </p>
+  <p>
+    Hedhjet janë të pavarura dhe:
+  </p>
+  <div class="formula">
+    P(A) = 1/2<br>
+    P(B) = 1/2
+  </div>
+  <div class="formula">
+    P(A ∩ B) = 1/2 × 1/2 = 1/4
+  </div>
+  <div class="note">
+    <strong>Përfundim:</strong> Për ngjarje të pavarura mund të
+    shumëzojmë probabilitetet për të gjetur probabilitetin që
+    të dyja të ndodhin njëkohësisht.
+  </div>
+  <div class="warning">
+    <strong>Kujdes:</strong> Formula e shumëzimit nuk përdoret
+    automatikisht për çdo dy ngjarje. Ajo zbatohet në këtë formë
+    kur ngjarjet janë të pavarura. Për ngjarje të përgjithshme,
+    duhet të shqyrtohen rezultatet e përbashkëta ose probabiliteti
+    i kushtëzuar.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Eksplorim interaktiv – Hapësira e rezultateve</h2>
+  <p>
+    Zgjidh dy kushte për hedhjen e një zari. Më pas shiko
+    rezultatet që plotësojnë të dy kushtet njëkohësisht.
+  </p>
+  <label for="conditionA"><strong>Ngjarja A:</strong></label><br>
+  <select id="conditionA" style="padding:10px;border:1px solid #bdcddd;border-radius:7px;width:100%;max-width:350px;margin:8px 0">
+    <option value="even">Numër çift</option>
+    <option value="odd">Numër tek</option>
+    <option value="greater3">Numër më i madh se 3</option>
+    <option value="less4">Numër më i vogël se 4</option>
+    <option value="multiple3">Shumëfish i numrit 3</option>
+  </select>
+  <br>
+  <label for="conditionB"><strong>Ngjarja B:</strong></label><br>
+  <select id="conditionB" style="padding:10px;border:1px solid #bdcddd;border-radius:7px;width:100%;max-width:350px;margin:8px 0">
+    <option value="greater3">Numër më i madh se 3</option>
+    <option value="even">Numër çift</option>
+    <option value="odd">Numër tek</option>
+    <option value="less4">Numër më i vogël se 4</option>
+    <option value="multiple3">Shumëfish i numrit 3</option>
+  </select>
+  <br>
+  <button onclick="explore()">Gjej rezultatet e përbashkëta</button>
+  <div id="exploreResult" class="result"></div>
+</section>
+<section class="card">
+  <h2>7. Ushtrime për nxënësit</h2>
+  <div class="exercise">
+    <h3>Ushtrimi 1 – Niveli bazë</h3>
+    <p>
+      Hidhet një zar. Hapësira e rezultateve përmban:
+    </p>
+    <label><input type="radio" name="q1" value="a"> 5 rezultate</label>
+    <label><input type="radio" name="q1" value="b"> 6 rezultate</label>
+    <label><input type="radio" name="q1" value="c"> 7 rezultate</label>
+    <div id="r1" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 2 – Niveli bazë</h3>
+    <p>
+      Hidhet një zar. A = {2, 4, 6} dhe B = {4, 5, 6}.
+      Cili është A ∩ B?
+    </p>
+    <label><input type="radio" name="q2" value="a"> {2, 5}</label>
+    <label><input type="radio" name="q2" value="b"> {4, 6}</label>
+    <label><input type="radio" name="q2" value="c"> {2, 4, 5, 6}</label>
+    <div id="r2" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 3 – Niveli mesatar</h3>
+    <p>
+      Hidhet një zar. Gjej probabilitetin që të dalë numër
+      çift dhe më i madh se 3.
+    </p>
+    <label><input type="radio" name="q3" value="a"> 1/6</label>
+    <label><input type="radio" name="q3" value="b"> 1/3</label>
+    <label><input type="radio" name="q3" value="c"> 1/2</label>
+    <div id="r3" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 4 – Niveli mesatar</h3>
+    <p>
+      Hidhen dy monedha të rregullta. Sa është probabiliteti
+      që të dyja të japin shqiponjë?
+    </p>
+    <label><input type="radio" name="q4" value="a"> 1/2</label>
+    <label><input type="radio" name="q4" value="b"> 1/3</label>
+    <label><input type="radio" name="q4" value="c"> 1/4</label>
+    <div id="r4" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 5 – Niveli i avancuar</h3>
+    <p>
+      Hidhet një zar. A = {2, 4, 6} dhe B = {3, 6}.
+      Gjej probabilitetin P(A ∩ B).
+    </p>
+    <label><input type="radio" name="q5" value="a"> 1/6</label>
+    <label><input type="radio" name="q5" value="b"> 1/3</label>
+    <label><input type="radio" name="q5" value="c"> 1/2</label>
+    <div id="r5" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 6 – Zbatim i formulës</h3>
+    <p>
+      Dy ngjarje A dhe B janë të pavarura.
+      Nëse P(A) = 0,4 dhe P(B) = 0,5, gjej P(A ∩ B).
+    </p>
+    <input type="number" id="answer6" min="0" max="1" step="0.01" placeholder="0.00">
+    <button onclick="check6()">Kontrollo</button>
+    <div id="r6" class="result"></div>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="total" class="result"></div>
+</section>
+<section class="card">
+  <h2>8. Përmbledhje e njohurive</h2>
+  <table>
+    <tr>
+      <th>Koncepti</th>
+      <th>Kuptimi</th>
+    </tr>
+    <tr>
+      <td>Hapësira e rezultateve (Ω)</td>
+      <td>Të gjitha rezultatet e mundshme të një prove.</td>
+    </tr>
+    <tr>
+      <td>A ∩ B</td>
+      <td>Rezultatet e përbashkëta të dy ngjarjeve.</td>
+    </tr>
+    <tr>
+      <td>P(A ∩ B)</td>
+      <td>Probabiliteti që të dyja ngjarjet të ndodhin njëkohësisht.</td>
+    </tr>
+    <tr>
+      <td>Ngjarje të pavarura</td>
+      <td>Ndodhja e njërës nuk ndikon në probabilitetin e tjetrës.</td>
+    </tr>
+  </table>
+  <div class="formula">
+    P(A ∩ B) = n(A ∩ B) / n(Ω)
+  </div>
+  <div class="formula">
+    Për ngjarje të pavarura:<br>
+    P(A ∩ B) = P(A) × P(B)
+  </div>
+  <div class="note">
+    <strong>Mbaje mend:</strong> Për të gjetur probabilitetin
+    e dy ngjarjeve që ndodhin njëkohësisht, identifiko fillimisht
+    rezultatet e përbashkëta. Pastaj përcakto probabilitetin
+    duke përdorur formulën që i përshtatet situatës.
+  </div>
+</section>
+<section class="card">
+  <h2>9. Detyrë shtëpie</h2>
+  <ol>
+    <li>
+      Shkruaj hapësirën e rezultateve kur hidhen dy monedha
+      njëkohësisht.
+    </li>
+    <li>
+      Hidhet një zar. A është ngjarja e daljes së numrit çift
+      dhe B është ngjarja e daljes së një numri më të madh se 4.
+      Gjej A ∩ B dhe P(A ∩ B).
+    </li>
+    <li>
+      Hidhen dy monedha të rregullta. Gjej probabilitetin që
+      monedha e parë të japë kokë dhe e dyta shqiponjë.
+    </li>
+    <li>
+      Hidhet një zar. A = {1, 2, 3, 4} dhe B = {3, 4, 5, 6}.
+      Gjej bashkësinë e rezultateve të përbashkëta dhe probabilitetin
+      e prerjes.
+    </li>
+    <li>
+      Shpjego dallimin ndërmjet ngjarjeve reciprokisht të papajtueshme
+      dhe ngjarjeve të pavarura. Jep nga një shembull për secilin rast.
+    </li>
+  </ol>
+</section>
+<section class="card">
+  <h2>10. Rezultatet e të nxënit</h2>
+  <p>Në përfundim të kësaj teme, nxënësi:</p>
+  <ul>
+    <li>
+      <strong>Niveli bazë:</strong> Përcakton hapësirën e rezultateve
+      në prova të thjeshta rastësore dhe dallon rezultatet e mundshme.
+    </li>
+    <li>
+      <strong>Niveli mesatar:</strong> Përcakton prerjen e dy ngjarjeve
+      dhe llogarit probabilitetin që ato të ndodhin njëkohësisht.
+    </li>
+    <li>
+      <strong>Niveli i avancuar:</strong> Zgjidh problema me dy ngjarje,
+      analizon pavarësinë e tyre dhe zgjedh formulën e përshtatshme
+      për llogaritjen e probabilitetit.
+    </li>
+  </ul>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  © 2027 EDU SCIENCE
+</footer>
+<script>
+function getEventValues(type){
+  const values={
+    even:[2,4,6],
+    odd:[1,3,5],
+    greater3:[4,5,6],
+    less4:[1,2,3],
+    multiple3:[3,6]
+  };
+  return values[type] || [];
+}
+function explore(){
+  const a=getEventValues(document.getElementById("conditionA").value);
+  const b=getEventValues(document.getElementById("conditionB").value);
+  const common=a.filter(value=>b.includes(value));
+  const result=document.getElementById("exploreResult");
+  const probability=common.length/6;
+  result.innerHTML=
+    "<p><strong>Hapësira e rezultateve:</strong> {1, 2, 3, 4, 5, 6}</p>"+
+    "<p><strong>Ngjarja A:</strong> {"+a.join(", ")+"}</p>"+
+    "<p><strong>Ngjarja B:</strong> {"+b.join(", ")+"}</p>"+
+    "<p><strong>Rezultatet e përbashkëta A ∩ B:</strong> "+
+    (common.length ? "{"+common.join(", ")+"}" : "∅")+"</p>"+
+    "<p><strong>Probabiliteti:</strong> "+
+    common.length+"/6 = "+simplify(common.length,6)+"</p>"+
+    (common.length===0
+      ? "<p class='incorrect'>Nuk ka rezultate të përbashkëta. Ngjarjet janë reciprokisht të papajtueshme.</p>"
+      : "<p class='correct'>Ka "+common.length+" rezultate të përbashkëta.</p>");
+  result.className="result";
+}
+function gcd(a,b){
+  while(b){const t=b;b=a%b;a=t;}
+  return a;
+}
+function simplify(a,b){
+  if(a===0)return "0";
+  const d=gcd(a,b);
+  return (a/d)+"/"+(b/d);
+}
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"b",
+    q3:"b",
+    q4:"c",
+    q5:"a"
+  };
+  let score=0;
+  let answered=0;
+  Object.keys(answers).forEach((q,index)=>{
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    const result=document.getElementById("r"+(index+1));
+    if(!selected){
+      result.textContent="Nuk ke zgjedhur përgjigje.";
+      result.className="result incorrect";
+      return;
+    }
+    answered++;
+    if(selected.value===answers[q]){
+      score++;
+      result.textContent="Saktë! Përgjigje e drejtë.";
+      result.className="result correct";
+    }else{
+      result.textContent="Përgjigje e pasaktë. Rishiko shpjegimin dhe provo përsëri.";
+      result.className="result incorrect";
+    }
+  });
+  document.getElementById("total").textContent=
+    "Rezultati: "+score+" nga 5 përgjigje të sakta. U plotësuan "+
+    answered+" nga 5 pyetje.";
+}
+function check6(){
+  const value=parseFloat(document.getElementById("answer6").value);
+  const result=document.getElementById("r6");
+  if(Number.isNaN(value)){
+    result.textContent="Shkruaj një përgjigje.";
+    result.className="result incorrect";
+    return;
+  }
+  if(Math.abs(value-0.20)<0.001){
+    result.textContent="Saktë! 0,4 × 0,5 = 0,20.";
+    result.className="result correct";
+  }else{
+    result.textContent="Përgjigjja nuk është e saktë. Përdor formulën P(A ∩ B) = P(A) × P(B).";
+    result.className="result incorrect";
+  }
+}
+</script>
+</body>
+</html>
