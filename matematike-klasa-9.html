@@ -309,11 +309,19 @@ a.lesson:focus-visible {
 }
 /* TEST */
 .test-card {
+  display:block;
   margin-top:18px;
   padding:16px;
   background:#fff8e9;
   border:1px solid #f4dfb2;
   border-radius:13px;
+  text-decoration:none;
+  transition:.2s;
+}
+.test-card:hover {
+  background:#fff3d9;
+  border-color:#e8c979;
+  transform:translateY(-2px);
 }
 .test-card h3 {
   color:#9a6718;
@@ -603,11 +611,31 @@ footer p {
     <div class="topic-group">
       <h3>Matja</h3>
       <div class="lesson-list">
-        <div class="lesson"><span class="lesson-icon">📏</span><span class="lesson-name">Syprina</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">📦</span><span class="lesson-name">Vëllimi</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">⭕</span><span class="lesson-name">Perimetri i rrethit dhe syprina e qarkut të tij</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">▱</span><span class="lesson-name">Prizmat dhe cilindrat</span><span class="lesson-arrow">›</span></div>
-        <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
+        <a class="lesson" href="mat9-syprina.html">
+          <span class="lesson-icon">📏</span>
+          <span class="lesson-name">Syprina</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-vellimi.html">
+          <span class="lesson-icon">📦</span>
+          <span class="lesson-name">Vëllimi</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-perimetri-rrethit-syprina-qarkut.html">
+          <span class="lesson-icon">⭕</span>
+          <span class="lesson-name">Perimetri i rrethit dhe syprina e qarkut të tij</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-prizmat-dhe-cilindrat.html">
+          <span class="lesson-icon">▱</span>
+          <span class="lesson-name">Prizmat dhe cilindrat</span>
+          <span class="lesson-arrow">›</span>
+        </a>
+        <a class="lesson" href="mat9-test-permbledhes-kapitujt.html">
+          <span class="lesson-icon">📝</span>
+          <span class="lesson-name">Test përmbledhës – Gjeometri, Matje dhe Statistikë</span>
+          <span class="lesson-arrow">›</span>
+        </a>
       </div>
     </div>
     <div class="topic-group">
@@ -649,11 +677,11 @@ footer p {
         <div class="lesson"><span class="lesson-icon">✏️</span><span class="lesson-name">Ushtrime për përforcimin e njohurive</span><span class="lesson-arrow">›</span></div>
       </div>
     </div>
-    <div class="test-card">
-      <h3>📝 Test</h3>
-      <p>Test vlerësues për temat e zhvilluara.</p>
-      <span class="test-status">Në përgatitje</span>
-    </div>
+    <a class="test-card" href="mat9-test-permbledhes-kapitujt.html">
+      <h3>📝 Test përmbledhës</h3>
+      <p>Test vlerësues për temat e zhvilluara në Gjeometri, Matje dhe Statistikë.</p>
+      <span class="test-status">Hap testin</span>
+    </a>
   </section>
   <!-- MATERIALET -->
   <aside class="panel">
