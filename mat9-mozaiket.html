@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso për mozaikët gjeometrikë, shumëkëndëshat dhe ndërtimin e modeleve që mbulojnë planin pa boshllëqe.">
+<title>Mozaikët | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#23364d;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#16845b;
+  --orange:#e58a24;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  border-left:3px solid var(--cyan);
+  padding-left:12px;
+  font-size:12px;
+  color:#d4e6f7;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145c9f);
+  color:white;
+  padding:55px 8%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"⬡  ◇  ▱  ⬡";
+  position:absolute;
+  right:5%;
+  top:20px;
+  font-size:65px;
+  letter-spacing:12px;
+  color:rgba(255,255,255,.10);
+  transform:rotate(-12deg);
+}
+.hero h1{
+  font-size:clamp(30px,5vw,44px);
+  margin:0 0 12px;
+}
+.hero p{
+  max-width:720px;
+  color:#e2efff;
+  font-size:17px;
+  margin:0;
+}
+.container{
+  width:min(1050px,92%);
+  margin:32px auto;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{
+  color:var(--navy);
+  font-size:25px;
+  margin-top:0;
+  border-left:5px solid var(--cyan);
+  padding-left:12px;
+}
+h3{color:#145c9f;margin-bottom:8px}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border:1px solid #cfe3f7;
+  border-radius:12px;
+  padding:15px;
+  margin:15px 0;
+  text-align:center;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.note{
+  background:#eafaf5;
+  border-left:4px solid var(--green);
+  padding:14px 17px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff7e9;
+  border-left:4px solid var(--orange);
+  padding:14px 17px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.visual{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  margin:17px 0;
+  text-align:center;
+}
+.visual svg{
+  width:100%;
+  max-width:600px;
+  height:auto;
+}
+.caption{font-size:13px;color:var(--muted)}
+.steps{
+  counter-reset:step;
+  list-style:none;
+  padding:0;
+}
+.steps li{
+  counter-increment:step;
+  padding:10px 12px 10px 48px;
+  position:relative;
+  margin:9px 0;
+  background:#f4f8fc;
+  border-radius:9px;
+}
+.steps li:before{
+  content:counter(step);
+  position:absolute;
+  left:12px;
+  top:9px;
+  width:25px;height:25px;
+  border-radius:50%;
+  background:var(--blue);
+  color:white;
+  text-align:center;
+  line-height:25px;
+  font-weight:bold;
+}
+.example{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin:15px 0;
+}
+.example strong{color:var(--navy)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.exercise{
+  background:#f8fbff;
+  padding:17px;
+  border-radius:12px;
+  margin:13px 0;
+  border:1px solid var(--border);
+}
+.exercise input{
+  width:100px;
+  max-width:100%;
+  padding:9px;
+  border:1px solid #b9cce0;
+  border-radius:7px;
+  font-size:16px;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:8px;
+}
+button:hover{background:#105fae}
+.feedback{font-weight:bold;margin-top:8px}
+.quiz-question{
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+}
+.quiz-question label{
+  display:block;
+  margin:7px 0;
+  cursor:pointer;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:12px 19px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+footer{
+  text-align:center;
+  padding:25px;
+  background:var(--navy);
+  color:#dceafa;
+  font-size:13px;
+  margin-top:40px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{width:100%}
+  nav a{margin:0 12px 0 0}
+  .hero{padding:40px 6%}
+  .card{padding:18px}
+  table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">▦ Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <h1>Mozaikët gjeometrikë</h1>
+  <p>
+    Si mund të mbulojmë një sipërfaqe me figura gjeometrike,
+    pa krijuar boshllëqe dhe pa mbivendosur figurat?
+    Zbulo lidhjen mes këndeve, shumëkëndëshave dhe modeleve të përsëritura.
+  </p>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situatë nga jeta e përditshme</h2>
+  <p>
+    Imagjino se duhet të shtrosh dyshemenë e një dhome me pllaka
+    gjashtëkëndore, katrore ose trekëndore. Pllakat duhet të vendosen
+    pranë njëra-tjetrës në mënyrë që e gjithë sipërfaqja të mbulohet.
+  </p>
+  <p>
+    Nëse pllakat lënë hapësira bosh ose mbivendosen, shtrimi nuk është
+    i rregullt. Prandaj, forma dhe këndet e pllakave kanë rëndësi.
+  </p>
+  <div class="visual">
+    <svg viewBox="0 0 600 205" role="img" aria-label="Shembuj mozaikësh me trekëndësha, katrorë dhe gjashtëkëndësha">
+      <defs>
+        <pattern id="tri" width="60" height="52" patternUnits="userSpaceOnUse">
+          <path d="M0 52 L30 0 L60 52 Z M0 0 L30 52 L60 0" fill="none" stroke="#1677d2" stroke-width="2"/>
+        </pattern>
+        <pattern id="sq" width="42" height="42" patternUnits="userSpaceOnUse">
+          <rect width="42" height="42" fill="#d8efff" stroke="#1677d2" stroke-width="2"/>
+        </pattern>
+        <pattern id="hex" width="72" height="62" patternUnits="userSpaceOnUse">
+          <path d="M18 1 L54 1 L71 31 L54 61 L18 61 L1 31 Z" fill="#d9f7f1" stroke="#16845b" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <rect x="5" y="10" width="180" height="145" rx="5" fill="url(#tri)"/>
+      <rect x="210" y="10" width="180" height="145" rx="5" fill="url(#sq)"/>
+      <rect x="415" y="10" width="180" height="145" rx="5" fill="url(#hex)"/>
+      <text x="95" y="185" text-anchor="middle" font-size="14" fill="#102b50">Trekëndësha</text>
+      <text x="300" y="185" text-anchor="middle" font-size="14" fill="#102b50">Katrorë</text>
+      <text x="505" y="185" text-anchor="middle" font-size="14" fill="#102b50">Gjashtëkëndësha</text>
+    </svg>
+    <div class="caption">Modele të ndërtuara nga figura që përsëriten.</div>
+  </div>
+  <div class="note">
+    <strong>Pyetja kryesore:</strong> Çfarë kushti duhet të plotësojnë
+    këndet e figurave që ato të bashkohen rreth një pike pa lënë boshllëk?
+  </div>
+</section>
+<section class="card">
+  <h2>2. Çfarë është mozaiku gjeometrik?</h2>
+  <p>
+    <strong>Mozaiku gjeometrik</strong> është një model që mbulon një
+    sipërfaqe duke përdorur figura gjeometrike të vendosura pranë
+    njëra-tjetrës, pa hapësira bosh dhe pa mbivendosje.
+  </p>
+  <p>Një mozaik i rregullt duhet të plotësojë këto kushte:</p>
+  <ul>
+    <li>Figurat duhet të mbulojnë sipërfaqen e synuar.</li>
+    <li>Midis figurave nuk duhet të ketë boshllëqe.</li>
+    <li>Figurat nuk duhet të mbivendosen.</li>
+    <li>Kufijtë e figurave duhet të përputhen.</li>
+  </ul>
+  <h3>Mozaikët e rregullt</h3>
+  <p>
+    Mozaik i rregullt quhet ai që ndërtohet vetëm me shumëkëndësha
+    të rregullt të njëjtë, të vendosur në të njëjtën mënyrë rreth
+    çdo kulmi.
+  </p>
+  <p>
+    Në planin euklidian ekzistojnë vetëm tri mozaikë të rregullt:
+  </p>
+  <table>
+    <tr>
+      <th>Figura</th>
+      <th>Këndi i brendshëm</th>
+      <th>Numri rreth një kulmi</th>
+    </tr>
+    <tr>
+      <td>Trekëndësh barabrinjës</td>
+      <td>60°</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Katror</td>
+      <td>90°</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>Gjashtëkëndësh i rregullt</td>
+      <td>120°</td>
+      <td>3</td>
+    </tr>
+  </table>
+  <div class="warning">
+    <strong>Kujdes:</strong> Jo çdo shumëkëndësh i rregullt mund të
+    krijojë i vetëm një mozaik të rregullt. Për shembull, pesëkëndëshi
+    i rregullt nuk e mbulon planin në këtë mënyrë.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Pse funksionojnë këto tri figura?</h2>
+  <p>
+    Këndet që takohen rreth një pike duhet të formojnë një kënd të plotë.
+    Shuma e këndeve rreth një pike është 360°.
+  </p>
+  <div class="formula">
+    Shuma e këndeve rreth një pike = 360°
+  </div>
+  <h3>Trekëndëshi barabrinjës</h3>
+  <p>
+    Çdo kënd i brendshëm i trekëndëshit barabrinjës është 60°.
+    Nëse vendosim gjashtë trekëndësha rreth një kulmi:
+  </p>
+  <div class="formula">6 × 60° = 360°</div>
+  <p>
+    Pra, gjashtë trekëndësha bashkohen saktësisht rreth pikës.
+  </p>
+  <h3>Katrori</h3>
+  <p>
+    Çdo kënd i brendshëm i katrorit është 90°. Katër katrorë
+    bashkohen rreth një kulmi:
+  </p>
+  <div class="formula">4 × 90° = 360°</div>
+  <h3>Gjashtëkëndëshi i rregullt</h3>
+  <p>
+    Këndi i brendshëm i gjashtëkëndëshit të rregullt është 120°.
+    Tre gjashtëkëndësha bashkohen rreth një kulmi:
+  </p>
+  <div class="formula">3 × 120° = 360°</div>
+  <div class="note">
+    Në të tria rastet, shuma është pikërisht 360°. Kjo është arsyeja
+    pse figurat mund të vendosen rreth një pike pa boshllëqe dhe
+    pa mbivendosje.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Si llogaritet këndi i një shumëkëndëshi të rregullt?</h2>
+  <p>
+    Për të kontrolluar nëse një shumëkëndësh i rregullt mund të përdoret
+    për të ndërtuar një mozaik të rregullt, duhet të dimë masën e
+    këndit të tij të brendshëm.
+  </p>
+  <p>
+    Shuma e këndeve të brendshme të një shumëkëndëshi me n brinjë është:
+  </p>
+  <div class="formula">S = (n − 2) × 180°</div>
+  <p>
+    Meqë shumëkëndëshi është i rregullt, të gjitha këndet e tij janë
+    të barabarta. Prandaj:
+  </p>
+  <div class="formula">
+    α = ((n − 2) × 180°) / n
+  </div>
+  <p>Ku:</p>
+  <ul>
+    <li><strong>n</strong> është numri i brinjëve;</li>
+    <li><strong>α</strong> është masa e një këndi të brendshëm.</li>
+  </ul>
+  <div class="example">
+    <strong>Shembull 1 – Këndi i pesëkëndëshit të rregullt</strong>
+    <p>Gjejmë këndin e brendshëm të një pesëkëndëshi të rregullt.</p>
+    <p>Hapi 1: Numri i brinjëve është n = 5.</p>
+    <p>Hapi 2: Zbatojmë formulën:</p>
+    <div class="formula">
+      α = ((5 − 2) × 180°) / 5
+    </div>
+    <p>
+      α = (3 × 180°) / 5 = 540° / 5 = 108°
+    </p>
+    <p><strong>Përfundim:</strong> Këndi i pesëkëndëshit është 108°.</p>
+    <p>
+      Kontrollojmë sa pesëkëndësha do të nevojiteshin rreth një pike:
+    </p>
+    <div class="formula">360° / 108° = 3⅓</div>
+    <p>
+      Numri nuk është i plotë. Prandaj, pesëkëndëshat e rregullt
+      nuk mund të krijojnë të vetëm një mozaik të rregullt.
+    </p>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Kontrollojmë nëse një figurë mund të krijojë mozaik të rregullt</h2>
+  <p>
+    Për një shumëkëndësh të rregullt me kënd të brendshëm α,
+    duhet të ekzistojë një numër i plotë k, i tillë që:
+  </p>
+  <div class="formula">k × α = 360°</div>
+  <p>
+    Kjo do të thotë se këndi 360° duhet të pjesëtohet plotësisht
+    me këndin e brendshëm të shumëkëndëshit.
+  </p>
+  <div class="example">
+    <strong>Shembull 2 – A mund të krijojë tetëkëndëshi i rregullt
+    një mozaik të rregullt?</strong>
+    <p>Gjejmë këndin e tij të brendshëm:</p>
+    <div class="formula">
+      α = ((8 − 2) × 180°) / 8 = 1080° / 8 = 135°
+    </div>
+    <p>Kontrollojmë:</p>
+    <div class="formula">360° / 135° = 2,666...</div>
+    <p>
+      Nuk marrim numër të plotë. Dy tetëkëndësha formojnë 270°,
+      ndërsa mbeten 90°. Tre tetëkëndësha do të formonin 405°,
+      pra do të mbivendoseshin.
+    </p>
+    <p><strong>Përfundim:</strong> Tetëkëndëshi i rregullt nuk krijon
+    i vetëm një mozaik të rregullt.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Mozaikët gjysmë të rregullt</h2>
+  <p>
+    Jo të gjithë mozaikët ndërtohen vetëm me një lloj shumëkëndëshi.
+    Në disa modele përdoren dy ose më shumë lloje shumëkëndëshash
+    të rregullt.
+  </p>
+  <p>
+    Këto modele mund të krijojnë mozaikë gjysmë të rregullt, kur
+    vendosja rreth çdo kulmi përsërit të njëjtin rend figurash.
+  </p>
+  <div class="visual">
+    <svg viewBox="0 0 520 210" role="img" aria-label="Ilustrim i një modeli me katrorë dhe tetëkëndësha">
+      <g fill="#d9eaff" stroke="#1677d2" stroke-width="2">
+        <path d="M70 30 L110 30 L130 50 L130 90 L110 110 L70 110 L50 90 L50 50 Z"/>
+        <path d="M250 30 L290 30 L310 50 L310 90 L290 110 L250 110 L230 90 L230 50 Z"/>
+        <path d="M430 30 L470 30 L490 50 L490 90 L470 110 L430 110 L410 90 L410 50 Z"/>
+      </g>
+      <g fill="#f5dca8" stroke="#d18b25" stroke-width="2">
+        <rect x="10" y="55" width="40" height="40"/>
+        <rect x="130" y="55" width="40" height="40"/>
+        <rect x="190" y="55" width="40" height="40"/>
+        <rect x="310" y="55" width="40" height="40"/>
+        <rect x="370" y="55" width="40" height="40"/>
+        <rect x="490" y="55" width="25" height="40"/>
+      </g>
+      <g fill="#d9f7f1" stroke="#16845b" stroke-width="2">
+        <path d="M70 110 L110 110 L130 130 L130 170 L110 190 L70 190 L50 170 L50 130 Z"/>
+        <path d="M250 110 L290 110 L310 130 L310 170 L290 190 L250 190 L230 170 L230 130 Z"/>
+        <path d="M430 110 L470 110 L490 130 L490 170 L470 190 L430 190 L410 170 L410 130 Z"/>
+      </g>
+    </svg>
+    <div class="caption">Ilustrim skematik i kombinimit të figurave të ndryshme.</div>
+  </div>
+  <p>
+    Në këto raste, kushti kryesor mbetet që shuma e këndeve që
+    takohen në çdo kulm të jetë 360°.
+  </p>
+  <div class="formula">
+    α₁ + α₂ + α₃ + ... = 360°
+  </div>
+</section>
+<section class="card">
+  <h2>7. Shembull i zgjidhur – Kombinimi i figurave</h2>
+  <p>
+    Në një model mozaiku, rreth një kulmi takohen dy katrorë dhe
+    një gjashtëkëndësh i rregullt. A mund të plotësojnë këto figura
+    një kënd të plotë?
+  </p>
+  <p><strong>Zgjidhje:</strong></p>
+  <ol class="steps">
+    <li>Këndi i një katrori është 90°.</li>
+    <li>Këndi i gjashtëkëndëshit të rregullt është 120°.</li>
+    <li>Llogarisim shumën e këndeve:</li>
+  </ol>
+  <div class="formula">
+    90° + 90° + 120° = 300°
+  </div>
+  <p>
+    Mbeten:
+  </p>
+  <div class="formula">360° − 300° = 60°</div>
+  <p>
+    Pra, këto tri figura nuk e plotësojnë të vetme këndin e plotë.
+    Do të mbetej një hapësirë prej 60°.
+  </p>
+  <div class="note">
+    <strong>Përfundim:</strong> Për të ndërtuar një mozaik, nuk mjafton
+    që figurat të jenë të rregullta. Duhet të kontrollojmë edhe
+    mënyrën si bashkohen këndet e tyre.
+  </div>
+</section>
+<section class="card">
+  <h2>8. Gabime që duhet të shmangim</h2>
+  <ul>
+    <li>
+      Të mendojmë se çdo shumëkëndësh i rregullt mund të krijojë
+      një mozaik të rregullt.
+    </li>
+    <li>
+      Të harrojmë se shuma e këndeve rreth një pike është 360°.
+    </li>
+    <li>
+      Të përdorim shumën e këndeve të brendshme të shumëkëndëshit
+      në vend të masës së një këndi të vetëm.
+    </li>
+    <li>
+      Të pranojmë një numër jo të plotë si numër figurash rreth
+      një kulmi.
+    </li>
+  </ul>
+</section>
+<section class="card">
+  <h2>9. Ushtrime për përforcim</h2>
+  <h3>Niveli I – Njohuri bazë</h3>
+  <div class="exercise">
+    <p><strong>1.</strong> Sa është shuma e këndeve rreth një pike?</p>
+    <label><input type="radio" name="q1" value="a"> 180°</label>
+    <label><input type="radio" name="q1" value="b"> 360°</label>
+    <label><input type="radio" name="q1" value="c"> 90°</label>
+  </div>
+  <div class="exercise">
+    <p><strong>2.</strong> Sa trekëndësha barabrinjës bashkohen rreth një kulmi?</p>
+    <label><input type="radio" name="q2" value="a"> 3</label>
+    <label><input type="radio" name="q2" value="b"> 4</label>
+    <label><input type="radio" name="q2" value="c"> 6</label>
+  </div>
+  <div class="exercise">
+    <p><strong>3.</strong> Sa është masa e këndit të brendshëm të katrorit?</p>
+    <label><input type="radio" name="q3" value="a"> 60°</label>
+    <label><input type="radio" name="q3" value="b"> 90°</label>
+    <label><input type="radio" name="q3" value="c"> 120°</label>
+  </div>
+  <h3>Niveli II – Zbatim</h3>
+  <div class="exercise">
+    <p><strong>4.</strong> Gjej këndin e brendshëm të një gjashtëkëndëshi të rregullt.</p>
+    <p>α = <input id="a4" type="number"> °</p>
+    <button onclick="checkNumber('a4',120,'f4')">Kontrollo</button>
+    <div class="feedback" id="f4"></div>
+  </div>
+  <div class="exercise">
+    <p><strong>5.</strong> Sa katrorë nevojiten për të formuar një kënd të plotë rreth një pike?</p>
+    <p>Numri = <input id="a5" type="number"></p>
+    <button onclick="checkNumber('a5',4,'f5')">Kontrollo</button>
+    <div class="feedback" id="f5"></div>
+  </div>
+  <div class="exercise">
+    <p><strong>6.</strong> Gjej këndin e brendshëm të një tetëkëndëshi të rregullt.</p>
+    <p>α = <input id="a6" type="number"> °</p>
+    <button onclick="checkNumber('a6',135,'f6')">Kontrollo</button>
+    <div class="feedback" id="f6"></div>
+  </div>
+  <h3>Niveli III – Arsyetim matematikor</h3>
+  <div class="exercise">
+    <p>
+      <strong>7.</strong> Një nxënës pretendon se pesëkëndëshat e rregullt
+      mund të krijojnë një mozaik të rregullt duke u vendosur të gjithë
+      rreth një kulmi. A është i saktë pretendimi? Argumento me llogaritje.
+    </p>
+    <textarea id="a7" rows="4" style="width:100%;padding:10px;border:1px solid #b9cce0;border-radius:8px"></textarea>
+  </div>
+  <div class="exercise">
+    <p>
+      <strong>8.</strong> Rreth një pike takohen një trekëndësh barabrinjës,
+      një katror dhe një pesëkëndësh i rregullt. Sa është shuma e këndeve
+      të tyre? A krijojnë kënd të plotë?
+    </p>
+    <textarea id="a8" rows="4" style="width:100%;padding:10px;border:1px solid #b9cce0;border-radius:8px"></textarea>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet e testit</button>
+  <div id="quizResult" class="feedback"></div>
+</section>
+<section class="card">
+  <h2>10. Përmbledhje e mësimit</h2>
+  <ul>
+    <li>Mozaiku gjeometrik mbulon një sipërfaqe pa boshllëqe dhe mbivendosje.</li>
+    <li>Shuma e këndeve rreth një pike është 360°.</li>
+    <li>Mozaikët e rregullt ndërtohen me trekëndësha barabrinjës, katrorë ose gjashtëkëndësha të rregullt.</li>
+    <li>Këndi i brendshëm i një shumëkëndëshi të rregullt llogaritet me formulën:
+      <strong>α = ((n − 2) × 180°) / n</strong>.
+    </li>
+    <li>Për të kontrolluar një mozaik, shuma e këndeve që takohen në një kulm duhet të jetë 360°.</li>
+  </ul>
+  <div class="note">
+    <strong>Detyrë krijuese:</strong> Ndërto në fletore një model mozaiku
+    duke përdorur të paktën dy lloje figurash gjeometrike. Shëno masat
+    e këndeve që takohen në një kulm dhe vërteto nëse shuma e tyre
+    është 360°.
+  </div>
+</section>
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar nga Aurel Hada
+</footer>
+<script>
+function checkNumber(inputId, correct, feedbackId){
+  const value = document.getElementById(inputId).value;
+  const feedback = document.getElementById(feedbackId);
+  if(value.trim()===""){
+    feedback.textContent="Shkruaj një përgjigje.";
+    feedback.style.color="#b45309";
+    return;
+  }
+  if(Math.abs(Number(value)-correct)<0.001){
+    feedback.textContent="Saktë! Përgjigjja është "+correct+".";
+    feedback.style.color="#16845b";
+  }else{
+    feedback.textContent="Jo e saktë. Rishiko formulën dhe provo përsëri.";
+    feedback.style.color="#c0392b";
+  }
+}
+function checkQuiz(){
+  const answers = {
+    q1:"b",
+    q2:"c",
+    q3:"b"
+  };
+  let score=0;
+  let total=3;
+  for(const question in answers){
+    const selected=document.querySelector('input[name="'+question+'"]:checked');
+    if(selected && selected.value===answers[question]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  result.textContent="Përgjigje të sakta në pyetjet me alternativa: "+score+" nga "+total+". Ushtrimet 7 dhe 8 vlerësohen me argumentimin dhe llogaritjet.";
+  result.style.color=score===total?"#16845b":"#b45309";
+}
+</script>
+</body>
+</html>
