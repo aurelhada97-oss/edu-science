@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive mbi vargjet dhe progresionet aritmetike – Matematikë 9, EDU SCIENCE.">
+<title>Ushtrime për përforcimin e njohurive – Vargjet | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64758b;
+  --white:#fff;
+  --border:#dce6f0;
+  --green:#16845b;
+  --red:#c43d4d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145a9d);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"aₙ = a₁ + (n−1)d";
+  position:absolute;
+  right:5%;
+  top:35%;
+  font-size:clamp(22px,4vw,48px);
+  color:rgba(255,255,255,.12);
+  font-weight:bold;
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.2;margin:12px 0}
+.hero p{max-width:700px;color:#e1edfa}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:#145a9d;margin-bottom:8px}
+.formula{
+  background:#eaf5ff;
+  border-left:4px solid var(--blue);
+  padding:15px 18px;
+  border-radius:8px;
+  margin:14px 0;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#e9faf6;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:4px solid #e5a13a;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.steps{padding-left:22px}
+.steps li{margin:8px 0}
+.example{
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:17px;
+  margin:15px 0;
+  background:#fbfdff;
+}
+.answer{
+  color:var(--green);
+  font-weight:bold;
+}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:17px;
+  margin:13px 0;
+}
+.level{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:20px;
+  background:#e8f2ff;
+  color:#145a9d;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:6px 4px 6px 0;
+}
+button:hover{background:#105fae}
+button.secondary{background:#52677e}
+input{
+  padding:10px;
+  border:1px solid #bdccdc;
+  border-radius:7px;
+  max-width:100%;
+  width:150px;
+  font-size:15px;
+}
+.result{
+  margin-top:12px;
+  padding:12px;
+  border-radius:8px;
+  background:#f0f5fa;
+  min-height:25px;
+}
+.quiz-question{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.quiz-question label{display:block;margin:5px 0;cursor:pointer}
+footer{
+  text-align:center;
+  background:var(--navy);
+  color:#dce9f7;
+  padding:22px;
+  margin-top:35px;
+  font-size:14px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin-left:8px;font-size:12px}
+  .hero{padding:40px 6%}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <small>MATEMATIKË • KLASA 9 • ALGJEBËR</small>
+    <h1>Ushtrime për përforcimin e njohurive</h1>
+    <p>
+      Analizo vargjet, zbulo rregullat e formimit, ndërto formulat
+      vend-kufizë dhe zgjidh problema me progresionet aritmetike.
+    </p>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situatë problemore – Shkallët e një tribune</h2>
+  <p>
+    Një tribunë ka rreshta me vende. Në rreshtin e parë ka 12 vende.
+    Në çdo rresht pasues ka 3 vende më shumë se në rreshtin paraardhës.
+  </p>
+  <p>
+    Kështu formohet vargu:
+    <strong>12, 15, 18, 21, 24, ...</strong>
+  </p>
+  <p>Duam të zbulojmë:</p>
+  <ul>
+    <li>Sa vende ka rreshti i 10-të?</li>
+    <li>Sa vende ka rreshti i 25-të?</li>
+    <li>Në cilin rresht gjenden 60 vende?</li>
+    <li>Sa vende ka gjithsej në rreshtat e parë? (Kjo kërkon një njohuri tjetër: shumën e kufizave, të cilën nuk e përdorim në këtë kapitull.)</li>
+  </ul>
+  <div class="note">
+    Problemi na ndihmon të dallojmë rregullin e vargut dhe të përdorim
+    formulën e kufizës së përgjithshme pa shkruar të gjitha kufizat.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <p>Në fund të kësaj teme, nxënësi/ja duhet të jetë në gjendje:</p>
+  <ul>
+    <li>Të përcaktojë rregullin e formimit të një vargu.</li>
+    <li>Të gjejë kufizat që mungojnë në një varg.</li>
+    <li>Të dallojë vargjet aritmetike nga vargjet me rregulla të tjera.</li>
+    <li>Të ndërtojë formulën vend-kufizë për vargje të thjeshta.</li>
+    <li>Të përdorë formulën e progresionit aritmetik.</li>
+    <li>Të gjejë kufizën e parë, diferencën ose numrin rendor të një kufize.</li>
+    <li>Të arsyetojë nëse një numër është apo nuk është kufizë e vargut.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>3. Përmbledhje e njohurive kryesore</h2>
+  <h3>A. Rregulli kufizë pas kufize</h3>
+  <p>
+    Ky rregull tregon se si krijohet çdo kufizë duke u nisur nga kufiza
+    paraardhëse.
+  </p>
+  <div class="formula">a₁ = 4; aₙ₊₁ = aₙ + 5</div>
+  <p>
+    Vargu është: 4, 9, 14, 19, 24, ...
+  </p>
+  <p>Çdo kufizë merret duke i shtuar 5 kufizës paraardhëse.</p>
+  <h3>B. Formula vend-kufizë</h3>
+  <p>
+    Formula vend-kufizë shpreh drejtpërdrejt vlerën e kufizës në varësi
+    të pozicionit të saj n.
+  </p>
+  <div class="formula">aₙ = 3n + 2</div>
+  <p>
+    Për shembull, kufiza e 8-të është:
+  </p>
+  <div class="formula">a₈ = 3 × 8 + 2 = 26</div>
+  <h3>C. Progresioni aritmetik</h3>
+  <p>
+    Një varg është progresion aritmetik kur ndryshimi ndërmjet dy
+    kufizave të njëpasnjëshme është gjithmonë i njëjtë.
+  </p>
+  <div class="formula">d = a₂ − a₁</div>
+  <p>Formula e kufizës së n-të është:</p>
+  <div class="formula">aₙ = a₁ + (n − 1)d</div>
+  <div class="warning">
+    Kujdes: Jo çdo varg është progresion aritmetik. Për shembull,
+    2, 4, 8, 16, ... formohet duke shumëzuar çdo kufizë me 2.
+    Diferenca ndërmjet kufizave nuk është konstante.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Shembuj të zgjidhur</h2>
+  <div class="example">
+    <h3>Shembulli 1 – Gjetja e rregullit të formimit</h3>
+    <p>Jepet vargu: 7, 11, 15, 19, 23, ...</p>
+    <p><strong>Hapi 1:</strong> Llogarisim ndryshimet:</p>
+    <p>11 − 7 = 4</p>
+    <p>15 − 11 = 4</p>
+    <p>19 − 15 = 4</p>
+    <p><strong>Hapi 2:</strong> Diferenca është konstante, prandaj vargu është aritmetik.</p>
+    <p><strong>Hapi 3:</strong> Rregulli kufizë pas kufize është shtimi i 4.</p>
+    <p class="answer">Përgjigjja: a₁ = 7 dhe d = 4.</p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2 – Gjetja e kufizës së 30-të</h3>
+    <p>Jepet progresioni: 5, 9, 13, 17, ...</p>
+    <p>Kemi: a₁ = 5, d = 4 dhe n = 30.</p>
+    <div class="formula">
+      aₙ = a₁ + (n − 1)d<br>
+      a₃₀ = 5 + (30 − 1) × 4<br>
+      a₃₀ = 5 + 116 = 121
+    </div>
+    <p class="answer">Përgjigjja: Kufiza e 30-të është 121.</p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 3 – Gjetja e formulës vend-kufizë</h3>
+    <p>Jepet vargu: 6, 10, 14, 18, ...</p>
+    <p>Kemi a₁ = 6 dhe d = 4.</p>
+    <div class="formula">
+      aₙ = 6 + (n − 1) × 4<br>
+      aₙ = 6 + 4n − 4<br>
+      aₙ = 4n + 2
+    </div>
+    <p class="answer">Formula vend-kufizë: aₙ = 4n + 2.</p>
+    <p>Kontrollojmë: për n = 1, a₁ = 4 × 1 + 2 = 6.</p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 4 – Gjetja e diferencës</h3>
+    <p>
+      Në një progresion aritmetik, a₁ = 8 dhe a₁₂ = 41.
+      Gjeni diferencën.
+    </p>
+    <div class="formula">
+      aₙ = a₁ + (n − 1)d<br>
+      41 = 8 + (12 − 1)d<br>
+      41 = 8 + 11d<br>
+      33 = 11d<br>
+      d = 3
+    </div>
+    <p class="answer">Përgjigjja: Diferenca është 3.</p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 5 – A është 74 kufizë e vargut?</h3>
+    <p>Jepet vargu: 5, 9, 13, 17, ...</p>
+    <p>Formula është aₙ = 5 + (n − 1) × 4.</p>
+    <p>Vendosim aₙ = 74:</p>
+    <div class="formula">
+      74 = 5 + 4(n − 1)<br>
+      69 = 4(n − 1)<br>
+      69 = 4n − 4<br>
+      73 = 4n<br>
+      n = 73/4 = 18,25
+    </div>
+    <p>
+      Numri rendor duhet të jetë numër natyror pozitiv.
+      Meqë 18,25 nuk është numër natyror, 74 nuk është kufizë e vargut.
+    </p>
+    <p class="answer">Përgjigjja: 74 nuk bën pjesë në këtë progresion.</p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 6 – Varg që nuk është aritmetik</h3>
+    <p>Jepet vargu: 1, 4, 9, 16, 25, ...</p>
+    <p>Kufizat janë katrorët e numrave natyrorë:</p>
+    <div class="formula">aₙ = n²</div>
+    <p>
+      Kufiza e 12-të është:
+      a₁₂ = 12² = 144.
+    </p>
+    <p>
+      Ky varg nuk është progresion aritmetik, sepse ndryshimet
+      janë 3, 5, 7, 9, ... dhe nuk janë konstante.
+    </p>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Ushtrime për punë të pavarur</h2>
+  <h3>Niveli I – Përforcim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 1</span>
+    <p>Plotësoni kufizat që mungojnë:</p>
+    <p><strong>a)</strong> 3, 7, 11, __, __, __</p>
+    <p><strong>b)</strong> 20, 17, 14, __, __, __</p>
+    <p><strong>c)</strong> 2, 4, 8, __, __</p>
+    <p><strong>d)</strong> 1, 4, 9, 16, __, __</p>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 2</span>
+    <p>
+      Për vargun 9, 14, 19, 24, ... përcaktoni:
+    </p>
+    <ol type="a">
+      <li>Kufizën e parë.</li>
+      <li>Diferencën.</li>
+      <li>Kufizën e 15-të.</li>
+      <li>Formulën vend-kufizë.</li>
+    </ol>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 3</span>
+    <p>
+      Gjeni pesë kufizat e para të vargut të përcaktuar nga:
+    </p>
+    <p><strong>a)</strong> aₙ = 2n + 7</p>
+    <p><strong>b)</strong> aₙ = 5n − 3</p>
+    <p><strong>c)</strong> aₙ = 30 − 4n</p>
+  </div>
+  <h3>Niveli II – Zbatim</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 4</span>
+    <p>
+      Një progresion aritmetik ka a₁ = 13 dhe d = 6.
+      Gjeni kufizën e 18-të.
+    </p>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 5</span>
+    <p>
+      Në një progresion aritmetik, a₁ = 42 dhe d = −3.
+      Gjeni kufizën e 14-të.
+    </p>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 6</span>
+    <p>
+      Në një progresion aritmetik kemi a₄ = 17 dhe a₉ = 37.
+      Gjeni diferencën dhe kufizën e parë.
+    </p>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 7</span>
+    <p>
+      A është numri 101 kufizë e progresionit:
+      5, 11, 17, 23, ...? Argumentoni me llogaritje.
+    </p>
+  </div>
+  <h3>Niveli III – Arsyetim dhe problemë</h3>
+  <div class="exercise">
+    <span class="level">Ushtrimi 8</span>
+    <p>
+      Në rreshtin e parë të një salle ka 18 vende.
+      Çdo rresht pasues ka 4 vende më shumë se ai paraardhës.
+    </p>
+    <ol type="a">
+      <li>Sa vende ka rreshti i 20-të?</li>
+      <li>Sa vende ka rreshti i 35-të?</li>
+      <li>Në cilin rresht ka 98 vende?</li>
+    </ol>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 9</span>
+    <p>
+      Kufiza e pestë e një progresioni aritmetik është 22,
+      ndërsa kufiza e dymbëdhjetë është 50.
+    </p>
+    <ol type="a">
+      <li>Gjeni diferencën.</li>
+      <li>Gjeni kufizën e parë.</li>
+      <li>Shkruani formulën vend-kufizë.</li>
+      <li>Gjeni kufizën e 30-të.</li>
+    </ol>
+  </div>
+  <div class="exercise">
+    <span class="level">Ushtrimi 10</span>
+    <p>
+      Një varg ka formulën aₙ = 7n − 2.
+    </p>
+    <ol type="a">
+      <li>Gjeni kufizën e parë dhe të dhjetë.</li>
+      <li>Gjeni ndryshimin ndërmjet dy kufizave të njëpasnjëshme.</li>
+      <li>A është numri 180 kufizë e këtij vargu?</li>
+      <li>Shpjegoni pse vargu është progresion aritmetik.</li>
+    </ol>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Mjet interaktiv – Llogaritësi i progresionit aritmetik</h2>
+  <p>
+    Shkruani kufizën e parë, diferencën dhe numrin rendor.
+    Llogaritësi përcakton kufizën përkatëse dhe formulën e vargut.
+  </p>
+  <label>Kufiza e parë (a₁):</label><br>
+  <input type="number" id="first" value="5" step="any"><br><br>
+  <label>Diferenca (d):</label><br>
+  <input type="number" id="diff" value="4" step="any"><br><br>
+  <label>Numri rendor (n):</label><br>
+  <input type="number" id="position" value="10" min="1" step="1"><br>
+  <button onclick="calculateSequence()">Llogarit kufizën</button>
+  <button class="secondary" onclick="resetSequence()">Rivendos</button>
+  <div class="result" id="sequenceResult">
+    Rezultati do të shfaqet këtu.
+  </div>
+</section>
+<section class="card">
+  <h2>7. Kontrollo njohuritë – Test interaktiv</h2>
+  <p>
+    Zgjidhni alternativën e saktë për secilën pyetje.
+    Në fund shtypni butonin për të parë rezultatin.
+  </p>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Cili është rregulli i vargut 4, 9, 14, 19, ...?</strong>
+      <label><input type="radio" name="q1" value="a"> Shumëzojmë me 5</label>
+      <label><input type="radio" name="q1" value="b"> Shtojmë 5</label>
+      <label><input type="radio" name="q1" value="c"> Shtojmë 4</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Cila është diferenca e vargut 18, 13, 8, 3, ...?</strong>
+      <label><input type="radio" name="q2" value="a"> 5</label>
+      <label><input type="radio" name="q2" value="b"> −5</label>
+      <label><input type="radio" name="q2" value="c"> −3</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Cila është formula e progresionit aritmetik?</strong>
+      <label><input type="radio" name="q3" value="a"> aₙ = a₁ + nd</label>
+      <label><input type="radio" name="q3" value="b"> aₙ = a₁ + (n − 1)d</label>
+      <label><input type="radio" name="q3" value="c"> aₙ = a₁ × n</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Nëse a₁ = 6 dhe d = 3, sa është a₈?</strong>
+      <label><input type="radio" name="q4" value="a"> 24</label>
+      <label><input type="radio" name="q4" value="b"> 27</label>
+      <label><input type="radio" name="q4" value="c"> 30</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Cila është formula vend-kufizë e vargut 8, 12, 16, 20, ...?</strong>
+      <label><input type="radio" name="q5" value="a"> aₙ = 4n + 4</label>
+      <label><input type="radio" name="q5" value="b"> aₙ = 4n + 8</label>
+      <label><input type="radio" name="q5" value="c"> aₙ = 8n + 4</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Nëse a₁ = 10 dhe a₆ = 30, sa është d?</strong>
+      <label><input type="radio" name="q6" value="a"> 4</label>
+      <label><input type="radio" name="q6" value="b"> 5</label>
+      <label><input type="radio" name="q6" value="c"> 6</label>
+    </div>
+    <div class="quiz-question">
+      <strong>7. Cili nga këta vargje nuk është aritmetik?</strong>
+      <label><input type="radio" name="q7" value="a"> 3, 6, 9, 12, ...</label>
+      <label><input type="radio" name="q7" value="b"> 2, 4, 8, 16, ...</label>
+      <label><input type="radio" name="q7" value="c"> 10, 7, 4, 1, ...</label>
+    </div>
+    <div class="quiz-question">
+      <strong>8. A është 47 kufizë e vargut 5, 9, 13, 17, ...?</strong>
+      <label><input type="radio" name="q8" value="a"> Po, është kufiza e 11-të</label>
+      <label><input type="radio" name="q8" value="b"> Jo, sepse numri rendor nuk del numër natyror</label>
+      <label><input type="radio" name="q8" value="c"> Po, është kufiza e 10-të</label>
+    </div>
+    <div class="quiz-question">
+      <strong>9. Nëse aₙ = 3n + 7, sa është a₁₂?</strong>
+      <label><input type="radio" name="q9" value="a"> 36</label>
+      <label><input type="radio" name="q9" value="b"> 43</label>
+      <label><input type="radio" name="q9" value="c"> 46</label>
+    </div>
+    <div class="quiz-question">
+      <strong>10. Nëse a₁ = 20 dhe d = −2, sa është a₁₁?</strong>
+      <label><input type="radio" name="q10" value="a"> 0</label>
+      <label><input type="radio" name="q10" value="b"> 2</label>
+      <label><input type="radio" name="q10" value="c"> −2</label>
+    </div>
+    <div class="quiz-question">
+      <strong>11. Nëse a₄ = 19 dhe d = 5, sa është a₁?</strong>
+      <label><input type="radio" name="q11" value="a"> 4</label>
+      <label><input type="radio" name="q11" value="b"> 9</label>
+      <label><input type="radio" name="q11" value="c"> 14</label>
+    </div>
+    <div class="quiz-question">
+      <strong>12. Cila është formula e vargut 2, 4, 6, 8, ...?</strong>
+      <label><input type="radio" name="q12" value="a"> aₙ = n + 2</label>
+      <label><input type="radio" name="q12" value="b"> aₙ = 2n</label>
+      <label><input type="radio" name="q12" value="c"> aₙ = 2n + 2</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary" onclick="document.getElementById('quizResult').innerHTML=''">Pastro testin</button>
+  </form>
+  <div class="result" id="quizResult"></div>
+</section>
+<section class="card">
+  <h2>8. Përmbledhje e kapitullit</h2>
+  <ul>
+    <li>Një varg është një renditje kufizash sipas një rregulli të caktuar.</li>
+    <li>Rregulli kufizë pas kufize përcakton si gjendet kufiza pasuese.</li>
+    <li>Formula vend-kufizë jep drejtpërdrejt kufizën në pozicionin n.</li>
+    <li>Në progresionin aritmetik diferenca d është konstante.</li>
+    <li>Formula kryesore është aₙ = a₁ + (n − 1)d.</li>
+    <li>Për të kontrolluar nëse një numër është kufizë, zgjidhim formulën për n dhe kontrollojmë nëse rezultati është numër natyror pozitiv.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>9. Detyrë shtëpie</h2>
+  <ol>
+    <li>Shkruani gjashtë kufizat e para të vargut: aₙ = 4n − 3.</li>
+    <li>Gjeni formulën vend-kufizë të vargut: 11, 16, 21, 26, ...</li>
+    <li>Në një progresion aritmetik a₁ = 17 dhe d = 4. Gjeni a₂₅.</li>
+    <li>Në një progresion aritmetik a₃ = 14 dhe a₈ = 34. Gjeni a₁ dhe d.</li>
+    <li>Kontrolloni nëse 150 është kufizë e vargut 6, 12, 18, 24, ...</li>
+    <li>Formuloni një problem nga jeta e përditshme që mund të paraqitet me një progresion aritmetik dhe zgjidheni.</li>
+  </ol>
+</section>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+  © 2027 EDU SCIENCE
+</footer>
+<script>
+function calculateSequence(){
+  const a1 = Number(document.getElementById("first").value);
+  const d = Number(document.getElementById("diff").value);
+  const n = Number(document.getElementById("position").value);
+  const out = document.getElementById("sequenceResult");
+  if(
+    document.getElementById("first").value.trim()==="" ||
+    document.getElementById("diff").value.trim()==="" ||
+    document.getElementById("position").value.trim()==="" ||
+    !Number.isFinite(a1) ||
+    !Number.isFinite(d) ||
+    !Number.isInteger(n) ||
+    n < 1
+  ){
+    out.innerHTML = "Ju lutemi vendosni vlera të vlefshme. Numri rendor n duhet të jetë numër i plotë pozitiv.";
+    return;
+  }
+  const an = a1 + (n-1)*d;
+  const sign = d < 0 ? "−" : "+";
+  const formula = "aₙ = " + a1 + " " + sign + " (n − 1) × " + Math.abs(d);
+  out.innerHTML =
+    "<strong>Formula:</strong> " + formula + "<br>" +
+    "<strong>Zëvendësimi:</strong> a" + n + " = " + a1 + " + (" + n + " − 1) × (" + d + ")<br>" +
+    "<strong>Rezultati:</strong> a" + n + " = <strong>" + an + "</strong>";
+}
+function resetSequence(){
+  document.getElementById("first").value=5;
+  document.getElementById("diff").value=4;
+  document.getElementById("position").value=10;
+  document.getElementById("sequenceResult").innerHTML="Rezultati do të shfaqet këtu.";
+}
+function checkQuiz(){
+  const answers={
+    q1:"b",q2:"b",q3:"b",q4:"a",q5:"a",q6:"b",
+    q7:"b",q8:"b",q9:"b",q10:"a",q11:"a",q12:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const total=Object.keys(answers).length;
+  const percentage=Math.round(score/total*100);
+  let message="";
+  if(percentage>=90) message="Shkëlqyeshëm! Ke zotëruar shumë mirë kapitullin.";
+  else if(percentage>=75) message="Rezultat shumë i mirë. Përsërit vetëm gabimet.";
+  else if(percentage>=50) message="Ke njohuri bazë, por duhet të ushtrohesh më shumë.";
+  else message="Rikthehu te shpjegimet dhe puno përsëri me shembujt.";
+  document.getElementById("quizResult").innerHTML=
+    "<strong>Rezultati: "+score+" / "+total+"</strong><br>"+
+    "Përqindja: "+percentage+"%<br>"+
+    "Përgjigje pa zgjedhur: "+unanswered+"<br>"+message;
+}
+</script>
+</body>
+</html>
