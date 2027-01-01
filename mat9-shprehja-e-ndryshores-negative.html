@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shprehja e ndryshores negative në formulë – Matematikë 9, EDU SCIENCE.">
+<title>Shprehja e ndryshores negative në formulë | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --text:#25364b;--border:#dce8f3;--light:#f1f7fd;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:var(--text);line-height:1.7}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#145da2);color:white;padding:55px 8%;position:relative;overflow:hidden}
+.hero:after{content:"−x   ±   x²   ƒ";position:absolute;right:4%;top:35px;font-size:50px;color:rgba(255,255,255,.1);font-weight:bold;transform:rotate(-10deg)}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.2;margin:14px 0}
+.hero p{font-size:17px;max-width:720px;color:#e2efff}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:25px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#145da2;margin-top:22px}
+.formula{background:#edf6ff;border-left:5px solid var(--blue);border-radius:9px;padding:16px;margin:15px 0;text-align:center;font-size:22px;font-weight:bold;color:var(--navy);overflow-wrap:anywhere}
+.note{background:#e9faf6;border-left:5px solid var(--cyan);padding:14px 17px;border-radius:8px;margin:16px 0}
+.example{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:18px;margin:15px 0}
+.step{margin:10px 0;padding-left:12px;border-left:3px solid var(--cyan)}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.exercise{padding:15px;border-bottom:1px solid var(--border)}
+.exercise:last-child{border-bottom:0}
+button{background:var(--blue);color:white;border:0;padding:11px 19px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button:hover{background:var(--navy)}
+.result{margin-top:12px;padding:12px;border-radius:8px;background:#edf6ff;font-weight:bold;min-height:42px}
+input[type=radio]{width:auto;margin:8px}
+.back{display:inline-block;text-decoration:none;color:white;background:#1677d2;padding:11px 17px;border-radius:8px;font-weight:bold;margin-bottom:20px}
+footer{text-align:center;background:var(--navy);color:#dceaff;padding:25px 15px;margin-top:40px}
+@media(max-width:650px){header{padding:15px 5%}nav{width:100%}nav a{margin:0 12px 0 0;display:inline-block}.hero{padding:40px 6%}.card{padding:19px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-9.html">Matematikë 9</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <small>MATEMATIKË • KLASA 9 • ALGJEBËR</small>
+  <h1>Shprehja e ndryshores negative në formulë</h1>
+  <p>Mësojmë si të veçojmë një ndryshore që shoqërohet me shenjë minus ose koeficient negativ, duke ruajtur saktësinë e barazimit.</p>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te temat e klasës 9</a>
+<section class="card">
+<h2>1. Situatë problemore</h2>
+<p>Një ashensor ndodhet në një kat të ndërtesës. Lartësia e tij në raport me nivelin e hyrjes përshkruhet me formulën:</p>
+<div class="formula">h = h₀ − d</div>
+<p>Ku h₀ është lartësia fillestare dhe d është largësia e zbritjes.</p>
+<p>Duam të gjejmë sa ka zbritur ashensori, pra të shprehim d në varësi të h dhe h₀.</p>
+<div class="note"><strong>Pyetja:</strong> Si mund ta veçojmë një shkronjë që në formulë shfaqet pas shenjës minus?</div>
+</section>
+<section class="card">
+<h2>2. Shenja negative në algjebër</h2>
+<p>Në një formulë, ndryshorja mund të shfaqet në disa forma:</p>
+<div class="formula">y = x − 5</div>
+<div class="formula">y = −x + 5</div>
+<div class="formula">y = 5 − 2x</div>
+<div class="formula">y = −3x − 4</div>
+<p>Duhet të dallojmë dy raste:</p>
+<ul>
+<li>Ndryshorja është pjesë e një zbritjeje, si te y = x − 5.</li>
+<li>Ndryshorja ka koeficient negativ, si te y = −2x + 5.</li>
+</ul>
+<p>Në të dyja rastet, përdorim veprimet e kundërta për ta veçuar ndryshoren.</p>
+</section>
+<section class="card">
+<h2>3. Kur ndryshorja ndodhet pas shenjës minus</h2>
+<div class="example">
+<h3>Shembulli 1</h3>
+<p>Jepet formula:</p>
+<div class="formula">y = a − b</div>
+<p>Nxirr b në varësi të y dhe a.</p>
+<div class="step">Zbresim a nga të dyja anët:</div>
+<div class="formula">y − a = −b</div>
+<div class="step">Shumëzojmë të dyja anët me −1:</div>
+<div class="formula">−y + a = b</div>
+<div class="formula">b = a − y</div>
+<p><strong>Përfundim:</strong> Kur një ndryshore zbritet nga një madhësi tjetër, për ta veçuar atë duhet të kemi kujdes me ndryshimin e shenjave.</p>
+</div>
+<div class="example">
+<h3>Shembulli 2</h3>
+<p>Jepet:</p>
+<div class="formula">P = 20 − 2x</div>
+<p>Nxirr x.</p>
+<div class="step">Zbresim 20 nga të dyja anët:</div>
+<div class="formula">P − 20 = −2x</div>
+<div class="step">Pjesëtojmë të dyja anët me −2:</div>
+<div class="formula">x = (P − 20)/(−2)</div>
+<div class="formula">x = (20 − P)/2</div>
+</div>
+</section>
+<section class="card">
+<h2>4. Kur ndryshorja ka koeficient negativ</h2>
+<p>Nëse një ndryshore shumëzohet me një numër negativ, pasi ta veçojmë atë, pjesëtojmë me koeficientin negativ.</p>
+<div class="example">
+<h3>Shembulli 3</h3>
+<p>Jepet:</p>
+<div class="formula">y = −4x + 8</div>
+<p>Nxirr x.</p>
+<div class="step">Zbresim 8 nga të dyja anët:</div>
+<div class="formula">y − 8 = −4x</div>
+<div class="step">Pjesëtojmë me −4:</div>
+<div class="formula">x = (y − 8)/(−4)</div>
+<div class="formula">x = (8 − y)/4</div>
+<p>Vërejmë se kur ndryshojmë shenjën e numëruesit dhe emëruesit njëkohësisht, thyesa ruan vlerën.</p>
+</div>
+<div class="example">
+<h3>Shembulli 4</h3>
+<p>Jepet:</p>
+<div class="formula">A = 15 − 3b</div>
+<p>Nxirr b.</p>
+<div class="step">Kalojmë termin 15 duke zbritur 15 nga të dyja anët:</div>
+<div class="formula">A − 15 = −3b</div>
+<div class="step">Pjesëtojmë me −3:</div>
+<div class="formula">b = (15 − A)/3</div>
+</div>
+</section>
+<section class="card">
+<h2>5. Ndryshorja negative në të dyja anët e barazimit</h2>
+<p>Ndonjëherë ndryshorja që kërkojmë shfaqet në të dyja anët e barazimit. Në këtë rast, i mbledhim termat që përmbajnë ndryshoren në njërën anë dhe termat e tjerë në anën tjetër.</p>
+<div class="example">
+<h3>Shembulli 5</h3>
+<p>Jepet:</p>
+<div class="formula">5 − 2x = x + 11</div>
+<p>Nxirr x.</p>
+<div class="step">Zbresim x nga të dyja anët:</div>
+<div class="formula">5 − 3x = 11</div>
+<div class="step">Zbresim 5 nga të dyja anët:</div>
+<div class="formula">−3x = 6</div>
+<div class="step">Pjesëtojmë me −3:</div>
+<div class="formula">x = −2</div>
+<p><strong>Kontroll:</strong></p>
+<div class="formula">5 − 2(−2) = −2 + 11</div>
+<div class="formula">9 = 9</div>
+<p>Barazimi është i saktë.</p>
+</div>
+<div class="example">
+<h3>Shembulli 6</h3>
+<p>Jepet:</p>
+<div class="formula">7 − 3x = 2 − x</div>
+<p>Mbledhim x në të dyja anët:</p>
+<div class="formula">7 − 2x = 2</div>
+<p>Zbresim 7:</p>
+<div class="formula">−2x = −5</div>
+<p>Pjesëtojmë me −2:</p>
+<div class="formula">x = 5/2 = 2,5</div>
+</div>
+</section>
+<section class="card">
+<h2>6. Nxjerrja e ndryshores në formula praktike</h2>
+<div class="example">
+<h3>Shembulli 7 – Temperatura</h3>
+<p>Temperatura në shkallë Fahrenheit lidhet me temperaturën në Celsius me formulën:</p>
+<div class="formula">F = (9/5)C + 32</div>
+<p>Nxirr C në varësi të F.</p>
+<div class="step">Zbresim 32:</div>
+<div class="formula">F − 32 = (9/5)C</div>
+<div class="step">Shumëzojmë me 5/9:</div>
+<div class="formula">C = 5(F − 32)/9</div>
+<p>Kjo formulë na lejon të gjejmë temperaturën Celsius kur njohim temperaturën Fahrenheit.</p>
+</div>
+<div class="example">
+<h3>Shembulli 8 – Lartësia fillestare</h3>
+<p>Jepet formula e lëvizjes vertikale:</p>
+<div class="formula">h = h₀ − d</div>
+<p>Nxirr h₀.</p>
+<div class="step">Shtojmë d në të dyja anët:</div>
+<div class="formula">h + d = h₀</div>
+<div class="formula">h₀ = h + d</div>
+</div>
+</section>
+<section class="card">
+<h2>7. Gabime që duhet të shmangim</h2>
+<table>
+<tr><th>Gabimi</th><th>Forma e saktë</th></tr>
+<tr><td>y = 10 − 2x ⇒ x = (y − 10)/2</td><td>x = (10 − y)/2</td></tr>
+<tr><td>y = −3x + 6 ⇒ x = (y − 6)/3</td><td>x = (6 − y)/3</td></tr>
+<tr><td>5 − 2x = 11 ⇒ x = 3</td><td>x = −3</td></tr>
+</table>
+<div class="note">
+<strong>Kujdes me shenjat:</strong> Kur pjesëtojmë një numër negativ me një numër negativ, rezultati është pozitiv. Kur pjesëtojmë një numër negativ me një numër pozitiv, rezultati është negativ.
+</div>
+</section>
+<section class="card">
+<h2>8. Ushtrime të drejtuara</h2>
+<div class="exercise">
+<strong>Ushtrimi 1.</strong>
+<p>Nga y = 12 − x, nxirr x.</p>
+<button onclick="showAnswer('a1')">Shfaq zgjidhjen</button>
+<div class="result" id="a1" hidden>x = 12 − y.</div>
+</div>
+<div class="exercise">
+<strong>Ushtrimi 2.</strong>
+<p>Nga y = 20 − 5x, nxirr x.</p>
+<button onclick="showAnswer('a2')">Shfaq zgjidhjen</button>
+<div class="result" id="a2" hidden>x = (20 − y)/5.</div>
+</div>
+<div class="exercise">
+<strong>Ushtrimi 3.</strong>
+<p>Nga y = −4x − 8, nxirr x.</p>
+<button onclick="showAnswer('a3')">Shfaq zgjidhjen</button>
+<div class="result" id="a3" hidden>x = −(y + 8)/4, ose x = (−y − 8)/4.</div>
+</div>
+<div class="exercise">
+<strong>Ushtrimi 4.</strong>
+<p>Zgjidh barazimin 9 − 2x = 3x − 6.</p>
+<button onclick="showAnswer('a4')">Shfaq zgjidhjen</button>
+<div class="result" id="a4" hidden>15 = 5x, prandaj x = 3.</div>
+</div>
+</section>
+<section class="card">
+<h2>9. Ushtrime për punë të pavarur</h2>
+<div class="exercise">
+<strong>Niveli I – Bazë</strong>
+<ol>
+<li>Nga y = 15 − x, nxirr x.</li>
+<li>Nga y = 18 − 3x, nxirr x.</li>
+<li>Nga y = −5x + 10, nxirr x.</li>
+<li>Nga A = 30 − 2b, nxirr b.</li>
+</ol>
+</div>
+<div class="exercise">
+<strong>Niveli II – Mesatar</strong>
+<ol>
+<li>Nga y = 7 − 4x, nxirr x.</li>
+<li>Nga P = 25 − 5a, nxirr a.</li>
+<li>Zgjidh 12 − 3x = x + 4.</li>
+<li>Zgjidh 8 − 2x = 3x − 7.</li>
+</ol>
+</div>
+<div class="exercise">
+<strong>Niveli III – Avancuar</strong>
+<ol>
+<li>Nga 5a − 3b = 2a + 12, nxirr a.</li>
+<li>Nga 4x − 7 = 2 − 3x, gjej x.</li>
+<li>Nga Q = 15 − 2m + 3n, nxirr m.</li>
+<li>Nga 3p − 2q = 5 − 4p, nxirr p.</li>
+</ol>
+</div>
+</section>
+<section class="card">
+<h2>10. Kontrollo njohuritë</h2>
+<div class="exercise">
+<strong>1. Nga y = 14 − 2x, cila është forma e x?</strong><br>
+<label><input type="radio" name="q1" value="a"> x = (14 − y)/2</label><br>
+<label><input type="radio" name="q1" value="b"> x = (y − 14)/2</label><br>
+<label><input type="radio" name="q1" value="c"> x = 14 − 2y</label>
+</div>
+<div class="exercise">
+<strong>2. Nga y = −3x + 9, cila është forma e x?</strong><br>
+<label><input type="radio" name="q2" value="a"> x = (y − 9)/3</label><br>
+<label><input type="radio" name="q2" value="b"> x = (9 − y)/3</label><br>
+<label><input type="radio" name="q2" value="c"> x = 3(9 − y)</label>
+</div>
+<div class="exercise">
+<strong>3. Zgjidh barazimin 10 − 2x = 4.</strong><br>
+<label><input type="radio" name="q3" value="a"> x = 3</label><br>
+<label><input type="radio" name="q3" value="b"> x = −3</label><br>
+<label><input type="radio" name="q3" value="c"> x = 7</label>
+</div>
+<div class="exercise">
+<strong>4. Nga 3x + 5 = 2x − 4, cila është vlera e x?</strong><br>
+<label><input type="radio" name="q4" value="a"> x = 9</label><br>
+<label><input type="radio" name="q4" value="b"> x = −9</label><br>
+<label><input type="radio" name="q4" value="c"> x = −1</label>
+</div>
+<button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<div class="result" id="quizResult">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+<h2>11. Përmbledhje e mësimit</h2>
+<ul>
+<li>Një ndryshore mund të shfaqet pas shenjës minus ose të ketë koeficient negativ.</li>
+<li>Për ta veçuar, përdorim veprimet e kundërta.</li>
+<li>Kur pjesëtojmë me një koeficient negativ, duhet të ruajmë shenjat e sakta.</li>
+<li>Kur ndryshorja shfaqet në të dyja anët, mbledhim termat e saj në njërën anë.</li>
+<li>Kontrolli i rezultatit bëhet duke e zëvendësuar në barazimin fillestar.</li>
+</ul>
+<div class="note">
+<strong>Detyrë shtëpie:</strong> Zgjidh ushtrimet e nivelit II dhe III. Për secilin ushtrim shkruaj çdo hap të transformimit dhe kontrollo të paktën dy rezultate duke i zëvendësuar në formulën fillestare.
+</div>
+</section>
+</main>
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>© 2027 EDU SCIENCE | Krijuar nga Aurel Hada</p>
+</footer>
+<script>
+function showAnswer(id){
+ const el=document.getElementById(id);
+ el.hidden=!el.hidden;
+}
+function checkQuiz(){
+ const answers={q1:"a",q2:"b",q3:"a",q4:"b"};
+ let score=0,unanswered=0;
+ for(const q in answers){
+  const selected=document.querySelector(`input[name="${q}"]:checked`);
+  if(!selected)unanswered++;
+  else if(selected.value===answers[q])score++;
+ }
+ const result=document.getElementById("quizResult");
+ if(unanswered){
+  result.textContent=`Ke lënë pa përgjigje ${unanswered} pyetje. Plotësoji të gjitha.`;
+  return;
+ }
+ result.textContent=`Rezultati: ${score} nga 4 përgjigje të sakta. `+
+ (score===4?"Shkëlqyeshëm!":score>=2?"Mirë! Rishiko gabimet.":"Rikthehu te shpjegimet dhe provo përsëri.");
+}
+</script>
+</body>
+</html>
