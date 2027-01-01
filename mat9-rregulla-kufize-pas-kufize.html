@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso rregullat kufizë pas kufize për formimin e vargjeve në Matematikë 9. Shpjegime, shembuj, simulime dhe ushtrime interaktive.">
+<title>Rregulla kufizë pas kufize për formimin e vargjeve | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --text:#24364b;
+ --muted:#65758a;
+ --white:#fff;
+ --border:#dce7f1;
+ --green:#15966b;
+ --orange:#f0a43a;
+ --red:#d9534f;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:600;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#1264ad);
+ color:white;
+ padding:55px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"1 → 4 → 7 → 10";
+ position:absolute;
+ right:5%;
+ top:35px;
+ font-size:clamp(25px,5vw,55px);
+ font-weight:800;
+ color:rgba(255,255,255,.09);
+ transform:rotate(-8deg);
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:12px 0}
+.hero p{max-width:720px;color:#e1edfa;font-size:17px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:26px;
+ margin-bottom:22px;
+ box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155c9f;margin-top:23px}
+p{margin:10px 0}
+.formula{
+ background:#eaf5ff;
+ border-left:5px solid var(--blue);
+ padding:15px 18px;
+ border-radius:9px;
+ margin:15px 0;
+ font-size:18px;
+ font-weight:700;
+ color:#123f70;
+ text-align:center;
+}
+.note{
+ background:#e9faf5;
+ border-left:5px solid var(--green);
+ padding:14px 17px;
+ border-radius:9px;
+ margin:15px 0;
+}
+.warning{
+ background:#fff6e8;
+ border-left:5px solid var(--orange);
+ padding:14px 17px;
+ border-radius:9px;
+ margin:15px 0;
+}
+.sequence{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ margin:20px 0;
+}
+.term{
+ background:#eaf5ff;
+ color:#124c83;
+ border:2px solid #b9d9f4;
+ border-radius:12px;
+ padding:12px 17px;
+ min-width:55px;
+ text-align:center;
+ font-size:20px;
+ font-weight:bold;
+}
+.arrow{color:var(--blue);font-size:22px;font-weight:bold}
+.steps{
+ background:#f6f9fc;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px 20px;
+ margin:13px 0;
+}
+.steps ol{padding-left:22px;margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{
+ background:#f7faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px;
+}
+.card strong{color:var(--navy)}
+.level{
+ display:inline-block;
+ padding:4px 10px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ background:#eaf5ff;
+ color:#155c9f;
+ margin-bottom:8px;
+}
+button{
+ background:var(--blue);
+ color:white;
+ border:0;
+ padding:11px 17px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:6px 4px 6px 0;
+}
+button:hover{background:#105ca5}
+button.secondary{background:#536b85}
+input,select{
+ padding:10px;
+ border:1px solid #bdcddd;
+ border-radius:8px;
+ font-size:16px;
+ max-width:100%;
+}
+.result{
+ background:#f0f8ff;
+ padding:13px;
+ border-radius:9px;
+ margin-top:12px;
+ min-height:42px;
+}
+.question{
+ border:1px solid var(--border);
+ padding:16px;
+ border-radius:11px;
+ margin:14px 0;
+}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+footer{
+ background:var(--navy);
+ color:#dce8f5;
+ text-align:center;
+ padding:25px 15px;
+ margin-top:35px;
+}
+footer a{color:var(--cyan);text-decoration:none}
+.back{
+ display:inline-block;
+ background:var(--navy);
+ color:white;
+ text-decoration:none;
+ padding:11px 17px;
+ border-radius:9px;
+ font-weight:bold;
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ nav{gap:11px}
+ .hero{padding:40px 6%}
+ .panel{padding:19px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-9.html">Klasa 9</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <small>MATEMATIKË 9 · ALGJEBËR</small>
+  <h1>Rregulla kufizë pas kufize për formimin e vargjeve</h1>
+  <p>
+   Zbulo si formohen vargjet numerike, si përcaktohet lidhja
+   ndërmjet kufizave të njëpasnjëshme dhe si përdoret një rregull
+   për të gjetur kufizat që vijnë më pas.
+  </p>
+ </div>
+</section>
+<main class="container">
+<section class="panel">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Një nxënës vendos çdo javë para në një kuti kursimi.
+  Javën e parë vendos 5 euro. Çdo javë pas saj vendos 3 euro
+  më shumë se javën paraardhëse.
+ </p>
+ <div class="sequence">
+  <div class="term">5 €</div><div class="arrow">→</div>
+  <div class="term">8 €</div><div class="arrow">→</div>
+  <div class="term">11 €</div><div class="arrow">→</div>
+  <div class="term">14 €</div><div class="arrow">→</div>
+  <div class="term">?</div>
+ </div>
+ <p>
+  Sa para do të vendosë në javën e pestë? Si mund ta gjejmë
+  pa i shkruar të gjitha kufizat një nga një?
+ </p>
+ <div class="note">
+  <strong>Vërejmë:</strong> Çdo kufizë merret duke i shtuar 3
+  kufizës paraardhëse. Prandaj kufiza e pestë është
+  14 + 3 = 17 euro.
+ </div>
+ <p>
+  Kjo mënyrë përshkrimi quhet <strong>rregull kufizë pas kufize</strong>.
+ </p>
+</section>
+<section class="panel">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <p>Në fund të këtij mësimi, nxënësi:</p>
+ <div class="grid">
+  <div class="card">
+   <strong>Niveli bazë</strong>
+   <p>Identifikon kufizat e një vargu dhe përcakton rregullin e thjeshtë ndërmjet tyre.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli mesatar</strong>
+   <p>Formon vargje duke zbatuar rregulla me mbledhje, zbritje, shumëzim ose pjesëtim.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli i avancuar</strong>
+   <p>Analizon vargje me rregulla më të ndërlikuara dhe zbaton arsyetimin për zgjidhjen e problemave.</p>
+  </div>
+ </div>
+</section>
+<section class="panel">
+ <h2>3. Çfarë është një varg numerik?</h2>
+ <p>
+  Një <strong>varg numerik</strong> është një renditje numrash sipas
+  një rregulli të caktuar. Çdo numër i vargut quhet
+  <strong>kufizë</strong>.
+ </p>
+ <p>Për shembull:</p>
+ <div class="sequence">
+  <div class="term">2</div><div class="arrow">→</div>
+  <div class="term">5</div><div class="arrow">→</div>
+  <div class="term">8</div><div class="arrow">→</div>
+  <div class="term">11</div><div class="arrow">→</div>
+  <div class="term">14</div>
+ </div>
+ <ul>
+  <li>Kufiza e parë është 2.</li>
+  <li>Kufiza e dytë është 5.</li>
+  <li>Kufiza e tretë është 8.</li>
+  <li>Kufiza e katërt është 11.</li>
+  <li>Kufiza e pestë është 14.</li>
+ </ul>
+ <p>
+  Çdo kufizë ka një pozicion të caktuar në varg. Pozicionet
+  numërohen me numra natyrorë: 1, 2, 3, 4, ...
+ </p>
+</section>
+<section class="panel">
+ <h2>4. Rregulli kufizë pas kufize</h2>
+ <p>
+  Rregulli kufizë pas kufize tregon se si mund të gjejmë
+  një kufizë duke përdorur kufizën që vjen menjëherë përpara saj.
+ </p>
+ <div class="formula">
+  Kufiza e re = Kufiza paraardhëse + ose − një numër i caktuar
+ </div>
+ <p>
+  Rregulli mund të përfshijë edhe veprime të tjera, si shumëzimin
+  dhe pjesëtimin, ose një kombinim veprimesh.
+ </p>
+ <h3>Lloje të ndryshme rregullash</h3>
+ <div class="grid">
+  <div class="card">
+   <strong>Mbledhje</strong>
+   <div class="sequence">
+    <span class="term">4</span><span class="arrow">→</span>
+    <span class="term">7</span><span class="arrow">→</span>
+    <span class="term">10</span>
+   </div>
+   <p>Rregulli: shto 3.</p>
+  </div>
+  <div class="card">
+   <strong>Zbritje</strong>
+   <div class="sequence">
+    <span class="term">20</span><span class="arrow">→</span>
+    <span class="term">16</span><span class="arrow">→</span>
+    <span class="term">12</span>
+   </div>
+   <p>Rregulli: zbrit 4.</p>
+  </div>
+  <div class="card">
+   <strong>Shumëzim</strong>
+   <div class="sequence">
+    <span class="term">3</span><span class="arrow">→</span>
+    <span class="term">6</span><span class="arrow">→</span>
+    <span class="term">12</span>
+   </div>
+   <p>Rregulli: shumëzo me 2.</p>
+  </div>
+  <div class="card">
+   <strong>Pjesëtim</strong>
+   <div class="sequence">
+    <span class="term">64</span><span class="arrow">→</span>
+    <span class="term">32</span><span class="arrow">→</span>
+    <span class="term">16</span>
+   </div>
+   <p>Rregulli: pjesëto me 2.</p>
+  </div>
+ </div>
+ <div class="warning">
+  <strong>Kujdes:</strong> Nuk mjafton të vërejmë vetëm dy kufizat
+  e para për të qenë të sigurt për rregullin. Duhet të kontrollojmë
+  nëse i njëjti rregull shpjegon të gjitha kufizat e dhëna.
+ </div>
+</section>
+<section class="panel">
+ <h2>5. Si e zbulojmë rregullin?</h2>
+ <p>Për të gjetur rregullin, ndjekim këta hapa:</p>
+ <div class="steps">
+  <ol>
+   <li>Lexojmë kufizat sipas rendit të dhënë.</li>
+   <li>Krahasojmë çdo kufizë me kufizën paraardhëse.</li>
+   <li>Kontrollojmë nëse ndryshimi është i njëjtë.</li>
+   <li>Nëse nuk është, provojmë veprime të tjera ose një model të përsëritur.</li>
+   <li>Verifikojmë rregullin në të gjitha kufizat e vargut.</li>
+  </ol>
+ </div>
+ <h3>Shembulli 1 – Rregulli me mbledhje</h3>
+ <p>Gjej tri kufizat pasuese të vargut:</p>
+ <div class="formula">6, 10, 14, 18, ...</div>
+ <div class="steps">
+  <p><strong>Hapi 1:</strong> Krahasojmë kufizat:</p>
+  <p>10 − 6 = 4</p>
+  <p>14 − 10 = 4</p>
+  <p>18 − 14 = 4</p>
+  <p><strong>Hapi 2:</strong> Vërejmë se çdo herë shtojmë 4.</p>
+  <p><strong>Hapi 3:</strong> Zbatojmë rregullin:</p>
+  <p>18 + 4 = 22</p>
+  <p>22 + 4 = 26</p>
+  <p>26 + 4 = 30</p>
+  <strong>Përgjigjja:</strong> 22, 26, 30.
+ </div>
+ <h3>Shembulli 2 – Rregulli me zbritje</h3>
+ <p>Gjej dy kufizat pasuese:</p>
+ <div class="formula">45, 40, 35, 30, ...</div>
+ <div class="steps">
+  <p>45 − 40 = 5</p>
+  <p>40 − 35 = 5</p>
+  <p>35 − 30 = 5</p>
+  <p>Rregulli është: zbrit 5.</p>
+  <p>30 − 5 = 25</p>
+  <p>25 − 5 = 20</p>
+  <strong>Përgjigjja:</strong> 25, 20.
+ </div>
+ <h3>Shembulli 3 – Rregulli me shumëzim</h3>
+ <p>Gjej dy kufizat pasuese:</p>
+ <div class="formula">2, 6, 18, 54, ...</div>
+ <div class="steps">
+  <p>6 : 2 = 3</p>
+  <p>18 : 6 = 3</p>
+  <p>54 : 18 = 3</p>
+  <p>Çdo kufizë shumëzohet me 3.</p>
+  <p>54 × 3 = 162</p>
+  <p>162 × 3 = 486</p>
+  <strong>Përgjigjja:</strong> 162, 486.
+ </div>
+ <h3>Shembulli 4 – Rregull me dy veprime</h3>
+ <p>Shqyrto vargun:</p>
+ <div class="formula">3, 8, 18, 38, 78, ...</div>
+ <div class="steps">
+  <p>3 × 2 + 2 = 8</p>
+  <p>8 × 2 + 2 = 18</p>
+  <p>18 × 2 + 2 = 38</p>
+  <p>38 × 2 + 2 = 78</p>
+  <p>Pra, çdo kufizë shumëzohet me 2 dhe pastaj i shtohet 2.</p>
+  <p>78 × 2 + 2 = 158</p>
+  <strong>Kufiza pasuese është 158.</strong>
+ </div>
+</section>
+<section class="panel">
+ <h2>6. Simulim interaktiv – Formo vargun</h2>
+ <p>
+  Zgjidh kufizën e parë dhe rregullin. Programi do të ndërtojë
+  vargun duke zbatuar rregullin kufizë pas kufize.
+ </p>
+ <div class="grid">
+  <div>
+   <label for="first">Kufiza e parë:</label><br>
+   <input id="first" type="number" value="3">
+  </div>
+  <div>
+   <label for="operation">Veprimi:</label><br>
+   <select id="operation">
+    <option value="add">Shto</option>
+    <option value="subtract">Zbrit</option>
+    <option value="multiply">Shumëzo me</option>
+    <option value="divide">Pjesëto me</option>
+   </select>
+  </div>
+  <div>
+   <label for="amount">Numri:</label><br>
+   <input id="amount" type="number" value="4">
+  </div>
+  <div>
+   <label for="count">Numri i kufizave:</label><br>
+   <select id="count">
+    <option value="5">5 kufiza</option>
+    <option value="6">6 kufiza</option>
+    <option value="7">7 kufiza</option>
+    <option value="8">8 kufiza</option>
+   </select>
+  </div>
+ </div>
+ <button onclick="generateSequence()">Formo vargun</button>
+ <button class="secondary" onclick="resetSequence()">Rivendos</button>
+ <div class="result" id="sequenceResult" aria-live="polite">
+  Vargu do të shfaqet këtu.
+ </div>
+ <div id="ruleExplanation"></div>
+</section>
+<section class="panel">
+ <h2>7. Situata nga jeta e përditshme</h2>
+ <h3>Problemi 1 – Kursimi</h3>
+ <p>
+  Ana kursen 10 euro në javën e parë. Çdo javë ajo kursen
+  5 euro më shumë se javën paraardhëse.
+ </p>
+ <p>Vargu është: 10, 15, 20, 25, ...</p>
+ <p>
+  Sa euro kursen Ana në javën e gjashtë?
+ </p>
+ <div class="steps">
+  25 + 5 = 30 (java e pestë)<br>
+  30 + 5 = 35 (java e gjashtë)
+  <p><strong>Përgjigjja:</strong> 35 euro.</p>
+ </div>
+ <h3>Problemi 2 – Rreshtat e sallës</h3>
+ <p>
+  Në një sallë, rreshti i parë ka 12 vende. Çdo rresht pasues
+  ka 2 vende më shumë se rreshti paraardhës.
+ </p>
+ <p>Vargu i vendeve është: 12, 14, 16, 18, ...</p>
+ <p>Sa vende ka rreshti i shtatë?</p>
+ <div class="steps">
+  12 → 14 → 16 → 18 → 20 → 22 → 24
+  <p><strong>Përgjigjja:</strong> Rreshti i shtatë ka 24 vende.</p>
+ </div>
+</section>
+<section class="panel">
+ <h2>8. Ushtrime të diferencuara</h2>
+ <h3>Niveli I – Bazë</h3>
+ <span class="level">Identifikim dhe zbatim</span>
+ <ol>
+  <li>Plotëso vargun: 4, 7, 10, 13, __, __.</li>
+  <li>Plotëso vargun: 30, 25, 20, 15, __, __.</li>
+  <li>Gjej rregullin e vargut: 5, 10, 15, 20, ...</li>
+  <li>Gjej tri kufizat pasuese: 2, 4, 8, 16, ...</li>
+ </ol>
+ <h3>Niveli II – Mesatar</h3>
+ <span class="level">Analizë dhe arsyetim</span>
+ <ol>
+  <li>Gjej rregullin dhe tri kufizat pasuese: 7, 12, 17, 22, ...</li>
+  <li>Plotëso: 100, 90, 80, 70, __, __.</li>
+  <li>Gjej dy kufizat pasuese: 1, 4, 16, 64, ...</li>
+  <li>Një varg fillon me 6 dhe çdo kufizë pasuese merret duke shumëzuar kufizën paraardhëse me 2 dhe duke zbritur 1. Shkruaj pesë kufizat e para.</li>
+ </ol>
+ <h3>Niveli III – I avancuar</h3>
+ <span class="level">Zgjidhje problemore</span>
+ <ol>
+  <li>
+   Vargu fillon me 4. Për të gjetur kufizën tjetër, numri
+   shumëzohet me 3 dhe pastaj zbritet 2.
+   Shkruaj gjashtë kufizat e para.
+  </li>
+  <li>
+   Një varg ka kufizën e parë 50. Çdo kufizë pasuese është
+   7 më e vogël se paraardhësja. Cila është kufiza e tetë?
+  </li>
+  <li>
+   Një nxënës thotë se vargu 2, 5, 8, 11, ... formohet duke
+   shumëzuar çdo kufizë me 3. Shpjego pse pohimi është i gabuar
+   dhe përcakto rregullin e saktë.
+  </li>
+  <li>
+   Formo një varg me pesë kufiza që fillon me 3 dhe ku çdo
+   kufizë pasuese merret duke shumëzuar kufizën paraardhëse
+   me 2 dhe duke i shtuar 1.
+  </li>
+ </ol>
+</section>
+<section class="panel">
+ <h2>9. Kontrollo njohuritë – Test interaktiv</h2>
+ <p>Zgjidh vetëm një alternativë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="question">
+   <p><strong>1.</strong> Cila është kufiza pasuese e vargut 3, 6, 9, 12, ...?</p>
+   <label><input type="radio" name="q1" value="a"> 14</label>
+   <label><input type="radio" name="q1" value="b"> 15</label>
+   <label><input type="radio" name="q1" value="c"> 18</label>
+  </div>
+  <div class="question">
+   <p><strong>2.</strong> Cili është rregulli i vargut 20, 17, 14, 11, ...?</p>
+   <label><input type="radio" name="q2" value="a"> Shto 3</label>
+   <label><input type="radio" name="q2" value="b"> Zbrit 2</label>
+   <label><input type="radio" name="q2" value="c"> Zbrit 3</label>
+  </div>
+  <div class="question">
+   <p><strong>3.</strong> Cila është kufiza e pestë e vargut 2, 4, 8, 16, ...?</p>
+   <label><input type="radio" name="q3" value="a"> 24</label>
+   <label><input type="radio" name="q3" value="b"> 32</label>
+   <label><input type="radio" name="q3" value="c"> 20</label>
+  </div>
+  <div class="question">
+   <p><strong>4.</strong> Vargu 5, 9, 13, 17, ... formohet duke:</p>
+   <label><input type="radio" name="q4" value="a"> Shtuar 4</label>
+   <label><input type="radio" name="q4" value="b"> Shumëzuar me 4</label>
+   <label><input type="radio" name="q4" value="c"> Zbritur 4</label>
+  </div>
+  <div class="question">
+   <p><strong>5.</strong> Cila është kufiza pasuese e vargut 81, 27, 9, 3, ...?</p>
+   <label><input type="radio" name="q5" value="a"> 2</label>
+   <label><input type="radio" name="q5" value="b"> 1</label>
+   <label><input type="radio" name="q5" value="c"> 0</label>
+  </div>
+  <div class="question">
+   <p><strong>6.</strong> Nëse vargu fillon me 4 dhe çdo herë shtojmë 6, kufiza e katërt është:</p>
+   <label><input type="radio" name="q6" value="a"> 16</label>
+   <label><input type="radio" name="q6" value="b"> 22</label>
+   <label><input type="radio" name="q6" value="c"> 18</label>
+  </div>
+  <div class="question">
+   <p><strong>7.</strong> Cili rregull formon vargun 2, 5, 11, 23, ...?</p>
+   <label><input type="radio" name="q7" value="a"> Shumëzo me 2 dhe shto 1</label>
+   <label><input type="radio" name="q7" value="b"> Shto 3</label>
+   <label><input type="radio" name="q7" value="c"> Shumëzo me 3</label>
+  </div>
+  <div class="question">
+   <p><strong>8.</strong> Cila është kufiza e gjashtë e vargut 30, 25, 20, 15, ...?</p>
+   <label><input type="radio" name="q8" value="a"> 10</label>
+   <label><input type="radio" name="q8" value="b"> 5</label>
+   <label><input type="radio" name="q8" value="c"> 0</label>
+  </div>
+  <div class="question">
+   <p><strong>9.</strong> Në vargun 3, 8, 13, 18, ... ndryshimi ndërmjet dy kufizave radhazi është:</p>
+   <label><input type="radio" name="q9" value="a"> 3</label>
+   <label><input type="radio" name="q9" value="b"> 5</label>
+   <label><input type="radio" name="q9" value="c"> 8</label>
+  </div>
+  <div class="question">
+   <p><strong>10.</strong> Vargu fillon me 2. Çdo kufizë pasuese merret duke shumëzuar me 3. Cila është kufiza e katërt?</p>
+   <label><input type="radio" name="q10" value="a"> 18</label>
+   <label><input type="radio" name="q10" value="b"> 27</label>
+   <label><input type="radio" name="q10" value="c"> 54</label>
+  </div>
+  <button type="button" onclick="checkQuiz()">Vlerëso testin</button>
+  <button type="reset" class="secondary" onclick="document.getElementById('quizResult').innerHTML=''">Pastro përgjigjet</button>
+ </form>
+ <div class="result" id="quizResult" aria-live="polite"></div>
+</section>
+<section class="panel">
+ <h2>10. Përmbledhje e mësimit</h2>
+ <ul>
+  <li>Vargu numerik është një renditje numrash sipas një rregulli.</li>
+  <li>Çdo numër në varg quhet kufizë.</li>
+  <li>Rregulli kufizë pas kufize tregon si merret kufiza pasuese nga kufiza paraardhëse.</li>
+  <li>Rregullat mund të përfshijnë mbledhje, zbritje, shumëzim, pjesëtim ose disa veprime së bashku.</li>
+  <li>Rregulli duhet të kontrollohet në të gjitha kufizat e dhëna.</li>
+ </ul>
+ <div class="note">
+  <strong>Mbaj mend:</strong> Për të formuar një varg kufizë pas kufize,
+  duhet të njohësh kufizën e parë dhe rregullin që lidh çdo kufizë
+  me atë paraardhëse.
+ </div>
+</section>
+<section class="panel">
+ <h2>11. Detyrë shtëpie</h2>
+ <ol>
+  <li>Shkruaj gjashtë kufizat e para të një vargu që fillon me 7 dhe ku çdo herë shtohen 5.</li>
+  <li>Gjej rregullin dhe tri kufizat pasuese: 96, 48, 24, 12, ...</li>
+  <li>Formo një varg me gjashtë kufiza duke filluar me 2 dhe duke zbatuar rregullin: shumëzo me 2 dhe shto 3.</li>
+  <li>Krijo një situatë nga jeta e përditshme që mund të përshkruhet me një varg numerik dhe shpjego rregullin e tij.</li>
+ </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+ <p>© 2027 EDU SCIENCE</p>
+</footer>
+<script>
+function generateSequence(){
+ const first=Number(document.getElementById("first").value);
+ const amount=Number(document.getElementById("amount").value);
+ const operation=document.getElementById("operation").value;
+ const count=Number(document.getElementById("count").value);
+ const result=document.getElementById("sequenceResult");
+ const explanation=document.getElementById("ruleExplanation");
+ if(!Number.isFinite(first)||!Number.isFinite(amount)||amount===0&&operation==="divide"){
+  result.textContent="Vendos vlera të vlefshme. Pjesëtimi me zero nuk lejohet.";
+  explanation.innerHTML="";
+  return;
+ }
+ let values=[first];
+ for(let i=1;i<count;i++){
+  let previous=values[i-1];
+  let next;
+  if(operation==="add") next=previous+amount;
+  if(operation==="subtract") next=previous-amount;
+  if(operation==="multiply") next=previous*amount;
+  if(operation==="divide") next=previous/amount;
+  values.push(next);
+ }
+ result.innerHTML="<strong>Vargu i formuar:</strong><div class='sequence'>"+
+ values.map(v=>"<span class='term'>"+Number(v.toFixed(6))+"</span>").join("")+
+ "</div>";
+ const names={
+  add:"shto "+amount,
+  subtract:"zbrit "+amount,
+  multiply:"shumëzo me "+amount,
+  divide:"pjesëto me "+amount
+ };
+ explanation.innerHTML="<div class='note'><strong>Rregulli:</strong> Fillo me "+
+ first+" dhe në çdo hap "+names[operation]+".</div>";
+}
+function resetSequence(){
+ document.getElementById("first").value=3;
+ document.getElementById("amount").value=4;
+ document.getElementById("operation").value="add";
+ document.getElementById("count").value="5";
+ generateSequence();
+}
+const answers={
+ q1:"b",q2:"c",q3:"b",q4:"a",q5:"b",
+ q6:"c",q7:"a",q8:"c",q9:"b",q10:"b"
+};
+function checkQuiz(){
+ let score=0;
+ let unanswered=0;
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){unanswered++;continue;}
+  if(selected.value===answers["q"+i])score++;
+ }
+ const result=document.getElementById("quizResult");
+ if(unanswered>0){
+  result.innerHTML="<span class='incorrect'>Ke lënë pa përgjigje "+unanswered+
+  " pyetje. Plotësoji të gjitha për të marrë vlerësimin.</span>";
+  return;
+ }
+ let message="";
+ if(score>=9)message="Shkëlqyeshëm! Ke zotëruar shumë mirë mësimin.";
+ else if(score>=7)message="Mirë! Përsërit pyetjet ku ke gabuar.";
+ else if(score>=5)message="Rezultat mesatar. Rikthehu te shembujt dhe ushtrohu përsëri.";
+ else message="Duhet më shumë punë. Rilexo shpjegimet dhe provo përsëri.";
+ result.innerHTML="<strong>Rezultati: "+score+"/10 pikë</strong><br>"+message;
+}
+generateSequence();
+</script>
+</body>
+</html>
