@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vëllimi – Matematikë 9. Formulat, shembuj të zgjidhur, ushtrime dhe zbatime praktike për llogaritjen e vëllimit të trupave gjeometrikë.">
+<title>Vëllimi | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --text:#24364b;
+ --muted:#64748b;
+ --white:#fff;
+ --border:#dce7f1;
+ --green:#16845b;
+ --orange:#ed9b35;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#145da5);
+ color:white;
+ padding:55px 7%;
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ align-items:center;
+ gap:25px;
+}
+.hero h1{font-size:clamp(30px,5vw,45px);margin:0 0 12px}
+.hero p{max-width:650px;color:#e1efff}
+.hero-art{
+ min-height:190px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+.cube{
+ width:115px;height:115px;
+ position:relative;
+ transform:rotate(-30deg) skew(10deg,10deg);
+ background:rgba(69,214,197,.28);
+ border:3px solid var(--cyan);
+ box-shadow:0 0 35px rgba(69,214,197,.25);
+}
+.cube:before{
+ content:"";
+ position:absolute;
+ width:100%;height:32px;
+ top:-34px;left:15px;
+ background:rgba(69,214,197,.4);
+ border:3px solid var(--cyan);
+ transform:skew(-35deg);
+}
+.cube:after{
+ content:"";
+ position:absolute;
+ width:30px;height:100%;
+ right:-34px;top:-17px;
+ background:rgba(69,214,197,.18);
+ border:3px solid var(--cyan);
+ transform:skewY(-45deg);
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.back{
+ display:inline-block;
+ padding:10px 17px;
+ background:var(--navy);
+ color:white;
+ text-decoration:none;
+ border-radius:9px;
+ font-weight:bold;
+ margin-bottom:20px;
+}
+.back:hover{background:var(--blue)}
+.section{
+ background:white;
+ padding:25px;
+ margin-bottom:22px;
+ border-radius:15px;
+ box-shadow:0 5px 20px rgba(16,43,80,.06);
+ border:1px solid var(--border);
+}
+.section h2{color:var(--navy);margin-top:0;font-size:23px}
+.section h3{color:#145da5;margin-bottom:8px}
+.tag{
+ display:inline-block;
+ background:#e3f8f5;
+ color:#087c70;
+ padding:5px 11px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:10px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+}
+.card{
+ background:#f5f9fd;
+ padding:17px;
+ border-radius:12px;
+ border-left:4px solid var(--blue);
+}
+.card strong{color:var(--navy)}
+.formula{
+ background:#eaf5ff;
+ border:1px solid #c9e2fa;
+ padding:13px;
+ border-radius:10px;
+ text-align:center;
+ font-size:20px;
+ font-weight:bold;
+ color:#104f8c;
+ margin:12px 0;
+}
+.note{
+ background:#fff8e9;
+ border-left:4px solid var(--orange);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:14px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{padding:11px;border:1px solid var(--border);text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.visual{
+ background:#f6faff;
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+ text-align:center;
+ margin:15px 0;
+}
+.visual svg{max-width:100%;height:auto}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.exercise{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ margin:12px 0;
+ background:#fbfdff;
+}
+.exercise p{margin:5px 0}
+.level{
+ font-size:12px;
+ font-weight:bold;
+ color:#1677d2;
+ text-transform:uppercase;
+}
+button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:10px 17px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+}
+button:hover{background:var(--navy)}
+input[type=number],select{
+ padding:9px;
+ border:1px solid #b9cadd;
+ border-radius:7px;
+ max-width:100%;
+ font-size:15px;
+}
+.quiz-question{
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.result{
+ margin-top:15px;
+ padding:15px;
+ border-radius:9px;
+ background:#eaf5ff;
+ font-weight:bold;
+ display:none;
+}
+footer{
+ background:var(--navy);
+ color:#dceaff;
+ text-align:center;
+ padding:22px;
+ margin-top:35px;
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;padding:38px 7%}
+ .hero-art{min-height:140px}
+ .section{padding:18px}
+ table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-9.html">Matematikë 9</a>
+  <a href="#mesimi">Mësimi</a>
+  <a href="#ushtrime">Ushtrime</a>
+  <a href="#kuizi">Kuizi</a>
+ </nav>
+</header>
+<section class="hero">
+ <div>
+  <span class="tag">MATEMATIKË · KLASA 9 · MATJA</span>
+  <h1>Vëllimi</h1>
+  <p>
+   Sa hapësirë zë një trup në hapësirë? Mëso si llogaritet
+   vëllimi i trupave gjeometrikë, si përdoren formulat dhe
+   si zgjidhen problema praktike me përmasa të ndryshme.
+  </p>
+ </div>
+ <div class="hero-art">
+  <div class="cube"></div>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+<section class="section">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Një kompani prodhon kuti kartoni në formën e paralelepipedëve
+  drejtkëndorë. Një kuti ka gjatësi 40 cm, gjerësi 25 cm dhe
+  lartësi 20 cm.
+ </p>
+ <div class="visual">
+  <svg viewBox="0 0 440 240" role="img" aria-label="Paralelepiped drejtkëndor me përmasa 40, 25 dhe 20 centimetra">
+   <path d="M75 85 L245 85 L330 35 L160 35 Z" fill="#d8f1ed" stroke="#1677d2" stroke-width="2"/>
+   <path d="M75 85 L75 185 L245 185 L245 85" fill="#bce6df" stroke="#1677d2" stroke-width="2"/>
+   <path d="M245 85 L330 35 L330 135 L245 185" fill="#8ed3c8" stroke="#1677d2" stroke-width="2"/>
+   <text x="160" y="207" text-anchor="middle" fill="#102b50" font-size="15">40 cm</text>
+   <text x="340" y="95" fill="#102b50" font-size="14">25 cm</text>
+   <text x="55" y="137" text-anchor="end" fill="#102b50" font-size="14">20 cm</text>
+   <text x="200" y="125" text-anchor="middle" fill="#102b50" font-size="17" font-weight="bold">V = ?</text>
+  </svg>
+ </div>
+ <p><strong>Pyetje:</strong> Sa hapësirë mund të zërë kjo kuti?</p>
+ <p>
+  Përgjigjja kërkon llogaritjen e vëllimit të paralelepipedës
+  drejtkëndore.
+ </p>
+</section>
+<section class="section">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="card">
+   <strong>Niveli bazë</strong>
+   <p>Përkufizon vëllimin, njeh njësitë e matjes dhe zbaton formulat për kubin dhe paralelepipedin drejtkëndor.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli mesatar</strong>
+   <p>Llogarit vëllimin e trupave të ndryshëm dhe kryen shndërrime ndërmjet njësive të vëllimit.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli i avancuar</strong>
+   <p>Zgjidh problema me trupa të përbërë, përcakton përmasa të panjohura dhe argumenton zgjidhjet.</p>
+  </div>
+ </div>
+</section>
+<section class="section" id="mesimi">
+ <h2>3. Kuptimi i vëllimit</h2>
+ <p>
+  <strong>Vëllimi</strong> është madhësia që tregon hapësirën
+  që zë një trup në hapësirë. Ai përcaktohet duke krahasuar
+  hapësirën e trupit me njësi matëse të vëllimit.
+ </p>
+ <p>
+  Njësia bazë e vëllimit në sistemin ndërkombëtar është
+  metri kub (m³). Një metër kub është vëllimi i një kubi
+  me brinjë 1 m.
+ </p>
+ <h3>Njësitë e matjes së vëllimit</h3>
+ <table>
+  <tr><th>Njësia</th><th>Ekuivalenca</th></tr>
+  <tr><td>1 m³</td><td>1000 dm³</td></tr>
+  <tr><td>1 dm³</td><td>1000 cm³</td></tr>
+  <tr><td>1 cm³</td><td>1000 mm³</td></tr>
+  <tr><td>1 m³</td><td>1 000 000 cm³</td></tr>
+  <tr><td>1 dm³</td><td>1 litër</td></tr>
+  <tr><td>1 cm³</td><td>1 mililitër</td></tr>
+  <tr><td>1 m³</td><td>1000 litra</td></tr>
+ </table>
+ <div class="note">
+  <strong>Kujdes!</strong> Kur kalojmë nga një njësi kubike te
+  njësia më e vogël pasuese, shumëzojmë me 1000.
+  Në drejtimin e kundërt, pjesëtojmë me 1000.
+ </div>
+ <h3>4. Vëllimi i kubit</h3>
+ <p>
+  Kubi është trup gjeometrik që ka gjashtë faqe katrore të
+  barabarta. Të gjitha brinjët e tij kanë të njëjtën gjatësi.
+ </p>
+ <div class="formula">V = a · a · a = a³</div>
+ <p>Ku a është gjatësia e brinjës së kubit.</p>
+ <div class="visual">
+  <svg viewBox="0 0 330 210" role="img" aria-label="Kubi me brinjë a">
+   <path d="M75 75 L190 75 L245 35 L130 35 Z" fill="#d8f1ed" stroke="#1677d2" stroke-width="2"/>
+   <path d="M75 75 L75 175 L190 175 L190 75" fill="#bce6df" stroke="#1677d2" stroke-width="2"/>
+   <path d="M190 75 L245 35 L245 135 L190 175" fill="#8ed3c8" stroke="#1677d2" stroke-width="2"/>
+   <text x="130" y="195" text-anchor="middle" fill="#102b50" font-size="16">a</text>
+   <text x="61" y="130" text-anchor="end" fill="#102b50" font-size="16">a</text>
+   <text x="216" y="92" fill="#102b50" font-size="16">a</text>
+  </svg>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 1 – Vëllimi i kubit</span>
+  <p>Një kub ka brinjën 6 cm. Gjeni vëllimin e tij.</p>
+  <ol class="steps">
+   <li>Formula: V = a³.</li>
+   <li>Zëvendësojmë: V = 6³.</li>
+   <li>V = 6 · 6 · 6 = 216 cm³.</li>
+  </ol>
+  <strong>Përgjigjja: Vëllimi është 216 cm³.</strong>
+ </div>
+ <h3>5. Vëllimi i paralelepipedit drejtkëndor</h3>
+ <p>
+  Paralelepipedi drejtkëndor ka gjashtë faqe drejtkëndore.
+  Vëllimi i tij gjendet duke shumëzuar tri përmasat:
+  gjatësinë, gjerësinë dhe lartësinë.
+ </p>
+ <div class="formula">V = a · b · h</div>
+ <p>
+  Ku a është gjatësia, b është gjerësia dhe h është lartësia.
+ </p>
+ <div class="exercise">
+  <span class="level">Shembulli 2 – Paralelepipedi drejtkëndor</span>
+  <p>Një kuti ka përmasa 12 cm, 8 cm dhe 5 cm. Gjeni vëllimin.</p>
+  <ol class="steps">
+   <li>Formula: V = a · b · h.</li>
+   <li>Zëvendësojmë: V = 12 · 8 · 5.</li>
+   <li>V = 96 · 5 = 480 cm³.</li>
+  </ol>
+  <strong>Përgjigjja: Vëllimi është 480 cm³.</strong>
+ </div>
+ <h3>6. Vëllimi i prizmit</h3>
+ <p>
+  Prizmi është trup gjeometrik që ka dy baza shumëkëndore
+  kongruente dhe paralele, ndërsa faqet anësore janë
+  paralelograme. Vëllimi i prizmit gjendet duke shumëzuar
+  syprinën e bazës me lartësinë e prizmit.
+ </p>
+ <div class="formula">V = Sᵦ · h</div>
+ <p>
+  Sᵦ – syprina e bazës; h – lartësia e prizmit.
+ </p>
+ <div class="exercise">
+  <span class="level">Shembulli 3 – Prizëm trekëndor</span>
+  <p>
+   Baza e një prizmi është trekëndësh me bazë 8 cm dhe
+   lartësi 6 cm. Lartësia e prizmit është 15 cm.
+   Gjeni vëllimin.
+  </p>
+  <ol class="steps">
+   <li>Gjejmë syprinën e bazës trekëndore: Sᵦ = (8 · 6) / 2 = 24 cm².</li>
+   <li>Përdorim formulën: V = Sᵦ · h.</li>
+   <li>V = 24 · 15 = 360 cm³.</li>
+  </ol>
+  <strong>Përgjigjja: Vëllimi është 360 cm³.</strong>
+ </div>
+ <h3>7. Vëllimi i trupave të përbërë</h3>
+ <p>
+  Për të llogaritur vëllimin e një trupi të përbërë,
+  e ndajmë atë në trupa më të thjeshtë, llogarisim
+  vëllimin e secilit dhe pastaj i mbledhim.
+  Nëse ka një pjesë të zbrazët, vëllimin e saj e zbresim.
+ </p>
+ <div class="exercise">
+  <span class="level">Shembulli 4 – Trup i përbërë</span>
+  <p>
+   Një trup përbëhet nga dy paralelepipedë drejtkëndorë.
+   I pari ka përmasa 10 cm, 6 cm dhe 4 cm.
+   I dyti ka përmasa 5 cm, 6 cm dhe 4 cm.
+   Gjeni vëllimin e përgjithshëm.
+  </p>
+  <ol class="steps">
+   <li>Vëllimi i trupit të parë: V₁ = 10 · 6 · 4 = 240 cm³.</li>
+   <li>Vëllimi i trupit të dytë: V₂ = 5 · 6 · 4 = 120 cm³.</li>
+   <li>Vëllimi i përgjithshëm: V = V₁ + V₂.</li>
+   <li>V = 240 + 120 = 360 cm³.</li>
+  </ol>
+  <strong>Përgjigjja: 360 cm³.</strong>
+ </div>
+ <h3>8. Lidhja ndërmjet vëllimit dhe kapacitetit</h3>
+ <p>
+  Në jetën e përditshme, kapaciteti përdoret për të treguar
+  sasinë e lëngut që mund të mbajë një enë.
+  Njësitë më të përdorura janë litri dhe mililitri.
+ </p>
+ <table>
+  <tr><th>Madhësia</th><th>Ekuivalenca</th></tr>
+  <tr><td>1 dm³</td><td>1 L</td></tr>
+  <tr><td>1 cm³</td><td>1 mL</td></tr>
+  <tr><td>1 L</td><td>1000 mL</td></tr>
+  <tr><td>1 m³</td><td>1000 L</td></tr>
+ </table>
+ <div class="exercise">
+  <span class="level">Shembulli 5 – Kapaciteti</span>
+  <p>
+   Një depozitë ka vëllim 0,75 m³. Sa litra ujë mund të mbajë?
+  </p>
+  <ol class="steps">
+   <li>Dimë se 1 m³ = 1000 L.</li>
+   <li>0,75 · 1000 = 750 L.</li>
+  </ol>
+  <strong>Përgjigjja: Depozita mund të mbajë 750 litra.</strong>
+ </div>
+</section>
+<section class="section" id="ushtrime">
+ <h2>9. Ushtrime për punë të pavarur</h2>
+ <div class="exercise">
+  <span class="level">Niveli bazë</span>
+  <p>1. Gjeni vëllimin e kubit me brinjë 7 cm.</p>
+  <p>2. Një paralelepiped ka përmasa 10 cm, 6 cm dhe 4 cm. Gjeni vëllimin.</p>
+  <p>3. Shndërroni 5 dm³ në cm³.</p>
+  <p>4. Sa litra janë 3,2 m³?</p>
+ </div>
+ <div class="exercise">
+  <span class="level">Niveli mesatar</span>
+  <p>5. Vëllimi i një kubi është 512 cm³. Gjeni gjatësinë e brinjës.</p>
+  <p>6. Një paralelepiped ka vëllim 720 cm³. Gjatësia është 12 cm dhe gjerësia 10 cm. Gjeni lartësinë.</p>
+  <p>7. Baza e një prizmi është trekëndësh me bazë 10 cm dhe lartësi 8 cm. Nëse lartësia e prizmit është 12 cm, gjeni vëllimin.</p>
+  <p>8. Një depozitë ka përmasa 1,5 m, 0,8 m dhe 0,6 m. Gjeni kapacitetin në litra.</p>
+ </div>
+ <div class="exercise">
+  <span class="level">Niveli i avancuar</span>
+  <p>
+   9. Një kuti ka formën e një paralelepipedi drejtkëndor.
+   Vëllimi i saj është 1728 cm³. Gjatësia është 18 cm,
+   ndërsa gjerësia 8 cm. Gjeni lartësinë.
+  </p>
+  <p>
+   10. Një rezervuar ka formën e një paralelepipedi me
+   përmasa 2,4 m, 1,5 m dhe 1,2 m. Ai mbushet me ujë deri
+   në 75% të kapacitetit të tij. Sa litra ujë përmban?
+  </p>
+  <p>
+   11. Një trup përbëhet nga dy kube të vendosura njëri
+   pranë tjetrit. Brinjët e tyre janë 4 cm dhe 6 cm.
+   Gjeni vëllimin e përgjithshëm dhe shpjegoni pse
+   vëllimet mund të mblidhen.
+  </p>
+  <p>
+   12. Një prizëm ka bazë trapez me baza 10 cm dhe 6 cm,
+   si dhe lartësi 4 cm. Lartësia e prizmit është 15 cm.
+   Gjeni vëllimin e prizmit.
+  </p>
+ </div>
+</section>
+<section class="section">
+ <h2>10. Aktivitet interaktiv – Llogarit vëllimin</h2>
+ <p>Zgjidh trupin dhe ndrysho përmasat për të llogaritur vëllimin.</p>
+ <label for="trupi"><strong>Trupi gjeometrik:</strong></label><br>
+ <select id="trupi" onchange="llogarit()">
+  <option value="kubi">Kubi</option>
+  <option value="paralelepipedi">Paralelepipedi drejtkëndor</option>
+  <option value="prizmi">Prizmi me bazë drejtkëndore</option>
+ </select>
+ <div class="grid" style="margin-top:15px">
+  <div>
+   <label for="a"><strong>Gjatësia a (cm):</strong></label><br>
+   <input type="number" id="a" value="6" min="0.01" step="any" oninput="llogarit()">
+  </div>
+  <div id="grupiB">
+   <label for="b"><strong>Gjerësia b (cm):</strong></label><br>
+   <input type="number" id="b" value="4" min="0.01" step="any" oninput="llogarit()">
+  </div>
+  <div id="grupiH">
+   <label for="h"><strong>Lartësia h (cm):</strong></label><br>
+   <input type="number" id="h" value="5" min="0.01" step="any" oninput="llogarit()">
+  </div>
+ </div>
+ <div id="rezultatiLlogaritjes" class="formula" aria-live="polite"></div>
+ <p id="formulaAktive" style="text-align:center;color:var(--muted)"></p>
+</section>
+<section class="section" id="kuizi">
+ <h2>11. Kuiz për vlerësimin e njohurive</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Cila është njësia bazë e vëllimit?</strong>
+   <label><input type="radio" name="q1" value="a"> m²</label>
+   <label><input type="radio" name="q1" value="b"> m³</label>
+   <label><input type="radio" name="q1" value="c"> cm</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Cila është formula e vëllimit të kubit?</strong>
+   <label><input type="radio" name="q2" value="a"> V = 6a²</label>
+   <label><input type="radio" name="q2" value="b"> V = a²</label>
+   <label><input type="radio" name="q2" value="c"> V = a³</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Sa është vëllimi i kubit me brinjë 5 cm?</strong>
+   <label><input type="radio" name="q3" value="a"> 25 cm³</label>
+   <label><input type="radio" name="q3" value="b"> 125 cm³</label>
+   <label><input type="radio" name="q3" value="c"> 150 cm³</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Si llogaritet vëllimi i paralelepipedit drejtkëndor?</strong>
+   <label><input type="radio" name="q4" value="a"> V = a · b · h</label>
+   <label><input type="radio" name="q4" value="b"> V = 2(a + b)</label>
+   <label><input type="radio" name="q4" value="c"> V = a · b</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Sa cm³ janë 2 dm³?</strong>
+   <label><input type="radio" name="q5" value="a"> 200 cm³</label>
+   <label><input type="radio" name="q5" value="b"> 2000 cm³</label>
+   <label><input type="radio" name="q5" value="c"> 20 000 cm³</label>
+  </div>
+  <div class="quiz-question">
+   <strong>6. Një prizëm ka syprinën e bazës 30 cm² dhe lartësinë 8 cm. Sa është vëllimi?</strong>
+   <label><input type="radio" name="q6" value="a"> 38 cm³</label>
+   <label><input type="radio" name="q6" value="b"> 120 cm³</label>
+   <label><input type="radio" name="q6" value="c"> 240 cm³</label>
+  </div>
+  <div class="quiz-question">
+   <strong>7. Sa litra janë 1,5 m³?</strong>
+   <label><input type="radio" name="q7" value="a"> 150 L</label>
+   <label><input type="radio" name="q7" value="b"> 1500 L</label>
+   <label><input type="radio" name="q7" value="c"> 15 000 L</label>
+  </div>
+  <div class="quiz-question">
+   <strong>8. Një paralelepiped ka vëllim 360 cm³, gjatësi 12 cm dhe gjerësi 6 cm. Sa është lartësia?</strong>
+   <label><input type="radio" name="q8" value="a"> 5 cm</label>
+   <label><input type="radio" name="q8" value="b"> 6 cm</label>
+   <label><input type="radio" name="q8" value="c"> 8 cm</label>
+  </div>
+  <button type="button" onclick="kontrolloKuizin()">Përfundo kuizin</button>
+  <button type="reset" onclick="rifilloKuizin()" style="background:#64748b">Rifillo</button>
+ </form>
+ <div id="rezultatiKuizit" class="result" aria-live="polite"></div>
+</section>
+<section class="section">
+ <h2>12. Përmbledhje</h2>
+ <ul>
+  <li>Vëllimi tregon hapësirën që zë një trup në hapësirë.</li>
+  <li>Njësia bazë është metri kub (m³).</li>
+  <li>Vëllimi i kubit: V = a³.</li>
+  <li>Vëllimi i paralelepipedit: V = a · b · h.</li>
+  <li>Vëllimi i prizmit: V = Sᵦ · h.</li>
+  <li>1 dm³ = 1 L dhe 1 cm³ = 1 mL.</li>
+  <li>Vëllimi i trupave të përbërë gjendet duke mbledhur ose zbritur vëllimet e pjesëve përbërëse.</li>
+ </ul>
+</section>
+<section class="section">
+ <h2>13. Detyrë shtëpie</h2>
+ <ol class="steps">
+  <li>Një kub ka vëllim 729 cm³. Gjeni brinjën e tij.</li>
+  <li>Një paralelepiped ka vëllim 960 cm³. Dy përmasat janë 16 cm dhe 10 cm. Gjeni përmasën e tretë.</li>
+  <li>Një rezervuar ka përmasa 2 m, 1,5 m dhe 1 m. Sa litra ujë mund të mbajë?</li>
+  <li>
+   Baza e një prizmi është trapez me baza 12 cm dhe 8 cm
+   dhe lartësi 5 cm. Lartësia e prizmit është 20 cm.
+   Gjeni vëllimin.
+  </li>
+  <li>
+   Një depozitë ka kapacitet 2400 L. Aktualisht është
+   mbushur në 65% të kapacitetit. Sa litra ujë përmban
+   dhe sa litra duhen për ta mbushur plotësisht?
+  </li>
+ </ol>
+ <div class="note">
+  Në çdo ushtrim paraqitni formulën, zëvendësimin e të dhënave,
+  veprimet dhe përgjigjen me njësinë përkatëse.
+ </div>
+</section>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function llogarit(){
+ const trupi=document.getElementById("trupi").value;
+ const a=Number(document.getElementById("a").value);
+ const b=Number(document.getElementById("b").value);
+ const h=Number(document.getElementById("h").value);
+ const grupiB=document.getElementById("grupiB");
+ const grupiH=document.getElementById("grupiH");
+ const rezultati=document.getElementById("rezultatiLlogaritjes");
+ const formula=document.getElementById("formulaAktive");
+ grupiB.style.display="block";
+ grupiH.style.display="block";
+ let V=0;
+ let f="";
+ if(trupi==="kubi"){
+  grupiB.style.display="none";
+  grupiH.style.display="none";
+  if(a<=0 || !Number.isFinite(a)){
+   rezultati.textContent="Vendos një brinjë pozitive.";
+   formula.textContent="";
+   return;
+  }
+  V=a*a*a;
+  f="V = a³";
+ }else if(trupi==="paralelepipedi"){
+  if(a<=0 || b<=0 || h<=0 || !Number.isFinite(a+b+h)){
+   rezultati.textContent="Vendos tri përmasa pozitive.";
+   formula.textContent="";
+   return;
+  }
+  V=a*b*h;
+  f="V = a · b · h";
+ }else{
+  if(a<=0 || b<=0 || h<=0 || !Number.isFinite(a+b+h)){
+   rezultati.textContent="Vendos tri përmasa pozitive.";
+   formula.textContent="";
+   return;
+  }
+  V=a*b*h;
+  f="V = Sᵦ · h = a · b · h";
+ }
+ rezultati.textContent="Vëllimi = "+Number(V.toFixed(4))+" cm³";
+ formula.textContent="Formula: "+f;
+}
+llogarit();
+function kontrolloKuizin(){
+ const pergjigjet={
+  q1:"b",q2:"c",q3:"b",q4:"a",
+  q5:"b",q6:"c",q7:"b",q8:"a"
+ };
+ let sakta=0;
+ let paplotesuara=0;
+ for(const [pyetja,pergjigjja] of Object.entries(pergjigjet)){
+  const zgjedhur=document.querySelector('input[name="'+pyetja+'"]:checked');
+  if(!zgjedhur) paplotesuara++;
+  else if(zgjedhur.value===pergjigjja) sakta++;
+ }
+ const rezultati=document.getElementById("rezultatiKuizit");
+ rezultati.style.display="block";
+ if(paplotesuara>0){
+  rezultati.textContent="Përgjigju të gjitha pyetjeve! Ke lënë pa plotësuar "+paplotesuara+" pyetje.";
+  return;
+ }
+ const piket=sakta*12.5;
+ let vleresimi="";
+ if(sakta===8) vleresimi="Shkëlqyeshëm! I ke zotëruar shumë mirë njohuritë.";
+ else if(sakta>=6) vleresimi="Shumë mirë! Rishiko pyetjet ku ke gabuar.";
+ else if(sakta>=4) vleresimi="Mirë! Nevojitet edhe pak përforcim.";
+ else vleresimi="Rikthehu te shpjegimet dhe puno përsëri me ushtrimet.";
+ rezultati.innerHTML="Rezultati: "+sakta+" / 8 pikë ("+piket+"%)<br>Vlerësimi: "+vleresimi;
+}
+function rifilloKuizin(){
+ document.getElementById("rezultatiKuizit").style.display="none";
+}
+</script>
+</body>
+</html>
