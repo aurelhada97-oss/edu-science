@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test përmbledhës i Matematikës 9 për të gjithë kapitujt e periudhës.">
+<title>Test Përmbledhës – Matematikë 9 | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f3f7fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce6f1;
+  --green:#168653;
+  --red:#d94848;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  color:white;
+  padding:48px 7%;
+  text-align:center;
+}
+.hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 12px}
+.hero p{max-width:760px;margin:auto;color:#e1efff}
+.container{
+  width:min(1050px,92%);
+  margin:30px auto 60px;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+  margin-bottom:24px;
+}
+.info-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+}
+.info-card strong{
+  display:block;
+  color:var(--blue);
+  font-size:21px;
+}
+.instructions,.level,.result-box{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:22px;
+}
+.instructions h2,.level h2{color:var(--navy);margin-top:0}
+.level h2{
+  border-bottom:2px solid var(--border);
+  padding-bottom:12px;
+}
+.level-label{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+  background:#eaf3ff;
+  color:#155da5;
+}
+.question{
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
+}
+.question:last-child{border-bottom:0}
+.question h3{
+  font-size:16px;
+  margin:0 0 12px;
+  color:var(--navy);
+}
+.options{
+  display:grid;
+  gap:8px;
+}
+.option{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  cursor:pointer;
+  background:#fff;
+}
+.option:hover{background:#f3f8ff}
+.option input{margin-top:5px;accent-color:var(--blue)}
+.option.correct{
+  border-color:var(--green);
+  background:#effaf4;
+}
+.option.wrong{
+  border-color:var(--red);
+  background:#fff2f2;
+}
+.short-answer{
+  width:100%;
+  max-width:350px;
+  padding:11px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:15px;
+}
+.feedback{
+  display:none;
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:14px;
+}
+.feedback.show{display:block}
+.feedback.good{background:#eaf8f0;color:#11683e}
+.feedback.bad{background:#fff0f0;color:#a52d2d}
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0;
+}
+button{
+  border:0;
+  border-radius:9px;
+  padding:13px 20px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e7eef7;color:var(--navy)}
+button:hover{filter:brightness(.96)}
+.result-box{
+  display:none;
+  text-align:center;
+}
+.result-box h2{color:var(--navy)}
+.score{
+  font-size:42px;
+  font-weight:800;
+  color:var(--blue);
+}
+.result-message{font-size:17px;font-weight:bold}
+.progress{
+  height:12px;
+  border-radius:10px;
+  background:#e4ebf3;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--cyan);
+}
+footer{
+  background:var(--navy);
+  color:#d9e8f8;
+  text-align:center;
+  padding:22px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:15px 5%}
+  nav{gap:12px}
+  .hero{padding:35px 5%}
+  .instructions,.level,.result-box{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">▦ Matematikë</a>
+    <a href="fizike.html">♙ Fizikë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Test Përmbledhës – Matematikë 9</h1>
+  <p>
+    Vlerëso njohuritë dhe aftësitë e fituara gjatë gjithë periudhës.
+    Zgjidh pyetjet me kujdes dhe përdor arsyetimin matematikor.
+  </p>
+</section>
+
+<main class="container">
+
+<div class="info-grid">
+  <div class="info-card">
+    <strong>24</strong>
+    Pyetje gjithsej
+  </div>
+  <div class="info-card">
+    <strong>3</strong>
+    Nivele vështirësie
+  </div>
+  <div class="info-card">
+    <strong>24 pikë</strong>
+    Pikët maksimale
+  </div>
+  <div class="info-card">
+    <strong>45–60 min</strong>
+    Kohë e sugjeruar
+  </div>
+</div>
+
+<section class="instructions">
+  <h2>Udhëzime për nxënësin</h2>
+  <ul>
+    <li>Testi përmban 24 pyetje të ndara në tri nivele.</li>
+    <li>Çdo pyetje vlerësohet me 1 pikë.</li>
+    <li>Për pyetjet me alternativa zgjidh vetëm një përgjigje.</li>
+    <li>Për pyetjet numerike shkruaj rezultatin e saktë.</li>
+    <li>Përdor π ≈ 3,14 kur kërkohet vlerë e përafërt.</li>
+    <li>Pas përfundimit shtyp butonin “Përfundo testin”.</li>
+  </ul>
+</section>
+
+<form id="testForm">
+
+<section class="level">
+<span class="level-label">NIVELI I – BAZË</span>
+<h2>Njohuri dhe zbatime të drejtpërdrejta</h2>
+
+<div class="question" data-answer="a">
+<h3>1. Sa plane simetrie ka një kub?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q1" value="a"> 9 plane</label>
+<label class="option"><input type="radio" name="q1" value="b"> 6 plane</label>
+<label class="option"><input type="radio" name="q1" value="c"> 3 plane</label>
+<label class="option"><input type="radio" name="q1" value="d"> 12 plane</label>
+</div>
+<div class="feedback" data-feedback="a">Kubi ka 9 plane simetrie: 3 plane që kalojnë nëpër qendrat e faqeve të kundërta dhe 6 plane diagonale.</div>
+</div>
+
+<div class="question" data-answer="b">
+<h3>2. Cila është shuma e këndeve të brendshme të një trekëndëshi?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q2" value="a"> 90°</label>
+<label class="option"><input type="radio" name="q2" value="b"> 180°</label>
+<label class="option"><input type="radio" name="q2" value="c"> 270°</label>
+<label class="option"><input type="radio" name="q2" value="d"> 360°</label>
+</div>
+<div class="feedback" data-feedback="b">Shuma e këndeve të brendshme të çdo trekëndëshi është 180°.</div>
+</div>
+
+<div class="question" data-answer="c">
+<h3>3. Në një hartë me shkallë 1 : 50 000, sa është largësia reale që përfaqësohet nga 2 cm në hartë?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q3" value="a"> 500 m</label>
+<label class="option"><input type="radio" name="q3" value="b"> 5 km</label>
+<label class="option"><input type="radio" name="q3" value="c"> 1 km</label>
+<label class="option"><input type="radio" name="q3" value="d"> 10 km</label>
+</div>
+<div class="feedback" data-feedback="c">2 × 50 000 = 100 000 cm = 1 000 m = 1 km.</div>
+</div>
+
+<div class="question" data-answer="a">
+<h3>4. Një trekëndësh kënddrejtë ka katetet 9 cm dhe 12 cm. Sa është hipotenuza?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q4" value="a"> 15 cm</label>
+<label class="option"><input type="radio" name="q4" value="b"> 14 cm</label>
+<label class="option"><input type="radio" name="q4" value="c"> 18 cm</label>
+<label class="option"><input type="radio" name="q4" value="d"> 21 cm</label>
+</div>
+<div class="feedback" data-feedback="a">c² = 9² + 12² = 81 + 144 = 225, prandaj c = 15 cm.</div>
+</div>
+
+<div class="question" data-answer="b">
+<h3>5. Cila është formula e vëllimit të cilindrit?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q5" value="a"> V = 2πrh</label>
+<label class="option"><input type="radio" name="q5" value="b"> V = πr²h</label>
+<label class="option"><input type="radio" name="q5" value="c"> V = πrh²</label>
+<label class="option"><input type="radio" name="q5" value="d"> V = 2πr²</label>
+</div>
+<div class="feedback" data-feedback="b">Vëllimi i cilindrit është syprina e bazës rrethore πr² e shumëzuar me lartësinë h.</div>
+</div>
+
+<div class="question" data-answer="d">
+<h3>6. Në formulën A = bh, cila shprehje jep bazën b?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q6" value="a"> b = A · h</label>
+<label class="option"><input type="radio" name="q6" value="b"> b = h/A</label>
+<label class="option"><input type="radio" name="q6" value="c"> b = A − h</label>
+<label class="option"><input type="radio" name="q6" value="d"> b = A/h</label>
+</div>
+<div class="feedback" data-feedback="d">Duke pjesëtuar të dy anët e formulës A = bh me h, marrim b = A/h.</div>
+</div>
+
+<div class="question" data-answer="c">
+<h3>7. Cila është kufiza e katërt e vargut 3, 7, 11, 15, ...?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q7" value="a"> 13</label>
+<label class="option"><input type="radio" name="q7" value="b"> 14</label>
+<label class="option"><input type="radio" name="q7" value="c"> 15</label>
+<label class="option"><input type="radio" name="q7" value="d"> 19</label>
+</div>
+<div class="feedback" data-feedback="c">Kufizat rriten me 4: 3, 7, 11, 15.</div>
+</div>
+
+<div class="question" data-answer="a">
+<h3>8. Një monedhë e rregullt hidhet një herë. Sa është probabiliteti i daljes së stemës?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q8" value="a"> 1/2</label>
+<label class="option"><input type="radio" name="q8" value="b"> 1/4</label>
+<label class="option"><input type="radio" name="q8" value="c"> 1/3</label>
+<label class="option"><input type="radio" name="q8" value="d"> 1</label>
+</div>
+<div class="feedback" data-feedback="a">Monedha ka dy rezultate njësoj të mundshme; probabiliteti është 1/2.</div>
+</div>
+</section>
+
+<section class="level">
+<span class="level-label">NIVELI II – MESATAR</span>
+<h2>Zbatim, interpretim dhe arsyetim</h2>
+
+<div class="question" data-answer="b">
+<h3>9. Një drejtkëndësh ka brinjët 8 cm dhe 15 cm. Sa është diagonalja e tij?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q9" value="a"> 16 cm</label>
+<label class="option"><input type="radio" name="q9" value="b"> 17 cm</label>
+<label class="option"><input type="radio" name="q9" value="c"> 18 cm</label>
+<label class="option"><input type="radio" name="q9" value="d"> 20 cm</label>
+</div>
+<div class="feedback" data-feedback="b">d² = 8² + 15² = 64 + 225 = 289, prandaj d = 17 cm.</div>
+</div>
+
+<div class="question" data-answer="c">
+<h3>10. Një rreth ka diametër 14 cm. Sa është perimetri i tij?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q10" value="a"> 14π cm</label>
+<label class="option"><input type="radio" name="q10" value="b"> 49π cm</label>
+<label class="option"><input type="radio" name="q10" value="c"> 7π cm</label>
+<label class="option"><input type="radio" name="q10" value="d"> 28π cm</label>
+</div>
+<div class="feedback" data-feedback="a">Perimetri është P = πd = 14π cm. Alternativa e saktë është A.</div>
+</div>
+
+<div class="question" data-answer="d">
+<h3>11. Një prizëm ka syprinën e bazës 24 cm² dhe lartësinë 10 cm. Sa është vëllimi?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q11" value="a"> 34 cm³</label>
+<label class="option"><input type="radio" name="q11" value="b"> 120 cm³</label>
+<label class="option"><input type="radio" name="q11" value="c"> 200 cm³</label>
+<label class="option"><input type="radio" name="q11" value="d"> 240 cm³</label>
+</div>
+<div class="feedback" data-feedback="d">V = S_b · h = 24 · 10 = 240 cm³.</div>
+</div>
+
+<div class="question" data-answer="a">
+<h3>12. Një skatergraf tregon se, sa më shumë orë të studiojë një grup nxënësish, aq më të larta priren të jenë rezultatet e tyre. Çfarë korelacioni paraqitet?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q12" value="a"> Pozitiv</label>
+<label class="option"><input type="radio" name="q12" value="b"> Negativ</label>
+<label class="option"><input type="radio" name="q12" value="c"> Pa korelacion</label>
+<label class="option"><input type="radio" name="q12" value="d"> Korelacion i pamundur</label>
+</div>
+<div class="feedback" data-feedback="a">Kur të dy ndryshoret priren të rriten së bashku, kemi korelacion pozitiv. Kjo nuk provon vetvetiu shkakësi.</div>
+</div>
+
+<div class="question" data-answer="c">
+<h3>13. Cila nga shprehjet është formula vend-kufizë e vargut 5, 8, 11, 14, ...?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q13" value="a"> aₙ = 3n + 5</label>
+<label class="option"><input type="radio" name="q13" value="b"> aₙ = 5n + 3</label>
+<label class="option"><input type="radio" name="q13" value="c"> aₙ = 3n + 2</label>
+<label class="option"><input type="radio" name="q13" value="d"> aₙ = 2n + 3</label>
+</div>
+<div class="feedback" data-feedback="c">Për n = 1, a₁ = 5 dhe ndryshesa është 3. Formula është aₙ = 5 + (n − 1) · 3 = 3n + 2.</div>
+</div>
+
+<div class="question" data-answer="b">
+<h3>14. Jepet formula A = (x + 4)/3. Cila është shprehja e saktë për x?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q14" value="a"> x = A/3 − 4</label>
+<label class="option"><input type="radio" name="q14" value="b"> x = 3A − 4</label>
+<label class="option"><input type="radio" name="q14" value="c"> x = 3A + 4</label>
+<label class="option"><input type="radio" name="q14" value="d"> x = A − 12</label>
+</div>
+<div class="feedback" data-feedback="b">3A = x + 4, prandaj x = 3A − 4.</div>
+</div>
+
+<div class="question" data-answer="a">
+<h3>15. Cila është bashkësia e rezultateve kur hidhet një zar i rregullt një herë?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q15" value="a"> {1, 2, 3, 4, 5, 6}</label>
+<label class="option"><input type="radio" name="q15" value="b"> {0, 1, 2, 3, 4, 5}</label>
+<label class="option"><input type="radio" name="q15" value="c"> {2, 4, 6}</label>
+<label class="option"><input type="radio" name="q15" value="d"> {1, 3, 5}</label>
+</div>
+<div class="feedback" data-feedback="a">Hapësira e rezultateve përmban të gjashtë rezultatet e mundshme të zarit.</div>
+</div>
+
+<div class="question" data-answer="d">
+<h3>16. Një pikë ndodhet në largësi të barabartë nga dy pika fikse A dhe B. Cili është vendi gjeometrik i të gjitha pikave të tilla?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q16" value="a"> Rrethi me qendër A</label>
+<label class="option"><input type="radio" name="q16" value="b"> Drejtëza AB</label>
+<label class="option"><input type="radio" name="q16" value="c"> Një vijë e lakuar çfarëdo</label>
+<label class="option"><input type="radio" name="q16" value="d"> Përmesorja pingule e segmentit AB</label>
+</div>
+<div class="feedback" data-feedback="d">Çdo pikë në përmesoren pingule të segmentit AB është në largësi të barabartë nga A dhe B.</div>
+</div>
+</section>
+
+<section class="level">
+<span class="level-label">NIVELI III – I AVANCUAR</span>
+<h2>Problema komplekse dhe arsyetim matematikor</h2>
+
+<div class="question" data-answer="c">
+<h3>17. Një kullë është 12 m e lartë. Një kabllo lidh majën e saj me një pikë në tokë që ndodhet 5 m larg bazës. Sa është gjatësia e kabllos?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q17" value="a"> 12 m</label>
+<label class="option"><input type="radio" name="q17" value="b"> 13,5 m</label>
+<label class="option"><input type="radio" name="q17" value="c"> 13 m</label>
+<label class="option"><input type="radio" name="q17" value="d"> 17 m</label>
+</div>
+<div class="feedback" data-feedback="c">Kablloja është hipotenuza: √(12² + 5²) = √169 = 13 m.</div>
+</div>
+
+<div class="question" data-answer="b">
+<h3>18. Një cilindër ka rreze 4 cm dhe lartësi 10 cm. Sa është vëllimi i tij në cm³?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q18" value="a"> 40π cm³</label>
+<label class="option"><input type="radio" name="q18" value="b"> 160π cm³</label>
+<label class="option"><input type="radio" name="q18" value="c"> 80π cm³</label>
+<label class="option"><input type="radio" name="q18" value="d"> 400π cm³</label>
+</div>
+<div class="feedback" data-feedback="b">V = π · 4² · 10 = 160π cm³, afërsisht 502,4 cm³.</div>
+</div>
+
+<div class="question" data-answer="a">
+<h3>19. Një figurë zmadhohet me koeficient 3. Nëse syprina fillestare është 8 cm², sa bëhet syprina e figurës së zmadhuar?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q19" value="a"> 72 cm²</label>
+<label class="option"><input type="radio" name="q19" value="b"> 24 cm²</label>
+<label class="option"><input type="radio" name="q19" value="c"> 48 cm²</label>
+<label class="option"><input type="radio" name="q19" value="d"> 11 cm²</label>
+</div>
+<div class="feedback" data-feedback="a">Syprina shumëzohet me katrorin e koeficientit: 8 · 3² = 72 cm².</div>
+</div>
+
+<div class="question" data-answer="d">
+<h3>20. Në një grup të dhënash, mesatarja është 15. Nëse çdo vlerë rritet me 4, sa bëhet mesatarja e re?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q20" value="a"> 15</label>
+<label class="option"><input type="radio" name="q20" value="b"> 16</label>
+<label class="option"><input type="radio" name="q20" value="c"> 18</label>
+<label class="option"><input type="radio" name="q20" value="d"> 19</label>
+</div>
+<div class="feedback" data-feedback="d">Kur çdo vlerë rritet me 4, edhe mesatarja rritet me 4: 15 + 4 = 19.</div>
+</div>
+
+<div class="question" data-answer="b">
+<h3>21. Në një progresion aritmetik a₁ = 7 dhe d = 5. Sa është kufiza e 15-të?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q21" value="a"> 72</label>
+<label class="option"><input type="radio" name="q21" value="b"> 77</label>
+<label class="option"><input type="radio" name="q21" value="c"> 75</label>
+<label class="option"><input type="radio" name="q21" value="d"> 82</label>
+</div>
+<div class="feedback" data-feedback="b">a₁₅ = 7 + (15 − 1) · 5 = 7 + 70 = 77.</div>
+</div>
+
+<div class="question" data-answer="c">
+<h3>22. Në një kuti ka 3 topa të kuq dhe 2 blu. Zgjidhen dy topa njëri pas tjetrit pa kthim. Sa është probabiliteti që të dy të jenë të kuq?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q22" value="a"> 9/25</label>
+<label class="option"><input type="radio" name="q22" value="b"> 3/5</label>
+<label class="option"><input type="radio" name="q22" value="c"> 3/10</label>
+<label class="option"><input type="radio" name="q22" value="d"> 6/10</label>
+</div>
+<div class="feedback" data-feedback="c">P = (3/5) · (2/4) = 6/20 = 3/10. Pas zgjedhjes së parë mbeten 2 topa të kuq nga 4 topa gjithsej.</div>
+</div>
+
+<div class="question" data-answer="a">
+<h3>23. Në një eksperiment, një ngjarje ndodhi 36 herë në 60 prova. Sa është probabiliteti eksperimental?</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q23" value="a"> 0,6</label>
+<label class="option"><input type="radio" name="q23" value="b"> 0,36</label>
+<label class="option"><input type="radio" name="q23" value="c"> 0,4</label>
+<label class="option"><input type="radio" name="q23" value="d"> 1,6</label>
+</div>
+<div class="feedback" data-feedback="a">Pₑₓₚ = 36/60 = 0,6.</div>
+</div>
+
+<div class="question" data-answer="d">
+<h3>24. Jepet formula v = √(2gh). Nxirr h në varësi të v dhe g.</h3>
+<div class="options">
+<label class="option"><input type="radio" name="q24" value="a"> h = v²g/2</label>
+<label class="option"><input type="radio" name="q24" value="b"> h = 2v/g</label>
+<label class="option"><input type="radio" name="q24" value="c"> h = v/(2g)</label>
+<label class="option"><input type="radio" name="q24" value="d"> h = v²/(2g)</label>
+</div>
+<div class="feedback" data-feedback="d">Duke ngritur në katror: v² = 2gh. Pjesëtojmë me 2g dhe marrim h = v²/(2g).</div>
+</div>
+
+</section>
+
+<div class="actions">
+<button type="button" class="primary" onclick="finishTest()">Përfundo testin</button>
+<button type="button" class="secondary" onclick="resetTest()">Rifillo testin</button>
+</div>
+
+</form>
+
+<section class="result-box" id="resultBox">
+<h2>Rezultati i testit</h2>
+<div class="score" id="score">0/24</div>
+<div class="progress"><span id="progressBar"></span></div>
+<p id="percentage"></p>
+<p class="result-message" id="resultMessage"></p>
+<p id="levelResults"></p>
+<p id="correctionNotice"></p>
+</section>
+
+</main>
+
+<footer>
+EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+const totalQuestions = 24;
+
+function finishTest(){
+  let score = 0;
+  let answered = 0;
+  let levelScores = [0,0,0];
+  let levelTotals = [8,8,8];
+
+  document.querySelectorAll('.question').forEach((question,index)=>{
+    const correct = question.dataset.answer;
+    const selected = question.querySelector('input:checked');
+    const feedback = question.querySelector('.feedback');
+    const options = question.querySelectorAll('.option');
+
+    options.forEach(option=>{
+      option.classList.remove('correct','wrong');
+      const input = option.querySelector('input');
+      if(input.value === correct){
+        option.classList.add('correct');
+      }
+      if(selected && input === selected && input.value !== correct){
+        option.classList.add('wrong');
+      }
+    });
+
+    feedback.classList.add('show');
+
+    if(selected){
+      answered++;
+      if(selected.value === correct){
+        score++;
+        levelScores[Math.floor(index/8)]++;
+        feedback.className='feedback show good';
+        feedback.textContent='Saktë! '+feedback.dataset.feedback;
+      }else{
+        feedback.className='feedback show bad';
+        feedback.textContent='Përgjigjja e saktë është: '+
+          question.querySelector('input[value="'+correct+'"]').parentElement.textContent.trim()+
+          '. '+feedback.dataset.feedback;
+      }
+    }else{
+      feedback.className='feedback show bad';
+      feedback.textContent='Nuk u dha përgjigje. Përgjigjja e saktë është: '+
+        question.querySelector('input[value="'+correct+'"]').parentElement.textContent.trim()+
+        '. '+feedback.dataset.feedback;
+    }
+  });
+
+  const percentage = Math.round(score/totalQuestions*100);
+  let message='';
+
+  if(score<=7) message='Duhet të përsëritësh më shumë temat dhe konceptet bazë.';
+  else if(score<=12) message='Ke njohuri fillestare, por duhet të përforcosh zbatimin e tyre.';
+  else if(score<=17) message='Rezultat i mirë! Vazhdo të punosh me ushtrimet më të vështira.';
+  else if(score<=21) message='Shumë mirë! Ke zotëruar një pjesë të madhe të përmbajtjes.';
+  else message='Shkëlqyeshëm! Ke treguar zotërim shumë të mirë të temave të periudhës.';
+
+  document.getElementById('score').textContent=score+' / '+totalQuestions;
+  document.getElementById('percentage').textContent='Përqindja e përgjigjeve të sakta: '+percentage+'%';
+  document.getElementById('resultMessage').textContent=message;
+  document.getElementById('progressBar').style.width=percentage+'%';
+
+  document.getElementById('levelResults').innerHTML=
+    '<strong>Niveli I:</strong> '+levelScores[0]+'/8 &nbsp; | &nbsp; '+
+    '<strong>Niveli II:</strong> '+levelScores[1]+'/8 &nbsp; | &nbsp; '+
+    '<strong>Niveli III:</strong> '+levelScores[2]+'/8';
+
+  document.getElementById('correctionNotice').textContent=
+    'Pyetje të plotësuara: '+answered+' nga '+totalQuestions+
+    '. Përgjigjet e sakta dhe shpjegimet janë shfaqur më sipër.';
+
+  const result=document.getElementById('resultBox');
+  result.style.display='block';
+  result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function resetTest(){
+  if(!confirm('A dëshiron ta rifillosh testin? Përgjigjet aktuale do të fshihen.')) return;
+
+  document.getElementById('testForm').reset();
+
+  document.querySelectorAll('.question').forEach(question=>{
+    question.querySelectorAll('.option').forEach(option=>{
+      option.classList.remove('correct','wrong');
+    });
+    const feedback=question.querySelector('.feedback');
+    feedback.className='feedback';
+    feedback.textContent=feedback.dataset.feedback;
+  });
+
+  document.getElementById('resultBox').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
