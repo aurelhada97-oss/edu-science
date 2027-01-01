@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë 9 – Formula që përmbajnë katrorë dhe rrënjë katrore. Shpjegime, shembuj të zgjidhur dhe ushtrime.">
+<title>Formula që përmbajnë katrorë dhe rrënjë katrore | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#16845b;
+  --orange:#e58b25;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+header small{display:block;color:#c8d8e9;font-size:12px}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+}
+.hero{
+  background:linear-gradient(125deg,#102b50,#145da0 70%,#1677d2);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"x²   √x   a²+b²";
+  position:absolute;
+  right:4%;
+  top:22px;
+  font-size:clamp(30px,6vw,65px);
+  font-weight:800;
+  color:rgba(255,255,255,.10);
+  transform:rotate(-8deg);
+}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 12px}
+.hero p{max-width:760px;color:#e0efff;margin:0}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#145da0;margin-bottom:7px}
+.formula{
+  background:#edf5ff;
+  border-left:4px solid var(--blue);
+  border-radius:9px;
+  padding:13px 17px;
+  margin:13px 0;
+  font-size:19px;
+  font-weight:700;
+  color:#123d69;
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#eaf8f4;
+  border-left:4px solid var(--green);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:4px solid var(--orange);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.step{
+  padding:12px 15px;
+  margin:10px 0;
+  background:#f7faff;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+.step strong{color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#edf5ff;color:var(--navy)}
+.exercise{
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:10px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+button:hover{background:#105fae}
+.answer{display:none;background:#eaf8f4;padding:12px;border-radius:8px;margin-top:10px}
+input{
+  padding:10px;
+  border:1px solid #b8c9da;
+  border-radius:7px;
+  width:100%;
+  max-width:260px;
+  font-size:16px;
+}
+.quiz-question{padding:15px 0;border-bottom:1px solid var(--border)}
+.quiz-question label{display:block;margin:6px 0}
+.result{font-weight:700;margin-top:15px}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:11px 17px;
+  border-radius:8px;
+}
+footer{
+  text-align:center;
+  background:var(--navy);
+  color:#d5e4f4;
+  padding:22px;
+  margin-top:35px;
+  font-size:13px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin-left:0;margin-right:12px}
+  .card{padding:18px}
+  table{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <small>Shkenca përmes dijes dhe teknologjisë</small>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <h1>Formula që përmbajnë katrorë dhe rrënjë katrore</h1>
+  <p>
+    Mëso si të nxjerrësh një ndryshore nga formula kur ajo paraqitet
+    në katror ose brenda një rrënje katrore.
+  </p>
+</section>
+<main class="container">
+<section class="card">
+<h2>1. Situatë problemore</h2>
+<p>
+Një inxhinier duhet të përcaktojë rrezen e një rrethi, duke ditur
+syprinën e tij. Ai përdor formulën:
+</p>
+<div class="formula">A = πr²</div>
+<p>
+Në këtë formulë, syprina A dhe numri π njihen, ndërsa duhet të
+gjendet rrezja r. Por rrezja është ngritur në katror.
+Si mund ta nxjerrim r nga formula?
+</p>
+<p>
+Për ta zgjidhur, duhet të përdorim veprimet e kundërta:
+fillimisht pjesëtimin dhe më pas rrënjën katrore.
+</p>
+</section>
+<section class="card">
+<h2>2. Rezultatet e të nxënit</h2>
+<p>Në fund të mësimit, nxënësi duhet të jetë në gjendje:</p>
+<ul>
+<li>Të identifikojë ndryshoret që paraqiten në katror ose nën rrënjë katrore.</li>
+<li>Të përdorë rrënjën katrore për të nxjerrë një ndryshore nga formula.</li>
+<li>Të transformojë formula që përmbajnë katrorë.</li>
+<li>Të transformojë formula ku ndryshorja ndodhet brenda rrënjës katrore.</li>
+<li>Të dallojë kur zgjidhja ka dy vlera dhe kur merret vetëm vlera pozitive.</li>
+<li>Të zbatojë transformimin e formulave në situata praktike.</li>
+</ul>
+</section>
+<section class="card">
+<h2>3. Kujtojmë njohuritë paraprake</h2>
+<p>Katrori i një numri është prodhimi i numrit me vetveten.</p>
+<div class="formula">5² = 5 × 5 = 25</div>
+<p>Rrënja katrore është veprimi i kundërt i ngritjes në katror për numrat jonegativë.</p>
+<div class="formula">√25 = 5</div>
+<p>Vëmë re se:</p>
+<div class="formula">5² = 25 &nbsp;&nbsp; dhe &nbsp;&nbsp; √25 = 5</div>
+<div class="warning">
+<strong>Kujdes:</strong> Rrënja katrore √25 është 5, jo ±5.
+Por ekuacioni x² = 25 ka dy zgjidhje: x = 5 dhe x = −5,
+sepse të dy numrat, kur ngrihen në katror, japin 25.
+</div>
+<h3>Rregulla që duhet të mbajmë mend</h3>
+<div class="formula">Nëse x² = a dhe a ≥ 0, atëherë x = ±√a.</div>
+<p>
+Nëse x përfaqëson një madhësi fizike që nuk mund të jetë negative,
+si gjatësia, rrezja ose largësia, merret vetëm zgjidhja pozitive.
+</p>
+</section>
+<section class="card">
+<h2>4. Nxjerrja e ndryshores nga një formulë me katror</h2>
+<p>
+Kur ndryshorja është ngritur në katror, fillimisht e veçojmë
+katrorin e saj dhe pastaj zbatojmë rrënjën katrore në të dy anët.
+</p>
+<h3>Shembulli 1</h3>
+<p>Jepet formula:</p>
+<div class="formula">y = 4x²</div>
+<p>Nxirrni x në varësi të y.</p>
+<div class="step"><strong>Hapi 1.</strong> Pjesëtojmë të dy anët me 4.</div>
+<div class="formula">x² = y/4</div>
+<div class="step"><strong>Hapi 2.</strong> Marrim rrënjën katrore të të dy anëve.</div>
+<div class="formula">x = ±√(y/4)</div>
+<div class="step"><strong>Hapi 3.</strong> Thjeshtojmë shprehjen.</div>
+<div class="formula">x = ±√y / 2</div>
+<p>
+Pra, nëse x mund të jetë pozitiv ose negativ, marrim të dyja zgjidhjet.
+Nëse x është një gjatësi, merret vetëm vlera pozitive.
+</p>
+<h3>Shembulli 2 – Formula e syprinës së rrethit</h3>
+<p>
+Jepet formula e syprinës së rrethit:
+</p>
+<div class="formula">A = πr²</div>
+<p>Nxirrni r në varësi të A dhe π.</p>
+<div class="step"><strong>Hapi 1.</strong> Pjesëtojmë me π.</div>
+<div class="formula">r² = A/π</div>
+<div class="step"><strong>Hapi 2.</strong> Marrim rrënjën katrore.</div>
+<div class="formula">r = ±√(A/π)</div>
+<div class="step"><strong>Hapi 3.</strong> Meqë rrezja është madhësi pozitive:</div>
+<div class="formula">r = √(A/π)</div>
+<div class="note">
+<strong>Përfundim:</strong> Kur ndryshorja paraqet një madhësi
+gjeometrike si rrezja, nuk përdorim vlerën negative.
+</div>
+<h3>Shembulli 3 – Ndryshorja në një shprehje të ngritur në katror</h3>
+<p>Jepet:</p>
+<div class="formula">y = (x − 3)²</div>
+<p>Nxirrni x.</p>
+<div class="step"><strong>Hapi 1.</strong> Marrim rrënjën katrore.</div>
+<div class="formula">x − 3 = ±√y</div>
+<div class="step"><strong>Hapi 2.</strong> Shtojmë 3 në të dy anët.</div>
+<div class="formula">x = 3 ± √y</div>
+<p>
+Pra, kemi dy mundësi:
+</p>
+<div class="formula">x = 3 + √y &nbsp;&nbsp; ose &nbsp;&nbsp; x = 3 − √y</div>
+</section>
+<section class="card">
+<h2>5. Formula që përmbajnë rrënjë katrore</h2>
+<p>
+Kur ndryshorja ndodhet brenda një rrënje katrore, fillimisht
+veçojmë rrënjën në njërën anë të barazimit dhe pastaj ngremë
+të dy anët në katror.
+</p>
+<h3>Shembulli 4</h3>
+<p>Jepet formula:</p>
+<div class="formula">y = √(3x + 1)</div>
+<p>Nxirrni x.</p>
+<div class="step"><strong>Hapi 1.</strong> Formula është tashmë e veçuar për rrënjën.</div>
+<div class="formula">y = √(3x + 1)</div>
+<div class="step"><strong>Hapi 2.</strong> Ngremë të dy anët në katror.</div>
+<div class="formula">y² = 3x + 1</div>
+<div class="step"><strong>Hapi 3.</strong> Zbresim 1.</div>
+<div class="formula">y² − 1 = 3x</div>
+<div class="step"><strong>Hapi 4.</strong> Pjesëtojmë me 3.</div>
+<div class="formula">x = (y² − 1)/3</div>
+<div class="warning">
+<strong>Kusht:</strong> Meqë rrënja katrore jep vlerë jonegative,
+duhet të kemi y ≥ 0. Gjithashtu, shprehja nën rrënjë duhet të jetë
+jonegative: 3x + 1 ≥ 0.
+</div>
+<h3>Shembulli 5 – Rrënja në emërues</h3>
+<p>Jepet formula:</p>
+<div class="formula">T = 2π√(l/g)</div>
+<p>Nxirrni l në varësi të T, π dhe g.</p>
+<div class="step"><strong>Hapi 1.</strong> Pjesëtojmë të dy anët me 2π.</div>
+<div class="formula">T/(2π) = √(l/g)</div>
+<div class="step"><strong>Hapi 2.</strong> Ngremë të dy anët në katror.</div>
+<div class="formula">T²/(4π²) = l/g</div>
+<div class="step"><strong>Hapi 3.</strong> Shumëzojmë me g.</div>
+<div class="formula">l = gT²/(4π²)</div>
+<p>
+Kështu kemi nxjerrë gjatësinë l nga formula.
+</p>
+</section>
+<section class="card">
+<h2>6. Zbatim praktik – Gjetja e rrezes së një rrethi</h2>
+<p>
+Një rreth ka syprinën 78,5 cm². Gjeni rrezen e tij.
+Përdorni π ≈ 3,14.
+</p>
+<div class="step"><strong>Të dhënat:</strong></div>
+<ul>
+<li>A = 78,5 cm²</li>
+<li>π = 3,14</li>
+<li>r = ?</li>
+</ul>
+<div class="step"><strong>Formula:</strong></div>
+<div class="formula">A = πr²</div>
+<div class="step"><strong>Veçojmë r:</strong></div>
+<div class="formula">r = √(A/π)</div>
+<div class="step"><strong>Zëvendësojmë:</strong></div>
+<div class="formula">r = √(78,5/3,14)</div>
+<div class="formula">r = √25 = 5 cm</div>
+<div class="note">
+<strong>Përgjigjja:</strong> Rrezja e rrethit është 5 cm.
+</div>
+</section>
+<section class="card">
+<h2>7. Gabime të zakonshme</h2>
+<table>
+<tr>
+<th>Gabimi</th>
+<th>Veprimi i saktë</th>
+</tr>
+<tr>
+<td>√x² = ±x në çdo rast</td>
+<td>√x² = |x|. Ndërsa zgjidhja e x² = a është x = ±√a.</td>
+</tr>
+<tr>
+<td>Harrohet të ngrihen të dy anët në katror.</td>
+<td>Kur veçojmë rrënjën, ngremë të dy anët në katror.</td>
+</tr>
+<tr>
+<td>Merret rrënja vetëm e një pjese të shprehjes.</td>
+<td>Rrënja duhet të përfshijë të gjithë shprehjen që ndodhet nën shenjën e saj.</td>
+</tr>
+<tr>
+<td>Pranohet rrënja e një numri negativ në numrat realë.</td>
+<td>Shprehja nën rrënjë katrore duhet të jetë ≥ 0.</td>
+</tr>
+</table>
+</section>
+<section class="card">
+<h2>8. Ushtrime për përforcim</h2>
+<h3>Niveli I – Zbatimi i rregullave</h3>
+<div class="exercise">
+<strong>1.</strong> Nga formula y = 9x², nxirrni x.
+<button onclick="toggle('a1')">Shfaq zgjidhjen</button>
+<div class="answer" id="a1">
+y = 9x²<br>
+x² = y/9<br>
+<strong>x = ±√y/3</strong>
+</div>
+</div>
+<div class="exercise">
+<strong>2.</strong> Nga formula A = πr², nxirrni r.
+<button onclick="toggle('a2')">Shfaq zgjidhjen</button>
+<div class="answer" id="a2">
+A/π = r²<br>
+<strong>r = √(A/π)</strong>, sepse rrezja është pozitive.
+</div>
+</div>
+<div class="exercise">
+<strong>3.</strong> Nga formula y = √(x + 7), nxirrni x.
+<button onclick="toggle('a3')">Shfaq zgjidhjen</button>
+<div class="answer" id="a3">
+y² = x + 7<br>
+<strong>x = y² − 7</strong>, me kushtin y ≥ 0.
+</div>
+</div>
+<h3>Niveli II – Zbatim dhe arsyetim</h3>
+<div class="exercise">
+<strong>4.</strong> Nga formula P = 5(a − 2)², nxirrni a.
+<button onclick="toggle('a4')">Shfaq zgjidhjen</button>
+<div class="answer" id="a4">
+P/5 = (a − 2)²<br>
+a − 2 = ±√(P/5)<br>
+<strong>a = 2 ± √(P/5)</strong>
+</div>
+</div>
+<div class="exercise">
+<strong>5.</strong> Nga formula y = √(2x − 5), nxirrni x.
+<button onclick="toggle('a5')">Shfaq zgjidhjen</button>
+<div class="answer" id="a5">
+y² = 2x − 5<br>
+y² + 5 = 2x<br>
+<strong>x = (y² + 5)/2</strong>, me y ≥ 0.
+</div>
+</div>
+<div class="exercise">
+<strong>6.</strong> Nga formula v = √(2gh), nxirrni h.
+<button onclick="toggle('a6')">Shfaq zgjidhjen</button>
+<div class="answer" id="a6">
+v² = 2gh<br>
+<strong>h = v²/(2g)</strong>, për g ≠ 0.
+</div>
+</div>
+<h3>Niveli III – Sfida</h3>
+<div class="exercise">
+<strong>7.</strong> Nga formula y = √((x − 4)/3), nxirrni x.
+<button onclick="toggle('a7')">Shfaq zgjidhjen</button>
+<div class="answer" id="a7">
+y² = (x − 4)/3<br>
+3y² = x − 4<br>
+<strong>x = 3y² + 4</strong>, me y ≥ 0.
+</div>
+</div>
+<div class="exercise">
+<strong>8.</strong> Nga formula T = 2π√(m/k), nxirrni k.
+<button onclick="toggle('a8')">Shfaq zgjidhjen</button>
+<div class="answer" id="a8">
+T/(2π) = √(m/k)<br>
+T²/(4π²) = m/k<br>
+kT² = 4π²m<br>
+<strong>k = 4π²m/T²</strong>, për T ≠ 0.
+</div>
+</div>
+<div class="exercise">
+<strong>9.</strong> Një katror ka syprinën 144 cm². Gjeni gjatësinë e brinjës së tij.
+<button onclick="toggle('a9')">Shfaq zgjidhjen</button>
+<div class="answer" id="a9">
+A = a²<br>
+a = √A = √144<br>
+<strong>a = 12 cm</strong>.
+</div>
+</div>
+</section>
+<section class="card">
+<h2>9. Kontrollo njohuritë</h2>
+<p>Zgjidhni alternativën e saktë për secilën pyetje.</p>
+<form id="quiz">
+<div class="quiz-question">
+<strong>1. Nëse x² = 49, atëherë:</strong>
+<label><input type="radio" name="q1" value="a"> x = 7</label>
+<label><input type="radio" name="q1" value="b"> x = ±7</label>
+<label><input type="radio" name="q1" value="c"> x = 49</label>
+</div>
+<div class="quiz-question">
+<strong>2. Nga y = 4x², nxjerrja e x jep:</strong>
+<label><input type="radio" name="q2" value="a"> x = ±√y/2</label>
+<label><input type="radio" name="q2" value="b"> x = √(4y)</label>
+<label><input type="radio" name="q2" value="c"> x = y/4</label>
+</div>
+<div class="quiz-question">
+<strong>3. Nga y = √(x + 5), marrim:</strong>
+<label><input type="radio" name="q3" value="a"> x = √y − 5</label>
+<label><input type="radio" name="q3" value="b"> x = y² + 5</label>
+<label><input type="radio" name="q3" value="c"> x = y² − 5</label>
+</div>
+<div class="quiz-question">
+<strong>4. Nga A = πr², r është:</strong>
+<label><input type="radio" name="q4" value="a"> r = A/π</label>
+<label><input type="radio" name="q4" value="b"> r = √(A/π)</label>
+<label><input type="radio" name="q4" value="c"> r = π/A</label>
+</div>
+<div class="quiz-question">
+<strong>5. Nga T = 2π√(l/g), gjatësia l është:</strong>
+<label><input type="radio" name="q5" value="a"> l = gT²/(4π²)</label>
+<label><input type="radio" name="q5" value="b"> l = 2πg/T</label>
+<label><input type="radio" name="q5" value="c"> l = T²/(2πg)</label>
+</div>
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<div class="result" id="result"></div>
+</form>
+</section>
+<section class="card">
+<h2>10. Përmbledhje</h2>
+<ul>
+<li>Për të hequr katrorin e një ndryshoreje, përdorim rrënjën katrore.</li>
+<li>Ekuacioni x² = a ka dy zgjidhje reale kur a është pozitiv: x = ±√a.</li>
+<li>Rrënja katrore √a paraqet vlerën jonegative.</li>
+<li>Për të hequr rrënjën katrore nga një formulë, ngremë të dy anët në katror.</li>
+<li>Duhet të kontrollojmë kushtet e përcaktimit të formulës dhe kuptimin e ndryshoreve.</li>
+</ul>
+<div class="note">
+<strong>Mbaj mend:</strong> Mos e zbato mekanikisht shenjën ±.
+Përdore kur zgjidh ekuacionin e një katrori dhe kontrollo nëse
+ndryshorja përfaqëson një madhësi që mund të jetë negative.
+</div>
+</section>
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë Klasa 9</a>
+</main>
+<footer>
+EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar nga Aurel Hada
+</footer>
+<script>
+function toggle(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+  const answers={q1:"b",q2:"a",q3:"c",q4:"b",q5:"a"};
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("result");
+  if(unanswered>0){
+    result.textContent="Plotësoni të gjitha pyetjet. Keni lënë pa përgjigje "+unanswered+" pyetje.";
+    result.style.color="#b45309";
+    return;
+  }
+  result.textContent="Rezultati juaj: "+score+" nga 5 pikë.";
+  result.style.color=score>=4?"#16845b":"#b45309";
+}
+</script>
+</body>
+</html>
