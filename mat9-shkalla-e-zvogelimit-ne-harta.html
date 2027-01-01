@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë 9 – Shkalla e zvogëlimit në harta. Raporti i shkallës, largësitë reale, ushtrime dhe simulime interaktive.">
+<title>Shkalla e zvogëlimit në harta | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --white:#fff;
+  --text:#26384d;
+  --muted:#66788d;
+  --border:#dce7f1;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:800;
+}
+.logo{
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:var(--cyan);
+  color:var(--navy);
+  font-size:24px;
+}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+  color:white;text-decoration:none;
+  font-size:14px;font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#102b50,#145b9e 65%,#1684c5);
+  color:white;
+  padding:55px 7% 60px;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:270px;height:270px;
+  border:2px solid rgba(69,214,197,.2);
+  border-radius:50%;
+  right:7%;top:-100px;
+}
+.hero:after{
+  content:"1 : 50 000";
+  position:absolute;
+  right:8%;bottom:15px;
+  color:rgba(255,255,255,.09);
+  font-size:clamp(28px,6vw,65px);
+  font-weight:800;
+  transform:rotate(-12deg);
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:680px;color:#e2efff;font-size:17px}
+.hero-symbols{
+  margin-top:22px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.hero-symbols span{
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);
+  padding:7px 13px;border-radius:20px;
+  font-size:14px;
+}
+.container{max-width:1100px;margin:auto;padding:30px 5% 60px}
+.back{
+  display:inline-block;
+  color:var(--blue);
+  font-weight:700;
+  text-decoration:none;
+  margin-bottom:20px;
+}
+.back:hover{text-decoration:underline}
+.section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:var(--shadow);
+}
+.section h2{
+  color:var(--navy);
+  margin:0 0 15px;
+  font-size:25px;
+}
+.section h3{color:#145b9e;margin-top:23px}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  padding:14px 17px;
+  border-radius:8px;
+  margin:15px 0;
+  font-size:17px;
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#e9faf7;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff6e7;
+  border-left:4px solid #e6a23c;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin:17px 0;
+}
+.mini-card{
+  background:#f7faff;
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:13px;
+}
+.mini-card h3{margin:0 0 8px;font-size:18px}
+.mini-card .symbol{
+  font-size:27px;color:var(--blue);font-weight:800;
+}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{
+  counter-increment:step;
+  position:relative;
+  padding:12px 12px 12px 53px;
+  margin:9px 0;
+  background:#f6f9fd;
+  border-radius:10px;
+}
+.steps li:before{
+  content:counter(step);
+  position:absolute;left:12px;top:10px;
+  width:28px;height:28px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--blue);color:white;font-weight:bold;
+}
+.diagram{
+  display:block;
+  width:100%;
+  max-width:620px;
+  height:auto;
+  margin:18px auto;
+  background:#fbfdff;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.simulator{
+  background:#f6faff;
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:14px;
+  margin:18px 0;
+}
+.simulator h3{margin-top:0}
+.controls{
+  display:flex;gap:15px;flex-wrap:wrap;
+  align-items:center;margin:12px 0;
+}
+.control{flex:1 1 190px;min-width:160px}
+.control label{
+  display:block;font-weight:700;
+  color:var(--navy);font-size:14px;
+}
+input[type=range]{width:100%;accent-color:var(--blue);margin-top:8px}
+input[type=number],select{
+  width:100%;
+  padding:10px;
+  border:1px solid #bdcede;
+  border-radius:8px;
+  font-size:15px;
+  background:white;
+  color:var(--text);
+}
+button{
+  border:0;border-radius:9px;
+  padding:10px 15px;
+  background:var(--blue);color:white;
+  font-weight:700;cursor:pointer;
+  font-size:14px;
+}
+button:hover{background:#0d5fae}
+button.secondary{background:var(--navy)}
+button.light{background:#e1edf8;color:var(--navy)}
+.sim-status{
+  background:white;border:1px solid var(--border);
+  border-radius:9px;padding:12px;margin-top:12px;
+  min-height:48px;
+}
+.map-svg{
+  display:block;width:100%;height:auto;
+  background:#fff;border:1px solid var(--border);
+  border-radius:10px;
+}
+.solution{
+  background:#f8fbff;border:1px solid var(--border);
+  padding:16px;border-radius:12px;margin:13px 0;
+}
+.solution strong{color:var(--navy)}
+.exercise{
+  padding:15px 17px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  margin:12px 0;
+  background:#fff;
+}
+.exercise h4{margin:0 0 8px;color:#145b9e}
+.answer{
+  display:none;
+  margin-top:10px;
+  padding:10px 12px;
+  background:#e9faf7;
+  border-radius:8px;
+}
+.show-answer{margin-top:8px}
+.quiz-question{
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+.quiz-question p{font-weight:700}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{
+  margin-top:17px;padding:15px;
+  border-radius:10px;display:none;
+  font-weight:700;
+}
+.summary li{margin:7px 0}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  font-size:14px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:center;
+}
+th{background:#edf6ff;color:var(--navy)}
+footer{
+  background:var(--navy);color:#dceaff;
+  text-align:center;padding:25px 15px;
+  font-size:14px;
+}
+@media(max-width:600px){
+  header{padding:13px 5%}
+  nav{gap:10px}
+  nav a{font-size:12px}
+  .hero{padding:38px 6% 45px}
+  .container{padding:20px 4% 40px}
+  .section{padding:18px}
+  .section h2{font-size:22px}
+  .controls{gap:9px}
+  table{font-size:12px}
+  th,td{padding:7px 5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">∑</div>
+    <div>EDU <span>SCIENCE</span></div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Matematikë · Klasa 9 · Kapitulli 1</div>
+    <h1>Shkalla e zvogëlimit në harta</h1>
+    <p>
+      Si paraqiten largësitë reale në një hartë? Mëso të
+      përdorësh shkallën, të llogaritësh distancat dhe të
+      interpretosh përpjesëtimet në harta e plane.
+    </p>
+    <div class="hero-symbols">
+      <span>Shkalla 1 : n</span>
+      <span>Largësia në hartë</span>
+      <span>Largësia reale</span>
+      <span>Përpjesëtimi</span>
+    </div>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+<section class="section">
+  <h2>1. Çfarë është shkalla e hartës?</h2>
+  <p>
+    Një hartë është paraqitje e zvogëluar e një territori
+    ose e një pjese të sipërfaqes së Tokës. Meqë largësitë
+    reale janë shumë më të mëdha se ato që mund të paraqiten
+    në letër ose në ekran, përdorim një raport të caktuar
+    zvogëlimi.
+  </p>
+  <p>
+    <strong>Shkalla e hartës</strong> është raporti ndërmjet
+    një largësie të matur në hartë dhe largësisë përkatëse
+    reale, të shprehura fillimisht në të njëjtën njësi matëse.
+  </p>
+  <div class="formula">
+    Shkalla = Largësia në hartë : Largësia reale
+  </div>
+  <p>
+    Shkalla zakonisht shkruhet në formën 1 : n. Kjo do të
+    thotë se një njësi gjatësie në hartë përfaqëson n njësi
+    të së njëjtës gjatësi në terren.
+  </p>
+  <div class="note">
+    <strong>Shembull:</strong> Shkalla 1 : 50 000 do të thotë
+    se 1 cm në hartë përfaqëson 50 000 cm në terren,
+    pra 500 m ose 0,5 km.
+  </div>
+  <h3>Çfarë duhet të dallojmë?</h3>
+  <div class="grid">
+    <div class="mini-card">
+      <div class="symbol">dₕ</div>
+      <h3>Largësia në hartë</h3>
+      <p>Gjatësia që matim me vizore në hartë.</p>
+    </div>
+    <div class="mini-card">
+      <div class="symbol">dᵣ</div>
+      <h3>Largësia reale</h3>
+      <p>Gjatësia përkatëse në terren.</p>
+    </div>
+    <div class="mini-card">
+      <div class="symbol">1 : n</div>
+      <h3>Shkalla</h3>
+      <p>Raporti që lidh dy largësitë.</p>
+    </div>
+  </div>
+  <svg class="diagram" viewBox="0 0 600 210" role="img" aria-label="Krahasimi i largësisë në hartë me largësinë reale">
+    <rect x="20" y="18" width="560" height="174" rx="12" fill="#f7faff"/>
+    <text x="45" y="48" font-size="15" fill="#102b50" font-weight="bold">Në hartë</text>
+    <line x1="65" y1="85" x2="255" y2="85" stroke="#1677d2" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="65" cy="85" r="6" fill="#102b50"/>
+    <circle cx="255" cy="85" r="6" fill="#102b50"/>
+    <text x="160" y="112" text-anchor="middle" font-size="14" fill="#102b50">4 cm</text>
+    <text x="45" y="145" font-size="15" fill="#102b50" font-weight="bold">Në terren</text>
+    <line x1="65" y1="168" x2="500" y2="168" stroke="#45b99e" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="65" cy="168" r="6" fill="#102b50"/>
+    <circle cx="500" cy="168" r="6" fill="#102b50"/>
+    <text x="282" y="155" text-anchor="middle" font-size="14" fill="#102b50">2 km</text>
+  </svg>
+</section>
+<section class="section">
+  <h2>2. Si interpretohet shkalla 1 : n?</h2>
+  <p>
+    Në shkallën 1 : 100 000, çdo 1 cm në hartë përfaqëson
+    100 000 cm në terren.
+  </p>
+  <p>Duhet të kthejmë centimetrat në kilometra:</p>
+  <div class="formula">
+    100 000 cm = 1 000 m = 1 km
+  </div>
+  <p>
+    Prandaj shkalla 1 : 100 000 mund të interpretohet
+    edhe kështu: 1 cm në hartë përfaqëson 1 km në terren.
+  </p>
+  <h3>Disa shkallë të zakonshme</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Shkalla</th>
+        <th>1 cm në hartë përfaqëson</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 : 10 000</td><td>100 m</td></tr>
+      <tr><td>1 : 25 000</td><td>250 m</td></tr>
+      <tr><td>1 : 50 000</td><td>500 m</td></tr>
+      <tr><td>1 : 100 000</td><td>1 km</td></tr>
+      <tr><td>1 : 200 000</td><td>2 km</td></tr>
+      <tr><td>1 : 500 000</td><td>5 km</td></tr>
+      <tr><td>1 : 1 000 000</td><td>10 km</td></tr>
+    </tbody>
+  </table>
+  <div class="warning">
+    Shkalla 1 : 10 000 është shkallë më e madhe se 1 : 100 000.
+    Në hartën me shkallë 1 : 10 000 paraqiten më shumë hollësi
+    të një territori më të vogël.
+  </div>
+</section>
+<section class="section">
+  <h2>3. Llogaritja e largësisë reale</h2>
+  <p>
+    Nëse njohim shkallën dhe largësinë e matur në hartë,
+    mund të gjejmë largësinë reale.
+  </p>
+  <div class="formula">
+    dᵣ = dₕ · n
+  </div>
+  <p>
+    Ku dᵣ është largësia reale, dₕ është largësia në hartë
+    dhe n është numri i shkallës.
+  </p>
+  <h3>Shembull i shpjeguar</h3>
+  <p>
+    Në një hartë me shkallë 1 : 50 000, largësia ndërmjet
+    dy fshatrave është 6 cm. Gjeni largësinë reale.
+  </p>
+  <div class="solution">
+    <strong>Hapi 1 – Të dhënat</strong>
+    <p>dₕ = 6 cm</p>
+    <p>Shkalla = 1 : 50 000</p>
+    <strong>Hapi 2 – Zbatojmë formulën</strong>
+    <p>dᵣ = 6 · 50 000 = 300 000 cm</p>
+    <strong>Hapi 3 – Kthejmë njësitë</strong>
+    <p>300 000 cm = 3 000 m = 3 km</p>
+    <strong>Përgjigje:</strong>
+    Largësia reale është 3 km.
+  </div>
+</section>
+<section class="section">
+  <h2>4. Llogaritja e largësisë në hartë</h2>
+  <p>
+    Nëse njohim largësinë reale dhe shkallën, mund të
+    përcaktojmë sa centimetra duhet të masim në hartë.
+  </p>
+  <div class="formula">
+    dₕ = dᵣ : n
+  </div>
+  <p>
+    Kujdes: para se të pjesëtojmë, largësia reale duhet
+    të shprehet në të njëjtën njësi matëse me largësinë
+    që kërkojmë në hartë.
+  </p>
+  <div class="solution">
+    <strong>Shembull:</strong>
+    <p>
+      Largësia reale ndërmjet dy qyteteve është 18 km.
+      Në çfarë largësie do të paraqiten ato në një hartë
+      me shkallë 1 : 300 000?
+    </p>
+    <p><strong>Hapi 1:</strong> Kthejmë kilometrat në centimetra.</p>
+    <p>18 km = 1 800 000 cm.</p>
+    <p><strong>Hapi 2:</strong> Përdorim formulën.</p>
+    <p>dₕ = 1 800 000 : 300 000 = 6 cm.</p>
+    <p><strong>Përgjigje:</strong> Në hartë largësia është 6 cm.</p>
+  </div>
+</section>
+<section class="section">
+  <h2>5. Gjetja e shkallës së hartës</h2>
+  <p>
+    Ndonjëherë njohim largësinë në hartë dhe largësinë reale,
+    por nuk e dimë shkallën. Në këtë rast llogarisim raportin
+    ndërmjet tyre.
+  </p>
+  <div class="formula">
+    Shkalla = dₕ : dᵣ
+  </div>
+  <div class="solution">
+    <strong>Shembull:</strong>
+    <p>
+      Dy pika janë 5 cm larg njëra-tjetrës në hartë.
+      Largësia reale ndërmjet tyre është 2,5 km.
+      Gjeni shkallën e hartës.
+    </p>
+    <p><strong>Hapi 1:</strong> Shprehim largësinë reale në cm.</p>
+    <p>2,5 km = 250 000 cm.</p>
+    <p><strong>Hapi 2:</strong> Formojmë raportin.</p>
+    <p>5 : 250 000.</p>
+    <p><strong>Hapi 3:</strong> Thjeshtojmë raportin duke pjesëtuar të dy numrat me 5.</p>
+    <p>1 : 50 000.</p>
+    <p><strong>Përgjigje:</strong> Shkalla është 1 : 50 000.</p>
+  </div>
+</section>
+<section class="section">
+  <h2>6. Simulim interaktiv – Ndrysho shkallën e hartës</h2>
+  <p>
+    Përdor rrëshqitësin për të ndryshuar shkallën.
+    Vëzhgo se si ndryshon gjatësia e segmentit në hartë,
+    ndërsa largësia reale mbetet e pandryshuar.
+  </p>
+  <div class="simulator">
+    <h3>Laboratori i shkallës</h3>
+    <div class="controls">
+      <div class="control">
+        <label for="scaleSlider">Emëruesi i shkallës: 1 : <strong id="scaleValue">100 000</strong></label>
+        <input type="range" id="scaleSlider" min="10000" max="500000" step="10000" value="100000">
+      </div>
+      <div class="control">
+        <label for="realDistance">Largësia reale (km)</label>
+        <input type="number" id="realDistance" min="0.1" max="1000" step="0.1" value="5">
+      </div>
+    </div>
+    <svg class="map-svg" viewBox="0 0 520 190" role="img" aria-label="Paraqitja e largësisë në hartë sipas shkallës">
+      <rect x="15" y="15" width="490" height="160" rx="10" fill="#edf6ff"/>
+      <path d="M30 45 Q120 20 190 48 T350 45 T490 55" fill="none" stroke="#b7d9c9" stroke-width="2"/>
+      <path d="M30 140 Q120 110 220 140 T490 125" fill="none" stroke="#b7d9c9" stroke-width="2"/>
+      <path d="M60 30 L100 160 M420 30 L380 160" stroke="#d1dfeb" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="55" cy="95" r="7" fill="#1677d2"/>
+      <circle cx="465" cy="95" r="7" fill="#1677d2"/>
+      <text x="55" y="80" text-anchor="middle" font-size="13" fill="#102b50" font-weight="bold">A</text>
+      <text x="465" y="80" text-anchor="middle" font-size="13" fill="#102b50" font-weight="bold">B</text>
+      <line id="mapLine" x1="55" y1="95" x2="260" y2="95" stroke="#1677d2" stroke-width="5" stroke-linecap="round"/>
+      <text x="260" y="125" text-anchor="middle" font-size="13" fill="#102b50" id="mapDistanceLabel">5 cm</text>
+    </svg>
+    <div class="sim-status" id="scaleResult"></div>
+    <div class="note">
+      Kur emëruesi i shkallës rritet, e njëjta largësi reale
+      zë më pak hapësirë në hartë.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>7. Simulim interaktiv – Llogarit largësitë</h2>
+  <p>
+    Zgjidh një shkallë dhe ndrysho largësinë e matur në hartë.
+    Simulimi llogarit automatikisht largësinë reale.
+  </p>
+  <div class="simulator">
+    <h3>Llogaritësi i largësisë reale</h3>
+    <div class="controls">
+      <div class="control">
+        <label for="scaleSelect">Zgjidh shkallën</label>
+        <select id="scaleSelect">
+          <option value="10000">1 : 10 000</option>
+          <option value="25000">1 : 25 000</option>
+          <option value="50000">1 : 50 000</option>
+          <option value="100000" selected>1 : 100 000</option>
+          <option value="200000">1 : 200 000</option>
+          <option value="500000">1 : 500 000</option>
+          <option value="1000000">1 : 1 000 000</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="mapCm">Largësia në hartë (cm)</label>
+        <input type="number" id="mapCm" min="0" max="1000" step="0.1" value="4">
+      </div>
+    </div>
+    <div class="sim-status" id="distanceResult"></div>
+  </div>
+</section>
+<section class="section">
+  <h2>8. Shkalla grafike</h2>
+  <p>
+    Përveç shkallës numerike, hartat mund të paraqesin edhe
+    shkallën grafike. Ajo është një vijë e ndarë në segmente
+    që tregojnë largësi të caktuara reale.
+  </p>
+  <p>
+    Për shembull, një shkallë grafike mund të tregojë se
+    çdo segment prej 1 cm në hartë përfaqëson 1 km në terren.
+    Kjo mënyrë është e dobishme sepse mund të përdoret edhe
+    kur harta zmadhohet ose zvogëlohet në mënyrë proporcionale.
+  </p>
+  <svg class="diagram" viewBox="0 0 600 170" role="img" aria-label="Shembull i shkallës grafike">
+    <text x="300" y="35" text-anchor="middle" font-size="16" fill="#102b50" font-weight="bold">Shkalla grafike – 1 cm përfaqëson 1 km</text>
+    <rect x="75" y="65" width="90" height="28" fill="#102b50"/>
+    <rect x="165" y="65" width="90" height="28" fill="#fff" stroke="#102b50" stroke-width="2"/>
+    <rect x="255" y="65" width="90" height="28" fill="#102b50"/>
+    <rect x="345" y="65" width="90" height="28" fill="#fff" stroke="#102b50" stroke-width="2"/>
+    <rect x="435" y="65" width="90" height="28" fill="#102b50"/>
+    <g fill="#102b50" font-size="13" text-anchor="middle">
+      <text x="75" y="115">0</text>
+      <text x="165" y="115">1</text>
+      <text x="255" y="115">2</text>
+      <text x="345" y="115">3</text>
+      <text x="435" y="115">4</text>
+      <text x="525" y="115">5 km</text>
+    </g>
+  </svg>
+  <div class="note">
+    Shkalla numerike paraqet raportin me numra, ndërsa
+    shkalla grafike e paraqet atë me një vijë të ndarë
+    në segmente.
+  </div>
+</section>
+<section class="section">
+  <h2>9. Shembuj të zgjidhur</h2>
+  <div class="solution">
+    <strong>Shembulli 1 – Largësia reale</strong>
+    <p>
+      Në një hartë me shkallë 1 : 25 000, largësia ndërmjet
+      dy pikave është 8 cm. Gjeni largësinë reale në metra.
+    </p>
+    <p>dᵣ = 8 · 25 000 = 200 000 cm.</p>
+    <p>200 000 cm = 2 000 m.</p>
+    <p><strong>Përgjigje: 2 000 m.</strong></p>
+  </div>
+  <div class="solution">
+    <strong>Shembulli 2 – Largësia në hartë</strong>
+    <p>
+      Largësia reale ndërmjet dy vendbanimeve është 36 km.
+      Harta ka shkallë 1 : 600 000. Gjeni largësinë në hartë.
+    </p>
+    <p>36 km = 3 600 000 cm.</p>
+    <p>dₕ = 3 600 000 : 600 000 = 6 cm.</p>
+    <p><strong>Përgjigje: 6 cm.</strong></p>
+  </div>
+  <div class="solution">
+    <strong>Shembulli 3 – Gjetja e shkallës</strong>
+    <p>
+      Në hartë, largësia ndërmjet dy qyteteve është 7 cm,
+      ndërsa largësia reale është 14 km. Gjeni shkallën.
+    </p>
+    <p>14 km = 1 400 000 cm.</p>
+    <p>Shkalla = 7 : 1 400 000.</p>
+    <p>Thjeshtojmë me 7: 1 : 200 000.</p>
+    <p><strong>Përgjigje: 1 : 200 000.</strong></p>
+  </div>
+  <div class="solution">
+    <strong>Shembulli 4 – Krahasimi i dy hartave</strong>
+    <p>
+      Një territor paraqitet në dy harta. Harta A ka shkallë
+      1 : 50 000, ndërsa harta B ka shkallë 1 : 200 000.
+      Cila hartë paraqet më shumë hollësi?
+    </p>
+    <p>
+      Harta A ka emërues më të vogël. Për të njëjtën largësi
+      reale, largësia në hartën A është katër herë më e madhe
+      se në hartën B.
+    </p>
+    <p>
+      Prandaj harta A paraqet më shumë hollësi të një zone
+      më të vogël.
+    </p>
+    <p><strong>Përgjigje: Harta A.</strong></p>
+  </div>
+</section>
+<section class="section">
+  <h2>10. Ushtrime për përforcimin e njohurive</h2>
+  <h3>Niveli bazë</h3>
+  <div class="exercise">
+    <h4>1. Interpretoni shkallën</h4>
+    <p>
+      Çfarë largësie reale përfaqëson 1 cm në një hartë
+      me shkallë 1 : 75 000? Shpreheni në metra.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a1')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a1">
+      75 000 cm = 750 m. Pra, 1 cm në hartë përfaqëson 750 m në terren.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>2. Llogaritni largësinë reale</h4>
+    <p>
+      Në një hartë me shkallë 1 : 40 000, largësia
+      ndërmjet dy pikave është 5 cm. Gjeni largësinë reale.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a2">
+      dᵣ = 5 · 40 000 = 200 000 cm = 2 000 m = 2 km.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>3. Kthimi i njësive</h4>
+    <p>
+      Shprehni 450 000 cm në metra dhe kilometra.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a3')">Shfaq përgjigjen</button>
+    <div class="answer" id="a3">
+      450 000 cm = 4 500 m = 4,5 km.
+    </div>
+  </div>
+  <h3>Niveli mesatar</h3>
+  <div class="exercise">
+    <h4>4. Gjeni largësinë në hartë</h4>
+    <p>
+      Largësia reale është 24 km. Shkalla e hartës është
+      1 : 400 000. Sa centimetra do të jetë largësia në hartë?
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a4')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a4">
+      24 km = 2 400 000 cm.
+      dₕ = 2 400 000 : 400 000 = 6 cm.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>5. Gjeni shkallën</h4>
+    <p>
+      Largësia në hartë është 4 cm, ndërsa largësia reale
+      është 8 km. Përcaktoni shkallën.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a5')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a5">
+      8 km = 800 000 cm.
+      Shkalla = 4 : 800 000 = 1 : 200 000.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>6. Krahasim</h4>
+    <p>
+      Në cilën hartë një largësi reale prej 10 km paraqitet
+      me segment më të gjatë: në hartën me shkallë 1 : 50 000
+      apo 1 : 250 000? Sa është ndryshimi?
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a6')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a6">
+      10 km = 1 000 000 cm.
+      Në hartën 1 : 50 000: 1 000 000 : 50 000 = 20 cm.
+      Në hartën 1 : 250 000: 1 000 000 : 250 000 = 4 cm.
+      Ndryshimi është 16 cm. Segmenti është më i gjatë në hartën 1 : 50 000.
+    </div>
+  </div>
+  <h3>Niveli i avancuar</h3>
+  <div class="exercise">
+    <h4>7. Problem me dy shkallë</h4>
+    <p>
+      Një largësi paraqitet me 12 cm në hartën A me shkallë
+      1 : 150 000. Në hartën B, e njëjta largësi paraqitet
+      me një segment 6 cm. Gjeni shkallën e hartës B.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a7')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a7">
+      Largësia reale:
+      12 · 150 000 = 1 800 000 cm.
+      Shkalla B = 6 : 1 800 000 = 1 : 300 000.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>8. Problem me përpjesëtim</h4>
+    <p>
+      Në një hartë me shkallë 1 : 80 000, rruga A–B është
+      3,5 cm dhe rruga B–C është 6,25 cm. Gjeni largësinë
+      reale A–C nëse rruga përshkon segmentet A–B dhe B–C
+      pa ndryshuar drejtim.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a8')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a8">
+      Në hartë: 3,5 + 6,25 = 9,75 cm.
+      Në terren: 9,75 · 80 000 = 780 000 cm = 7,8 km.
+    </div>
+  </div>
+  <div class="exercise">
+    <h4>9. Arsyetim kritik</h4>
+    <p>
+      Një nxënës thotë: "Harta me shkallë 1 : 500 000 është
+      më e madhe se harta me shkallë 1 : 50 000, sepse
+      numri 500 000 është më i madh." A është i saktë?
+      Argumentoni.
+    </p>
+    <button class="light show-answer" onclick="toggleAnswer('a9')">Shfaq argumentimin</button>
+    <div class="answer" id="a9">
+      Jo. Në hartografi, shkalla 1 : 50 000 quhet shkallë më e madhe
+      se 1 : 500 000, sepse paraqet njësi më të mëdha të largësisë
+      reale në të njëjtën gjatësi në hartë dhe lejon më shumë hollësi.
+      Emëruesi më i vogël nënkupton shkallë më të madhe.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>11. Situatë problemore – Planifikimi i një udhëtimi</h2>
+  <p>
+    Një grup nxënësish po planifikon një udhëtim nga shkolla
+    drejt një qendre muzeale. Në hartën me shkallë 1 : 100 000,
+    rruga e matur me vizore është 8,4 cm.
+  </p>
+  <ol>
+    <li>Gjeni largësinë reale në kilometra.</li>
+    <li>Nëse grupi ecën me shpejtësi mesatare 4,2 km/orë, sa kohë i duhet për të përshkuar rrugën?</li>
+    <li>Nëse në një hartë tjetër shkalla është 1 : 200 000, sa centimetra do të jetë e njëjta largësi?</li>
+    <li>Shpjegoni pse largësia e matur në hartë nuk është gjithmonë e barabartë me gjatësinë e rrugës reale të përshkuar.</li>
+  </ol>
+  <div class="note">
+    <strong>Zgjidhje orientuese:</strong><br>
+    1. dᵣ = 8,4 · 100 000 = 840 000 cm = 8,4 km.<br>
+    2. Koha = 8,4 : 4,2 = 2 orë.<br>
+    3. Në hartën e dytë: 840 000 : 200 000 = 4,2 cm.<br>
+    4. Matja e drejtë midis dy pikave jep largësinë e segmentit,
+    ndërsa rruga reale mund të ketë kthesa dhe ndryshime drejtimi.
+  </div>
+</section>
+<section class="section">
+  <h2>12. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <p>1. Çfarë tregon shkalla 1 : 100 000?</p>
+      <label><input type="radio" name="q1" value="a"> 1 cm në hartë = 100 m në terren</label>
+      <label><input type="radio" name="q1" value="b"> 1 cm në hartë = 1 km në terren</label>
+      <label><input type="radio" name="q1" value="c"> 1 cm në hartë = 10 km në terren</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Në shkallën 1 : 50 000, sa është largësia reale për 3 cm në hartë?</p>
+      <label><input type="radio" name="q2" value="a"> 150 m</label>
+      <label><input type="radio" name="q2" value="b"> 1,5 km</label>
+      <label><input type="radio" name="q2" value="c"> 15 km</label>
+    </div>
+    <div class="quiz-question">
+      <p>3. Sa centimetra janë 2 km?</p>
+      <label><input type="radio" name="q3" value="a"> 20 000 cm</label>
+      <label><input type="radio" name="q3" value="b"> 200 000 cm</label>
+      <label><input type="radio" name="q3" value="c"> 2 000 000 cm</label>
+    </div>
+    <div class="quiz-question">
+      <p>4. Largësia reale është 12 km dhe shkalla 1 : 300 000. Sa është largësia në hartë?</p>
+      <label><input type="radio" name="q4" value="a"> 4 cm</label>
+      <label><input type="radio" name="q4" value="b"> 6 cm</label>
+      <label><input type="radio" name="q4" value="c"> 12 cm</label>
+    </div>
+    <div class="quiz-question">
+      <p>5. Largësia në hartë është 2 cm dhe largësia reale 4 km. Cila është shkalla?</p>
+      <label><input type="radio" name="q5" value="a"> 1 : 20 000</label>
+      <label><input type="radio" name="q5" value="b"> 1 : 200 000</label>
+      <label><input type="radio" name="q5" value="c"> 1 : 400 000</label>
+    </div>
+    <div class="quiz-question">
+      <p>6. Cila prej këtyre është shkallë më e madhe?</p>
+      <label><input type="radio" name="q6" value="a"> 1 : 500 000</label>
+      <label><input type="radio" name="q6" value="b"> 1 : 250 000</label>
+      <label><input type="radio" name="q6" value="c"> 1 : 50 000</label>
+    </div>
+    <div class="quiz-question">
+      <p>7. Në shkallën 1 : 200 000, sa km përfaqëson 1 cm?</p>
+      <label><input type="radio" name="q7" value="a"> 0,2 km</label>
+      <label><input type="radio" name="q7" value="b"> 2 km</label>
+      <label><input type="radio" name="q7" value="c"> 20 km</label>
+    </div>
+    <div class="quiz-question">
+      <p>8. Pse duhet të përdorim të njëjtat njësi kur llogarisim shkallën?</p>
+      <label><input type="radio" name="q8" value="a"> Që raporti të jetë i saktë dhe i krahasueshëm.</label>
+      <label><input type="radio" name="q8" value="b"> Që numrat të jenë gjithmonë të barabartë.</label>
+      <label><input type="radio" name="q8" value="c"> Që të mos përdorim pjesëtimin.</label>
+    </div>
+    <button type="submit">Kontrollo përgjigjet</button>
+    <button type="button" class="light" onclick="resetQuiz()">Rifillo kuizin</button>
+  </form>
+  <div id="quizResult"></div>
+</section>
+<section class="section">
+  <h2>13. Përmbledhje</h2>
+  <ul class="summary">
+    <li>Shkalla është raporti ndërmjet largësisë në hartë dhe largësisë reale.</li>
+    <li>Shkalla 1 : n tregon se 1 njësi në hartë përfaqëson n njësi në terren.</li>
+    <li>Për largësinë reale përdorim: dᵣ = dₕ · n.</li>
+    <li>Për largësinë në hartë përdorim: dₕ = dᵣ : n.</li>
+    <li>Për të gjetur shkallën, shprehim të dy largësitë në të njëjtën njësi dhe thjeshtojmë raportin.</li>
+    <li>Emëruesi më i vogël tregon shkallë më të madhe.</li>
+    <li>Shkalla grafike paraqet largësitë reale me segmente të ndara.</li>
+  </ul>
+</section>
+<section class="section">
+  <h2>14. Detyrë shtëpie</h2>
+  <ol>
+    <li>Në një hartë me shkallë 1 : 75 000, largësia ndërmjet dy pikave është 9 cm. Gjeni largësinë reale në kilometra.</li>
+    <li>Largësia reale ndërmjet dy qyteteve është 42 km. Në një hartë me shkallë 1 : 700 000, gjeni largësinë në hartë.</li>
+    <li>Në hartë, 6 cm përfaqësojnë 15 km. Gjeni shkallën.</li>
+    <li>Krahasoni hartat me shkallë 1 : 25 000 dhe 1 : 250 000. Shpjegoni ndryshimin në hollësitë që mund të paraqesin.</li>
+    <li>Një rrugë përbëhet nga tri segmente me gjatësi në hartë 2,5 cm, 4 cm dhe 3,5 cm. Nëse shkalla është 1 : 100 000, gjeni gjatësinë reale të gjithë rrugës.</li>
+  </ol>
+</section>
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+/* SHFAQJA E PËRGJIGJEVE */
+function toggleAnswer(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+/* SIMULIMI I SHKALLËS */
+const scaleSlider=document.getElementById("scaleSlider");
+const realDistance=document.getElementById("realDistance");
+const scaleValue=document.getElementById("scaleValue");
+const scaleResult=document.getElementById("scaleResult");
+const mapLine=document.getElementById("mapLine");
+const mapDistanceLabel=document.getElementById("mapDistanceLabel");
+function formatNumber(n){
+  return Math.round(n).toLocaleString("fr-FR").replace(/\u202f/g," ");
+}
+function updateScale(){
+  const n=Number(scaleSlider.value);
+  const km=Number(realDistance.value);
+  scaleValue.textContent=formatNumber(n);
+  if(!Number.isFinite(km)||km<=0){
+    scaleResult.textContent="Vendos një largësi reale më të madhe se zero.";
+    mapLine.setAttribute("x2",55);
+    mapDistanceLabel.textContent="—";
+    return;
+  }
+  const realCm=km*100000;
+  const mapCm=realCm/n;
+  const visualLength=Math.min(350,Math.max(5,mapCm*35));
+  const x2=55+visualLength;
+  mapLine.setAttribute("x2",x2);
+  mapDistanceLabel.setAttribute("x",Math.min(430,55+visualLength/2));
+  mapDistanceLabel.textContent=mapCm.toFixed(2)+" cm";
+  scaleResult.innerHTML=
+    "<strong>Rezultati:</strong><br>"+
+    "Largësia reale: "+km.toLocaleString("sq-AL")+" km<br>"+
+    "Shkalla: 1 : "+formatNumber(n)+"<br>"+
+    "Largësia në hartë: "+mapCm.toFixed(2)+" cm";
+}
+scaleSlider.addEventListener("input",updateScale);
+realDistance.addEventListener("input",updateScale);
+/* LLOGARITËSI I LARGËSISË */
+const scaleSelect=document.getElementById("scaleSelect");
+const mapCm=document.getElementById("mapCm");
+const distanceResult=document.getElementById("distanceResult");
+function updateDistance(){
+  const n=Number(scaleSelect.value);
+  const cm=Number(mapCm.value);
+  if(!Number.isFinite(cm)||cm<0){
+    distanceResult.textContent="Vendos një largësi të vlefshme në hartë.";
+    return;
+  }
+  const realCm=cm*n;
+  const realM=realCm/100;
+  const realKm=realCm/100000;
+  distanceResult.innerHTML=
+    "<strong>Llogaritja:</strong><br>"+
+    "dᵣ = "+cm+" · "+formatNumber(n)+"<br>"+
+    "Largësia reale = "+formatNumber(realCm)+" cm<br>"+
+    "Largësia reale = "+formatNumber(realM)+" m<br>"+
+    "<strong>Rezultati: "+realKm.toLocaleString("sq-AL",{maximumFractionDigits:3})+" km</strong>";
+}
+scaleSelect.addEventListener("change",updateDistance);
+mapCm.addEventListener("input",updateDistance);
+/* KUIZI */
+const answers={
+  q1:"b",
+  q2:"b",
+  q3:"b",
+  q4:"a",
+  q5:"b",
+  q6:"c",
+  q7:"b",
+  q8:"a"
+};
+document.getElementById("quizForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=8;i++){
+    const selected=this.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  if(unanswered>0){
+    result.style.background="#fff6e7";
+    result.textContent="Ke lënë pa përgjigje "+unanswered+
+      " pyetje. Plotëso të gjitha pyetjet dhe provo përsëri.";
+    return;
+  }
+  let message="";
+  if(score===8){
+    message="Shkëlqyeshëm! I ke zotëruar shumë mirë konceptet.";
+  }else if(score>=6){
+    message="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  }else if(score>=4){
+    message="Rezultat mesatar. Përforco formulat dhe kthimin e njësive.";
+  }else{
+    message="Duhet më shumë përforcim. Rikthehu te shpjegimet dhe simulimet.";
+  }
+  result.style.background=score>=6?"#e9faf7":"#fff6e7";
+  result.innerHTML="Rezultati: "+score+" / 8<br>"+message;
+});
+function resetQuiz(){
+  document.getElementById("quizForm").reset();
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+}
+updateScale();
+updateDistance();
+</script>
+</body>
+</html>
