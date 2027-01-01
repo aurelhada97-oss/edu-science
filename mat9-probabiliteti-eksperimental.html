@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 9 – Probabiliteti eksperimental. Eksperimente, tabela të frekuencave, llogaritje dhe ushtrime interaktive.">
+<title>Probabiliteti eksperimental | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --border:#dce7f2;
+  --green:#16865b;
+  --red:#d64545;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:21px;
+  font-weight:bold;
+}
+.logo-icon{
+  background:var(--blue);
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1765a9);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero .tag{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(28px,5vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:720px;color:#e0edfa;font-size:17px}
+.hero-symbol{
+  position:absolute;
+  right:8%;
+  top:20px;
+  font-size:150px;
+  opacity:.12;
+}
+.container{
+  max-width:1050px;
+  margin:35px auto;
+  padding:0 18px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:#155c9d;margin-top:22px}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border-left:5px solid var(--blue);
+  padding:17px;
+  border-radius:10px;
+  margin:17px 0;
+  text-align:center;
+  font-size:21px;
+  font-weight:bold;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#eafaf5;
+  border-left:5px solid var(--green);
+  padding:15px;
+  border-radius:9px;
+  margin:17px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:5px solid #e59a27;
+  padding:15px;
+  border-radius:9px;
+  margin:17px 0;
+}
+.example{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:17px 0;
+  background:#fbfdff;
+}
+.step{
+  background:#f0f6fc;
+  padding:11px 14px;
+  border-radius:8px;
+  margin:9px 0;
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.exercise{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:11px;
+  margin:13px 0;
+}
+.exercise label{display:block;margin:7px 0;cursor:pointer}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 19px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:10px;
+}
+button:hover{background:#105da8}
+.result{font-weight:bold;margin-top:12px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+input[type="number"]{
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:7px;
+  width:120px;
+  font-size:16px;
+}
+.calculator{
+  background:#f7fbff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin-top:15px;
+}
+footer{
+  background:var(--navy);
+  color:#d8e6f5;
+  text-align:center;
+  padding:24px;
+  margin-top:45px;
+  font-size:14px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin:5px 10px 0 0;display:inline-block}
+  .hero{padding:40px 6%}
+  .hero-symbol{font-size:95px;right:3%}
+  .card{padding:19px}
+  table{font-size:13px}
+  th,td{padding:7px 4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon">∑</div>
+    <div>EDU <span>SCIENCE</span></div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="fizike.html">Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">MATEMATIKË • KLASA 9 • PROBABILITET</div>
+    <h1>Probabiliteti eksperimental</h1>
+    <p>
+      A mund ta vlerësojmë probabilitetin duke kryer një eksperiment
+      shumë herë? Zbulo si përdoren rezultatet e vëzhguara për të
+      llogaritur probabilitetin eksperimental dhe për ta krahasuar
+      atë me probabilitetin teorik.
+    </p>
+  </div>
+  <div class="hero-symbol">📊</div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situatë problemore</h2>
+  <p>
+    Një nxënës dëshiron të kontrollojë nëse një monedhë është e rregullt.
+    Ai e hedh monedhën 20 herë dhe shënon rezultatet.
+  </p>
+  <p>Rezultatet e eksperimentit janë:</p>
+  <table>
+    <tr>
+      <th>Rezultati</th>
+      <th>Numri i herëve</th>
+    </tr>
+    <tr>
+      <td>Kokë</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>Shqiponjë</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>Gjithsej</th>
+      <th>20</th>
+    </tr>
+  </table>
+  <p>
+    Sipas rezultateve të eksperimentit, monedha ka dhënë kokë në
+    12 nga 20 hedhjet.
+  </p>
+  <div class="formula">
+    P<sub>eksperimental</sub>(Kokë) = 12/20 = 0,6 = 60%
+  </div>
+  <p>
+    Nga ana tjetër, nëse monedha është e rregullt, probabiliteti
+    teorik i daljes së kokës është:
+  </p>
+  <div class="formula">
+    P<sub>teorik</sub>(Kokë) = 1/2 = 0,5 = 50%
+  </div>
+  <div class="note">
+    <strong>Çfarë vërejmë?</strong> Në këtë eksperiment, probabiliteti
+    eksperimental është 60%, ndërsa probabiliteti teorik është 50%.
+    Kjo diferencë është normale në një numër të kufizuar provash.
+    Me rritjen e numrit të hedhjeve, frekuenca relative zakonisht
+    priret të stabilizohet pranë probabilitetit teorik.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Çfarë është probabiliteti eksperimental?</h2>
+  <p>
+    <strong>Probabiliteti eksperimental</strong> është raporti
+    ndërmjet numrit të herëve që ndodh një ngjarje gjatë një eksperimenti
+    dhe numrit të përgjithshëm të provave të kryera.
+  </p>
+  <div class="formula">
+    P<sub>eksperimental</sub>(A) =
+    Frekuenca e ngjarjes A / Numri i përgjithshëm i provave
+  </div>
+  <p>
+    Nëse ngjarja A ndodh k herë gjatë n provave, atëherë:
+  </p>
+  <div class="formula">
+    P<sub>eksperimental</sub>(A) = k/n
+  </div>
+  <ul>
+    <li><strong>k</strong> – numri i herëve që ndodh ngjarja.</li>
+    <li><strong>n</strong> – numri i përgjithshëm i provave.</li>
+  </ul>
+  <div class="note">
+    Probabiliteti eksperimental përcaktohet nga rezultatet e vëzhguara
+    të një eksperimenti, jo vetëm nga analiza teorike e rezultateve
+    të mundshme.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Frekuenca absolute dhe frekuenca relative</h2>
+  <p>
+    Për të analizuar rezultatet e një eksperimenti, përdorim dy
+    madhësi të rëndësishme:
+  </p>
+  <h3>Frekuenca absolute</h3>
+  <p>
+    Është numri i herëve që shfaqet një rezultat i caktuar.
+  </p>
+  <h3>Frekuenca relative</h3>
+  <p>
+    Është raporti ndërmjet frekuencës absolute dhe numrit të
+    përgjithshëm të provave.
+  </p>
+  <div class="formula">
+    Frekuenca relative = Frekuenca absolute / Numri i provave
+  </div>
+  <h3>Shembull i zgjidhur</h3>
+  <p>
+    Një zar hidhet 30 herë. Numri 6 del 7 herë.
+    Gjej frekuencën absolute dhe relative të daljes së numrit 6.
+  </p>
+  <div class="step"><strong>Hapi 1:</strong> Identifikojmë të dhënat.</div>
+  <p>Frekuenca absolute = 7; numri i provave = 30.</p>
+  <div class="step"><strong>Hapi 2:</strong> Llogarisim frekuencën relative.</div>
+  <div class="formula">
+    f = 7/30 ≈ 0,2333
+  </div>
+  <div class="step"><strong>Hapi 3:</strong> E shprehim në përqindje.</div>
+  <div class="formula">
+    0,2333 × 100 ≈ 23,33%
+  </div>
+  <div class="note">
+    <strong>Përgjigjja:</strong> Frekuenca absolute është 7,
+    ndërsa frekuenca relative është afërsisht 0,2333 ose 23,33%.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Krahasimi i probabilitetit teorik me atë eksperimental</h2>
+  <p>
+    Probabiliteti teorik përcaktohet duke analizuar të gjitha
+    rezultatet e mundshme, ndërsa probabiliteti eksperimental
+    përcaktohet duke vëzhguar rezultatet e provave të kryera.
+  </p>
+  <table>
+    <tr>
+      <th>Probabiliteti teorik</th>
+      <th>Probabiliteti eksperimental</th>
+    </tr>
+    <tr>
+      <td>Bazohet në modelin matematikor të provës.</td>
+      <td>Bazohet në rezultatet e vëzhguara.</td>
+    </tr>
+    <tr>
+      <td>Përcaktohet para eksperimentit.</td>
+      <td>Llogaritet pas kryerjes së provave.</td>
+    </tr>
+    <tr>
+      <td>Për një zar të rregullt, P(6) = 1/6.</td>
+      <td>Nëse 6 del 8 herë në 30 hedhje, P<sub>eks</sub>(6) = 8/30.</td>
+    </tr>
+  </table>
+  <h3>Shembull i zgjidhur</h3>
+  <p>
+    Një zar i rregullt hidhet 60 herë. Numri 4 del 13 herë.
+    Krahaso probabilitetin teorik me atë eksperimental.
+  </p>
+  <div class="step"><strong>Probabiliteti teorik:</strong></div>
+  <div class="formula">P(4) = 1/6 ≈ 0,1667 = 16,67%</div>
+  <div class="step"><strong>Probabiliteti eksperimental:</strong></div>
+  <div class="formula">
+    P<sub>eks</sub>(4) = 13/60 ≈ 0,2167 = 21,67%
+  </div>
+  <p>
+    Probabiliteti eksperimental është më i madh se ai teorik
+    në këtë eksperiment.
+  </p>
+  <div class="warning">
+    <strong>Kujdes:</strong> Një rezultat eksperimental që ndryshon
+    nga probabiliteti teorik nuk provon vetvetiu se zari është i
+    parregullt. Duhet të kryhen më shumë prova dhe të analizohen
+    rezultatet.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Si ndryshon probabiliteti eksperimental kur rritet numri i provave?</h2>
+  <p>
+    Në eksperimente rastësore, rezultatet mund të ndryshojnë nga
+    një seri provash në tjetrën. Megjithatë, kur eksperimenti
+    përsëritet shumë herë në kushte të njëjta, frekuenca relative
+    zakonisht priret të afrohet me probabilitetin teorik.
+  </p>
+  <p>
+    Kjo lidhet me ligjin e numrave të mëdhenj.
+  </p>
+  <h3>Shembull</h3>
+  <p>
+    Në një eksperiment me një monedhë të rregullt, nxënësit
+    kryejnë tri seri hedhjesh:
+  </p>
+  <table>
+    <tr>
+      <th>Numri i hedhjeve</th>
+      <th>Dalja e kokës</th>
+      <th>Frekuenca relative</th>
+    </tr>
+    <tr><td>10</td><td>7</td><td>0,70</td></tr>
+    <tr><td>50</td><td>27</td><td>0,54</td></tr>
+    <tr><td>200</td><td>103</td><td>0,515</td></tr>
+  </table>
+  <p>
+    Probabiliteti teorik i daljes së kokës është 0,5.
+    Në këtë shembull, frekuenca relative afrohet me 0,5
+    kur numri i hedhjeve rritet.
+  </p>
+  <div class="note">
+    <strong>Vërejtje:</strong> Nuk garantohet që çdo seri më e madhe
+    të jetë më afër vlerës teorike se seria e mëparshme.
+    Ligji i numrave të mëdhenj përshkruan prirjen afatgjatë,
+    jo një rregull të saktë për çdo seri të ndërmjetme.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Eksperiment interaktiv – Hedhja e monedhës</h2>
+  <p>
+    Kryej hedhje virtuale të një monedhe të rregullt dhe vëzhgo
+    si ndryshon probabiliteti eksperimental i daljes së kokës.
+  </p>
+  <div class="calculator">
+    <p><strong>Numri i hedhjeve:</strong> <span id="throws">0</span></p>
+    <p><strong>Daljet kokë:</strong> <span id="heads">0</span></p>
+    <p><strong>Daljet shqiponjë:</strong> <span id="tails">0</span></p>
+    <div class="formula" id="experimentalValue">
+      P<sub>eks</sub>(Kokë) = 0
+    </div>
+    <p><strong>Rezultati i fundit:</strong> <span id="lastResult">-</span></p>
+    <button onclick="flipCoin()">Hidh monedhën</button>
+    <button onclick="flipTen()">Hidh 10 herë</button>
+    <button onclick="resetCoin()" style="background:#64748b">Rifillo eksperimentin</button>
+    <p class="result" id="coinMessage">
+      Shtyp butonin për të filluar eksperimentin.
+    </p>
+  </div>
+  <div class="warning">
+    Monedha virtuale përdor rezultate rastësore. Rezultatet e tua
+    mund të ndryshojnë nga shembujt e paraqitur në mësim.
+  </div>
+</section>
+<section class="card">
+  <h2>7. Llogaritësi i probabilitetit eksperimental</h2>
+  <p>
+    Vendos numrin e herëve që ka ndodhur një ngjarje dhe numrin
+    e përgjithshëm të provave.
+  </p>
+  <div class="calculator">
+    <p>
+      <label for="frequency"><strong>Frekuenca absolute:</strong></label><br>
+      <input type="number" id="frequency" min="0" step="1" placeholder="p.sh. 12">
+    </p>
+    <p>
+      <label for="trials"><strong>Numri i përgjithshëm i provave:</strong></label><br>
+      <input type="number" id="trials" min="1" step="1" placeholder="p.sh. 20">
+    </p>
+    <button onclick="calculateProbability()">Llogarit probabilitetin</button>
+    <div id="calculationResult" class="result"></div>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Ushtrime për nxënësit</h2>
+  <div class="exercise">
+    <h3>Ushtrimi 1 – Niveli bazë</h3>
+    <p>
+      Një monedhë hidhet 20 herë dhe koka del 11 herë.
+      Sa është probabiliteti eksperimental i daljes së kokës?
+    </p>
+    <label><input type="radio" name="q1" value="a"> 11/20</label>
+    <label><input type="radio" name="q1" value="b"> 1/2</label>
+    <label><input type="radio" name="q1" value="c"> 20/11</label>
+    <div id="r1" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 2 – Niveli bazë</h3>
+    <p>
+      Një zar hidhet 40 herë dhe numri 6 del 5 herë.
+      Sa është frekuenca absolute e daljes së numrit 6?
+    </p>
+    <label><input type="radio" name="q2" value="a"> 40</label>
+    <label><input type="radio" name="q2" value="b"> 5</label>
+    <label><input type="radio" name="q2" value="c"> 1/8</label>
+    <div id="r2" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 3 – Niveli mesatar</h3>
+    <p>
+      Një zar hidhet 50 herë. Numri 3 del 9 herë.
+      Sa është probabiliteti eksperimental në përqindje?
+    </p>
+    <label><input type="radio" name="q3" value="a"> 9%</label>
+    <label><input type="radio" name="q3" value="b"> 18%</label>
+    <label><input type="radio" name="q3" value="c"> 50%</label>
+    <div id="r3" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 4 – Niveli mesatar</h3>
+    <p>
+      Një monedhë e rregullt hidhet 100 herë. Koka del 48 herë.
+      Sa është probabiliteti teorik i daljes së kokës?
+    </p>
+    <label><input type="radio" name="q4" value="a"> 48/100</label>
+    <label><input type="radio" name="q4" value="b"> 1/2</label>
+    <label><input type="radio" name="q4" value="c"> 1/100</label>
+    <div id="r4" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 5 – Niveli i avancuar</h3>
+    <p>
+      Në 80 hedhje të një zari, numri 5 del 18 herë.
+      Sa është diferenca ndërmjet probabilitetit eksperimental
+      dhe atij teorik, në vlerë absolute?
+    </p>
+    <label><input type="radio" name="q5" value="a"> 0,05</label>
+    <label><input type="radio" name="q5" value="b"> 0,025</label>
+    <label><input type="radio" name="q5" value="c"> 0,10</label>
+    <div id="r5" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 6 – Zbatim i formulës</h3>
+    <p>
+      Në një eksperiment, një ngjarje ndodh 36 herë në 60 prova.
+      Llogarit probabilitetin eksperimental në përqindje.
+    </p>
+    <input type="number" id="answer6" min="0" max="100" step="0.01" placeholder="p.sh. 60">
+    <span>%</span>
+    <button onclick="check6()">Kontrollo</button>
+    <div id="r6" class="result"></div>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="total" class="result"></div>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje e njohurive</h2>
+  <table>
+    <tr>
+      <th>Koncepti</th>
+      <th>Kuptimi</th>
+    </tr>
+    <tr>
+      <td>Probabiliteti eksperimental</td>
+      <td>Raporti i numrit të ndodhjeve me numrin e provave.</td>
+    </tr>
+    <tr>
+      <td>Frekuenca absolute</td>
+      <td>Numri i herëve që ndodh një ngjarje.</td>
+    </tr>
+    <tr>
+      <td>Frekuenca relative</td>
+      <td>Frekuenca absolute pjesëtuar me numrin e provave.</td>
+    </tr>
+    <tr>
+      <td>Probabiliteti teorik</td>
+      <td>Vlera e përcaktuar nga analiza matematikore e provës.</td>
+    </tr>
+  </table>
+  <div class="formula">
+    P<sub>eks</sub>(A) = k/n
+  </div>
+  <div class="note">
+    Probabiliteti eksperimental na ndihmon të vlerësojmë mundësinë
+    e ndodhjes së një ngjarjeje duke u bazuar në të dhëna reale
+    të mbledhura gjatë provave.
+  </div>
+</section>
+<section class="card">
+  <h2>10. Detyrë shtëpie</h2>
+  <ol>
+    <li>
+      Një monedhë hidhet 50 herë dhe koka del 28 herë.
+      Llogarit probabilitetin eksperimental të daljes së kokës.
+    </li>
+    <li>
+      Një zar hidhet 90 herë dhe numri 2 del 14 herë.
+      Gjej frekuencën absolute dhe frekuencën relative të këtij rezultati.
+    </li>
+    <li>
+      Një zar i rregullt hidhet 120 herë. Numri 6 del 17 herë.
+      Llogarit probabilitetin teorik dhe atë eksperimental.
+      Krahasoji ato.
+    </li>
+    <li>
+      Shpjego pse probabiliteti eksperimental mund të ndryshojë
+      nga probabiliteti teorik në një numër të vogël provash.
+    </li>
+    <li>
+      Kryej 30 hedhje të një monedhe. Regjistro rezultatet në një
+      tabelë dhe llogarit probabilitetin eksperimental të kokës
+      dhe të shqiponjës.
+    </li>
+  </ol>
+</section>
+<section class="card">
+  <h2>11. Rezultatet e të nxënit</h2>
+  <p>Në përfundim të kësaj teme, nxënësi:</p>
+  <ul>
+    <li>
+      <strong>Niveli bazë:</strong> Përkufizon probabilitetin eksperimental
+      dhe dallon frekuencën absolute nga ajo relative.
+    </li>
+    <li>
+      <strong>Niveli mesatar:</strong> Llogarit probabilitetin eksperimental
+      nga të dhënat e një eksperimenti dhe e shpreh në thyesë,
+      numër dhjetor ose përqindje.
+    </li>
+    <li>
+      <strong>Niveli i avancuar:</strong> Krahason probabilitetin teorik
+      me atë eksperimental, interpreton rezultatet dhe argumenton
+      ndikimin e numrit të provave.
+    </li>
+  </ul>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  © 2027 EDU SCIENCE
+</footer>
+<script>
+let totalThrows=0;
+let heads=0;
+let tails=0;
+function updateCoin(){
+  document.getElementById("throws").textContent=totalThrows;
+  document.getElementById("heads").textContent=heads;
+  document.getElementById("tails").textContent=tails;
+  const probability=totalThrows ? heads/totalThrows : 0;
+  document.getElementById("experimentalValue").innerHTML=
+    "P<sub>eks</sub>(Kokë) = "+
+    (totalThrows ? (heads+"/"+totalThrows+" = "+probability.toFixed(3)) : "0");
+  if(totalThrows){
+    document.getElementById("coinMessage").textContent=
+      "Frekuenca relative e kokës është "+
+      (probability*100).toFixed(2)+"%. Vlera teorike është 50%.";
+  }else{
+    document.getElementById("coinMessage").textContent=
+      "Shtyp butonin për të filluar eksperimentin.";
+  }
+}
+function flipCoin(){
+  const isHead=Math.random()<0.5;
+  totalThrows++;
+  if(isHead){
+    heads++;
+    document.getElementById("lastResult").textContent="Kokë";
+  }else{
+    tails++;
+    document.getElementById("lastResult").textContent="Shqiponjë";
+  }
+  updateCoin();
+}
+function flipTen(){
+  for(let i=0;i<10;i++){
+    const isHead=Math.random()<0.5;
+    totalThrows++;
+    if(isHead)heads++;
+    else tails++;
+  }
+  document.getElementById("lastResult").textContent="10 hedhje u kryen";
+  updateCoin();
+}
+function resetCoin(){
+  totalThrows=0;
+  heads=0;
+  tails=0;
+  document.getElementById("lastResult").textContent="-";
+  updateCoin();
+}
+function calculateProbability(){
+  const k=Number(document.getElementById("frequency").value);
+  const n=Number(document.getElementById("trials").value);
+  const result=document.getElementById("calculationResult");
+  if(
+    document.getElementById("frequency").value==="" ||
+    document.getElementById("trials").value==="" ||
+    !Number.isInteger(k) ||
+    !Number.isInteger(n) ||
+    n<=0 ||
+    k<0 ||
+    k>n
+  ){
+    result.textContent="Vendos numra të plotë të vlefshëm: 0 ≤ frekuenca ≤ numri i provave.";
+    result.className="result incorrect";
+    return;
+  }
+  const p=k/n;
+  result.innerHTML=
+    "P<sub>eks</sub>(A) = "+k+"/"+n+
+    " = "+p.toFixed(4)+
+    " = "+(p*100).toFixed(2)+"%";
+  result.className="result correct";
+}
+function checkQuiz(){
+  const answers={
+    q1:"a",
+    q2:"b",
+    q3:"b",
+    q4:"b",
+    q5:"a"
+  };
+  let score=0;
+  let answered=0;
+  Object.keys(answers).forEach((q,index)=>{
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    const result=document.getElementById("r"+(index+1));
+    if(!selected){
+      result.textContent="Nuk ke zgjedhur përgjigje.";
+      result.className="result incorrect";
+      return;
+    }
+    answered++;
+    if(selected.value===answers[q]){
+      score++;
+      result.textContent="Saktë! Përgjigje e drejtë.";
+      result.className="result correct";
+    }else{
+      result.textContent="Përgjigje e pasaktë. Rishiko shpjegimin dhe provo përsëri.";
+      result.className="result incorrect";
+    }
+  });
+  document.getElementById("total").textContent=
+    "Rezultati: "+score+" nga 5 përgjigje të sakta. U plotësuan "+
+    answered+" nga 5 pyetje.";
+}
+function check6(){
+  const value=parseFloat(document.getElementById("answer6").value);
+  const result=document.getElementById("r6");
+  if(
+    document.getElementById("answer6").value==="" ||
+    !Number.isFinite(value)
+  ){
+    result.textContent="Shkruaj përgjigjen në përqindje.";
+    result.className="result incorrect";
+    return;
+  }
+  if(Math.abs(value-60)<0.001){
+    result.textContent="Saktë! 36/60 × 100 = 60%.";
+    result.className="result correct";
+  }else{
+    result.textContent="Përgjigjja nuk është e saktë. Pjesëto 36 me 60 dhe shumëzoje me 100.";
+    result.className="result incorrect";
+  }
+}
+updateCoin();
+</script>
+</body>
+</html>
