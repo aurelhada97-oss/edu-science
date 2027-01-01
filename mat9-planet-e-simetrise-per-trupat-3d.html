@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Planet e simetrisë për trupat gjeometrikë 3D – Matematikë 9. Shpjegime, figura, shembuj të zgjidhur dhe ushtrime të avancuara.">
+<title>Planet e simetrisë për trupat 3D | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64758a;
+  --white:#fff;
+  --border:#dce6f0;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.header-sub{
+  font-size:12px;
+  color:#c9d8e9;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  margin-left:15px;
+  font-weight:bold;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9c);
+  color:white;
+  padding:55px 7%;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.2;
+  margin:0 0 15px;
+}
+.hero p{color:#d9e9f8;max-width:650px}
+.hero-label{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#8df5e7;
+  border:1px solid rgba(69,214,197,.4);
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+.hero-visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:220px;
+}
+.hero-visual svg{width:100%;max-width:350px;height:auto}
+.container{width:min(1100px,90%);margin:35px auto}
+.card{
+  background:white;
+  padding:25px;
+  margin-bottom:22px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:var(--shadow);
+}
+h2{
+  color:var(--navy);
+  font-size:24px;
+  margin-top:0;
+  border-left:5px solid var(--cyan);
+  padding-left:12px;
+}
+h3{color:#155c9d;margin-top:24px}
+p{margin:10px 0}
+.formula{
+  background:#eaf5ff;
+  border-left:4px solid var(--blue);
+  padding:13px 17px;
+  border-radius:8px;
+  margin:14px 0;
+  font-weight:bold;
+  color:#123d68;
+  overflow-x:auto;
+}
+.note{
+  background:#e8faf6;
+  border-left:4px solid #26ad96;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:4px solid #e69a35;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.subcard{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  background:#fbfdff;
+}
+.subcard h3{margin-top:0}
+.figure{
+  text-align:center;
+  background:#f6faff;
+  padding:15px;
+  border-radius:12px;
+  margin:15px 0;
+}
+.figure svg{max-width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  font-size:14px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.level{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:20px;
+  background:#e7f2ff;
+  color:#155c9d;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.question{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:13px 0;
+  background:#fbfdff;
+}
+.question label{
+  display:block;
+  padding:5px 0;
+  cursor:pointer;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 20px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+button:hover{background:#105da9}
+.result{
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  background:#eaf5ff;
+  display:none;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:11px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#d9e5f2;
+  text-align:center;
+  padding:24px 15px;
+  margin-top:45px;
+  font-size:13px;
+}
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr;padding:40px 6%}
+  .hero-visual{min-height:150px}
+  .grid{grid-template-columns:1fr}
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px 7px;display:inline-block}
+  .card{padding:18px}
+  table{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div>
+    <span class="hero-label">MATEMATIKË • KLASA 9 • KAPITULLI 1</span>
+    <h1>Planet e simetrisë për trupat 3D</h1>
+    <p>
+      Kupto si një plan mund ta ndajë një trup tredimensional
+      në dy pjesë pasqyrë të njëra-tjetrës. Analizo simetrinë
+      e kubit, prizmit, piramidës, cilindrit, konit dhe sferës.
+    </p>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 340 245" role="img" aria-label="Kub i ndarë nga një plan simetrie">
+      <g stroke="#d8efff" stroke-width="2" fill="none">
+        <path d="M72 82 L145 42 L218 82 L145 124 Z"/>
+        <path d="M72 82 V166 L145 208 V124"/>
+        <path d="M145 124 L218 82 V166 L145 208"/>
+      </g>
+      <path d="M108 61 L181 103 L181 187 L108 145 Z"
+            fill="#45d6c5" fill-opacity=".35"
+            stroke="#8df5e7" stroke-width="2"/>
+      <path d="M108 61 L181 103 L181 187 L108 145 Z"
+            fill="none" stroke="#8df5e7" stroke-dasharray="5 4"/>
+      <g fill="#8df5e7">
+        <circle cx="108" cy="61" r="4"/>
+        <circle cx="181" cy="103" r="4"/>
+        <circle cx="181" cy="187" r="4"/>
+        <circle cx="108" cy="145" r="4"/>
+      </g>
+      <text x="230" y="125" fill="#ffffff" font-size="12">Plani</text>
+      <text x="230" y="141" fill="#8df5e7" font-size="12" font-weight="bold">i simetrisë</text>
+    </svg>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="subcard">
+      <span class="level">Niveli bazë</span>
+      <p>Përkufizon planin e simetrisë dhe identifikon në figura plane që ndajnë një trup në dy pjesë të barabarta pasqyrë.</p>
+    </div>
+    <div class="subcard">
+      <span class="level">Niveli mesatar</span>
+      <p>Përcakton numrin e planeve të simetrisë te trupa të ndryshëm dhe argumenton përgjigjen duke u mbështetur në vetitë e tyre.</p>
+    </div>
+    <div class="subcard">
+      <span class="level">Niveli i avancuar</span>
+      <p>Analizon simetrinë e trupave të përbërë, dallon rastet me simetri të fundme dhe të pafundme dhe zgjidh problema me arsyetim hapësinor.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë është plani i simetrisë?</h2>
+  <p>
+    Një <strong>plan simetrie</strong> i një trupi gjeometrik është
+    një plan që e ndan trupin në dy pjesë të tilla, të cilat janë
+    pasqyrime të njëra-tjetrës ndaj atij plani.
+  </p>
+  <p>
+    Nëse trupi paloset përgjatë planit të simetrisë, pjesët e tij
+    përputhen plotësisht. Në mënyrë të barasvlershme, nëse njëra
+    pjesë pasqyrohet ndaj planit, ajo mbulon saktësisht pjesën tjetër.
+  </p>
+  <div class="figure">
+    <svg viewBox="0 0 500 230" width="500" role="img" aria-label="Trup i ndarë në dy gjysma pasqyrë nga një plan">
+      <g stroke="#1677d2" stroke-width="2" fill="#d9edff">
+        <path d="M90 72 L170 35 L250 72 L170 112 Z"/>
+        <path d="M90 72 V155 L170 195 V112"/>
+        <path d="M170 112 L250 72 V155 L170 195"/>
+      </g>
+      <path d="M170 35 L170 195 L250 155 L250 72 Z"
+            fill="#45d6c5" fill-opacity=".35"
+            stroke="#149e91" stroke-width="2"/>
+      <path d="M170 35 L170 195 L90 155 L90 72 Z"
+            fill="#1677d2" fill-opacity=".08"
+            stroke="#1677d2" stroke-width="1.5"/>
+      <path d="M170 25 L170 207" stroke="#e58b28" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="275" y="90" fill="#102b50" font-size="14" font-weight="bold">Dy pjesë</text>
+      <text x="275" y="108" fill="#102b50" font-size="14">pasqyrë</text>
+      <text x="275" y="132" fill="#e58b28" font-size="13">Plani i simetrisë</text>
+    </svg>
+    <div class="caption">Plani i simetrisë e ndan trupin në dy pjesë që përputhen përmes pasqyrimit.</div>
+  </div>
+  <h3>Si e dallojmë një plan simetrie?</h3>
+  <ol>
+    <li>Përfytyrojmë një plan që kalon nëpër trup.</li>
+    <li>Shqyrtojmë dy pjesët që formohen në të dy anët e planit.</li>
+    <li>Kontrollojmë nëse çdo pikë e njërës pjesë ka një pikë përkatëse në anën tjetër, në të njëjtën largësi pingule nga plani.</li>
+    <li>Verifikojmë nëse pasqyrimi i njërës pjesë përputhet plotësisht me tjetrën.</li>
+  </ol>
+  <div class="note">
+    <strong>Parim i rëndësishëm:</strong>
+    Një plan që e ndan trupin në dy pjesë me vëllime të barabarta
+    nuk është domosdoshmërisht plan simetrie. Pjesët duhet të jenë
+    pasqyrime të njëra-tjetrës.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Planet e simetrisë te kubi</h2>
+  <p>
+    Kubi është një trup i rregullt me gjashtë faqe katrore kongruente,
+    dymbëdhjetë brinjë të barabarta dhe tetë kulme.
+    Ai ka gjithsej <strong>9 plane simetrie</strong>.
+  </p>
+  <div class="figure">
+    <svg viewBox="0 0 500 270" width="500" role="img" aria-label="Kubi me një plan simetrie që kalon nëpër qendër">
+      <g stroke="#1677d2" stroke-width="2.5" fill="#d9edff">
+        <path d="M110 85 L190 42 L270 85 L190 130 Z"/>
+        <path d="M110 85 V175 L190 220 V130"/>
+        <path d="M190 130 L270 85 V175 L190 220"/>
+      </g>
+      <path d="M110 85 L190 130 L270 85 L190 42 Z"
+            fill="#45d6c5" fill-opacity=".35"
+            stroke="#16a999" stroke-width="2"/>
+      <path d="M190 42 L190 220" stroke="#16a999" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="190" cy="130" r="4" fill="#e58b28"/>
+      <text x="295" y="105" font-size="14" fill="#102b50" font-weight="bold">Plan simetrie</text>
+      <text x="295" y="124" font-size="12" fill="#64758a">nëpër qendër</text>
+    </svg>
+    <div class="caption">Ilustrim skematik i një plani simetrie të kubit.</div>
+  </div>
+  <h3>Tri plane që kalojnë nëpër qendrat e faqeve të kundërta</h3>
+  <p>
+    Kubi ka tri plane të këtij lloji. Secili kalon nëpër qendrat
+    e dy faqeve të kundërta dhe është paralel me një çift tjetër
+    faqesh të kubit.
+  </p>
+  <h3>Gjashtë plane diagonale</h3>
+  <p>
+    Gjashtë planet e tjera kalojnë nëpër çifte brinjësh të kundërta
+    dhe nëpër qendrën e kubit. Ato e ndajnë kubin në dy pjesë
+    pasqyrë.
+  </p>
+  <div class="formula">
+    Numri i planeve të simetrisë së kubit:
+    <br>
+    3 + 6 = 9
+  </div>
+  <div class="warning">
+    Mos e ngatërroni planin e simetrisë me diagonalet e hapësirës.
+    Diagonalja e hapësirës është segment që bashkon dy kulme të
+    kundërta; ajo nuk është plan.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Planet e simetrisë te prizmat dhe piramidat</h2>
+  <h3>A. Prizmi drejtkëndor</h3>
+  <p>
+    Për një prizëm drejtkëndor me tri përmasa të ndryshme,
+    ekzistojnë tri plane simetrie. Secili kalon nëpër qendër
+    dhe është paralel me një çift faqesh të kundërta.
+  </p>
+  <div class="formula">
+    Prizëm drejtkëndor me përmasa të ndryshme:
+    <br>
+    3 plane simetrie
+  </div>
+  <p>
+    Nëse dy përmasa janë të barabarta, trupi është prizëm me bazë
+    katrore dhe numri i planeve të simetrisë rritet në 5:
+    katër plane vertikale dhe një plan horizontal në mes të lartësisë.
+  </p>
+  <h3>B. Prizmi i drejtë me bazë të rregullt</h3>
+  <p>
+    Për një prizëm të drejtë me bazë një shumëkëndësh të rregullt,
+    planet e simetrisë përfshijnë:
+  </p>
+  <ul>
+    <li>Një plan horizontal, në mes të dy bazave.</li>
+    <li>Plane vertikale që kalojnë nëpër boshtin e prizmit dhe akset e simetrisë së bazës.</li>
+  </ul>
+  <p>
+    Numri i planeve vertikale është i njëjtë me numrin e akseve
+    të simetrisë së shumëkëndëshit të rregullt të bazës.
+  </p>
+  <table>
+    <tr>
+      <th>Baza e prizmit</th>
+      <th>Akset e simetrisë së bazës</th>
+      <th>Plane vertikale</th>
+      <th>Gjithsej me planin horizontal</th>
+    </tr>
+    <tr><td>Trekëndësh barabrinjës</td><td>3</td><td>3</td><td>4</td></tr>
+    <tr><td>Katror</td><td>4</td><td>4</td><td>5</td></tr>
+    <tr><td>Pentagon i rregullt</td><td>5</td><td>5</td><td>6</td></tr>
+    <tr><td>Gjashtëkëndësh i rregullt</td><td>6</td><td>6</td><td>7</td></tr>
+  </table>
+  <div class="note">
+    Këto rezultate vlejnë për prizmat e drejtë me bazë shumëkëndësh
+    të rregullt. Për prizmat e pjerrët ose bazat jo të rregullta,
+    duhet analizuar veçmas forma dhe pozicioni i tyre.
+  </div>
+  <h3>C. Piramida e rregullt</h3>
+  <p>
+    Piramida e rregullt ka bazë shumëkëndësh të rregullt dhe kulmin
+    e vendosur mbi qendrën e bazës. Planet e saj të simetrisë janë
+    plane vertikale që kalojnë nëpër kulmin e piramidës dhe akset
+    e simetrisë së bazës.
+  </p>
+  <table>
+    <tr>
+      <th>Lloji i piramidës së rregullt</th>
+      <th>Numri i planeve të simetrisë</th>
+    </tr>
+    <tr><td>Piramidë trekëndore</td><td>3</td></tr>
+    <tr><td>Piramidë katërkëndore</td><td>4</td></tr>
+    <tr><td>Piramidë pesëkëndore</td><td>5</td></tr>
+    <tr><td>Piramidë gjashtëkëndore</td><td>6</td></tr>
+  </table>
+  <div class="warning">
+    Një piramidë me bazë të rregullt dhe kulm jashtë pingules
+    që kalon nëpër qendrën e bazës nuk është piramidë e rregullt
+    dhe nuk ka domosdoshmërisht këto plane simetrie.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Planet e simetrisë te cilindri, koni dhe sfera</h2>
+  <div class="grid">
+    <div class="subcard">
+      <h3>Cilindri i drejtë rrethor</h3>
+      <p>
+        Cilindri i drejtë rrethor ka pafund plane simetrie:
+      </p>
+      <ul>
+        <li>Çdo plan që përmban boshtin e cilindrit.</li>
+        <li>Plani pingul me boshtin, që kalon në mes të lartësisë.</li>
+      </ul>
+      <div class="formula">Numri: pafund</div>
+    </div>
+    <div class="subcard">
+      <h3>Koni i drejtë rrethor</h3>
+      <p>
+        Çdo plan që përmban boshtin e konit e ndan atë në dy
+        pjesë pasqyrë.
+      </p>
+      <div class="formula">Numri: pafund</div>
+      <p>
+        Koni nuk ka plan simetrie pingul me boshtin, sepse një
+        prerje e tillë nuk do të pasqyronte bazën me kulmin.
+      </p>
+    </div>
+    <div class="subcard">
+      <h3>Sfera</h3>
+      <p>
+        Çdo plan që kalon nëpër qendrën e sferës është plan simetrie.
+        Meqë mund të kalojnë pafund plane nëpër qendër, sfera ka
+        pafund plane simetrie.
+      </p>
+      <div class="formula">Numri: pafund</div>
+    </div>
+  </div>
+  <div class="figure">
+    <svg viewBox="0 0 500 190" width="500" role="img" aria-label="Cilindër, kon dhe sferë me plane simetrie">
+      <g stroke="#1677d2" stroke-width="2" fill="#d9edff">
+        <path d="M40 50 V135 M120 50 V135"/>
+        <ellipse cx="80" cy="50" rx="40" ry="12"/>
+        <path d="M40 135 A40 12 0 0 0 120 135"/>
+        <path d="M205 135 L245 35 L285 135 Z"/>
+        <ellipse cx="245" cy="135" rx="40" ry="12"/>
+        <circle cx="390" cy="92" r="48"/>
+      </g>
+      <g stroke="#16a999" stroke-width="2.5" stroke-dasharray="5 3">
+        <path d="M80 25 V160"/>
+        <path d="M245 20 V155"/>
+        <path d="M342 92 H438"/>
+        <path d="M390 40 V144"/>
+      </g>
+      <g fill="#102b50" font-size="12" text-anchor="middle">
+        <text x="80" y="180">Cilindër</text>
+        <text x="245" y="180">Kon</text>
+        <text x="390" y="180">Sferë</text>
+      </g>
+    </svg>
+    <div class="caption">Skema ilustron plane që kalojnë nëpër boshtin e trupave rrethorë ose nëpër qendrën e sferës.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Si të argumentojmë se një plan është plan simetrie?</h2>
+  <p>
+    Për të vërtetuar se një plan është plan simetrie, nuk mjafton
+    që ai të kalojë nëpër qendrën e trupit. Duhet të kontrollojmë
+    nëse pasqyrimi i trupit ndaj atij plani e lë trupin të pandryshuar.
+  </p>
+  <h3>Shembulli 1 – Kubi</h3>
+  <p>
+    Të vërtetohet se plani që kalon nëpër qendrat e dy faqeve
+    të kundërta të kubit është plan simetrie.
+  </p>
+  <p><strong>Zgjidhja:</strong></p>
+  <ol>
+    <li>Plani kalon nëpër qendrat e dy faqeve të kundërta.</li>
+    <li>Ai është paralel me katër faqet e tjera të kubit.</li>
+    <li>Pasqyrimi i gjysmës së parë ndaj këtij plani e vendos atë mbi gjysmën e dytë.</li>
+    <li>Brinjët, faqet dhe kulmet përkatëse përputhen.</li>
+  </ol>
+  <p>
+    Prandaj, plani është plan simetrie i kubit.
+  </p>
+  <h3>Shembulli 2 – Prizmi drejtkëndor</h3>
+  <p>
+    Një prizëm drejtkëndor ka përmasa 8 cm, 5 cm dhe 3 cm.
+    Përcaktoni numrin e planeve të simetrisë dhe argumentoni.
+  </p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>
+    Meqë të tri përmasat janë të ndryshme, trupi ka tri plane
+    simetrie. Secili plan kalon nëpër qendrën e trupit dhe është
+    paralel me një çift faqesh të kundërta.
+  </p>
+  <div class="formula">Numri i planeve të simetrisë = 3</div>
+  <p>
+    Nuk mund të ketë plane diagonale shtesë të simetrisë, sepse
+    ato do të shkëmbenin drejtime me gjatësi të ndryshme.
+  </p>
+  <h3>Shembulli 3 – Dallimi ndërmjet planit të simetrisë dhe planit që ndan vëllimin në dy pjesë të barabarta</h3>
+  <p>
+    Një prizëm i drejtë ka bazë trekëndësh kënddrejtë me brinjë
+    3 cm, 4 cm dhe 5 cm. Plani horizontal që kalon në mes të
+    lartësisë së prizmit e ndan atë në dy pjesë me vëllime të barabarta.
+    A është patjetër plan simetrie?
+  </p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>
+    Po, në këtë rast është plan simetrie, sepse prizmi është i drejtë
+    dhe bazat janë kongruente. Pasqyrimi ndaj planit horizontal
+    në mes të lartësisë këmben bazën e sipërme me atë të poshtme,
+    duke ruajtur të gjithë trupin.
+  </p>
+  <div class="note">
+    Vëllimet e barabarta janë kusht i dobishëm për ndarjen e trupit,
+    por nuk mjaftojnë vetë për të provuar simetrinë. Duhet të
+    kontrollohet edhe përputhja pas pasqyrimit.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ushtrime për punë të pavarur</h2>
+  <div class="subcard">
+    <span class="level">Niveli bazë</span>
+    <ol>
+      <li>Shpjegoni me fjalët tuaja çfarë quhet plan simetrie i një trupi 3D.</li>
+      <li>Sa plane simetrie ka kubi?</li>
+      <li>Sa plane simetrie ka një prizëm drejtkëndor me tri përmasa të ndryshme?</li>
+      <li>Shpjegoni pse sfera ka pafund plane simetrie.</li>
+      <li>Vizatoni një cilindër të drejtë dhe paraqitni një plan simetrie që përmban boshtin e tij.</li>
+    </ol>
+  </div>
+  <div class="subcard">
+    <span class="level">Niveli mesatar</span>
+    <ol>
+      <li>
+        Një prizëm i drejtë ka bazë gjashtëkëndësh të rregullt.
+        Përcaktoni numrin e planeve të simetrisë dhe shpjegoni
+        ndarjen e tyre në plane vertikale dhe horizontale.
+      </li>
+      <li>
+        Një piramidë e rregullt pesëkëndore ka kulmin mbi qendrën
+        e bazës. Sa plane simetrie ka? Argumentoni përgjigjen.
+      </li>
+      <li>
+        Një prizëm drejtkëndor ka përmasa 7 cm, 7 cm dhe 12 cm.
+        Sa plane simetrie ka? Pse numri ndryshon nga ai i një
+        prizmi drejtkëndor me tri përmasa të ndryshme?
+      </li>
+      <li>
+        Një trup ka formën e një koni të drejtë rrethor.
+        A mund të gjendet një plan simetrie që është pingul me boshtin?
+        Argumentoni përgjigjen.
+      </li>
+      <li>
+        Shpjegoni pse plani që kalon nëpër një diagonale të një faqeje
+        të kubit nuk është automatikisht plan simetrie. Çfarë duhet
+        të kontrolloni për ta vërtetuar?
+      </li>
+    </ol>
+  </div>
+  <div class="subcard">
+    <span class="level">Niveli i avancuar</span>
+    <ol>
+      <li>
+        Një prizëm i drejtë ka bazë shumëkëndësh të rregullt me
+        12 brinjë. Përcaktoni numrin e planeve të simetrisë.
+        Shpjegoni pse numri i planeve vertikale është i barabartë
+        me numrin e akseve të simetrisë së bazës.
+      </li>
+      <li>
+        Një trup përbëhet nga një cilindër i drejtë rrethor dhe
+        një kon i drejtë rrethor i vendosur mbi të. Të dy trupat
+        kanë të njëjtin bosht dhe koni ka rreze baze të barabartë
+        me rrezen e cilindrit. Përcaktoni çfarë lloj planesh
+        simetrie ruan trupi i përbërë. Argumentoni pse nuk ka
+        plan simetrie pingul me boshtin.
+      </li>
+      <li>
+        Një kub pritet nga një plan që kalon nëpër qendrën e tij.
+        Jepni kushtin që ky plan të jetë plan simetrie dhe shpjegoni
+        pse jo çdo plan që kalon nëpër qendrën e kubit është plan simetrie.
+      </li>
+      <li>
+        Një trup ka dy baza kongruente, por nuk është prizëm i drejtë.
+        A mund të përfundojmë se plani në mes të dy bazave është
+        plan simetrie? Jepni arsyetim dhe përshkruani kushtet
+        që duhet të plotësohen.
+      </li>
+      <li>
+        Një nxënës pohon: "Çdo trup që ka një bosht simetrie ka
+        edhe një plan simetrie pingul me këtë bosht." Vlerësoni
+        pohimin duke përdorur një kon të drejtë si kundërshembull
+        ose si rast mbështetës.
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Problem praktik – Simetria në projektimin e një ndërtese</h2>
+  <p>
+    Një arkitekt projekton një kullë me bazë katrore. Kulla ka
+    formën e një prizmi të drejtë me lartësi 18 m, ndërsa mbi të
+    vendoset një çati në formën e një piramide të rregullt
+    katërkëndore.
+  </p>
+  <p>
+    Supozohet se baza e piramidës përputhet plotësisht me faqen
+    e sipërme të prizmit dhe kulmi i saj ndodhet mbi qendrën e bazës.
+  </p>
+  <ol>
+    <li>Sa plane vertikale simetrie ka kulla?</li>
+    <li>A është plani horizontal në bashkimin e çatisë me prizmin plan simetrie të të gjithë kullës? Argumentoni.</li>
+    <li>A mund të ketë plane simetrie që përmbajnë boshtin vertikal të kullës? Sa janë?</li>
+    <li>Shpjegoni si ndikon ndryshimi i bazës së kullës nga katrore në drejtkëndore jo katrore në numrin e planeve vertikale të simetrisë.</li>
+  </ol>
+  <div class="note">
+    Ky problem kërkon të analizoni trupin e përbërë si një tërësi.
+    Nuk duhet të mblidhni mekanikisht planet e simetrisë së secilit
+    trup veçmas; një plan duhet të ruajë të gjithë strukturën.
+  </div>
+</section>
+<section class="card">
+  <h2>8. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidhni alternativën e saktë.</p>
+  <form id="quiz">
+    <div class="question">
+      <strong>1. Çfarë kushti duhet të plotësojë një plan që të jetë plan simetrie?</strong>
+      <label><input type="radio" name="q1" value="a"> Të kalojë patjetër nëpër një kulm.</label>
+      <label><input type="radio" name="q1" value="b"> Të ndajë trupin në dy pjesë pasqyrë.</label>
+      <label><input type="radio" name="q1" value="c"> Të ndajë trupin në dy pjesë me sipërfaqe të barabarta.</label>
+    </div>
+    <div class="question">
+      <strong>2. Sa plane simetrie ka kubi?</strong>
+      <label><input type="radio" name="q2" value="a"> 3</label>
+      <label><input type="radio" name="q2" value="b"> 6</label>
+      <label><input type="radio" name="q2" value="c"> 9</label>
+    </div>
+    <div class="question">
+      <strong>3. Sa plane simetrie ka një prizëm drejtkëndor me tri përmasa të ndryshme?</strong>
+      <label><input type="radio" name="q3" value="a"> 2</label>
+      <label><input type="radio" name="q3" value="b"> 3</label>
+      <label><input type="radio" name="q3" value="c"> 6</label>
+    </div>
+    <div class="question">
+      <strong>4. Sa plane simetrie ka një prizëm i drejtë me bazë gjashtëkëndësh të rregullt?</strong>
+      <label><input type="radio" name="q4" value="a"> 6</label>
+      <label><input type="radio" name="q4" value="b"> 7</label>
+      <label><input type="radio" name="q4" value="c"> 12</label>
+    </div>
+    <div class="question">
+      <strong>5. Cili pohim për sferën është i saktë?</strong>
+      <label><input type="radio" name="q5" value="a"> Ka vetëm një plan simetrie.</label>
+      <label><input type="radio" name="q5" value="b"> Ka tri plane simetrie.</label>
+      <label><input type="radio" name="q5" value="c"> Ka pafund plane simetrie.</label>
+    </div>
+    <div class="question">
+      <strong>6. Sa plane simetrie ka një piramidë e rregullt katërkëndore?</strong>
+      <label><input type="radio" name="q6" value="a"> 2</label>
+      <label><input type="radio" name="q6" value="b"> 4</label>
+      <label><input type="radio" name="q6" value="c"> 5</label>
+    </div>
+    <div class="question">
+      <strong>7. Cili pohim për konin e drejtë rrethor është i saktë?</strong>
+      <label><input type="radio" name="q7" value="a"> Ka pafund plane simetrie që përmbajnë boshtin.</label>
+      <label><input type="radio" name="q7" value="b"> Ka vetëm një plan simetrie.</label>
+      <label><input type="radio" name="q7" value="c"> Ka një plan simetrie pingul me boshtin.</label>
+    </div>
+    <div class="question">
+      <strong>8. Një prizëm i drejtë me bazë trekëndësh barabrinjës ka sa plane simetrie?</strong>
+      <label><input type="radio" name="q8" value="a"> 3</label>
+      <label><input type="radio" name="q8" value="b"> 4</label>
+      <label><input type="radio" name="q8" value="c"> 6</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Rifillo kuizin</button>
+    <div class="result" id="result"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje e njohurive</h2>
+  <ul>
+    <li>Plani i simetrisë e ndan trupin në dy pjesë që janë pasqyrime të njëra-tjetrës.</li>
+    <li>Kubi ka 9 plane simetrie.</li>
+    <li>Prizmi drejtkëndor me tri përmasa të ndryshme ka 3 plane simetrie.</li>
+    <li>Prizmi i drejtë me bazë të rregullt ka një plan horizontal në mes të lartësisë dhe plane vertikale sipas akseve të simetrisë së bazës.</li>
+    <li>Piramida e rregullt ka plane simetrie që kalojnë nëpër kulmin e saj dhe akset e simetrisë së bazës.</li>
+    <li>Cilindri i drejtë, koni i drejtë dhe sfera kanë pafund plane simetrie.</li>
+    <li>Barazia e vëllimeve nuk mjafton për të vërtetuar se një plan është plan simetrie.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>10. Detyrë shtëpie</h2>
+  <ol>
+    <li>Vizato një kub dhe paraqit në të tri plane që kalojnë nëpër qendrat e faqeve të kundërta.</li>
+    <li>Shpjego me një argument gjeometrik pse një prizëm i drejtë me bazë katrore ka 5 plane simetrie.</li>
+    <li>Një prizëm i drejtë ka bazë tetëkëndësh të rregullt. Gjej numrin e përgjithshëm të planeve të simetrisë dhe paraqit mënyrën e llogaritjes.</li>
+    <li>Një piramidë e rregullt gjashtëkëndore ka kulmin mbi qendrën e bazës. Përcakto numrin e planeve të simetrisë dhe shpjego pozicionin e tyre.</li>
+    <li>Argumento pse një plan që kalon nëpër qendrën e një kubi nuk është patjetër plan simetrie.</li>
+  </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"c",
+    q3:"b",
+    q4:"b",
+    q5:"c",
+    q6:"b",
+    q7:"a",
+    q8:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("result");
+  result.style.display="block";
+  if(unanswered>0){
+    result.innerHTML="<strong>Kujdes!</strong> Ke lënë pa plotësuar "+unanswered+
+      " pyetje. Plotësoji të gjitha për të marrë rezultatin përfundimtar.";
+    return;
+  }
+  let message="";
+  if(score===8){
+    message="Shkëlqyeshëm! Ke kuptuar shumë mirë konceptin e planeve të simetrisë.";
+  }else if(score>=6){
+    message="Punë e mirë! Rishiko dallimet ndërmjet trupave dhe numrin e planeve të tyre.";
+  }else if(score>=4){
+    message="Ke kuptuar disa koncepte, por duhet të përforcosh vetitë e trupave 3D.";
+  }else{
+    message="Rishiko shpjegimet dhe figurat, pastaj provo përsëri.";
+  }
+  result.innerHTML="<strong>Rezultati: "+score+"/8 pikë.</strong><br>"+message;
+}
+function resetQuiz(){
+  const result=document.getElementById("result");
+  result.style.display="none";
+  result.innerHTML="";
+}
+</script>
+</body>
+</html>
