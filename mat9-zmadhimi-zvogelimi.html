@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mësim interaktiv për zmadhimin dhe zvogëlimin e figurave gjeometrike, koeficientin e ngjashmërisë, gjatësitë dhe syprinat.">
+<title>Zmadhimi dhe zvogëlimi | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --text:#26384d;
+  --muted:#65778c;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#16865d;
+  --red:#d94b55;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  border-left:3px solid var(--cyan);
+  padding-left:12px;
+  color:#d7e8fa;
+  font-size:13px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145da5);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"k";
+  position:absolute;
+  right:9%;
+  top:-60px;
+  font-size:260px;
+  font-weight:900;
+  color:rgba(255,255,255,.055);
+  transform:rotate(-12deg);
+}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.hero .small{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,45px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:700px;color:#e0edfa;font-size:17px}
+.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-tags span{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;
+  padding:6px 13px;
+  font-size:13px;
+}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+.section h2{
+  color:var(--navy);
+  font-size:23px;
+  margin:0 0 15px;
+}
+.section h3{color:#155b9c;margin-top:22px}
+.section p{margin:9px 0}
+.callout{
+  background:#edf7ff;
+  border-left:4px solid var(--blue);
+  border-radius:9px;
+  padding:15px 18px;
+  margin:15px 0;
+}
+.callout.green{
+  background:#edfaf5;
+  border-color:var(--green);
+}
+.callout.warning{
+  background:#fff8eb;
+  border-color:#e4a12a;
+}
+.formula{
+  background:#102b50;
+  color:white;
+  padding:17px;
+  text-align:center;
+  border-radius:12px;
+  font-size:20px;
+  font-weight:bold;
+  margin:15px 0;
+  overflow-wrap:anywhere;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin:15px 0;
+}
+.info-card{
+  background:#f4f8fd;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+}
+.info-card strong{color:var(--navy);display:block;margin-bottom:6px}
+.example{
+  border:1px solid #cfe1f3;
+  background:#f8fbff;
+  padding:17px;
+  border-radius:12px;
+  margin:15px 0;
+}
+.step{
+  margin:8px 0;
+  padding-left:12px;
+  border-left:3px solid var(--cyan);
+}
+canvas{
+  width:100%;
+  display:block;
+  background:#fbfdff;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.simulator{
+  background:#f5f9fe;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin:18px 0;
+}
+.control-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:12px 0;
+}
+input[type=range]{flex:1;min-width:150px;accent-color:var(--blue)}
+input[type=number]{
+  width:85px;
+  padding:9px;
+  border:1px solid #b9cadd;
+  border-radius:8px;
+  font-size:15px;
+}
+button{
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:#0d5da9}
+button.secondary{background:var(--navy)}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:10px;
+  margin:15px 0;
+}
+.metric{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  text-align:center;
+}
+.metric span{display:block;color:var(--muted);font-size:12px}
+.metric strong{font-size:20px;color:var(--navy)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:11px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.exercise{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  margin:13px 0;
+}
+.exercise h3{margin:0 0 8px}
+.answer{
+  display:none;
+  margin-top:12px;
+  background:#edfaf5;
+  border-left:4px solid var(--green);
+  border-radius:8px;
+  padding:12px;
+}
+.answer.show{display:block}
+.check{
+  background:#f2f7fd;
+  padding:17px;
+  border-radius:12px;
+  margin:14px 0;
+}
+.check label{display:block;margin:8px 0;cursor:pointer}
+.result{font-weight:bold;margin-top:10px}
+footer{
+  background:var(--navy);
+  color:#dce9f7;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:40px;
+  font-size:13px;
+}
+footer strong{color:var(--cyan)}
+.back{
+  display:inline-block;
+  color:white;
+  background:var(--blue);
+  padding:11px 17px;
+  border-radius:9px;
+  text-decoration:none;
+  margin-top:10px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{width:100%}
+  nav a{margin:0 12px 0 0}
+  .hero{padding:40px 6%}
+  .section{padding:19px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="small">MATEMATIKË · KLASA 9 · GJEOMETRI</div>
+    <h1>Zmadhimi dhe zvogëlimi i figurave</h1>
+    <p>
+      Si mund ta zmadhojmë një figurë pa ndryshuar formën e saj?
+      Zbulo lidhjen ndërmjet koeficientit të zmadhimit, gjatësive,
+      perimetrit dhe syprinës përmes shembujve dhe simulimeve.
+    </p>
+    <div class="hero-tags">
+      <span>Ngjashmëria</span>
+      <span>Koeficienti k</span>
+      <span>Gjatësitë dhe syprinat</span>
+      <span>Simulime interaktive</span>
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="section">
+  <h2>1. Situatë problemore</h2>
+  <p>
+    Një arkitekt ka projektuar një plan të një parku në letër.
+    Në fillim, plani paraqet një trekëndësh me brinjë 4 cm, 5 cm
+    dhe 6 cm. Më pas, ai duhet ta paraqesë të njëjtin park në një
+    fletë më të madhe, në mënyrë që çdo gjatësi të jetë dy herë më e madhe.
+  </p>
+  <p>
+    A do të ndryshojë forma e trekëndëshit? A do të dyfishohet edhe
+    syprina e tij?
+  </p>
+  <div class="callout">
+    <strong>Mendo:</strong> Nëse çdo brinjë bëhet dy herë më e gjatë,
+    a mendon se edhe sipërfaqja do të bëhet dy herë më e madhe?
+    Në këtë mësim do të zbulojmë pse përgjigjja nuk është dyfishim,
+    por një ndryshim tjetër.
+  </div>
+</section>
+<section class="section">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <p>Në përfundim të mësimit, nxënësi/ja:</p>
+  <ul>
+    <li>shpjegon kuptimin e zmadhimit dhe zvogëlimit të figurave;</li>
+    <li>përcakton koeficientin e zmadhimit ose zvogëlimit, k;</li>
+    <li>dallon figurat e ngjashme nga figurat me madhësi të njëjtë;</li>
+    <li>llogarit gjatësitë përkatëse pas zmadhimit ose zvogëlimit;</li>
+    <li>llogarit perimetrin dhe syprinën e figurës së re;</li>
+    <li>përdor koordinatat për të ndërtuar figurën e zmadhuar ose të zvogëluar;</li>
+    <li>interpreton rezultatet e simulimeve dhe zgjidh problema praktike.</li>
+  </ul>
+</section>
+<section class="section">
+  <h2>3. Çfarë kuptojmë me zmadhim dhe zvogëlim?</h2>
+  <p>
+    Zmadhimi dhe zvogëlimi janë shndërrime gjeometrike që ndryshojnë
+    madhësinë e një figure, por ruajnë formën e saj.
+  </p>
+  <p>
+    Kjo do të thotë se këndet përkatëse mbeten të barabarta dhe
+    brinjët përkatëse ndryshojnë në të njëjtin raport.
+  </p>
+  <div class="grid">
+    <div class="info-card">
+      <strong>Zmadhimi</strong>
+      Figura e re është më e madhe se figura fillestare.
+      <div class="formula">k &gt; 1</div>
+    </div>
+    <div class="info-card">
+      <strong>Zvogëlimi</strong>
+      Figura e re është më e vogël se figura fillestare.
+      <div class="formula">0 &lt; k &lt; 1</div>
+    </div>
+    <div class="info-card">
+      <strong>Madhësi e pandryshuar</strong>
+      Figura ruan të njëjtat përmasa.
+      <div class="formula">k = 1</div>
+    </div>
+  </div>
+  <p>
+    Numri pozitiv k quhet <strong>koeficienti i zmadhimit</strong>
+    ose <strong>koeficienti i zvogëlimit</strong>. Ai tregon sa herë
+    ndryshojnë gjatësitë e figurës.
+  </p>
+  <div class="callout">
+    <strong>Kujdes:</strong> Koeficienti k nuk tregon drejtpërdrejt
+    sa herë ndryshon syprina. Gjatësitë shumëzohen me k, ndërsa
+    syprina shumëzohet me k².
+  </div>
+</section>
+<section class="section">
+  <h2>4. Koeficienti i ngjashmërisë</h2>
+  <p>
+    Dy figura janë të ngjashme kur këndet përkatëse janë të barabarta
+    dhe raportet e brinjëve përkatëse janë të njëjta.
+  </p>
+  <div class="formula">
+    k = Gjatësia e brinjës në figurën e re ÷ Gjatësia përkatëse fillestare
+  </div>
+  <p>
+    Nëse një brinjë fillestare ka gjatësi 3 cm dhe brinja përkatëse
+    në figurën e re ka gjatësi 9 cm, atëherë:
+  </p>
+  <div class="formula">k = 9 ÷ 3 = 3</div>
+  <p>
+    Pra, figura është zmadhuar tri herë.
+  </p>
+  <h3>Shembull 1 – Gjetja e koeficientit</h3>
+  <div class="example">
+    Një trekëndësh ka një brinjë 5 cm. Në figurën e ngjashme,
+    brinja përkatëse është 12,5 cm. Gjej koeficientin k.
+    <div class="step">Hapi 1: Shkruajmë raportin e brinjëve përkatëse.</div>
+    <div class="step">Hapi 2: k = 12,5 ÷ 5.</div>
+    <div class="step"><strong>Rezultati: k = 2,5.</strong></div>
+    <p>Figura është zmadhuar 2,5 herë.</p>
+  </div>
+  <h3>Shembull 2 – Gjetja e gjatësisë së re</h3>
+  <div class="example">
+    Një brinjë e figurës fillestare është 8 cm.
+    Figura zmadhohet me koeficient k = 1,5.
+    <div class="step">Gjatësia e re = 8 × 1,5.</div>
+    <div class="step"><strong>Gjatësia e re = 12 cm.</strong></div>
+  </div>
+</section>
+<section class="section">
+  <h2>5. Si ndryshojnë brinjët dhe perimetri?</h2>
+  <p>
+    Kur një figurë zmadhohet ose zvogëlohet me koeficient k,
+    çdo gjatësi përkatëse shumëzohet me k.
+  </p>
+  <div class="formula">L' = k × L</div>
+  <p>
+    Ku L është gjatësia fillestare dhe L' është gjatësia pas shndërrimit.
+  </p>
+  <p>
+    Edhe perimetri ndryshon me të njëjtin koeficient:
+  </p>
+  <div class="formula">P' = k × P</div>
+  <h3>Shembull 3 – Perimetri pas zmadhimit</h3>
+  <div class="example">
+    Një drejtkëndësh ka gjatësi 6 cm dhe gjerësi 4 cm.
+    Ai zmadhohet me koeficient k = 2.
+    <div class="step">Perimetri fillestar: P = 2 × (6 + 4) = 20 cm.</div>
+    <div class="step">Gjatësia e re: 6 × 2 = 12 cm.</div>
+    <div class="step">Gjerësia e re: 4 × 2 = 8 cm.</div>
+    <div class="step">Perimetri i ri: P' = 2 × (12 + 8) = 40 cm.</div>
+    <div class="callout green">
+      Perimetri i ri është dy herë më i madh: 40 cm.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>6. Si ndryshon syprina?</h2>
+  <p>
+    Kjo është një nga pjesët më të rëndësishme të temës.
+    Kur gjatësitë shumëzohen me k, syprina shumëzohet me katrorin e k.
+  </p>
+  <div class="formula">S' = k² × S</div>
+  <p>
+    Pra, nuk mjafton të shumëzojmë syprinën vetëm me k.
+    Duhet të përdorim k².
+  </p>
+  <h3>Shembull 4 – Syprina pas zmadhimit</h3>
+  <div class="example">
+    Një katror ka brinjën 4 cm. Ai zmadhohet me koeficient k = 3.
+    <div class="step">Syprina fillestare: S = 4 × 4 = 16 cm².</div>
+    <div class="step">Brinja e re: 4 × 3 = 12 cm.</div>
+    <div class="step">Syprina e re: S' = 12 × 12 = 144 cm².</div>
+    <div class="step">Kontrollojmë me formulën: S' = 3² × 16 = 9 × 16 = 144 cm².</div>
+    <div class="callout green">
+      Syprina është bërë 9 herë më e madhe, jo 3 herë.
+    </div>
+  </div>
+  <h3>Tabelë përmbledhëse</h3>
+  <table>
+    <tr>
+      <th>Koeficienti</th>
+      <th>Gjatësitë</th>
+      <th>Perimetri</th>
+      <th>Syprina</th>
+    </tr>
+    <tr>
+      <td>k = 2</td>
+      <td>2 herë</td>
+      <td>2 herë</td>
+      <td>4 herë</td>
+    </tr>
+    <tr>
+      <td>k = 3</td>
+      <td>3 herë</td>
+      <td>3 herë</td>
+      <td>9 herë</td>
+    </tr>
+    <tr>
+      <td>k = 0,5</td>
+      <td>Gjysma</td>
+      <td>Gjysma</td>
+      <td>1/4</td>
+    </tr>
+    <tr>
+      <td>k = 0,25</td>
+      <td>1/4</td>
+      <td>1/4</td>
+      <td>1/16</td>
+    </tr>
+  </table>
+</section>
+<section class="section">
+  <h2>7. Zmadhimi në planin koordinativ</h2>
+  <p>
+    Kur qendra e zmadhimit është origjina O(0,0), çdo pikë
+    P(x,y) shndërrohet në pikën P'(kx,ky).
+  </p>
+  <div class="formula">(x, y) → (kx, ky)</div>
+  <p>
+    Për shembull, pika A(2,3) zmadhohet me koeficient k = 2:
+  </p>
+  <div class="formula">A'(2 × 2, 3 × 2) = A'(4,6)</div>
+  <h3>Kur qendra nuk është origjina?</h3>
+  <p>
+    Nëse qendra e zmadhimit është C(a,b), atëherë pika
+    P(x,y) shndërrohet sipas formulave:
+  </p>
+  <div class="formula">
+    x' = a + k(x − a)<br>
+    y' = b + k(y − b)
+  </div>
+  <p>
+    Kjo do të thotë se pika e re ndodhet në të njëjtën drejtëz
+    që kalon nga qendra C dhe pika fillestare P, për k pozitiv.
+  </p>
+  <h3>Shembull 5 – Qendra në origjinë</h3>
+  <div class="example">
+    Jepet pika B(−2,4). Gjej koordinatat e saj pas zmadhimit
+    me k = 1,5, me qendër O(0,0).
+    <div class="step">x' = 1,5 × (−2) = −3.</div>
+    <div class="step">y' = 1,5 × 4 = 6.</div>
+    <div class="step"><strong>B'(−3,6).</strong></div>
+  </div>
+</section>
+<section class="section">
+  <h2>8. Simulim interaktiv – Zmadho ose zvogëlo trekëndëshin</h2>
+  <p>
+    Ndrysho koeficientin k me rrëshqitësin. Vëzhgo si ndryshon
+    trekëndëshi fillestar dhe figura e re. Qendra e shndërrimit
+    është origjina O(0,0).
+  </p>
+  <div class="simulator">
+    <div class="control-row">
+      <label for="scale">Koeficienti k:</label>
+      <input id="scale" type="range" min="0.25" max="3" step="0.25" value="2">
+      <strong id="scaleValue">2</strong>
+    </div>
+    <div class="control-row">
+      <button onclick="setScale(0.5)">k = 0,5</button>
+      <button onclick="setScale(1)">k = 1</button>
+      <button onclick="setScale(2)">k = 2</button>
+      <button onclick="setScale(3)">k = 3</button>
+    </div>
+    <canvas id="scaleCanvas" width="700" height="440"></canvas>
+    <div class="metrics">
+      <div class="metric">
+        <span>Koeficienti k</span>
+        <strong id="mK">2</strong>
+      </div>
+      <div class="metric">
+        <span>Brinja AB</span>
+        <strong id="mSide">3</strong>
+      </div>
+      <div class="metric">
+        <span>Brinja A'B'</span>
+        <strong id="mNewSide">6</strong>
+      </div>
+      <div class="metric">
+        <span>Raporti i syprinave</span>
+        <strong id="mArea">4</strong>
+      </div>
+    </div>
+    <p id="simExplanation" class="callout">
+      Figura e re është dy herë më e madhe në gjatësi.
+    </p>
+  </div>
+</section>
+<section class="section">
+  <h2>9. Simulim interaktiv – Gjatësia, perimetri dhe syprina</h2>
+  <p>
+    Në këtë simulim mund të ndryshosh koeficientin dhe të shohësh
+    ndikimin e tij në një katror me brinjë fillestare 4 njësi.
+  </p>
+  <div class="simulator">
+    <div class="control-row">
+      <label for="factor">Zgjidh k:</label>
+      <input id="factor" type="range" min="0.25" max="3" step="0.25" value="2">
+      <strong id="factorValue">2</strong>
+    </div>
+    <div class="grid">
+      <div class="info-card">
+        <strong>Figura fillestare</strong>
+        Brinja = 4 njësi<br>
+        Perimetri = 16 njësi<br>
+        Syprina = 16 njësi²
+      </div>
+      <div class="info-card">
+        <strong>Figura e re</strong>
+        <div id="newSquareData"></div>
+      </div>
+    </div>
+    <canvas id="squareCanvas" width="700" height="300"></canvas>
+    <div class="callout" id="squareExplanation"></div>
+  </div>
+</section>
+<section class="section">
+  <h2>10. Zbatime në jetën e përditshme</h2>
+  <div class="grid">
+    <div class="info-card">
+      <strong>Hartat</strong>
+      Një hartë paraqet distancat reale në përmasa të zvogëluara,
+      duke ruajtur raportet ndërmjet gjatësive.
+    </div>
+    <div class="info-card">
+      <strong>Arkitektura</strong>
+      Planet e ndërtesave mund të paraqiten në letër me një shkallë
+      të caktuar zvogëlimi.
+    </div>
+    <div class="info-card">
+      <strong>Fotografitë</strong>
+      Një fotografi mund të zmadhohet ose zvogëlohet duke ruajtur
+      raportin e përmasave.
+    </div>
+    <div class="info-card">
+      <strong>Dizajni</strong>
+      Modelet dhe simbolet mund të riprodhohen në madhësi të
+      ndryshme pa ndryshuar formën.
+    </div>
+  </div>
+  <h3>Shembull 6 – Shkalla e një harte</h3>
+  <div class="example">
+    Në një hartë me shkallë 1 : 50 000, largësia ndërmjet dy
+    qyteteve është 6 cm. Sa është largësia reale?
+    <div class="step">1 cm në hartë paraqet 50 000 cm në terren.</div>
+    <div class="step">6 × 50 000 = 300 000 cm.</div>
+    <div class="step">300 000 cm = 3 000 m = 3 km.</div>
+    <div class="callout green">
+      Largësia reale është 3 km.
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>11. Ushtrime për përforcim</h2>
+  <div class="exercise">
+    <h3>Niveli I – Njohuri bazë</h3>
+    <p>1. Një segment me gjatësi 6 cm zmadhohet me k = 2. Gjej gjatësinë e re.</p>
+    <button onclick="toggleAnswer('a1')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a1">L' = 6 × 2 = <strong>12 cm.</strong></div>
+  </div>
+  <div class="exercise">
+    <p>2. Një figurë zvogëlohet me k = 0,5. Një brinjë fillestare është 14 cm. Gjej brinjën e re.</p>
+    <button onclick="toggleAnswer('a2')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a2">L' = 14 × 0,5 = <strong>7 cm.</strong></div>
+  </div>
+  <div class="exercise">
+    <p>3. Një figurë zmadhohet me k = 3. Sa herë ndryshon syprina?</p>
+    <button onclick="toggleAnswer('a3')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a3">k² = 3² = <strong>9 herë.</strong></div>
+  </div>
+  <div class="exercise">
+    <h3>Niveli II – Zbatim</h3>
+    <p>
+      4. Një trekëndësh ka brinjët 5 cm, 7 cm dhe 9 cm.
+      Ai zmadhohet me k = 2,5. Gjej gjatësitë e tri brinjëve të reja
+      dhe perimetrin e ri.
+    </p>
+    <button onclick="toggleAnswer('a4')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a4">
+      Brinjët e reja janë:
+      5 × 2,5 = 12,5 cm;
+      7 × 2,5 = 17,5 cm;
+      9 × 2,5 = 22,5 cm.
+      Perimetri i ri = 12,5 + 17,5 + 22,5 =
+      <strong>52,5 cm.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <p>
+      5. Një drejtkëndësh ka syprinën 48 cm². Ai zvogëlohet me
+      koeficient k = 0,5. Gjej syprinën e re.
+    </p>
+    <button onclick="toggleAnswer('a5')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a5">
+      S' = k² × S = 0,5² × 48 = 0,25 × 48 =
+      <strong>12 cm².</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <h3>Niveli III – Arsyetim matematikor</h3>
+    <p>
+      6. Perimetri i një figure fillestare është 36 cm.
+      Pas zmadhimit, perimetri bëhet 54 cm. Gjej koeficientin k.
+    </p>
+    <button onclick="toggleAnswer('a6')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a6">
+      k = 54 ÷ 36 = <strong>1,5.</strong>
+      Figura është zmadhuar 1,5 herë.
+    </div>
+  </div>
+  <div class="exercise">
+    <p>
+      7. Syprina e një katrori është 25 cm². Pas një zmadhimi,
+      syprina bëhet 100 cm². Gjej koeficientin k.
+    </p>
+    <button onclick="toggleAnswer('a7')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a7">
+      S'/S = 100/25 = 4, prandaj k² = 4.
+      Meqë k është pozitiv, <strong>k = 2.</strong>
+    </div>
+  </div>
+  <div class="exercise">
+    <p>
+      8. Pika A(−3,2) zmadhohet me qendër O(0,0) dhe koeficient
+      k = 2. Gjej koordinatat e pikës A'.
+    </p>
+    <button onclick="toggleAnswer('a8')">Shfaq zgjidhjen</button>
+    <div class="answer" id="a8">
+      x' = −3 × 2 = −6; y' = 2 × 2 = 4.
+      <strong>A'(−6,4).</strong>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2>12. Kontrollo njohuritë</h2>
+  <div class="check">
+    <p><strong>1. Kur k = 0,5, çfarë ndodh me gjatësitë?</strong></p>
+    <label><input type="radio" name="q1" value="a"> Dyfishohen</label>
+    <label><input type="radio" name="q1" value="b"> Përgjysmohen</label>
+    <label><input type="radio" name="q1" value="c"> Katërfishohen</label>
+  </div>
+  <div class="check">
+    <p><strong>2. Nëse k = 3, me sa shumëzohet syprina?</strong></p>
+    <label><input type="radio" name="q2" value="a"> 3</label>
+    <label><input type="radio" name="q2" value="b"> 6</label>
+    <label><input type="radio" name="q2" value="c"> 9</label>
+  </div>
+  <div class="check">
+    <p><strong>3. Një brinjë 8 cm zvogëlohet me k = 0,25. Sa bëhet?</strong></p>
+    <label><input type="radio" name="q3" value="a"> 2 cm</label>
+    <label><input type="radio" name="q3" value="b"> 4 cm</label>
+    <label><input type="radio" name="q3" value="c"> 6 cm</label>
+  </div>
+  <div class="check">
+    <p><strong>4. Cila madhësi ruhet gjatë zmadhimit të një figure të ngjashme?</strong></p>
+    <label><input type="radio" name="q4" value="a"> Gjatësia e çdo brinje</label>
+    <label><input type="radio" name="q4" value="b"> Madhësia e këndeve përkatëse</label>
+    <label><input type="radio" name="q4" value="c"> Syprina</label>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="quizResult" class="result"></div>
+</section>
+<section class="section">
+  <h2>13. Përmbledhje e mësimit</h2>
+  <ul>
+    <li>Zmadhimi dhe zvogëlimi ndryshojnë madhësinë, por ruajnë formën.</li>
+    <li>Koeficienti k përcakton sa herë ndryshojnë gjatësitë.</li>
+    <li>Kur k &gt; 1 kemi zmadhim; kur 0 &lt; k &lt; 1 kemi zvogëlim.</li>
+    <li>Gjatësitë dhe perimetri shumëzohen me k.</li>
+    <li>Syprina shumëzohet me k².</li>
+    <li>Në qendrën O(0,0), koordinatat shndërrohen nga (x,y) në (kx,ky).</li>
+  </ul>
+  <div class="callout warning">
+    <strong>Gabimi që duhet shmangur:</strong>
+    Nëse k = 2, syprina nuk dyfishohet. Ajo bëhet katër herë më e madhe,
+    sepse 2² = 4.
+  </div>
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë Klasa 9</a>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  Krijuar nga Aurel Hada
+</footer>
+<script>
+function toggleAnswer(id){
+  document.getElementById(id).classList.toggle("show");
+}
+function setScale(value){
+  document.getElementById("scale").value=value;
+  updateTriangle();
+}
+const scaleInput=document.getElementById("scale");
+const scaleCanvas=document.getElementById("scaleCanvas");
+const ctx=scaleCanvas.getContext("2d");
+function updateTriangle(){
+  const k=Number(scaleInput.value);
+  document.getElementById("scaleValue").textContent=k.toLocaleString("sq-AL");
+  document.getElementById("mK").textContent=k.toLocaleString("sq-AL");
+  document.getElementById("mSide").textContent="3";
+  document.getElementById("mNewSide").textContent=(3*k).toLocaleString("sq-AL");
+  document.getElementById("mArea").textContent=(k*k).toLocaleString("sq-AL");
+  const message=k>1
+    ? "Figura është zmadhuar. Brinjët janë "+k+" herë më të gjata dhe syprina është "+(k*k)+" herë më e madhe."
+    : k<1
+    ? "Figura është zvogëluar. Brinjët janë "+k+" e gjatësisë fillestare dhe syprina është "+(k*k)+" e syprinës fillestare."
+    : "Figura nuk ka ndryshuar madhësi, sepse k = 1.";
+  document.getElementById("simExplanation").textContent=message;
+  drawTriangle(k);
+}
+function drawTriangle(k){
+  const w=scaleCanvas.width,h=scaleCanvas.height;
+  ctx.clearRect(0,0,w,h);
+  const ox=95,oy=350,unit=43;
+  ctx.strokeStyle="#e5edf6";
+  ctx.lineWidth=1;
+  for(let x=ox;x<w;x+=unit) {
+    ctx.beginPath();ctx.moveTo(x,15);ctx.lineTo(x,h-35);ctx.stroke();
+  }
+  for(let y=oy;y>15;y-=unit) {
+    ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(w-20,y);ctx.stroke();
+  }
+  ctx.strokeStyle="#60758b";
+  ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(45,oy);ctx.lineTo(w-20,oy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(ox,15);ctx.lineTo(ox,h-35);ctx.stroke();
+  ctx.fillStyle="#26384d";
+  ctx.font="14px Arial";
+  ctx.fillText("O(0,0)",ox-35,oy+22);
+  ctx.fillText("x",w-25,oy-10);
+  ctx.fillText("y",ox+10,25);
+  const pts=[[2,1],[5,1],[3,4]];
+  function drawPoly(points,color,fill){
+    ctx.beginPath();
+    points.forEach((p,i)=>{
+      const x=ox+p[0]*unit,y=oy-p[1]*unit;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.fillStyle=fill;
+    ctx.fill();
+    ctx.strokeStyle=color;
+    ctx.lineWidth=3;
+    ctx.stroke();
+    points.forEach((p,i)=>{
+      const x=ox+p[0]*unit,y=oy-p[1]*unit;
+      ctx.fillStyle=color;
+      ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+      ctx.fillText(["A","B","C"][i]+"("+p[0]+","+p[1]+")",x+7,y-8);
+    });
+  }
+  drawPoly(pts,"#1677d2","rgba(22,119,210,.12)");
+  drawPoly(pts.map(p=>[p[0]*k,p[1]*k]),"#e28a25","rgba(226,138,37,.13)");
+  ctx.font="bold 13px Arial";
+  ctx.fillStyle="#1677d2";
+  ctx.fillText("Figura fillestare",440,35);
+  ctx.fillStyle="#c47718";
+  ctx.fillText("Figura e re",440,55);
+}
+scaleInput.addEventListener("input",updateTriangle);
+updateTriangle();
+const factorInput=document.getElementById("factor");
+const squareCanvas=document.getElementById("squareCanvas");
+const sctx=squareCanvas.getContext("2d");
+function updateSquare(){
+  const k=Number(factorInput.value);
+  const side=4*k,perimeter=4*side,area=side*side;
+  document.getElementById("factorValue").textContent=k.toLocaleString("sq-AL");
+  document.getElementById("newSquareData").innerHTML=
+    "Brinja = "+side.toLocaleString("sq-AL")+" njësi<br>"+
+    "Perimetri = "+perimeter.toLocaleString("sq-AL")+" njësi<br>"+
+    "Syprina = "+area.toLocaleString("sq-AL")+" njësi²";
+  document.getElementById("squareExplanation").textContent=
+    "Me k = "+k+", brinja dhe perimetri shumëzohen me "+k+
+    ", ndërsa syprina shumëzohet me k² = "+(k*k)+".";
+  drawSquares(k);
+}
+function drawSquares(k){
+  const w=squareCanvas.width,h=squareCanvas.height;
+  sctx.clearRect(0,0,w,h);
+  const base=4;
+  const unit=24;
+  const original=base*unit;
+  const scaled=base*k*unit;
+  const centerY=155;
+  sctx.strokeStyle="#dce7f2";
+  sctx.lineWidth=1;
+  for(let x=0;x<w;x+=25){
+    sctx.beginPath();sctx.moveTo(x,0);sctx.lineTo(x,h);sctx.stroke();
+  }
+  for(let y=0;y<h;y+=25){
+    sctx.beginPath();sctx.moveTo(0,y);sctx.lineTo(w,y);sctx.stroke();
+  }
+  sctx.fillStyle="rgba(22,119,210,.16)";
+  sctx.strokeStyle="#1677d2";
+  sctx.lineWidth=3;
+  sctx.fillRect(115,centerY-original/2,original,original);
+  sctx.strokeRect(115,centerY-original/2,original,original);
+  const x2=420-scaled/2;
+  sctx.fillStyle="rgba(226,138,37,.18)";
+  sctx.strokeStyle="#d18421";
+  sctx.fillRect(x2,centerY-scaled/2,scaled,scaled);
+  sctx.strokeRect(x2,centerY-scaled/2,scaled,scaled);
+  sctx.fillStyle="#102b50";
+  sctx.font="bold 15px Arial";
+  sctx.textAlign="center";
+  sctx.fillText("Fillestari",115+original/2,centerY+original/2+27);
+  sctx.fillText("Figura e re",420,centerY+Math.max(original,scaled)/2+27);
+  sctx.font="13px Arial";
+  sctx.fillText("4 njësi",115+original/2,centerY+original/2+45);
+  sctx.fillText((4*k).toLocaleString("sq-AL")+" njësi",420,centerY+Math.max(original,scaled)/2+45);
+  sctx.textAlign="left";
+}
+factorInput.addEventListener("input",updateSquare);
+updateSquare();
+function checkQuiz(){
+  const correct={q1:"b",q2:"c",q3:"a",q4:"b"};
+  let score=0,answered=0;
+  for(const q in correct){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected){
+      answered++;
+      if(selected.value===correct[q])score++;
+    }
+  }
+  const result=document.getElementById("quizResult");
+  if(answered<4){
+    result.textContent="Ke plotësuar "+answered+" nga 4 pyetje. Përgjigju të gjithave për të parë rezultatin.";
+    result.style.color="#b36b00";
+  }else{
+    result.textContent="Rezultati: "+score+" / 4 përgjigje të sakta.";
+    result.style.color=score===4?"#16865d":"#b36b00";
+  }
+}
+</script>
+</body>
+</html>
