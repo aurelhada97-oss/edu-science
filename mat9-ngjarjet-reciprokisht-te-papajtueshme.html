@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 9 – Ngjarjet reciprokisht të papajtueshme. Shpjegime, shembuj të zgjidhur dhe ushtrime interaktive.">
+<title>Ngjarjet reciprokisht të papajtueshme | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f2;
+  --green:#16865b;
+  --red:#d64545;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:21px;
+  font-weight:bold;
+}
+.logo-icon{
+  background:var(--blue);
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1765a9);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.hero .tag{
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(28px,5vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p{max-width:700px;color:#e0edfa;font-size:17px}
+.hero-symbol{
+  position:absolute;
+  right:8%;
+  top:20px;
+  font-size:150px;
+  opacity:.12;
+}
+.container{
+  max-width:1050px;
+  margin:35px auto;
+  padding:0 18px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{
+  color:var(--navy);
+  font-size:23px;
+  margin:0 0 15px;
+}
+h3{color:#155c9d;margin-top:22px}
+p{margin:10px 0}
+.formula{
+  background:#edf6ff;
+  border-left:5px solid var(--blue);
+  padding:17px;
+  border-radius:10px;
+  margin:17px 0;
+  text-align:center;
+  font-size:21px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.note{
+  background:#eafaf5;
+  border-left:5px solid var(--green);
+  padding:15px;
+  border-radius:9px;
+  margin:17px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:5px solid #e59a27;
+  padding:15px;
+  border-radius:9px;
+  margin:17px 0;
+}
+.example{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:17px 0;
+  background:#fbfdff;
+}
+.step{
+  background:#f0f6fc;
+  padding:11px 14px;
+  border-radius:8px;
+  margin:9px 0;
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:11px;
+  text-align:center;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.exercise{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:11px;
+  margin:13px 0;
+}
+.exercise label{display:block;margin:7px 0;cursor:pointer}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 19px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:10px;
+}
+button:hover{background:#105da8}
+.result{font-weight:bold;margin-top:12px}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+input[type="number"]{
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:7px;
+  width:100px;
+  font-size:16px;
+}
+footer{
+  background:var(--navy);
+  color:#d8e6f5;
+  text-align:center;
+  padding:24px;
+  margin-top:45px;
+  font-size:14px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav a{margin:5px 10px 0 0;display:inline-block}
+  .hero{padding:40px 6%}
+  .hero-symbol{font-size:95px;right:3%}
+  .card{padding:19px}
+  table{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon">∑</div>
+    <div>EDU <span>SCIENCE</span></div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="fizike.html">Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="tag">MATEMATIKË • KLASA 9 • PROBABILITET</div>
+    <h1>Ngjarjet reciprokisht të papajtueshme</h1>
+    <p>
+      Kur dy ngjarje nuk mund të ndodhin njëkohësisht, ato quhen
+      reciprokisht të papajtueshme. Mëso si t'i dallosh dhe si të
+      llogaritësh probabilitetin e bashkimit të tyre.
+    </p>
+  </div>
+  <div class="hero-symbol">🎲</div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situatë problemore</h2>
+  <p>
+    Në një kuti ndodhen 6 topa me ngjyra të ndryshme:
+    2 të kuq, 2 blu dhe 2 të gjelbër. Nxjerrim rastësisht vetëm
+    një top nga kutia.
+  </p>
+  <p>
+    Le të përcaktojmë dy ngjarje:
+  </p>
+  <ul>
+    <li><strong>A:</strong> Nxirret një top i kuq.</li>
+    <li><strong>B:</strong> Nxirret një top i gjelbër.</li>
+  </ul>
+  <p>
+    A mund të nxjerrim në të njëjtën provë një top që është njëkohësisht
+    i kuq dhe i gjelbër?
+  </p>
+  <p>
+    Jo. Meqenëse nxjerrim vetëm një top, ngjarjet A dhe B nuk mund të
+    ndodhin njëkohësisht.
+  </p>
+  <div class="note">
+    <strong>Përfundim:</strong> Ngjarjet A dhe B janë reciprokisht
+    të papajtueshme.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Çfarë janë ngjarjet reciprokisht të papajtueshme?</h2>
+  <p>
+    Dy ngjarje quhen <strong>reciprokisht të papajtueshme</strong>
+    kur nuk kanë asnjë rezultat të përbashkët dhe nuk mund të ndodhin
+    në të njëjtën provë.
+  </p>
+  <p>
+    Nëse A dhe B janë dy ngjarje të tilla, atëherë prerja e tyre është
+    bashkësia boshe:
+  </p>
+  <div class="formula">
+    A ∩ B = ∅
+  </div>
+  <p>
+    Simboli ∩ tregon rezultatet e përbashkëta të dy ngjarjeve.
+    Simboli ∅ tregon se nuk ekziston asnjë rezultat i përbashkët.
+  </p>
+  <h3>Shembull me hedhjen e një zari</h3>
+  <p>Kur hedhim një zar të rregullt, hapësira e rezultateve është:</p>
+  <div class="formula">Ω = {1, 2, 3, 4, 5, 6}</div>
+  <p>Përcaktojmë ngjarjet:</p>
+  <ul>
+    <li>A = {2, 4, 6} – del një numër çift.</li>
+    <li>B = {1, 3, 5} – del një numër tek.</li>
+  </ul>
+  <p>
+    Asnjë numër nuk është njëkohësisht çift dhe tek.
+    Prandaj:
+  </p>
+  <div class="formula">A ∩ B = ∅</div>
+  <p>Ngjarjet A dhe B janë reciprokisht të papajtueshme.</p>
+  <h3>Kur dy ngjarje nuk janë të papajtueshme?</h3>
+  <p>Përcaktojmë:</p>
+  <ul>
+    <li>C = {2, 4, 6} – del numër çift.</li>
+    <li>D = {3, 6} – del shumëfish i numrit 3.</li>
+  </ul>
+  <p>
+    Rezultati 6 është i përbashkët për të dyja ngjarjet.
+    Pra:
+  </p>
+  <div class="formula">C ∩ D = {6}</div>
+  <div class="warning">
+    <strong>Kujdes:</strong> Ngjarjet C dhe D nuk janë reciprokisht
+    të papajtueshme, sepse mund të ndodhin njëkohësisht kur rezultati
+    është 6.
+  </div>
+</section>
+<section class="card">
+  <h2>3. Probabiliteti i bashkimit të dy ngjarjeve</h2>
+  <p>
+    Bashkimi i dy ngjarjeve A dhe B, i shënuar me A ∪ B,
+    përfaqëson rastin kur ndodh A ose B, ose të dyja.
+  </p>
+  <p>
+    Për dy ngjarje reciprokisht të papajtueshme, ato nuk kanë rezultate
+    të përbashkëta. Prandaj probabilitetet e tyre mund të mblidhen.
+  </p>
+  <div class="formula">
+    P(A ∪ B) = P(A) + P(B)
+  </div>
+  <p>
+    Kjo formulë përdoret vetëm kur A dhe B janë reciprokisht
+    të papajtueshme.
+  </p>
+  <h3>Shembull i zgjidhur 1</h3>
+  <p>
+    Hidhet një zar i rregullt. Gjej probabilitetin që të dalë numri
+    2 ose numri 5.
+  </p>
+  <div class="step"><strong>Hapi 1:</strong> Përcaktojmë ngjarjet.</div>
+  <p>A = {2}, B = {5}.</p>
+  <div class="step"><strong>Hapi 2:</strong> Llogarisim probabilitetet.</div>
+  <p>
+    P(A) = 1/6 dhe P(B) = 1/6.
+  </p>
+  <div class="step"><strong>Hapi 3:</strong> Kontrollojmë nëse janë të papajtueshme.</div>
+  <p>
+    Po, sepse në një hedhje të vetme të zarit nuk mund të dalin
+    njëkohësisht 2 dhe 5.
+  </p>
+  <div class="step"><strong>Hapi 4:</strong> Zbatojmë formulën.</div>
+  <div class="formula">
+    P(A ∪ B) = 1/6 + 1/6 = 2/6 = 1/3
+  </div>
+  <div class="note">
+    <strong>Përgjigjja:</strong> Probabiliteti që të dalë 2 ose 5
+    është 1/3.
+  </div>
+  <h3>Shembull i zgjidhur 2</h3>
+  <p>
+    Në një kuti ndodhen 10 letra të numëruara nga 1 deri në 10.
+    Zgjidhet rastësisht një letër. Gjej probabilitetin që numri
+    të jetë 1 ose 8.
+  </p>
+  <p>
+    A = {1}, B = {8}. Ngjarjet janë reciprokisht të papajtueshme.
+  </p>
+  <div class="formula">
+    P(A ∪ B) = 1/10 + 1/10 = 2/10 = 1/5
+  </div>
+  <p>
+    Pra, probabiliteti i kërkuar është 1/5 ose 20%.
+  </p>
+</section>
+<section class="card">
+  <h2>4. Një dallim i rëndësishëm</h2>
+  <p>
+    Formula e përgjithshme për bashkimin e dy ngjarjeve është:
+  </p>
+  <div class="formula">
+    P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+  </div>
+  <p>
+    Kur ngjarjet janë reciprokisht të papajtueshme,
+    P(A ∩ B) = 0. Prandaj formula thjeshtohet:
+  </p>
+  <div class="formula">
+    P(A ∪ B) = P(A) + P(B)
+  </div>
+  <div class="example">
+    <strong>Shembull krahasues</strong>
+    <p>
+      Në hedhjen e një zari:
+    </p>
+    <ul>
+      <li>A = {2, 4, 6} – numër çift.</li>
+      <li>B = {3, 6} – shumëfish i 3.</li>
+    </ul>
+    <p>
+      Ngjarjet kanë rezultatin e përbashkët 6, ndaj nuk janë
+      reciprokisht të papajtueshme.
+    </p>
+    <div class="formula">
+      P(A ∪ B) = 3/6 + 2/6 − 1/6 = 4/6 = 2/3
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Përmbledhje e njohurive</h2>
+  <table>
+    <tr>
+      <th>Koncepti</th>
+      <th>Kuptimi</th>
+    </tr>
+    <tr>
+      <td>Ngjarje të papajtueshme</td>
+      <td>Nuk mund të ndodhin njëkohësisht.</td>
+    </tr>
+    <tr>
+      <td>A ∩ B = ∅</td>
+      <td>Nuk kanë rezultate të përbashkëta.</td>
+    </tr>
+    <tr>
+      <td>A ∪ B</td>
+      <td>Ndodh A ose B, ose të dyja.</td>
+    </tr>
+    <tr>
+      <td>P(A ∪ B)</td>
+      <td>P(A) + P(B), kur ngjarjet janë të papajtueshme.</td>
+    </tr>
+  </table>
+  <div class="note">
+    <strong>Mbaje mend:</strong> Para se të mbledhësh probabilitetet
+    e dy ngjarjeve, kontrollo nëse ato kanë rezultate të përbashkëta.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ushtrime për nxënësit</h2>
+  <div class="exercise">
+    <h3>Ushtrimi 1 – Niveli bazë</h3>
+    <p>
+      Hidhet një zar. Përcaktohen ngjarjet:
+      A = del numri 1 dhe B = del numri 4.
+      A janë reciprokisht të papajtueshme?
+    </p>
+    <label><input type="radio" name="q1" value="a"> Po</label>
+    <label><input type="radio" name="q1" value="b"> Jo</label>
+    <div id="r1" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 2 – Niveli bazë</h3>
+    <p>
+      Hidhet një zar. A = del numër çift dhe B = del numër tek.
+      Sa është P(A ∪ B)?
+    </p>
+    <label><input type="radio" name="q2" value="a"> 1/2</label>
+    <label><input type="radio" name="q2" value="b"> 1</label>
+    <label><input type="radio" name="q2" value="c"> 1/3</label>
+    <div id="r2" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 3 – Niveli mesatar</h3>
+    <p>
+      Në një kuti ka 12 topa, prej të cilëve 5 janë të kuq,
+      4 blu dhe 3 të gjelbër. Nxirret një top.
+      Gjej probabilitetin që topi të jetë i kuq ose i gjelbër.
+    </p>
+    <label><input type="radio" name="q3" value="a"> 5/12</label>
+    <label><input type="radio" name="q3" value="b"> 8/12 = 2/3</label>
+    <label><input type="radio" name="q3" value="c"> 9/12</label>
+    <div id="r3" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 4 – Niveli i avancuar</h3>
+    <p>
+      Në hedhjen e një zari:
+      A = {2, 4, 6} dhe B = {3, 6}.
+      A janë ngjarjet reciprokisht të papajtueshme?
+    </p>
+    <label><input type="radio" name="q4" value="a"> Po, sepse kanë rezultate të ndryshme.</label>
+    <label><input type="radio" name="q4" value="b"> Jo, sepse kanë rezultatin e përbashkët 6.</label>
+    <label><input type="radio" name="q4" value="c"> Po, sepse të dyja kanë tre rezultate.</label>
+    <div id="r4" class="result"></div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 5 – Zbatim i formulës</h3>
+    <p>
+      Dy ngjarje A dhe B janë reciprokisht të papajtueshme.
+      Nëse P(A) = 0,25 dhe P(B) = 0,35, gjej P(A ∪ B).
+    </p>
+    <input type="number" id="answer5" min="0" max="1" step="0.01" placeholder="0.00">
+    <button onclick="check5()">Kontrollo</button>
+    <div id="r5" class="result"></div>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <div id="total" class="result"></div>
+</section>
+<section class="card">
+  <h2>7. Detyrë shtëpie</h2>
+  <ol>
+    <li>
+      Hidhet një zar. Përcakto ngjarjet A = del numër më i vogël se 3
+      dhe B = del numër më i madh se 4. A janë të papajtueshme?
+    </li>
+    <li>
+      Në një kuti ka 20 topa: 8 të kuq, 7 blu dhe 5 të verdhë.
+      Gjej probabilitetin që të nxirret një top blu ose i verdhë.
+    </li>
+    <li>
+      Hidhet një zar. A = del numër çift dhe B = del numër më i madh
+      se 3. Përcakto nëse janë të papajtueshme dhe arsyeto përgjigjen.
+    </li>
+    <li>
+      Shpjego me fjalët e tua pse probabilitetet e dy ngjarjeve
+      reciprokisht të papajtueshme mund të mblidhen.
+    </li>
+  </ol>
+</section>
+<section class="card">
+  <h2>8. Rezultatet e të nxënit</h2>
+  <p>Në përfundim të kësaj teme, nxënësi:</p>
+  <ul>
+    <li><strong>Niveli bazë:</strong> Përkufizon ngjarjet reciprokisht të papajtueshme dhe i dallon në shembuj të thjeshtë.</li>
+    <li><strong>Niveli mesatar:</strong> Përcakton bashkësinë e rezultateve të përbashkëta dhe llogarit probabilitetin e bashkimit të dy ngjarjeve të papajtueshme.</li>
+    <li><strong>Niveli i avancuar:</strong> Analizon situata probabilitare, dallon ngjarjet e papajtueshme nga ato që kanë rezultate të përbashkëta dhe arsyeton zgjedhjen e formulës së duhur.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  © 2027 EDU SCIENCE
+</footer>
+<script>
+function checkQuiz(){
+  const answers = {
+    q1:"a",
+    q2:"b",
+    q3:"b",
+    q4:"b"
+  };
+  let score=0;
+  let answered=0;
+  Object.keys(answers).forEach((q,index)=>{
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    const result=document.getElementById("r"+(index+1));
+    if(!selected){
+      result.textContent="Nuk ke zgjedhur përgjigje.";
+      result.className="result incorrect";
+      return;
+    }
+    answered++;
+    if(selected.value===answers[q]){
+      score++;
+      result.textContent="Saktë! Përgjigje e drejtë.";
+      result.className="result correct";
+    }else{
+      result.textContent="Përgjigje e pasaktë. Rishiko shpjegimin dhe provo përsëri.";
+      result.className="result incorrect";
+    }
+  });
+  document.getElementById("total").textContent=
+    "Rezultati: "+score+" nga 4 përgjigje të sakta. U plotësuan "+answered+" nga 4 pyetje.";
+}
+function check5(){
+  const value=parseFloat(document.getElementById("answer5").value);
+  const result=document.getElementById("r5");
+  if(Number.isNaN(value)){
+    result.textContent="Shkruaj një përgjigje.";
+    result.className="result incorrect";
+    return;
+  }
+  if(Math.abs(value-0.60)<0.001){
+    result.textContent="Saktë! 0,25 + 0,35 = 0,60.";
+    result.className="result correct";
+  }else{
+    result.textContent="Jo e saktë. Përdor formulën P(A ∪ B) = P(A) + P(B).";
+    result.className="result incorrect";
+  }
+}
+</script>
+</body>
+</html>
