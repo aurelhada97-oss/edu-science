@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Syprina – Matematikë 9. Formula, shpjegime, shembuj të zgjidhur dhe ushtrime për llogaritjen e syprinave.">
+<title>Syprina | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --text:#24364b;
+ --muted:#64748b;
+ --white:#fff;
+ --border:#dce7f1;
+ --green:#16845b;
+ --orange:#ed9b35;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#145da5);
+ color:white;
+ padding:55px 7%;
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ align-items:center;
+ gap:25px;
+ overflow:hidden;
+}
+.hero h1{font-size:clamp(30px,5vw,45px);margin:0 0 12px}
+.hero p{max-width:650px;color:#e1efff}
+.hero-art{
+ min-height:180px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+}
+.shape{
+ width:155px;height:125px;
+ background:rgba(69,214,197,.17);
+ border:3px solid var(--cyan);
+ transform:skew(-12deg) rotate(-8deg);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:white;
+ font-size:25px;
+ font-weight:bold;
+ box-shadow:0 0 35px rgba(69,214,197,.25);
+}
+.shape:after{
+ content:"A = b × h";
+ position:absolute;
+ font-size:17px;
+ transform:skew(12deg) rotate(8deg);
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.back{
+ display:inline-block;
+ padding:10px 17px;
+ background:var(--navy);
+ color:white;
+ text-decoration:none;
+ border-radius:9px;
+ font-weight:bold;
+ margin-bottom:20px;
+}
+.back:hover{background:var(--blue)}
+.section{
+ background:white;
+ padding:25px;
+ margin-bottom:22px;
+ border-radius:15px;
+ box-shadow:0 5px 20px rgba(16,43,80,.06);
+ border:1px solid var(--border);
+}
+.section h2{color:var(--navy);margin-top:0;font-size:23px}
+.section h3{color:#145da5;margin-bottom:8px}
+.tag{
+ display:inline-block;
+ background:#e3f8f5;
+ color:#087c70;
+ padding:5px 11px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:10px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+}
+.card{
+ background:#f5f9fd;
+ padding:17px;
+ border-radius:12px;
+ border-left:4px solid var(--blue);
+}
+.card strong{color:var(--navy)}
+.formula{
+ background:#eaf5ff;
+ border:1px solid #c9e2fa;
+ padding:13px;
+ border-radius:10px;
+ text-align:center;
+ font-size:20px;
+ font-weight:bold;
+ color:#104f8c;
+ margin:12px 0;
+}
+.note{
+ background:#fff8e9;
+ border-left:4px solid var(--orange);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:14px 0;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{padding:11px;border:1px solid var(--border);text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.visual{
+ background:#f6faff;
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+ text-align:center;
+ margin:15px 0;
+}
+.visual svg{max-width:100%;height:auto}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.exercise{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ margin:12px 0;
+ background:#fbfdff;
+}
+.exercise p{margin:5px 0}
+.level{
+ font-size:12px;
+ font-weight:bold;
+ color:#1677d2;
+ text-transform:uppercase;
+}
+button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:10px 17px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+}
+button:hover{background:var(--navy)}
+input[type=number],select{
+ padding:9px;
+ border:1px solid #b9cadd;
+ border-radius:7px;
+ max-width:100%;
+ font-size:15px;
+}
+.quiz-question{
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.result{
+ margin-top:15px;
+ padding:15px;
+ border-radius:9px;
+ background:#eaf5ff;
+ font-weight:bold;
+ display:none;
+}
+footer{
+ background:var(--navy);
+ color:#dceaff;
+ text-align:center;
+ padding:22px;
+ margin-top:35px;
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;padding:38px 7%}
+ .hero-art{min-height:130px}
+ .section{padding:18px}
+ table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-9.html">Matematikë 9</a>
+  <a href="#mesimi">Mësimi</a>
+  <a href="#ushtrime">Ushtrime</a>
+  <a href="#kuizi">Kuizi</a>
+ </nav>
+</header>
+<section class="hero">
+ <div>
+  <span class="tag">MATEMATIKË · KLASA 9 · MATJA</span>
+  <h1>Syprina</h1>
+  <p>
+   Si mund të llogarisim hapësirën që zë një sipërfaqe?
+   Zbulo formulat e syprinës dhe përdori ato për të zgjidhur
+   problema praktike dhe figura të përbëra.
+  </p>
+ </div>
+ <div class="hero-art">
+  <div class="shape"></div>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+<section class="section">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Një oborr ka formën e një drejtkëndëshi me gjatësi 18 m dhe
+  gjerësi 12 m. Pronari dëshiron ta shtrojë të gjithë oborrin
+  me pllaka. Çdo metër katror mbulohet me pllaka dhe duhet
+  të përcaktohet sipërfaqja që do të shtrohet.
+ </p>
+ <div class="visual">
+  <svg viewBox="0 0 440 190" role="img" aria-label="Drejtkëndësh me gjatësi 18 metra dhe gjerësi 12 metra">
+   <rect x="85" y="35" width="270" height="120" fill="#d9f1ed" stroke="#1677d2" stroke-width="3"/>
+   <path d="M85 35 L355 155 M85 75 L265 155 M175 35 L355 115" stroke="#45b9ad" stroke-width="1" opacity=".6"/>
+   <text x="220" y="25" text-anchor="middle" fill="#102b50" font-size="15">18 m</text>
+   <text x="365" y="100" fill="#102b50" font-size="15">12 m</text>
+   <text x="220" y="102" text-anchor="middle" fill="#102b50" font-size="17" font-weight="bold">A = ?</text>
+  </svg>
+ </div>
+ <p><strong>Pyetje:</strong> Sa metra katrorë pllaka nevojiten për të mbuluar oborrin?</p>
+ <p>
+  Për ta zgjidhur këtë problem, duhet të njohim kuptimin e syprinës
+  dhe formulat për llogaritjen e saj.
+ </p>
+</section>
+<section class="section">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="card">
+   <strong>Niveli bazë</strong>
+   <p>Përkufizon syprinën, dallon njësitë e matjes dhe zbaton formulat bazë për figurat e njohura.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli mesatar</strong>
+   <p>Llogarit syprinën e trekëndëshit, paralelogramit dhe trapezit dhe zgjidh problema me të dhëna të ndryshme.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli i avancuar</strong>
+   <p>Zgjidh problema me figura të përbëra, argumenton zgjedhjen e formulës dhe analizon marrëdhëniet ndërmjet përmasave.</p>
+  </div>
+ </div>
+</section>
+<section class="section" id="mesimi">
+ <h2>3. Kuptimi i syprinës</h2>
+ <p>
+  <strong>Syprina</strong> është madhësia që tregon pjesën e planit
+  të kufizuar nga një figurë gjeometrike. Ajo matet duke krahasuar
+  sipërfaqen e figurës me një njësi matëse të syprinës.
+ </p>
+ <p>
+  Njësia bazë në sistemin ndërkombëtar është metri katror (m²).
+  Një metër katror është syprina e një katrori me brinjë 1 m.
+ </p>
+ <h3>Njësitë e matjes së syprinës</h3>
+ <table>
+  <tr><th>Njësia</th><th>Shprehja në metra katrorë</th></tr>
+  <tr><td>1 km²</td><td>1 000 000 m²</td></tr>
+  <tr><td>1 ha</td><td>10 000 m²</td></tr>
+  <tr><td>1 a</td><td>100 m²</td></tr>
+  <tr><td>1 m²</td><td>1 m²</td></tr>
+  <tr><td>1 dm²</td><td>0,01 m²</td></tr>
+  <tr><td>1 cm²</td><td>0,0001 m²</td></tr>
+  <tr><td>1 mm²</td><td>0,000001 m²</td></tr>
+ </table>
+ <div class="note">
+  <strong>Kujdes!</strong> Në kalimin nga një njësi katrore te njësia
+  më e vogël pasuese, shumëzojmë me 100. Në kalimin te njësia më e
+  madhe pasuese, pjesëtojmë me 100.
+ </div>
+ <h3>4. Formulat kryesore të syprinës</h3>
+ <div class="grid">
+  <div class="card">
+   <strong>Katrori</strong>
+   <div class="formula">A = a²</div>
+   <p>a – gjatësia e brinjës.</p>
+   <svg viewBox="0 0 180 115" width="100%">
+    <rect x="45" y="12" width="85" height="85" fill="#d9f1ed" stroke="#1677d2" stroke-width="2"/>
+    <text x="87" y="108" text-anchor="middle" fill="#102b50">a</text>
+    <text x="87" y="60" text-anchor="middle" fill="#102b50">A</text>
+   </svg>
+  </div>
+  <div class="card">
+   <strong>Drejtkëndëshi</strong>
+   <div class="formula">A = a · b</div>
+   <p>a – gjatësia; b – gjerësia.</p>
+   <svg viewBox="0 0 180 115" width="100%">
+    <rect x="20" y="30" width="140" height="65" fill="#d9f1ed" stroke="#1677d2" stroke-width="2"/>
+    <text x="90" y="108" text-anchor="middle" fill="#102b50">a</text>
+    <text x="165" y="65" fill="#102b50">b</text>
+   </svg>
+  </div>
+  <div class="card">
+   <strong>Trekëndëshi</strong>
+   <div class="formula">A = (b · h) / 2</div>
+   <p>b – baza; h – lartësia përkatëse.</p>
+   <svg viewBox="0 0 180 115" width="100%">
+    <path d="M20 95 L155 95 L100 12 Z" fill="#d9f1ed" stroke="#1677d2" stroke-width="2"/>
+    <path d="M100 12 L100 95" stroke="#e18b25" stroke-dasharray="4 3" stroke-width="2"/>
+    <text x="88" y="110" fill="#102b50">b</text>
+    <text x="105" y="58" fill="#a45b00">h</text>
+   </svg>
+  </div>
+  <div class="card">
+   <strong>Paralelogrami</strong>
+   <div class="formula">A = b · h</div>
+   <p>b – baza; h – lartësia pingule me bazën.</p>
+   <svg viewBox="0 0 180 115" width="100%">
+    <path d="M45 25 L160 25 L125 95 L10 95 Z" fill="#d9f1ed" stroke="#1677d2" stroke-width="2"/>
+    <path d="M45 25 L45 95" stroke="#e18b25" stroke-dasharray="4 3" stroke-width="2"/>
+    <text x="88" y="110" fill="#102b50">b</text>
+    <text x="49" y="62" fill="#a45b00">h</text>
+   </svg>
+  </div>
+  <div class="card">
+   <strong>Trapezi</strong>
+   <div class="formula">A = ((B + b) · h) / 2</div>
+   <p>B dhe b – bazat; h – lartësia.</p>
+   <svg viewBox="0 0 180 115" width="100%">
+    <path d="M45 20 L135 20 L165 95 L15 95 Z" fill="#d9f1ed" stroke="#1677d2" stroke-width="2"/>
+    <path d="M45 20 L45 95" stroke="#e18b25" stroke-dasharray="4 3" stroke-width="2"/>
+    <text x="90" y="14" fill="#102b50">b</text>
+    <text x="90" y="110" fill="#102b50">B</text>
+    <text x="49" y="62" fill="#a45b00">h</text>
+   </svg>
+  </div>
+  <div class="card">
+   <strong>Rombi</strong>
+   <div class="formula">A = (d₁ · d₂) / 2</div>
+   <p>d₁ dhe d₂ – diagonalet e rombit.</p>
+   <svg viewBox="0 0 180 115" width="100%">
+    <path d="M90 8 L155 57 L90 106 L25 57 Z" fill="#d9f1ed" stroke="#1677d2" stroke-width="2"/>
+    <path d="M25 57 L155 57 M90 8 L90 106" stroke="#e18b25" stroke-width="2"/>
+    <text x="90" y="50" text-anchor="middle" fill="#a45b00">d₁</text>
+    <text x="96" y="85" fill="#a45b00">d₂</text>
+   </svg>
+  </div>
+ </div>
+ <h3>5. Shembuj të zgjidhur</h3>
+ <div class="exercise">
+  <span class="level">Shembulli 1 – Drejtkëndëshi</span>
+  <p>Një drejtkëndësh ka gjatësi 15 cm dhe gjerësi 8 cm. Gjeni syprinën.</p>
+  <ol class="steps">
+   <li>Shkruajmë formulën: A = a · b.</li>
+   <li>Zëvendësojmë: A = 15 · 8.</li>
+   <li>Llogarisim: A = 120 cm².</li>
+  </ol>
+  <strong>Përgjigjja: Syprina është 120 cm².</strong>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 2 – Trekëndëshi</span>
+  <p>Një trekëndësh ka bazën 14 cm dhe lartësinë përkatëse 9 cm. Gjeni syprinën.</p>
+  <ol class="steps">
+   <li>Formula: A = (b · h) / 2.</li>
+   <li>Zëvendësojmë: A = (14 · 9) / 2.</li>
+   <li>A = 126 / 2 = 63 cm².</li>
+  </ol>
+  <strong>Përgjigjja: Syprina është 63 cm².</strong>
+  <div class="note">Lartësia duhet të jetë pingule me bazën e zgjedhur.</div>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 3 – Trapezi</span>
+  <p>Një trapez ka bazat 18 cm dhe 10 cm, ndërsa lartësinë 7 cm. Llogaritni syprinën.</p>
+  <ol class="steps">
+   <li>Formula: A = ((B + b) · h) / 2.</li>
+   <li>A = ((18 + 10) · 7) / 2.</li>
+   <li>A = (28 · 7) / 2 = 196 / 2.</li>
+   <li>A = 98 cm².</li>
+  </ol>
+  <strong>Përgjigjja: Syprina është 98 cm².</strong>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 4 – Gjetja e një përmase</span>
+  <p>Syprina e një paralelogrami është 144 cm² dhe baza e tij është 18 cm. Gjeni lartësinë.</p>
+  <ol class="steps">
+   <li>Formula: A = b · h.</li>
+   <li>Izolojmë lartësinë: h = A / b.</li>
+   <li>h = 144 / 18 = 8 cm.</li>
+  </ol>
+  <strong>Përgjigjja: Lartësia është 8 cm.</strong>
+ </div>
+ <h3>6. Syprina e figurave të përbëra</h3>
+ <p>
+  Një figurë e përbërë mund të ndahet në figura më të thjeshta,
+  si drejtkëndësha, trekëndësha ose trapezë. Syprina e përgjithshme
+  gjendet duke mbledhur syprinat e pjesëve, ose duke zbritur
+  syprinën e pjesës që mungon nga syprina e figurës së madhe.
+ </p>
+ <div class="visual">
+  <svg viewBox="0 0 420 190" role="img" aria-label="Figurë e përbërë nga drejtkëndësh dhe trekëndësh">
+   <rect x="55" y="75" width="190" height="90" fill="#d9f1ed" stroke="#1677d2" stroke-width="2"/>
+   <path d="M245 75 L330 75 L245 165 Z" fill="#fce8bd" stroke="#1677d2" stroke-width="2"/>
+   <text x="150" y="125" text-anchor="middle" fill="#102b50" font-size="15">Drejtkëndësh</text>
+   <text x="265" y="115" text-anchor="middle" fill="#102b50" font-size="13">Trekëndësh</text>
+   <text x="205" y="185" text-anchor="middle" fill="#102b50" font-size="12">Figura e përbërë</text>
+  </svg>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 5 – Figurë e përbërë</span>
+  <p>
+   Një figurë përbëhet nga një drejtkëndësh me përmasa 12 cm dhe
+   8 cm, si dhe një trekëndësh i bashkëngjitur, me bazë 6 cm dhe
+   lartësi 8 cm. Gjeni syprinën e përgjithshme.
+  </p>
+  <ol class="steps">
+   <li>Syprina e drejtkëndëshit: A₁ = 12 · 8 = 96 cm².</li>
+   <li>Syprina e trekëndëshit: A₂ = (6 · 8) / 2 = 24 cm².</li>
+   <li>Syprina e përgjithshme: A = A₁ + A₂.</li>
+   <li>A = 96 + 24 = 120 cm².</li>
+  </ol>
+  <strong>Përgjigjja: 120 cm².</strong>
+ </div>
+</section>
+<section class="section" id="ushtrime">
+ <h2>7. Ushtrime për punë të pavarur</h2>
+ <div class="exercise">
+  <span class="level">Niveli bazë</span>
+  <p>1. Gjeni syprinën e katrorit me brinjë 11 cm.</p>
+  <p>2. Një drejtkëndësh ka përmasa 16 cm dhe 7 cm. Llogaritni syprinën.</p>
+  <p>3. Ktheni 3,5 m² në dm².</p>
+  <p>4. Gjeni syprinën e trekëndëshit me bazë 12 cm dhe lartësi 5 cm.</p>
+ </div>
+ <div class="exercise">
+  <span class="level">Niveli mesatar</span>
+  <p>5. Një paralelogram ka syprinën 180 cm² dhe lartësinë 12 cm. Gjeni bazën.</p>
+  <p>6. Një trapez ka baza 15 cm dhe 9 cm dhe lartësi 8 cm. Gjeni syprinën.</p>
+  <p>7. Një romb ka diagonalet 16 cm dhe 10 cm. Llogaritni syprinën.</p>
+  <p>8. Syprina e një drejtkëndëshi është 216 cm². Nëse gjatësia është 18 cm, gjeni gjerësinë.</p>
+ </div>
+ <div class="exercise">
+  <span class="level">Niveli i avancuar</span>
+  <p>
+   9. Një parcelë ka formën e një drejtkëndëshi me përmasa
+   30 m dhe 20 m. Në njërin skaj ndërtohet një pjesë trekëndore
+   me bazë 10 m dhe lartësi 8 m. Gjeni syprinën e përgjithshme
+   të parcelës.
+  </p>
+  <p>
+   10. Syprina e një trapezi është 180 cm². Bazat janë 14 cm
+   dhe 16 cm. Gjeni lartësinë.
+  </p>
+  <p>
+   11. Një drejtkëndësh ka syprinën 192 cm². Gjatësia e tij
+   është 4 cm më e madhe se gjerësia. Përcaktoni përmasat.
+  </p>
+  <p>
+   12. Një figurë përbëhet nga një katror me brinjë 10 cm dhe
+   një trekëndësh me bazë 10 cm e lartësi 6 cm. Gjeni syprinën
+   e figurës dhe shpjegoni mënyrën e zgjidhjes.
+  </p>
+ </div>
+</section>
+<section class="section">
+ <h2>8. Aktivitet interaktiv – Llogarit syprinën</h2>
+ <p>Zgjidh figurën dhe ndrysho përmasat për të gjetur syprinën.</p>
+ <label for="figura"><strong>Figura gjeometrike:</strong></label><br>
+ <select id="figura" onchange="llogarit()">
+  <option value="drejtkendesh">Drejtkëndësh</option>
+  <option value="katror">Katror</option>
+  <option value="trekendesh">Trekëndësh</option>
+  <option value="paralelogram">Paralelogram</option>
+  <option value="trapez">Trapez</option>
+ </select>
+ <div class="grid" style="margin-top:15px">
+  <div>
+   <label for="a"><strong>Baza / Brinja a:</strong></label><br>
+   <input type="number" id="a" value="12" min="0.01" step="any" oninput="llogarit()">
+  </div>
+  <div id="grupiB">
+   <label for="b"><strong>Brinja / Baza b:</strong></label><br>
+   <input type="number" id="b" value="8" min="0.01" step="any" oninput="llogarit()">
+  </div>
+  <div id="grupiH">
+   <label for="h"><strong>Lartësia h:</strong></label><br>
+   <input type="number" id="h" value="5" min="0.01" step="any" oninput="llogarit()">
+  </div>
+ </div>
+ <div id="rezultatiLlogaritjes" class="formula" aria-live="polite"></div>
+ <p id="formulaAktive" style="text-align:center;color:var(--muted)"></p>
+</section>
+<section class="section" id="kuizi">
+ <h2>9. Kuiz për vlerësimin e njohurive</h2>
+ <p>Zgjidhni alternativën e saktë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Cila është formula e syprinës së drejtkëndëshit?</strong>
+   <label><input type="radio" name="q1" value="a"> A = a + b</label>
+   <label><input type="radio" name="q1" value="b"> A = a · b</label>
+   <label><input type="radio" name="q1" value="c"> A = 2(a + b)</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Sa është syprina e katrorit me brinjë 9 cm?</strong>
+   <label><input type="radio" name="q2" value="a"> 18 cm²</label>
+   <label><input type="radio" name="q2" value="b"> 36 cm²</label>
+   <label><input type="radio" name="q2" value="c"> 81 cm²</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Sa është syprina e trekëndëshit me bazë 10 cm dhe lartësi 6 cm?</strong>
+   <label><input type="radio" name="q3" value="a"> 30 cm²</label>
+   <label><input type="radio" name="q3" value="b"> 60 cm²</label>
+   <label><input type="radio" name="q3" value="c"> 16 cm²</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Cila madhësi përdoret për të llogaritur syprinën e paralelogramit?</strong>
+   <label><input type="radio" name="q4" value="a"> Baza dhe lartësia përkatëse</label>
+   <label><input type="radio" name="q4" value="b"> Dy diagonalet</label>
+   <label><input type="radio" name="q4" value="c"> Vetëm brinja anësore</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Sa është syprina e trapezit me baza 12 cm dhe 8 cm dhe lartësi 5 cm?</strong>
+   <label><input type="radio" name="q5" value="a"> 100 cm²</label>
+   <label><input type="radio" name="q5" value="b"> 50 cm²</label>
+   <label><input type="radio" name="q5" value="c"> 40 cm²</label>
+  </div>
+  <div class="quiz-question">
+   <strong>6. Sa dm² janë 2 m²?</strong>
+   <label><input type="radio" name="q6" value="a"> 20 dm²</label>
+   <label><input type="radio" name="q6" value="b"> 200 dm²</label>
+   <label><input type="radio" name="q6" value="c"> 2000 dm²</label>
+  </div>
+  <div class="quiz-question">
+   <strong>7. Një paralelogram ka bazën 15 cm dhe syprinën 120 cm². Sa është lartësia?</strong>
+   <label><input type="radio" name="q7" value="a"> 8 cm</label>
+   <label><input type="radio" name="q7" value="b"> 10 cm</label>
+   <label><input type="radio" name="q7" value="c"> 18 cm</label>
+  </div>
+  <div class="quiz-question">
+   <strong>8. Syprina e rombit me diagonale 12 cm dhe 8 cm është:</strong>
+   <label><input type="radio" name="q8" value="a"> 96 cm²</label>
+   <label><input type="radio" name="q8" value="b"> 48 cm²</label>
+   <label><input type="radio" name="q8" value="c"> 40 cm²</label>
+  </div>
+  <button type="button" onclick="kontrolloKuizin()">Përfundo kuizin</button>
+  <button type="reset" onclick="rifilloKuizin()" style="background:#64748b">Rifillo</button>
+ </form>
+ <div id="rezultatiKuizit" class="result" aria-live="polite"></div>
+</section>
+<section class="section">
+ <h2>10. Përmbledhje</h2>
+ <ul>
+  <li>Syprina mat madhësinë e pjesës së planit të kufizuar nga një figurë.</li>
+  <li>Njësia bazë e matjes është metri katror (m²).</li>
+  <li>Për çdo figurë përdorim formulën përkatëse.</li>
+  <li>Te trekëndëshi dhe trapezi pjesëtojmë me 2.</li>
+  <li>Te figurat e përbëra, i ndajmë në figura më të thjeshta.</li>
+  <li>Gjatë llogaritjeve duhet të përdorim njësi të njëjta matëse.</li>
+ </ul>
+</section>
+<section class="section">
+ <h2>11. Detyrë shtëpie</h2>
+ <ol class="steps">
+  <li>Një dhomë ka përmasa 6,5 m dhe 4 m. Gjeni syprinën e dyshemesë.</li>
+  <li>Një trekëndësh ka syprinën 84 cm² dhe bazën 14 cm. Gjeni lartësinë.</li>
+  <li>Një trapez ka syprinën 156 cm², bazat 12 cm dhe 14 cm. Gjeni lartësinë.</li>
+  <li>Një parcelë përbëhet nga një drejtkëndësh 24 m × 15 m dhe një trekëndësh me bazë 12 m e lartësi 9 m. Gjeni syprinën e përgjithshme.</li>
+  <li>
+   Një drejtkëndësh ka syprinën 180 cm². Gjatësia e tij është
+   dyfishi i gjerësisë. Gjeni të dyja përmasat.
+  </li>
+ </ol>
+ <div class="note">
+  Në çdo ushtrim paraqitni formulën, zëvendësimin e të dhënave,
+  veprimet dhe përgjigjen me njësinë përkatëse.
+ </div>
+</section>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function llogarit(){
+ const figura=document.getElementById("figura").value;
+ const a=Number(document.getElementById("a").value);
+ const b=Number(document.getElementById("b").value);
+ const h=Number(document.getElementById("h").value);
+ const grupiB=document.getElementById("grupiB");
+ const grupiH=document.getElementById("grupiH");
+ const rezultati=document.getElementById("rezultatiLlogaritjes");
+ const formula=document.getElementById("formulaAktive");
+ grupiB.style.display="block";
+ grupiH.style.display="block";
+ let A=0;
+ let f="";
+ if(figura==="katror"){
+  grupiB.style.display="none";
+  grupiH.style.display="none";
+  if(a<=0 || !Number.isFinite(a)){rezultati.textContent="Vendos një brinjë pozitive.";return;}
+  A=a*a;
+  f="A = a²";
+ }else if(figura==="drejtkendesh"){
+  grupiH.style.display="none";
+  if(a<=0 || b<=0 || !Number.isFinite(a+b)){rezultati.textContent="Vendos përmasa pozitive.";return;}
+  A=a*b;
+  f="A = a · b";
+ }else if(figura==="trekendesh"){
+  grupiB.style.display="none";
+  if(a<=0 || h<=0 || !Number.isFinite(a+h)){rezultati.textContent="Vendos bazën dhe lartësinë pozitive.";return;}
+  A=a*h/2;
+  f="A = (b · h) / 2";
+ }else if(figura==="paralelogram"){
+  grupiB.style.display="none";
+  if(a<=0 || h<=0 || !Number.isFinite(a+h)){rezultati.textContent="Vendos bazën dhe lartësinë pozitive.";return;}
+  A=a*h;
+  f="A = b · h";
+ }else{
+  if(a<=0 || b<=0 || h<=0 || !Number.isFinite(a+b+h)){rezultati.textContent="Vendos baza dhe lartësi pozitive.";return;}
+  A=(a+b)*h/2;
+  f="A = ((B + b) · h) / 2";
+ }
+ rezultati.textContent="Syprina = "+Number(A.toFixed(4))+" njësi²";
+ formula.textContent="Formula: "+f;
+}
+llogarit();
+function kontrolloKuizin(){
+ const pergjigjet={
+  q1:"b",q2:"c",q3:"a",q4:"a",
+  q5:"b",q6:"b",q7:"a",q8:"b"
+ };
+ let sakta=0;
+ let paplotesuara=0;
+ for(const [pyetja,pergjigjja] of Object.entries(pergjigjet)){
+  const zgjedhur=document.querySelector('input[name="'+pyetja+'"]:checked');
+  if(!zgjedhur) paplotesuara++;
+  else if(zgjedhur.value===pergjigjja) sakta++;
+ }
+ const rezultati=document.getElementById("rezultatiKuizit");
+ rezultati.style.display="block";
+ if(paplotesuara>0){
+  rezultati.textContent="Përgjigju të gjitha pyetjeve! Ke lënë pa plotësuar "+paplotesuara+" pyetje.";
+  return;
+ }
+ const piket=sakta*12.5;
+ let vleresimi="";
+ if(sakta===8) vleresimi="Shkëlqyeshëm! I ke zotëruar shumë mirë njohuritë.";
+ else if(sakta>=6) vleresimi="Shumë mirë! Rishiko pyetjet ku ke gabuar.";
+ else if(sakta>=4) vleresimi="Mirë! Nevojitet edhe pak përforcim.";
+ else vleresimi="Rikthehu te shpjegimet dhe puno përsëri me ushtrimet.";
+ rezultati.innerHTML="Rezultati: "+sakta+" / 8 pikë<br>Vlerësimi: "+vleresimi;
+}
+function rifilloKuizin(){
+ document.getElementById("rezultatiKuizit").style.display="none";
+}
+</script>
+</body>
+</html>
