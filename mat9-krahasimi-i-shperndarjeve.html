@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Krahasimi i shpërndarjeve – Matematikë Klasa 9. Mëso mesataren, medianën, amplitudën, kuartilet dhe diagramet kuti-me-vijë përmes shembujve dhe simulimeve interaktive.">
+<title>Krahasimi i shpërndarjeve | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#35c5e8;
+  --light:#edf4fc;
+  --text:#26364b;
+  --muted:#718096;
+  --white:#fff;
+  --green:#159b75;
+  --orange:#e49a28;
+  --red:#d95757;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:var(--text);
+  line-height:1.65;
+}
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:15px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:43px;height:43px;border-radius:13px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:bold;
+}
+.brand h1{font-size:21px;letter-spacing:1px}
+.tagline{font-size:12px;color:#c7d9ed}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap}
+.nav-links a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+.nav-links a:hover{color:var(--cyan)}
+.hero{
+  position:relative;overflow:hidden;
+  padding:43px 7%;
+  min-height:330px;
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:25px;color:white;
+  background:
+    radial-gradient(circle at 80% 30%,rgba(53,197,232,.22),transparent 30%),
+    linear-gradient(120deg,#102b50,#145b9b 65%,#1677d2);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;opacity:.12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);
+  background-size:35px 35px;pointer-events:none;
+}
+.hero-content,.hero-visual{position:relative;z-index:1}
+.hero-label{
+  display:inline-block;padding:6px 14px;border-radius:30px;
+  background:rgba(53,197,232,.18);
+  border:1px solid rgba(53,197,232,.5);
+  color:#8de8ff;font-size:12px;font-weight:bold;margin-bottom:14px;
+}
+.hero h2{font-size:clamp(29px,4vw,43px);line-height:1.17;margin-bottom:14px}
+.hero p{max-width:540px;color:#d9e9f8;font-size:16px}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.hero-chart{width:100%;max-width:440px;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2))}
+.container{width:86%;max-width:1250px;margin:35px auto}
+.panel{
+  background:white;border:1px solid #e5edf6;border-radius:19px;
+  padding:26px;margin-bottom:23px;
+  box-shadow:0 7px 25px rgba(16,43,80,.06);
+}
+.section-heading{
+  display:flex;align-items:center;gap:11px;
+  padding-bottom:13px;margin-bottom:20px;
+  border-bottom:2px solid #eaf1f8;
+}
+.section-heading span{
+  width:38px;height:38px;border-radius:11px;
+  background:#e5f3ff;color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.section-heading h2{font-size:21px;color:var(--navy)}
+h3{color:var(--navy)}
+p{margin-bottom:11px}
+.lead{font-size:16px;color:#52647a}
+.highlight{
+  background:#eaf5ff;border-left:4px solid var(--blue);
+  padding:15px 17px;border-radius:10px;margin:17px 0;
+}
+.highlight strong{color:var(--navy)}
+.warning{
+  background:#fff7e8;border-left:4px solid var(--orange);
+  padding:14px 17px;border-radius:10px;margin:15px 0;
+}
+.success{
+  background:#eaf8f2;border-left:4px solid var(--green);
+  padding:14px 17px;border-radius:10px;margin:15px 0;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.info-card{
+  padding:18px;border:1px solid #e5edf6;
+  background:#f7faff;border-radius:14px;
+}
+.info-card h3{font-size:16px;margin-bottom:7px}
+.info-card p{font-size:14px;color:#53657a;margin-bottom:0}
+.formula{
+  text-align:center;background:#102b50;color:#8de8ff;
+  border-radius:12px;padding:14px;font-size:21px;
+  font-weight:bold;margin:12px 0;
+}
+.data-line{
+  background:#f1f6fc;border:1px solid #e0eaf5;
+  padding:12px;border-radius:10px;text-align:center;
+  font-weight:bold;color:#164f87;letter-spacing:.3px;
+  margin:12px 0;overflow-wrap:anywhere;
+}
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:14px}
+th,td{border:1px solid #dce6f0;padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+tr:nth-child(even) td{background:#f8fbff}
+.steps{padding-left:22px}
+.steps li{margin:8px 0}
+.result-list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.result-item{
+  background:#f5f9fe;border:1px solid #e2ebf5;
+  border-radius:12px;padding:14px;
+}
+.result-item b{display:block;color:var(--blue);font-size:13px;margin-bottom:4px}
+.result-item span{font-size:14px}
+.diagram-wrap{
+  background:#f8fbff;border:1px solid #e2ebf5;
+  padding:16px;border-radius:14px;margin:15px 0;
+}
+.diagram-wrap svg{width:100%;height:auto;display:block}
+.diagram-caption{text-align:center;color:var(--muted);font-size:12px;margin-top:5px}
+.activity{
+  background:linear-gradient(135deg,#102b50,#176bb0);
+  color:white;border-radius:17px;padding:22px;margin:17px 0;
+}
+.activity h3{color:white;font-size:19px;margin-bottom:8px}
+.activity p{color:#d8e9f8;font-size:14px}
+.activity label{color:#e7f4ff}
+.activity input,.activity textarea{
+  width:100%;padding:11px 12px;border:1px solid #cbd9e8;
+  border-radius:9px;font:inherit;color:#26364b;background:white;
+  margin:6px 0 12px;
+}
+.activity button,.primary-btn{
+  border:0;border-radius:9px;background:#35c5e8;color:#102b50;
+  padding:11px 17px;font-weight:bold;cursor:pointer;font-size:14px;
+}
+.activity button:hover,.primary-btn:hover{background:#8de8ff}
+.activity-result{
+  margin-top:14px;padding:13px;border-radius:10px;
+  background:rgba(255,255,255,.12);color:white;
+  min-height:40px;overflow-wrap:anywhere;
+}
+.chart-box{
+  background:#f8fbff;border:1px solid #dfe9f4;
+  padding:12px;border-radius:12px;margin-top:14px;
+}
+.chart-box svg{width:100%;height:auto;display:block}
+.range-inputs{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.range-inputs label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
+.range-inputs input{width:100%;margin:0 0 8px}
+.dataset-label{font-weight:bold;font-size:14px;margin-bottom:6px}
+.dataset-a{color:#1677d2}
+.dataset-b{color:#159b75}
+.stats-output{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.stat{
+  background:white;border-radius:10px;padding:10px;text-align:center;
+  color:var(--text);border:1px solid #dfe9f4;
+}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;color:var(--navy);font-size:17px}
+.quiz-question{
+  border:1px solid #e2eaf3;border-radius:12px;
+  padding:16px;margin:13px 0;background:#fbfdff;
+}
+.quiz-question p{font-weight:bold;color:var(--navy);margin-bottom:9px}
+.quiz-question label{display:block;padding:5px 0;font-size:14px;cursor:pointer}
+.quiz-question input{margin-right:7px}
+.quiz-feedback{font-size:13px;margin-top:7px;font-weight:bold}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.quiz-actions button{
+  padding:11px 17px;border:0;border-radius:9px;
+  background:var(--blue);color:white;font-weight:bold;cursor:pointer;
+}
+.quiz-actions button.secondary{background:#e7eef7;color:var(--navy)}
+#quizResult{
+  margin-top:15px;padding:15px;border-radius:11px;
+  background:#eaf5ff;color:var(--navy);font-weight:bold;display:none;
+}
+footer{
+  background:#102b50;color:white;text-align:center;
+  padding:27px 15px;margin-top:45px;
+}
+footer h3{color:white;font-size:19px;margin-bottom:5px}
+footer p{color:#c7d9ed;font-size:13px;margin-bottom:3px}
+.back{
+  display:inline-block;margin-top:18px;
+  color:var(--blue);text-decoration:none;font-weight:bold;
+}
+.back:hover{text-decoration:underline}
+@media(max-width:900px){
+  .container{width:90%}
+  .hero{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+  .topbar{flex-direction:column;text-align:center;padding:15px}
+  .nav-links{justify-content:center;gap:15px}
+  .hero{grid-template-columns:1fr;text-align:center;padding:34px 6%}
+  .hero p{margin:auto}
+  .hero-chart{max-width:340px}
+  .container{width:92%;margin:22px auto}
+  .panel{padding:18px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .result-list{grid-template-columns:1fr}
+  .stats-output{grid-template-columns:1fr 1fr}
+  .range-inputs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">Σ</div>
+    <div>
+      <h1>EDU SCIENCE</h1>
+      <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html">Kryefaqja</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="fizike.html">Fizikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-label">MATEMATIKË • KLASA 9 • STATISTIKË</span>
+    <h2>Krahasimi i shpërndarjeve</h2>
+    <p>
+      A mjafton të dimë mesataren për të krahasuar dy grupe?
+      Zbulo si treguesit statistikorë dhe diagramet kuti-me-vijë
+      na ndihmojnë të kuptojmë jo vetëm vlerën tipike, por edhe
+      mënyrën si janë shpërndarë të dhënat.
+    </p>
+  </div>
+  <div class="hero-visual">
+    <svg class="hero-chart" viewBox="0 0 440 285" role="img" aria-label="Dy diagrame kuti-me-vijë që paraqesin shpërndarje të ndryshme">
+      <g stroke="#d7eaff" stroke-width="1" opacity=".35">
+        <path d="M35 45H410 M35 90H410 M35 135H410 M35 180H410 M35 225H410"/>
+      </g>
+      <text x="28" y="35" fill="#ffffff" font-size="13" font-weight="bold">Grupi A</text>
+      <path d="M55 85H370" stroke="#8de8ff" stroke-width="3"/>
+      <path d="M55 72V98 M370 72V98" stroke="#8de8ff" stroke-width="3"/>
+      <rect x="135" y="60" width="130" height="50" rx="7" fill="#1677d2" stroke="#ffffff" stroke-width="2"/>
+      <path d="M195 60V110" stroke="#ffd166" stroke-width="4"/>
+      <circle cx="195" cy="85" r="5" fill="#ffd166"/>
+      <text x="28" y="155" fill="#ffffff" font-size="13" font-weight="bold">Grupi B</text>
+      <path d="M55 205H370" stroke="#8de8ff" stroke-width="3"/>
+      <path d="M55 192V218 M370 192V218" stroke="#8de8ff" stroke-width="3"/>
+      <rect x="85" y="180" width="245" height="50" rx="7" fill="#159b75" stroke="#ffffff" stroke-width="2"/>
+      <path d="M205 180V230" stroke="#ffd166" stroke-width="4"/>
+      <circle cx="205" cy="205" r="5" fill="#ffd166"/>
+      <text x="135" y="270" fill="#d9e9f8" font-size="12">Kuti • Medianë • Shtrirje</text>
+    </svg>
+  </div>
+</section>
+<main class="container">
+<section class="panel">
+  <div class="section-heading">
+    <span>🎯</span>
+    <h2>Rezultatet e të nxënit</h2>
+  </div>
+  <div class="result-list">
+    <div class="result-item">
+      <b>Niveli bazë</b>
+      <span>Përcakton mesataren, medianën dhe amplitudën e një grupi të dhënash.</span>
+    </div>
+    <div class="result-item">
+      <b>Niveli mesatar</b>
+      <span>Llogarit kuartilet dhe intervalin ndërkuartilor dhe ndërton diagramin kuti-me-vijë.</span>
+    </div>
+    <div class="result-item">
+      <b>Niveli i avancuar</b>
+      <span>Krahason dy shpërndarje duke argumentuar për qendrën, shtrirjen dhe ndryshueshmërinë e të dhënave.</span>
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>🏫</span>
+    <h2>1. Situata problemore – Cila klasë ka rezultate më të qëndrueshme?</h2>
+  </div>
+  <p class="lead">
+    Dy klasa të nënta zhvilluan të njëjtin test matematike me 10 pikë.
+    Rezultatet e nxënësve janë paraqitur më poshtë.
+  </p>
+  <div class="grid-2">
+    <div class="info-card">
+      <h3 style="color:#1677d2">Klasa A</h3>
+      <div class="data-line">4, 5, 6, 7, 8, 8, 9, 10</div>
+      <p>Rezultatet janë të përqendruara rreth vlerave më të larta, por kanë një shtrirje të caktuar.</p>
+    </div>
+    <div class="info-card">
+      <h3 style="color:#159b75">Klasa B</h3>
+      <div class="data-line">6, 6, 7, 7, 7, 8, 8, 8</div>
+      <p>Rezultatet janë më pranë njëra-tjetrës, por duhet të shqyrtojmë edhe treguesit e qendrës.</p>
+    </div>
+  </div>
+  <p style="margin-top:17px"><strong>Pyetja:</strong> Nëse dy klasat kanë rezultate mesatare të afërta, a do të thotë kjo se kanë të njëjtën shpërndarje?</p>
+  <div class="highlight">
+    <strong>Mendo para se të vazhdosh:</strong>
+    Një grup mund të ketë rezultate shumë të ndryshme nga njëri-tjetri, ndërsa një grup tjetër mund t'i ketë rezultatet të grumbulluara pranë mesatares. Prandaj, për krahasim nuk mjafton vetëm një tregues.
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>📚</span>
+    <h2>2. Treguesit statistikorë të një shpërndarjeje</h2>
+  </div>
+  <p>
+    Për të krahasuar shpërndarjet, shqyrtojmë dy karakteristika kryesore:
+    <strong>qendrën</strong> e të dhënave dhe <strong>shtrirjen</strong> e tyre.
+  </p>
+  <div class="grid-2">
+    <div class="info-card">
+      <h3>Mesatarja aritmetike</h3>
+      <p>Shuma e të gjitha vlerave pjesëtohet me numrin e tyre.</p>
+      <div class="formula">x̄ = Σx / n</div>
+      <p><strong>Shembull:</strong> Për 4, 6, 8, 10:</p>
+      <p>x̄ = (4 + 6 + 8 + 10) / 4 = 7</p>
+    </div>
+    <div class="info-card">
+      <h3>Mediana</h3>
+      <p>Vlera e mesit të të dhënave pasi ato renditen në rritje.</p>
+      <p><strong>Shembull:</strong> 3, 5, 7, 9, 11</p>
+      <div class="formula">Mediana = 7</div>
+      <p>Nëse numri i vlerave është çift, mediana është mesatarja e dy vlerave të mesit.</p>
+    </div>
+    <div class="info-card">
+      <h3>Amplituda</h3>
+      <p>Tregon ndryshimin ndërmjet vlerës më të madhe dhe vlerës më të vogël.</p>
+      <div class="formula">A = x<sub>max</sub> − x<sub>min</sub></div>
+      <p><strong>Shembull:</strong> 3, 5, 7, 9, 11</p>
+      <p>A = 11 − 3 = 8</p>
+    </div>
+    <div class="info-card">
+      <h3>Intervali ndërkuartilor</h3>
+      <p>Tregon shtrirjen e 50% të të dhënave të mesit.</p>
+      <div class="formula">IQR = Q₃ − Q₁</div>
+      <p>Q₁ është kuartili i parë dhe Q₃ kuartili i tretë.</p>
+    </div>
+  </div>
+  <div class="warning">
+    <strong>Kujdes:</strong> Amplituda varet vetëm nga dy vlerat skajore. Një vlerë shumë e largët nga të tjerat mund ta rrisë ndjeshëm amplitudën. Intervali ndërkuartilor përqendrohet te 50% e mesme e të dhënave.
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>🔢</span>
+    <h2>3. Kuartilet – Si ndahet një shpërndarje në katër pjesë?</h2>
+  </div>
+  <p>
+    Kuartilet janë tri vlera që ndajnë të dhënat e renditura në katër pjesë,
+    secila me afërsisht 25% të vëzhgimeve.
+  </p>
+  <div class="grid-3">
+    <div class="info-card">
+      <h3>Q₁ – Kuartili i parë</h3>
+      <p>Mediana e gjysmës së poshtme të të dhënave.</p>
+    </div>
+    <div class="info-card">
+      <h3>Q₂ – Kuartili i dytë</h3>
+      <p>Mediana e të gjithë grupit të të dhënave.</p>
+    </div>
+    <div class="info-card">
+      <h3>Q₃ – Kuartili i tretë</h3>
+      <p>Mediana e gjysmës së sipërme të të dhënave.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:20px">Shembull i zgjidhur</h3>
+  <p>Gjejmë kuartilet për grupin:</p>
+  <div class="data-line">2, 4, 5, 6, 7, 8, 9, 11, 13</div>
+  <ol class="steps">
+    <li>Të dhënat janë tashmë të renditura në rritje.</li>
+    <li>Mediana është vlera e pestë: <strong>Q₂ = 7</strong>.</li>
+    <li>Gjysma e poshtme, pa medianën, është: 2, 4, 5, 6. Prandaj Q₁ = (4 + 5) / 2 = <strong>4,5</strong>.</li>
+    <li>Gjysma e sipërme, pa medianën, është: 8, 9, 11, 13. Prandaj Q₃ = (9 + 11) / 2 = <strong>10</strong>.</li>
+    <li>Intervali ndërkuartilor: IQR = 10 − 4,5 = <strong>5,5</strong>.</li>
+  </ol>
+  <div class="success">
+    <strong>Rezultati:</strong> Q₁ = 4,5; Q₂ = 7; Q₃ = 10; IQR = 5,5.
+  </div>
+  <div class="warning">
+    Në këtë mësim përdorim metodën e medianës së dy gjysmave: kur numri i të dhënave është tek, mediana e përgjithshme nuk përfshihet në asnjërën gjysmë gjatë përcaktimit të Q₁ dhe Q₃. Në disa burime mund të hasësh konventa të tjera për kuartilet; ndiq metodën e kërkuar në ushtrim ose në tekstin mësimor.
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>📦</span>
+    <h2>4. Diagrami kuti-me-vijë</h2>
+  </div>
+  <p>
+    Diagrami kuti-me-vijë paraqet pesë vlera përmbledhëse të një grupi:
+    minimumin, Q₁, medianën, Q₃ dhe maksimumin.
+  </p>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 680 190" role="img" aria-label="Diagram kuti-me-vijë me minimum, kuartile, medianë dhe maksimum">
+      <path d="M70 95H610" stroke="#1677d2" stroke-width="3"/>
+      <path d="M70 75V115 M610 75V115" stroke="#1677d2" stroke-width="3"/>
+      <rect x="190" y="55" width="270" height="80" rx="5" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+      <path d="M325 55V135" stroke="#e49a28" stroke-width="5"/>
+      <g fill="#102b50" font-size="14" font-weight="bold" text-anchor="middle">
+        <text x="70" y="145">Minimumi</text>
+        <text x="190" y="145">Q₁</text>
+        <text x="325" y="145">Mediana</text>
+        <text x="460" y="145">Q₃</text>
+        <text x="610" y="145">Maksimumi</text>
+      </g>
+      <g fill="#718096" font-size="12" text-anchor="middle">
+        <text x="70" y="65">2</text>
+        <text x="190" y="45">4,5</text>
+        <text x="325" y="45">7</text>
+        <text x="460" y="45">10</text>
+        <text x="610" y="65">13</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">Shembull ilustrues: minimumi 2, Q₁ = 4,5, mediana 7, Q₃ = 10 dhe maksimumi 13.</div>
+  </div>
+  <h3>Si e lexojmë diagramin?</h3>
+  <ul class="steps">
+    <li>Vija në mes të kutisë paraqet medianën.</li>
+    <li>Kutia shtrihet nga Q₁ deri te Q₃ dhe përmban 50% të mesme të të dhënave.</li>
+    <li>Gjatësia e kutisë paraqet intervalin ndërkuartilor.</li>
+    <li>Vijat jashtë kutisë shtrihen deri te minimumi dhe maksimumi në diagramin e thjeshtë që përdorim këtu.</li>
+  </ul>
+  <div class="highlight">
+    <strong>Interpretim:</strong> Një kuti më e gjatë tregon se 50% e mesme e të dhënave janë më të shpërndara. Një kuti më e shkurtër tregon se këto vlera janë më të përqendruara.
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>🧠</span>
+    <h2>5. Shembull i plotë – Krahasimi i dy shpërndarjeve</h2>
+  </div>
+  <p>Shqyrtojmë rezultatet e dy grupeve të nxënësve:</p>
+  <div class="grid-2">
+    <div class="info-card">
+      <h3 style="color:#1677d2">Grupi A</h3>
+      <div class="data-line">4, 5, 6, 7, 8, 8, 9, 10</div>
+    </div>
+    <div class="info-card">
+      <h3 style="color:#159b75">Grupi B</h3>
+      <div class="data-line">6, 6, 7, 7, 7, 8, 8, 8</div>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">Llogaritja e treguesve</h3>
+  <table>
+    <thead>
+      <tr><th>Treguesi</th><th>Grupi A</th><th>Grupi B</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Mesatarja</td><td>7,125</td><td>7,125</td></tr>
+      <tr><td>Mediana</td><td>7,5</td><td>7</td></tr>
+      <tr><td>Minimumi</td><td>4</td><td>6</td></tr>
+      <tr><td>Maksimumi</td><td>10</td><td>8</td></tr>
+      <tr><td>Amplituda</td><td>6</td><td>2</td></tr>
+      <tr><td>Q₁</td><td>5,5</td><td>6,5</td></tr>
+      <tr><td>Q₃</td><td>8,5</td><td>8</td></tr>
+      <tr><td>IQR</td><td>3</td><td>1,5</td></tr>
+    </tbody>
+  </table>
+  <h3>Arsyetimi</h3>
+  <ol class="steps">
+    <li>Mesatarja e të dy grupeve është e njëjtë: 7,125 pikë.</li>
+    <li>Mediana e grupit A është 7,5, ndërsa e grupit B është 7.</li>
+    <li>Amplituda e grupit A është 6, ndërsa e grupit B është 2.</li>
+    <li>Intervali ndërkuartilor i grupit A është 3, ndërsa i grupit B është 1,5.</li>
+  </ol>
+  <div class="success">
+    <strong>Përfundim:</strong> Të dy grupet kanë të njëjtën mesatare, por grupi B ka shpërndarje më të ngushtë. Rezultatet e tij janë më të përqendruara. Grupi A ka ndryshueshmëri më të madhe, sepse si amplituda, ashtu edhe intervali ndërkuartilor janë më të mëdhenj.
+  </div>
+  <p><strong>Vërejtje:</strong> Të dhënat nuk tregojnë se cili grup është më i mirë në çdo kuptim. Ato tregojnë se mesatarja është e njëjtë, ndërsa shpërndarja e rezultateve ndryshon.</p>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>🧪</span>
+    <h2>6. Laborator interaktiv – Krahaso dy shpërndarje</h2>
+  </div>
+  <p>
+    Ndrysho vlerat e dy grupeve dhe shiko si ndryshojnë mesatarja,
+    mediana, amplituda, kuartilet dhe diagramet kuti-me-vijë.
+    Vendos numra të plotë të ndarë me presje.
+  </p>
+  <div class="activity">
+    <h3>Eksperimenti statistikor</h3>
+    <div class="range-inputs">
+      <div>
+        <label class="dataset-label dataset-a" for="dataA">Të dhënat e grupit A</label>
+        <textarea id="dataA" rows="3">4, 5, 6, 7, 8, 8, 9, 10</textarea>
+      </div>
+      <div>
+        <label class="dataset-label dataset-b" for="dataB">Të dhënat e grupit B</label>
+        <textarea id="dataB" rows="3">6, 6, 7, 7, 7, 8, 8, 8</textarea>
+      </div>
+    </div>
+    <button type="button" onclick="compareData()">Krahaso shpërndarjet</button>
+    <div class="activity-result" id="compareMessage" aria-live="polite">
+      Shtyp butonin për të analizuar të dhënat.
+    </div>
+    <div class="chart-box">
+      <div id="boxPlot"></div>
+    </div>
+    <div id="statsComparison"></div>
+  </div>
+  <div class="highlight">
+    <strong>Detyrë eksploruese:</strong>
+    Provo të ndryshosh vetëm një vlerë në grupin A, duke e bërë shumë më të madhe se të tjerat. Vëzhgo çfarë ndodh me mesataren dhe amplitudën. A ndryshon mediana po aq shumë?
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>📝</span>
+    <h2>7. Ushtrime të zgjidhura</h2>
+  </div>
+  <h3>Shembulli 1 – Gjetja e treguesve</h3>
+  <p>Jepen të dhënat: 3, 5, 6, 7, 9, 10, 12.</p>
+  <ol class="steps">
+    <li>Mesatarja: (3 + 5 + 6 + 7 + 9 + 10 + 12) / 7 = 52 / 7 ≈ <strong>7,43</strong>.</li>
+    <li>Mediana: vlera e katërt, pra <strong>7</strong>.</li>
+    <li>Gjysma e poshtme: 3, 5, 6. Prandaj <strong>Q₁ = 5</strong>.</li>
+    <li>Gjysma e sipërme: 9, 10, 12. Prandaj <strong>Q₃ = 10</strong>.</li>
+    <li>Amplituda: 12 − 3 = <strong>9</strong>.</li>
+    <li>IQR: 10 − 5 = <strong>5</strong>.</li>
+  </ol>
+  <h3 style="margin-top:20px">Shembulli 2 – Pse mesatarja nuk mjafton?</h3>
+  <p>Krahaso grupet:</p>
+  <div class="data-line">A: 2, 4, 6, 8, 10</div>
+  <div class="data-line">B: 5, 5, 6, 7, 7</div>
+  <p>
+    Të dy grupet kanë mesatare 6. Megjithatë, amplituda e A është 8,
+    ndërsa amplituda e B është 2. Pra, grupi A ka shpërndarje më të gjerë.
+  </p>
+  <h3 style="margin-top:20px">Shembulli 3 – Interpretimi i kuartileve</h3>
+  <p>
+    Në një grup të dhënash Q₁ = 12 dhe Q₃ = 20.
+    Intervali ndërkuartilor është:
+  </p>
+  <div class="formula">IQR = 20 − 12 = 8</div>
+  <p>
+    Kjo do të thotë se 50% e mesme e vlerave shtrihen nga 12 deri në 20,
+    me gjerësi 8 njësi.
+  </p>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>✏️</span>
+    <h2>8. Ushtrime për punë të pavarur</h2>
+  </div>
+  <h3>Niveli bazë</h3>
+  <ol class="steps">
+    <li>Gjej mesataren dhe medianën e të dhënave: 4, 6, 7, 8, 10.</li>
+    <li>Gjej amplitudën e grupit: 12, 15, 17, 19, 24.</li>
+    <li>Rendit të dhënat 9, 3, 7, 5, 11 dhe përcakto medianën.</li>
+  </ol>
+  <h3 style="margin-top:18px">Niveli mesatar</h3>
+  <ol class="steps">
+    <li>Për të dhënat 2, 4, 5, 7, 8, 9, 11, 13, gjej Q₁, medianën, Q₃ dhe IQR.</li>
+    <li>Dy grupe kanë amplitudat 14 dhe 8. Cili grup ka shtrirje më të madhe sipas amplitudës? Shpjego.</li>
+    <li>Një grup ka Q₁ = 15 dhe Q₃ = 27. Llogarit IQR dhe interpretoje.</li>
+  </ol>
+  <h3 style="margin-top:18px">Niveli i avancuar</h3>
+  <ol class="steps">
+    <li>
+      Dy grupe kanë të njëjtën mesatare 20. Grupi A ka amplitudë 18 dhe IQR 10,
+      ndërsa grupi B ka amplitudë 12 dhe IQR 6. Krahaso shpërndarjet dhe argumento
+      cili grup ka të dhëna më të përqendruara.
+    </li>
+    <li>
+      Një grup prej 7 vlerash ka medianë 12. Vlerat janë:
+      4, 8, 10, 12, 15, 18, 21. Llogarit Q₁, Q₃, amplitudën dhe IQR.
+    </li>
+    <li>
+      Dy klasa kanë të njëjtën mesatare në një test. Shpjego pse nuk mund të
+      përfundojmë se nxënësit e tyre kanë rezultate të ngjashme pa shqyrtuar
+      edhe treguesit e shpërndarjes.
+    </li>
+  </ol>
+  <div class="warning">
+    Në ushtrimet e krahasimit, mos shkruaj vetëm “grupi A është më i mirë”.
+    Përdor të paktën dy tregues statistikorë dhe shpjego çfarë tregojnë ata.
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>🌍</span>
+    <h2>9. Veprimtari praktike – Analizo kohën e udhëtimit</h2>
+  </div>
+  <p>
+    Dy nxënës regjistrojnë kohën, në minuta, që u duhet për të mbërritur
+    në shkollë gjatë tetë ditëve.
+  </p>
+  <div class="grid-2">
+    <div class="info-card">
+      <h3 style="color:#1677d2">Nxënësi A</h3>
+      <div class="data-line">15, 16, 17, 18, 18, 19, 20, 25</div>
+    </div>
+    <div class="info-card">
+      <h3 style="color:#159b75">Nxënësi B</h3>
+      <div class="data-line">17, 17, 18, 18, 18, 19, 19, 19</div>
+    </div>
+  </div>
+  <p style="margin-top:15px"><strong>Detyrat:</strong></p>
+  <ol class="steps">
+    <li>Llogarit mesataren e kohës së udhëtimit për secilin nxënës.</li>
+    <li>Gjej medianën dhe amplitudën për të dy grupet.</li>
+    <li>Krahaso qëndrueshmërinë e kohës së udhëtimit.</li>
+    <li>Shpjego nëse një ditë me trafik të rënduar mund të ndikojë te mesatarja.</li>
+  </ol>
+  <div class="success">
+    <strong>Përfundim që duhet të arsyetohet:</strong>
+    Një udhëtim me kohë më të qëndrueshme mund të jetë më i parashikueshëm,
+    edhe nëse mesatarja e tij nuk është më e vogla.
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>🏆</span>
+    <h2>10. Kuiz – Kontrollo njohuritë</h2>
+  </div>
+  <p>Zgjidh alternativën e saktë për secilën pyetje. Në fund merr rezultatin dhe shpjegimet.</p>
+  <form id="quizForm">
+    <div class="quiz-question" data-answer="b" data-explain="Mediana është vlera e mesit: 3, 5, 7, 9, 11.">
+      <p>1. Cila është mediana e të dhënave 3, 5, 7, 9, 11?</p>
+      <label><input type="radio" name="q1" value="a"> 5</label>
+      <label><input type="radio" name="q1" value="b"> 7</label>
+      <label><input type="radio" name="q1" value="c"> 9</label>
+    </div>
+    <div class="quiz-question" data-answer="c" data-explain="Amplituda = 18 − 6 = 12.">
+      <p>2. Sa është amplituda e grupit 6, 8, 10, 18?</p>
+      <label><input type="radio" name="q2" value="a"> 10</label>
+      <label><input type="radio" name="q2" value="b"> 11</label>
+      <label><input type="radio" name="q2" value="c"> 12</label>
+    </div>
+    <div class="quiz-question" data-answer="a" data-explain="IQR = Q₃ − Q₁ = 16 − 8 = 8.">
+      <p>3. Nëse Q₁ = 8 dhe Q₃ = 16, sa është IQR?</p>
+      <label><input type="radio" name="q3" value="a"> 8</label>
+      <label><input type="radio" name="q3" value="b"> 12</label>
+      <label><input type="radio" name="q3" value="c"> 24</label>
+    </div>
+    <div class="quiz-question" data-answer="b" data-explain="Mediana është mesatarja e dy vlerave të mesit: (6 + 8) / 2 = 7.">
+      <p>4. Cila është mediana e 2, 4, 6, 8, 10, 12?</p>
+      <label><input type="radio" name="q4" value="a"> 6</label>
+      <label><input type="radio" name="q4" value="b"> 7</label>
+      <label><input type="radio" name="q4" value="c"> 8</label>
+    </div>
+    <div class="quiz-question" data-answer="c" data-explain="Kutia shtrihet nga Q₁ deri te Q₃ dhe përmban 50% të mesme të të dhënave.">
+      <p>5. Çfarë paraqet kutia në diagramin kuti-me-vijë?</p>
+      <label><input type="radio" name="q5" value="a"> Të gjitha të dhënat</label>
+      <label><input type="radio" name="q5" value="b"> 25% të të dhënave</label>
+      <label><input type="radio" name="q5" value="c"> 50% të mesme të të dhënave</label>
+    </div>
+    <div class="quiz-question" data-answer="a" data-explain="Amplituda është 20 − 10 = 10.">
+      <p>6. Nëse minimumi është 10 dhe maksimumi 20, amplituda është:</p>
+      <label><input type="radio" name="q6" value="a"> 10</label>
+      <label><input type="radio" name="q6" value="b"> 15</label>
+      <label><input type="radio" name="q6" value="c"> 20</label>
+    </div>
+    <div class="quiz-question" data-answer="b" data-explain="Një IQR më i vogël tregon se 50% e mesme e të dhënave janë më të përqendruara.">
+      <p>7. Cili grup ka pjesën e mesme të të dhënave më të përqendruar?</p>
+      <label><input type="radio" name="q7" value="a"> Grupi me IQR më të madh</label>
+      <label><input type="radio" name="q7" value="b"> Grupi me IQR më të vogël</label>
+      <label><input type="radio" name="q7" value="c"> Gjithmonë grupi me mesatare më të madhe</label>
+    </div>
+    <div class="quiz-question" data-answer="c" data-explain="Mesatarja e A është 6; mesatarja e B është gjithashtu 6.">
+      <p>8. Cilat grupe kanë të njëjtën mesatare?</p>
+      <label><input type="radio" name="q8" value="a"> A: 1, 2, 3 dhe B: 4, 5, 6</label>
+      <label><input type="radio" name="q8" value="b"> A: 2, 4, 6 dhe B: 5, 7, 9</label>
+      <label><input type="radio" name="q8" value="c"> A: 2, 4, 6, 8, 10 dhe B: 5, 5, 6, 7, 7</label>
+    </div>
+    <div class="quiz-question" data-answer="a" data-explain="Mediana e ndan grupin e renditur në dy pjesë me numër të barabartë vlerash, kur numri i vlerave është çift ose tek sipas pozicionit të mesit.">
+      <p>9. Çfarë tregon mediana?</p>
+      <label><input type="radio" name="q9" value="a"> Vlerën e mesit të të dhënave të renditura</label>
+      <label><input type="radio" name="q9" value="b"> Diferencën mes maksimumit dhe minimumit</label>
+      <label><input type="radio" name="q9" value="c"> Shumën e të gjitha vlerave</label>
+    </div>
+    <div class="quiz-question" data-answer="b" data-explain="Për krahasim të plotë shqyrtojmë si qendrën, ashtu edhe shtrirjen e të dhënave.">
+      <p>10. Çfarë duhet të shqyrtojmë kur krahasojmë dy shpërndarje?</p>
+      <label><input type="radio" name="q10" value="a"> Vetëm maksimumin</label>
+      <label><input type="radio" name="q10" value="b"> Treguesit e qendrës dhe të shtrirjes</label>
+      <label><input type="radio" name="q10" value="c"> Vetëm numrin e të dhënave</label>
+    </div>
+    <div class="quiz-question" data-answer="c" data-explain="Nëse Q₁ = 10 dhe Q₃ = 22, atëherë IQR = 22 − 10 = 12.">
+      <p>11. Nëse Q₁ = 10 dhe Q₃ = 22, sa është IQR?</p>
+      <label><input type="radio" name="q11" value="a"> 10</label>
+      <label><input type="radio" name="q11" value="b"> 22</label>
+      <label><input type="radio" name="q11" value="c"> 12</label>
+    </div>
+    <div class="quiz-question" data-answer="a" data-explain="Amplituda përfshin vetëm vlerën më të madhe dhe më të vogël, prandaj ndikohet nga vlerat skajore.">
+      <p>12. Cili tregues ndikohet drejtpërdrejt nga një vlerë shumë e madhe skajore?</p>
+      <label><input type="radio" name="q12" value="a"> Amplituda</label>
+      <label><input type="radio" name="q12" value="b"> Q₁ gjithmonë</label>
+      <label><input type="radio" name="q12" value="c"> Numri i vëzhgimeve</label>
+    </div>
+    <div class="quiz-actions">
+      <button type="button" onclick="gradeQuiz()">Vlerëso përgjigjet</button>
+      <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo kuizin</button>
+    </div>
+    <div id="quizResult" aria-live="polite"></div>
+  </form>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>💡</span>
+    <h2>11. Sfida përfundimtare</h2>
+  </div>
+  <p>
+    Një shkollë po krahason rezultatet e dy grupeve në një test.
+    Të dy grupet kanë mesatare 75 pikë.
+  </p>
+  <table>
+    <thead><tr><th>Treguesi</th><th>Grupi A</th><th>Grupi B</th></tr></thead>
+    <tbody>
+      <tr><td>Mediana</td><td>78</td><td>75</td></tr>
+      <tr><td>Amplituda</td><td>32</td><td>14</td></tr>
+      <tr><td>IQR</td><td>18</td><td>6</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Detyra:</strong></p>
+  <ol class="steps">
+    <li>Cili grup ka pjesën e mesme të rezultateve më të përqendruar?</li>
+    <li>Cili grup ka ndryshueshmëri më të madhe?</li>
+    <li>Pse nuk mjafton mesatarja 75 për të përshkruar të dy grupet?</li>
+    <li>Shkruaj një përfundim prej 4–5 fjalish duke përdorur të dhënat e tabelës.</li>
+  </ol>
+  <div class="success">
+    <strong>Ideja kryesore:</strong> Krahasimi statistikor bëhet duke analizuar së bashku qendrën dhe shtrirjen e shpërndarjes. Një tregues i vetëm nuk jep gjithmonë pamjen e plotë.
+  </div>
+</section>
+<section class="panel">
+  <div class="section-heading">
+    <span>📌</span>
+    <h2>12. Përmbledhje dhe detyrë shtëpie</h2>
+  </div>
+  <table>
+    <thead><tr><th>Treguesi</th><th>Çfarë na tregon?</th></tr></thead>
+    <tbody>
+      <tr><td>Mesatarja</td><td>Vlerën mesatare të grupit</td></tr>
+      <tr><td>Mediana</td><td>Vlerën e mesit të të dhënave të renditura</td></tr>
+      <tr><td>Amplituda</td><td>Shtrirjen nga minimumi te maksimumi</td></tr>
+      <tr><td>Q₁ dhe Q₃</td><td>Kuartilet e para dhe të treta</td></tr>
+      <tr><td>IQR</td><td>Shtrirjen e 50% të mesme të të dhënave</td></tr>
+      <tr><td>Diagrami kuti-me-vijë</td><td>Paraqitjen vizuale të pesë vlerave përmbledhëse</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:18px">Detyrë shtëpie</h3>
+  <p>
+    Regjistro kohën që të duhet për të përfunduar një aktivitet të përditshëm
+    gjatë 7 ditëve. Rendit të dhënat dhe llogarit mesataren, medianën,
+    amplitudën, Q₁, Q₃ dhe IQR. Ndërto një diagram kuti-me-vijë dhe shkruaj
+    një interpretim të shkurtër të shpërndarjes.
+  </p>
+  <div class="highlight">
+    <strong>Mbaj mend:</strong> Dy grupe mund të kenë të njëjtën mesatare,
+    por shpërndarje shumë të ndryshme. Statistika na ndihmon të shohim
+    përtej një numri të vetëm.
+  </div>
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</section>
+</main>
+<footer>
+  <h3>EDU SCIENCE</h3>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>© 2027 EDU SCIENCE</p>
+</footer>
+<script>
+function parseData(id){
+  const raw=document.getElementById(id).value.trim();
+  if(!raw) throw new Error("Plotëso të dy grupet e të dhënave.");
+  const parts=raw.split(/[,;\s]+/).filter(Boolean);
+  const values=parts.map(Number);
+  if(values.length<4 || values.some(v=>!Number.isFinite(v))){
+    throw new Error("Çdo grup duhet të ketë të paktën 4 vlera numerike të vlefshme.");
+  }
+  return values.sort((a,b)=>a-b);
+}
+function median(arr){
+  const n=arr.length;
+  const mid=Math.floor(n/2);
+  return n%2 ? arr[mid] : (arr[mid-1]+arr[mid])/2;
+}
+function getStats(arr){
+  const n=arr.length;
+  const sum=arr.reduce((a,b)=>a+b,0);
+  const med=median(arr);
+  const lower=arr.slice(0,Math.floor(n/2));
+  const upper=arr.slice(Math.ceil(n/2));
+  const q1=median(lower);
+  const q3=median(upper);
+  return {
+    n,
+    mean:sum/n,
+    median:med,
+    min:arr[0],
+    max:arr[n-1],
+    range:arr[n-1]-arr[0],
+    q1,
+    q3,
+    iqr:q3-q1
+  };
+}
+function fmt(x){
+  return Number.isInteger(x)?String(x):Number(x.toFixed(2)).toString();
+}
+function compareData(){
+  const message=document.getElementById("compareMessage");
+  try{
+    const A=parseData("dataA");
+    const B=parseData("dataB");
+    const a=getStats(A);
+    const b=getStats(B);
+    message.textContent=
+      "Analiza u krye me sukses. Grupi A ka "+A.length+
+      " vlera, ndërsa grupi B ka "+B.length+" vlera.";
+    document.getElementById("statsComparison").innerHTML=`
+      <div class="stats-output">
+        <div class="stat"><small>Mesatarja A</small><strong>${fmt(a.mean)}</strong></div>
+        <div class="stat"><small>Mesatarja B</small><strong>${fmt(b.mean)}</strong></div>
+        <div class="stat"><small>Mediana A</small><strong>${fmt(a.median)}</strong></div>
+        <div class="stat"><small>Mediana B</small><strong>${fmt(b.median)}</strong></div>
+        <div class="stat"><small>Amplituda A</small><strong>${fmt(a.range)}</strong></div>
+        <div class="stat"><small>Amplituda B</small><strong>${fmt(b.range)}</strong></div>
+        <div class="stat"><small>IQR A</small><strong>${fmt(a.iqr)}</strong></div>
+        <div class="stat"><small>IQR B</small><strong>${fmt(b.iqr)}</strong></div>
+      </div>
+      <div class="activity-result" style="background:#eaf5ff;color:#102b50">
+        <strong>Interpretim:</strong>
+        ${a.iqr<b.iqr
+          ?"Grupi A ka IQR më të vogël, prandaj 50% e mesme e të dhënave të tij janë më të përqendruara."
+          :b.iqr<a.iqr
+          ?"Grupi B ka IQR më të vogël, prandaj 50% e mesme e të dhënave të tij janë më të përqendruara."
+          :"Të dy grupet kanë të njëjtin IQR."}
+        ${a.range!==b.range
+          ? " Amplituda është më e madhe te grupi "+(a.range>b.range?"A":"B")+"."
+          :" Amplituda e dy grupeve është e njëjtë."}
+      </div>`;
+    drawBoxPlot(a,b);
+  }catch(e){
+    message.textContent=e.message;
+    document.getElementById("statsComparison").innerHTML="";
+    document.getElementById("boxPlot").innerHTML="";
+  }
+}
+function drawBoxPlot(a,b){
+  const all=[a.min,a.max,b.min,b.max];
+  let min=Math.min(...all),max=Math.max(...all);
+  if(min===max){min-=1;max+=1}
+  const pad=(max-min)*.08;
+  min-=pad;max+=pad;
+  const left=55,right=625,width=right-left;
+  const x=v=>left+(v-min)/(max-min)*width;
+  function row(s,y,color,label){
+    return `
+      <text x="10" y="${y+5}" fill="${color}" font-size="14" font-weight="bold">${label}</text>
+      <path d="M${x(s.min)} ${y}H${x(s.max)}" stroke="${color}" stroke-width="3"/>
+      <path d="M${x(s.min)} ${y-13}V${y+13} M${x(s.max)} ${y-13}V${y+13}" stroke="${color}" stroke-width="3"/>
+      <rect x="${x(s.q1)}" y="${y-23}" width="${Math.max(1,x(s.q3)-x(s.q1))}" height="46" rx="5" fill="${color}" fill-opacity=".2" stroke="${color}" stroke-width="3"/>
+      <path d="M${x(s.median)} ${y-23}V${y+23}" stroke="#e49a28" stroke-width="4"/>
+    `;
+  }
+  const ticks=Array.from({length:6},(_,i)=>{
+    const v=min+(max-min)*i/5;
+    return `<path d="M${x(v)} 35V190" stroke="#dce6f0" stroke-dasharray="4 4"/>
+      <text x="${x(v)}" y="210" text-anchor="middle" fill="#718096" font-size="11">${fmt(v)}</text>`;
+  }).join("");
+  document.getElementById("boxPlot").innerHTML=`
+    <svg viewBox="0 0 660 230" role="img" aria-label="Krahasim i diagrameve kuti-me-vijë për dy grupe">
+      ${ticks}
+      ${row(a,85,"#1677d2","A")}
+      ${row(b,155,"#159b75","B")}
+      <text x="340" y="229" text-anchor="middle" fill="#718096" font-size="11">Vlerat e të dhënave</text>
+    </svg>
+    <div class="diagram-caption">Vija portokalli tregon medianën; kutia paraqet intervalin nga Q₁ në Q₃.</div>`;
+}
+function gradeQuiz(){
+  const questions=[...document.querySelectorAll(".quiz-question")];
+  let score=0;
+  questions.forEach((q,i)=>{
+    const chosen=q.querySelector("input:checked");
+    const correct=q.dataset.answer;
+    const old=q.querySelector(".quiz-feedback");
+    if(old)old.remove();
+    const feedback=document.createElement("div");
+    feedback.className="quiz-feedback";
+    if(chosen && chosen.value===correct){
+      score++;
+      feedback.style.color="#159b75";
+      feedback.textContent="✓ Saktë! "+q.dataset.explain;
+    }else{
+      feedback.style.color="#c34e4e";
+      feedback.textContent="✗ Përgjigjja e saktë: "+correct.toUpperCase()+". "+q.dataset.explain;
+    }
+    q.appendChild(feedback);
+  });
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  result.textContent="Rezultati yt: "+score+" nga "+questions.length+
+    " pikë ("+Math.round(score/questions.length*100)+"%). "+
+    (score===questions.length?"Shkëlqyeshëm! I ke zotëruar konceptet."
+    :score>=9?"Punë shumë e mirë! Rishiko pyetjet ku gabove."
+    :score>=6?"Ke përparuar, por duhet të ushtrohesh edhe pak."
+    :"Rishiko shpjegimet dhe provo përsëri.");
+}
+function resetQuiz(){
+  document.querySelectorAll(".quiz-feedback").forEach(e=>e.remove());
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+  result.textContent="";
+}
+compareData();
+</script>
+</body>
+</html>
