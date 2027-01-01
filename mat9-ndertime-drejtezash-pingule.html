@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ndërtime drejtëzash pingule – Matematikë 9. Ndërtime gjeometrike me vizore dhe kompas, demonstrime interaktive dhe ushtrime.">
+<title>Ndërtime drejtëzash pingule | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64758a;
+  --border:#dce6f0;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:var(--cyan)}
+.header-sub{
+  font-size:12px;
+  color:#c9d8e9;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  margin-left:15px;
+  font-weight:bold;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9c);
+  color:white;
+  padding:50px 7%;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.2;
+  margin:0 0 15px;
+}
+.hero p{color:#d9e9f8}
+.hero-label{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#8df5e7;
+  border:1px solid rgba(69,214,197,.4);
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+.hero-visual{text-align:center}
+.hero-visual svg{width:100%;max-width:330px}
+.container{width:min(1100px,92%);margin:35px auto}
+.card{
+  background:white;
+  padding:25px;
+  margin-bottom:22px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:var(--shadow);
+}
+h2{
+  color:var(--navy);
+  font-size:24px;
+  margin-top:0;
+  border-left:5px solid var(--cyan);
+  padding-left:12px;
+}
+h3{color:#155c9d;margin-top:24px}
+p{margin:10px 0}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.subcard{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  background:#fbfdff;
+}
+.level{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:20px;
+  background:#e7f2ff;
+  color:#155c9d;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.formula{
+  background:#eaf5ff;
+  border-left:4px solid var(--blue);
+  padding:13px 17px;
+  border-radius:8px;
+  margin:14px 0;
+  font-weight:bold;
+  color:#123d68;
+  overflow-x:auto;
+}
+.note{
+  background:#e8faf6;
+  border-left:4px solid #26ad96;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:4px solid #e69a35;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.figure{
+  text-align:center;
+  background:#f6faff;
+  padding:15px;
+  border-radius:12px;
+  margin:15px 0;
+}
+.figure svg{max-width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  font-size:14px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.steps li{margin-bottom:9px}
+.simulation{
+  border:1px solid #cbdceb;
+  border-radius:15px;
+  padding:17px;
+  background:#f8fbff;
+  margin:20px 0;
+}
+.simulation h3{margin-top:0}
+.sim-svg{
+  width:100%;
+  display:block;
+  background:white;
+  border:1px solid #e0e9f2;
+  border-radius:10px;
+  touch-action:pan-y;
+}
+.sim-svg text{font-family:Arial,sans-serif}
+.sim-controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:15px;
+}
+.control{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px;
+}
+.control label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.control input[type=range]{width:100%;accent-color:var(--blue)}
+.sim-buttons{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 17px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#105da9}
+button.secondary{background:#526b83}
+button.secondary:hover{background:#344d65}
+.sim-info{
+  background:#e8faf6;
+  padding:12px;
+  border-radius:9px;
+  margin-top:12px;
+  font-size:14px;
+}
+.legend{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:12px;
+  margin-top:10px;
+}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{
+  width:11px;height:11px;border-radius:50%;display:inline-block
+}
+.question{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:13px 0;
+  background:#fbfdff;
+}
+.question label{
+  display:block;
+  padding:5px 0;
+  cursor:pointer;
+}
+.result{
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  background:#eaf5ff;
+  display:none;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:11px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#d9e5f2;
+  text-align:center;
+  padding:24px 15px;
+  margin-top:45px;
+  font-size:13px;
+}
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr;padding:38px 6%}
+  .grid,.sim-controls{grid-template-columns:1fr}
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px 7px;display:inline-block}
+  .card{padding:18px}
+  table{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div>
+    <span class="hero-label">MATEMATIKË • KLASA 9 • KAPITULLI 1</span>
+    <h1>Ndërtime drejtëzash pingule</h1>
+    <p>
+      Mëso si ndërtohen drejtëzat pingule me vizore dhe kompas.
+      Eksploro ndërtimet klasike gjeometrike dhe provo vetë
+      duke lëvizur pikat në simulimet interaktive.
+    </p>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 330 220" role="img" aria-label="Dy drejtëza pingule me kënd të drejtë">
+      <g stroke="#d9efff" stroke-width="3" fill="none">
+        <path d="M25 110 H305"/>
+        <path d="M165 20 V200"/>
+      </g>
+      <path d="M165 110 H195 V80 H165" stroke="#45d6c5" stroke-width="3" fill="none"/>
+      <circle cx="165" cy="110" r="5" fill="#45d6c5"/>
+      <text x="298" y="100" fill="white" font-size="14">a</text>
+      <text x="177" y="25" fill="white" font-size="14">b</text>
+      <text x="177" y="130" fill="#8df5e7" font-size="13">90°</text>
+    </svg>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="subcard">
+      <span class="level">Niveli bazë</span>
+      <p>Përkufizon drejtëzat pingule dhe njeh këndin e drejtë prej 90°.</p>
+    </div>
+    <div class="subcard">
+      <span class="level">Niveli mesatar</span>
+      <p>Ndërton pingulen në një pikë të drejtëzës dhe nga një pikë e jashtme duke përdorur vizoren dhe kompasin.</p>
+    </div>
+    <div class="subcard">
+      <span class="level">Niveli i avancuar</span>
+      <p>Argumenton saktësinë e ndërtimeve, zbaton vetitë e përgjysmores së segmentit dhe zgjidh problema gjeometrike me disa hapa.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Drejtëzat pingule dhe vetitë e tyre</h2>
+  <p>
+    Dy drejtëza quhen <strong>pingule</strong> kur priten dhe
+    formojnë katër kënde të drejta, secili me masë 90°.
+  </p>
+  <div class="formula">
+    a ⟂ b &nbsp; ⇔ &nbsp; këndi ndërmjet tyre është 90°
+  </div>
+  <div class="figure">
+    <svg viewBox="0 0 460 210" width="460" role="img" aria-label="Drejtëza pingule dhe këndi i drejtë">
+      <path d="M35 105 H425 M230 20 V190" stroke="#1677d2" stroke-width="3"/>
+      <path d="M230 105 H265 V70 H230" fill="none" stroke="#16a999" stroke-width="3"/>
+      <circle cx="230" cy="105" r="4" fill="#102b50"/>
+      <g fill="#102b50" font-size="16" font-weight="bold">
+        <text x="414" y="94">a</text>
+        <text x="243" y="27">b</text>
+      </g>
+      <text x="274" y="94" fill="#16a999" font-size="14">90°</text>
+      <text x="242" y="126" fill="#64758a" font-size="12">O</text>
+    </svg>
+    <div class="caption">Drejtëzat a dhe b priten në O dhe formojnë katër kënde të drejta.</div>
+  </div>
+  <h3>Vetitë kryesore</h3>
+  <ul>
+    <li>Nëse dy drejtëza priten dhe njëri nga këndet është 90°, atëherë të katër këndet janë 90°.</li>
+    <li>Nga një pikë e caktuar kalon vetëm një drejtëz pingule me një drejtëz të dhënë.</li>
+    <li>Largësia e një pike nga një drejtëz është gjatësia e segmentit pingul nga pika te drejtëza.</li>
+    <li>Segmenti pingul është segmenti më i shkurtër që lidh pikën e jashtme me drejtëzën.</li>
+  </ul>
+  <div class="note">
+    <strong>Kujdes:</strong> Dy drejtëza që formojnë një kënd 90°
+    janë pingule. Nuk mjafton që ato të duken pingule në vizatim;
+    ndërtimi duhet të garantojë këndin e drejtë.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Ndërtimi i pingules në një pikë të drejtëzës</h2>
+  <p>
+    Jepet drejtëza a dhe pika P që ndodhet mbi të.
+    Kërkohet të ndërtohet drejtëza b që kalon nëpër P dhe është
+    pingule me a.
+  </p>
+  <h3>Ndërtimi me vizore dhe kompas</h3>
+  <ol class="steps">
+    <li>Vendos majën e kompasit në P dhe vizato një hark që pret drejtëzën a në dy pika A dhe B.</li>
+    <li>Pa ndryshuar hapjen e kompasit, vendos majën në A dhe vizato një hark në njërën anë të drejtëzës.</li>
+    <li>Me të njëjtën hapje, vendos majën në B dhe vizato një hark që pret harkun e parë në pikën C.</li>
+    <li>Vizato drejtëzën që kalon nëpër P dhe C.</li>
+  </ol>
+  <div class="figure">
+    <svg viewBox="0 0 500 265" width="500" role="img" aria-label="Ndërtimi i pingules në një pikë të drejtëzës">
+      <path d="M35 165 H465" stroke="#1677d2" stroke-width="2.5"/>
+      <path d="M145 165 A80 80 0 0 1 305 165" stroke="#e69a35" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+      <path d="M225 85 A80 80 0 0 1 225 245" stroke="#16a999" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+      <path d="M145 165 A160 160 0 0 1 305 165" stroke="#16a999" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+      <path d="M225 30 V250" stroke="#16a999" stroke-width="2.5"/>
+      <path d="M225 165 H255 V135 H225" fill="none" stroke="#e69a35" stroke-width="2"/>
+      <g fill="#102b50">
+        <circle cx="145" cy="165" r="4"/>
+        <circle cx="305" cy="165" r="4"/>
+        <circle cx="225" cy="85" r="4"/>
+        <circle cx="225" cy="165" r="4"/>
+      </g>
+      <g font-size="14" fill="#102b50">
+        <text x="136" y="187">A</text>
+        <text x="301" y="187">B</text>
+        <text x="235" y="80">C</text>
+        <text x="232" y="183">P</text>
+        <text x="445" y="153">a</text>
+        <text x="237" y="35">b</text>
+      </g>
+    </svg>
+    <div class="caption">Skemë e ndërtimit të pingules në pikën P.</div>
+  </div>
+  <h3>Pse funksionon ky ndërtim?</h3>
+  <p>
+    Meqë PA = PB, pika P është në mesin e segmentit AB.
+    Gjithashtu, për shkak se hapja e kompasit është e njëjtë,
+    kemi CA = CB.
+  </p>
+  <p>
+    Pika P dhe pika C janë të baraslarguara nga A dhe B.
+    Prandaj të dyja ndodhen në përgjysmoren pingule të segmentit AB.
+    Drejtëza PC është pikërisht përgjysmorja pingule e AB.
+  </p>
+  <div class="formula">
+    PA = PB dhe CA = CB
+    <br>
+    ⇒ PC ⟂ AB
+  </div>
+</section>
+<section class="card">
+  <h2>3. Simulim interaktiv – Lëviz pikën P mbi drejtëzë</h2>
+  <p>
+    Lëviz rrëshqitësin për të ndryshuar pozicionin e pikës P.
+    Vëzhgo se si ndryshojnë pikat A dhe B, harqet e kompasit
+    dhe drejtëza pingule PC.
+  </p>
+  <div class="simulation">
+    <h3>Eksperimento me ndërtimin</h3>
+    <svg id="sim1" class="sim-svg" viewBox="0 0 520 300" role="img" aria-label="Simulim i lëvizshëm i ndërtimit të pingules">
+      <defs>
+        <clipPath id="sim1clip">
+          <rect x="5" y="5" width="510" height="290"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#sim1clip)">
+        <path d="M25 220 H495" stroke="#1677d2" stroke-width="2.5"/>
+        <path id="sim1vertical" d="M260 25 V275" stroke="#16a999" stroke-width="2.5"/>
+        <circle id="sim1arcA" cx="205" cy="220" r="85" fill="none" stroke="#e69a35" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <circle id="sim1arcB" cx="315" cy="220" r="85" fill="none" stroke="#e69a35" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <path id="sim1arcP" d="" fill="none" stroke="#16a999" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path id="sim1arcC" d="" fill="none" stroke="#16a999" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path id="sim1right" d="" fill="none" stroke="#e69a35" stroke-width="2"/>
+        <g id="sim1points"></g>
+      </g>
+      <text x="480" y="210" font-size="13" fill="#1677d2">a</text>
+      <text x="270" y="30" font-size="13" fill="#16a999">b</text>
+    </svg>
+    <div class="sim-controls">
+      <div class="control">
+        <label for="pPosition">Pozicioni i pikës P</label>
+        <input type="range" id="pPosition" min="125" max="395" value="260">
+        <span id="pValue">260</span>
+      </div>
+      <div class="control">
+        <label for="arcRadius">Hapja e kompasit</label>
+        <input type="range" id="arcRadius" min="45" max="105" value="75">
+        <span id="arcValue">75 njësi</span>
+      </div>
+    </div>
+    <div class="sim-buttons">
+      <button type="button" id="sim1reset" class="secondary">Rivendos simulimin</button>
+    </div>
+    <div class="sim-info" id="sim1info">
+      Pika P ndodhet mbi drejtëzën a. Drejtëza e ndërtuar është pingule me a.
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#1677d2"></i>Drejtëza a</span>
+      <span><i class="dot" style="background:#16a999"></i>Pingulja b</span>
+      <span><i class="dot" style="background:#e69a35"></i>Harqet e kompasit</span>
+    </div>
+  </div>
+  <div class="note">
+    <strong>Vëzhgo:</strong> Pavarësisht pozicionit të P-së dhe hapjes
+    së kompasit, këndi ndërmjet drejtëzave mbetet 90°.
+    Ndryshon pozicioni i ndërtimit, jo vetia e pingulësisë.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Ndërtimi i pingules nga një pikë e jashtme</h2>
+  <p>
+    Jepet drejtëza a dhe pika Q që nuk ndodhet mbi të.
+    Kërkohet të ndërtohet drejtëza pingule me a që kalon nëpër Q.
+  </p>
+  <h3>Ndërtimi me vizore dhe kompas</h3>
+  <ol class="steps">
+    <li>Vendos majën e kompasit në Q dhe vizato një hark me rreze të mjaftueshme që të presë drejtëzën a në dy pika A dhe B.</li>
+    <li>Me qendër në A dhe rreze AQ, vizato një hark në anën tjetër të drejtëzës.</li>
+    <li>Me qendër në B dhe të njëjtën rreze BQ, vizato një hark që pret harkun e dytë në pikën Q′, në anën tjetër të drejtëzës.</li>
+    <li>Lidh Q me Q′. Drejtëza QQ′ është pingule me a.</li>
+    <li>Pika H, ku QQ′ pret a, është këmba e pingules.</li>
+  </ol>
+  <div class="figure">
+    <svg viewBox="0 0 500 290" width="500" role="img" aria-label="Ndërtimi i pingules nga një pikë e jashtme">
+      <path d="M35 205 H465" stroke="#1677d2" stroke-width="2.5"/>
+      <circle cx="250" cy="100" r="130" fill="none" stroke="#e69a35" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <circle cx="150" cy="205" r="130" fill="none" stroke="#16a999" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <circle cx="350" cy="205" r="130" fill="none" stroke="#16a999" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <path d="M250 75 V275" stroke="#16a999" stroke-width="2.5"/>
+      <path d="M250 205 H280 V175 H250" fill="none" stroke="#e69a35" stroke-width="2"/>
+      <g fill="#102b50">
+        <circle cx="150" cy="205" r="4"/>
+        <circle cx="350" cy="205" r="4"/>
+        <circle cx="250" cy="75" r="5"/>
+        <circle cx="250" cy="275" r="5"/>
+        <circle cx="250" cy="205" r="4"/>
+      </g>
+      <g font-size="14" fill="#102b50">
+        <text x="138" y="225">A</text>
+        <text x="353" y="225">B</text>
+        <text x="262" y="72">Q</text>
+        <text x="262" y="282">Q′</text>
+        <text x="260" y="194">H</text>
+        <text x="450" y="193">a</text>
+      </g>
+    </svg>
+    <div class="caption">Pika Q dhe Q′ janë të baraslarguara nga A dhe B.</div>
+  </div>
+  <h3>Argumentimi matematikor</h3>
+  <p>
+    Nga ndërtimi kemi:
+  </p>
+  <div class="formula">
+    QA = QB
+    <br>
+    Q′A = Q′B
+  </div>
+  <p>
+    Kjo do të thotë se Q dhe Q′ ndodhen në përgjysmoren pingule
+    të segmentit AB. Prandaj drejtëza QQ′ është përgjysmorja
+    pingule e AB dhe:
+  </p>
+  <div class="formula">QQ′ ⟂ AB</div>
+  <p>
+    Meqë A dhe B ndodhen mbi drejtëzën a, atëherë:
+  </p>
+  <div class="formula">QQ′ ⟂ a</div>
+  <div class="note">
+    Këmba e pingules H është mesi i segmentit AB. Segmenti QH
+    paraqet largësinë më të shkurtër nga pika Q te drejtëza a.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Simulim interaktiv – Pingulja nga pika e jashtme</h2>
+  <p>
+    Lëviz pikën Q horizontalisht dhe vertikalisht. Vëzhgo si
+    ndryshon këmba H e pingules dhe si ndërtohen pikat A dhe B
+    me kompas.
+  </p>
+  <div class="simulation">
+    <h3>Lëviz pikën Q</h3>
+    <svg id="sim2" class="sim-svg" viewBox="0 0 520 350" role="img" aria-label="Simulim i pingules nga një pikë e jashtme">
+      <path d="M25 280 H495" stroke="#1677d2" stroke-width="2.5"/>
+      <path id="s2circleQ" fill="none" stroke="#e69a35" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path id="s2circleA" fill="none" stroke="#16a999" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path id="s2circleB" fill="none" stroke="#16a999" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <path id="s2perp" stroke="#16a999" stroke-width="2.5"/>
+      <path id="s2right" stroke="#e69a35" stroke-width="2" fill="none"/>
+      <path id="s2radius" stroke="#e69a35" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <g id="s2points"></g>
+      <text x="480" y="270" font-size="13" fill="#1677d2">a</text>
+      <text x="270" y="25" font-size="12" fill="#64758a">Tërhiq pikën Q ose përdor rrëshqitësit.</text>
+    </svg>
+    <div class="sim-controls">
+      <div class="control">
+        <label for="qX">Pozicioni horizontal i Q</label>
+        <input type="range" id="qX" min="110" max="410" value="260">
+        <span id="qXValue">260</span>
+      </div>
+      <div class="control">
+        <label for="qHeight">Largësia e Q nga drejtëza</label>
+        <input type="range" id="qHeight" min="65" max="155" value="110">
+        <span id="qHeightValue">110 njësi</span>
+      </div>
+    </div>
+    <div class="sim-buttons">
+      <button type="button" id="sim2reset" class="secondary">Rivendos simulimin</button>
+    </div>
+    <div class="sim-info" id="sim2info">
+      Largësia QH paraqitet nga segmenti pingul.
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#1677d2"></i>Drejtëza a</span>
+      <span><i class="dot" style="background:#16a999"></i>Pingulja</span>
+      <span><i class="dot" style="background:#e69a35"></i>Harqet e kompasit</span>
+    </div>
+  </div>
+  <div class="note">
+    <strong>Eksperiment:</strong> Ndrysho largësinë e Q nga drejtëza.
+    Pika H mbetet këmba e pingules, ndërsa gjatësia QH ndryshon.
+    Kontrollo që këndi në H të jetë gjithmonë 90°.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Largësia e një pike nga një drejtëz</h2>
+  <p>
+    Largësia e një pike Q nga një drejtëz a është gjatësia e
+    segmentit QH, ku H është këmba e pingules së hequr nga Q
+    në drejtëzën a.
+  </p>
+  <div class="formula">
+    d(Q,a) = QH
+    <br>
+    QH ⟂ a
+  </div>
+  <h3>Pse pingulja jep largësinë më të shkurtër?</h3>
+  <p>
+    Le të jetë R një pikë tjetër e drejtëzës a, e ndryshme nga H.
+    Trekëndëshi QHR është kënddrejtë në H.
+    Sipas teoremës së Pitagorës:
+  </p>
+  <div class="formula">
+    QR² = QH² + HR²
+    <br>
+    QR² > QH²
+    <br>
+    QR > QH
+  </div>
+  <p>
+    Pra, çdo segment tjetër që lidh Q me një pikë të drejtëzës
+    është më i gjatë se QH.
+  </p>
+  <div class="note">
+    <strong>Përfundim:</strong> Segmenti pingul është rruga më e
+    shkurtër nga një pikë te një drejtëz.
+  </div>
+</section>
+<section class="card">
+  <h2>7. Shembuj të zgjidhur</h2>
+  <h3>Shembulli 1 – Largësia nga drejtëza</h3>
+  <p>
+    Nga pika Q jashtë drejtëzës a është hequr pingulja QH.
+    Nëse QH = 8 cm dhe një pikë R e drejtëzës ka HR = 6 cm,
+    gjeni QR.
+  </p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>
+    Trekëndëshi QHR është kënddrejtë në H.
+    Zbatojmë teoremën e Pitagorës:
+  </p>
+  <div class="formula">
+    QR² = QH² + HR²
+    <br>
+    QR² = 8² + 6²
+    <br>
+    QR² = 64 + 36 = 100
+    <br>
+    QR = 10 cm
+  </div>
+  <h3>Shembulli 2 – Gjetja e largësisë duke përdorur sipërfaqen</h3>
+  <p>
+    Trekëndëshi ABC ka bazën AB = 18 cm dhe lartësinë CH,
+    ku CH ⟂ AB. Nëse sipërfaqja e trekëndëshit është 72 cm²,
+    gjeni largësinë e pikës C nga drejtëza AB.
+  </p>
+  <p><strong>Zgjidhja:</strong></p>
+  <div class="formula">
+    S = (AB · CH)/2
+    <br>
+    72 = (18 · CH)/2
+    <br>
+    144 = 18CH
+    <br>
+    CH = 8 cm
+  </div>
+  <p>
+    Largësia e pikës C nga drejtëza AB është 8 cm.
+  </p>
+  <h3>Shembulli 3 – Ndërtimi dhe argumentimi</h3>
+  <p>
+    Jepet segmenti AB = 10 cm. Ndërto përgjysmoren pingule
+    të tij dhe argumento pse çdo pikë e kësaj drejtëze është
+    e baraslarguar nga A dhe B.
+  </p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>
+    Ndërtojmë harqe me qendra A dhe B dhe me të njëjtën rreze,
+    më të madhe se 5 cm. Harqet priten në dy pika C dhe D.
+    Drejtëza CD kalon nëpër mesin e AB.
+  </p>
+  <p>
+    Për çdo pikë P të drejtëzës CD, trekëndëshat PCA dhe PCB
+    janë kongruentë, sepse:
+  </p>
+  <ul>
+    <li>CA = CB;</li>
+    <li>PA është e përbashkët me PB në konfigurimin simetrik;</li>
+    <li>pika P ndodhet në përgjysmoren pingule të AB.</li>
+  </ul>
+  <p>
+    Prandaj PA = PB. Kjo është vetia karakteristike e
+    përgjysmores pingule të një segmenti.
+  </p>
+  <div class="warning">
+    Në argumentimin e një ndërtimi duhet të dallojmë qartë
+    atë që ndërtojmë nga ajo që provojmë. Barazia e largësive
+    nga skajet e segmentit është veti që justifikon pingulësinë.
+  </div>
+</section>
+<section class="card">
+  <h2>8. Ushtrime për punë të pavarur</h2>
+  <div class="subcard">
+    <span class="level">Niveli bazë</span>
+    <ol>
+      <li>Shkruani simbolin matematikor që tregon se drejtëza a është pingule me drejtëzën b.</li>
+      <li>Sa është masa e secilit kënd të formuar nga dy drejtëza pingule?</li>
+      <li>Jepet segmenti AB = 12 cm. Sa është largësia e mesit të tij nga A dhe nga B?</li>
+      <li>Vizato një drejtëz dhe ndërto pingulen në një pikë të saj duke përdorur vizoren dhe kompasin.</li>
+    </ol>
+  </div>
+  <div class="subcard">
+    <span class="level">Niveli mesatar</span>
+    <ol>
+      <li>
+        Nga pika Q jashtë drejtëzës a është hequr pingulja QH.
+        Nëse QH = 12 cm dhe HR = 5 cm, gjeni QR.
+      </li>
+      <li>
+        Një trekëndësh kënddrejtë ka katetet 9 cm dhe 12 cm.
+        Gjeni hipotenuzën dhe lartësinë e hequr nga këndi i drejtë
+        në hipotenuzë.
+      </li>
+      <li>
+        Në segmentin AB = 16 cm ndërtohet përgjysmorja pingule.
+        Pika P ndodhet në të dhe PA = 10 cm.
+        Gjeni PB dhe largësinë e P-së nga mesi i AB.
+      </li>
+      <li>
+        Një trekëndësh ka sipërfaqe 90 cm² dhe bazë 15 cm.
+        Gjeni lartësinë përkatëse dhe shpjegoni pse ajo paraqet
+        largësinë e kulmit nga drejtëza që përmban bazën.
+      </li>
+    </ol>
+  </div>
+  <div class="subcard">
+    <span class="level">Niveli i avancuar</span>
+    <ol>
+      <li>
+        Jepet segmenti AB = 20 cm. Pika P ndodhet në përgjysmoren
+        pingule të tij dhe PA = 13 cm. Gjeni largësinë e P-së
+        nga segmenti AB dhe argumentoni nëse kjo pikë mund të
+        ndodhet në të njëjtën anë të drejtëzës AB me një pikë
+        të caktuar Q.
+      </li>
+      <li>
+        Një trekëndësh kënddrejtë ka hipotenuzën 25 cm dhe një
+        katet 15 cm. Gjeni katetin tjetër dhe lartësinë ndaj
+        hipotenuzës.
+      </li>
+      <li>
+        Nga pika P jashtë drejtëzës a janë hequr segmentet
+        PM dhe PN, ku M dhe N ndodhen në a. Dihet se
+        PM = PN = 13 cm dhe MN = 10 cm.
+        Tregoni ku ndodhet P në lidhje me mesin e MN dhe
+        gjeni largësinë e P-së nga drejtëza a.
+      </li>
+      <li>
+        Një trekëndësh ka brinjët 13 cm, 14 cm dhe 15 cm.
+        Llogaritni lartësinë ndaj brinjës 14 cm dhe interpretoni
+        rezultatin si largësi pingule të kulmit përballë kësaj
+        brinje nga drejtëza që e përmban atë.
+      </li>
+      <li>
+        Provoni se bashkësia e të gjitha pikave që janë në të
+        njëjtën largësi nga dy pika fikse A dhe B është
+        përgjysmorja pingule e segmentit AB.
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="card">
+  <h2>9. Problem praktik – Projektimi i një rruge</h2>
+  <p>
+    Një rrugë e drejtë përfaqësohet nga drejtëza a. Një ndërtesë
+    ndodhet në pikën Q, jashtë kësaj drejtëze. Për të ndërtuar
+    hyrjen më të shkurtër nga rruga deri te ndërtesa, inxhinieri
+    duhet të përcaktojë pikën H ku segmenti QH është pingul
+    me drejtëzën a.
+  </p>
+  <p>Gjatë matjeve rezulton se:</p>
+  <ul>
+    <li>QH = 24 m;</li>
+    <li>HR = 10 m, ku R është një pikë tjetër e rrugës.</li>
+  </ul>
+  <ol>
+    <li>Gjeni largësinë QR.</li>
+    <li>Sa më e gjatë është rruga e drejtë QR krahasuar me hyrjen pingule QH?</li>
+    <li>Shpjegoni pse hyrja pingule është zgjidhja më e shkurtër.</li>
+    <li>Nëse ndërtesa zhvendoset 7 m më larg nga rruga, në drejtimin pingul, sa bëhet largësia e re nga rruga?</li>
+  </ol>
+</section>
+<section class="card">
+  <h2>10. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidhni alternativën e saktë.</p>
+  <form id="quiz">
+    <div class="question">
+      <strong>1. Sa gradë është këndi ndërmjet dy drejtëzave pingule?</strong>
+      <label><input type="radio" name="q1" value="a"> 45°</label>
+      <label><input type="radio" name="q1" value="b"> 90°</label>
+      <label><input type="radio" name="q1" value="c"> 180°</label>
+    </div>
+    <div class="question">
+      <strong>2. Cili është kushti kryesor që justifikon ndërtimin e përgjysmores pingule të AB?</strong>
+      <label><input type="radio" name="q2" value="a"> Pikat e ndërtuara janë të baraslarguara nga A dhe B.</label>
+      <label><input type="radio" name="q2" value="b"> Pikat ndodhen në të njëjtën drejtëz me A dhe B.</label>
+      <label><input type="radio" name="q2" value="c"> Segmentet e ndërtuara kanë gjatësi të ndryshme.</label>
+    </div>
+    <div class="question">
+      <strong>3. Nga pika Q te drejtëza a është hequr pingulja QH. Çfarë paraqet QH?</strong>
+      <label><input type="radio" name="q3" value="a"> Gjatësinë e një diagonaleje.</label>
+      <label><input type="radio" name="q3" value="b"> Largësinë e pikës Q nga drejtëza a.</label>
+      <label><input type="radio" name="q3" value="c"> Gjithmonë gjysmën e një segmenti.</label>
+    </div>
+    <div class="question">
+      <strong>4. Nëse PA = PB, ku ndodhet pika P?</strong>
+      <label><input type="radio" name="q4" value="a"> Në përgjysmoren pingule të AB.</label>
+      <label><input type="radio" name="q4" value="b"> Gjithmonë në segmentin AB.</label>
+      <label><input type="radio" name="q4" value="c"> Në një drejtëz paralele me AB.</label>
+    </div>
+    <div class="question">
+      <strong>5. Një trekëndësh kënddrejtë ka katete 6 cm dhe 8 cm. Hipotenuza është:</strong>
+      <label><input type="radio" name="q5" value="a"> 9 cm</label>
+      <label><input type="radio" name="q5" value="b"> 10 cm</label>
+      <label><input type="radio" name="q5" value="c"> 14 cm</label>
+    </div>
+    <div class="question">
+      <strong>6. Një pikë P ndodhet në largësi të barabartë nga A dhe B. Çfarë përfundimi nxjerrim?</strong>
+      <label><input type="radio" name="q6" value="a"> P ndodhet në përgjysmoren pingule të AB.</label>
+      <label><input type="radio" name="q6" value="b"> P ndodhet patjetër në AB.</label>
+      <label><input type="radio" name="q6" value="c"> P është mesi i AB.</label>
+    </div>
+    <div class="question">
+      <strong>7. Nëse QH = 12 cm dhe HR = 5 cm, ku QH është pingule me drejtëzën që përmban HR, atëherë QR është:</strong>
+      <label><input type="radio" name="q7" value="a"> 13 cm</label>
+      <label><input type="radio" name="q7" value="b"> 17 cm</label>
+      <label><input type="radio" name="q7" value="c"> 7 cm</label>
+    </div>
+    <div class="question">
+      <strong>8. Cila është largësia më e shkurtër nga një pikë jashtë drejtëzës te drejtëza?</strong>
+      <label><input type="radio" name="q8" value="a"> Çdo segment që lidh pikën me drejtëzën.</label>
+      <label><input type="radio" name="q8" value="b"> Segmenti pingul me drejtëzën.</label>
+      <label><input type="radio" name="q8" value="c"> Segmenti paralel me drejtëzën.</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo kuizin</button>
+    <div class="result" id="result"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>11. Përmbledhje e njohurive</h2>
+  <ul>
+    <li>Dy drejtëza pingule formojnë kënde 90°.</li>
+    <li>Përgjysmorja pingule e segmentit kalon në mesin e tij dhe është pingule me të.</li>
+    <li>Çdo pikë e përgjysmores pingule është e baraslarguar nga skajet e segmentit.</li>
+    <li>Pingulja nga një pikë e jashtme te drejtëza përcakton largësinë më të shkurtër.</li>
+    <li>Ndërtimet me vizore dhe kompas mbështeten te barazia e segmenteve dhe te vetitë e trekëndëshave.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>12. Detyrë shtëpie</h2>
+  <ol>
+    <li>Ndërto një drejtëz pingule me drejtëzën e dhënë në një pikë të saj. Shëno të gjitha harqet e ndërtimit.</li>
+    <li>Ndërto pingulen nga një pikë e jashtme dhe argumento pse ajo është pingule me drejtëzën.</li>
+    <li>Një trekëndësh kënddrejtë ka hipotenuzën 17 cm dhe një katet 8 cm. Gjeni katetin tjetër dhe lartësinë ndaj hipotenuzës.</li>
+    <li>Një pikë P është e baraslarguar nga dy pika A dhe B, ku AB = 14 cm dhe PA = 25 cm. Gjeni largësinë e P-së nga AB.</li>
+    <li>Shpjegoni me fjalë dhe me një figurë pse segmenti pingul është largësia më e shkurtër nga një pikë te një drejtëz.</li>
+  </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+/* SIMULIMI 1: PINGULJA NË NJË PIKË TË DREJTËZËS */
+const pPosition=document.getElementById("pPosition");
+const arcRadius=document.getElementById("arcRadius");
+function updateSim1(){
+  const P=Number(pPosition.value);
+  const r=Number(arcRadius.value);
+  const y=220;
+  const x1=P-r;
+  const x2=P+r;
+  const h=Math.sqrt(3)*r;
+  document.getElementById("sim1vertical").setAttribute(
+    "d",`M${P} 25 V275`
+  );
+  document.getElementById("sim1arcA").setAttribute("cx",x1);
+  document.getElementById("sim1arcA").setAttribute("cy",y);
+  document.getElementById("sim1arcA").setAttribute("r",r);
+  document.getElementById("sim1arcB").setAttribute("cx",x2);
+  document.getElementById("sim1arcB").setAttribute("cy",y);
+  document.getElementById("sim1arcB").setAttribute("r",r);
+  document.getElementById("sim1arcP").setAttribute(
+    "d",`M${P} ${y} m-${r} 0 A${r} ${r} 0 0 1 ${P+r} ${y}`
+  );
+  document.getElementById("sim1arcC").setAttribute(
+    "d",`M${x1} ${y-h} A${r} ${r} 0 0 1 ${x2} ${y-h}`
+  );
+  document.getElementById("sim1right").setAttribute(
+    "d",`M${P} ${y} h22 v-22 h-22`
+  );
+  document.getElementById("sim1points").innerHTML=`
+    <circle cx="${P}" cy="${y}" r="5" fill="#102b50"/>
+    <circle cx="${x1}" cy="${y}" r="4" fill="#e69a35"/>
+    <circle cx="${x2}" cy="${y}" r="4" fill="#e69a35"/>
+    <circle cx="${P}" cy="${y-h}" r="5" fill="#16a999"/>
+    <text x="${P+8}" y="${y+18}" font-size="13" fill="#102b50">P</text>
+    <text x="${x1-8}" y="${y+19}" font-size="13" fill="#102b50">A</text>
+    <text x="${x2+4}" y="${y+19}" font-size="13" fill="#102b50">B</text>
+    <text x="${P+9}" y="${y-h-8}" font-size="13" fill="#16a999">C</text>
+  `;
+  document.getElementById("pValue").textContent=P;
+  document.getElementById("arcValue").textContent=r+" njësi";
+  document.getElementById("sim1info").innerHTML=
+    `Pika P ndodhet në pozicionin ${P}. Pikat A dhe B janë në largësi ${r} njësi nga P. Drejtëza PC është pingule me drejtëzën a.`;
+}
+pPosition.addEventListener("input",updateSim1);
+arcRadius.addEventListener("input",updateSim1);
+document.getElementById("sim1reset").addEventListener("click",()=>{
+  pPosition.value=260;
+  arcRadius.value=75;
+  updateSim1();
+});
+/* SIMULIMI 2: PINGULJA NGA PIKA E JASHTME */
+const qX=document.getElementById("qX");
+const qHeight=document.getElementById("qHeight");
+function updateSim2(){
+  const x=Number(qX.value);
+  const height=Number(qHeight.value);
+  const lineY=280;
+  const qY=lineY-height;
+  const radius=165;
+  const dx=Math.sqrt(radius*radius-height*height);
+  const A=x-dx;
+  const B=x+dx;
+  const qPrimeY=lineY+height;
+  const H=x;
+  document.getElementById("s2circleQ").setAttribute(
+    "d",`M${x-radius} ${qY} A${radius} ${radius} 0 1 0 ${x+radius} ${qY} A${radius} ${radius} 0 1 0 ${x-radius} ${qY}`
+  );
+  document.getElementById("s2circleA").setAttribute(
+    "d",`M${A-radius} ${lineY} A${radius} ${radius} 0 1 0 ${A+radius} ${lineY}`
+  );
+  document.getElementById("s2circleB").setAttribute(
+    "d",`M${B-radius} ${lineY} A${radius} ${radius} 0 1 0 ${B+radius} ${lineY}`
+  );
+  document.getElementById("s2perp").setAttribute(
+    "d",`M${x} ${qY} V${qPrimeY}`
+  );
+  document.getElementById("s2radius").setAttribute(
+    "d",`M${A} ${lineY} L${x} ${qY} M${B} ${lineY} L${x} ${qY}`
+  );
+  document.getElementById("s2right").setAttribute(
+    "d",`M${H} ${lineY} h25 v-25 h-25`
+  );
+  document.getElementById("s2points").innerHTML=`
+    <circle cx="${A}" cy="${lineY}" r="4" fill="#e69a35"/>
+    <circle cx="${B}" cy="${lineY}" r="4" fill="#e69a35"/>
+    <circle cx="${x}" cy="${qY}" r="6" fill="#16a999"/>
+    <circle cx="${x}" cy="${lineY}" r="5" fill="#102b50"/>
+    <circle cx="${x}" cy="${qPrimeY}" r="5" fill="#16a999"/>
+    <text x="${A-7}" y="${lineY+20}" font-size="13" fill="#102b50">A</text>
+    <text x="${B+5}" y="${lineY+20}" font-size="13" fill="#102b50">B</text>
+    <text x="${x+10}" y="${qY-8}" font-size="13" fill="#16a999">Q</text>
+    <text x="${x+10}" y="${lineY+18}" font-size="13" fill="#102b50">H</text>
+    <text x="${x+10}" y="${qPrimeY+16}" font-size="13" fill="#16a999">Q′</text>
+  `;
+  document.getElementById("qXValue").textContent=x;
+  document.getElementById("qHeightValue").textContent=height+" njësi";
+  document.getElementById("sim2info").innerHTML=
+    `QH = ${height} njësi. Pikat A dhe B janë të baraslarguara nga Q. Pika H është mesi i AB dhe QH është pingule me drejtëzën a.`;
+}
+qX.addEventListener("input",updateSim2);
+qHeight.addEventListener("input",updateSim2);
+document.getElementById("sim2reset").addEventListener("click",()=>{
+  qX.value=260;
+  qHeight.value=110;
+  updateSim2();
+});
+/* LËVIZJA E PIKËS Q ME PREKJE OSE MI */
+const sim2=document.getElementById("sim2");
+let dragging=false;
+function moveQ(event){
+  const rect=sim2.getBoundingClientRect();
+  const x=(event.clientX-rect.left)*520/rect.width;
+  const y=(event.clientY-rect.top)*350/rect.height;
+  qX.value=Math.max(110,Math.min(410,Math.round(x)));
+  qHeight.value=Math.max(65,Math.min(155,Math.round(280-y)));
+  updateSim2();
+}
+sim2.addEventListener("pointerdown",(event)=>{
+  const rect=sim2.getBoundingClientRect();
+  const x=(event.clientX-rect.left)*520/rect.width;
+  const y=(event.clientY-rect.top)*350/rect.height;
+  const currentX=Number(qX.value);
+  const currentY=280-Number(qHeight.value);
+  if(Math.abs(x-currentX)<35 && Math.abs(y-currentY)<35){
+    dragging=true;
+    sim2.setPointerCapture(event.pointerId);
+    moveQ(event);
+  }
+});
+sim2.addEventListener("pointermove",(event)=>{
+  if(dragging) moveQ(event);
+});
+sim2.addEventListener("pointerup",()=>{
+  dragging=false;
+});
+sim2.addEventListener("pointercancel",()=>{
+  dragging=false;
+});
+/* KUIZI */
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"a",
+    q5:"b",
+    q6:"a",
+    q7:"a",
+    q8:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("result");
+  result.style.display="block";
+  if(unanswered>0){
+    result.innerHTML="<strong>Kujdes!</strong> Ke lënë pa plotësuar "+
+      unanswered+" pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+    return;
+  }
+  let message="";
+  if(score===8){
+    message="Shkëlqyeshëm! Ke zotëruar ndërtimet dhe vetitë e pingulësisë.";
+  }else if(score>=6){
+    message="Punë e mirë! Rishiko argumentimin e ndërtimeve.";
+  }else if(score>=4){
+    message="Ke kuptuar disa koncepte, por duhet të përforcosh ndërtimet.";
+  }else{
+    message="Rishiko teorinë dhe provo përsëri simulimet interaktive.";
+  }
+  result.innerHTML="<strong>Rezultati: "+score+"/8 pikë.</strong><br>"+message;
+}
+function resetQuiz(){
+  const result=document.getElementById("result");
+  result.style.display="none";
+  result.innerHTML="";
+}
+updateSim1();
+updateSim2();
+</script>
+</body>
+</html>
