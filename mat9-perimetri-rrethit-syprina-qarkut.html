@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Perimetri i rrethit dhe syprina e qarkut – Matematikë 9. Shpjegime, formula, shembuj të zgjidhur, kalkulator dhe ushtrime.">
+<title>Perimetri i rrethit dhe syprina e qarkut | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --text:#24364b;
+ --muted:#64748b;
+ --white:#fff;
+ --border:#dce7f1;
+ --orange:#ed9b35;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#145da5);
+ color:white;
+ padding:50px 7%;
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ align-items:center;
+ gap:25px;
+}
+.hero h1{font-size:clamp(29px,5vw,43px);margin:0 0 12px;line-height:1.2}
+.hero p{max-width:680px;color:#e1efff}
+.hero-art{
+ min-height:200px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+.hero-art svg{width:100%;max-width:250px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.back{
+ display:inline-block;
+ padding:10px 17px;
+ background:var(--navy);
+ color:white;
+ text-decoration:none;
+ border-radius:9px;
+ font-weight:bold;
+ margin-bottom:20px;
+}
+.back:hover{background:var(--blue)}
+.section{
+ background:white;
+ padding:25px;
+ margin-bottom:22px;
+ border-radius:15px;
+ box-shadow:0 5px 20px rgba(16,43,80,.06);
+ border:1px solid var(--border);
+}
+.section h2{color:var(--navy);margin-top:0;font-size:23px}
+.section h3{color:#145da5;margin-bottom:8px}
+.tag{
+ display:inline-block;
+ background:#e3f8f5;
+ color:#087c70;
+ padding:5px 11px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:10px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+}
+.card{
+ background:#f5f9fd;
+ padding:17px;
+ border-radius:12px;
+ border-left:4px solid var(--blue);
+}
+.card strong{color:var(--navy)}
+.formula{
+ background:#eaf5ff;
+ border:1px solid #c9e2fa;
+ padding:14px;
+ border-radius:10px;
+ text-align:center;
+ font-size:21px;
+ font-weight:bold;
+ color:#104f8c;
+ margin:12px 0;
+}
+.note{
+ background:#fff8e9;
+ border-left:4px solid var(--orange);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:14px 0;
+}
+.visual{
+ background:#f6faff;
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+ text-align:center;
+ margin:15px 0;
+}
+.visual svg{max-width:100%;height:auto}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.exercise{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ margin:12px 0;
+ background:#fbfdff;
+}
+.exercise p{margin:5px 0}
+.level{
+ font-size:12px;
+ font-weight:bold;
+ color:#1677d2;
+ text-transform:uppercase;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{padding:11px;border:1px solid var(--border);text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:11px 17px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:14px;
+}
+button:hover{background:var(--navy)}
+input[type=number],select{
+ padding:11px;
+ border:1px solid #b9cadd;
+ border-radius:7px;
+ width:100%;
+ max-width:100%;
+ font-size:15px;
+}
+label{font-weight:600}
+.calculator{
+ background:linear-gradient(145deg,#f3f9ff,#e8f4ff);
+ border:1px solid #c9e2fa;
+ padding:20px;
+ border-radius:13px;
+}
+.calc-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;
+ margin:16px 0;
+}
+.calc-result{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:16px;
+ text-align:center;
+}
+.calc-result span{
+ display:block;
+ color:var(--muted);
+ font-size:14px;
+}
+.calc-result strong{
+ display:block;
+ font-size:23px;
+ color:var(--navy);
+ margin-top:6px;
+ overflow-wrap:anywhere;
+}
+.calc-formula{
+ color:#145da5;
+ font-weight:bold;
+ margin-top:7px;
+ font-size:14px;
+}
+.quiz-question{
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+}
+.quiz-question label{
+ display:block;
+ margin:7px 0;
+ cursor:pointer;
+ font-weight:normal;
+}
+.result{
+ margin-top:15px;
+ padding:15px;
+ border-radius:9px;
+ background:#eaf5ff;
+ font-weight:bold;
+ display:none;
+}
+footer{
+ background:var(--navy);
+ color:#dceaff;
+ text-align:center;
+ padding:22px;
+ margin-top:35px;
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;padding:38px 7%}
+ .hero-art{min-height:130px}
+ .section{padding:18px}
+ table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-9.html">Matematikë 9</a>
+  <a href="#mesimi">Mësimi</a>
+  <a href="#kalkulatori">Kalkulatori</a>
+  <a href="#ushtrime">Ushtrime</a>
+  <a href="#kuizi">Kuizi</a>
+ </nav>
+</header>
+<section class="hero">
+ <div>
+  <span class="tag">MATEMATIKË · KLASA 9 · MATJA</span>
+  <h1>Perimetri i rrethit dhe syprina e qarkut të tij</h1>
+  <p>
+   Si llogaritet gjatësia e vijës rrethore? Sa hapësirë
+   përfshin një qark? Zbulo lidhjen ndërmjet rrezes,
+   diametrit, perimetrit dhe syprinës.
+  </p>
+ </div>
+ <div class="hero-art">
+  <svg viewBox="0 0 260 220" role="img" aria-label="Rreth me rreze dhe diametër të shënuar">
+   <circle cx="125" cy="105" r="78" fill="#45d6c5" fill-opacity=".15" stroke="#45d6c5" stroke-width="3"/>
+   <path d="M47 105 H203" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+   <path d="M125 105 L203 105" stroke="#ffcf72" stroke-width="4"/>
+   <circle cx="125" cy="105" r="4" fill="white"/>
+   <text x="165" y="94" fill="#fff" font-size="15">r</text>
+   <text x="125" y="125" fill="#fff" font-size="12" text-anchor="middle">O</text>
+   <text x="125" y="205" fill="#fff" font-size="14" text-anchor="middle">d = 2r</text>
+  </svg>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+<section class="section">
+ <h2>1. Situatë problemore</h2>
+ <p>
+  Një kopsht ka formën e një qarku me rreze 7 m.
+  Rreth tij do të vendoset një gardh, ndërsa brenda
+  tij do të mbillet bar.
+ </p>
+ <div class="visual">
+  <svg viewBox="0 0 430 240" role="img" aria-label="Kopsht rrethor me rreze 7 metra">
+   <circle cx="210" cy="112" r="83" fill="#bcebdc" stroke="#1677d2" stroke-width="4"/>
+   <circle cx="210" cy="112" r="5" fill="#102b50"/>
+   <path d="M210 112 L293 112" stroke="#e18b25" stroke-width="3"/>
+   <text x="249" y="101" fill="#102b50" font-size="15">7 m</text>
+   <text x="210" y="119" text-anchor="middle" fill="#102b50" font-size="12">O</text>
+   <text x="210" y="220" text-anchor="middle" fill="#102b50" font-size="14">Kopshti rrethor</text>
+  </svg>
+ </div>
+ <p><strong>Pyetjet:</strong></p>
+ <ol>
+  <li>Sa metra gardh nevojiten për të rrethuar kopshtin?</li>
+  <li>Sa metra katrorë bar nevojiten për të mbuluar të gjithë sipërfaqen?</li>
+ </ol>
+ <p>
+  Për pyetjen e parë duhet të llogarisim perimetrin e rrethit,
+  ndërsa për të dytën syprinën e qarkut.
+ </p>
+</section>
+<section class="section">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="card">
+   <strong>Niveli bazë</strong>
+   <p>Dallon rrethin nga qarku, identifikon rrezen dhe diametrin dhe zbaton formulat e perimetrit dhe syprinës.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli mesatar</strong>
+   <p>Llogarit perimetrin dhe syprinën kur jepet rrezja ose diametri dhe zgjidh problema praktike.</p>
+  </div>
+  <div class="card">
+   <strong>Niveli i avancuar</strong>
+   <p>Zgjidh problema me madhësi të panjohura, krahason qarket dhe argumenton marrëdhëniet ndërmjet rrezes, perimetrit dhe syprinës.</p>
+  </div>
+ </div>
+</section>
+<section class="section" id="mesimi">
+ <h2>3. Rrethi dhe qarku</h2>
+ <p>
+  <strong>Rrethi</strong> është vijë e mbyllur e përbërë nga të
+  gjitha pikat e planit që ndodhen në të njëjtën largësi nga
+  një pikë fikse, e quajtur qendër.
+ </p>
+ <p>
+  <strong>Qarku</strong> është pjesa e planit e kufizuar nga
+  rrethi, duke përfshirë edhe pikat e brendshme të tij.
+ </p>
+ <div class="visual">
+  <svg viewBox="0 0 440 205" role="img" aria-label="Dallimi ndërmjet rrethit dhe qarkut">
+   <circle cx="115" cy="85" r="58" fill="none" stroke="#1677d2" stroke-width="4"/>
+   <circle cx="115" cy="85" r="4" fill="#102b50"/>
+   <text x="115" y="165" text-anchor="middle" fill="#102b50" font-size="15" font-weight="bold">Rrethi</text>
+   <text x="115" y="184" text-anchor="middle" fill="#64748b" font-size="12">Vija kufizuese</text>
+   <circle cx="325" cy="85" r="58" fill="#8edfd2" stroke="#1677d2" stroke-width="4"/>
+   <circle cx="325" cy="85" r="4" fill="#102b50"/>
+   <text x="325" y="165" text-anchor="middle" fill="#102b50" font-size="15" font-weight="bold">Qarku</text>
+   <text x="325" y="184" text-anchor="middle" fill="#64748b" font-size="12">Pjesa e brendshme dhe kufiri</text>
+  </svg>
+ </div>
+ <h3>Elementet kryesore të rrethit</h3>
+ <div class="grid">
+  <div class="card">
+   <strong>Qendra (O)</strong>
+   <p>Pika fikse nga e cila të gjitha pikat e rrethit janë në të njëjtën largësi.</p>
+  </div>
+  <div class="card">
+   <strong>Rrezja (r)</strong>
+   <p>Segmenti që bashkon qendrën me një pikë të rrethit.</p>
+  </div>
+  <div class="card">
+   <strong>Diametri (d)</strong>
+   <p>Korda që kalon nëpër qendër. Është korda më e gjatë e rrethit.</p>
+  </div>
+  <div class="card">
+   <strong>Korda</strong>
+   <p>Segmenti që bashkon dy pika të rrethit.</p>
+  </div>
+  <div class="card">
+   <strong>Harku</strong>
+   <p>Pjesë e vijës rrethore ndërmjet dy pikave të saj.</p>
+  </div>
+ </div>
+ <div class="formula">d = 2r &nbsp;&nbsp;&nbsp; r = d / 2</div>
+ <div class="note">
+  Diametri është dyfishi i rrezes. Prandaj, nëse njohim
+  diametrin, rrezen e gjejmë duke e pjesëtuar me 2.
+ </div>
+ <h3>4. Numri π (pi)</h3>
+ <p>
+  Numri π është raporti ndërmjet perimetrit të një rrethi
+  dhe diametrit të tij. Ky raport është i njëjtë për çdo rreth,
+  pavarësisht nga madhësia e tij.
+ </p>
+ <div class="formula">π = P / d ≈ 3,14159265...</div>
+ <p>
+  Numri π është numër irracional: paraqitja dhjetore e tij
+  është e pafundme dhe joperiodike. Në llogaritjet praktike
+  përdorim zakonisht:
+ </p>
+ <div class="grid">
+  <div class="card">
+   <strong>Përafrimi i zakonshëm</strong>
+   <div class="formula">π ≈ 3,14</div>
+  </div>
+  <div class="card">
+   <strong>Përafrimi më i saktë</strong>
+   <div class="formula">π ≈ 3,1416</div>
+  </div>
+ </div>
+ <h3>5. Perimetri i rrethit</h3>
+ <p>
+  Perimetri i rrethit është gjatësia e vijës së mbyllur
+  që e kufizon atë. Ai përcaktohet nga rrezja ose diametri.
+ </p>
+ <div class="formula">P = 2πr</div>
+ <div class="formula">P = πd</div>
+ <p>
+  Këto dy formula janë të barasvlershme, sepse d = 2r.
+ </p>
+ <div class="exercise">
+  <span class="level">Shembulli 1 – Perimetri kur jepet rrezja</span>
+  <p>Një rreth ka rreze 7 cm. Gjeni perimetrin e tij.</p>
+  <ol class="steps">
+   <li>Të dhënat: r = 7 cm.</li>
+   <li>Formula: P = 2πr.</li>
+   <li>Zëvendësojmë π ≈ 3,14: P = 2 · 3,14 · 7.</li>
+   <li>P = 43,96 cm.</li>
+  </ol>
+  <strong>Përgjigjja: Perimetri është afërsisht 43,96 cm.</strong>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 2 – Perimetri kur jepet diametri</span>
+  <p>Diametri i një rrethi është 12 cm. Gjeni perimetrin.</p>
+  <ol class="steps">
+   <li>Të dhënat: d = 12 cm.</li>
+   <li>Formula: P = πd.</li>
+   <li>P = 3,14 · 12.</li>
+   <li>P = 37,68 cm.</li>
+  </ol>
+  <strong>Përgjigjja: Perimetri është afërsisht 37,68 cm.</strong>
+ </div>
+ <h3>6. Syprina e qarkut</h3>
+ <p>
+  Syprina e qarkut tregon madhësinë e pjesës së planit
+  që përfshihet brenda rrethit, duke përfshirë edhe kufirin.
+  Ajo varet nga katrori i rrezes.
+ </p>
+ <div class="formula">S = πr²</div>
+ <p>
+  Kjo do të thotë se për të gjetur syprinën, shumëzojmë
+  numrin π me katrorin e rrezes.
+ </p>
+ <div class="note">
+  <strong>Kujdes:</strong> Në formulën e syprinës përdoret
+  rrezja, jo diametri. Nëse jepet diametri, fillimisht
+  llogarisim r = d / 2.
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 3 – Syprina kur jepet rrezja</span>
+  <p>Një qark ka rreze 5 cm. Gjeni syprinën e tij.</p>
+  <ol class="steps">
+   <li>Të dhënat: r = 5 cm.</li>
+   <li>Formula: S = πr².</li>
+   <li>S = 3,14 · 5².</li>
+   <li>S = 3,14 · 25.</li>
+   <li>S = 78,5 cm².</li>
+  </ol>
+  <strong>Përgjigjja: Syprina është afërsisht 78,5 cm².</strong>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 4 – Syprina kur jepet diametri</span>
+  <p>Një rreth ka diametër 20 cm. Gjeni syprinën e qarkut.</p>
+  <ol class="steps">
+   <li>Të dhënat: d = 20 cm.</li>
+   <li>Gjejmë rrezen: r = 20 / 2 = 10 cm.</li>
+   <li>Formula: S = πr².</li>
+   <li>S = 3,14 · 10² = 3,14 · 100.</li>
+   <li>S = 314 cm².</li>
+  </ol>
+  <strong>Përgjigjja: Syprina është afërsisht 314 cm².</strong>
+ </div>
+ <h3>7. Gjetja e rrezes nga perimetri ose syprina</h3>
+ <p>
+  Formulat mund të përdoren edhe në drejtim të kundërt,
+  kur kërkohet të gjendet rrezja.
+ </p>
+ <div class="grid">
+  <div class="card">
+   <strong>Nga perimetri</strong>
+   <div class="formula">r = P / (2π)</div>
+  </div>
+  <div class="card">
+   <strong>Nga syprina</strong>
+   <div class="formula">r = √(S / π)</div>
+  </div>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 5 – Gjetja e rrezes nga syprina</span>
+  <p>Syprina e një qarku është 314 cm². Gjeni rrezen.</p>
+  <ol class="steps">
+   <li>Të dhënat: S = 314 cm².</li>
+   <li>Formula: S = πr².</li>
+   <li>Izolojmë r²: r² = S / π.</li>
+   <li>r² = 314 / 3,14 = 100.</li>
+   <li>r = √100 = 10 cm.</li>
+  </ol>
+  <strong>Përgjigjja: Rrezja është 10 cm.</strong>
+ </div>
+ <h3>8. Problema me zbatime praktike</h3>
+ <div class="exercise">
+  <span class="level">Shembulli 6 – Shtegu rrethor</span>
+  <p>
+   Një shteg rrethor ka rreze 14 m. Gjeni gjatësinë e një
+   xhiroje të plotë.
+  </p>
+  <ol class="steps">
+   <li>Formula: P = 2πr.</li>
+   <li>P = 2 · 3,14 · 14.</li>
+   <li>P = 87,92 m.</li>
+  </ol>
+  <strong>Përgjigjja: Një xhiro e plotë është afërsisht 87,92 m.</strong>
+ </div>
+ <div class="exercise">
+  <span class="level">Shembulli 7 – Krahasimi i dy qarqeve</span>
+  <p>
+   Rrezja e qarkut të parë është 4 cm, ndërsa e qarkut të dytë
+   është 8 cm. Sa herë më e madhe është syprina e qarkut të dytë?
+  </p>
+  <ol class="steps">
+   <li>S₁ = π · 4² = 16π cm².</li>
+   <li>S₂ = π · 8² = 64π cm².</li>
+   <li>Raporti: S₂ / S₁ = 64π / 16π = 4.</li>
+  </ol>
+  <strong>Përgjigjja: Syprina e qarkut të dytë është 4 herë më e madhe.</strong>
+  <div class="note">
+   Kur rrezja dyfishohet, perimetri dyfishohet, ndërsa syprina
+   katërfishohet.
+  </div>
+ </div>
+ <h3>9. Sektori rrethor</h3>
+ <p>
+  Sektori rrethor është pjesa e qarkut e kufizuar nga dy rreze
+  dhe harku ndërmjet tyre. Nëse këndi qendror është α gradë,
+  syprina e sektorit përbën α/360 e syprinës së gjithë qarkut.
+ </p>
+ <div class="formula">Sektori = (α / 360°) · πr²</div>
+ <div class="formula">Gjatësia e harkut = (α / 360°) · 2πr</div>
+ <div class="exercise">
+  <span class="level">Shembulli 8 – Syprina e sektorit</span>
+  <p>
+   Një sektor rrethor ka rreze 6 cm dhe kënd qendror 90°.
+   Gjeni syprinën e tij.
+  </p>
+  <ol class="steps">
+   <li>Formula: S = (α / 360°) · πr².</li>
+   <li>S = (90 / 360) · 3,14 · 6².</li>
+   <li>S = 1/4 · 3,14 · 36.</li>
+   <li>S = 28,26 cm².</li>
+  </ol>
+  <strong>Përgjigjja: Syprina e sektorit është 28,26 cm².</strong>
+ </div>
+</section>
+<section class="section" id="kalkulatori">
+ <h2>10. Kalkulatori i rrethit dhe qarkut</h2>
+ <p>
+  Përdor kalkulatorin për të gjetur perimetrin dhe syprinën.
+  Mund të vendosësh rrezen ose diametrin. Rezultatet
+  përditësohen automatikisht.
+ </p>
+ <div class="calculator">
+  <div class="calc-grid">
+   <div>
+    <label for="lloji">Madhësia e dhënë</label>
+    <select id="lloji" onchange="llogaritRrethin()">
+     <option value="r">Rrezja (r)</option>
+     <option value="d">Diametri (d)</option>
+    </select>
+   </div>
+   <div>
+    <label for="vlera">Vlera</label>
+    <input type="number" id="vlera" min="0.000001" step="any" value="7" oninput="llogaritRrethin()" placeholder="Vendos vlerën">
+   </div>
+   <div>
+    <label for="njesia">Njësia matëse</label>
+    <select id="njesia" onchange="llogaritRrethin()">
+     <option value="mm">mm</option>
+     <option value="cm" selected>cm</option>
+     <option value="dm">dm</option>
+     <option value="m">m</option>
+     <option value="km">km</option>
+    </select>
+   </div>
+  </div>
+  <div class="calc-grid">
+   <div class="calc-result">
+    <span>Rrezja</span>
+    <strong id="rezRrezja">7 cm</strong>
+   </div>
+   <div class="calc-result">
+    <span>Diametri</span>
+    <strong id="rezDiametri">14 cm</strong>
+   </div>
+   <div class="calc-result">
+    <span>Perimetri i rrethit</span>
+    <strong id="rezPerimetri">43,98 cm</strong>
+    <div class="calc-formula">P = 2πr</div>
+   </div>
+   <div class="calc-result">
+    <span>Syprina e qarkut</span>
+    <strong id="rezSyprina">153,94 cm²</strong>
+    <div class="calc-formula">S = πr²</div>
+   </div>
+  </div>
+  <div class="note">
+   Kalkulatori përdor vlerën e π me saktësi të lartë dhe
+   i rrumbullakos rezultatet në dy shifra pas presjes dhjetore.
+  </div>
+  <button type="button" onclick="rivendosKalkulatorin()">Rivendos vlerat</button>
+ </div>
+</section>
+<section class="section" id="ushtrime">
+ <h2>11. Ushtrime për punë të pavarur</h2>
+ <div class="exercise">
+  <span class="level">Niveli bazë</span>
+  <p>1. Gjeni diametrin e rrethit me rreze 6 cm.</p>
+  <p>2. Gjeni perimetrin e rrethit me diametër 10 cm. Përdorni π ≈ 3,14.</p>
+  <p>3. Gjeni syprinën e qarkut me rreze 4 cm.</p>
+  <p>4. Një qark ka diametër 14 cm. Gjeni rrezen dhe syprinën e tij.</p>
+ </div>
+ <div class="exercise">
+  <span class="level">Niveli mesatar</span>
+  <p>5. Perimetri i një rrethi është 62,8 cm. Gjeni rrezen dhe diametrin.</p>
+  <p>6. Syprina e një qarku është 200,96 cm². Gjeni rrezen duke përdorur π ≈ 3,14.</p>
+  <p>7. Një rrotë ka diametër 70 cm. Sa metra përshkon pas 100 rrotullimeve të plota, duke supozuar se nuk rrëshqet?</p>
+  <p>8. Gjeni syprinën e një sektori rrethor me rreze 12 cm dhe kënd qendror 60°.</p>
+ </div>
+ <div class="exercise">
+  <span class="level">Niveli i avancuar</span>
+  <p>
+   9. Perimetri i një rrethi është 50π cm. Gjeni rrezen,
+   diametrin dhe syprinën e qarkut.
+  </p>
+  <p>
+   10. Dy qarqe kanë rreze në raportin 3 : 5.
+   Përcaktoni raportin e perimetrave dhe raportin e syprinave.
+   Argumentoni përfundimin.
+  </p>
+  <p>
+   11. Një shesh rrethor ka diametër 28 m. Në qendër të tij
+   ndërtohet një shatërvan rrethor me rreze 4 m.
+   Gjeni syprinën e pjesës së mbetur të sheshit.
+  </p>
+  <p>
+   12. Një rreth ka syprinë 81π cm². Gjeni perimetrin e tij
+   dhe shpjegoni hapat e arsyetimit.
+  </p>
+ </div>
+</section>
+<section class="section" id="kuizi">
+ <h2>12. Kuiz për vlerësimin e njohurive</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Cili është raporti ndërmjet diametrit dhe rrezes?</strong>
+   <label><input type="radio" name="q1" value="a"> d = r / 2</label>
+   <label><input type="radio" name="q1" value="b"> d = 2r</label>
+   <label><input type="radio" name="q1" value="c"> d = r²</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Cila është formula e perimetrit të rrethit?</strong>
+   <label><input type="radio" name="q2" value="a"> P = πr²</label>
+   <label><input type="radio" name="q2" value="b"> P = r²</label>
+   <label><input type="radio" name="q2" value="c"> P = 2πr</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Një rreth ka rreze 3 cm. Sa është diametri?</strong>
+   <label><input type="radio" name="q3" value="a"> 6 cm</label>
+   <label><input type="radio" name="q3" value="b"> 9 cm</label>
+   <label><input type="radio" name="q3" value="c"> 1,5 cm</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Cila është formula e syprinës së qarkut?</strong>
+   <label><input type="radio" name="q4" value="a"> S = 2πr</label>
+   <label><input type="radio" name="q4" value="b"> S = πr²</label>
+   <label><input type="radio" name="q4" value="c"> S = πd</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Sa është perimetri i një rrethi me diametër 10 cm, nëse π ≈ 3,14?</strong>
+   <label><input type="radio" name="q5" value="a"> 31,4 cm</label>
+   <label><input type="radio" name="q5" value="b"> 15,7 cm</label>
+   <label><input type="radio" name="q5" value="c"> 78,5 cm</label>
+  </div>
+  <div class="quiz-question">
+   <strong>6. Sa është syprina e qarkut me rreze 4 cm, nëse π ≈ 3,14?</strong>
+   <label><input type="radio" name="q6" value="a"> 25,12 cm²</label>
+   <label><input type="radio" name="q6" value="b"> 50,24 cm²</label>
+   <label><input type="radio" name="q6" value="c"> 50,24 cm²</label>
+  </div>
+  <div class="quiz-question">
+   <strong>7. Nëse rrezja dyfishohet, çfarë ndodh me syprinën?</strong>
+   <label><input type="radio" name="q7" value="a"> Dyfishohet</label>
+   <label><input type="radio" name="q7" value="b"> Katërfishohet</label>
+   <label><input type="radio" name="q7" value="c"> Përgjysmohet</label>
+  </div>
+  <div class="quiz-question">
+   <strong>8. Një qark ka syprinë 25π cm². Sa është rrezja?</strong>
+   <label><input type="radio" name="q8" value="a"> 5 cm</label>
+   <label><input type="radio" name="q8" value="b"> 10 cm</label>
+   <label><input type="radio" name="q8" value="c"> 25 cm</label>
+  </div>
+  <button type="button" onclick="kontrolloKuizin()">Përfundo kuizin</button>
+  <button type="reset" onclick="rifilloKuizin()" style="background:#64748b">Rifillo</button>
+ </form>
+ <div id="rezultatiKuizit" class="result" aria-live="polite"></div>
+</section>
+<section class="section">
+ <h2>13. Përmbledhje</h2>
+ <ul>
+  <li>Rrethi është vija kufizuese, ndërsa qarku përfshin edhe pjesën e brendshme.</li>
+  <li>Diametri është dyfishi i rrezes: d = 2r.</li>
+  <li>Numri π është raporti ndërmjet perimetrit dhe diametrit.</li>
+  <li>Perimetri i rrethit: P = 2πr = πd.</li>
+  <li>Syprina e qarkut: S = πr².</li>
+  <li>Syprina e sektorit: S = (α/360°) · πr².</li>
+  <li>Nëse rrezja dyfishohet, perimetri dyfishohet dhe syprina katërfishohet.</li>
+ </ul>
+</section>
+<section class="section">
+ <h2>14. Detyrë shtëpie</h2>
+ <ol class="steps">
+  <li>Një rreth ka rreze 9 cm. Llogaritni perimetrin dhe syprinën e qarkut duke përdorur π ≈ 3,14.</li>
+  <li>Perimetri i një rrethi është 94,2 cm. Gjeni diametrin dhe rrezen.</li>
+  <li>Një shatërvan ka formë rrethore me diametër 12 m. Gjeni syprinën e tij.</li>
+  <li>Një rreth ka syprinë 144π cm². Gjeni rrezen dhe perimetrin.</li>
+  <li>
+   Një park rrethor ka rreze 20 m. Përreth tij vendoset një
+   shteg me gjatësi sa perimetri i parkut. Gjeni gjatësinë
+   e shtegut dhe syprinën e parkut.
+  </li>
+ </ol>
+ <div class="note">
+  Në çdo ushtrim paraqitni formulën, zëvendësimin e të dhënave,
+  veprimet dhe përgjigjen me njësinë përkatëse.
+ </div>
+</section>
+</main>
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+const PI=Math.PI;
+function formatNumri(numri){
+ return numri.toLocaleString("sq-AL",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+function llogaritRrethin(){
+ const lloji=document.getElementById("lloji").value;
+ const vlera=Number(document.getElementById("vlera").value);
+ const njesia=document.getElementById("njesia").value;
+ const rrezja=document.getElementById("rezRrezja");
+ const diametri=document.getElementById("rezDiametri");
+ const perimetri=document.getElementById("rezPerimetri");
+ const syprina=document.getElementById("rezSyprina");
+ if(!Number.isFinite(vlera)||vlera<=0){
+  rrezja.textContent="—";
+  diametri.textContent="—";
+  perimetri.textContent="—";
+  syprina.textContent="—";
+  return;
+ }
+ let r,d;
+ if(lloji==="r"){
+  r=vlera;
+  d=2*r;
+ }else{
+  d=vlera;
+  r=d/2;
+ }
+ const P=2*PI*r;
+ const S=PI*r*r;
+ rrezja.textContent=formatNumri(r)+" "+njesia;
+ diametri.textContent=formatNumri(d)+" "+njesia;
+ perimetri.textContent=formatNumri(P)+" "+njesia;
+ syprina.textContent=formatNumri(S)+" "+njesia+"²";
+}
+function rivendosKalkulatorin(){
+ document.getElementById("lloji").value="r";
+ document.getElementById("vlera").value="7";
+ document.getElementById("njesia").value="cm";
+ llogaritRrethin();
+}
+llogaritRrethin();
+function kontrolloKuizin(){
+ const pergjigjet={
+  q1:"b",
+  q2:"c",
+  q3:"a",
+  q4:"b",
+  q5:"a",
+  q6:"c",
+  q7:"b",
+  q8:"a"
+ };
+ let sakta=0;
+ let paplotesuara=0;
+ for(const [pyetja,pergjigjja] of Object.entries(pergjigjet)){
+  const zgjedhur=document.querySelector('input[name="'+pyetja+'"]:checked');
+  if(!zgjedhur){
+   paplotesuara++;
+  }else if(zgjedhur.value===pergjigjja){
+   sakta++;
+  }
+ }
+ const rezultati=document.getElementById("rezultatiKuizit");
+ rezultati.style.display="block";
+ if(paplotesuara>0){
+  rezultati.textContent="Plotëso të gjitha pyetjet. Ke lënë pa përgjigje "+paplotesuara+" pyetje.";
+  return;
+ }
+ const perqindja=sakta/8*100;
+ let vleresimi="";
+ if(sakta===8){
+  vleresimi="Shkëlqyeshëm! I ke zotëruar shumë mirë njohuritë.";
+ }else if(sakta>=6){
+  vleresimi="Shumë mirë! Rishiko pyetjet ku ke gabuar.";
+ }else if(sakta>=4){
+  vleresimi="Mirë! Nevojitet edhe pak përforcim.";
+ }else{
+  vleresimi="Rikthehu te shpjegimet dhe puno përsëri me ushtrimet.";
+ }
+ rezultati.innerHTML=
+  "Rezultati: "+sakta+" / 8 pikë ("+
+  formatNumri(perqindja)+"%)<br>Vlerësimi: "+vleresimi;
+}
+function rifilloKuizin(){
+ document.getElementById("rezultatiKuizit").style.display="none";
+}
+</script>
+</body>
+</html>
