@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ushtrime për përforcimin e njohurive mbi shndërrimet gjeometrike për klasën e 9-të.">
+<title>Ushtrime – Shndërrime gjeometrike | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef5fc;
+  --ink:#24364b;
+  --muted:#63758a;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#15966b;
+  --red:#d94b55;
+  --shadow:0 12px 30px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fc;
+  color:var(--ink);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:55px 7%;
+  color:white;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(69,214,197,.24),transparent 25%),
+    linear-gradient(120deg,#102b50,#145b9b 70%,#1677d2);
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(29px,5vw,43px);margin:0 0 12px}
+.hero p{max-width:760px;color:#e2f3ff;font-size:17px}
+.hero-tag{
+  display:inline-block;
+  padding:7px 14px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:30px;
+  font-size:13px;
+  margin-bottom:15px;
+}
+.hero-math{
+  margin-top:25px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.hero-math span{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  padding:10px 17px;
+  border-radius:12px;
+  font-size:19px;
+  font-weight:bold;
+}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+.section{margin-bottom:35px}
+.section-title{
+  color:var(--navy);
+  font-size:25px;
+  margin-bottom:15px;
+  border-left:5px solid var(--cyan);
+  padding-left:13px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+}
+.card h3{color:var(--navy);margin-top:0}
+.card h4{color:#145b9b;margin-bottom:7px}
+.formula{
+  background:#edf5ff;
+  border-left:4px solid var(--blue);
+  border-radius:9px;
+  padding:13px 16px;
+  margin:12px 0;
+  font-size:17px;
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#e9f8f5;
+  border-left:4px solid var(--cyan);
+  padding:13px 16px;
+  border-radius:9px;
+  margin:14px 0;
+}
+.warning{
+  background:#fff4e8;
+  border-left:4px solid #e89b36;
+  padding:13px 16px;
+  border-radius:9px;
+  margin:14px 0;
+}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px;
+  margin:14px 0;
+  background:#fbfdff;
+}
+.solution{
+  display:none;
+  background:#edf8f4;
+  border-radius:9px;
+  padding:13px;
+  margin-top:12px;
+}
+button{
+  border:0;
+  border-radius:9px;
+  padding:10px 16px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+  font-weight:700;
+  margin-top:8px;
+}
+button:hover{filter:brightness(.93)}
+button.secondary{background:var(--navy)}
+button.green{background:var(--green)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+canvas{
+  display:block;
+  width:100%;
+  max-width:100%;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:12px 0;
+}
+.control{margin:12px 0}
+.control label{display:block;font-weight:700;margin-bottom:5px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number],select{
+  padding:10px;
+  border:1px solid #cbd8e6;
+  border-radius:8px;
+  font-size:15px;
+  max-width:100%;
+}
+.quiz-question{
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+}
+.quiz-question p{font-weight:700;margin-bottom:8px}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.result{
+  padding:17px;
+  border-radius:12px;
+  background:#edf5ff;
+  margin-top:15px;
+  font-weight:700;
+}
+footer{
+  background:var(--navy);
+  color:#dcecff;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:45px;
+}
+footer a{color:var(--cyan);text-decoration:none}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:700px){
+  header{padding:15px 5%}
+  nav{gap:12px}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:40px 6%}
+  .card{padding:17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+    <a href="matematike-klasa-9.html">Klasa 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">MATEMATIKË • KLASA 9 • PËRFORCIM</div>
+    <h1>Ushtrime për përforcimin e njohurive</h1>
+    <p>
+      Shndërrimet gjeometrike: mozaikët, vendi gjeometrik i pikave,
+      translacioni, rrotullimi, pasqyrimi dhe zmadhimi ose zvogëlimi.
+      Zbato njohuritë, arsyeto dhe kontrollo rezultatet.
+    </p>
+    <div class="hero-math">
+      <span>↔ Translacioni</span>
+      <span>⟳ Rrotullimi</span>
+      <span>↕ Pasqyrimi</span>
+      <span>k · Shkallëzimi</span>
+      <span>360°</span>
+    </div>
+  </div>
+</section>
+<main class="container">
+<section class="section">
+  <h2 class="section-title">1. Situatë problemore</h2>
+  <div class="card">
+    <h3>Dizajnimi i një sheshi me pllaka gjeometrike</h3>
+    <p>
+      Një arkitekt po projekton dyshemenë e një sheshi. Ai dëshiron të
+      përdorë pllaka në formë shumëkëndëshash të rregullt, të cilat
+      vendosen pranë njëra-tjetrës pa lënë hapësira bosh dhe pa u
+      mbivendosur.
+    </p>
+    <p>
+      Në të njëjtin projekt, ai duhet të zhvendosë, rrotullojë dhe
+      pasqyrojë disa figura, si dhe të krijojë një model më të madh
+      duke ruajtur formën e figurës fillestare.
+    </p>
+    <div class="note">
+      <strong>Problemi:</strong> Si mund të përdoren këndet, largësitë
+      dhe shndërrimet gjeometrike për të ndërtuar një model të saktë?
+    </div>
+    <p>
+      Për ta zgjidhur këtë problem, do të përdorim njohuritë e të gjithë
+      kapitullit dhe do të analizojmë situata të ndryshme.
+    </p>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">2. Rezultatet e të nxënit</h2>
+  <div class="card">
+    <p>Në përfundim të kësaj teme, nxënësi/ja:</p>
+    <ul>
+      <li>përcakton nëse shumëkëndëshat e rregullt mund të formojnë një mozaik;</li>
+      <li>zbaton vetitë e vendit gjeometrik të pikave;</li>
+      <li>përshkruan translacionin, rrotullimin dhe pasqyrimin;</li>
+      <li>llogarit koordinatat e figurave pas një shndërrimi;</li>
+      <li>zbaton koeficientin e zmadhimit ose zvogëlimit;</li>
+      <li>analizon ndryshimin e perimetrit dhe syprinës pas shkallëzimit;</li>
+      <li>zgjidh problema që kërkojnë kombinimin e disa shndërrimeve.</li>
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">3. Rikujtojmë njohuritë kryesore</h2>
+  <div class="card">
+    <h3>A. Mozaikët</h3>
+    <p>
+      Një mozaik gjeometrik formohet kur figura të përshtatshme mbulojnë
+      një sipërfaqe pa boshllëqe dhe pa mbivendosje.
+    </p>
+    <div class="formula">
+      Shuma e këndeve rreth një pike = 360°
+    </div>
+    <p>
+      Këndi i brendshëm i një shumëkëndëshi të rregullt me n brinjë është:
+    </p>
+    <div class="formula">
+      α = (n − 2) · 180° / n
+    </div>
+    <p>
+      Për shembull, këndi i brendshëm i gjashtëkëndëshit të rregullt
+      është 120°. Prandaj, në një kulm mund të takohen tre
+      gjashtëkëndësha të tillë, sepse 3 · 120° = 360°.
+    </p>
+  </div>
+  <div class="card">
+    <h3>B. Vendi gjeometrik i pikave</h3>
+    <ul>
+      <li>Pikat që ndodhen në largësi të njëjtë r nga një pikë fikse O formojnë një rreth me qendër O dhe rreze r.</li>
+      <li>Pikat baraslarguara nga dy pika A dhe B ndodhen në përgjysmëtaren pingule të segmentit AB.</li>
+      <li>Pikat baraslarguara nga dy drejtëza prerëse ndodhen në drejtëzat përgjysmuese të këndeve që formohen.</li>
+      <li>Pikat në largësi të caktuar nga një drejtëz formojnë dy drejtëza paralele me të, nga njëra anë dhe tjetra.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C. Shndërrimet izometrike</h3>
+    <p>Translacioni, rrotullimi dhe pasqyrimi ruajnë gjatësitë dhe këndet. Prandaj, figura fillestare dhe figura e shndërruar janë kongruente.</p>
+    <div class="formula">
+      Translacioni: (x, y) → (x + a, y + b)
+    </div>
+    <div class="formula">
+      Rrotullimi 90° kundërorar rreth origjinës: (x, y) → (−y, x)
+    </div>
+    <div class="formula">
+      Rrotullimi 180° rreth origjinës: (x, y) → (−x, −y)
+    </div>
+    <div class="formula">
+      Pasqyrimi ndaj boshtit Ox: (x, y) → (x, −y)
+    </div>
+    <div class="formula">
+      Pasqyrimi ndaj boshtit Oy: (x, y) → (−x, y)
+    </div>
+    <div class="formula">
+      Pasqyrimi ndaj drejtëzës y = x: (x, y) → (y, x)
+    </div>
+  </div>
+  <div class="card">
+    <h3>D. Zmadhimi dhe zvogëlimi</h3>
+    <p>
+      Shndërrimi me qendër O dhe koeficient k ndryshon përmasat
+      e figurës, por ruan formën dhe këndet.
+    </p>
+    <div class="formula">
+      Gjatësia e re = k · gjatësia fillestare
+    </div>
+    <div class="formula">
+      Perimetri i ri = k · perimetri fillestar
+    </div>
+    <div class="formula">
+      Syprina e re = k² · syprina fillestare
+    </div>
+    <ul>
+      <li>k &gt; 1: zmadhim.</li>
+      <li>0 &lt; k &lt; 1: zvogëlim.</li>
+      <li>k = 1: figura nuk ndryshon në përmasa.</li>
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">4. Ushtrime të zgjidhura hap pas hapi</h2>
+  <div class="exercise">
+    <h3>Ushtrimi 1 – Mozaikët</h3>
+    <p>
+      Një mozaik ndërtohet me tetëkëndësha të rregullt dhe katrorë.
+      Në çdo kulm takohen një tetëkëndësh dhe dy katrorë.
+      Vërtetoni nëse këto figura mund të formojnë mozaik.
+    </p>
+    <button onclick="toggleSolution('sol1')">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol1">
+      <p>Këndi i brendshëm i tetëkëndëshit të rregullt:</p>
+      <p>α = (8 − 2) · 180° / 8 = 135°</p>
+      <p>Këndi i brendshëm i katrorit është 90°.</p>
+      <p>Shuma rreth kulmit:</p>
+      <p>135° + 90° + 90° = 315°</p>
+      <p><strong>Përfundim:</strong> Këto figura nuk e mbushin plotësisht rrafshin në këtë vendosje, sepse mbetet një hapësirë prej 360° − 315° = 45°.</p>
+    </div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 2 – Vendi gjeometrik</h3>
+    <p>
+      Pikat A dhe B janë skajet e një segmenti me gjatësi 10 cm.
+      Përcaktoni vendin gjeometrik të pikave që janë në largësi
+      të barabartë nga A dhe B.
+    </p>
+    <button onclick="toggleSolution('sol2')">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol2">
+      <p>
+        Pikat që kanë largësi të barabartë nga A dhe B ndodhen në
+        përgjysmëtaren pingule të segmentit AB.
+      </p>
+      <p>
+        Meqë AB = 10 cm, pika e mesit M e segmentit plotëson:
+        AM = MB = 5 cm.
+      </p>
+      <p>
+        Përgjysmëtaria pingule kalon nëpër M dhe është pingule me AB.
+      </p>
+    </div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 3 – Translacioni</h3>
+    <p>
+      Trekëndëshi ABC ka kulmet A(1,2), B(4,2) dhe C(2,5).
+      Ai zhvendoset me vektorin v = (−3, 4).
+      Gjeni koordinatat e figurës së re.
+    </p>
+    <button onclick="toggleSolution('sol3')">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol3">
+      <p>Zbatojmë rregullin (x,y) → (x−3,y+4).</p>
+      <ul>
+        <li>A(1,2) → A′(1−3,2+4) = A′(−2,6)</li>
+        <li>B(4,2) → B′(4−3,2+4) = B′(1,6)</li>
+        <li>C(2,5) → C′(2−3,5+4) = C′(−1,9)</li>
+      </ul>
+      <strong>Përgjigjja:</strong> A′(−2,6), B′(1,6), C′(−1,9).
+    </div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 4 – Rrotullimi</h3>
+    <p>
+      Pika P(5,−2) rrotullohet me 90° në drejtim kundërorar,
+      rreth origjinës së sistemit koordinativ. Gjeni P′.
+    </p>
+    <button onclick="toggleSolution('sol4')">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol4">
+      <p>Përdorim formulën (x,y) → (−y,x).</p>
+      <p>P(5,−2) → P′(−(−2),5).</p>
+      <p><strong>P′(2,5).</strong></p>
+    </div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 5 – Pasqyrimi</h3>
+    <p>
+      Trekëndëshi ka kulmet A(−2,1), B(1,3) dhe C(3,−1).
+      Gjeni kulmet e figurës së pasqyruar ndaj boshtit Oy.
+    </p>
+    <button onclick="toggleSolution('sol5')">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol5">
+      <p>Rregulli i pasqyrimit ndaj boshtit Oy është (x,y) → (−x,y).</p>
+      <ul>
+        <li>A(−2,1) → A′(2,1)</li>
+        <li>B(1,3) → B′(−1,3)</li>
+        <li>C(3,−1) → C′(−3,−1)</li>
+      </ul>
+      <strong>Përgjigjja:</strong> A′(2,1), B′(−1,3), C′(−3,−1).
+    </div>
+  </div>
+  <div class="exercise">
+    <h3>Ushtrimi 6 – Zmadhimi dhe syprina</h3>
+    <p>
+      Një trekëndësh ka perimetër 24 cm dhe syprinë 18 cm².
+      Ai zmadhohet me koeficient k = 2,5.
+      Gjeni perimetrin dhe syprinën e figurës së re.
+    </p>
+    <button onclick="toggleSolution('sol6')">Shfaq zgjidhjen</button>
+    <div class="solution" id="sol6">
+      <p>Perimetri ndryshon me koeficientin k:</p>
+      <p>P′ = 2,5 · 24 = 60 cm.</p>
+      <p>Syprina ndryshon me katrorin e koeficientit:</p>
+      <p>S′ = (2,5)² · 18 = 6,25 · 18 = 112,5 cm².</p>
+      <strong>Përgjigjja:</strong> P′ = 60 cm dhe S′ = 112,5 cm².
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">5. Laboratori interaktiv i shndërrimeve</h2>
+  <div class="card">
+    <h3>Simulimi 1 – Translacioni i trekëndëshit</h3>
+    <p>
+      Ndryshoni vlerat e vektorit dhe vëzhgoni si zhvendoset
+      trekëndëshi. Forma dhe përmasat mbeten të pandryshuara.
+    </p>
+    <div class="control">
+      <label for="tx">Zhvendosja horizontale a: <span id="txv">2</span></label>
+      <input id="tx" type="range" min="-5" max="5" value="2" step="1">
+    </div>
+    <div class="control">
+      <label for="ty">Zhvendosja vertikale b: <span id="tyv">1</span></label>
+      <input id="ty" type="range" min="-5" max="5" value="1" step="1">
+    </div>
+    <canvas id="translationCanvas" width="650" height="390"></canvas>
+    <p id="translationInfo" class="note"></p>
+  </div>
+  <div class="card">
+    <h3>Simulimi 2 – Rrotullimi</h3>
+    <p>
+      Zgjidhni këndin e rrotullimit. Figura rrotullohet rreth origjinës,
+      në drejtim kundërorar.
+    </p>
+    <div class="control">
+      <label for="rotationAngle">Këndi i rrotullimit</label>
+      <select id="rotationAngle">
+        <option value="0">0°</option>
+        <option value="90" selected>90°</option>
+        <option value="180">180°</option>
+        <option value="270">270°</option>
+      </select>
+    </div>
+    <canvas id="rotationCanvas" width="650" height="390"></canvas>
+    <p id="rotationInfo" class="note"></p>
+  </div>
+  <div class="card">
+    <h3>Simulimi 3 – Zmadhimi dhe zvogëlimi</h3>
+    <p>
+      Ndryshoni koeficientin k dhe shihni si ndryshojnë gjatësia,
+      perimetri dhe syprina.
+    </p>
+    <div class="control">
+      <label for="scaleFactor">Koeficienti k: <span id="scaleValue">1.5</span></label>
+      <input id="scaleFactor" type="range" min="0.5" max="3" value="1.5" step="0.1">
+    </div>
+    <canvas id="scaleCanvas" width="650" height="350"></canvas>
+    <div class="formula" id="scaleInfo"></div>
+  </div>
+  <div class="card">
+    <h3>Simulimi 4 – Pasqyrimi</h3>
+    <p>
+      Zgjidhni boshtin ose drejtëzën e pasqyrimit dhe vëzhgoni
+      ndryshimin e koordinatave.
+    </p>
+    <div class="control">
+      <label for="reflectionType">Pasqyrimi ndaj:</label>
+      <select id="reflectionType">
+        <option value="x">Boshtit Ox</option>
+        <option value="y">Boshtit Oy</option>
+        <option value="yx">Drejtëzës y = x</option>
+        <option value="origin">Origjinës O</option>
+      </select>
+    </div>
+    <canvas id="reflectionCanvas" width="650" height="390"></canvas>
+    <p id="reflectionInfo" class="note"></p>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">6. Ushtrime për punë të pavarur</h2>
+  <div class="card">
+    <h3>Niveli I – Zbatim i drejtpërdrejtë</h3>
+    <div class="exercise">
+      <p>1. Sa është këndi i brendshëm i një pesëkëndëshi të rregullt?</p>
+      <p class="small">Shkruani formulën dhe kryeni llogaritjen.</p>
+    </div>
+    <div class="exercise">
+      <p>2. Pika A(−3,4) zhvendoset me vektorin (2,−5). Gjeni A′.</p>
+    </div>
+    <div class="exercise">
+      <p>3. Pasqyroni pikën B(6,−2) ndaj boshtit Ox.</p>
+    </div>
+    <div class="exercise">
+      <p>4. Një segment me gjatësi 8 cm zmadhohet me k = 1,5. Gjeni gjatësinë e re.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Niveli II – Arsyetim dhe zbatim</h3>
+    <div class="exercise">
+      <p>
+        5. Një shumëkëndësh i rregullt ka kënd të brendshëm 150°.
+        Gjeni numrin e brinjëve.
+      </p>
+    </div>
+    <div class="exercise">
+      <p>
+        6. Pika P(−4,3) rrotullohet 180° rreth origjinës.
+        Pastaj pasqyrohet ndaj boshtit Ox. Gjeni koordinatat përfundimtare.
+      </p>
+    </div>
+    <div class="exercise">
+      <p>
+        7. Një figurë ka syprinë 32 cm². Pas zvogëlimit, koeficienti
+        është k = 0,5. Gjeni syprinën e figurës së re.
+      </p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Niveli III – Problemë sfiduese</h3>
+    <div class="exercise">
+      <p>
+        8. Trekëndëshi ABC ka kulmet A(1,1), B(5,1), C(3,4).
+        Fillimisht zhvendoset me vektorin (−2,3), pastaj rrotullohet
+        90° kundërorar rreth origjinës.
+        Gjeni koordinatat përfundimtare të të tre kulmeve.
+      </p>
+    </div>
+    <div class="exercise">
+      <p>
+        9. Një figurë zmadhohet me koeficient k. Syprina e saj bëhet
+        4 herë më e madhe. Gjeni k, duke supozuar se bëhet fjalë për zmadhim.
+      </p>
+    </div>
+    <div class="exercise">
+      <p>
+        10. Një drejtkëndësh ka brinjët 6 cm dhe 10 cm.
+        Pas një zmadhimi, perimetri i tij bëhet 64 cm.
+        Gjeni koeficientin e zmadhimit dhe syprinën e re.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">7. Test përmbledhës – Kontrollo njohuritë</h2>
+  <div class="card">
+    <p>
+      Zgjidhni një alternativë për secilën pyetje.
+      Në fund shtypni butonin për të kontrolluar rezultatin.
+    </p>
+    <form id="quizForm">
+      <div class="quiz-question">
+        <p>1. Sa është shuma e këndeve rreth një pike?</p>
+        <label><input type="radio" name="q1" value="a"> 180°</label>
+        <label><input type="radio" name="q1" value="b"> 270°</label>
+        <label><input type="radio" name="q1" value="c"> 360°</label>
+        <label><input type="radio" name="q1" value="d"> 90°</label>
+      </div>
+      <div class="quiz-question">
+        <p>2. Cili është vendi gjeometrik i pikave baraslarguara nga A dhe B?</p>
+        <label><input type="radio" name="q2" value="a"> Rrethi me qendër A</label>
+        <label><input type="radio" name="q2" value="b"> Përgjysmëtaria pingule e AB</label>
+        <label><input type="radio" name="q2" value="c"> Drejtëza AB</label>
+        <label><input type="radio" name="q2" value="d"> Një segment paralel me AB</label>
+      </div>
+      <div class="quiz-question">
+        <p>3. Pika (2,−3) zhvendoset me vektorin (3,4). Koordinatat e reja janë:</p>
+        <label><input type="radio" name="q3" value="a"> (5,1)</label>
+        <label><input type="radio" name="q3" value="b"> (−1,7)</label>
+        <label><input type="radio" name="q3" value="c"> (6,−12)</label>
+        <label><input type="radio" name="q3" value="d"> (−5,−1)</label>
+      </div>
+      <div class="quiz-question">
+        <p>4. Rrotullimi 90° kundërorar e shndërron (3,2) në:</p>
+        <label><input type="radio" name="q4" value="a"> (2,−3)</label>
+        <label><input type="radio" name="q4" value="b"> (3,−2)</label>
+        <label><input type="radio" name="q4" value="c"> (−2,3)</label>
+        <label><input type="radio" name="q4" value="d"> (−3,−2)</label>
+      </div>
+      <div class="quiz-question">
+        <p>5. Pasqyrimi i pikës (−4,3) ndaj boshtit Ox është:</p>
+        <label><input type="radio" name="q5" value="a"> (4,3)</label>
+        <label><input type="radio" name="q5" value="b"> (−4,−3)</label>
+        <label><input type="radio" name="q5" value="c"> (4,−3)</label>
+        <label><input type="radio" name="q5" value="d"> (3,−4)</label>
+      </div>
+      <div class="quiz-question">
+        <p>6. Nëse k = 2, perimetri i figurës:</p>
+        <label><input type="radio" name="q6" value="a"> Dyfishohet</label>
+        <label><input type="radio" name="q6" value="b"> Katërfishohet</label>
+        <label><input type="radio" name="q6" value="c"> Përgjysmohet</label>
+        <label><input type="radio" name="q6" value="d"> Nuk ndryshon</label>
+      </div>
+      <div class="quiz-question">
+        <p>7. Nëse k = 0,5, syprina e figurës së re është:</p>
+        <label><input type="radio" name="q7" value="a"> 0,5 herë syprina fillestare</label>
+        <label><input type="radio" name="q7" value="b"> 0,25 herë syprina fillestare</label>
+        <label><input type="radio" name="q7" value="c"> 2 herë syprina fillestare</label>
+        <label><input type="radio" name="q7" value="d"> 4 herë syprina fillestare</label>
+      </div>
+      <div class="quiz-question">
+        <p>8. Pasqyrimi ndaj drejtëzës y = x e shndërron (5,2) në:</p>
+        <label><input type="radio" name="q8" value="a"> (−5,2)</label>
+        <label><input type="radio" name="q8" value="b"> (5,−2)</label>
+        <label><input type="radio" name="q8" value="c"> (2,5)</label>
+        <label><input type="radio" name="q8" value="d"> (−2,−5)</label>
+      </div>
+      <div class="quiz-question">
+        <p>9. Një brinjë 6 cm bëhet 15 cm pas zmadhimit. Koeficienti është:</p>
+        <label><input type="radio" name="q9" value="a"> 1,5</label>
+        <label><input type="radio" name="q9" value="b"> 2</label>
+        <label><input type="radio" name="q9" value="c"> 2,5</label>
+        <label><input type="radio" name="q9" value="d"> 3</label>
+      </div>
+      <div class="quiz-question">
+        <p>10. Një figurë me syprinë 18 cm² zmadhohet me k = 3. Syprina e re është:</p>
+        <label><input type="radio" name="q10" value="a"> 54 cm²</label>
+        <label><input type="radio" name="q10" value="b"> 81 cm²</label>
+        <label><input type="radio" name="q10" value="c"> 108 cm²</label>
+        <label><input type="radio" name="q10" value="d"> 162 cm²</label>
+      </div>
+      <button type="button" class="green" onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+      <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+    </form>
+    <div id="quizResult" class="result" style="display:none"></div>
+  </div>
+</section>
+<section class="section">
+  <h2 class="section-title">8. Vetëvlerësimi</h2>
+  <div class="card">
+    <p>Vlerëso sa mirë i zotëron njohuritë e kapitullit:</p>
+    <ul>
+      <li>☐ Mund të përcaktoj nëse figurat formojnë një mozaik.</li>
+      <li>☐ Mund të identifikoj vendin gjeometrik të pikave.</li>
+      <li>☐ Mund të gjej koordinatat pas translacionit.</li>
+      <li>☐ Mund të zbatoj rregullat e rrotullimit dhe pasqyrimit.</li>
+      <li>☐ Mund të llogaris përmasat, perimetrin dhe syprinën pas zmadhimit.</li>
+      <li>☐ Mund të zgjidh problema që kombinojnë disa shndërrime.</li>
+    </ul>
+    <div class="note">
+      Nëse ke vështirësi me ndonjë prej këtyre pikave, rikthehu te
+      ushtrimet përkatëse dhe provo t'i zgjidhësh përsëri pa parë zgjidhjen.
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <p><strong>EDU SCIENCE</strong></p>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p><a href="matematike-klasa-9.html">← Kthehu te Matematikë Klasa 9</a></p>
+  <p class="small">Krijuar nga Aurel Hada</p>
+</footer>
+<script>
+function toggleSolution(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+const answers={
+ q1:"c",q2:"b",q3:"a",q4:"c",q5:"b",
+ q6:"a",q7:"b",q8:"c",q9:"c",q10:"d"
+};
+function gradeQuiz(){
+  let score=0;
+  let unanswered=0;
+  for(let i=1;i<=10;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected) unanswered++;
+    else if(selected.value===answers["q"+i]) score++;
+  }
+  const result=document.getElementById("quizResult");
+  result.style.display="block";
+  let message="";
+  if(score>=9) message="Shkëlqyeshëm! Ke përvetësuar shumë mirë kapitullin.";
+  else if(score>=7) message="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  else if(score>=5) message="Ke njohuri bazë, por duhet të ushtrohesh më shumë.";
+  else message="Rikthehu te shpjegimet dhe puno përsëri me ushtrimet.";
+  result.innerHTML=
+    "Rezultati: "+score+" / 10<br>"+
+    "Përgjigje të pasakta ose të pambaruara: "+(10-score)+
+    (unanswered?"<br>Pyetje pa përgjigje: "+unanswered:"")+
+    "<br>"+message;
+}
+function resetQuiz(){
+  const result=document.getElementById("quizResult");
+  result.style.display="none";
+  result.innerHTML="";
+}
+/* Funksione të përbashkëta për vizatimet */
+function setupCanvas(id){
+  const canvas=document.getElementById(id);
+  const ctx=canvas.getContext("2d");
+  return {canvas,ctx};
+}
+function drawGrid(ctx,w,h,scale=28){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle="#e8eef5";
+  ctx.lineWidth=1;
+  for(let x=0;x<=w;x+=scale){
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();
+  }
+  for(let y=0;y<=h;y+=scale){
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+  }
+  ctx.strokeStyle="#71849a";
+  ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.stroke();
+  ctx.fillStyle="#42566e";
+  ctx.font="12px Arial";
+  ctx.fillText("x",w-16,h/2-8);
+  ctx.fillText("y",w/2+8,14);
+  ctx.fillText("O",w/2+7,h/2+15);
+}
+function pointToCanvas(p,w,h,s){
+  return [w/2+p[0]*s,h/2-p[1]*s];
+}
+function drawPolygon(ctx,points,w,h,s,color,label){
+  if(!points.length)return;
+  ctx.beginPath();
+  points.forEach((p,i)=>{
+    const [x,y]=pointToCanvas(p,w,h,s);
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.stroke();
+  ctx.fillStyle=color;
+  points.forEach((p,i)=>{
+    const [x,y]=pointToCanvas(p,w,h,s);
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+    ctx.font="bold 13px Arial";
+    ctx.fillText(label[i],x+7,y-7);
+  });
+}
+const baseTriangle=[[1,1],[4,1],[2,4]];
+function rotatePoint(p,angle){
+  const a=angle*Math.PI/180;
+  return [
+    p[0]*Math.cos(a)-p[1]*Math.sin(a),
+    p[0]*Math.sin(a)+p[1]*Math.cos(a)
+  ];
+}
+/* Translacioni */
+function drawTranslation(){
+  const {canvas,ctx}=setupCanvas("translationCanvas");
+  const a=Number(document.getElementById("tx").value);
+  const b=Number(document.getElementById("ty").value);
+  const w=canvas.width,h=canvas.height,s=32;
+  drawGrid(ctx,w,h,s);
+  const moved=baseTriangle.map(p=>[p[0]+a,p[1]+b]);
+  drawPolygon(ctx,baseTriangle,w,h,s,"#1677d2",["A","B","C"]);
+  drawPolygon(ctx,moved,w,h,s,"#15966b",["A′","B′","C′"]);
+  document.getElementById("txv").textContent=a;
+  document.getElementById("tyv").textContent=b;
+  document.getElementById("translationInfo").textContent=
+    "Vektori i translacionit është ("+a+", "+b+"). "+
+    "A′("+ (1+a)+", "+(1+b)+"), B′("+ (4+a)+", "+(1+b)+
+    "), C′("+ (2+a)+", "+(4+b)+").";
+}
+document.getElementById("tx").addEventListener("input",drawTranslation);
+document.getElementById("ty").addEventListener("input",drawTranslation);
+/* Rrotullimi */
+function drawRotation(){
+  const {canvas,ctx}=setupCanvas("rotationCanvas");
+  const angle=Number(document.getElementById("rotationAngle").value);
+  const w=canvas.width,h=canvas.height,s=32;
+  drawGrid(ctx,w,h,s);
+  const rotated=baseTriangle.map(p=>rotatePoint(p,angle));
+  drawPolygon(ctx,baseTriangle,w,h,s,"#1677d2",["A","B","C"]);
+  drawPolygon(ctx,rotated,w,h,s,"#d26b25",["A′","B′","C′"]);
+  document.getElementById("rotationInfo").textContent=
+    "Rrotullimi: "+angle+"° kundërorar rreth origjinës. "+
+    "Koordinatat e reja: "+
+    rotated.map((p,i)=>["A′","B′","C′"][i]+"("+Math.round(p[0]*100)/100+
+    ", "+Math.round(p[1]*100)/100+")").join("; ")+".";
+}
+document.getElementById("rotationAngle").addEventListener("change",drawRotation);
+/* Shkallëzimi */
+function drawScale(){
+  const {canvas,ctx}=setupCanvas("scaleCanvas");
+  const k=Number(document.getElementById("scaleFactor").value);
+  const w=canvas.width,h=canvas.height,s=28;
+  drawGrid(ctx,w,h,s);
+  const original=[[1,1],[4,1],[1,4]];
+  const scaled=original.map(p=>[p[0]*k,p[1]*k]);
+  drawPolygon(ctx,original,w,h,s,"#1677d2",["A","B","C"]);
+  drawPolygon(ctx,scaled,w,h,s,"#15966b",["A′","B′","C′"]);
+  document.getElementById("scaleValue").textContent=k.toFixed(1);
+  document.getElementById("scaleInfo").innerHTML=
+    "Koeficienti k = "+k.toFixed(1)+"<br>"+
+    "Gjatësitë dhe perimetri shumëzohen me "+k.toFixed(1)+
+    ".<br>Syprina shumëzohet me k² = "+(k*k).toFixed(2)+
+    ".<br>"+(k>1?"Kemi zmadhim.":k<1?"Kemi zvogëlim.":"Përmasat nuk ndryshojnë.");
+}
+document.getElementById("scaleFactor").addEventListener("input",drawScale);
+/* Pasqyrimi */
+function reflectPoint(p,type){
+  const [x,y]=p;
+  if(type==="x")return [x,-y];
+  if(type==="y")return [-x,y];
+  if(type==="yx")return [y,x];
+  return [-x,-y];
+}
+function drawReflection(){
+  const {canvas,ctx}=setupCanvas("reflectionCanvas");
+  const type=document.getElementById("reflectionType").value;
+  const w=canvas.width,h=canvas.height,s=32;
+  drawGrid(ctx,w,h,s);
+  const reflected=baseTriangle.map(p=>reflectPoint(p,type));
+  drawPolygon(ctx,baseTriangle,w,h,s,"#1677d2",["A","B","C"]);
+  drawPolygon(ctx,reflected,w,h,s,"#b04b9c",["A′","B′","C′"]);
+  const names={x:"boshtin Ox",y:"boshtin Oy",yx:"drejtëzën y = x",origin:"origjinën"};
+  document.getElementById("reflectionInfo").textContent=
+    "Pasqyrim ndaj "+names[type]+". Koordinatat e reja: "+
+    reflected.map((p,i)=>["A′","B′","C′"][i]+"("+p[0]+", "+p[1]+")").join("; ")+".";
+}
+document.getElementById("reflectionType").addEventListener("change",drawReflection);
+/* Vizato simulimet në hapjen e faqes */
+drawTranslation();
+drawRotation();
+drawScale();
+drawReflection();
+</script>
+</body>
+</html>
