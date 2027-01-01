@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Trupat gjeometrikë 3D – Matematikë 9. Mëso vetitë, elementet, sipërfaqet dhe vëllimet e trupave gjeometrikë.">
+<title>Trupat gjeometrikë 3D | Matematikë 9 – EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64758a;
+  --white:#fff;
+  --border:#dce6f0;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.header-sub{
+  font-size:12px;
+  color:#c9d8e9;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  margin-left:15px;
+  font-weight:bold;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#145b9c);
+  color:white;
+  padding:55px 7%;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+  align-items:center;
+  overflow:hidden;
+}
+.hero h1{
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  margin:0 0 15px;
+}
+.hero p{color:#d9e9f8;max-width:650px}
+.hero-label{
+  display:inline-block;
+  background:rgba(69,214,197,.16);
+  color:#8df5e7;
+  border:1px solid rgba(69,214,197,.4);
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+.hero-visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:220px;
+}
+.hero-visual svg{width:100%;max-width:340px;height:auto}
+.container{width:min(1100px,90%);margin:35px auto}
+.card{
+  background:white;
+  padding:25px;
+  margin-bottom:22px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:var(--shadow);
+}
+h2{
+  color:var(--navy);
+  font-size:24px;
+  margin-top:0;
+  border-left:5px solid var(--cyan);
+  padding-left:12px;
+}
+h3{color:#155c9d;margin-top:24px}
+p{margin:10px 0}
+.formula{
+  background:#eaf5ff;
+  border-left:4px solid var(--blue);
+  padding:13px 17px;
+  border-radius:8px;
+  margin:14px 0;
+  font-weight:bold;
+  color:#123d68;
+  overflow-x:auto;
+}
+.note{
+  background:#e8faf6;
+  border-left:4px solid #26ad96;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff5e8;
+  border-left:4px solid #e69a35;
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.subcard{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  background:#fbfdff;
+}
+.subcard h3{margin-top:0}
+.figure{
+  text-align:center;
+  background:#f6faff;
+  padding:15px;
+  border-radius:12px;
+  margin:15px 0;
+}
+.figure svg{max-width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted)}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  font-size:14px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.level{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:20px;
+  background:#e7f2ff;
+  color:#155c9d;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.question{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:13px 0;
+  background:#fbfdff;
+}
+.question label{
+  display:block;
+  padding:5px 0;
+  cursor:pointer;
+}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:11px 20px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+button:hover{background:#105da9}
+.result{
+  margin-top:15px;
+  padding:15px;
+  border-radius:10px;
+  background:#eaf5ff;
+  display:none;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:11px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#d9e5f2;
+  text-align:center;
+  padding:24px 15px;
+  margin-top:45px;
+  font-size:13px;
+}
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr;padding:40px 6%}
+  .hero-visual{min-height:150px}
+  .grid{grid-template-columns:1fr}
+  header{justify-content:center;text-align:center}
+  nav a{margin:5px 7px;display:inline-block}
+  .card{padding:18px}
+  table{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="header-sub">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-9.html">Matematikë 9</a>
+  </nav>
+</header>
+<section class="hero">
+  <div>
+    <span class="hero-label">MATEMATIKË • KLASA 9 • KAPITULLI 1</span>
+    <h1>Trupat gjeometrikë 3D</h1>
+    <p>
+      Zbulo strukturën e trupave gjeometrikë në hapësirë.
+      Analizo faqet, brinjët, kulmet, prerjet dhe marrëdhëniet
+      ndërmjet përmasave të tyre.
+    </p>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 340 240" role="img" aria-label="Ilustrime të kubit, prizmit dhe cilindrit">
+      <g stroke="#8df5e7" stroke-width="2" fill="none">
+        <path d="M35 92 L95 57 L155 92 L95 128 Z"/>
+        <path d="M35 92 V155 L95 190 V128"/>
+        <path d="M95 128 L155 92 V155 L95 190"/>
+        <path d="M35 92 L95 128 L155 92"/>
+        <path d="M190 92 L235 65 L285 92 L240 120 Z"/>
+        <path d="M190 92 V158 L240 185 V120"/>
+        <path d="M240 120 L285 92 V158 L240 185"/>
+        <path d="M190 158 L235 130 L285 158"/>
+        <ellipse cx="250" cy="39" rx="34" ry="11"/>
+        <path d="M216 39 V102 M284 39 V102"/>
+        <path d="M216 102 A34 11 0 0 0 284 102"/>
+      </g>
+      <g fill="#45d6c5">
+        <circle cx="95" cy="57" r="4"/>
+        <circle cx="155" cy="92" r="4"/>
+        <circle cx="95" cy="190" r="4"/>
+        <circle cx="240" cy="185" r="4"/>
+      </g>
+    </svg>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="subcard">
+      <span class="level">Niveli bazë</span>
+      <p>Përkufizon trupat gjeometrikë 3D dhe dallon elementet e tyre: faqet, brinjët dhe kulmet.</p>
+    </div>
+    <div class="subcard">
+      <span class="level">Niveli mesatar</span>
+      <p>Krahason trupat gjeometrikë, identifikon vetitë e tyre dhe përdor formulat për sipërfaqen dhe vëllimin.</p>
+    </div>
+    <div class="subcard">
+      <span class="level">Niveli i avancuar</span>
+      <p>Zgjidh problema me disa hapa, analizon prerje të trupave dhe nxjerr përfundime nga marrëdhëniet ndërmjet përmasave.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>1. Çfarë janë trupat gjeometrikë 3D?</h2>
+  <p>
+    Trupat gjeometrikë tredimensionalë (3D) janë figura gjeometrike
+    që zënë një pjesë të hapësirës dhe kanë tri përmasa:
+    gjatësinë, gjerësinë dhe lartësinë.
+  </p>
+  <p>
+    Ndryshe nga figurat planare, të cilat kanë vetëm dy përmasa,
+    trupat 3D kanë vëllim. Ata mund të kufizohen nga sipërfaqe
+    të rrafshëta, sipërfaqe të lakuara ose nga kombinime të tyre.
+  </p>
+  <div class="figure">
+    <svg viewBox="0 0 520 205" width="520" role="img" aria-label="Krahasimi i një figure dy dimensionale me një kub tredimensional">
+      <g stroke="#1677d2" stroke-width="2.5" fill="#d9edff">
+        <rect x="45" y="55" width="100" height="100"/>
+        <path d="M260 75 L330 35 L400 75 L330 115 Z"/>
+        <path d="M260 75 V155 L330 195 V115"/>
+        <path d="M330 115 L400 75 V155 L330 195"/>
+      </g>
+      <g fill="#102b50" font-size="16" font-weight="bold">
+        <text x="95" y="180" text-anchor="middle">2D</text>
+        <text x="330" y="22" text-anchor="middle">3D</text>
+      </g>
+      <g fill="#64758a" font-size="12">
+        <text x="95" y="198" text-anchor="middle">Dy përmasa</text>
+        <text x="330" y="205" text-anchor="middle">Tri përmasa</text>
+      </g>
+    </svg>
+    <div class="caption">Figura planare ka sipërfaqe, ndërsa trupi gjeometrik ka sipërfaqe dhe vëllim.</div>
+  </div>
+  <h3>Elementet kryesore të një poliedri</h3>
+  <ul>
+    <li><strong>Faqja:</strong> sipërfaqja shumëkëndore që kufizon trupin.</li>
+    <li><strong>Brinja:</strong> segmenti ku takohen dy faqe.</li>
+    <li><strong>Kulmi:</strong> pika ku takohen tri ose më shumë brinjë.</li>
+    <li><strong>Lartësia:</strong> largësia pingule ndërmjet bazave ose ndërmjet një kulmi dhe planit të bazës.</li>
+  </ul>
+  <div class="note">
+    <strong>Kujdes:</strong> Jo çdo trup 3D është poliedër.
+    Cilindri, koni dhe sfera kanë sipërfaqe të lakuara, prandaj
+    nuk janë poliedra.
+  </div>
+</section>
+<section class="card">
+  <h2>2. Klasifikimi i trupave gjeometrikë</h2>
+  <h3>A. Poliedrat</h3>
+  <p>
+    Poliedrat janë trupa të kufizuar vetëm nga shumëkëndësha.
+    Disa prej tyre janë prizmat, piramidat dhe poliedrat e rregullt.
+  </p>
+  <div class="grid">
+    <div class="subcard">
+      <h3>Prizmi</h3>
+      <p>
+        Prizmi ka dy baza shumëkëndore kongruente dhe paralele.
+        Faqet anësore të prizmit të drejtë janë drejtkëndësha.
+      </p>
+      <div class="figure">
+        <svg viewBox="0 0 240 150" width="240" role="img" aria-label="Prizëm trekëndor">
+          <g fill="#d9edff" stroke="#1677d2" stroke-width="2">
+            <path d="M40 48 L92 20 L115 67 L63 95 Z"/>
+            <path d="M40 48 L40 112 L92 84 L92 20"/>
+            <path d="M92 20 L115 67 L115 131 L92 84"/>
+            <path d="M40 112 L63 159 L115 131 L63 95" opacity="0"/>
+            <path d="M40 112 L92 84 L115 131"/>
+          </g>
+        </svg>
+      </div>
+      <p class="caption">Prizëm trekëndor: dy baza trekëndore.</p>
+    </div>
+    <div class="subcard">
+      <h3>Piramida</h3>
+      <p>
+        Piramida ka një bazë shumëkëndore dhe faqe anësore
+        trekëndore që takohen në një kulm të përbashkët.
+      </p>
+      <div class="figure">
+        <svg viewBox="0 0 240 150" width="240" role="img" aria-label="Piramidë me bazë katrore">
+          <g stroke="#1677d2" stroke-width="2.2" fill="#d9edff">
+            <path d="M120 18 L42 112 L120 137 L198 112 Z"/>
+            <path d="M120 18 L42 112 L120 137 Z" fill="#b8dcfa"/>
+            <path d="M120 18 L198 112 L120 137 Z" fill="#eaf5ff"/>
+            <path d="M120 18 L42 112 L198 112 Z" fill="none"/>
+          </g>
+        </svg>
+      </div>
+      <p class="caption">Piramidë me bazë katrore.</p>
+    </div>
+  </div>
+  <h3>B. Trupat me sipërfaqe të lakuara</h3>
+  <div class="grid">
+    <div class="subcard">
+      <h3>Cilindri</h3>
+      <p>Ka dy baza rrethore kongruente dhe paralele, të lidhura nga një sipërfaqe anësore e lakuar.</p>
+      <div class="figure">
+        <svg viewBox="0 0 200 155" width="200" role="img" aria-label="Cilindër">
+          <g fill="#d9edff" stroke="#1677d2" stroke-width="2">
+            <path d="M50 35 V115 A50 16 0 0 0 150 115 V35"/>
+            <ellipse cx="100" cy="35" rx="50" ry="16"/>
+            <path d="M50 115 A50 16 0 0 0 150 115" fill="none"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="subcard">
+      <h3>Koni</h3>
+      <p>Ka një bazë rrethore dhe një sipërfaqe anësore të lakuar që përfundon në kulm.</p>
+      <div class="figure">
+        <svg viewBox="0 0 200 155" width="200" role="img" aria-label="Kon">
+          <g stroke="#1677d2" stroke-width="2" fill="#d9edff">
+            <path d="M100 15 L42 125 A58 17 0 0 0 158 125 Z"/>
+            <ellipse cx="100" cy="125" rx="58" ry="17" fill="#c4e3fa"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="subcard">
+      <h3>Sfera</h3>
+      <p>Trup gjeometrik ku të gjitha pikat e sipërfaqes janë në të njëjtën largësi nga qendra.</p>
+      <div class="figure">
+        <svg viewBox="0 0 200 155" width="200" role="img" aria-label="Sferë">
+          <defs>
+            <radialGradient id="sphereGradient" cx="35%" cy="30%">
+              <stop offset="0%" stop-color="#bfeaff"/>
+              <stop offset="100%" stop-color="#1677d2"/>
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="77" r="55" fill="url(#sphereGradient)" stroke="#125b9d" stroke-width="2"/>
+          <ellipse cx="100" cy="77" rx="55" ry="19" fill="none" stroke="#dff5ff" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Prizmi dhe piramida – elementet dhe formulat</h2>
+  <h3>Prizmi</h3>
+  <p>
+    Nëse baza e prizmit është një shumëkëndësh me n brinjë,
+    atëherë prizmi ka:
+  </p>
+  <ul>
+    <li>2 baza;</li>
+    <li>n faqe anësore;</li>
+    <li>n + 2 faqe gjithsej;</li>
+    <li>3n brinjë;</li>
+    <li>2n kulme.</li>
+  </ul>
+  <h3>Piramida</h3>
+  <p>
+    Nëse baza e piramidës është një shumëkëndësh me n brinjë,
+    atëherë piramida ka:
+  </p>
+  <ul>
+    <li>1 bazë;</li>
+    <li>n faqe anësore trekëndore;</li>
+    <li>n + 1 faqe gjithsej;</li>
+    <li>2n brinjë;</li>
+    <li>n + 1 kulme.</li>
+  </ul>
+  <table>
+    <tr>
+      <th>Trupi</th>
+      <th>Faqet</th>
+      <th>Brinjët</th>
+      <th>Kulmet</th>
+    </tr>
+    <tr>
+      <td>Prizëm trekëndor</td>
+      <td>5</td><td>9</td><td>6</td>
+    </tr>
+    <tr>
+      <td>Prizëm katërkëndor</td>
+      <td>6</td><td>12</td><td>8</td>
+    </tr>
+    <tr>
+      <td>Piramidë trekëndore</td>
+      <td>4</td><td>6</td><td>4</td>
+    </tr>
+    <tr>
+      <td>Piramidë katërkëndore</td>
+      <td>5</td><td>8</td><td>5</td>
+    </tr>
+    <tr>
+      <td>Piramidë pesëkëndore</td>
+      <td>6</td><td>10</td><td>6</td>
+    </tr>
+  </table>
+  <div class="note">
+    <strong>Veti e rëndësishme – Formula e Ojlerit:</strong>
+    Për çdo poliedër konveks vlen:
+    <div class="formula">K − B + F = 2</div>
+    ku K është numri i kulmeve, B numri i brinjëve dhe F numri i faqeve.
+  </div>
+</section>
+<section class="card">
+  <h2>4. Sipërfaqja dhe vëllimi i trupave</h2>
+  <p>
+    Sipërfaqja e përgjithshme është shuma e sipërfaqeve të të gjitha
+    faqeve ose e pjesëve që kufizojnë trupin.
+    Vëllimi mat hapësirën që zë trupi.
+  </p>
+  <h3>Prizmi i drejtë</h3>
+  <div class="formula">
+    S<sub>an</sub> = P<sub>b</sub> · h
+    <br>
+    S<sub>p</sub> = 2S<sub>b</sub> + P<sub>b</sub> · h
+    <br>
+    V = S<sub>b</sub> · h
+  </div>
+  <p>
+    P<sub>b</sub> është perimetri i bazës, S<sub>b</sub> është
+    sipërfaqja e bazës dhe h është lartësia e prizmit.
+  </p>
+  <h3>Piramida e rregullt</h3>
+  <div class="formula">
+    S<sub>an</sub> = (P<sub>b</sub> · a)/2
+    <br>
+    S<sub>p</sub> = S<sub>b</sub> + S<sub>an</sub>
+    <br>
+    V = (S<sub>b</sub> · h)/3
+  </div>
+  <p>
+    a është apotema e piramidës, pra lartësia e faqes anësore
+    trekëndore, kur piramida është e rregullt.
+  </p>
+  <h3>Cilindri</h3>
+  <div class="formula">
+    S<sub>an</sub> = 2πrh
+    <br>
+    S<sub>p</sub> = 2πr(r+h)
+    <br>
+    V = πr²h
+  </div>
+  <h3>Koni</h3>
+  <div class="formula">
+    S<sub>an</sub> = πrg
+    <br>
+    S<sub>p</sub> = πr(r+g)
+    <br>
+    V = (πr²h)/3
+  </div>
+  <p>
+    g është gjatësia e gjeneratorit të konit. Për një kon të drejtë:
+  </p>
+  <div class="formula">g² = r² + h²</div>
+  <h3>Sfera</h3>
+  <div class="formula">
+    S = 4πr²
+    <br>
+    V = (4πr³)/3
+  </div>
+  <div class="warning">
+    <strong>Kujdes me njësitë:</strong>
+    Sipërfaqja shprehet në njësi katrore (cm², m²), ndërsa
+    vëllimi në njësi kubike (cm³, m³).
+    Mos i ngatërroni këto dy madhësi.
+  </div>
+</section>
+<section class="card">
+  <h2>5. Shembuj të zgjidhur</h2>
+  <h3>Shembulli 1 – Analiza e një prizmi</h3>
+  <p>
+    Një prizëm ka bazë gjashtëkëndore. Gjeni numrin e faqeve,
+    brinjëve dhe kulmeve.
+  </p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>Dimë se n = 6.</p>
+  <div class="formula">
+    F = n + 2 = 6 + 2 = 8
+    <br>
+    B = 3n = 3 · 6 = 18
+    <br>
+    K = 2n = 2 · 6 = 12
+  </div>
+  <p><strong>Përgjigjja:</strong> 8 faqe, 18 brinjë dhe 12 kulme.</p>
+  <p>
+    Kontrollojmë formulën e Ojlerit:
+  </p>
+  <div class="formula">K − B + F = 12 − 18 + 8 = 2</div>
+  <p>Rezultati plotëson formulën e Ojlerit.</p>
+  <h3>Shembulli 2 – Vëllimi dhe sipërfaqja e prizmit</h3>
+  <p>
+    Një prizëm i drejtë ka bazë drejtkëndore me brinjë 6 cm dhe
+    8 cm, ndërsa lartësia e prizmit është 12 cm.
+    Gjeni vëllimin dhe sipërfaqen e përgjithshme.
+  </p>
+  <p><strong>Hapi 1 – Sipërfaqja e bazës:</strong></p>
+  <div class="formula">S<sub>b</sub> = 6 · 8 = 48 cm²</div>
+  <p><strong>Hapi 2 – Perimetri i bazës:</strong></p>
+  <div class="formula">P<sub>b</sub> = 2(6+8) = 28 cm</div>
+  <p><strong>Hapi 3 – Vëllimi:</strong></p>
+  <div class="formula">V = 48 · 12 = 576 cm³</div>
+  <p><strong>Hapi 4 – Sipërfaqja e përgjithshme:</strong></p>
+  <div class="formula">
+    S<sub>p</sub> = 2 · 48 + 28 · 12
+    <br>
+    S<sub>p</sub> = 96 + 336 = 432 cm²
+  </div>
+  <p><strong>Përgjigjja:</strong> V = 576 cm³ dhe S<sub>p</sub> = 432 cm².</p>
+  <h3>Shembulli 3 – Piramida e rregullt katërkëndore</h3>
+  <p>
+    Një piramidë e rregullt me bazë katrore ka brinjën e bazës
+    10 cm dhe lartësinë 12 cm. Gjeni vëllimin dhe sipërfaqen
+    e përgjithshme.
+  </p>
+  <p><strong>Hapi 1 – Sipërfaqja e bazës:</strong></p>
+  <div class="formula">S<sub>b</sub> = 10² = 100 cm²</div>
+  <p><strong>Hapi 2 – Llogaritja e apotemës:</strong></p>
+  <p>
+    Në prerjen që kalon nga kulmi dhe mesi i një brinje të bazës,
+    formohet trekëndësh kënddrejtë me katete 12 cm dhe 5 cm.
+  </p>
+  <div class="formula">
+    a² = 12² + 5²
+    <br>
+    a² = 144 + 25 = 169
+    <br>
+    a = 13 cm
+  </div>
+  <p><strong>Hapi 3 – Sipërfaqja anësore:</strong></p>
+  <div class="formula">
+    S<sub>an</sub> = (40 · 13)/2 = 260 cm²
+  </div>
+  <p><strong>Hapi 4 – Sipërfaqja e përgjithshme:</strong></p>
+  <div class="formula">
+    S<sub>p</sub> = 100 + 260 = 360 cm²
+  </div>
+  <p><strong>Hapi 5 – Vëllimi:</strong></p>
+  <div class="formula">
+    V = (100 · 12)/3 = 400 cm³
+  </div>
+  <p><strong>Përgjigjja:</strong> S<sub>p</sub> = 360 cm² dhe V = 400 cm³.</p>
+  <h3>Shembulli 4 – Kon me arsyetim</h3>
+  <p>
+    Një kon i drejtë ka rreze 5 cm dhe gjenerator 13 cm.
+    Gjeni lartësinë, vëllimin dhe sipërfaqen e përgjithshme.
+  </p>
+  <p><strong>Hapi 1 – Gjetja e lartësisë:</strong></p>
+  <div class="formula">
+    h² = g² − r²
+    <br>
+    h² = 13² − 5² = 169 − 25 = 144
+    <br>
+    h = 12 cm
+  </div>
+  <p><strong>Hapi 2 – Vëllimi:</strong></p>
+  <div class="formula">
+    V = (π · 5² · 12)/3 = 100π cm³
+    <br>
+    V ≈ 314 cm³
+  </div>
+  <p><strong>Hapi 3 – Sipërfaqja e përgjithshme:</strong></p>
+  <div class="formula">
+    S<sub>p</sub> = π · 5(5+13)
+    <br>
+    S<sub>p</sub> = 90π cm² ≈ 282,6 cm²
+  </div>
+</section>
+<section class="card">
+  <h2>6. Ushtrime për punë të pavarur</h2>
+  <div class="subcard">
+    <span class="level">Niveli bazë</span>
+    <ol>
+      <li>Sa faqe, brinjë dhe kulme ka një prizëm pesëkëndor?</li>
+      <li>Sa faqe, brinjë dhe kulme ka një piramidë gjashtëkëndore?</li>
+      <li>Një kub ka brinjën 4 cm. Gjeni sipërfaqen e përgjithshme dhe vëllimin.</li>
+      <li>Një cilindër ka rreze 3 cm dhe lartësi 7 cm. Gjeni vëllimin në funksion të π.</li>
+    </ol>
+  </div>
+  <div class="subcard">
+    <span class="level">Niveli mesatar</span>
+    <ol>
+      <li>
+        Një prizëm i drejtë ka bazë trekëndësh kënddrejtë me katete
+        6 cm dhe 8 cm. Lartësia e prizmit është 10 cm.
+        Gjeni sipërfaqen e përgjithshme dhe vëllimin.
+      </li>
+      <li>
+        Një piramidë e rregullt katërkëndore ka brinjën e bazës
+        12 cm dhe apotemën 10 cm. Gjeni sipërfaqen anësore,
+        sipërfaqen e përgjithshme dhe lartësinë.
+      </li>
+      <li>
+        Një cilindër ka vëllim 200π cm³ dhe lartësi 8 cm.
+        Gjeni rrezen e bazës.
+      </li>
+      <li>
+        Një kon ka rreze 9 cm dhe lartësi 12 cm.
+        Gjeni gjeneratorin dhe vëllimin.
+      </li>
+    </ol>
+  </div>
+  <div class="subcard">
+    <span class="level">Niveli i avancuar</span>
+    <ol>
+      <li>
+        Një prizëm i drejtë ka bazë katrore me brinjë x cm dhe
+        lartësi 2x cm. Nëse vëllimi është 686 cm³, gjeni x,
+        sipërfaqen e përgjithshme dhe diagonalen hapësinore.
+      </li>
+      <li>
+        Një piramidë e rregullt katërkëndore ka vëllim 768 cm³
+        dhe lartësi 16 cm. Gjeni brinjën e bazës, apotemën dhe
+        sipërfaqen e përgjithshme.
+      </li>
+      <li>
+        Një enë cilindrike ka rreze të brendshme 5 cm dhe lartësi
+        20 cm. Ajo mbushet me ujë deri në 75% të kapacitetit.
+        Gjeni vëllimin e ujit dhe lartësinë e tij në enë.
+      </li>
+      <li>
+        Një trup përbëhet nga një cilindër me rreze 4 cm dhe
+        lartësi 10 cm, mbi të cilin vendoset një kon me të
+        njëjtën rreze dhe lartësi 6 cm. Gjeni vëllimin e trupit
+        të përbërë dhe sipërfaqen e jashtme.
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Problem praktik – Projektimi i një depozite</h2>
+  <p>
+    Një depozitë uji ka formën e një cilindri të drejtë me rreze
+    1,5 m dhe lartësi 4 m.
+  </p>
+  <ol>
+    <li>Llogaritni vëllimin maksimal të depozitës.</li>
+    <li>Sa litra ujë mund të mbajë depozita kur mbushet plotësisht?</li>
+    <li>Nëse depozita mbushet deri në 80% të kapacitetit, sa litra ujë përmban?</li>
+    <li>Nëse sipërfaqja e jashtme lyhet, sa metra katrorë duhet të lyhen, duke përfshirë bazën dhe kapakun?</li>
+  </ol>
+  <p class="caption">
+    Kujtoni: 1 m³ = 1000 litra. Merrni π ≈ 3,14.
+  </p>
+</section>
+<section class="card">
+  <h2>8. Kuiz – Kontrollo njohuritë</h2>
+  <p>Zgjidhni alternativën e saktë për secilën pyetje.</p>
+  <form id="quiz">
+    <div class="question">
+      <strong>1. Sa kulme ka një prizëm tetëkëndor?</strong>
+      <label><input type="radio" name="q1" value="a"> 8</label>
+      <label><input type="radio" name="q1" value="b"> 16</label>
+      <label><input type="radio" name="q1" value="c"> 24</label>
+    </div>
+    <div class="question">
+      <strong>2. Sa brinjë ka një piramidë gjashtëkëndore?</strong>
+      <label><input type="radio" name="q2" value="a"> 12</label>
+      <label><input type="radio" name="q2" value="b"> 18</label>
+      <label><input type="radio" name="q2" value="c"> 24</label>
+    </div>
+    <div class="question">
+      <strong>3. Cila formulë jep vëllimin e cilindrit?</strong>
+      <label><input type="radio" name="q3" value="a"> πrh</label>
+      <label><input type="radio" name="q3" value="b"> πr²h</label>
+      <label><input type="radio" name="q3" value="c"> 2πr(r+h)</label>
+    </div>
+    <div class="question">
+      <strong>4. Një kon ka rreze 3 cm dhe lartësi 4 cm. Sa është gjeneratori?</strong>
+      <label><input type="radio" name="q4" value="a"> 5 cm</label>
+      <label><input type="radio" name="q4" value="b"> 7 cm</label>
+      <label><input type="radio" name="q4" value="c"> 12 cm</label>
+    </div>
+    <div class="question">
+      <strong>5. Cila është formula e Ojlerit për poliedrat konveksë?</strong>
+      <label><input type="radio" name="q5" value="a"> K + B + F = 2</label>
+      <label><input type="radio" name="q5" value="b"> K − B + F = 2</label>
+      <label><input type="radio" name="q5" value="c"> K + F − B = 4</label>
+    </div>
+    <div class="question">
+      <strong>6. Një piramidë ka sipërfaqe baze 60 cm² dhe lartësi 9 cm. Sa është vëllimi?</strong>
+      <label><input type="radio" name="q6" value="a"> 180 cm³</label>
+      <label><input type="radio" name="q6" value="b"> 540 cm³</label>
+      <label><input type="radio" name="q6" value="c"> 90 cm³</label>
+    </div>
+    <div class="question">
+      <strong>7. Një prizëm ka bazë me sipërfaqe 25 cm² dhe lartësi 8 cm. Vëllimi është:</strong>
+      <label><input type="radio" name="q7" value="a"> 100 cm³</label>
+      <label><input type="radio" name="q7" value="b"> 200 cm³</label>
+      <label><input type="radio" name="q7" value="c"> 400 cm³</label>
+    </div>
+    <div class="question">
+      <strong>8. Një sferë ka rreze 3 cm. Vëllimi i saj është:</strong>
+      <label><input type="radio" name="q8" value="a"> 12π cm³</label>
+      <label><input type="radio" name="q8" value="b"> 27π cm³</label>
+      <label><input type="radio" name="q8" value="c"> 36π cm³</label>
+    </div>
+    <button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+    <button type="reset" onclick="resetQuiz()">Rifillo kuizin</button>
+    <div class="result" id="result"></div>
+  </form>
+</section>
+<section class="card">
+  <h2>9. Përmbledhje e njohurive</h2>
+  <ul>
+    <li>Trupat 3D kanë tri përmasa dhe zënë hapësirë.</li>
+    <li>Poliedrat kufizohen nga faqe shumëkëndore.</li>
+    <li>Prizmat kanë dy baza kongruente dhe paralele.</li>
+    <li>Piramidat kanë një bazë dhe faqe anësore trekëndore.</li>
+    <li>Formula e Ojlerit për poliedrat konveksë është K − B + F = 2.</li>
+    <li>Sipërfaqja matet me njësi katrore, ndërsa vëllimi me njësi kubike.</li>
+    <li>Formulat duhet të zbatohen duke dalluar saktë rrezen, lartësinë dhe apotemën.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>10. Detyrë shtëpie</h2>
+  <ol>
+    <li>Ndërtoni një model të një prizmi trekëndor dhe shënoni faqet, brinjët dhe kulmet.</li>
+    <li>Një prizëm i drejtë ka bazë trekëndësh kënddrejtë me katete 9 cm dhe 12 cm, ndërsa lartësia është 15 cm. Gjeni sipërfaqen e përgjithshme dhe vëllimin.</li>
+    <li>Një piramidë e rregullt katërkëndore ka brinjën e bazës 16 cm dhe lartësinë 15 cm. Gjeni apotemën, sipërfaqen e përgjithshme dhe vëllimin.</li>
+    <li>Një cilindër dhe një kon kanë të njëjtën rreze dhe lartësi. Provoni se vëllimi i cilindrit është trefishi i vëllimit të konit.</li>
+  </ol>
+</section>
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë 9</a>
+</div>
+</main>
+<footer>
+  EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+</footer>
+<script>
+function checkQuiz(){
+  const answers={
+    q1:"b",
+    q2:"b",
+    q3:"b",
+    q4:"a",
+    q5:"b",
+    q6:"a",
+    q7:"b",
+    q8:"c"
+  };
+  let score=0;
+  let unanswered=0;
+  for(let q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const result=document.getElementById("result");
+  result.style.display="block";
+  if(unanswered>0){
+    result.innerHTML="<strong>Kujdes!</strong> Ke lënë pa plotësuar "+unanswered+
+      " pyetje. Plotësoji të gjitha për të marrë rezultatin përfundimtar.";
+    return;
+  }
+  let message="";
+  if(score===8){
+    message="Shkëlqyeshëm! Ke zotëruar shumë mirë konceptet.";
+  }else if(score>=6){
+    message="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  }else if(score>=4){
+    message="Ke një bazë të mirë, por duhet të përforcosh formulat dhe vetitë.";
+  }else{
+    message="Rishiko shpjegimet dhe shembujt e zgjidhur, pastaj provo përsëri.";
+  }
+  result.innerHTML="<strong>Rezultati: "+score+"/8 pikë.</strong><br>"+message;
+}
+function resetQuiz(){
+  const result=document.getElementById("result");
+  result.style.display="none";
+  result.innerHTML="";
+}
+</script>
+</body>
+</html>
