@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë 9 – Ushtrime për përforcimin e njohurive në Algjebër. Formula, zëvendësimi dhe transformimi i formulave.">
+<title>Ushtrime për përforcimin e njohurive – Algjebër | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef5fc;
+ --text:#24364b;
+ --muted:#64748b;
+ --border:#dce7f2;
+ --green:#16845b;
+ --orange:#e58b25;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+header small{display:block;color:#c8d8e9;font-size:12px}
+nav a{color:white;text-decoration:none;margin-left:16px;font-size:14px}
+.hero{
+ background:linear-gradient(125deg,#102b50,#145da0 70%,#1677d2);
+ color:white;
+ padding:48px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"ƒ(x)   x²   √x   a/b";
+ position:absolute;
+ right:3%;
+ top:25px;
+ font-size:clamp(28px,6vw,65px);
+ font-weight:800;
+ color:rgba(255,255,255,.11);
+ transform:rotate(-8deg);
+}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 12px}
+.hero p{max-width:760px;color:#e0efff;margin:0}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:24px;
+ margin-bottom:22px;
+ box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#145da0;margin-bottom:7px}
+.formula{
+ background:#edf5ff;
+ border-left:4px solid var(--blue);
+ border-radius:9px;
+ padding:13px 17px;
+ margin:13px 0;
+ font-size:18px;
+ font-weight:700;
+ color:#123d69;
+ overflow-wrap:anywhere;
+}
+.note{
+ background:#eaf8f4;
+ border-left:4px solid var(--green);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.warning{
+ background:#fff5e8;
+ border-left:4px solid var(--orange);
+ padding:13px 16px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.exercise{
+ border:1px solid var(--border);
+ padding:17px;
+ border-radius:10px;
+ margin:13px 0;
+}
+.exercise strong{color:var(--navy)}
+button{
+ background:var(--blue);
+ color:white;
+ border:0;
+ padding:10px 17px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:700;
+ margin-top:8px;
+}
+button:hover{background:#105fae}
+.answer{
+ display:none;
+ background:#eaf8f4;
+ padding:13px;
+ border-radius:8px;
+ margin-top:12px;
+}
+input[type="text"]{
+ width:100%;
+ max-width:340px;
+ padding:10px;
+ border:1px solid #b8c9da;
+ border-radius:7px;
+ font-size:16px;
+}
+.quiz-question{
+ padding:15px 0;
+ border-bottom:1px solid var(--border);
+}
+.quiz-question label{display:block;margin:7px 0}
+.result{font-weight:700;margin-top:15px}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#edf5ff;color:var(--navy)}
+.back{
+ display:inline-block;
+ text-decoration:none;
+ background:var(--navy);
+ color:white;
+ padding:11px 17px;
+ border-radius:8px;
+}
+footer{
+ text-align:center;
+ background:var(--navy);
+ color:#d5e4f4;
+ padding:22px;
+ margin-top:35px;
+ font-size:13px;
+}
+@media(max-width:650px){
+ header{padding:15px 5%}
+ nav a{margin-left:0;margin-right:12px}
+ .card{padding:18px}
+ table{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <small>Shkenca përmes dijes dhe teknologjisë</small>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-9.html">Matematikë 9</a>
+ </nav>
+</header>
+<section class="hero">
+ <h1>Ushtrime për përforcimin e njohurive</h1>
+ <p>
+  Përmbledhje, zbatim dhe vlerësim i njohurive mbi formulat
+  algjebrike dhe transformimin e tyre.
+ </p>
+</section>
+<main class="container">
+<section class="card">
+<h2>1. Qëllimi i orës</h2>
+<p>
+Në këtë mësim do të përforcojmë njohuritë e fituara gjatë kapitullit
+Algjebër. Do të punojmë me zëvendësimin e ndryshoreve në formula,
+nxjerrjen e një ndryshoreje në varësi të të tjerave dhe transformimin
+e formulave që përmbajnë thyesa, katrorë dhe rrënjë katrore.
+</p>
+<h3>Rezultatet e të nxënit</h3>
+<p>Në përfundim të mësimit, nxënësi:</p>
+<ul>
+<li>Zëvendëson saktë vlerat numerike në formula.</li>
+<li>Respekton radhën e veprimeve gjatë llogaritjes.</li>
+<li>Transformon formula duke përdorur veprimet e kundërta.</li>
+<li>Veçon ndryshore që kanë koeficient negativ.</li>
+<li>Transformon formula me ndryshore në numërues ose emërues.</li>
+<li>Zgjidh formula që përmbajnë katrorë dhe rrënjë katrore.</li>
+<li>Kontrollon rezultatet dhe kushtet e vlefshmërisë së tyre.</li>
+</ul>
+</section>
+<section class="card">
+<h2>2. Rikujtim i formulave kryesore</h2>
+<table>
+<tr>
+<th>Veprimi algjebrik</th>
+<th>Shembull</th>
+</tr>
+<tr>
+<td>Zëvendësimi në formulë</td>
+<td>A = ab</td>
+</tr>
+<tr>
+<td>Nxjerrja e ndryshores</td>
+<td>A = ab → b = A/a</td>
+</tr>
+<tr>
+<td>Koeficient negativ</td>
+<td>y = a − bx → x = (a − y)/b</td>
+</tr>
+<tr>
+<td>Formula me thyesë</td>
+<td>y = a/x → x = a/y</td>
+</tr>
+<tr>
+<td>Formula me katror</td>
+<td>y = x² → x = ±√y</td>
+</tr>
+<tr>
+<td>Formula me rrënjë</td>
+<td>y = √x → x = y²</td>
+</tr>
+</table>
+<div class="warning">
+Kujdes: Në formulat me pjesëtim, emëruesi nuk mund të jetë zero.
+Në formulat me rrënjë katrore, shprehja nën rrënjë duhet të jetë
+jonegative. Kur ndryshorja paraqet gjatësi ose madhësi pozitive,
+zgjidhet vetëm vlera pozitive.
+</div>
+</section>
+<section class="card">
+<h2>3. Ushtrime të zgjidhura</h2>
+<h3>Shembulli 1 – Zëvendësimi në formulë</h3>
+<p>
+Jepet formula e syprinës së trekëndëshit:
+</p>
+<div class="formula">A = (b × h)/2</div>
+<p>
+Gjeni syprinën kur b = 12 cm dhe h = 7 cm.
+</p>
+<div class="formula">
+A = (12 × 7)/2 = 84/2 = 42 cm²
+</div>
+<p><strong>Përgjigjja:</strong> A = 42 cm².</p>
+<h3>Shembulli 2 – Nxjerrja e një ndryshoreje</h3>
+<p>Jepet formula:</p>
+<div class="formula">P = 2a + 2b</div>
+<p>Nxirrni b.</p>
+<div class="formula">
+P − 2a = 2b<br>
+b = (P − 2a)/2
+</div>
+<h3>Shembulli 3 – Ndryshore me koeficient negativ</h3>
+<p>Jepet:</p>
+<div class="formula">y = 15 − 3x</div>
+<p>Nxirrni x.</p>
+<div class="formula">
+y − 15 = −3x<br>
+x = (15 − y)/3
+</div>
+<h3>Shembulli 4 – Formula me thyesë</h3>
+<p>Jepet:</p>
+<div class="formula">v = s/t</div>
+<p>Nxirrni t.</p>
+<div class="formula">
+vt = s<br>
+t = s/v
+</div>
+<p>Kushti: v ≠ 0.</p>
+<h3>Shembulli 5 – Formula me katror</h3>
+<p>Jepet:</p>
+<div class="formula">A = 4x²</div>
+<p>Nxirrni x.</p>
+<div class="formula">
+x² = A/4<br>
+x = ±√(A/4)
+</div>
+<p>Nëse x është gjatësi, merret vetëm vlera pozitive.</p>
+<h3>Shembulli 6 – Formula me rrënjë katrore</h3>
+<p>Jepet:</p>
+<div class="formula">y = √(5x + 4)</div>
+<p>Nxirrni x.</p>
+<div class="formula">
+y² = 5x + 4<br>
+y² − 4 = 5x<br>
+x = (y² − 4)/5
+</div>
+<p>Kushti: y ≥ 0.</p>
+</section>
+<section class="card">
+<h2>4. Ushtrime individuale – Niveli I</h2>
+<p>
+Zgjidhni ushtrimet duke zbatuar drejtpërdrejt rregullat e mësuara.
+</p>
+<div class="exercise">
+<strong>1.</strong> Jepet A = a × b. Gjeni A kur a = 8 dhe b = 6.
+<button onclick="toggle('e1')">Shfaq zgjidhjen</button>
+<div class="answer" id="e1">A = 8 × 6 = <strong>48</strong>.</div>
+</div>
+<div class="exercise">
+<strong>2.</strong> Nga formula P = 2a + 2b, nxirrni a.
+<button onclick="toggle('e2')">Shfaq zgjidhjen</button>
+<div class="answer" id="e2">
+P − 2b = 2a<br>
+<strong>a = (P − 2b)/2</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>3.</strong> Nga y = 20 − 4x, nxirrni x.
+<button onclick="toggle('e3')">Shfaq zgjidhjen</button>
+<div class="answer" id="e3">
+4x = 20 − y<br>
+<strong>x = (20 − y)/4</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>4.</strong> Nga v = s/t, nxirrni s.
+<button onclick="toggle('e4')">Shfaq zgjidhjen</button>
+<div class="answer" id="e4"><strong>s = vt</strong>.</div>
+</div>
+<div class="exercise">
+<strong>5.</strong> Nga y = 16x², nxirrni x.
+<button onclick="toggle('e5')">Shfaq zgjidhjen</button>
+<div class="answer" id="e5">
+x² = y/16<br>
+<strong>x = ±√y/4</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>6.</strong> Nga y = √(x − 3), nxirrni x.
+<button onclick="toggle('e6')">Shfaq zgjidhjen</button>
+<div class="answer" id="e6">
+y² = x − 3<br>
+<strong>x = y² + 3</strong>.
+</div>
+</div>
+</section>
+<section class="card">
+<h2>5. Ushtrime – Niveli II</h2>
+<p>
+Në këto ushtrime kërkohet të ndërthurni disa veprime algjebrike.
+</p>
+<div class="exercise">
+<strong>1.</strong> Jepet formula:
+<div class="formula">C = 3x + 2y − 5</div>
+Nxirrni x.
+<button onclick="toggle('m1')">Shfaq zgjidhjen</button>
+<div class="answer" id="m1">
+C + 5 = 3x + 2y<br>
+C + 5 − 2y = 3x<br>
+<strong>x = (C + 5 − 2y)/3</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>2.</strong> Jepet formula:
+<div class="formula">Q = m/(n + 2)</div>
+Nxirrni n.
+<button onclick="toggle('m2')">Shfaq zgjidhjen</button>
+<div class="answer" id="m2">
+Q(n + 2) = m<br>
+n + 2 = m/Q<br>
+<strong>n = m/Q − 2</strong>.
+Kushti: Q ≠ 0.
+</div>
+</div>
+<div class="exercise">
+<strong>3.</strong> Jepet formula:
+<div class="formula">y = (2x − 3)/(x + 1)</div>
+Nxirrni x.
+<button onclick="toggle('m3')">Shfaq zgjidhjen</button>
+<div class="answer" id="m3">
+y(x + 1) = 2x − 3<br>
+yx + y = 2x − 3<br>
+yx − 2x = −3 − y<br>
+x(y − 2) = −(y + 3)<br>
+<strong>x = (y + 3)/(2 − y)</strong>.
+Kushtet: x ≠ −1 dhe y ≠ 2.
+</div>
+</div>
+<div class="exercise">
+<strong>4.</strong> Jepet formula:
+<div class="formula">S = 5(a − 3)²</div>
+Nxirrni a.
+<button onclick="toggle('m4')">Shfaq zgjidhjen</button>
+<div class="answer" id="m4">
+S/5 = (a − 3)²<br>
+a − 3 = ±√(S/5)<br>
+<strong>a = 3 ± √(S/5)</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>5.</strong> Jepet formula:
+<div class="formula">T = √((3x + 2)/5)</div>
+Nxirrni x.
+<button onclick="toggle('m5')">Shfaq zgjidhjen</button>
+<div class="answer" id="m5">
+T² = (3x + 2)/5<br>
+5T² = 3x + 2<br>
+3x = 5T² − 2<br>
+<strong>x = (5T² − 2)/3</strong>.
+Kushti: T ≥ 0.
+</div>
+</div>
+</section>
+<section class="card">
+<h2>6. Problema praktike</h2>
+<div class="exercise">
+<strong>Problema 1 – Lëvizja</strong>
+<p>
+Një automjet lëviz me shpejtësi mesatare 72 km/h për 2,5 orë.
+Gjeni largësinë e përshkuar.
+</p>
+<button onclick="toggle('p1')">Shfaq zgjidhjen</button>
+<div class="answer" id="p1">
+Formula: s = vt<br>
+s = 72 × 2,5<br>
+<strong>s = 180 km</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>Problema 2 – Syprina e rrethit</strong>
+<p>
+Një rreth ka syprinën 314 cm². Gjeni rrezen e tij duke marrë π = 3,14.
+</p>
+<button onclick="toggle('p2')">Shfaq zgjidhjen</button>
+<div class="answer" id="p2">
+A = πr²<br>
+r = √(A/π)<br>
+r = √(314/3,14)<br>
+r = √100<br>
+<strong>r = 10 cm</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>Problema 3 – Formula e shpejtësisë</strong>
+<p>
+Një trup përshkon 240 m për 30 s. Gjeni shpejtësinë mesatare.
+</p>
+<button onclick="toggle('p3')">Shfaq zgjidhjen</button>
+<div class="answer" id="p3">
+v = s/t<br>
+v = 240/30<br>
+<strong>v = 8 m/s</strong>.
+</div>
+</div>
+<div class="exercise">
+<strong>Problema 4 – Transformimi i formulës</strong>
+<p>
+Një formulë jepet si C = 120 − 8x. Gjeni x kur C = 56.
+</p>
+<button onclick="toggle('p4')">Shfaq zgjidhjen</button>
+<div class="answer" id="p4">
+56 = 120 − 8x<br>
+8x = 120 − 56<br>
+8x = 64<br>
+<strong>x = 8</strong>.
+</div>
+</div>
+</section>
+<section class="card">
+<h2>7. Test përmbledhës</h2>
+<p>
+Zgjidhni alternativën e saktë. Testi përmban 10 pyetje nga të gjitha
+temat e kapitullit.
+</p>
+<form id="quiz">
+<div class="quiz-question">
+<strong>1. Nëse A = a × b, atëherë b është:</strong>
+<label><input type="radio" name="q1" value="a"> b = A × a</label>
+<label><input type="radio" name="q1" value="b"> b = A/a</label>
+<label><input type="radio" name="q1" value="c"> b = a/A</label>
+</div>
+<div class="quiz-question">
+<strong>2. Nëse y = 18 − 3x, atëherë x është:</strong>
+<label><input type="radio" name="q2" value="a"> x = (18 − y)/3</label>
+<label><input type="radio" name="q2" value="b"> x = (y − 18)/3</label>
+<label><input type="radio" name="q2" value="c"> x = 18 − 3y</label>
+</div>
+<div class="quiz-question">
+<strong>3. Nga v = s/t, nxjerrja e t jep:</strong>
+<label><input type="radio" name="q3" value="a"> t = sv</label>
+<label><input type="radio" name="q3" value="b"> t = s/v</label>
+<label><input type="radio" name="q3" value="c"> t = v/s</label>
+</div>
+<div class="quiz-question">
+<strong>4. Nga y = a/x, nxjerrja e x jep:</strong>
+<label><input type="radio" name="q4" value="a"> x = ay</label>
+<label><input type="radio" name="q4" value="b"> x = a/y</label>
+<label><input type="radio" name="q4" value="c"> x = y/a</label>
+</div>
+<div class="quiz-question">
+<strong>5. Nga y = (x + 2)/(x − 1), nxjerrja e x jep:</strong>
+<label><input type="radio" name="q5" value="a"> x = (y + 2)/(y − 1)</label>
+<label><input type="radio" name="q5" value="b"> x = (y − 2)/(y + 1)</label>
+<label><input type="radio" name="q5" value="c"> x = y + 2</label>
+</div>
+<div class="quiz-question">
+<strong>6. Nëse x² = 81, atëherë:</strong>
+<label><input type="radio" name="q6" value="a"> x = 9</label>
+<label><input type="radio" name="q6" value="b"> x = ±9</label>
+<label><input type="radio" name="q6" value="c"> x = 81</label>
+</div>
+<div class="quiz-question">
+<strong>7. Nga y = √(x + 6), nxjerrja e x jep:</strong>
+<label><input type="radio" name="q7" value="a"> x = y² − 6</label>
+<label><input type="radio" name="q7" value="b"> x = √y − 6</label>
+<label><input type="radio" name="q7" value="c"> x = y − 6</label>
+</div>
+<div class="quiz-question">
+<strong>8. Nëse A = πr², atëherë r është:</strong>
+<label><input type="radio" name="q8" value="a"> r = A/π</label>
+<label><input type="radio" name="q8" value="b"> r = √(A/π)</label>
+<label><input type="radio" name="q8" value="c"> r = √(πA)</label>
+</div>
+<div class="quiz-question">
+<strong>9. Në formulën y = 12/x, ndryshorja x nuk mund të jetë:</strong>
+<label><input type="radio" name="q9" value="a"> 12</label>
+<label><input type="radio" name="q9" value="b"> −3</label>
+<label><input type="radio" name="q9" value="c"> 0</label>
+</div>
+<div class="quiz-question">
+<strong>10. Nëse y = 3x² dhe x = 2, vlera e y është:</strong>
+<label><input type="radio" name="q10" value="a"> 6</label>
+<label><input type="radio" name="q10" value="b"> 12</label>
+<label><input type="radio" name="q10" value="c"> 18</label>
+</div>
+<button type="button" onclick="checkQuiz()">Përfundo testin</button>
+<button type="button" onclick="resetQuiz()" style="background:#64748b">Rifillo testin</button>
+<div class="result" id="result"></div>
+</form>
+</section>
+<section class="card">
+<h2>8. Vlerësimi i rezultatit</h2>
+<table>
+<tr>
+<th>Pikët</th>
+<th>Vlerësimi orientues</th>
+</tr>
+<tr><td>9–10</td><td>Shkëlqyeshëm – zotërim shumë i mirë i njohurive.</td></tr>
+<tr><td>7–8</td><td>Shumë mirë – njohuri të qëndrueshme.</td></tr>
+<tr><td>5–6</td><td>Mirë – nevojitet më shumë përforcim.</td></tr>
+<tr><td>0–4</td><td>Nevojitet përsëritje dhe punë shtesë.</td></tr>
+</table>
+<p>
+Vlerësimi i mësipërm është orientues dhe bazohet vetëm në përgjigjet
+e sakta të testit me alternativa.
+</p>
+</section>
+<section class="card">
+<h2>9. Përmbledhje e kapitullit</h2>
+<p>
+Gjatë këtij kapitulli mësuam se formulat matematikore mund të
+transformohen për të nxjerrë një ndryshore të caktuar.
+Për këtë përdorim veprimet e kundërta, ruajmë barazinë në çdo hap
+dhe kontrollojmë kushtet e formulës.
+</p>
+<ul>
+<li>Zëvendësimi i vlerave në formula.</li>
+<li>Nxjerrja e një ndryshoreje në varësi të të tjerave.</li>
+<li>Trajtimi i ndryshoreve me koeficient negativ.</li>
+<li>Transformimi i formulave në trajtë thyesore.</li>
+<li>Transformimi i formulave me katrorë dhe rrënjë katrore.</li>
+</ul>
+<div class="note">
+<strong>Detyra për në shtëpi:</strong> Zgjidhni përsëri ushtrimet
+e nivelit II dhe III pa parë zgjidhjet. Për secilin transformim,
+shkruani të gjithë hapat dhe kontrolloni rezultatin duke e
+zëvendësuar në formulën fillestare.
+</div>
+</section>
+<a class="back" href="matematike-klasa-9.html">← Kthehu te Matematikë Klasa 9</a>
+</main>
+<footer>
+EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.<br>
+Krijuar nga Aurel Hada
+</footer>
+<script>
+function toggle(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+function checkQuiz(){
+ const answers={
+  q1:"b",q2:"a",q3:"b",q4:"b",q5:"a",
+  q6:"b",q7:"a",q8:"b",q9:"c",q10:"b"
+ };
+ let score=0;
+ let unanswered=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===answers[q]){
+   score++;
+  }
+ }
+ const result=document.getElementById("result");
+ if(unanswered>0){
+  result.textContent="Ju lutemi përgjigjuni të gjitha pyetjeve. Mbeten "+unanswered+" pa përgjigje.";
+  result.style.color="#b45309";
+  return;
+ }
+ result.textContent="Rezultati juaj: "+score+" nga 10 pikë.";
+ result.style.color=score>=7?"#16845b":"#b45309";
+}
+function resetQuiz(){
+ document.getElementById("quiz").reset();
+ document.getElementById("result").textContent="";
+}
+</script>
+</body>
+</html>
