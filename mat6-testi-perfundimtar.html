@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Testi përfundimtar i Matematikës 6 – ushtrime nga të gjitha temat, me tri nivele vështirësie dhe vlerësim automatik.">
+<title>Testi Përfundimtar | Matematikë 6 | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --bg:#f2f7fc;--text:#26384c;--border:#dce7f1;
+ --green:#16845b;--red:#d94b55;--orange:#e99a32;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d5e7f7;border-left:3px solid var(--cyan);padding-left:10px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#145b9c,#1677d2);color:white;padding:42px 7%}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:8px 0}
+.hero p{max-width:780px;color:#e4f2ff}
+.tag{display:inline-block;border:1px solid var(--cyan);background:#45d6c522;border-radius:20px;padding:5px 13px;font-size:13px}
+.container{max-width:1050px;margin:28px auto;padding:0 17px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:23px;margin-bottom:21px;box-shadow:0 5px 18px #102b500a}
+h2{color:var(--navy);margin-top:0;font-size:23px}
+h3{color:#155c9b;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.mini{background:#f5faff;border:1px solid var(--border);padding:14px;border-radius:11px}
+.callout{background:#edf8ff;border-left:5px solid var(--blue);padding:14px;border-radius:9px;margin:14px 0}
+.warning{background:#fff7e9;border-left:5px solid var(--orange);padding:14px;border-radius:9px;margin:14px 0}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button:hover{filter:brightness(.93)}
+button.secondary{background:var(--navy)}
+button.green{background:var(--green)}
+.level{border-radius:13px;padding:15px;margin:22px 0 12px;color:white}
+.level.one{background:#16845b}
+.level.two{background:#1677d2}
+.level.three{background:#7652a6}
+.question{border:1px solid var(--border);border-radius:12px;padding:16px;margin:13px 0;background:#fff}
+.question strong{display:block;margin-bottom:9px;color:var(--navy)}
+.option{display:block;padding:6px 8px;margin:3px 0;border-radius:7px;cursor:pointer}
+.option:hover{background:#edf6ff}
+.option input{margin-right:8px}
+.qmeta{font-size:12px;color:#718096;margin-bottom:7px}
+#progressOuter{height:12px;background:#e5edf5;border-radius:20px;overflow:hidden;margin:12px 0}
+#progress{height:100%;width:0;background:var(--cyan);transition:width .2s}
+.result{display:none;padding:20px;border-radius:12px;background:#eaf8f1;border:1px solid #b9e4cf;margin-top:18px}
+.result h3{color:var(--green)}
+.wrong-list{background:#fff4f4;border-left:4px solid var(--red);padding:13px;border-radius:8px;margin-top:12px}
+.correct-list{background:#eaf8f1;border-left:4px solid var(--green);padding:13px;border-radius:8px;margin-top:12px}
+footer{background:var(--navy);color:#d9e8f6;text-align:center;padding:24px;margin-top:40px;font-size:13px}
+.back{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:11px 17px;border-radius:9px;margin-top:12px}
+@media(max-width:600px){header{padding:14px 5%}.hero{padding:32px 6%}.card{padding:16px}.question{padding:13px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-6.html">▦ Matematikë 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="tag">MATEMATIKË • KLASA 6 • TEST PËRFUNDIMTAR</div>
+ <h1>Testi Përfundimtar i Matematikës 6</h1>
+ <p>
+  Testo njohuritë e fituara gjatë gjithë vitit. Ushtrimet përfshijnë veprimet
+  me numra natyrorë dhe dhjetorë, numrat negativë, vetitë e veprimeve,
+  shumëkëndëshat, këndet, rrethin dhe trupat gjeometrikë.
+ </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>📘 Udhëzime për testin</h2>
+ <div class="grid">
+  <div class="mini"><strong>30 pyetje</strong><br>10 pyetje për çdo nivel.</div>
+  <div class="mini"><strong>90 pikë</strong><br>3 pikë për çdo përgjigje të saktë.</div>
+  <div class="mini"><strong>3 nivele</strong><br>Bazë, mesatar dhe i avancuar.</div>
+  <div class="mini"><strong>Korrigjim automatik</strong><br>Rezultati shfaqet pas përfundimit.</div>
+ </div>
+ <div class="callout">
+  **Si ta plotësosh:** Lexo me kujdes çdo pyetje dhe zgjidh vetëm një alternativë.
+  Për pyetjet me llogaritje, bëji veprimet në fletore para se të zgjedhësh përgjigjen.
+ </div>
+ <div class="warning">
+  Testi nuk mat vetëm shpejtësinë e llogaritjes. Ai vlerëson edhe arsyetimin,
+  zbatimin e rregullave dhe aftësinë për të zgjidhur situata problemore.
+ </div>
+ <p><strong>Emri dhe mbiemri:</strong></p>
+ <input id="studentName" type="text" placeholder="Shkruaj emrin dhe mbiemrin"
+ style="width:100%;max-width:430px;padding:11px;border:1px solid #bdcddd;border-radius:8px;font-size:15px">
+ <p id="progressText">Përgjigjur: 0 nga 30 pyetje</p>
+ <div id="progressOuter"><div id="progress"></div></div>
+</section>
+
+<form id="exam">
+
+<section class="card">
+ <div class="level one">NIVELI I – BAZË | 10 pyetje | 30 pikë</div>
+ <p>Pyetjet e këtij niveli kontrollojnë njohuritë themelore dhe zbatimin e drejtpërdrejtë të rregullave.</p>
+
+ <div class="question" data-q="1">
+  <div class="qmeta">Pyetja 1 • Përafrimi i numrave</div>
+  <strong>1. Numri 398 + 203 është afërsisht sa?</strong>
+  <label class="option"><input type="radio" name="q1" value="a"> 500</label>
+  <label class="option"><input type="radio" name="q1" value="b"> 600</label>
+  <label class="option"><input type="radio" name="q1" value="c"> 700</label>
+ </div>
+
+ <div class="question" data-q="2">
+  <div class="qmeta">Pyetja 2 • Radha e veprimeve</div>
+  <strong>2. Sa është rezultati i veprimit 36 : 6 × 3?</strong>
+  <label class="option"><input type="radio" name="q2" value="a"> 2</label>
+  <label class="option"><input type="radio" name="q2" value="b"> 18</label>
+  <label class="option"><input type="radio" name="q2" value="c"> 36</label>
+ </div>
+
+ <div class="question" data-q="3">
+  <div class="qmeta">Pyetja 3 • Mbledhja e numrave treshifrorë</div>
+  <strong>3. Gjej shumën: 507 + 286.</strong>
+  <label class="option"><input type="radio" name="q3" value="a"> 783</label>
+  <label class="option"><input type="radio" name="q3" value="b"> 793</label>
+  <label class="option"><input type="radio" name="q3" value="c"> 803</label>
+ </div>
+
+ <div class="question" data-q="4">
+  <div class="qmeta">Pyetja 4 • Zbritja e numrave treshifrorë</div>
+  <strong>4. Gjej ndryshimin: 800 − 357.</strong>
+  <label class="option"><input type="radio" name="q4" value="a"> 443</label>
+  <label class="option"><input type="radio" name="q4" value="b"> 453</label>
+  <label class="option"><input type="radio" name="q4" value="c"> 543</label>
+ </div>
+
+ <div class="question" data-q="5">
+  <div class="qmeta">Pyetja 5 • Numrat negativë</div>
+  <strong>5. Temperatura ishte −3°C dhe u rrit në 5°C. Sa gradë u rrit temperatura?</strong>
+  <label class="option"><input type="radio" name="q5" value="a"> 2°C</label>
+  <label class="option"><input type="radio" name="q5" value="b"> 8°C</label>
+  <label class="option"><input type="radio" name="q5" value="c"> 5°C</label>
+ </div>
+
+ <div class="question" data-q="6">
+  <div class="qmeta">Pyetja 6 • Shumëzimi</div>
+  <strong>6. Sa është 24 × 13?</strong>
+  <label class="option"><input type="radio" name="q6" value="a"> 302</label>
+  <label class="option"><input type="radio" name="q6" value="b"> 312</label>
+  <label class="option"><input type="radio" name="q6" value="c"> 322</label>
+ </div>
+
+ <div class="question" data-q="7">
+  <div class="qmeta">Pyetja 7 • Pjesëtimi</div>
+  <strong>7. Sa është 864 : 24?</strong>
+  <label class="option"><input type="radio" name="q7" value="a"> 34</label>
+  <label class="option"><input type="radio" name="q7" value="b"> 36</label>
+  <label class="option"><input type="radio" name="q7" value="c"> 38</label>
+ </div>
+
+ <div class="question" data-q="8">
+  <div class="qmeta">Pyetja 8 • Pjesëtimi me mbetje</div>
+  <strong>8. Sa është 947 : 6?</strong>
+  <label class="option"><input type="radio" name="q8" value="a"> 157 mbetje 5</label>
+  <label class="option"><input type="radio" name="q8" value="b"> 158 mbetje 1</label>
+  <label class="option"><input type="radio" name="q8" value="c"> 156 mbetje 7</label>
+ </div>
+
+ <div class="question" data-q="9">
+  <div class="qmeta">Pyetja 9 • Numrat dhjetorë</div>
+  <strong>9. Sa është 2,5 × 4?</strong>
+  <label class="option"><input type="radio" name="q9" value="a"> 1</label>
+  <label class="option"><input type="radio" name="q9" value="b"> 10</label>
+  <label class="option"><input type="radio" name="q9" value="c"> 100</label>
+ </div>
+
+ <div class="question" data-q="10">
+  <div class="qmeta">Pyetja 10 • Shumëkëndëshat</div>
+  <strong>10. Si quhet shumëkëndëshi me 8 brinjë?</strong>
+  <label class="option"><input type="radio" name="q10" value="a"> Heksagon</label>
+  <label class="option"><input type="radio" name="q10" value="b"> Heptagon</label>
+  <label class="option"><input type="radio" name="q10" value="c"> Oktagon</label>
+ </div>
+</section>
+
+<section class="card">
+ <div class="level two">NIVELI II – MESATAR | 10 pyetje | 30 pikë</div>
+ <p>Në këtë nivel kërkohet zbatim i rregullave, disa hapa llogaritjeje dhe krahasim i vetive.</p>
+
+ <div class="question" data-q="11">
+  <div class="qmeta">Pyetja 11 • Radha e veprimeve</div>
+  <strong>11. Gjej rezultatin: 48 − 6 × (5 + 2).</strong>
+  <label class="option"><input type="radio" name="q11" value="a"> 6</label>
+  <label class="option"><input type="radio" name="q11" value="b"> 42</label>
+  <label class="option"><input type="radio" name="q11" value="c"> 294</label>
+ </div>
+
+ <div class="question" data-q="12">
+  <div class="qmeta">Pyetja 12 • Numrat negativë</div>
+  <strong>12. Gjej rezultatin: −8 + 13 − 6.</strong>
+  <label class="option"><input type="radio" name="q12" value="a"> −1</label>
+  <label class="option"><input type="radio" name="q12" value="b"> 1</label>
+  <label class="option"><input type="radio" name="q12" value="c"> 11</label>
+ </div>
+
+ <div class="question" data-q="13">
+  <div class="qmeta">Pyetja 13 • Vetitë e shumëzimit</div>
+  <strong>13. Cila mënyrë e llogarit më lehtë 25 × 16?</strong>
+  <label class="option"><input type="radio" name="q13" value="a"> 25 × 10 + 25 × 6 = 400</label>
+  <label class="option"><input type="radio" name="q13" value="b"> 25 + 16 = 41</label>
+  <label class="option"><input type="radio" name="q13" value="c"> 25 × 6 = 150</label>
+ </div>
+
+ <div class="question" data-q="14">
+  <div class="qmeta">Pyetja 14 • Shumëzimi i numrave dhjetorë</div>
+  <strong>14. Sa është 7,5 × 0,4?</strong>
+  <label class="option"><input type="radio" name="q14" value="a"> 0,3</label>
+  <label class="option"><input type="radio" name="q14" value="b"> 3</label>
+  <label class="option"><input type="radio" name="q14" value="c"> 30</label>
+ </div>
+
+ <div class="question" data-q="15">
+  <div class="qmeta">Pyetja 15 • Pjesëtimi i numrave dhjetorë</div>
+  <strong>15. Sa është 12,6 : 0,3?</strong>
+  <label class="option"><input type="radio" name="q15" value="a"> 4,2</label>
+  <label class="option"><input type="radio" name="q15" value="b"> 42</label>
+  <label class="option"><input type="radio" name="q15" value="c"> 420</label>
+ </div>
+
+ <div class="question" data-q="16">
+  <div class="qmeta">Pyetja 16 • Problem me veprime</div>
+  <strong>16. Një dyqan kishte 250 kg miell. Shiti 8 thasë me nga 12,5 kg secili. Sa kilogramë miell mbetën?</strong>
+  <label class="option"><input type="radio" name="q16" value="a"> 100 kg</label>
+  <label class="option"><input type="radio" name="q16" value="b"> 150 kg</label>
+  <label class="option"><input type="radio" name="q16" value="c"> 200 kg</label>
+ </div>
+
+ <div class="question" data-q="17">
+  <div class="qmeta">Pyetja 17 • Klasifikimi i shumëkëndëshave</div>
+  <strong>17. Cili pohim për një katror është i saktë?</strong>
+  <label class="option"><input type="radio" name="q17" value="a"> Ka katër brinjë të barabarta dhe katër kënde të drejta</label>
+  <label class="option"><input type="radio" name="q17" value="b"> Ka vetëm dy brinjë të barabarta</label>
+  <label class="option"><input type="radio" name="q17" value="c"> Ka pesë kënde</label>
+ </div>
+
+ <div class="question" data-q="18">
+  <div class="qmeta">Pyetja 18 • Trupat gjeometrikë</div>
+  <strong>18. Cili trup ka 5 faqe, 9 brinjë dhe 6 kulme?</strong>
+  <label class="option"><input type="radio" name="q18" value="a"> Kubi</label>
+  <label class="option"><input type="radio" name="q18" value="b"> Prizmi trekëndor</label>
+  <label class="option"><input type="radio" name="q18" value="c"> Piramida me bazë katrore</label>
+ </div>
+
+ <div class="question" data-q="19">
+  <div class="qmeta">Pyetja 19 • Këndet e trekëndëshit</div>
+  <strong>19. Dy kënde të një trekëndëshi janë 48° dhe 67°. Sa është këndi i tretë?</strong>
+  <label class="option"><input type="radio" name="q19" value="a"> 55°</label>
+  <label class="option"><input type="radio" name="q19" value="b"> 65°</label>
+  <label class="option"><input type="radio" name="q19" value="c"> 75°</label>
+ </div>
+
+ <div class="question" data-q="20">
+  <div class="qmeta">Pyetja 20 • Rrethi</div>
+  <strong>20. Një rreth ka diametër 18 cm. Sa është rrezja?</strong>
+  <label class="option"><input type="radio" name="q20" value="a"> 6 cm</label>
+  <label class="option"><input type="radio" name="q20" value="b"> 9 cm</label>
+  <label class="option"><input type="radio" name="q20" value="c"> 36 cm</label>
+ </div>
+</section>
+
+<section class="card">
+ <div class="level three">NIVELI III – I AVANCUAR | 10 pyetje | 30 pikë</div>
+ <p>Në këtë nivel kërkohet arsyetim, kombinim i njohurive dhe zgjidhje problemash me disa hapa.</p>
+
+ <div class="question" data-q="21">
+  <div class="qmeta">Pyetja 21 • Radha e veprimeve dhe numrat dhjetorë</div>
+  <strong>21. Gjej rezultatin: 18,6 − 2,4 × 3 + 1,2.</strong>
+  <label class="option"><input type="radio" name="q21" value="a"> 12,6</label>
+  <label class="option"><input type="radio" name="q21" value="b"> 15,0</label>
+  <label class="option"><input type="radio" name="q21" value="c"> 17,4</label>
+ </div>
+
+ <div class="question" data-q="22">
+  <div class="qmeta">Pyetja 22 • Përafrimi dhe llogaritja</div>
+  <strong>22. Një nxënës llogarit 498 × 21. Cili është rezultati i saktë?</strong>
+  <label class="option"><input type="radio" name="q22" value="a"> 10 458</label>
+  <label class="option"><input type="radio" name="q22" value="b"> 10 4580</label>
+  <label class="option"><input type="radio" name="q22" value="c"> 10 398</label>
+ </div>
+
+ <div class="question" data-q="23">
+  <div class="qmeta">Pyetja 23 • Pjesëtimi me mbetje dhe arsyetimi</div>
+  <strong>23. Në një aktivitet marrin pjesë 157 nxënës. Në çdo grup duhet të ketë 12 nxënës. Sa grupe të plota formohen dhe sa nxënës mbeten?</strong>
+  <label class="option"><input type="radio" name="q23" value="a"> 12 grupe dhe 13 nxënës</label>
+  <label class="option"><input type="radio" name="q23" value="b"> 13 grupe dhe 1 nxënës</label>
+  <label class="option"><input type="radio" name="q23" value="c"> 14 grupe dhe 1 nxënës</label>
+ </div>
+
+ <div class="question" data-q="24">
+  <div class="qmeta">Pyetja 24 • Vetitë e veprimeve</div>
+  <strong>24. Cila shprehje është e barabartë me 48 × 25?</strong>
+  <label class="option"><input type="radio" name="q24" value="a"> 48 × (100 : 4)</label>
+  <label class="option"><input type="radio" name="q24" value="b"> 48 + 25</label>
+  <label class="option"><input type="radio" name="q24" value="c"> 48 × 20 + 25</label>
+ </div>
+
+ <div class="question" data-q="25">
+  <div class="qmeta">Pyetja 25 • Pjesëtimi i numrave dhjetorë</div>
+  <strong>25. Një litar me gjatësi 8,4 m pritet në pjesë nga 0,7 m. Sa pjesë të tilla merren?</strong>
+  <label class="option"><input type="radio" name="q25" value="a"> 10</label>
+  <label class="option"><input type="radio" name="q25" value="b"> 12</label>
+  <label class="option"><input type="radio" name="q25" value="c"> 14</label>
+ </div>
+
+ <div class="question" data-q="26">
+  <div class="qmeta">Pyetja 26 • Këndet dhe trekëndëshi</div>
+  <strong>26. Këndet e një trekëndëshi janë në raportin 2 : 3 : 4. Cilat janë masat e tyre?</strong>
+  <label class="option"><input type="radio" name="q26" value="a"> 40°, 60°, 80°</label>
+  <label class="option"><input type="radio" name="q26" value="b"> 30°, 60°, 90°</label>
+  <label class="option"><input type="radio" name="q26" value="c"> 45°, 60°, 75°</label>
+ </div>
+
+ <div class="question" data-q="27">
+  <div class="qmeta">Pyetja 27 • Rrethi dhe diametri</div>
+  <strong>27. Rrethi A ka rreze 7,5 cm. Rrethi B ka diametër 12 cm. Sa më i madh është diametri i rrethit A?</strong>
+  <label class="option"><input type="radio" name="q27" value="a"> 2 cm</label>
+  <label class="option"><input type="radio" name="q27" value="b"> 3 cm</label>
+  <label class="option"><input type="radio" name="q27" value="c"> 4 cm</label>
+ </div>
+
+ <div class="question" data-q="28">
+  <div class="qmeta">Pyetja 28 • Hapja e trupave 3D</div>
+  <strong>28. Cili grup figurash mund të formojë zhvillimin e një piramide me bazë katrore?</strong>
+  <label class="option"><input type="radio" name="q28" value="a"> 1 katror dhe 4 trekëndësha</label>
+  <label class="option"><input type="radio" name="q28" value="b"> 6 katrorë të barabartë</label>
+  <label class="option"><input type="radio" name="q28" value="c"> 2 trekëndësha dhe 3 drejtkëndësha</label>
+ </div>
+
+ <div class="question" data-q="29">
+  <div class="qmeta">Pyetja 29 • Krahasimi i trupave</div>
+  <strong>29. Një trup ka 6 faqe katrore të barabarta, 12 brinjë dhe 8 kulme. Cili është?</strong>
+  <label class="option"><input type="radio" name="q29" value="a"> Kuboidi</label>
+  <label class="option"><input type="radio" name="q29" value="b"> Kubi</label>
+  <label class="option"><input type="radio" name="q29" value="c"> Prizmi trekëndor</label>
+ </div>
+
+ <div class="question" data-q="30">
+  <div class="qmeta">Pyetja 30 • Problem i kombinuar</div>
+  <strong>30. Një oborr drejtkëndor ka gjatësi 18 m dhe gjerësi 12 m. Përreth tij vendosen 3 radhë shiriti. Sa metra shirit duhen gjithsej?</strong>
+  <label class="option"><input type="radio" name="q30" value="a"> 60 m</label>
+  <label class="option"><input type="radio" name="q30" value="b"> 90 m</label>
+  <label class="option"><input type="radio" name="q30" value="c"> 180 m</label>
+ </div>
+
+</section>
+
+<section class="card">
+ <h2>📊 Përfundo testin</h2>
+ <p>Kontrollo nëse ke zgjedhur një alternativë për secilën pyetje. Testi korrigjohet vetëm pasi të jenë plotësuar të 30 pyetjet.</p>
+ <button type="button" class="green" onclick="finishExam()">Përfundo dhe shfaq rezultatin</button>
+ <button type="button" class="secondary" onclick="resetExam()">Pastro përgjigjet</button>
+
+ <div id="result" class="result">
+  <h3 id="resultTitle"></h3>
+  <p id="studentResult"></p>
+  <p id="scoreText"></p>
+  <p id="percentageText"></p>
+  <p id="levelText"></p>
+  <div id="resultDetails"></div>
+ </div>
+</section>
+
+</form>
+
+<section class="card">
+ <h2>📌 Skema orientuese e vlerësimit</h2>
+ <table style="width:100%;border-collapse:collapse">
+  <tr><th style="text-align:left;padding:9px;background:#eaf4fd">Pikët</th><th style="text-align:left;padding:9px;background:#eaf4fd">Vlerësimi</th></tr>
+  <tr><td style="padding:9px;border-bottom:1px solid #ddd">81–90</td><td style="padding:9px;border-bottom:1px solid #ddd">Shkëlqyeshëm</td></tr>
+  <tr><td style="padding:9px;border-bottom:1px solid #ddd">70–80</td><td style="padding:9px;border-bottom:1px solid #ddd">Shumë mirë</td></tr>
+  <tr><td style="padding:9px;border-bottom:1px solid #ddd">54–69</td><td style="padding:9px;border-bottom:1px solid #ddd">Mirë</td></tr>
+  <tr><td style="padding:9px;border-bottom:1px solid #ddd">45–53</td><td style="padding:9px;border-bottom:1px solid #ddd">Mjaftueshëm</td></tr>
+  <tr><td style="padding:9px">0–44</td><td style="padding:9px">Nevojitet përforcim</td></tr>
+ </table>
+ <p style="font-size:13px;color:#64758a">Kjo është skemë orientuese e këtij testi dhe nuk zëvendëson skemën zyrtare të vlerësimit të shkollës.</p>
+</section>
+
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë 6</a>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ Testi Përfundimtar – Matematikë Klasa 6
+</footer>
+
+<script>
+const answers={
+ q1:"b",q2:"b",q3:"b",q4:"a",q5:"b",
+ q6:"b",q7:"b",q8:"a",q9:"b",q10:"c",
+ q11:"a",q12:"a",q13:"a",q14:"b",q15:"b",
+ q16:"b",q17:"a",q18:"b",q19:"b",q20:"b",
+ q21:"a",q22:"a",q23:"b",q24:"a",q25:"b",
+ q26:"a",q27:"b",q28:"a",q29:"b",q30:"c"
+};
+
+const explanations={
+ q1:"398 është afërsisht 400 dhe 203 është afërsisht 200. Shuma është rreth 600.",
+ q2:"Pjesëtimi dhe shumëzimi kryhen nga e majta në të djathtë: 36 : 6 = 6 dhe 6 × 3 = 18.",
+ q3:"507 + 286 = 793.",
+ q4:"800 − 357 = 443.",
+ q5:"5 − (−3) = 8 gradë.",
+ q6:"24 × 13 = 24 × 10 + 24 × 3 = 240 + 72 = 312.",
+ q7:"864 : 24 = 36, sepse 24 × 36 = 864.",
+ q8:"947 = 6 × 157 + 5.",
+ q9:"2,5 × 4 = 10.",
+ q10:"Shumëkëndëshi me tetë brinjë quhet oktagon.",
+ q11:"Së pari kllapat: 5 + 2 = 7. Pastaj 6 × 7 = 42. Në fund 48 − 42 = 6.",
+ q12:"−8 + 13 = 5 dhe 5 − 6 = −1.",
+ q13:"25 × 16 = 25 × (10 + 6) = 250 + 150 = 400.",
+ q14:"7,5 × 0,4 = 3.",
+ q15:"12,6 : 0,3 = 126 : 3 = 42.",
+ q16:"8 × 12,5 = 100 kg. 250 − 100 = 150 kg.",
+ q17:"Katrori ka katër brinjë të barabarta dhe katër kënde të drejta.",
+ q18:"Prizmi trekëndor ka 5 faqe, 9 brinjë dhe 6 kulme.",
+ q19:"180° − (48° + 67°) = 65°.",
+ q20:"18 : 2 = 9 cm.",
+ q21:"Së pari 2,4 × 3 = 7,2. Pastaj 18,6 − 7,2 + 1,2 = 12,6.",
+ q22:"498 × 21 = 498 × 20 + 498 = 9960 + 498 = 10 458.",
+ q23:"157 : 12 = 13 me mbetje 1. Formohen 13 grupe të plota dhe mbetet 1 nxënës.",
+ q24:"100 : 4 = 25, prandaj 48 × (100 : 4) = 48 × 25.",
+ q25:"8,4 : 0,7 = 84 : 7 = 12 pjesë.",
+ q26:"2 + 3 + 4 = 9 pjesë. 180° : 9 = 20°. Këndet janë 40°, 60° dhe 80°.",
+ q27:"Diametri i parë është 2 × 7,5 = 15 cm. Diferenca është 15 − 12 = 3 cm.",
+ q28:"Piramida katrore ka një bazë katrore dhe katër faqe trekëndore.",
+ q29:"Kubi ka 6 faqe katrore të barabarta, 12 brinjë dhe 8 kulme.",
+ q30:"Perimetri është 2 × (18 + 12) = 60 m. Për 3 radhë duhen 3 × 60 = 180 m."
+};
+
+function updateProgress(){
+ let count=0;
+ for(let i=1;i<=30;i++){
+  if(document.querySelector('input[name="q'+i+'"]:checked')) count++;
+ }
+ document.getElementById("progressText").textContent="Përgjigjur: "+count+" nga 30 pyetje";
+ document.getElementById("progress").style.width=(count/30*100)+"%";
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(input=>{
+ input.addEventListener("change",updateProgress);
+});
+
+function finishExam(){
+ let unanswered=[];
+ for(let i=1;i<=30;i++){
+  if(!document.querySelector('input[name="q'+i+'"]:checked')) unanswered.push(i);
+ }
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+
+ if(unanswered.length){
+  document.getElementById("resultTitle").textContent="Testi nuk është plotësuar ende.";
+  document.getElementById("studentResult").textContent="Pyetjet pa përgjigje: "+unanswered.join(", ")+".";
+  document.getElementById("scoreText").textContent="Plotëso të gjitha pyetjet për të marrë rezultatin përfundimtar.";
+  document.getElementById("percentageText").textContent="";
+  document.getElementById("levelText").textContent="";
+  document.getElementById("resultDetails").innerHTML="";
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+  return;
+ }
+
+ let score=0;
+ let correct=[];
+ let wrong=[];
+
+ for(let i=1;i<=30;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked').value;
+  if(selected===answers["q"+i]){
+   score+=3;
+   correct.push(i);
+  }else{
+   wrong.push(i);
+  }
+ }
+
+ const percentage=Math.round(score/90*100);
+ let grade="";
+ let message="";
+
+ if(score>=81){grade="Shkëlqyeshëm";message="Ke treguar përvetësim shumë të mirë të njohurive."}
+ else if(score>=70){grade="Shumë mirë";message="Ke përvetësuar mirë pjesën më të madhe të temave."}
+ else if(score>=54){grade="Mirë";message="Ke njohuri të mira, por duhet të përforcosh disa koncepte."}
+ else if(score>=45){grade="Mjaftueshëm";message="Ke arritur disa rezultate bazë, por nevojitet më shumë ushtrim."}
+ else{grade="Nevojitet përforcim";message="Rikthehu te temat dhe puno hap pas hapi për të përmirësuar rezultatet."}
+
+ const name=document.getElementById("studentName").value.trim();
+
+ document.getElementById("resultTitle").textContent="Rezultati përfundimtar: "+grade;
+ document.getElementById("studentResult").textContent=name?"Nxënësi/ja: "+name:"Testi u përfundua.";
+ document.getElementById("scoreText").textContent="Pikët: "+score+" nga 90. Përgjigje të sakta: "+correct.length+" nga 30.";
+ document.getElementById("percentageText").textContent="Përqindja e suksesit: "+percentage+"%.";
+ document.getElementById("levelText").textContent=message;
+
+ let detail="";
+ if(wrong.length===0){
+  detail="<div class='correct-list'><strong>Urime!</strong> Të gjitha përgjigjet janë të sakta.</div>";
+ }else{
+  detail="<div class='wrong-list'><strong>Pyetjet për t'u rishikuar:</strong><br>";
+  wrong.forEach(n=>{
+   detail+="<p><strong>Pyetja "+n+":</strong> "+explanations["q"+n]+"</p>";
+  });
+  detail+="</div>";
+ }
+ document.getElementById("resultDetails").innerHTML=detail;
+ result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function resetExam(){
+ if(!confirm("A dëshiron t'i fshish të gjitha përgjigjet dhe të rifillosh testin?")) return;
+ document.getElementById("exam").reset();
+ document.getElementById("result").style.display="none";
+ updateProgress();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
