@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Zbulojmë hapjen e trupave gjeometrikë 3D nëpërmjet figurave 2D dhe simulimit interaktiv.">
+<title>Hapja e trupave 3D nëpërmjet figurave 2D – Zbulojmë | EDU SCIENCE</title>
+
+<style>
+:root{
+--navy:#102b50;
+--blue:#1677d2;
+--cyan:#45d6c5;
+--light:#eef6ff;
+--text:#24364b;
+--muted:#64748b;
+--border:#dce8f5;
+--green:#15966b;
+--red:#d94848;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#f4f8fc;
+color:var(--text);
+line-height:1.65;
+}
+header{
+background:var(--navy);
+color:white;
+padding:17px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+font-size:12px;
+color:#d1e5fa;
+border-left:3px solid var(--cyan);
+padding-left:10px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+background:linear-gradient(120deg,#102b50,#145c9d);
+color:white;
+padding:48px 7%;
+}
+.hero-content{max-width:1050px;margin:auto}
+.hero .label{
+display:inline-block;
+background:rgba(69,214,197,.16);
+color:#8ff5e6;
+padding:5px 13px;
+border-radius:20px;
+font-size:13px;
+font-weight:bold;
+}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:13px 0}
+.hero p{max-width:760px;color:#e0efff;margin:0}
+.container{max-width:1050px;margin:28px auto;padding:0 18px}
+.card{
+background:white;
+border:1px solid var(--border);
+border-radius:17px;
+padding:23px;
+margin-bottom:20px;
+box-shadow:0 8px 25px rgba(16,43,80,.09);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#145c9d;margin-bottom:8px}
+.info{
+background:#eaf5ff;
+border-left:5px solid var(--blue);
+padding:14px 17px;
+border-radius:9px;
+margin:15px 0;
+}
+.success{
+background:#e9f8f1;
+border-left:5px solid var(--green);
+padding:13px 16px;
+border-radius:9px;
+margin:13px 0;
+}
+.warning{
+background:#fff7e8;
+border-left:5px solid #e5a329;
+padding:13px 16px;
+border-radius:9px;
+margin:13px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px;
+}
+.diagram{
+background:#f7fbff;
+border:1px solid var(--border);
+border-radius:13px;
+padding:14px;
+text-align:center;
+}
+.diagram svg{width:100%;max-width:280px;height:170px}
+.diagram strong{display:block;color:var(--navy)}
+.diagram small{color:var(--muted)}
+.exercise{
+background:#f8fbff;
+border:1px solid var(--border);
+padding:17px;
+border-radius:12px;
+margin:13px 0;
+}
+.level{
+display:inline-block;
+padding:3px 10px;
+border-radius:15px;
+font-size:12px;
+font-weight:bold;
+margin-bottom:7px;
+}
+.easy{background:#e4f7ed;color:#14794f}
+.medium{background:#fff2d9;color:#946000}
+.hard{background:#fde8e8;color:#b52c2c}
+button{
+background:var(--blue);
+color:white;
+border:0;
+padding:10px 17px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+margin:5px 4px 5px 0;
+}
+button:hover{background:#105fae}
+button.secondary{background:var(--navy)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.answer{
+display:none;
+background:#eaf8f1;
+border-left:4px solid var(--green);
+padding:11px;
+border-radius:7px;
+margin-top:10px;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:10px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+.quiz-question{
+padding:15px;
+border:1px solid var(--border);
+border-radius:10px;
+margin:14px 0;
+background:#fbfdff;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.result{display:none;padding:15px;border-radius:10px;margin-top:15px;font-weight:bold}
+.back{
+display:inline-block;
+background:var(--navy);
+color:white;
+text-decoration:none;
+padding:11px 18px;
+border-radius:9px;
+font-weight:bold;
+}
+
+/* SIMULIMI INTERAKTIV */
+.simulator{
+background:linear-gradient(145deg,#edf6ff,#f8fbff);
+border:1px solid #cbdff2;
+border-radius:16px;
+padding:20px;
+margin-top:18px;
+}
+.sim-controls{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin:14px 0;
+}
+.sim-select{
+width:100%;
+max-width:340px;
+padding:12px;
+border:1px solid #b9cadd;
+border-radius:8px;
+font-size:15px;
+background:white;
+color:var(--navy);
+}
+.sim-stage{
+background:white;
+border:1px solid #d8e6f4;
+border-radius:14px;
+min-height:310px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+padding:15px;
+position:relative;
+}
+.net-board{
+width:100%;
+max-width:500px;
+height:270px;
+position:relative;
+}
+.net-face{
+position:absolute;
+left:50%;
+top:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-weight:bold;
+font-size:12px;
+color:#16436e;
+border:2px solid #145c9d;
+background:linear-gradient(145deg,#d9edff,#9bc9f2);
+box-shadow:0 3px 8px rgba(16,43,80,.12);
+transform:translate(-50%,-50%);
+transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .5s,background .4s;
+}
+.net-face.triangle{
+background:#b7ddfa;
+clip-path:polygon(50% 0,100% 100%,0 100%);
+border:0;
+outline:none;
+}
+.net-face.triangle:after{
+content:"";
+position:absolute;
+inset:0;
+border:2px solid #145c9d;
+clip-path:polygon(50% 0,100% 100%,0 100%);
+pointer-events:none;
+}
+.sim-caption{
+text-align:center;
+color:var(--navy);
+font-weight:bold;
+margin:12px 0 4px;
+}
+.sim-status{
+text-align:center;
+font-size:14px;
+color:var(--muted);
+min-height:24px;
+}
+.sim-legend{
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+font-size:12px;
+color:var(--muted);
+margin-top:12px;
+}
+.dot{
+display:inline-block;
+width:11px;
+height:11px;
+border-radius:3px;
+margin-right:5px;
+}
+.dot-blue{background:#9bc9f2}
+.dot-cyan{background:#45d6c5}
+@media(max-width:600px){
+header{padding:15px}
+nav{gap:10px}
+.hero{padding:35px 20px}
+.card{padding:17px}
+table{font-size:12px}
+th,td{padding:7px 4px}
+.sim-stage{min-height:280px;padding:5px}
+.net-board{transform:scale(.78);transform-origin:center}
+}
+footer{
+background:var(--navy);
+color:#d7e8fa;
+text-align:center;
+padding:23px;
+margin-top:35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="logo">EDU <span>SCIENCE</span></div>
+<div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+</div>
+<nav>
+<a href="index.html">⌂ Kryefaqja</a>
+<a href="fizike.html">Fizikë</a>
+<a href="matematike.html">Matematikë</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<span class="label">MATEMATIKË • KLASA 6 • TEMA 33</span>
+<h1>Hapja e trupave (3D) nëpërmjet figurave (2D) – Zbulojmë</h1>
+<p>
+Si mund ta shndërrojmë një trup gjeometrik në një figurë të sheshtë?
+Eksplorojmë zhvillimet e trupave dhe zbulojmë si ndërtohen ato me palosje.
+</p>
+</div>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>🎯 Situata e të nxënit</h2>
+<p>
+Marrim një kuti kartoni në formë kubi. Nëse e presim me kujdes përgjatë disa
+brinjëve dhe e shpalosim, kutia mund të hapet dhe të shtrihet mbi tavolinë.
+Ajo që shohim është një grup katrorësh të bashkuar.
+</p>
+<div class="info">
+<strong>Pyetja kërkimore:</strong> Si mund të paraqesim një trup 3D në planin
+2D pa humbur lidhjen ndërmjet faqeve të tij?
+</div>
+</section>
+
+<section class="card">
+<h2>🎯 Rezultatet e të nxënit</h2>
+<p><strong>Niveli bazë:</strong> Dallon figurat 2D që formojnë faqet e një trupi 3D.</p>
+<p><strong>Niveli mesatar:</strong> Identifikon zhvillime të mundshme të kubit dhe trupave të tjerë të thjeshtë.</p>
+<p><strong>Niveli i avancuar:</strong> Arsyeton nëse një grup figurash të bashkuara mund të paloset për të formuar një trup të caktuar.</p>
+</section>
+
+<!-- SIMULIMI I RI -->
+<section class="card" id="simulimi">
+<h2>🎮 Laboratori interaktiv: Hape trupin gjeometrik!</h2>
+<p>
+Zgjidh një trup gjeometrik dhe shiko si faqet e tij shpalosen në plan.
+Vëzhgo figurat që formojnë zhvillimin dhe numëroji ato.
+</p>
+
+<div class="simulator">
+<label for="solidChoice"><strong>Zgjidh trupin gjeometrik:</strong></label>
+<br><br>
+<select class="sim-select" id="solidChoice">
+<option value="cube">Kubi</option>
+<option value="cuboid">Kuboidi</option>
+<option value="pyramid">Piramida me bazë katrore</option>
+<option value="prism">Prizmi trekëndor</option>
+</select>
+
+<div class="sim-controls">
+<button type="button" id="openBtn" onclick="openSolid()">↗ Hap trupin</button>
+<button type="button" class="secondary" id="closeBtn" onclick="closeSolid()">↶ Mbyll trupin</button>
+<button type="button" class="secondary" onclick="resetSolid()">⟲ Rivendos</button>
+</div>
+
+<div class="sim-stage">
+<div class="net-board" id="netBoard" aria-label="Simulimi i zhvillimit të trupit gjeometrik"></div>
+</div>
+
+<div class="sim-caption" id="simCaption">Kubi – i mbyllur</div>
+<div class="sim-status" id="simStatus">Shtyp “Hap trupin” për të parë zhvillimin.</div>
+
+<div class="sim-legend">
+<span><i class="dot dot-blue"></i>Faqet e trupit</span>
+<span><i class="dot dot-cyan"></i>Figurat në zhvillim</span>
+</div>
+
+<div class="info" id="simInfo">
+Kubi ka 6 faqe katrore të barabarta. Gjatë hapjes, faqet vendosen në plan.
+</div>
+</div>
+
+<div class="warning">
+<strong>Vëzhgo me kujdes:</strong> Simulimi paraqet shpalosjen skematike të
+faqeve në plan. Pozicionet e figurave tregojnë lidhjen e tyre në zhvillim.
+</div>
+
+<h3>Pyetje pas simulimit</h3>
+<ol>
+<li>Sa figura shikon pasi hapet kubi?</li>
+<li>Çfarë forme kanë faqet e kubit?</li>
+<li>Sa trekëndësha shfaqen në zhvillimin e piramidës?</li>
+<li>Sa drejtkëndësha dhe sa trekëndësha shfaqen te prizmi trekëndor?</li>
+<li>Pse faqet duhet të jenë të lidhura në mënyrën e duhur?</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>1. Çfarë është zhvillimi i një trupi?</h2>
+<p>
+<strong>Zhvillimi i një trupi gjeometrik</strong> është paraqitja e faqeve të tij
+të shpalosura në një plan. Ai përbëhet nga figura 2D që lidhen përgjatë brinjëve
+dhe mund të palosen për të formuar trupin 3D.
+</p>
+<div class="info">
+Kur një trup hapet, faqet e tij nuk zhduken dhe nuk ndryshojnë formë.
+Ato thjesht ndryshojnë pozicion dhe vendosen në një plan.
+</div>
+</section>
+
+<section class="card">
+<h2>2. Zhvillimi i kubit</h2>
+<p>
+Kubi ka gjashtë faqe katrore të barabarta. Prandaj zhvillimi i tij përbëhet
+nga gjashtë katrorë të barabartë të vendosur në një plan.
+</p>
+<div class="diagram">
+<svg viewBox="0 0 300 220">
+<g fill="#cfe7ff" stroke="#145c9d" stroke-width="2">
+<rect x="110" y="10" width="55" height="55"/>
+<rect x="110" y="65" width="55" height="55"/>
+<rect x="55" y="65" width="55" height="55"/>
+<rect x="165" y="65" width="55" height="55"/>
+<rect x="110" y="120" width="55" height="55"/>
+<rect x="110" y="175" width="55" height="0"/>
+</g>
+<rect x="110" y="175" width="55" height="0" fill="#d8edff"/>
+</svg>
+<strong>Gjashtë katrorë të barabartë</strong>
+<small>Skemë e zhvillimit të kubit. Shih edhe simulimin interaktiv më sipër.</small>
+</div>
+<div class="info">
+<strong>Mbaj mend:</strong> Zhvillimi i kubit duhet të përmbajë saktësisht
+6 katrorë të barabartë.
+</div>
+</section>
+
+<section class="card">
+<h2>3. Zhvillimi i kuboidit</h2>
+<p>
+Kuboidi ka gjashtë faqe drejtkëndore. Faqet përballë janë të barabarta.
+Nëse kuboidi ka përmasa a, b dhe c, çiftet e faqeve kanë përmasa:
+</p>
+<ul>
+<li>Dy faqe me përmasa a × b;</li>
+<li>Dy faqe me përmasa a × c;</li>
+<li>Dy faqe me përmasa b × c.</li>
+</ul>
+<div class="info">
+Zhvillimi i kuboidit duhet të përmbajë gjashtë drejtkëndësha të vendosur
+në mënyrë të përshtatshme që pas palosjes të formohet kuboidi.
+</div>
+</section>
+
+<section class="card">
+<h2>4. Zhvillimi i piramidës me bazë katrore</h2>
+<p>
+Piramida me bazë katrore ka një bazë katrore dhe katër faqe anësore trekëndore.
+Prandaj zhvillimi i saj përbëhet nga:
+</p>
+<ul>
+<li>1 katror;</li>
+<li>4 trekëndësha të bashkuar me anët e katrorit.</li>
+</ul>
+<div class="info">
+Në simulim vëzhgo se si katër trekëndëshat vendosen rreth katrorit
+dhe si mund të palosen për të formuar piramidën.
+</div>
+</section>
+
+<section class="card">
+<h2>5. Zhvillimi i prizmit trekëndor</h2>
+<p>
+Prizmi trekëndor ka dy baza trekëndore të barabarta dhe tri faqe anësore
+drejtkëndore. Zhvillimi i tij përmban:
+</p>
+<ul>
+<li>2 trekëndësha të barabartë;</li>
+<li>3 drejtkëndësha.</li>
+</ul>
+<div class="info">
+Në simulim numëro pesë faqet: dy trekëndëshat dhe tri drejtkëndëshat.
+</div>
+</section>
+
+<section class="card">
+<h2>6. A mund të hapen të gjithë trupat në të njëjtën mënyrë?</h2>
+<p>
+Trupat me faqe të sheshta mund të paraqiten me zhvillime të përbëra nga
+figurat që formojnë faqet e tyre.
+</p>
+<p>
+Cilindri mund të paraqitet me dy rrathë dhe një drejtkëndësh:
+dy rrathët janë bazat, ndërsa drejtkëndëshi formon sipërfaqen anësore
+kur mbështillet.
+</p>
+<p>
+Koni mund të paraqitet me një rreth për bazën dhe një sektor rrethor
+për sipërfaqen anësore.
+</p>
+<p>
+Sfera nuk ka një zhvillim të thjeshtë e të saktë në plan që të shpalosë
+tërë sipërfaqen e saj pa deformim ose prerje të posaçme.
+</p>
+</section>
+
+<section class="card">
+<h2>7. Ushtrime të zgjidhura</h2>
+
+<div class="exercise">
+<span class="level easy">Niveli bazë</span>
+<h3>Ushtrimi 1</h3>
+<p>Sa katrorë të barabartë duhen për të formuar zhvillimin e kubit?</p>
+<p><strong>Zgjidhja:</strong> Kubi ka 6 faqe dhe secila është katror.</p>
+<div class="success">Përgjigjja: Duhen 6 katrorë të barabartë.</div>
+</div>
+
+<div class="exercise">
+<span class="level medium">Niveli mesatar</span>
+<h3>Ushtrimi 2</h3>
+<p>Një zhvillim i piramidës me bazë katrore ka sa figura gjithsej?</p>
+<p><strong>Zgjidhja:</strong> 1 katror + 4 trekëndësha = 5 figura.</p>
+<div class="success">Përgjigjja: 5 figura gjithsej.</div>
+</div>
+
+<div class="exercise">
+<span class="level medium">Niveli mesatar</span>
+<h3>Ushtrimi 3</h3>
+<p>Sa drejtkëndësha dhe sa trekëndësha ka zhvillimi i prizmit trekëndor?</p>
+<p><strong>Zgjidhja:</strong> Prizmi ka tri faqe anësore drejtkëndore dhe dy baza trekëndore.</p>
+<div class="success">Përgjigjja: 3 drejtkëndësha dhe 2 trekëndësha.</div>
+</div>
+
+<div class="exercise">
+<span class="level hard">Niveli i avancuar</span>
+<h3>Ushtrimi 4</h3>
+<p>
+Një nxënës vizaton 6 katrorë të barabartë të bashkuar në një rresht.
+A formojnë ata zhvillimin e kubit?
+</p>
+<p><strong>Arsyetimi:</strong> Jo. Kur palosen, gjashtë katrorët e vendosur në një rresht nuk mund të formojnë faqet e kubit në pozicionet e duhura.</p>
+<div class="success">Përgjigjja: Jo, ky rresht nuk është zhvillim i kubit.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Ushtrime për përforcim</h2>
+
+<div class="exercise">
+<span class="level easy">Niveli bazë</span>
+<p><strong>1.</strong> Zhvillimi i kubit përbëhet nga sa katrorë?</p>
+<button onclick="toggle('r1')">Shfaq përgjigjen</button>
+<div class="answer" id="r1">6 katrorë të barabartë.</div>
+</div>
+
+<div class="exercise">
+<span class="level easy">Niveli bazë</span>
+<p><strong>2.</strong> Cila figurë formon bazën e piramidës me bazë katrore?</p>
+<button onclick="toggle('r2')">Shfaq përgjigjen</button>
+<div class="answer" id="r2">Katrori.</div>
+</div>
+
+<div class="exercise">
+<span class="level medium">Niveli mesatar</span>
+<p><strong>3.</strong> Sa figura përmban zhvillimi i prizmit trekëndor?</p>
+<button onclick="toggle('r3')">Shfaq përgjigjen</button>
+<div class="answer" id="r3">5 figura: 2 trekëndësha dhe 3 drejtkëndësha.</div>
+</div>
+
+<div class="exercise">
+<span class="level medium">Niveli mesatar</span>
+<p><strong>4.</strong> Cilat figura formojnë zhvillimin e një cilindri?</p>
+<button onclick="toggle('r4')">Shfaq përgjigjen</button>
+<div class="answer" id="r4">Dy rrathë dhe një drejtkëndësh.</div>
+</div>
+
+<div class="exercise">
+<span class="level hard">Niveli i avancuar</span>
+<p><strong>5.</strong> Pse nuk mund të jetë zhvillim i kubit një figurë me pesë katrorë?</p>
+<button onclick="toggle('r5')">Shfaq përgjigjen</button>
+<div class="answer" id="r5">Sepse kubi ka gjashtë faqe katrore. Zhvillimi i tij duhet të përmbajë gjashtë katrorë.</div>
+</div>
+
+<div class="exercise">
+<span class="level hard">Niveli i avancuar</span>
+<p><strong>6.</strong> Një zhvillim përmban 1 katror dhe 4 trekëndësha. Cilin trup mund të formojë?</p>
+<button onclick="toggle('r6')">Shfaq përgjigjen</button>
+<div class="answer" id="r6">Mund të formojë një piramidë me bazë katrore, nëse trekëndëshat janë të lidhur në mënyrë të përshtatshme me katrorin.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>9. Testo njohuritë</h2>
+<p>Zgjidh alternativën e saktë. Çdo pyetje vlen 2 pikë.</p>
+<form id="quiz">
+
+<div class="quiz-question">
+<strong>1. Çfarë është zhvillimi i një trupi?</strong>
+<label><input type="radio" name="q1" value="a"> A) Paraqitja e faqeve të tij të shpalosura në plan</label>
+<label><input type="radio" name="q1" value="b"> B) Vetëm vizatimi i bazës</label>
+<label><input type="radio" name="q1" value="c"> C) Një trup tjetër gjeometrik</label>
+</div>
+
+<div class="quiz-question">
+<strong>2. Sa katrorë të barabartë ka zhvillimi i kubit?</strong>
+<label><input type="radio" name="q2" value="a"> A) 4</label>
+<label><input type="radio" name="q2" value="b"> B) 5</label>
+<label><input type="radio" name="q2" value="c"> C) 6</label>
+</div>
+
+<div class="quiz-question">
+<strong>3. Zhvillimi i piramidës me bazë katrore përmban:</strong>
+<label><input type="radio" name="q3" value="a"> A) 2 katrorë dhe 4 trekëndësha</label>
+<label><input type="radio" name="q3" value="b"> B) 1 katror dhe 4 trekëndësha</label>
+<label><input type="radio" name="q3" value="c"> C) 1 trekëndësh dhe 4 katrorë</label>
+</div>
+
+<div class="quiz-question">
+<strong>4. Zhvillimi i prizmit trekëndor përmban:</strong>
+<label><input type="radio" name="q4" value="a"> A) 2 trekëndësha dhe 3 drejtkëndësha</label>
+<label><input type="radio" name="q4" value="b"> B) 3 trekëndësha dhe 2 drejtkëndësha</label>
+<label><input type="radio" name="q4" value="c"> C) 6 katrorë</label>
+</div>
+
+<div class="quiz-question">
+<strong>5. Cilat figura formojnë zhvillimin e cilindrit?</strong>
+<label><input type="radio" name="q5" value="a"> A) 1 katror dhe 4 trekëndësha</label>
+<label><input type="radio" name="q5" value="b"> B) 2 rrathë dhe 1 drejtkëndësh</label>
+<label><input type="radio" name="q5" value="c"> C) 6 katrorë</label>
+</div>
+
+<div class="quiz-question">
+<strong>6. Cila figurë formon sipërfaqen anësore të konit?</strong>
+<label><input type="radio" name="q6" value="a"> A) Drejtkëndëshi</label>
+<label><input type="radio" name="q6" value="b"> B) Katrori</label>
+<label><input type="radio" name="q6" value="c"> C) Sektori rrethor</label>
+</div>
+
+<div class="quiz-question">
+<strong>7. A është çdo grup prej gjashtë katrorësh zhvillim i kubit?</strong>
+<label><input type="radio" name="q7" value="a"> A) Po, gjithmonë</label>
+<label><input type="radio" name="q7" value="b"> B) Jo, duhet të paloset pa mbivendosje dhe të formojë kubin</label>
+<label><input type="radio" name="q7" value="c"> C) Po, nëse katrorët kanë ngjyra të ndryshme</label>
+</div>
+
+<div class="quiz-question">
+<strong>8. Sa figura gjithsej ka zhvillimi i piramidës me bazë katrore?</strong>
+<label><input type="radio" name="q8" value="a"> A) 5</label>
+<label><input type="radio" name="q8" value="b"> B) 6</label>
+<label><input type="radio" name="q8" value="c"> C) 8</label>
+</div>
+
+<div class="quiz-question">
+<strong>9. Cili trup nuk ka zhvillim të thjeshtë e të saktë në plan pa deformim?</strong>
+<label><input type="radio" name="q9" value="a"> A) Kubi</label>
+<label><input type="radio" name="q9" value="b"> B) Kuboidi</label>
+<label><input type="radio" name="q9" value="c"> C) Sfera</label>
+</div>
+
+<div class="quiz-question">
+<strong>10. Pse zhvillimi i trupit duhet të ketë faqet e vendosura saktë?</strong>
+<label><input type="radio" name="q10" value="a"> A) Që trupi të paloset dhe të formohet pa mbivendosje</label>
+<label><input type="radio" name="q10" value="b"> B) Që të ketë sa më shumë ngjyra</label>
+<label><input type="radio" name="q10" value="c"> C) Që të mos ketë brinjë</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" onclick="resetQuiz()">Rifillo testin</button>
+<div id="result" class="result"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>10. Përmbledhje</h2>
+<ul>
+<li>Zhvillimi i trupit paraqet faqet e tij të shpalosura në plan.</li>
+<li>Zhvillimi i kubit ka 6 katrorë të barabartë.</li>
+<li>Zhvillimi i kuboidit ka 6 drejtkëndësha të vendosur në mënyrë të përshtatshme.</li>
+<li>Zhvillimi i piramidës me bazë katrore ka 1 katror dhe 4 trekëndësha.</li>
+<li>Zhvillimi i prizmit trekëndor ka 2 trekëndësha dhe 3 drejtkëndësha.</li>
+<li>Zhvillimi i cilindrit ka 2 rrathë dhe 1 drejtkëndësh.</li>
+<li>Zhvillimi i konit ka 1 rreth dhe 1 sektor rrethor.</li>
+<li>Jo çdo grup figurash të bashkuara mund të paloset për të formuar trupin e dëshiruar.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>🏠 Detyrë shtëpie</h2>
+<ol>
+<li>Vizato zhvillimin e një kubi me gjashtë katrorë të barabartë.</li>
+<li>Vizato zhvillimin e një piramide me bazë katrore.</li>
+<li>Shkruaj emrat e figurave 2D që formojnë zhvillimin e prizmit trekëndor.</li>
+<li>Ndërto një kub prej kartoni dhe fotografoje para dhe pas palosjes.</li>
+<li>Shpjego pse jo çdo vendosje e gjashtë katrorëve formon zhvillimin e kubit.</li>
+</ol>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+</div>
+
+</main>
+
+<footer>
+<strong>EDU SCIENCE</strong><br>
+Shkenca përmes dijes dhe teknologjisë
+</footer>
+
+<script>
+/* SIMULIMI INTERAKTIV */
+
+const simulations={
+cube:{
+title:"Kubi",
+closed:"Kubi – i mbyllur",
+open:"Zhvillimi i kubit – 6 katrorë",
+info:"Kubi ka 6 faqe katrore të barabarta. Zhvillimi i tij përmban 6 katrorë.",
+faces:[
+{type:"square",x:0,y:0,w:72,h:72,net:[0,0]},
+{type:"square",x:0,y:0,w:72,h:72,net:[0,-72]},
+{type:"square",x:0,y:0,w:72,h:72,net:[0,72]},
+{type:"square",x:0,y:0,w:72,h:72,net:[-72,0]},
+{type:"square",x:0,y:0,w:72,h:72,net:[72,0]},
+{type:"square",x:0,y:0,w:72,h:72,net:[0,144]}
+]
+},
+cuboid:{
+title:"Kuboidi",
+closed:"Kuboidi – i mbyllur",
+open:"Zhvillimi i kuboidit – 6 drejtkëndësha",
+info:"Kuboidi ka 6 faqe drejtkëndore. Faqet përballë janë të barabarta.",
+faces:[
+{type:"rect",w:100,h:58,net:[0,0]},
+{type:"rect",w:100,h:58,net:[0,-58]},
+{type:"rect",w:100,h:58,net:[0,58]},
+{type:"rect",w:58,h:58,net:[-100,0]},
+{type:"rect",w:58,h:58,net:[100,0]},
+{type:"rect",w:100,h:58,net:[0,116]}
+]
+},
+pyramid:{
+title:"Piramida me bazë katrore",
+closed:"Piramida – e mbyllur",
+open:"Zhvillimi i piramidës – 1 katror dhe 4 trekëndësha",
+info:"Piramida me bazë katrore ka 1 bazë katrore dhe 4 faqe trekëndore.",
+faces:[
+{type:"square",w:75,h:75,net:[0,0]},
+{type:"triangle",w:75,h:75,net:[0,-75]},
+{type:"triangle",w:75,h:75,net:[0,75]},
+{type:"triangle",w:75,h:75,net:[-75,0]},
+{type:"triangle",w:75,h:75,net:[75,0]}
+]
+},
+prism:{
+title:"Prizmi trekëndor",
+closed:"Prizmi trekëndor – i mbyllur",
+open:"Zhvillimi i prizmit – 3 drejtkëndësha dhe 2 trekëndësha",
+info:"Prizmi trekëndor ka 3 faqe drejtkëndore dhe 2 baza trekëndore.",
+faces:[
+{type:"rect",w:90,h:62,net:[0,0]},
+{type:"rect",w:90,h:62,net:[0,-62]},
+{type:"rect",w:90,h:62,net:[0,62]},
+{type:"triangle",w:90,h:62,net:[-90,0]},
+{type:"triangle",w:90,h:62,net:[90,0]}
+]
+}
+};
+
+let isOpen=false;
+let currentShape="cube";
+
+function renderSimulation(){
+ const board=document.getElementById("netBoard");
+ const data=simulations[currentShape];
+ board.innerHTML="";
+
+ data.faces.forEach((face,index)=>{
+  const el=document.createElement("div");
+  el.className="net-face "+face.type;
+  el.style.width=(face.w||72)+"px";
+  el.style.height=(face.h||72)+"px";
+  el.textContent=face.type==="triangle"?"T"+(index):"F"+(index+1);
+  el.style.zIndex=String(index+1);
+  el.dataset.x=face.net[0];
+  el.dataset.y=face.net[1];
+  board.appendChild(el);
+ });
+
+ applySimulationState();
+}
+
+function applySimulationState(){
+ const data=simulations[currentShape];
+ const faces=document.querySelectorAll(".net-face");
+
+ faces.forEach((face)=>{
+  if(isOpen){
+   const x=Number(face.dataset.x);
+   const y=Number(face.dataset.y);
+   face.style.transform="translate(calc(-50% + "+x+"px),calc(-50% + "+y+"px))";
+   face.style.opacity="1";
+   face.style.background=face.classList.contains("triangle")
+    ? "#a9d9f5"
+    : "linear-gradient(145deg,#d9f7f3,#8de0d4)";
+  }else{
+   face.style.transform="translate(-50%,-50%) scale(.82)";
+   face.style.opacity="1";
+   face.style.background=face.classList.contains("triangle")
+    ? "#b7ddfa"
+    : "linear-gradient(145deg,#d9edff,#9bc9f2)";
+  }
+ });
+
+ document.getElementById("simCaption").textContent=
+  isOpen?data.open:data.closed;
+
+ document.getElementById("simStatus").textContent=
+  isOpen
+  ?"Trupi u hap! Vëzhgo figurat 2D që formojnë faqet e tij."
+  :"Trupi është i mbyllur. Shtyp butonin për ta shpalosur.";
+
+ document.getElementById("simInfo").textContent=data.info;
+}
+
+function openSolid(){
+ isOpen=true;
+ applySimulationState();
+}
+
+function closeSolid(){
+ isOpen=false;
+ applySimulationState();
+}
+
+function resetSolid(){
+ isOpen=false;
+ document.getElementById("solidChoice").value=currentShape;
+ renderSimulation();
+}
+
+document.getElementById("solidChoice").addEventListener("change",function(){
+ currentShape=this.value;
+ isOpen=false;
+ renderSimulation();
+});
+
+renderSimulation();
+
+/* PËRGJIGJET E USHTRIMEVE */
+function toggle(id){
+ const el=document.getElementById(id);
+ if(el) el.style.display=el.style.display==="block"?"none":"block";
+}
+
+/* TESTI */
+const answers={
+q1:"a",q2:"c",q3:"b",q4:"a",q5:"b",
+q6:"c",q7:"b",q8:"a",q9:"c",q10:"a"
+};
+
+function checkQuiz(){
+ let score=0,answered=0;
+ const total=Object.keys(answers).length;
+
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===answers[q])score+=2;
+  }
+ }
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+
+ if(answered<total){
+  result.style.background="#fff4dc";
+  result.style.color="#805500";
+  result.textContent="Ke plotësuar "+answered+" nga "+total+
+  " pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin përfundimtar.";
+  return;
+ }
+
+ let message="";
+ if(score>=18)message="Shkëlqyeshëm! E ke kuptuar shumë mirë temën.";
+ else if(score>=14)message="Mirë! Rishiko disa koncepte dhe provo përsëri.";
+ else if(score>=10)message="Ke njohuri bazë. Nevojitet më shumë ushtrim.";
+ else message="Rikthehu te shpjegimi dhe puno përsëri me shembujt.";
+
+ result.style.background=score>=14?"#e8f8ef":"#fff0ed";
+ result.style.color=score>=14?"#14794f":"#a52e2e";
+ result.innerHTML="Rezultati yt: "+score+" / 20 pikë.<br>"+message;
+}
+
+function resetQuiz(){
+ const result=document.getElementById("result");
+ result.style.display="none";
+ result.textContent="";
+}
+</script>
+
+</body>
+</html>
