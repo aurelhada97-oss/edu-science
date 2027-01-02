@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pjesëtimi i numrave treshifrorë me numra dyshifrorë. Shpjegime hap pas hapi, shembuj, simulime dhe ushtrime për klasën e 6-të.">
+<title>Pjesëtimi i numrave treshifrorë me dyshifrorë | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef6ff;
+ --text:#26374e;
+ --green:#16845b;
+ --red:#d94b4b;
+ --orange:#e8a23b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f3f7fc;
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#1769b4);
+ color:white;
+ padding:45px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"÷  ×  =  ²";
+ position:absolute;
+ right:4%;
+ top:15px;
+ font-size:72px;
+ color:#ffffff19;
+ font-weight:bold;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:12px 0}
+.hero p{font-size:17px;max-width:700px}
+.tag{
+ background:var(--cyan);
+ color:var(--navy);
+ padding:5px 13px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:17px;
+ margin-bottom:22px;
+ box-shadow:0 5px 20px #102b5010;
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:#155e9e}
+.highlight{
+ background:#eaf7ff;
+ border-left:5px solid var(--blue);
+ padding:15px 18px;
+ border-radius:9px;
+ margin:15px 0;
+}
+.formula{
+ background:var(--navy);
+ color:white;
+ text-align:center;
+ padding:17px;
+ border-radius:12px;
+ font-size:24px;
+ font-weight:bold;
+ margin:15px 0;
+}
+.example{
+ background:#f7faff;
+ border:1px solid #dce9f7;
+ padding:17px;
+ border-radius:12px;
+ margin:14px 0;
+}
+.math{
+ text-align:center;
+ color:#145a99;
+ font-size:21px;
+ font-weight:bold;
+ margin:10px 0;
+}
+.steps{padding-left:23px}
+.steps li{margin:7px 0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.level{
+ background:#fbfdff;
+ border:1px solid #dce8f5;
+ border-radius:13px;
+ padding:17px;
+}
+.level h3{margin-top:0}
+.basic{border-top:5px solid #45b88a}
+.middle{border-top:5px solid var(--orange)}
+.advanced{border-top:5px solid #8b78d8}
+button{
+ border:0;
+ border-radius:9px;
+ padding:11px 17px;
+ background:var(--blue);
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 4px 5px 0;
+}
+button:hover{filter:brightness(.92)}
+input{
+ padding:10px;
+ border:1px solid #b9cce0;
+ border-radius:8px;
+ font-size:16px;
+ max-width:100%;
+}
+.question{border-bottom:1px solid #e2eaf3;padding:13px 0}
+.correct{color:var(--green);font-weight:bold}
+.wrong{color:var(--red);font-weight:bold}
+.simulation{
+ background:#f0f8ff;
+ border:1px solid #cfe4f8;
+ padding:20px;
+ border-radius:13px;
+}
+.small{font-size:14px;color:#5c6d82}
+.calc{
+ max-width:430px;
+ background:var(--navy);
+ padding:18px;
+ border-radius:15px;
+}
+.calc-display{
+ width:100%;
+ background:#eaf5ff;
+ color:var(--navy);
+ text-align:right;
+ font-size:25px;
+ padding:14px;
+ margin-bottom:10px;
+}
+.calc-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+}
+.calc-grid button{margin:0;background:#2268a7}
+.calc-grid .operator{background:#159b9a}
+.calc-grid .clear{background:#c44b4b}
+footer{
+ text-align:center;
+ padding:25px;
+ color:white;
+ background:var(--navy);
+ margin-top:35px;
+}
+.back{
+ display:inline-block;
+ text-decoration:none;
+ color:white;
+ background:var(--blue);
+ padding:10px 16px;
+ border-radius:9px;
+ font-weight:bold;
+}
+@media(max-width:600px){
+ header{padding:14px 5%}
+ .hero{padding:35px 6%}
+ .card{padding:18px}
+ nav{gap:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-6.html">Klasa 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <span class="tag">MATEMATIKË · KLASA 6 · ZBULOJMË</span>
+  <h1>Pjesëtimi i numrave treshifrorë me numra dyshifrorë</h1>
+  <p>Mëso si të pjesëtosh numra treshifrorë me numra dyshifrorë, duke përdorur shumëzimin, vlerësimin dhe hapa të qartë.</p>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Situata e të nxënit</h2>
+ <p>Një shkollë ka marrë 360 fletore. Ato duhet të ndahen në mënyrë të barabartë në 12 klasa.</p>
+ <p>Sa fletore do të marrë secila klasë?</p>
+ <div class="formula">360 ÷ 12 = ?</div>
+ <p>Për ta zgjidhur, duhet të gjejmë numrin që, kur shumëzohet me 12, jep 360.</p>
+ <div class="math">12 × ? = 360</div>
+ <p>Pra, pjesëtimi lidhet ngushtë me shumëzimin.</p>
+</section>
+
+<section class="card">
+ <h2>🎯 Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="level basic">
+   <h3>Niveli I – Bazë</h3>
+   <ul>
+    <li>Shpjegon kuptimin e pjesëtimit.</li>
+    <li>Gjen herësin duke përdorur shumëzimin.</li>
+    <li>Pjesëton numra të thjeshtë treshifrorë me dyshifrorë.</li>
+   </ul>
+  </div>
+  <div class="level middle">
+   <h3>Niveli II – Mesatar</h3>
+   <ul>
+    <li>Kryen pjesëtimin me metodën e shtyllës.</li>
+    <li>Kontrollon rezultatin me shumëzim.</li>
+    <li>Zgjidh problema me pjesëtim.</li>
+   </ul>
+  </div>
+  <div class="level advanced">
+   <h3>Niveli III – I avancuar</h3>
+   <ul>
+    <li>Vlerëson herësin para llogaritjes.</li>
+    <li>Analizon gabimet në pjesëtim.</li>
+    <li>Zgjidh problema me disa hapa.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>1. Çfarë është pjesëtimi?</h2>
+ <p>Pjesëtimi është veprimi me të cilin ndajmë një sasi në pjesë të barabarta ose gjejmë sa herë përmbahet një numër te një numër tjetër.</p>
+
+ <div class="example">
+  <h3>Shembull: 120 ÷ 10</h3>
+  <p>Kemi 120 lapsa dhe duam t'i ndajmë në 10 kuti, në mënyrë të barabartë.</p>
+  <div class="math">120 ÷ 10 = 12</div>
+  <p>Secila kuti do të ketë 12 lapsa.</p>
+ </div>
+
+ <div class="highlight">
+  **Kujto:** Në veprimin 120 ÷ 10 = 12:
+  <ul>
+   <li>120 është i pjesëtueshmi.</li>
+   <li>10 është pjesëtuesi.</li>
+   <li>12 është herësi.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Lidhja ndërmjet pjesëtimit dhe shumëzimit</h2>
+ <p>Për të gjetur herësin, mund të kërkojmë se cili numër i shumëzuar me pjesëtuesin jep të pjesëtueshmin.</p>
+
+ <div class="example">
+  <h3>Shembull: 180 ÷ 15</h3>
+  <p>Kërkojmë numrin që plotëson barazimin:</p>
+  <div class="math">15 × ? = 180</div>
+  <p>Provojmë shumëzimet:</p>
+  <div class="math">15 × 10 = 150</div>
+  <div class="math">15 × 2 = 30</div>
+  <div class="math">150 + 30 = 180</div>
+  <div class="formula">180 ÷ 15 = 12</div>
+ </div>
+
+ <div class="highlight">
+  **Kontrolli:** 12 × 15 = 180. Pra, pjesëtimi është i saktë.
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Pjesëtimi duke përdorur shumëfishat</h2>
+ <p>Para se të kryejmë pjesëtimin, mund të shkruajmë disa shumëfisha të pjesëtuesit.</p>
+
+ <div class="example">
+  <h3>Shembull: 288 ÷ 24</h3>
+  <p>Shkruajmë shumëfishat e numrit 24:</p>
+  <div class="math">24 × 5 = 120</div>
+  <div class="math">24 × 10 = 240</div>
+  <div class="math">24 × 12 = 288</div>
+  <p>Gjetëm se 24 duhet shumëzuar me 12 për të marrë 288.</p>
+  <div class="formula">288 ÷ 24 = 12</div>
+ </div>
+
+ <div class="example">
+  <h3>Shembull: 420 ÷ 35</h3>
+  <div class="math">35 × 10 = 350</div>
+  <div class="math">35 × 2 = 70</div>
+  <div class="math">350 + 70 = 420</div>
+  <div class="formula">420 ÷ 35 = 12</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Pjesëtimi me metodën e shtyllës</h2>
+ <p>Kur numrat janë më të mëdhenj, përdorim pjesëtimin me shtyllë. Le ta shohim me një shembull.</p>
+
+ <div class="example">
+  <h3>Shembull: 672 ÷ 21</h3>
+  <p><strong>Hapi 1:</strong> Shikojmë dy shifrat e para të 672. Numri 67 është më i madh se 21, prandaj mund të fillojmë me të.</p>
+  <p><strong>Hapi 2:</strong> Gjejmë sa herë hyn 21 në 67.</p>
+  <div class="math">21 × 3 = 63</div>
+  <p>Shkruajmë 3 në herës dhe zbresim:</p>
+  <div class="math">67 − 63 = 4</div>
+  <p><strong>Hapi 3:</strong> Zbresim shifrën tjetër, 2, pranë mbetjes 4. Formohet numri 42.</p>
+  <p><strong>Hapi 4:</strong> Gjejmë sa herë hyn 21 në 42.</p>
+  <div class="math">21 × 2 = 42</div>
+  <p>Zbresim:</p>
+  <div class="math">42 − 42 = 0</div>
+  <div class="formula">672 ÷ 21 = 32</div>
+  <p>Herësi është 32 dhe nuk ka mbetje.</p>
+ </div>
+
+ <div class="example">
+  <h3>Paraqitja e pjesëtimit</h3>
+  <div class="formula" style="font-family:monospace;text-align:left;font-size:20px;white-space:pre-line">
+672 : 21 = 32
+-63
+----
+ 42
+-42
+----
+  0
+  </div>
+  <p>Rezultati kontrollohet duke shumëzuar 32 me 21.</p>
+  <div class="math">32 × 21 = 672</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Një shembull tjetër hap pas hapi</h2>
+
+ <div class="example">
+  <h3>Shembull: 936 ÷ 24</h3>
+  <p><strong>Hapi 1:</strong> Marrim dy shifrat e para: 93.</p>
+  <p>Sa herë hyn 24 në 93?</p>
+  <div class="math">24 × 3 = 72</div>
+  <p>Zbresim:</p>
+  <div class="math">93 − 72 = 21</div>
+  <p><strong>Hapi 2:</strong> Zbresim shifrën 6 pranë 21 dhe formojmë 216.</p>
+  <p>Sa herë hyn 24 në 216?</p>
+  <div class="math">24 × 9 = 216</div>
+  <p>Zbresim:</p>
+  <div class="math">216 − 216 = 0</div>
+  <div class="formula">936 ÷ 24 = 39</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Vlerësimi i herësit</h2>
+ <p>Para se të pjesëtojmë, mund të përafrojmë numrat për të parashikuar rezultatin.</p>
+
+ <div class="example">
+  <h3>Shembull: 598 ÷ 20</h3>
+  <p>Përafrojmë 598 me 600.</p>
+  <div class="math">600 ÷ 20 = 30</div>
+  <p>Pra, presim që herësi të jetë afër 30.</p>
+  <p>Kontrollojmë me shumëzim:</p>
+  <div class="math">20 × 29 = 580</div>
+  <div class="math">598 − 580 = 18</div>
+  <div class="highlight">
+   598 ÷ 20 = 29 me mbetje 18. Herësi 29 është afër vlerës së përafërt 30.
+  </div>
+  <p>Vlerësimi na ndihmon të kuptojmë nëse rezultati është i arsyeshëm.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>7. Simulim interaktiv i pjesëtimit</h2>
+ <p>Vendos një numër treshifror dhe një pjesëtues dyshifror. Simulimi tregon herësin, mbetjen dhe kontrollin me shumëzim.</p>
+
+ <div class="simulation">
+  <label for="dividend"><strong>I pjesëtueshmi:</strong></label><br>
+  <input id="dividend" type="number" min="100" max="999" value="672"><br><br>
+
+  <label for="divisor"><strong>Pjesëtuesi:</strong></label><br>
+  <input id="divisor" type="number" min="10" max="99" value="21"><br><br>
+
+  <button onclick="runDivision()">Kryej pjesëtimin</button>
+  <div id="divisionResult" aria-live="polite"></div>
+ </div>
+ <p class="small">Simulimi përdor pjesëtimin e plotë dhe tregon edhe mbetjen kur pjesëtimi nuk është i plotë.</p>
+</section>
+
+<section class="card">
+ <h2>8. Problema nga jeta e përditshme</h2>
+
+ <div class="example">
+  <h3>Problem 1 – Shpërndarja e librave</h3>
+  <p>Një bibliotekë ka 480 libra. Librat vendosen në mënyrë të barabartë në 20 rafte. Sa libra vendosen në çdo raft?</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <div class="math">480 ÷ 20 = 24</div>
+  <p><strong>Përgjigje:</strong> Në çdo raft vendosen 24 libra.</p>
+  <p><strong>Kontrolli:</strong> 24 × 20 = 480.</p>
+ </div>
+
+ <div class="example">
+  <h3>Problem 2 – Udhëtimi shkollor</h3>
+  <p>Një shkollë ka 576 nxënës që do të udhëtojnë me autobusë me nga 24 vende. Sa autobusë nevojiten nëse të gjithë autobusët mbushen plot?</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <div class="math">576 ÷ 24 = 24</div>
+  <p><strong>Përgjigje:</strong> Nevojiten 24 autobusë.</p>
+  <p><strong>Kontrolli:</strong> 24 × 24 = 576.</p>
+ </div>
+
+ <div class="example">
+  <h3>Problem 3 – Paketimi i mollëve</h3>
+  <p>Një fermer ka 750 mollë. Ai vendos nga 25 mollë në çdo arkë. Sa arka mbush plot?</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <div class="math">750 ÷ 25 = 30</div>
+  <p><strong>Përgjigje:</strong> Mbushen 30 arka.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Ushtrime të diferencuara</h2>
+ <p>Kryej pjesëtimet dhe kontrollo rezultatet duke shumëzuar herësin me pjesëtuesin.</p>
+
+ <div class="grid">
+  <div class="level basic">
+   <h3>🟢 Niveli I – Bazë</h3>
+   <ol>
+    <li>120 ÷ 12 =</li>
+    <li>180 ÷ 15 =</li>
+    <li>240 ÷ 20 =</li>
+    <li>360 ÷ 30 =</li>
+    <li>420 ÷ 35 =</li>
+    <li>480 ÷ 24 =</li>
+   </ol>
+  </div>
+
+  <div class="level middle">
+   <h3>🟡 Niveli II – Mesatar</h3>
+   <ol>
+    <li>672 ÷ 21 =</li>
+    <li>936 ÷ 24 =</li>
+    <li>816 ÷ 24 =</li>
+    <li>756 ÷ 27 =</li>
+    <li>875 ÷ 25 =</li>
+    <li>924 ÷ 22 =</li>
+   </ol>
+  </div>
+
+  <div class="level advanced">
+   <h3>🔵 Niveli III – Sfiduese</h3>
+   <ol>
+    <li>864 ÷ 32 =</li>
+    <li>945 ÷ 35 =</li>
+    <li>936 ÷ 18 =</li>
+    <li>972 ÷ 27 =</li>
+    <li>Një shkollë ndan 864 fletore në mënyrë të barabartë në 24 klasa. Sa merr secila klasë?</li>
+    <li>Një depo ka 936 shishe. Ato paketohen në arka me nga 26 shishe. Sa arka mbushen plot?</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>10. Kontrollo njohuritë</h2>
+ <p>Zgjidh alternativën e saktë. Çdo përgjigje e saktë vlen 1 pikë.</p>
+
+ <form id="quiz">
+  <div class="question">
+   <p><strong>1.</strong> Sa është 240 ÷ 12?</p>
+   <label><input type="radio" name="q1" value="a"> 15</label><br>
+   <label><input type="radio" name="q1" value="b"> 20</label><br>
+   <label><input type="radio" name="q1" value="c"> 25</label>
+  </div>
+
+  <div class="question">
+   <p><strong>2.</strong> Sa është 360 ÷ 15?</p>
+   <label><input type="radio" name="q2" value="a"> 22</label><br>
+   <label><input type="radio" name="q2" value="b"> 24</label><br>
+   <label><input type="radio" name="q2" value="c"> 26</label>
+  </div>
+
+  <div class="question">
+   <p><strong>3.</strong> Sa është 672 ÷ 21?</p>
+   <label><input type="radio" name="q3" value="a"> 30</label><br>
+   <label><input type="radio" name="q3" value="b"> 32</label><br>
+   <label><input type="radio" name="q3" value="c"> 34</label>
+  </div>
+
+  <div class="question">
+   <p><strong>4.</strong> Sa është 936 ÷ 24?</p>
+   <label><input type="radio" name="q4" value="a"> 39</label><br>
+   <label><input type="radio" name="q4" value="b"> 38</label><br>
+   <label><input type="radio" name="q4" value="c"> 36</label>
+  </div>
+
+  <div class="question">
+   <p><strong>5.</strong> Cili shumëzim kontrollon pjesëtimin 480 ÷ 20 = 24?</p>
+   <label><input type="radio" name="q5" value="a"> 24 × 20 = 480</label><br>
+   <label><input type="radio" name="q5" value="b"> 24 + 20 = 480</label><br>
+   <label><input type="radio" name="q5" value="c"> 480 × 20 = 24</label>
+  </div>
+
+  <div class="question">
+   <p><strong>6.</strong> Sa është 816 ÷ 24?</p>
+   <label><input type="radio" name="q6" value="a"> 32</label><br>
+   <label><input type="radio" name="q6" value="b"> 34</label><br>
+   <label><input type="radio" name="q6" value="c"> 36</label>
+  </div>
+
+  <div class="question">
+   <p><strong>7.</strong> Sa është 875 ÷ 25?</p>
+   <label><input type="radio" name="q7" value="a"> 30</label><br>
+   <label><input type="radio" name="q7" value="b"> 35</label><br>
+   <label><input type="radio" name="q7" value="c"> 40</label>
+  </div>
+
+  <div class="question">
+   <p><strong>8.</strong> Sa është 945 ÷ 35?</p>
+   <label><input type="radio" name="q8" value="a"> 25</label><br>
+   <label><input type="radio" name="q8" value="b"> 27</label><br>
+   <label><input type="radio" name="q8" value="c"> 29</label>
+  </div>
+
+  <div class="question">
+   <p><strong>9.</strong> Një numër pjesëtohet me 18 dhe herësi është 25. Cili është numri?</p>
+   <label><input type="radio" name="q9" value="a"> 350</label><br>
+   <label><input type="radio" name="q9" value="b"> 450</label><br>
+   <label><input type="radio" name="q9" value="c"> 500</label>
+  </div>
+
+  <div class="question">
+   <p><strong>10.</strong> Nëse 864 libra ndahen në 24 kuti në mënyrë të barabartë, sa libra vendosen në çdo kuti?</p>
+   <label><input type="radio" name="q10" value="a"> 32</label><br>
+   <label><input type="radio" name="q10" value="b"> 34</label><br>
+   <label><input type="radio" name="q10" value="c"> 36</label>
+  </div>
+
+  <button type="button" onclick="checkQuiz()">Kontrollo testin</button>
+  <button type="reset" onclick="resetQuiz()">Fillo përsëri</button>
+ </form>
+
+ <div id="quizResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2>🔢 Kalkulatori</h2>
+ <p>Përdor kalkulatorin për të kontrolluar pjesëtimet dhe veprimet e tjera.</p>
+
+ <div class="calc">
+  <input id="display" class="calc-display" type="text" value="0" readonly aria-label="Ekrani i kalkulatorit">
+  <div class="calc-grid">
+   <button class="clear" onclick="clearCalc()">C</button>
+   <button onclick="calcInput('(')">(</button>
+   <button onclick="calcInput(')')">)</button>
+   <button class="operator" onclick="calcInput('/')">÷</button>
+
+   <button onclick="calcInput('7')">7</button>
+   <button onclick="calcInput('8')">8</button>
+   <button onclick="calcInput('9')">9</button>
+   <button class="operator" onclick="calcInput('*')">×</button>
+
+   <button onclick="calcInput('4')">4</button>
+   <button onclick="calcInput('5')">5</button>
+   <button onclick="calcInput('6')">6</button>
+   <button class="operator" onclick="calcInput('-')">−</button>
+
+   <button onclick="calcInput('1')">1</button>
+   <button onclick="calcInput('2')">2</button>
+   <button onclick="calcInput('3')">3</button>
+   <button class="operator" onclick="calcInput('+')">+</button>
+
+   <button onclick="calcInput('0')">0</button>
+   <button onclick="calcInput('.')">.</button>
+   <button onclick="backspaceCalc()">⌫</button>
+   <button class="operator" onclick="calculate()">=</button>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>📚 Përmbledhje</h2>
+ <ul>
+  <li>Pjesëtimi përdoret për të ndarë një sasi në pjesë të barabarta.</li>
+  <li>Pjesëtimi lidhet me shumëzimin.</li>
+  <li>Për të gjetur herësin, kërkojmë sa herë përmbahet pjesëtuesi te i pjesëtueshmi.</li>
+  <li>Në pjesëtimin me shtyllë zbresim shifra njëra pas tjetrës.</li>
+  <li>Kontrollojmë rezultatin duke shumëzuar herësin me pjesëtuesin.</li>
+ </ul>
+ <div class="highlight">
+  **Rregulli i kontrollit:** Herësi × Pjesëtuesi = I pjesëtueshmi, kur pjesëtimi është pa mbetje.
+ </div>
+</section>
+
+<section class="card">
+ <h2>✏️ Detyrë shtëpie</h2>
+ <ol>
+  <li>Kryej pjesëtimet: 360 ÷ 12; 672 ÷ 21; 936 ÷ 24.</li>
+  <li>Kryej pjesëtimet me shtyllë: 816 ÷ 24; 945 ÷ 35; 972 ÷ 27.</li>
+  <li>Një shkollë ka 720 nxënës. Ata ndahen në 24 grupe të barabarta. Sa nxënës ka çdo grup?</li>
+  <li>Një magazinë ka 936 shishe dhe i vendos në kuti me nga 26 shishe. Sa kuti mbushen?</li>
+  <li>Krijo një problem nga jeta e përditshme që zgjidhet me veprimin 864 ÷ 32.</li>
+ </ol>
+</section>
+
+<div style="text-align:center;margin:25px 0">
+ <a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë 6</a>
+</div>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+
+<script>
+function runDivision(){
+ const dividend=Number(document.getElementById("dividend").value);
+ const divisor=Number(document.getElementById("divisor").value);
+ const out=document.getElementById("divisionResult");
+
+ if(!Number.isInteger(dividend)||!Number.isInteger(divisor)||
+    dividend<100||dividend>999||divisor<10||divisor>99){
+  out.innerHTML='<p class="wrong">Vendos një numër treshifror nga 100 deri në 999 dhe një pjesëtues dyshifror nga 10 deri në 99.</p>';
+  return;
+ }
+
+ const quotient=Math.floor(dividend/divisor);
+ const remainder=dividend%divisor;
+ const product=quotient*divisor;
+
+ out.innerHTML=`
+ <div class="example">
+  <p><strong>Hapi 1:</strong> Gjejmë sa herë hyn pjesëtuesi te numri.</p>
+  <div class="math">${dividend} ÷ ${divisor} = ${quotient} me mbetje ${remainder}</div>
+  <p><strong>Hapi 2:</strong> Kontrollojmë shumëzimin.</p>
+  <div class="math">${divisor} × ${quotient} = ${product}</div>
+  <p><strong>Hapi 3:</strong> Kontrollojmë mbetjen.</p>
+  <div class="math">${product} + ${remainder} = ${dividend}</div>
+  <div class="formula">${dividend} ÷ ${divisor} = ${quotient}${remainder?" (mbetje "+remainder+")":""}</div>
+  ${remainder===0?
+   '<p class="correct">Pjesëtimi është i plotë. Nuk ka mbetje.</p>':
+   '<p class="correct">Pjesëtimi ka mbetje. Mbetja është më e vogël se pjesëtuesi.</p>'}
+ </div>`;
+}
+
+const answers={
+ q1:"b",q2:"b",q3:"b",q4:"a",q5:"a",
+ q6:"b",q7:"b",q8:"b",q9:"b",q10:"c"
+};
+
+function checkQuiz(){
+ let score=0;
+ let unanswered=0;
+
+ for(let i=1;i<=10;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===answers["q"+i]){
+   score++;
+  }
+ }
+
+ let message="";
+ if(score>=9)message="Shkëlqyeshëm! E ke kuptuar shumë mirë pjesëtimin.";
+ else if(score>=7)message="Shumë mirë! Vazhdo me ushtrime.";
+ else if(score>=5)message="Mirë! Rishiko shembujt dhe provo përsëri.";
+ else message="Duhet më shumë ushtrim. Kthehu te shpjegimet.";
+
+ document.getElementById("quizResult").innerHTML=`
+ <div class="highlight">
+  <h3>Rezultati: ${score}/10 pikë</h3>
+  <p>${message}</p>
+  ${unanswered?'<p class="wrong">Pyetje pa përgjigje: '+unanswered+'</p>':'<p>I ke plotësuar të gjitha pyetjet.</p>'}
+ </div>`;
+}
+
+function resetQuiz(){
+ document.getElementById("quizResult").innerHTML="";
+}
+
+let calcExpression="";
+
+function updateDisplay(){
+ document.getElementById("display").value=calcExpression||"0";
+}
+
+function calcInput(value){
+ if(calcExpression.length<40){
+  calcExpression+=value;
+  updateDisplay();
+ }
+}
+
+function clearCalc(){
+ calcExpression="";
+ updateDisplay();
+}
+
+function backspaceCalc(){
+ calcExpression=calcExpression.slice(0,-1);
+ updateDisplay();
+}
+
+function calculate(){
+ if(!calcExpression)return;
+
+ if(!/^[0-9+\-*/().\s]+$/.test(calcExpression)){
+  calcExpression="";
+  document.getElementById("display").value="Gabim";
+  return;
+ }
+
+ try{
+  const result=Function('"use strict";return ('+calcExpression+')')();
+  if(!Number.isFinite(result))throw new Error("Gabim");
+  calcExpression=String(Number(result.toFixed(8)));
+  updateDisplay();
+ }catch(e){
+  calcExpression="";
+  document.getElementById("display").value="Gabim";
+ }
+}
+
+runDivision();
+</script>
+
+</body>
+</html>
