@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Eksplorojmë pjesëtimin me mbetje përmes problemave, arsyetimit dhe ushtrimeve interaktive.">
+<title>Pjesëtimi me mbetje – Eksplorojmë | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+  --ink:#24364b;--muted:#65758a;--border:#dce8f4;
+  --green:#16865b;--orange:#ed9b32;--red:#d94b55;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fd;color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:800}.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#145a9e);color:white;padding:45px 7%;position:relative;overflow:hidden}
+.hero:after{content:"÷  ×  ?";position:absolute;right:5%;top:15px;font-size:75px;font-weight:bold;color:rgba(255,255,255,.09)}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.tag{display:inline-block;background:rgba(69,214,197,.17);color:#8df5e7;border:1px solid rgba(141,245,231,.4);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:14px 0 8px}
+.hero p{max-width:720px;color:#e2efff;margin:0}
+.container{max-width:1050px;margin:28px auto;padding:0 18px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:23px;margin-bottom:20px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:23px;margin:0 0 14px}
+h3{color:#155b9e;margin:20px 0 8px;font-size:18px}
+p{margin:8px 0 12px}
+.situation{background:#edf7ff;border-left:5px solid var(--blue);border-radius:10px;padding:16px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outcome{background:#f4f9ff;border:1px solid var(--border);border-radius:12px;padding:15px}
+.outcome strong{display:block;color:var(--blue);margin-bottom:5px}
+.formula{background:var(--navy);color:white;padding:15px;border-radius:12px;text-align:center;font-size:21px;font-weight:bold;margin:14px 0}
+.example{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:16px;margin:13px 0}
+.step{border-left:3px solid var(--cyan);padding:8px 12px;margin:9px 0;background:white}
+.note{background:#fff7e8;border-left:4px solid var(--orange);padding:13px;border-radius:8px;margin:13px 0}
+.success{background:#eaf8f1;border-left:4px solid var(--green);padding:13px;border-radius:8px;margin:13px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:bold;margin:10px 0 5px}
+input,select{width:100%;max-width:300px;padding:11px;border:1px solid #cbd9e8;border-radius:8px;font-size:16px;background:white}
+button{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold;cursor:pointer;margin:8px 5px 5px 0}
+button:hover{background:#105da8}
+button.green{background:var(--green)}button.secondary{background:var(--navy)}
+.result{margin-top:12px;padding:13px;border-radius:9px;background:#edf7ff;min-height:42px}
+.exercise{border:1px solid var(--border);padding:14px;border-radius:11px;margin:10px 0}
+.exercise input{max-width:125px}
+.quiz-question{padding:13px 0;border-bottom:1px solid var(--border)}
+.quiz-question label{font-weight:normal}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:9px;text-align:center}
+th{background:#edf5ff;color:var(--navy)}
+footer{background:var(--navy);color:#dceaff;text-align:center;padding:25px 15px;margin-top:35px}
+.back{display:inline-block;text-decoration:none;color:white;background:var(--navy);padding:11px 18px;border-radius:9px;font-weight:bold}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:720px){.outcomes,.grid2{grid-template-columns:1fr}.card{padding:17px}nav{gap:10px}.hero{padding:35px 6%}.hero:after{font-size:45px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">MATEMATIKË · KLASA 6 · EKSPLOROJMË</span>
+    <h1>Pjesëtimi me mbetje</h1>
+    <p>Arsyetojmë, zbulojmë numra të panjohur dhe zgjidhim problema ku mbetja ka rëndësi.</p>
+  </div>
+</section>
+<main class="container">
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <div class="situation">
+    Një organizator ka 157 nxënës dhe dëshiron t'i vendosë në grupe me nga 12 nxënës.
+    <br><br>
+    Sa grupe të plota mund të formojë? Sa nxënës mbeten? Nëse duhet që çdo nxënës të jetë pjesë e një grupi, çfarë duhet të bëjë organizatori?
+  </div>
+  <p>Nuk mjafton vetëm të kryejmë pjesëtimin. Duhet të kuptojmë çfarë na tregon mbetja dhe si ndikon ajo në përgjigjen përfundimtare.</p>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="outcomes">
+    <div class="outcome"><strong>Niveli I – Bazë</strong>Kryen pjesëtime me mbetje dhe kontrollon rezultatin me shumëzim.</div>
+    <div class="outcome"><strong>Niveli II – Mesatar</strong>Gjen numra të panjohur në pjesëtime dhe zbaton rregullin e mbetjes.</div>
+    <div class="outcome"><strong>Niveli III – I avancuar</strong>Zgjidh problema me disa hapa dhe argumenton zgjedhjen e veprimit.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Kujtojmë rregullin dhe e përdorim në mënyrë të zgjeruar</h2>
+  <div class="formula">I pjesëtuari = Pjesëtuesi × Herësi + Mbetja</div>
+  <p>Nëse një pjesëtim shkruhet:</p>
+  <div class="formula">157 : 12 = 13, mbetje 1</div>
+  <p>Atëherë kemi:</p>
+  <div class="formula">157 = 12 × 13 + 1</div>
+  <p>Gjithashtu, mbetja duhet të plotësojë kushtin:</p>
+  <div class="formula">0 ≤ Mbetja &lt; Pjesëtuesi</div>
+  <p>Kjo do të thotë se mbetja mund të jetë zero, por nuk mund të jetë e barabartë me pjesëtuesin ose më e madhe se ai.</p>
+</section>
+<section class="card">
+  <h2>4. Gjejmë numrin e panjohur</h2>
+  <div class="example">
+    <h3>Shembulli 1</h3>
+    <p>Një numër i pjesëtuar me 8 jep herësin 12 dhe mbetjen 5. Cili është numri?</p>
+    <div class="step">Përdorim formulën: i pjesëtuari = pjesëtuesi × herësi + mbetja.</div>
+    <div class="step">Zëvendësojmë numrat: 8 × 12 + 5.</div>
+    <div class="step">8 × 12 = 96.</div>
+    <div class="step">96 + 5 = 101.</div>
+    <div class="formula">Numri i panjohur është 101.</div>
+    <p>Kontrolli: 101 : 8 = 12, mbetje 5.</p>
+  </div>
+  <div class="example">
+    <h3>Shembulli 2</h3>
+    <p>Një numër pjesëtohet me 15. Herësi është 9 dhe mbetja është 7. Gjej numrin.</p>
+    <div class="step">15 × 9 = 135.</div>
+    <div class="step">135 + 7 = 142.</div>
+    <div class="formula">Numri është 142.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Gjejmë mbetjen më të madhe të mundshme</h2>
+  <p>Mbetja duhet të jetë më e vogël se pjesëtuesi. Prandaj, mbetja më e madhe e mundshme është gjithmonë një njësi më pak se pjesëtuesi.</p>
+  <table>
+    <tr><th>Pjesëtuesi</th><th>Mbetja më e madhe e mundshme</th></tr>
+    <tr><td>5</td><td>4</td></tr>
+    <tr><td>8</td><td>7</td></tr>
+    <tr><td>12</td><td>11</td></tr>
+    <tr><td>20</td><td>19</td></tr>
+    <tr><td>35</td><td>34</td></tr>
+  </table>
+  <div class="example">
+    <h3>Shembulli 3</h3>
+    <p>Një numër pjesëtohet me 17. Cila është mbetja më e madhe që mund të ketë?</p>
+    <div class="step">Mbetja duhet të jetë më e vogël se 17.</div>
+    <div class="step">Numri i plotë më i madh më i vogël se 17 është 16.</div>
+    <div class="formula">Mbetja më e madhe = 16</div>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Kur duhet të rrumbullakojmë herësin lart?</h2>
+  <p>Në disa problema, përgjigjja matematikore e pjesëtimit nuk mjafton. Duhet të vendosim nëse një mbetje kërkon një grup ose mjet shtesë.</p>
+  <div class="example">
+    <h3>Shembulli 4 – Autobusët</h3>
+    <p>Janë 157 nxënës. Një autobus ka 12 vende. Sa autobusë duhen që të udhëtojnë të gjithë?</p>
+    <div class="step">157 : 12 = 13, mbetje 1.</div>
+    <div class="step">13 autobusë mbajnë 13 × 12 = 156 nxënës.</div>
+    <div class="step">Mbetet 1 nxënës, prandaj duhet edhe një autobus.</div>
+    <div class="formula">13 + 1 = 14 autobusë</div>
+    <div class="success">Përgjigjja: Duhen 14 autobusë.</div>
+  </div>
+  <div class="example">
+    <h3>Shembulli 5 – Kuti me lapsa</h3>
+    <p>Një dyqan ka 157 lapsa. Në çdo kuti vendosen nga 12 lapsa. Sa kuti mbushen plotësisht?</p>
+    <div class="step">157 : 12 = 13, mbetje 1.</div>
+    <div class="success">Përgjigjja: Mbushen 13 kuti të plota dhe mbetet 1 laps.</div>
+    <p>Nuk themi 14 kuti të plota, sepse kutia e fundit nuk mbushet plotësisht.</p>
+  </div>
+  <div class="note">
+    <strong>Kujdes:</strong> Nëse kërkohen grupe të plota, përdorim vetëm herësin. Nëse kërkohet numri i mjeteve ose grupeve që nevojiten për të përfshirë të gjithë, një mbetje pozitive kërkon edhe një grup shtesë.
+  </div>
+</section>
+<section class="card">
+  <h2>7. Eksperimentojmë me mbetjen</h2>
+  <p>Ndrysho pjesëtuesin dhe mbetjen. Kontrollo nëse mbetja është e lejueshme dhe gjej mbetjen më të madhe të mundshme.</p>
+  <div class="grid2">
+    <div>
+      <label for="divisor">Pjesëtuesi</label>
+      <input id="divisor" type="number" min="2" max="100" value="12">
+    </div>
+    <div>
+      <label for="remainder">Mbetja që provojmë</label>
+      <input id="remainder" type="number" min="0" max="100" value="7">
+    </div>
+  </div>
+  <button onclick="checkRemainder()">Kontrollo mbetjen</button>
+  <div class="result" id="remainderResult" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>8. Simulim: Ndërto pjesëtimin</h2>
+  <p>Vendos pjesëtuesin, herësin dhe mbetjen. Simulimi do të gjejë numrin që është pjesëtuar dhe do të kontrollojë nëse mbetja është e lejueshme.</p>
+  <div class="grid2">
+    <div><label for="buildDivisor">Pjesëtuesi</label><input id="buildDivisor" type="number" value="9" min="1" max="99"></div>
+    <div><label for="buildQuotient">Herësi</label><input id="buildQuotient" type="number" value="12" min="0" max="999"></div>
+    <div><label for="buildRemainder">Mbetja</label><input id="buildRemainder" type="number" value="5" min="0" max="99"></div>
+  </div>
+  <button onclick="buildDivision()">Ndërto pjesëtimin</button>
+  <div class="result" id="buildResult" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>9. Problema me disa hapa</h2>
+  <div class="example">
+    <h3>Problema 1 – Librat në rafte</h3>
+    <p>Një bibliotekë ka 286 libra. Në çdo raft mund të vendosen 18 libra. Sa rafte të plota mbushen dhe sa libra mbeten?</p>
+    <div class="step">286 : 18.</div>
+    <div class="step">18 × 15 = 270.</div>
+    <div class="step">286 − 270 = 16.</div>
+    <div class="formula">286 : 18 = 15, mbetje 16</div>
+    <p>Kontrolli: 18 × 15 + 16 = 286.</p>
+    <div class="success">Përgjigjja: Mbushen 15 rafte të plota dhe mbeten 16 libra.</div>
+  </div>
+  <div class="example">
+    <h3>Problema 2 – Shishe me ujë</h3>
+    <p>Një fabrikë ka 425 litra ujë dhe i hedh në bidonë me kapacitet 20 litra. Sa bidonë mbushen plotësisht dhe sa litra mbeten?</p>
+    <div class="step">425 : 20 = 21, mbetje 5.</div>
+    <div class="step">20 × 21 = 420.</div>
+    <div class="step">425 − 420 = 5.</div>
+    <div class="success">Përgjigjja: Mbushen 21 bidonë dhe mbeten 5 litra ujë.</div>
+  </div>
+  <div class="example">
+    <h3>Problema 3 – Paketimi i fletoreve</h3>
+    <p>Një shkollë ka 348 fletore. Në çdo pako vendosen nga 24 fletore. Sa pako të plota mund të përgatiten? Sa fletore mbeten?</p>
+    <div class="step">348 : 24 = 14, mbetje 12.</div>
+    <div class="step">24 × 14 = 336.</div>
+    <div class="step">348 − 336 = 12.</div>
+    <div class="success">Përgjigjja: Përgatiten 14 pako të plota dhe mbeten 12 fletore.</div>
+  </div>
+</section>
+<section class="card">
+  <h2>10. Ushtrime të diferencuara</h2>
+  <h3>Niveli I – Bazë</h3>
+  <div class="exercise">1. 74 : 8 = herësi <input id="e1" type="number">, mbetja <input id="e2" type="number"></div>
+  <div class="exercise">2. 95 : 7 = herësi <input id="e3" type="number">, mbetja <input id="e4" type="number"></div>
+  <div class="exercise">3. 143 : 12 = herësi <input id="e5" type="number">, mbetja <input id="e6" type="number"></div>
+  <h3>Niveli II – Mesatar</h3>
+  <div class="exercise">4. Një numër pjesëtohet me 9. Herësi është 14 dhe mbetja 5. Numri është <input id="e7" type="number">.</div>
+  <div class="exercise">5. Një numër pjesëtohet me 16. Herësi është 12 dhe mbetja 7. Numri është <input id="e8" type="number">.</div>
+  <div class="exercise">6. Cila është mbetja më e madhe e mundshme kur pjesëtojmë me 25? <input id="e9" type="number"></div>
+  <h3>Niveli III – I avancuar</h3>
+  <div class="exercise">
+    7. Një shkollë ka 238 nxënës. Në çdo autobus ka 40 vende. Sa autobusë nevojiten që të udhëtojnë të gjithë?
+    <input id="e10" type="number"> autobusë.
+  </div>
+  <div class="exercise">
+    8. Një dyqan ka 367 lapsa dhe i vendos në kuti me nga 24 lapsa. Sa kuti të plota mbushen dhe sa lapsa mbeten?
+    <br>Kuti: <input id="e11" type="number"> Mbeten: <input id="e12" type="number">
+  </div>
+  <div class="exercise">
+    9. Gjej numrin më të madh treshifror që, kur pjesëtohet me 15, jep herësin 12 dhe një mbetje të lejueshme.
+    <input id="e13" type="number">
+  </div>
+  <button class="green" onclick="checkExercises()">Kontrollo ushtrimet</button>
+  <div class="result" id="exerciseResult" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>11. Test për kontrollin e njohurive</h2>
+  <p>Zgjidh alternativën e saktë. Çdo pyetje vlen 1 pikë.</p>
+  <form id="quizForm">
+    <div class="quiz-question">
+      <strong>1. Sa është 157 : 12?</strong>
+      <label><input type="radio" name="q1" value="a"> 12, mbetje 13</label>
+      <label><input type="radio" name="q1" value="b"> 13, mbetje 1</label>
+      <label><input type="radio" name="q1" value="c"> 14, mbetje 5</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Një numër pjesëtohet me 8, herësi është 12 dhe mbetja 5. Numri është:</strong>
+      <label><input type="radio" name="q2" value="a"> 96</label>
+      <label><input type="radio" name="q2" value="b"> 101</label>
+      <label><input type="radio" name="q2" value="c"> 105</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Mbetja më e madhe e mundshme kur pjesëtojmë me 17 është:</strong>
+      <label><input type="radio" name="q3" value="a"> 17</label>
+      <label><input type="radio" name="q3" value="b"> 15</label>
+      <label><input type="radio" name="q3" value="c"> 16</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Sa është 286 : 18?</strong>
+      <label><input type="radio" name="q4" value="a"> 15, mbetje 16</label>
+      <label><input type="radio" name="q4" value="b"> 16, mbetje 10</label>
+      <label><input type="radio" name="q4" value="c"> 14, mbetje 18</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Sa autobusë duhen për 157 nxënës, nëse çdo autobus ka 12 vende?</strong>
+      <label><input type="radio" name="q5" value="a"> 13</label>
+      <label><input type="radio" name="q5" value="b"> 14</label>
+      <label><input type="radio" name="q5" value="c"> 12</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. Sa është 425 : 20?</strong>
+      <label><input type="radio" name="q6" value="a"> 20, mbetje 25</label>
+      <label><input type="radio" name="q6" value="b"> 21, mbetje 5</label>
+      <label><input type="radio" name="q6" value="c"> 22, mbetje 1</label>
+    </div>
+    <div class="quiz-question">
+      <strong>7. Nëse pjesëtuesi është 25, cila mbetje është e pamundur?</strong>
+      <label><input type="radio" name="q7" value="a"> 24</label>
+      <label><input type="radio" name="q7" value="b"> 0</label>
+      <label><input type="radio" name="q7" value="c"> 25</label>
+    </div>
+    <div class="quiz-question">
+      <strong>8. Sa është 348 : 24?</strong>
+      <label><input type="radio" name="q8" value="a"> 14, mbetje 12</label>
+      <label><input type="radio" name="q8" value="b"> 15, mbetje 8</label>
+      <label><input type="radio" name="q8" value="c"> 13, mbetje 36</label>
+    </div>
+    <div class="quiz-question">
+      <strong>9. Kur duhet të shtojmë një grup tjetër në një problem praktik?</strong>
+      <label><input type="radio" name="q9" value="a"> Kur kërkohen grupe të plota dhe ka mbetje.</label>
+      <label><input type="radio" name="q9" value="b"> Kur duhet të përfshihen të gjithë dhe mbetet një sasi pozitive.</label>
+      <label><input type="radio" name="q9" value="c"> Gjithmonë, edhe kur mbetja është zero.</label>
+    </div>
+    <div class="quiz-question">
+      <strong>10. Cila formulë është e saktë?</strong>
+      <label><input type="radio" name="q10" value="a"> I pjesëtuari = pjesëtuesi × herësi + mbetja</label>
+      <label><input type="radio" name="q10" value="b"> I pjesëtuari = pjesëtuesi + herësi</label>
+      <label><input type="radio" name="q10" value="c"> I pjesëtuari = herësi × mbetja</label>
+    </div>
+    <button type="button" class="green" onclick="checkQuiz()">Vlerëso testin</button>
+    <button type="reset" class="secondary">Fillo përsëri</button>
+  </form>
+  <div class="result" id="quizResult" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>12. Llogaritës matematikor</h2>
+  <div class="grid2">
+    <div><label for="calcA">Numri i parë</label><input id="calcA" type="number" value="286"></div>
+    <div><label for="calcB">Numri i dytë</label><input id="calcB" type="number" value="18"></div>
+  </div>
+  <label for="calcOp">Veprimi</label>
+  <select id="calcOp">
+    <option value="div">Pjesëtim</option>
+    <option value="mul">Shumëzim</option>
+    <option value="add">Mbledhje</option>
+    <option value="sub">Zbritje</option>
+  </select>
+  <button onclick="basicCalculator()">Llogarit</button>
+  <div class="result" id="calcResult" aria-live="polite"></div>
+</section>
+<section class="card">
+  <h2>13. Përmbledhim njohuritë</h2>
+  <ul>
+    <li>Pjesëtimi me mbetje paraqet ndarjen në grupe të plota dhe njësitë që mbeten.</li>
+    <li>Mbetja është gjithmonë më e vogël se pjesëtuesi.</li>
+    <li>Numrin e panjohur mund ta gjejmë duke shumëzuar pjesëtuesin me herësin dhe duke shtuar mbetjen.</li>
+    <li>Kur kërkohen grupe të plota, përdorim herësin.</li>
+    <li>Kur duhet të përfshihen të gjithë dhe mbetet një sasi pozitive, nevojitet një grup shtesë.</li>
+  </ul>
+  <div class="formula">N = P × H + M</div>
+  <p>N – i pjesëtuari; P – pjesëtuesi; H – herësi; M – mbetja.</p>
+</section>
+<section class="card">
+  <h2>14. Detyrë shtëpie</h2>
+  <ol>
+    <li>Gjej numrin që pjesëtohet me 13, nëse herësi është 17 dhe mbetja 8.</li>
+    <li>Gjej numrin që pjesëtohet me 24, nëse herësi është 15 dhe mbetja 19.</li>
+    <li>Një sallë ka 286 vende. Në çdo rresht vendosen nga 18 karrige. Sa rreshta të plotë formohen dhe sa vende mbeten?</li>
+    <li>Një shkollë ka 253 nxënës. Në çdo autobus ka 36 vende. Sa autobusë duhen për të gjithë nxënësit?</li>
+    <li>Shpjego dallimin mes pyetjeve “Sa grupe të plota formohen?” dhe “Sa grupe nevojiten që të përfshihen të gjithë?”.</li>
+  </ol>
+</section>
+<div style="text-align:center;margin:28px 0">
+  <a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+</div>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+<script>
+function checkRemainder(){
+  const d=Number(document.getElementById("divisor").value);
+  const r=Number(document.getElementById("remainder").value);
+  const out=document.getElementById("remainderResult");
+  if(!Number.isInteger(d)||d<2||d>100||!Number.isInteger(r)||r<0){
+    out.textContent="Vendos një pjesëtues nga 2 deri në 100 dhe një mbetje jo negative.";
+    return;
+  }
+  const max=d-1;
+  if(r<d){
+    out.innerHTML="<strong>Mbetja "+r+" është e lejueshme.</strong><br>"+
+      "Mbetja më e madhe e mundshme është "+max+".";
+  }else{
+    out.innerHTML="<strong>Mbetja "+r+" nuk është e lejueshme.</strong><br>"+
+      "Ajo duhet të jetë më e vogël se "+d+". Mbetja më e madhe e mundshme është "+max+".";
+  }
+}
+function buildDivision(){
+  const d=Number(document.getElementById("buildDivisor").value);
+  const q=Number(document.getElementById("buildQuotient").value);
+  const r=Number(document.getElementById("buildRemainder").value);
+  const out=document.getElementById("buildResult");
+  if(!Number.isInteger(d)||d<1||d>99||!Number.isInteger(q)||q<0||!Number.isInteger(r)||r<0){
+    out.textContent="Vendos numra të plotë dhe të vlefshëm.";
+    return;
+  }
+  if(r>=d){
+    out.textContent="Mbetja duhet të jetë më e vogël se pjesëtuesi ("+d+").";
+    return;
+  }
+  const n=d*q+r;
+  out.innerHTML="<strong>Numri i panjohur është "+n+".</strong><br>"+
+    n+" : "+d+" = "+q+", mbetje "+r+
+    "<br>Kontrolli: "+d+" × "+q+" + "+r+" = "+n+".";
+}
+function checkExercises(){
+  const answers=[
+    ["e1",9],["e2",2],["e3",13],["e4",4],
+    ["e5",11],["e6",11],["e7",131],["e8",199],
+    ["e9",24],["e10",6],["e11",15],["e12",7],["e13",194]
+  ];
+  let correct=0,missing=0;
+  answers.forEach(([id,value])=>{
+    const el=document.getElementById(id);
+    if(el.value.trim()===""){missing++;return;}
+    if(Number(el.value)===value)correct++;
+  });
+  document.getElementById("exerciseResult").innerHTML=
+    "<strong>Përgjigje të sakta: "+correct+" nga "+answers.length+".</strong><br>"+
+    (missing?"Fusha të paplotësuara: "+missing+".":"Të gjitha fushat janë plotësuar.")+
+    "<br>Rishiko veçanërisht hapat e pjesëtimit dhe interpretimin e mbetjes.";
+}
+function checkQuiz(){
+  const key={q1:"b",q2:"b",q3:"c",q4:"a",q5:"b",q6:"b",q7:"c",q8:"a",q9:"b",q10:"a"};
+  let score=0,answered=0;
+  Object.keys(key).forEach(q=>{
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected){
+      answered++;
+      if(selected.value===key[q])score++;
+    }
+  });
+  let message="";
+  if(score>=9)message="Shkëlqyeshëm! Ke arsyetuar saktë në shumicën e pyetjeve.";
+  else if(score>=7)message="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+  else if(score>=5)message="Ke përvetësuar disa koncepte. Vazhdo ushtrimet.";
+  else message="Rikthehu te shembujt dhe puno përsëri me rregullin e mbetjes.";
+  document.getElementById("quizResult").innerHTML=
+    "<strong>Rezultati: "+score+"/10 ("+(score*10)+"%).</strong><br>"+
+    "Pyetje të plotësuara: "+answered+"/10.<br>"+message;
+}
+function basicCalculator(){
+  const a=Number(document.getElementById("calcA").value);
+  const b=Number(document.getElementById("calcB").value);
+  const op=document.getElementById("calcOp").value;
+  const out=document.getElementById("calcResult");
+  if(!Number.isFinite(a)||!Number.isFinite(b)){
+    out.textContent="Vendos dy numra të vlefshëm.";
+    return;
+  }
+  if(op==="div"){
+    if(b===0){out.textContent="Pjesëtimi me zero nuk lejohet.";return;}
+    const q=Math.floor(a/b),r=a%b;
+    out.innerHTML="<strong>"+a+" : "+b+" = "+q+", mbetje "+r+
+      "</strong><br>Kontrolli: "+b+" × "+q+" + "+r+" = "+(b*q+r);
+    return;
+  }
+  let result;
+  if(op==="mul")result=a*b;
+  if(op==="add")result=a+b;
+  if(op==="sub")result=a-b;
+  out.innerHTML="<strong>Rezultati: "+result+"</strong>";
+}
+</script>
+</body>
+</html>
