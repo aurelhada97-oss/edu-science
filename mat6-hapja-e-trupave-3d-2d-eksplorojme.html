@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Eksplorojmë zhvillimet e trupave gjeometrikë 3D në figura 2D. Matematikë klasa 6 – EDU SCIENCE.">
+<title>Hapja e trupave (3D) nëpërmjet figurave (2D) – Eksplorojmë | EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef6ff;
+ --ink:#23344d;
+ --muted:#64748b;
+ --green:#168653;
+ --red:#d64545;
+ --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;
+ color:var(--ink);
+ line-height:1.65;
+}
+header{
+ background:linear-gradient(120deg,#102b50,#174c83);
+ color:white;
+ padding:18px 6%;
+ box-shadow:0 4px 16px #102b5025;
+}
+.top{
+ max-width:1150px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.tagline{
+ border-left:3px solid var(--cyan);
+ padding-left:12px;
+ font-size:12px;
+ color:#d7eaff;
+}
+nav{
+ display:flex;
+ gap:17px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+nav a{
+ color:#e5f2ff;
+ text-decoration:none;
+ font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(130deg,#102b50,#1766a8);
+ color:white;
+ padding:42px 6%;
+ position:relative;
+ overflow:hidden;
+}
+.hero-inner{
+ max-width:1150px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ align-items:center;
+ gap:25px;
+}
+.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.2;margin:8px 0 15px}
+.hero p{color:#e0efff;max-width:680px}
+.eyebrow{
+ color:var(--cyan);
+ font-weight:bold;
+ font-size:13px;
+ letter-spacing:1.5px;
+}
+.hero-art{
+ min-height:170px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.shape{
+ border:2px solid #73e6df;
+ background:#ffffff12;
+ color:white;
+ padding:15px;
+ border-radius:15px;
+ font-size:27px;
+ box-shadow:0 0 25px #45d6c544;
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ border-radius:17px;
+ padding:24px;
+ margin-bottom:22px;
+ box-shadow:0 5px 22px #173b6010;
+ border:1px solid #e5edf6;
+}
+h2{color:var(--navy);margin-top:0;font-size:23px}
+h3{color:#174c83;margin-bottom:8px}
+.lead{color:#52657e}
+.info{
+ background:#eaf5ff;
+ border-left:5px solid var(--blue);
+ padding:15px 18px;
+ border-radius:9px;
+ margin:15px 0;
+}
+.goal-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:13px;
+}
+.goal{
+ background:#f4f9ff;
+ border:1px solid #dceafa;
+ border-radius:12px;
+ padding:15px;
+}
+.goal strong{color:var(--blue)}
+.example{
+ background:#f8fbff;
+ border:1px solid #e1ebf6;
+ padding:17px;
+ border-radius:12px;
+ margin:14px 0;
+}
+.net-row{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ flex-wrap:wrap;
+ margin:15px auto;
+}
+.square{
+ width:55px;
+ height:55px;
+ background:#8bc5f5;
+ border:2px solid #1766a8;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#10365c;
+ font-weight:bold;
+}
+.net-board{
+ display:grid;
+ grid-template-columns:repeat(6,48px);
+ grid-template-rows:repeat(5,48px);
+ gap:3px;
+ justify-content:center;
+ margin:18px auto;
+}
+.net-cell{
+ background:#8bc5f5;
+ border:2px solid #1766a8;
+ border-radius:3px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:12px;
+ color:#10365c;
+ font-weight:bold;
+}
+.net-cell.empty{background:transparent;border:0}
+.net-label{text-align:center;color:var(--muted);font-size:13px}
+.activity{
+ background:#f6faff;
+ border:1px solid #dceafa;
+ border-radius:14px;
+ padding:18px;
+ margin:16px 0;
+}
+.options{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:12px;
+ margin:15px 0;
+}
+.option{
+ background:white;
+ border:2px solid #d7e3f0;
+ border-radius:12px;
+ padding:14px;
+ cursor:pointer;
+ transition:.2s;
+ text-align:left;
+ color:var(--ink);
+ font:inherit;
+}
+.option:hover{border-color:var(--blue);transform:translateY(-2px)}
+.option.selected{border-color:var(--blue);background:#edf6ff}
+.option.correct{border-color:var(--green);background:#eaf8f0}
+.option.wrong{border-color:var(--red);background:#fff0f0}
+.feedback{
+ padding:12px;
+ border-radius:9px;
+ margin-top:12px;
+ display:none;
+}
+.feedback.show{display:block}
+.good{background:#e7f7ed;color:#126b40}
+.bad{background:#fff0f0;color:#a52d2d}
+button.action{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:11px 18px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:5px 5px 5px 0;
+}
+button.action:hover{background:#105da8}
+button.secondary{background:#64748b}
+.question{
+ border-bottom:1px solid #e5edf6;
+ padding:15px 0;
+}
+.question:last-child{border-bottom:0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+input[type=radio]{accent-color:var(--blue);margin-right:7px}
+.result{
+ background:#eaf5ff;
+ padding:16px;
+ border-radius:10px;
+ margin-top:15px;
+ display:none;
+}
+footer{
+ background:var(--navy);
+ color:#d5e7fa;
+ text-align:center;
+ padding:25px 15px;
+ margin-top:35px;
+ font-size:13px;
+}
+.back{
+ display:inline-block;
+ text-decoration:none;
+ background:#eaf5ff;
+ color:#155b9b;
+ padding:10px 15px;
+ border-radius:9px;
+ font-weight:bold;
+ margin-bottom:18px;
+}
+@media(max-width:700px){
+ .hero-inner{grid-template-columns:1fr}
+ .hero-art{min-height:100px}
+ .card{padding:18px}
+ .net-board{grid-template-columns:repeat(6, min(11vw,48px));grid-template-rows:repeat(5,min(11vw,48px))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="logo">EDU <span>SCIENCE</span></div>
+   <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div>📐 Matematikë – Klasa 6</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-6.html">▦ Matematikë Klasa 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">TEMA 34 · EKSPLOROJMË</div>
+   <h1>Hapja e trupave (3D) nëpërmjet figurave (2D)</h1>
+   <p>Eksplorojmë zhvillimet e trupave gjeometrikë, krahasojmë figurat dhe zbulojmë se cilat mund të palosen për të formuar një trup.</p>
+  </div>
+  <div class="hero-art">
+   <div class="shape">⬜</div>
+   <div class="shape">📦</div>
+   <div class="shape">△</div>
+   <div class="shape">◯</div>
+  </div>
+ </div>
+</section>
+
+<main class="container">
+
+<a class="back" href="matematike-klasa-6.html">← Kthehu te klasa 6</a>
+
+<section class="card">
+ <h2>🎯 Situata e të nxënit</h2>
+ <p>Një kompani prodhon kuti kartoni për paketimin e produkteve. Para se të ndërtojë kutinë, ajo përgatit një model të sheshtë prej kartoni. Modeli pritet dhe paloset për të krijuar kutinë.</p>
+ <div class="info">
+  <strong>Pyetja kryesore:</strong> A mund të formojmë çdo kuti duke bashkuar gjashtë katrorë ose drejtkëndësha në çfarëdo mënyre?
+ </div>
+ <p>Jo. Rëndësi ka jo vetëm numri dhe forma e figurave, por edhe mënyra se si janë vendosur ato dhe nëse mund të palosen pa u mbivendosur.</p>
+</section>
+
+<section class="card">
+ <h2>📚 Rezultatet e të nxënit</h2>
+ <div class="goal-grid">
+  <div class="goal"><strong>Niveli bazë</strong><p>Identifikon figurat që përbëjnë zhvillimin e një trupi gjeometrik.</p></div>
+  <div class="goal"><strong>Niveli mesatar</strong><p>Analizon zhvillime të ndryshme dhe dallon ato që mund të formojnë një kub ose trup tjetër.</p></div>
+  <div class="goal"><strong>Niveli i avancuar</strong><p>Arsyeton pse një zhvillim është i vlefshëm ose i pavlefshëm dhe krijon modele të mundshme.</p></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>1. Rikujtojmë: Çfarë është zhvillimi i një trupi?</h2>
+ <p>Zhvillimi i një trupi gjeometrik është figura e sheshtë që marrim kur hapim sipërfaqet e trupit përgjatë disa brinjëve dhe i vendosim ato në një plan.</p>
+ <div class="example">
+  <h3>Zhvillimi i kubit</h3>
+  <p>Kubi ka gjashtë faqe katrore të barabarta. Një zhvillim i vlefshëm për kubin përbëhet nga gjashtë katrorë të lidhur në një mënyrë të tillë që, kur palosen, formojnë gjashtë faqet e kubit.</p>
+  <div class="net-board" aria-label="Zhvillim i vlefshëm i kubit">
+   <div class="net-cell empty"></div>
+   <div class="net-cell">1</div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell">2</div>
+   <div class="net-cell">3</div>
+   <div class="net-cell">4</div>
+   <div class="net-cell">5</div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell">6</div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+   <div class="net-cell empty"></div>
+  </div>
+  <p class="net-label">Model skematik: gjashtë katrorë të vendosur në një zhvillim të vlefshëm.</p>
+ </div>
+ <div class="info">
+  <strong>Kujdes:</strong> Gjashtë katrorë nuk mjaftojnë vetë për të garantuar një zhvillim të kubit. Duhet të kontrollojmë edhe vendosjen e tyre.
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Eksperimentojmë me zhvillime të ndryshme</h2>
+ <p>Shiko modelet e mëposhtme. Mendo se çfarë do të ndodhë kur t'i palosim.</p>
+
+ <div class="activity">
+  <h3>Modeli A – Gjashtë katrorë në formë kryqi</h3>
+  <div class="net-board">
+   <div class="net-cell empty"></div><div class="net-cell">1</div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div>
+   <div class="net-cell">2</div><div class="net-cell">3</div><div class="net-cell">4</div><div class="net-cell">5</div><div class="net-cell empty"></div><div class="net-cell empty"></div>
+   <div class="net-cell empty"></div><div class="net-cell">6</div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div>
+   <div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div>
+   <div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div><div class="net-cell empty"></div>
+  </div>
+  <p><strong>Vëzhgim:</strong> Ky model mund të paloset për të formuar një kub. Gjashtë faqet vendosen në pozicione të ndryshme pa u mbivendosur.</p>
+ </div>
+
+ <div class="activity">
+  <h3>Modeli B – Gjashtë katrorë në një rresht</h3>
+  <div class="net-row">
+   <div class="square">1</div><div class="square">2</div><div class="square">3</div><div class="square">4</div><div class="square">5</div><div class="square">6</div>
+  </div>
+  <p><strong>Vëzhgim:</strong> Ky model nuk formon një kub. Gjatë palosjes, faqet nuk mund të vendosen në gjashtë pozicionet e nevojshme të kubit.</p>
+ </div>
+
+ <div class="activity">
+  <h3>Modeli C – Gjashtë katrorë në formë drejtkëndëshi 2 × 3</h3>
+  <div class="net-row" style="flex-direction:column;gap:3px">
+   <div style="display:flex;gap:3px">
+    <div class="square">1</div><div class="square">2</div><div class="square">3</div>
+   </div>
+   <div style="display:flex;gap:3px">
+    <div class="square">4</div><div class="square">5</div><div class="square">6</div>
+   </div>
+  </div>
+  <p><strong>Vëzhgim:</strong> Ky model nuk është zhvillim i kubit, sepse gjatë palosjes faqet do të mbivendoseshin.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Provojmë njohuritë – A mund të formojë kub?</h2>
+ <p>Zgjidh përgjigjen e saktë për secilin model.</p>
+
+ <div class="activity" id="exploreQuiz">
+  <div class="question">
+   <strong>1. Një model përbëhet nga gjashtë katrorë të lidhur në formë kryqi, si Modeli A. A mund të formojë kub?</strong>
+   <label><input type="radio" name="e1" value="a"> Po</label>
+   <label><input type="radio" name="e1" value="b"> Jo</label>
+  </div>
+  <div class="question">
+   <strong>2. Një model përbëhet nga gjashtë katrorë të vendosur në një rresht të vetëm. A është zhvillim i kubit?</strong>
+   <label><input type="radio" name="e2" value="a"> Po</label>
+   <label><input type="radio" name="e2" value="b"> Jo</label>
+  </div>
+  <div class="question">
+   <strong>3. Sa faqe katrore duhet të ketë zhvillimi i kubit?</strong>
+   <label><input type="radio" name="e3" value="a"> 4</label>
+   <label><input type="radio" name="e3" value="b"> 5</label>
+   <label><input type="radio" name="e3" value="c"> 6</label>
+  </div>
+  <div class="question">
+   <strong>4. Pse nuk mjafton vetëm të kemi gjashtë katrorë?</strong>
+   <label><input type="radio" name="e4" value="a"> Sepse duhet të jenë të ngjyrosur</label>
+   <label><input type="radio" name="e4" value="b"> Sepse vendosja e tyre duhet të lejojë palosjen pa mbivendosje</label>
+   <label><input type="radio" name="e4" value="c"> Sepse duhet të kenë madhësi të ndryshme</label>
+  </div>
+  <div class="question">
+   <strong>5. Cili trup ka një zhvillim të përbërë nga një katror dhe katër trekëndësha?</strong>
+   <label><input type="radio" name="e5" value="a"> Piramida me bazë katrore</label>
+   <label><input type="radio" name="e5" value="b"> Kubi</label>
+   <label><input type="radio" name="e5" value="c"> Cilindri</label>
+  </div>
+  <button class="action" onclick="checkExplore()">Kontrollo përgjigjet</button>
+  <button class="action secondary" onclick="resetExplore()">Rifillo</button>
+  <div class="result" id="exploreResult"></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Ushtrime sipas niveleve</h2>
+
+ <h3>Niveli I – Bazë</h3>
+ <ol>
+  <li>Sa faqe ka kubi?</li>
+  <li>Çfarë forme kanë faqet e kubit?</li>
+  <li>Sa figura përbëjnë zhvillimin e një kubi?</li>
+  <li>Çfarë kuptojmë me zhvillim të një trupi gjeometrik?</li>
+ </ol>
+
+ <h3>Niveli II – Mesatar</h3>
+ <ol>
+  <li>Shpjego pse gjashtë katrorë të vendosur në një rresht nuk formojnë zhvillimin e kubit.</li>
+  <li>Një nxënës ka vizatuar gjashtë katrorë të lidhur. Çfarë duhet të kontrollojë për të kuptuar nëse formojnë zhvillimin e kubit?</li>
+  <li>Sa drejtkëndësha përmban zhvillimi i një kuboidi të zakonshëm?</li>
+  <li>Çfarë ndryshimi ka zhvillimi i kubit nga zhvillimi i piramidës me bazë katrore?</li>
+ </ol>
+
+ <h3>Niveli III – I avancuar</h3>
+ <ol>
+  <li>Arsyeto pse vendosja e gjashtë katrorëve është po aq e rëndësishme sa numri i tyre.</li>
+  <li>Një kuti ka formën e kuboidit. Përshkruaj si do të organizoje faqet e saj në një fletë kartoni për ta ndërtuar.</li>
+  <li>Propozo një mënyrë për të testuar në praktikë nëse një zhvillim është i vlefshëm.</li>
+  <li>Shpjego pse një sferë nuk mund të shpaloset në një zhvillim të përbërë vetëm nga shumëkëndësha të sheshtë, pa shtrembërim të sipërfaqes.</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>5. Veprimtari praktike – Ndërto modelin tënd</h2>
+ <p><strong>Materialet:</strong> letër ose karton, vizore, laps, gërshërë dhe ngjitës.</p>
+ <ol>
+  <li>Vizato gjashtë katrorë me brinjë të barabarta.</li>
+  <li>Vendosi në një formë që mendon se mund të formojë kubin.</li>
+  <li>Prit modelin duke ruajtur lidhjen ndërmjet katrorëve.</li>
+  <li>Palose përgjatë vijave të bashkimit.</li>
+  <li>Vëzhgo nëse formohet kubi dhe nëse faqet përputhen.</li>
+ </ol>
+ <div class="info">
+  <strong>Pyetje për reflektim:</strong> Çfarë ndodhi gjatë palosjes? A u mbivendosën faqet? Çfarë do të ndryshoje nëse modeli nuk funksionoi?
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Përmbledhim</h2>
+ <ul>
+  <li>Zhvillimi i një trupi është paraqitja e sipërfaqeve të tij në një plan.</li>
+  <li>Një kub ka gjashtë faqe katrore.</li>
+  <li>Një zhvillim i vlefshëm duhet të lejojë formimin e trupit gjatë palosjes.</li>
+  <li>Jo çdo grup prej gjashtë katrorësh është zhvillim i kubit.</li>
+  <li>Duhet të kontrollojmë formën, numrin dhe vendosjen e faqeve.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>📝 Vetëvlerësimi</h2>
+ <p>Vlerëso sa mirë i ke arritur rezultatet e kësaj teme.</p>
+ <label><input type="checkbox"> Dalloj zhvillimin e një trupi gjeometrik.</label><br>
+ <label><input type="checkbox"> Identifikoj zhvillime të vlefshme dhe të pavlefshme të kubit.</label><br>
+ <label><input type="checkbox"> Shpjegoj pse disa modele nuk mund të palosen për të formuar kubin.</label><br>
+ <label><input type="checkbox"> Mund të ndërtoj një model me letër ose karton.</label>
+</section>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ Matematikë – Klasa 6
+</footer>
+
+<script>
+function checkExplore(){
+ const answers={e1:"a",e2:"b",e3:"c",e4:"b",e5:"a"};
+ const explanations={
+  e1:"Saktë! Modeli A është një nga zhvillimet e mundshme të kubit.",
+  e2:"Saktë! Gjashtë katrorët në një rresht nuk mund të palosen për të formuar kubin.",
+  e3:"Saktë! Kubi ka gjashtë faqe katrore.",
+  e4:"Saktë! Vendosja duhet të lejojë që faqet të formojnë kubin pa mbivendosje.",
+  e5:"Saktë! Piramida me bazë katrore ka një bazë katrore dhe katër faqe trekëndore."
+ };
+ let score=0;
+ let answered=0;
+ const total=Object.keys(answers).length;
+
+ for(const key in answers){
+  const selected=document.querySelector('input[name="'+key+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===answers[key]) score++;
+  }
+ }
+
+ const result=document.getElementById("exploreResult");
+ result.style.display="block";
+
+ if(answered<total){
+  result.innerHTML="<strong>Ke plotësuar "+answered+" nga "+total+" pyetje.</strong><br>Përgjigju të gjitha pyetjeve për të marrë rezultatin përfundimtar.";
+  return;
+ }
+
+ let html="<h3>Rezultati: "+score+" / "+total+"</h3>";
+ html+="<p>"+(score===5?"Shkëlqyeshëm!":score>=3?"Punë e mirë! Rishiko pyetjet ku gabove.":"Rikthehu te shpjegimi dhe provo përsëri.")+"</p>";
+
+ for(const key in answers){
+  const selected=document.querySelector('input[name="'+key+'"]:checked');
+  html+="<p>"+(selected.value===answers[key]?"✅ ":"❌ ")+explanations[key]+"</p>";
+ }
+ result.innerHTML=html;
+}
+
+function resetExplore(){
+ document.querySelectorAll('#exploreQuiz input[type="radio"]').forEach(input=>input.checked=false);
+ const result=document.getElementById("exploreResult");
+ result.style.display="none";
+ result.innerHTML="";
+}
+</script>
+
+</body>
+</html>
