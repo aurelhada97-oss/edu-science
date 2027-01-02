@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mësim matematike për klasën e 6-të: përdorimi i vetive të shumëzimit dhe pjesëtimit, shembuj të zgjidhur dhe ushtrime interaktive.">
+<title>Vetitë e shumëzimit dhe pjesëtimit | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#eef6ff;
+  --text:#26364a;
+  --muted:#64748b;
+  --white:#fff;
+  --green:#15966b;
+  --orange:#e99528;
+  --red:#d94b54;
+  --border:#dce7f3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f8fd;
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c6d9ef;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+}
+nav{
+  background:#173b67;
+  padding:10px 6%;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(120deg,#102b50,#1265ad);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"×  ÷  +  =";
+  position:absolute;
+  right:5%;
+  top:20px;
+  font-size:65px;
+  font-weight:bold;
+  color:rgba(255,255,255,.09);
+  transform:rotate(-12deg);
+}
+.hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 12px}
+.hero p{max-width:720px;color:#e1edfa;margin:0}
+.hero-label{
+  display:inline-block;
+  background:var(--cyan);
+  color:#102b50;
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+.container{max-width:1100px;margin:28px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:24px;margin:0 0 15px}
+h3{color:#145b9d;margin:22px 0 9px}
+p{margin:9px 0}
+.math{
+  background:#edf6ff;
+  border-left:4px solid var(--blue);
+  border-radius:9px;
+  padding:13px 16px;
+  margin:13px 0;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+.note{
+  background:#eafaf6;
+  border-left:4px solid var(--green);
+  padding:13px 16px;
+  border-radius:9px;
+  margin:14px 0;
+}
+.warning{
+  background:#fff6e8;
+  border-left:4px solid var(--orange);
+  padding:13px 16px;
+  border-radius:9px;
+  margin:14px 0;
+}
+.example{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.step{margin:7px 0;padding-left:12px}
+.level{
+  display:inline-block;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  padding:4px 10px;
+  border-radius:20px;
+  margin-bottom:8px;
+}
+.l1{background:#15966b}
+.l2{background:#1677d2}
+.l3{background:#8756b5}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.mini{
+  background:#f5f9ff;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:16px;
+}
+.mini strong{color:var(--navy)}
+button{
+  border:0;
+  border-radius:9px;
+  padding:10px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{filter:brightness(.93)}
+button.secondary{background:#e8f1fb;color:var(--navy)}
+input,select{
+  padding:10px;
+  border:1px solid #cbd8e6;
+  border-radius:8px;
+  font-size:15px;
+  max-width:100%;
+}
+.result{
+  margin-top:12px;
+  padding:12px;
+  border-radius:9px;
+  background:#edf6ff;
+  min-height:44px;
+}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+.question{
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  margin:12px 0;
+  background:#fbfdff;
+}
+.question label{display:block;margin:6px 0;cursor:pointer}
+footer{
+  background:var(--navy);
+  color:#d7e6f6;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:35px;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:11px 18px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.small{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#edf5ff;color:var(--navy)}
+@media(max-width:600px){
+  .card{padding:17px}
+  nav{gap:12px}
+  .hero{padding:35px 6%}
+  table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+</header>
+<nav>
+  <a href="matematike-klasa-6.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-6.html">Matematikë 6</a>
+  <a href="#mesimi">Mësimi</a>
+  <a href="#ushtrime">Ushtrimet</a>
+  <a href="#testi">Testi</a>
+</nav>
+<section class="hero">
+  <div class="hero-label">MATEMATIKË • KLASA 6 • ZBULOJMË</div>
+  <h1>Përdorimi i vetive të shumëzimit dhe të pjesëtimit</h1>
+  <p>Mëso si të përdorësh vetitë e veprimeve për të llogaritur më shpejt, për të thjeshtuar shprehjet dhe për të zgjidhur problema nga jeta e përditshme.</p>
+</section>
+<main class="container">
+<section class="card">
+  <h2>🎯 Situata e të nxënit</h2>
+  <p>Një shkollë organizon një aktivitet me 8 klasa. Në çdo klasë marrin pjesë nga 25 nxënës.</p>
+  <p>Sa nxënës marrin pjesë gjithsej?</p>
+  <div class="math">8 × 25 = ?</div>
+  <p>Mund ta llogarisim duke shumëzuar drejtpërdrejt, por mund ta bëjmë edhe më lehtë:</p>
+  <div class="math">8 × 25 = 8 × (100 ÷ 4) = 800 ÷ 4 = 200</div>
+  <p>Pra, marrin pjesë <strong>200 nxënës</strong>.</p>
+  <div class="note">Në këtë mësim do të zbulojmë se si vetitë e shumëzimit dhe të pjesëtimit na ndihmojnë të kryejmë veprime më lehtë.</div>
+</section>
+<section class="card">
+  <h2>📚 Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini">
+      <span class="level l1">Niveli bazë</span>
+      <p>Identifikon vetitë kryesore të shumëzimit dhe përdor shumëzimin me 1 dhe me 0.</p>
+    </div>
+    <div class="mini">
+      <span class="level l2">Niveli mesatar</span>
+      <p>Zbaton vetitë e ndërrimit, shoqërimit dhe shpërndarjes për të thjeshtuar llogaritjet.</p>
+    </div>
+    <div class="mini">
+      <span class="level l3">Niveli i avancuar</span>
+      <p>Përdor vetitë e veprimeve në problema dhe shpjegon pse pjesëtimi nuk i ka të gjitha vetitë e shumëzimit.</p>
+    </div>
+  </div>
+</section>
+<section class="card" id="mesimi">
+<h2>1. Vetia e ndërrimit të faktorëve</h2>
+<p>Kur ndërrojmë vendet e faktorëve në një shumëzim, prodhimi nuk ndryshon.</p>
+<div class="math">a × b = b × a</div>
+<p>Kjo quhet <strong>vetia e ndërrimit</strong> ose vetia komutative e shumëzimit.</p>
+<div class="example">
+  <strong>Shembull 1</strong>
+  <div class="step">4 × 7 = 28</div>
+  <div class="step">7 × 4 = 28</div>
+  <p>Pra:</p>
+  <div class="math">4 × 7 = 7 × 4</div>
+  <p>Ndërrimi i faktorëve nuk e ndryshon prodhimin.</p>
+</div>
+<div class="example">
+  <strong>Shembull 2 – Llogarisim më lehtë</strong>
+  <p>Gjejmë 25 × 4:</p>
+  <div class="step">25 × 4 = 4 × 25</div>
+  <div class="step">4 × 25 = 100</div>
+  <div class="math">25 × 4 = 100</div>
+</div>
+<h2>2. Vetia e shoqërimit të faktorëve</h2>
+<p>Kur shumëzojmë tre ose më shumë numra, mund të ndryshojmë grupimin e faktorëve. Prodhimi mbetet i njëjtë.</p>
+<div class="math">(a × b) × c = a × (b × c)</div>
+<p>Kjo quhet <strong>vetia e shoqërimit</strong>.</p>
+<div class="example">
+  <strong>Shembull 1</strong>
+  <p>Gjejmë 2 × 5 × 8.</p>
+  <div class="step">Mënyra e parë: (2 × 5) × 8 = 10 × 8 = 80</div>
+  <div class="step">Mënyra e dytë: 2 × (5 × 8) = 2 × 40 = 80</div>
+  <div class="math">(2 × 5) × 8 = 2 × (5 × 8) = 80</div>
+  <p>Grupuam numrat në mënyrë që llogaritja të bëhej më e lehtë.</p>
+</div>
+<div class="example">
+  <strong>Shembull 2</strong>
+  <p>Gjejmë 4 × 25 × 3.</p>
+  <div class="step">4 × 25 × 3 = (4 × 25) × 3</div>
+  <div class="step">= 100 × 3</div>
+  <div class="math">= 300</div>
+</div>
+<h2>3. Vetia e shpërndarjes</h2>
+<p>Një numër mund të shumëzohet me një shumë duke shumëzuar veçmas me secilin mbledhës dhe pastaj duke mbledhur rezultatet.</p>
+<div class="math">a × (b + c) = a × b + a × c</div>
+<div class="example">
+  <strong>Shembull 1</strong>
+  <p>Gjejmë 6 × 23.</p>
+  <div class="step">E ndajmë numrin 23 në 20 + 3.</div>
+  <div class="step">6 × 23 = 6 × (20 + 3)</div>
+  <div class="step">= 6 × 20 + 6 × 3</div>
+  <div class="step">= 120 + 18</div>
+  <div class="math">= 138</div>
+</div>
+<p>E njëjta veti zbatohet edhe kur kemi zbritje:</p>
+<div class="math">a × (b − c) = a × b − a × c</div>
+<div class="example">
+  <strong>Shembull 2</strong>
+  <p>Gjejmë 9 × 19.</p>
+  <div class="step">9 × 19 = 9 × (20 − 1)</div>
+  <div class="step">= 9 × 20 − 9 × 1</div>
+  <div class="step">= 180 − 9</div>
+  <div class="math">= 171</div>
+</div>
+<div class="note">
+  <strong>Mbaj mend:</strong> Vetia e shpërndarjes është shumë e dobishme kur një numër mund të ndahet në dhjetëshe, qindëshe ose numra më të përshtatshëm.
+</div>
+<h2>4. Shumëzimi me 1 dhe me 0</h2>
+<div class="grid">
+  <div class="mini">
+    <strong>Shumëzimi me 1</strong>
+    <div class="math">a × 1 = a</div>
+    <p>Çdo numër i shumëzuar me 1 jep po atë numër.</p>
+    <p>Shembull: 36 × 1 = 36.</p>
+  </div>
+  <div class="mini">
+    <strong>Shumëzimi me 0</strong>
+    <div class="math">a × 0 = 0</div>
+    <p>Çdo numër i shumëzuar me 0 jep 0.</p>
+    <p>Shembull: 58 × 0 = 0.</p>
+  </div>
+</div>
+<h2>5. Lidhja ndërmjet shumëzimit dhe pjesëtimit</h2>
+<p>Shumëzimi dhe pjesëtimi janë veprime të kundërta. Nëse dimë prodhimin dhe njërin faktor, mund të gjejmë faktorin tjetër me pjesëtim.</p>
+<div class="example">
+  <strong>Shembull</strong>
+  <p>Dimë se:</p>
+  <div class="math">6 × 8 = 48</div>
+  <p>Prandaj:</p>
+  <div class="math">48 ÷ 6 = 8</div>
+  <div class="math">48 ÷ 8 = 6</div>
+  <p>Pjesëtimi na ndihmon të gjejmë faktorin që mungon.</p>
+</div>
+<h2>6. Vetitë e pjesëtimit</h2>
+<p>Pjesëtimi nuk sillet njësoj si shumëzimi. Disa rregulla janë të rëndësishme:</p>
+<div class="grid">
+  <div class="mini">
+    <strong>Pjesëtimi me 1</strong>
+    <div class="math">a ÷ 1 = a</div>
+    <p>Shembull: 75 ÷ 1 = 75.</p>
+  </div>
+  <div class="mini">
+    <strong>Zeroja pjesëtuar me numër jozero</strong>
+    <div class="math">0 ÷ a = 0</div>
+    <p>Shembull: 0 ÷ 8 = 0.</p>
+  </div>
+</div>
+<div class="warning">
+  <strong>Kujdes! Pjesëtimi me zero nuk lejohet.</strong>
+  <div class="math">12 ÷ 0 – nuk përcaktohet</div>
+  <p>Nuk ekziston një numër që, kur shumëzohet me 0, jep 12. Prandaj pjesëtimi me zero është i papërcaktuar.</p>
+</div>
+<h3>A mund t'i ndërrojmë vendet e numrave në pjesëtim?</h3>
+<p>Jo, jo në përgjithësi. Pjesëtimi nuk ka vetinë e ndërrimit.</p>
+<div class="math">20 ÷ 5 = 4</div>
+<div class="math">5 ÷ 20 = 0,25</div>
+<p>Rezultatet janë të ndryshme. Prandaj:</p>
+<div class="math">a ÷ b ≠ b ÷ a  (në përgjithësi)</div>
+<h3>A mund ta ndryshojmë grupimin në pjesëtim?</h3>
+<p>Jo, pjesëtimi nuk ka vetinë e shoqërimit.</p>
+<div class="math">(24 ÷ 6) ÷ 2 = 4 ÷ 2 = 2</div>
+<div class="math">24 ÷ (6 ÷ 2) = 24 ÷ 3 = 8</div>
+<p>Rezultatet janë të ndryshme: 2 dhe 8.</p>
+<h2>7. Përdorimi i vetive për ta bërë pjesëtimin më të lehtë</h2>
+<p>Kur kemi një numër që mund të ndahet në pjesë të përshtatshme, mund ta ndajmë edhe pjesëtimin në veprime më të thjeshta, nëse pjesëtimi është i saktë.</p>
+<div class="example">
+  <strong>Shembull 1: 156 ÷ 12</strong>
+  <div class="step">156 = 120 + 36</div>
+  <div class="step">156 ÷ 12 = (120 + 36) ÷ 12</div>
+  <div class="step">= 120 ÷ 12 + 36 ÷ 12</div>
+  <div class="step">= 10 + 3</div>
+  <div class="math">= 13</div>
+</div>
+<div class="example">
+  <strong>Shembull 2: 24 × 15 ÷ 6</strong>
+  <div class="step">24 × 15 ÷ 6 = (24 ÷ 6) × 15</div>
+  <div class="step">= 4 × 15</div>
+  <div class="math">= 60</div>
+  <p>Këtu pjesëtuam 24 me 6 përpara shumëzimit, sepse 24 pjesëtohet plotësisht me 6.</p>
+</div>
+<div class="warning">
+  Nuk mund të ndryshojmë rendin e veprimeve pa arsye. Duhet të sigurohemi se shprehja është transformuar në mënyrë të vlefshme dhe se nuk ndryshon rezultati.
+</div>
+</section>
+<section class="card">
+<h2>🔬 Eksperiment interaktiv: Zgjidh mënyrën më të lehtë</h2>
+<p>Ndrysho numrat dhe shiko si përdoret vetia e shpërndarjes për të kryer shumëzimin.</p>
+<label for="numA">Numri i parë:</label>
+<input type="number" id="numA" value="7" min="0" max="999">
+<label for="numB">Numri i dytë:</label>
+<input type="number" id="numB" value="19" min="0" max="999">
+<br>
+<button onclick="showDistribution()">Shfaq zgjidhjen</button>
+<div class="result" id="distributionResult">Zgjidh numrat dhe shtyp butonin.</div>
+</section>
+<section class="card">
+<h2>🧮 Ndërto vetë një shumëzim</h2>
+<p>Ndaje numrin e dytë në dy pjesë dhe zbato vetinë e shpërndarjes.</p>
+<label for="factor">Faktori i parë:</label>
+<input type="number" id="factor" value="8" min="0" max="999">
+<label for="part1">Pjesa e parë:</label>
+<input type="number" id="part1" value="20" min="0" max="999">
+<label for="part2">Pjesa e dytë:</label>
+<input type="number" id="part2" value="3" min="0" max="999">
+<br>
+<button onclick="buildProduct()">Llogarit</button>
+<div class="result" id="productResult">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+<h2>🧠 Shembuj të zgjidhur</h2>
+<div class="example">
+  <strong>Shembulli 1</strong>
+  <p>Gjejmë 5 × 48 duke përdorur vetinë e shpërndarjes.</p>
+  <div class="step">5 × 48 = 5 × (40 + 8)</div>
+  <div class="step">= 5 × 40 + 5 × 8</div>
+  <div class="step">= 200 + 40</div>
+  <div class="math">= 240</div>
+</div>
+<div class="example">
+  <strong>Shembulli 2</strong>
+  <p>Gjejmë 12 × 25 duke përdorur vetinë e shoqërimit.</p>
+  <div class="step">12 × 25 = 3 × 4 × 25</div>
+  <div class="step">= 3 × (4 × 25)</div>
+  <div class="step">= 3 × 100</div>
+  <div class="math">= 300</div>
+</div>
+<div class="example">
+  <strong>Shembulli 3</strong>
+  <p>Në 9 kuti vendosen nga 24 lapsa. Sa lapsa janë gjithsej?</p>
+  <div class="step">9 × 24 = 9 × (20 + 4)</div>
+  <div class="step">= 180 + 36</div>
+  <div class="math">= 216 lapsa</div>
+</div>
+<div class="example">
+  <strong>Shembulli 4</strong>
+  <p>144 fletore ndahen në mënyrë të barabartë në 12 pako. Sa fletore ka çdo pako?</p>
+  <div class="step">144 ÷ 12 = 12</div>
+  <div class="math">12 fletore në çdo pako</div>
+</div>
+</section>
+<section class="card" id="ushtrime">
+<h2>✏️ Ushtrime të diferencuara</h2>
+<h3><span class="level l1">Niveli I – Bazë</span></h3>
+<p>Zgjidh ushtrimet. Mund të kontrollosh përgjigjet pasi të përfundosh.</p>
+<ol>
+  <li>Plotëso: 6 × 9 = 9 × ___.</li>
+  <li>Plotëso: (3 × 4) × 5 = 3 × (___ × 5).</li>
+  <li>Gjej: 47 × 1.</li>
+  <li>Gjej: 83 × 0.</li>
+  <li>Gjej: 0 ÷ 9.</li>
+  <li>Gjej: 64 ÷ 1.</li>
+</ol>
+<details>
+  <summary><strong>Shfaq përgjigjet</strong></summary>
+  <p>1. 6; 2. 4; 3. 47; 4. 0; 5. 0; 6. 64.</p>
+</details>
+<h3><span class="level l2">Niveli II – Mesatar</span></h3>
+<ol>
+  <li>Llogarit 7 × 18 duke përdorur vetinë e shpërndarjes.</li>
+  <li>Llogarit 25 × 16 duke përdorur vetinë e shoqërimit.</li>
+  <li>Llogarit 8 × 29 duke përdorur zbritjen.</li>
+  <li>Llogarit 132 ÷ 11.</li>
+  <li>Llogarit 180 ÷ 15 duke e ndarë 180 në dy pjesë të përshtatshme.</li>
+  <li>Gjej numrin që mungon: 9 × □ = 117.</li>
+</ol>
+<details>
+  <summary><strong>Shfaq zgjidhjet</strong></summary>
+  <p><strong>1.</strong> 7 × 18 = 7 × (10 + 8) = 70 + 56 = 126.</p>
+  <p><strong>2.</strong> 25 × 16 = 25 × (4 × 4) = (25 × 4) × 4 = 100 × 4 = 400.</p>
+  <p><strong>3.</strong> 8 × 29 = 8 × (30 − 1) = 240 − 8 = 232.</p>
+  <p><strong>4.</strong> 132 ÷ 11 = 12.</p>
+  <p><strong>5.</strong> 180 ÷ 15 = (150 + 30) ÷ 15 = 10 + 2 = 12.</p>
+  <p><strong>6.</strong> 117 ÷ 9 = 13.</p>
+</details>
+<h3><span class="level l3">Niveli III – I avancuar</span></h3>
+<ol>
+  <li>Llogarit 48 × 25 duke zgjedhur një mënyrë të përshtatshme grupimi.</li>
+  <li>Llogarit 19 × 35 duke përdorur vetinë e shpërndarjes.</li>
+  <li>Llogarit 288 ÷ 12 duke e ndarë të pjesëtueshmin në dy pjesë.</li>
+  <li>Arsyeto pse 36 ÷ 6 nuk është e barabartë me 6 ÷ 36.</li>
+  <li>Një bibliotekë ka 18 rafte me nga 25 libra secili. Sa libra ka gjithsej? Zgjidhe duke përdorur vetitë e shumëzimit.</li>
+  <li>Një shkollë ka 360 nxënës që ndahen në 12 grupe të barabarta. Sa nxënës ka çdo grup? Shpjego një mënyrë të lehtë llogaritjeje.</li>
+</ol>
+<details>
+  <summary><strong>Shfaq zgjidhjet</strong></summary>
+  <p><strong>1.</strong> 48 × 25 = (12 × 4) × 25 = 12 × 100 = 1200.</p>
+  <p><strong>2.</strong> 19 × 35 = (20 − 1) × 35 = 700 − 35 = 665.</p>
+  <p><strong>3.</strong> 288 ÷ 12 = (240 + 48) ÷ 12 = 20 + 4 = 24.</p>
+  <p><strong>4.</strong> 36 ÷ 6 = 6, ndërsa 6 ÷ 36 = 1/6. Rezultatet janë të ndryshme, prandaj pjesëtimi nuk ka vetinë e ndërrimit.</p>
+  <p><strong>5.</strong> 18 × 25 = (2 × 9) × 25 = 9 × 50 = 450 libra.</p>
+  <p><strong>6.</strong> 360 ÷ 12 = (240 + 120) ÷ 12 = 20 + 10 = 30 nxënës.</p>
+</details>
+</section>
+<section class="card">
+<h2>🧮 Kalkulatori i veprimeve</h2>
+<p>Kryej mbledhje, zbritje, shumëzim ose pjesëtim.</p>
+<input type="number" id="calcA" placeholder="Numri i parë">
+<select id="operation">
+  <option value="+">Mbledhje (+)</option>
+  <option value="-">Zbritje (−)</option>
+  <option value="*">Shumëzim (×)</option>
+  <option value="/">Pjesëtim (÷)</option>
+</select>
+<input type="number" id="calcB" placeholder="Numri i dytë">
+<br>
+<button onclick="calculate()">Llogarit</button>
+<button class="secondary" onclick="clearCalc()">Pastro</button>
+<div class="result" id="calcResult">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card" id="testi">
+<h2>📝 Test i shkurtër – Kontrollo njohuritë</h2>
+<p>Zgjidh një përgjigje për secilën pyetje. Në fund shtyp butonin për të parë rezultatin.</p>
+<form id="quiz">
+<div class="question">
+<strong>1. Cila është vetia e ndërrimit të faktorëve?</strong>
+<label><input type="radio" name="q1" value="a"> (a × b) × c = a × (b × c)</label>
+<label><input type="radio" name="q1" value="b"> a × b = b × a</label>
+<label><input type="radio" name="q1" value="c"> a × 0 = a</label>
+</div>
+<div class="question">
+<strong>2. Sa është 7 × 0?</strong>
+<label><input type="radio" name="q2" value="a"> 7</label>
+<label><input type="radio" name="q2" value="b"> 1</label>
+<label><input type="radio" name="q2" value="c"> 0</label>
+</div>
+<div class="question">
+<strong>3. Cili është zhvillimi i saktë i 4 × (10 + 3)?</strong>
+<label><input type="radio" name="q3" value="a"> 4 × 10 + 4 × 3</label>
+<label><input type="radio" name="q3" value="b"> 4 + 10 + 3</label>
+<label><input type="radio" name="q3" value="c"> 4 × 10 + 3</label>
+</div>
+<div class="question">
+<strong>4. Sa është 96 ÷ 1?</strong>
+<label><input type="radio" name="q4" value="a"> 1</label>
+<label><input type="radio" name="q4" value="b"> 96</label>
+<label><input type="radio" name="q4" value="c"> 0</label>
+</div>
+<div class="question">
+<strong>5. Cili veprim nuk lejohet?</strong>
+<label><input type="radio" name="q5" value="a"> 0 ÷ 5</label>
+<label><input type="radio" name="q5" value="b"> 5 ÷ 1</label>
+<label><input type="radio" name="q5" value="c"> 5 ÷ 0</label>
+</div>
+<div class="question">
+<strong>6. Sa është 5 × 19?</strong>
+<label><input type="radio" name="q6" value="a"> 95</label>
+<label><input type="radio" name="q6" value="b"> 90</label>
+<label><input type="radio" name="q6" value="c"> 100</label>
+</div>
+<div class="question">
+<strong>7. A ka pjesëtimi vetinë e ndërrimit?</strong>
+<label><input type="radio" name="q7" value="a"> Po, gjithmonë</label>
+<label><input type="radio" name="q7" value="b"> Jo, në përgjithësi</label>
+<label><input type="radio" name="q7" value="c"> Vetëm kur numrat janë të barabartë</label>
+</div>
+<div class="question">
+<strong>8. Sa është 24 × 5 ÷ 6?</strong>
+<label><input type="radio" name="q8" value="a"> 15</label>
+<label><input type="radio" name="q8" value="b"> 20</label>
+<label><input type="radio" name="q8" value="c"> 30</label>
+</div>
+<button type="button" onclick="checkQuiz()">Kontrollo testin</button>
+<button type="button" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+</form>
+<div class="result" id="quizResult">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+<h2>📌 Përmbledhje e mësimit</h2>
+<table>
+<tr><th>Vetia ose rregulli</th><th>Shprehja</th><th>Shembulli</th></tr>
+<tr><td>Ndërrimi i faktorëve</td><td>a × b = b × a</td><td>3 × 5 = 5 × 3</td></tr>
+<tr><td>Shoqërimi i faktorëve</td><td>(a × b) × c = a × (b × c)</td><td>(2 × 5) × 4 = 2 × (5 × 4)</td></tr>
+<tr><td>Shpërndarja ndaj mbledhjes</td><td>a × (b + c) = a × b + a × c</td><td>3 × (10 + 2) = 36</td></tr>
+<tr><td>Shpërndarja ndaj zbritjes</td><td>a × (b − c) = a × b − a × c</td><td>4 × (10 − 2) = 32</td></tr>
+<tr><td>Shumëzimi me 1</td><td>a × 1 = a</td><td>9 × 1 = 9</td></tr>
+<tr><td>Shumëzimi me 0</td><td>a × 0 = 0</td><td>9 × 0 = 0</td></tr>
+<tr><td>Pjesëtimi me 1</td><td>a ÷ 1 = a</td><td>15 ÷ 1 = 15</td></tr>
+<tr><td>Zeroja pjesëtuar me numër jozero</td><td>0 ÷ a = 0</td><td>0 ÷ 7 = 0</td></tr>
+</table>
+<div class="warning">
+  <strong>Mos harro:</strong> Pjesëtimi me zero nuk lejohet. Pjesëtimi nuk ka në përgjithësi as vetinë e ndërrimit, as vetinë e shoqërimit.
+</div>
+</section>
+<section class="card">
+<h2>🏠 Detyrë shtëpie</h2>
+<ol>
+  <li>Llogarit 6 × 29 duke përdorur vetinë e shpërndarjes.</li>
+  <li>Llogarit 25 × 32 duke zgjedhur grupimin më të përshtatshëm.</li>
+  <li>Llogarit 216 ÷ 12 dhe trego si mund ta ndash numrin 216 në dy pjesë të përshtatshme.</li>
+  <li>Shkruaj një shembull që tregon se pjesëtimi nuk ka vetinë e ndërrimit.</li>
+  <li>Në një sallë ka 16 rreshta me nga 25 karrige. Sa karrige janë gjithsej? Përdor një veti të shumëzimit.</li>
+</ol>
+<details>
+  <summary><strong>Kontrollo përgjigjet pasi t'i zgjidhësh</strong></summary>
+  <p>1. 6 × (30 − 1) = 180 − 6 = 174.</p>
+  <p>2. 25 × (4 × 8) = (25 × 4) × 8 = 100 × 8 = 800.</p>
+  <p>3. (120 + 96) ÷ 12 = 10 + 8 = 18.</p>
+  <p>4. Për shembull: 12 ÷ 3 = 4, ndërsa 3 ÷ 12 = 0,25.</p>
+  <p>5. 16 × 25 = (4 × 4) × 25 = 4 × 100 = 400 karrige.</p>
+</details>
+</section>
+<div style="text-align:center;margin:30px 0">
+  <a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë 6</a>
+</div>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <small>Matematikë – Klasa 6</small>
+</footer>
+<script>
+function showDistribution(){
+  const a=Number(document.getElementById("numA").value);
+  const b=Number(document.getElementById("numB").value);
+  const out=document.getElementById("distributionResult");
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0||
+     !Number.isInteger(a)||!Number.isInteger(b)){
+    out.textContent="Vendos dy numra të plotë jo negativë.";
+    return;
+  }
+  const dhjeteshe=Math.floor(b/10)*10;
+  const njeshe=b-dhjeteshe;
+  out.innerHTML=
+    a+" × "+b+" = "+a+" × ("+dhjeteshe+" + "+njeshe+")"+
+    "<br>= "+a+" × "+dhjeteshe+" + "+a+" × "+njeshe+
+    "<br>= "+(a*dhjeteshe)+" + "+(a*njeshe)+
+    "<br><strong>= "+(a*b)+"</strong>";
+}
+function buildProduct(){
+  const a=Number(document.getElementById("factor").value);
+  const b=Number(document.getElementById("part1").value);
+  const c=Number(document.getElementById("part2").value);
+  const out=document.getElementById("productResult");
+  if([a,b,c].some(x=>!Number.isFinite(x)||x<0||!Number.isInteger(x))){
+    out.textContent="Vendos numra të plotë jo negativë.";
+    return;
+  }
+  out.innerHTML=
+    a+" × ("+b+" + "+c+")"+
+    "<br>= "+a+" × "+b+" + "+a+" × "+c+
+    "<br>= "+(a*b)+" + "+(a*c)+
+    "<br><strong>= "+(a*(b+c))+"</strong>";
+}
+function calculate(){
+  const a=Number(document.getElementById("calcA").value);
+  const b=Number(document.getElementById("calcB").value);
+  const op=document.getElementById("operation").value;
+  const out=document.getElementById("calcResult");
+  if(document.getElementById("calcA").value===""||
+     document.getElementById("calcB").value===""){
+    out.textContent="Plotëso të dy fushat me numra.";
+    return;
+  }
+  if(op==="/"&&b===0){
+    out.textContent="Pjesëtimi me zero nuk lejohet.";
+    return;
+  }
+  let result;
+  if(op==="+") result=a+b;
+  if(op==="-") result=a-b;
+  if(op==="*") result=a*b;
+  if(op==="/") result=a/b;
+  out.innerHTML="Rezultati: <strong>"+result+"</strong>";
+}
+function clearCalc(){
+  document.getElementById("calcA").value="";
+  document.getElementById("calcB").value="";
+  document.getElementById("calcResult").textContent="Rezultati do të shfaqet këtu.";
+}
+function checkQuiz(){
+  const answers={
+    q1:"b",q2:"c",q3:"a",q4:"b",
+    q5:"c",q6:"a",q7:"b",q8:"b"
+  };
+  let score=0;
+  let unanswered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers[q]){
+      score++;
+    }
+  }
+  const out=document.getElementById("quizResult");
+  if(unanswered>0){
+    out.textContent="Ke lënë pa plotësuar "+unanswered+" pyetje. Plotësoji të gjitha dhe kontrollo përsëri.";
+    return;
+  }
+  let grade;
+  if(score>=7) grade="Shkëlqyeshëm!";
+  else if(score>=5) grade="Mirë! Vazhdo të ushtrohesh.";
+  else if(score>=3) grade="Ke bërë përparim, por duhet përsëritje.";
+  else grade="Rishiko mësimin dhe provo përsëri.";
+  out.innerHTML="<strong>Rezultati: "+score+" / 8 pikë.</strong><br>"+grade;
+}
+function resetQuiz(){
+  document.getElementById("quiz").reset();
+  document.getElementById("quizResult").textContent="Rezultati do të shfaqet këtu.";
+}
+</script>
+</body>
+</html>
