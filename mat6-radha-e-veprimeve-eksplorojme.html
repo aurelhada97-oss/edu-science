@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Eksplorojmë radhën e veprimeve matematikore. Ushtrime të thelluara, problema dhe simulime për klasën e 6-të.">
+<title>Radha e veprimeve – Eksplorojmë | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f6fc;
+  --text:#26364a;
+  --muted:#64748b;
+  --green:#16865c;
+  --border:#dce6f1;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#176bb5);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"( ) × ÷ + −";
+  position:absolute;
+  right:4%;
+  top:25px;
+  font-size:55px;
+  color:rgba(255,255,255,.10);
+  font-weight:bold;
+  transform:rotate(-10deg);
+}
+.hero-content{max-width:950px;position:relative;z-index:1}
+.tag{
+  display:inline-block;
+  background:rgba(69,214,197,.17);
+  color:#8ff6e9;
+  padding:6px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:17px 0}
+.hero p{max-width:700px;color:#e0edfa;font-size:17px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:var(--navy);font-size:18px;margin-top:22px}
+p{margin:10px 0}
+.highlight{
+  background:#eaf8f6;
+  border-left:5px solid var(--cyan);
+  border-radius:9px;
+  padding:15px;
+  margin:15px 0;
+}
+.example{
+  background:#f4f8fd;
+  border:1px solid #dce8f5;
+  border-radius:12px;
+  padding:17px;
+  margin:13px 0;
+}
+.math{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--blue);
+  text-align:center;
+  padding:10px;
+  overflow-wrap:anywhere;
+}
+.steps{padding-left:22px}
+.steps li{margin:8px 0}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.level{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  background:#fbfdff;
+}
+.level strong{color:var(--blue)}
+.visual{
+  background:#f4f8fd;
+  border-radius:13px;
+  padding:18px;
+  text-align:center;
+  margin:15px 0;
+}
+.order-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  margin:15px 0;
+}
+.order-item{
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+  background:white;
+}
+.order-item span{
+  display:block;
+  font-size:27px;
+  font-weight:bold;
+  color:var(--blue);
+}
+.order-item small{color:var(--muted)}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px;
+}
+button:hover{background:var(--navy)}
+input,select{
+  padding:11px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:16px;
+  max-width:100%;
+  width:100%;
+  margin:5px 0 12px;
+}
+label{font-weight:bold;display:block;margin-top:8px}
+.result{
+  background:#eaf8f1;
+  border:1px solid #b8e5ce;
+  border-radius:9px;
+  padding:12px;
+  margin-top:12px;
+  font-weight:bold;
+  min-height:45px;
+}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.exercise p{font-weight:bold}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  margin-bottom:20px;
+}
+.back:hover{background:var(--blue)}
+footer{
+  background:var(--navy);
+  color:#dce8f5;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:35px;
+}
+.small{color:var(--muted);font-size:14px}
+@media(max-width:600px){
+  header{padding:14px 5%}
+  nav{gap:12px}
+  nav a{font-size:13px}
+  .hero{padding:35px 6%}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">MATEMATIKË · KLASA 6 · TEMA 03</span>
+    <h1>Radha e veprimeve</h1>
+    <p>Eksplorojmë shprehje më të gjata, zbatojmë rregullat dhe zgjidhim problema me disa veprime.</p>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë 6</a>
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <p>Një klasë organizon një aktivitet. Nxënësit blejnë 3 pako me nga 120 lekë secila dhe 2 pako me nga 80 lekë secila.</p>
+  <div class="visual">
+    <div style="font-size:42px">📦 📦 📦 &nbsp; 📦 📦</div>
+    <p>Sa lekë kushtojnë të gjitha pakot?</p>
+    <div class="math">3 × 120 + 2 × 80</div>
+  </div>
+  <p>Nuk mund t'i mbledhim thjesht të gjithë numrat. Duhet të gjejmë fillimisht çmimin e tri pakove dhe pastaj çmimin e dy pakove të tjera.</p>
+  <ol class="steps">
+    <li>3 × 120 = 360 lekë.</li>
+    <li>2 × 80 = 160 lekë.</li>
+    <li>360 + 160 = 520 lekë.</li>
+  </ol>
+  <div class="math">3 × 120 + 2 × 80 = 520 lekë</div>
+  <div class="highlight">
+    **Pyetje për të menduar:** Pse nuk i mbledhim fillimisht 120 + 2? Cili është kuptimi i secilit shumëzim në këtë problem?
+  </div>
+</section>
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli I – Bazë</strong>
+      <p>Nxënësi zbaton radhën e veprimeve në shprehje me dy ose tri veprime.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli II – Mesatar</strong>
+      <p>Nxënësi zgjidh shprehje me kllapa dhe me shumëzim e pjesëtim së bashku.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli III – I avancuar</strong>
+      <p>Nxënësi zgjidh problema me disa hapa, ndërton shprehje matematikore dhe argumenton zgjidhjen.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Rikujtojmë rregullin</h2>
+  <p>Përpara se të zgjidhim shprehjet më të vështira, rikujtojmë rendin e veprimeve.</p>
+  <div class="order-grid">
+    <div class="order-item">
+      <span>1</span>
+      <strong>Kllapat</strong>
+      <small>( )</small>
+    </div>
+    <div class="order-item">
+      <span>2</span>
+      <strong>Shumëzimi dhe pjesëtimi</strong>
+      <small>× dhe ÷</small>
+    </div>
+    <div class="order-item">
+      <span>3</span>
+      <strong>Mbledhja dhe zbritja</strong>
+      <small>+ dhe −</small>
+    </div>
+  </div>
+  <div class="highlight">
+    **Kujdes!**
+    <p>Shumëzimi dhe pjesëtimi kryhen nga e majta në të djathtë. E njëjta gjë vlen për mbledhjen dhe zbritjen.</p>
+    <p>Nuk kryejmë automatikisht shumëzimin përpara pjesëtimit ose mbledhjen përpara zbritjes.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Eksplorojmë shprehje me disa veprime</h2>
+  <h3>Shembulli 1 – Shumëzim, pjesëtim dhe mbledhje</h3>
+  <div class="example">
+    <div class="math">48 ÷ 4 × 3 + 6</div>
+    <ol class="steps">
+      <li>Fillojmë nga e majta me pjesëtimin: 48 ÷ 4 = 12.</li>
+      <li>Pastaj shumëzojmë: 12 × 3 = 36.</li>
+      <li>Në fund mbledhim: 36 + 6 = 42.</li>
+    </ol>
+    <div class="math">Përgjigjja: 42</div>
+  </div>
+  <h3>Shembulli 2 – Kllapa dhe disa veprime</h3>
+  <div class="example">
+    <div class="math">72 − (18 + 6) ÷ 4 × 5</div>
+    <ol class="steps">
+      <li>Kryejmë veprimin brenda kllapave: 18 + 6 = 24.</li>
+      <li>Pjesëtojmë: 24 ÷ 4 = 6.</li>
+      <li>Shumëzojmë: 6 × 5 = 30.</li>
+      <li>Zbresim: 72 − 30 = 42.</li>
+    </ol>
+    <div class="math">Përgjigjja: 42</div>
+  </div>
+  <h3>Shembulli 3 – Kllapa brenda shprehjes</h3>
+  <div class="example">
+    <div class="math">120 − (36 ÷ 6 + 4) × 5</div>
+    <ol class="steps">
+      <li>Brenda kllapave kryejmë pjesëtimin: 36 ÷ 6 = 6.</li>
+      <li>Pastaj mbledhim: 6 + 4 = 10.</li>
+      <li>Shumëzojmë: 10 × 5 = 50.</li>
+      <li>Zbresim: 120 − 50 = 70.</li>
+    </ol>
+    <div class="math">Përgjigjja: 70</div>
+  </div>
+</section>
+<section class="card">
+  <h2>5. Kur shumëzimi dhe pjesëtimi janë së bashku</h2>
+  <p>Këto dy veprime kanë të njëjtën përparësi. Prandaj i kryejmë sipas radhës nga e majta në të djathtë.</p>
+  <div class="visual">
+    <div class="math">96 ÷ 4 × 2</div>
+    <p>Hapi 1: 96 ÷ 4 = 24</p>
+    <p>Hapi 2: 24 × 2 = 48</p>
+    <div class="math">Rezultati = 48</div>
+  </div>
+  <p>Nëse do të fillonim me shumëzimin 4 × 2, do të merrnim 96 ÷ 8 = 12. Ky rezultat do të ishte i gabuar, sepse nuk kemi zbatuar radhën nga e majta në të djathtë.</p>
+  <div class="highlight">
+    **Provo ta mbash mend:** Kur shumëzimi dhe pjesëtimi janë së bashku, shiko cili vjen i pari në shprehje.
+  </div>
+</section>
+<section class="card">
+  <h2>6. Simulim interaktiv – Zgjidhim hap pas hapi</h2>
+  <p>Zgjidh një shprehje dhe shtyp butonin për të parë çdo hap të zgjidhjes.</p>
+  <label for="simulimi">Zgjidh shprehjen:</label>
+  <select id="simulimi">
+    <option value="a">48 ÷ 4 × 3 + 6</option>
+    <option value="b">72 − (18 + 6) ÷ 4 × 5</option>
+    <option value="c">120 − (36 ÷ 6 + 4) × 5</option>
+    <option value="d">96 ÷ 4 × (7 − 4) + 8</option>
+  </select>
+  <button onclick="nisSimulimin()">Nis zgjidhjen</button>
+  <button onclick="hapiTjeter()">Hapi tjetër →</button>
+  <button onclick="rifilloSimulimin()">Rifillo</button>
+  <div class="result" id="rezSim">
+    Zgjidh një shprehje dhe nis simulimin.
+  </div>
+  <p class="small" id="numerHapi"></p>
+</section>
+<section class="card">
+  <h2>7. Gjejmë gabimin</h2>
+  <p>Një nxënës zgjidhi shprehjen në këtë mënyrë:</p>
+  <div class="example">
+    <div class="math">8 + 4 × 3</div>
+    <p>Hapi i tij i parë:</p>
+    <div class="math">8 + 4 = 12</div>
+    <p>Hapi i dytë:</p>
+    <div class="math">12 × 3 = 36</div>
+  </div>
+  <p><strong>A është e saktë zgjidhja?</strong></p>
+  <p>Jo. Nxënësi ka gabuar sepse ka kryer mbledhjen përpara shumëzimit.</p>
+  <div class="highlight">
+    Zgjidhja e saktë:
+    <div class="math">8 + 4 × 3</div>
+    <div class="math">8 + 12 = 20</div>
+    <p>Rezultati i saktë është 20.</p>
+  </div>
+  <h3>Provo vetë</h3>
+  <p>Gjej gabimin në këtë zgjidhje:</p>
+  <div class="example">
+    <div class="math">30 − 12 ÷ 3</div>
+    <p>Një nxënës vepron kështu:</p>
+    <p>30 − 12 = 18</p>
+    <p>18 ÷ 3 = 6</p>
+  </div>
+  <p>Cili është veprimi i parë që duhet të kryejmë?</p>
+  <button onclick="document.getElementById('gabimi').style.display='block'">Shfaq përgjigjen</button>
+  <div class="highlight" id="gabimi" style="display:none">
+    Fillimisht duhet të kryejmë pjesëtimin: 12 ÷ 3 = 4. Pastaj 30 − 4 = 26. Rezultati i saktë është 26.
+  </div>
+</section>
+<section class="card">
+  <h2>8. Probleme nga jeta e përditshme</h2>
+  <div class="example">
+    <h3>🛒 Problemi 1 – Blerjet</h3>
+    <p>Një familje blen 4 kg mollë me nga 120 lekë kilogrami dhe 3 kg portokalle me nga 100 lekë kilogrami.</p>
+    <p>Sa lekë paguan gjithsej?</p>
+    <div class="math">4 × 120 + 3 × 100</div>
+    <ol class="steps">
+      <li>4 × 120 = 480 lekë.</li>
+      <li>3 × 100 = 300 lekë.</li>
+      <li>480 + 300 = 780 lekë.</li>
+    </ol>
+    <div class="math">Përgjigjja: 780 lekë</div>
+  </div>
+  <div class="example">
+    <h3>🎒 Problemi 2 – Materialet shkollore</h3>
+    <p>Një shkollë ka 96 lapsa. Ato ndahen në mënyrë të barabartë në 4 klasa. Secila klasë merr edhe 5 lapsa shtesë.</p>
+    <p>Sa lapsa merr secila klasë?</p>
+    <div class="math">96 ÷ 4 + 5</div>
+    <ol class="steps">
+      <li>96 ÷ 4 = 24 lapsa.</li>
+      <li>24 + 5 = 29 lapsa.</li>
+    </ol>
+    <div class="math">Përgjigjja: 29 lapsa</div>
+  </div>
+  <div class="example">
+    <h3>🍕 Problemi 3 – Festa e klasës</h3>
+    <p>Për një festë blihen 5 pica me nga 600 lekë secila. Dy nxënës kontribuojnë me nga 500 lekë. Sa lekë mbeten për t'u paguar?</p>
+    <div class="math">5 × 600 − 2 × 500</div>
+    <ol class="steps">
+      <li>5 × 600 = 3 000 lekë.</li>
+      <li>2 × 500 = 1 000 lekë.</li>
+      <li>3 000 − 1 000 = 2 000 lekë.</li>
+    </ol>
+    <div class="math">Përgjigjja: 2 000 lekë</div>
+  </div>
+</section>
+<section class="card">
+  <h2>9. Kalkulator i thjeshtë</h2>
+  <p>Përdor kalkulatorin për të kontrolluar veprimet. Mund të përdorësh mbledhjen, zbritjen, shumëzimin dhe pjesëtimin.</p>
+  <label for="numri1">Numri i parë</label>
+  <input type="number" id="numri1" value="48">
+  <label for="veprimi">Veprimi</label>
+  <select id="veprimi">
+    <option value="+">Mbledhje (+)</option>
+    <option value="-">Zbritje (−)</option>
+    <option value="*">Shumëzim (×)</option>
+    <option value="/">Pjesëtim (÷)</option>
+  </select>
+  <label for="numri2">Numri i dytë</label>
+  <input type="number" id="numri2" value="4">
+  <button onclick="llogarit()">Llogarit</button>
+  <div class="result" id="rezKalk">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+  <h2>10. Ushtrime sipas niveleve</h2>
+  <div class="exercise">
+    <strong style="color:#16865c">NIVELI I – BAZË</strong>
+    <p>Kryej veprimet duke respektuar radhën.</p>
+    <ol class="steps">
+      <li>12 + 4 × 3</li>
+      <li>30 − 20 ÷ 5</li>
+      <li>6 × 5 + 8</li>
+      <li>48 ÷ 6 + 7</li>
+      <li>(9 + 3) × 2</li>
+      <li>40 − (12 + 8)</li>
+    </ol>
+  </div>
+  <div class="exercise">
+    <strong style="color:#1677d2">NIVELI II – MESATAR</strong>
+    <p>Zgjidh shprehjet duke treguar të gjithë hapat.</p>
+    <ol class="steps">
+      <li>72 ÷ 8 × 3 + 5</li>
+      <li>100 − 36 ÷ 6 × 4</li>
+      <li>(25 + 15) ÷ 5 + 7</li>
+      <li>90 − (18 + 12) ÷ 5 × 4</li>
+      <li>120 ÷ (8 + 4) × 6</li>
+      <li>150 − 5 × (12 + 8)</li>
+    </ol>
+  </div>
+  <div class="exercise">
+    <strong style="color:#a15b16">NIVELI III – SFIDË</strong>
+    <p>Zgjidh problemet. Shkruaj fillimisht shprehjen matematikore dhe pastaj kryej veprimet.</p>
+    <ol class="steps">
+      <li>Një bibliotekë ka 8 rafte me nga 25 libra. Ajo dhuron 60 libra. Sa libra mbeten në bibliotekë?</li>
+      <li>Një dyqan ka 120 kg patate. I ndan në mënyrë të barabartë në 6 arka dhe pastaj shton edhe 5 kg në secilën arkë. Sa kilogramë ka tani çdo arkë?</li>
+      <li>Një klasë mbledh 1 200 lekë. Pesë nxënës japin nga 100 lekë secili. Sa lekë duhet të mbledhin ende për të arritur shumën e synuar?</li>
+      <li>Krijo një shprehje që përmban kllapa, pjesëtim, shumëzim dhe zbritje. Gjej një shprehje me rezultat 20.</li>
+    </ol>
+  </div>
+</section>
+<section class="card">
+  <h2>11. Kontrollojmë njohuritë</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+  <div class="exercise">
+    <p>1. Sa është rezultati i 8 + 24 ÷ 6 × 2?</p>
+    <label><input type="radio" name="q1" value="16"> 16</label>
+    <label><input type="radio" name="q1" value="12"> 12</label>
+    <label><input type="radio" name="q1" value="10"> 10</label>
+  </div>
+  <div class="exercise">
+    <p>2. Sa është rezultati i (15 + 9) ÷ 3 + 4 × 2?</p>
+    <label><input type="radio" name="q2" value="16"> 16</label>
+    <label><input type="radio" name="q2" value="24"> 24</label>
+    <label><input type="radio" name="q2" value="12"> 12</label>
+  </div>
+  <div class="exercise">
+    <p>3. Sa është rezultati i 80 − (18 + 12) ÷ 5?</p>
+    <label><input type="radio" name="q3" value="74"> 74</label>
+    <label><input type="radio" name="q3" value="70"> 70</label>
+    <label><input type="radio" name="q3" value="68"> 68</label>
+  </div>
+  <div class="exercise">
+    <p>4. Sa është rezultati i 36 ÷ (3 × 2) + 7?</p>
+    <label><input type="radio" name="q4" value="13"> 13</label>
+    <label><input type="radio" name="q4" value="12"> 12</label>
+    <label><input type="radio" name="q4" value="19"> 19</label>
+  </div>
+  <button onclick="kontrolloTestin()">Kontrollo përgjigjet</button>
+  <div class="result" id="rezTest">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+  <h2>12. Çfarë duhet të mbajmë mend?</h2>
+  <ul class="steps">
+    <li>Fillimisht kryejmë veprimet brenda kllapave.</li>
+    <li>Shumëzimi dhe pjesëtimi kanë të njëjtën përparësi.</li>
+    <li>Mbledhja dhe zbritja kanë të njëjtën përparësi.</li>
+    <li>Kur veprimet kanë të njëjtën përparësi, punojmë nga e majta në të djathtë.</li>
+    <li>Një problem me disa veprime duhet të ndahet në hapa të vegjël.</li>
+    <li>Para se të japim përgjigjen, kontrollojmë nëse ajo ka kuptim.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>13. Detyrë shtëpie</h2>
+  <ol class="steps">
+    <li>36 ÷ 6 × 4 + 8</li>
+    <li>90 − 24 ÷ 3 × 5</li>
+    <li>(16 + 8) ÷ 4 × 3</li>
+    <li>150 − (30 + 20) × 2</li>
+    <li>120 ÷ (5 + 5) + 18</li>
+    <li>Një shkollë blen 6 kuti me nga 15 lapsa. Më pas shpërndan 40 lapsa. Sa lapsa mbeten?</li>
+  </ol>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>Matematikë 6 · Tema 03</p>
+</footer>
+<script>
+const simulimet={
+  a:[
+    "Shprehja: 48 ÷ 4 × 3 + 6",
+    "Pjesëtimi dhe shumëzimi kanë të njëjtën përparësi. Fillojmë nga e majta: 48 ÷ 4 = 12.",
+    "Pastaj shumëzojmë: 12 × 3 = 36.",
+    "Në fund mbledhim: 36 + 6 = 42.",
+    "Rezultati përfundimtar është 42."
+  ],
+  b:[
+    "Shprehja: 72 − (18 + 6) ÷ 4 × 5",
+    "Fillimisht kryejmë kllapat: 18 + 6 = 24.",
+    "Pastaj pjesëtojmë: 24 ÷ 4 = 6.",
+    "Shumëzojmë: 6 × 5 = 30.",
+    "Zbresim: 72 − 30 = 42. Rezultati është 42."
+  ],
+  c:[
+    "Shprehja: 120 − (36 ÷ 6 + 4) × 5",
+    "Brenda kllapave kryejmë pjesëtimin: 36 ÷ 6 = 6.",
+    "Pastaj mbledhim: 6 + 4 = 10.",
+    "Shumëzojmë: 10 × 5 = 50.",
+    "Zbresim: 120 − 50 = 70. Rezultati është 70."
+  ],
+  d:[
+    "Shprehja: 96 ÷ 4 × (7 − 4) + 8",
+    "Fillimisht kllapat: 7 − 4 = 3.",
+    "Pjesëtojmë: 96 ÷ 4 = 24.",
+    "Shumëzojmë: 24 × 3 = 72.",
+    "Mbledhim: 72 + 8 = 80. Rezultati është 80."
+  ]
+};
+let hapi=0;
+let shprehja="a";
+function nisSimulimin(){
+  shprehja=document.getElementById("simulimi").value;
+  hapi=0;
+  shfaqHapin();
+}
+function shfaqHapin(){
+  const lista=simulimet[shprehja];
+  document.getElementById("rezSim").textContent=
+    lista[hapi];
+  document.getElementById("numerHapi").textContent=
+    "Hapi "+(hapi+1)+" nga "+lista.length;
+}
+function hapiTjeter(){
+  const lista=simulimet[shprehja];
+  if(hapi<lista.length-1){
+    hapi++;
+    shfaqHapin();
+  }else{
+    document.getElementById("rezSim").textContent=
+      "Zgjidhja përfundoi. Mund të zgjedhësh një shprehje tjetër.";
+  }
+}
+function rifilloSimulimin(){
+  hapi=0;
+  shprehja=document.getElementById("simulimi").value;
+  document.getElementById("rezSim").textContent=
+    "Simulimi u rifillua. Shtyp 'Nis zgjidhjen'.";
+  document.getElementById("numerHapi").textContent="";
+}
+function llogarit(){
+  const a=Number(document.getElementById("numri1").value);
+  const b=Number(document.getElementById("numri2").value);
+  const veprimi=document.getElementById("veprimi").value;
+  const rez=document.getElementById("rezKalk");
+  if(document.getElementById("numri1").value==="" ||
+     document.getElementById("numri2").value===""){
+    rez.textContent="Plotëso të dy numrat.";
+    return;
+  }
+  if(veprimi==="/" && b===0){
+    rez.textContent="Pjesëtimi me zero nuk lejohet.";
+    return;
+  }
+  let rezultat;
+  if(veprimi==="+") rezultat=a+b;
+  if(veprimi==="-") rezultat=a-b;
+  if(veprimi==="*") rezultat=a*b;
+  if(veprimi==="/") rezultat=a/b;
+  rez.textContent="Rezultati: "+rezultat;
+}
+function kontrolloTestin(){
+  const sakte={
+    q1:"16",
+    q2:"16",
+    q3:"74",
+    q4:"13"
+  };
+  let pike=0;
+  const total=Object.keys(sakte).length;
+  for(const pyetje in sakte){
+    const zgjedhja=document.querySelector(
+      'input[name="'+pyetje+'"]:checked'
+    );
+    if(zgjedhja && zgjedhja.value===sakte[pyetje]){
+      pike++;
+    }
+  }
+  const rez=document.getElementById("rezTest");
+  rez.textContent="Ke marrë "+pike+" nga "+total+" pikë.";
+  if(pike===total){
+    rez.textContent+=" Shkëlqyeshëm! Të gjitha përgjigjet janë të sakta.";
+  }else if(pike>=2){
+    rez.textContent+=" Mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    rez.textContent+=" Lexo përsëri shpjegimet dhe provo sërish.";
+  }
+}
+</script>
+</body>
+</html>
