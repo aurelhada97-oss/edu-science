@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Përforcojmë shumëzimin dhe pjesëtimin me ushtrime, problema, sfida dhe test interaktiv.">
+<title>Shumëzimi dhe pjesëtimi – Përforcojmë | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f1f6fc;--text:#26384d;--green:#16845b;
+ --orange:#e58a22;--red:#d94b4b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+nav a{color:white;text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#145c9e,#1677d2);color:white;padding:45px 7%;position:relative;overflow:hidden}
+.hero:after{content:"× ÷ + −";position:absolute;right:5%;top:20px;font-size:65px;font-weight:bold;color:rgba(255,255,255,.12);transform:rotate(-12deg)}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:10px 0}
+.hero p{max-width:780px;color:#e3efff;font-size:17px}
+.tag{display:inline-block;background:#dff8f4;color:#08796d;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:28px 18px}
+.card{background:white;border-radius:16px;padding:24px;margin-bottom:22px;box-shadow:0 8px 25px rgba(16,43,80,.08)}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#145c9e;margin-top:22px}
+.formula{background:#eaf4ff;border-left:5px solid var(--blue);border-radius:9px;padding:14px;margin:14px 0;font-size:19px;font-weight:bold;text-align:center}
+.example{background:#f7faff;border:1px solid #dce8f5;border-radius:12px;padding:16px;margin:14px 0}
+.step{background:white;border-left:4px solid var(--cyan);padding:9px 13px;margin:9px 0;border-radius:5px}
+.note{background:#fff7e9;border-left:5px solid var(--orange);padding:13px 16px;border-radius:8px;margin:15px 0}
+.success{background:#eaf8f0;border-left:5px solid var(--green);padding:13px 16px;border-radius:8px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:15px}
+.level{background:#f8fbff;border-radius:12px;padding:17px;border-top:5px solid var(--cyan)}
+.level.medium{border-color:var(--blue)}
+.level.hard{border-color:var(--orange)}
+button{border:0;background:var(--blue);color:white;padding:11px 17px;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px 3px}
+button:hover{filter:brightness(.92)}
+button.green{background:var(--green)}
+button.dark{background:var(--navy)}
+input[type="text"]{padding:10px;border:1px solid #bdccdc;border-radius:7px;width:170px;font-size:16px}
+.answer{display:none;background:#eaf8f0;padding:12px;border-radius:8px;margin-top:10px}
+.quiz-question{padding:14px 0;border-bottom:1px solid #e1e8f0}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.result{background:#eaf4ff;border-radius:9px;padding:14px;margin-top:15px;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #d6e1ed;padding:10px;text-align:center}
+th{background:#eaf4ff;color:var(--navy)}
+footer{background:var(--navy);color:white;text-align:center;padding:22px;margin-top:25px}
+.back{display:inline-block;text-decoration:none;color:white;background:var(--green);padding:12px 18px;border-radius:9px;font-weight:bold}
+@media(max-width:600px){
+ header{padding:14px 5%}
+ nav a{margin:4px 8px 4px 0;display:inline-block}
+ .hero{padding:34px 6%}
+ .card{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <span class="tag">MATEMATIKË • KLASA 6 • TEMA 26</span>
+ <h1>Shumëzimi dhe pjesëtimi – Përforcojmë</h1>
+ <p>
+  Tani është koha të vëmë në provë njohuritë tona!
+  Zgjidhim ushtrime, analizojmë gabime, përdorim strategji të ndryshme
+  dhe përballojmë problema matematikore.
+ </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Situata e të nxënit</h2>
+ <p>
+  Një qendër sportive blen 18 kuti me nga 24 shishe ujë.
+  Shishet shpërndahen në mënyrë të barabartë te 12 ekipe.
+  Secili ekip paguan 3,50 euro për pjesëmarrje.
+ </p>
+ <p><b>Gjejmë:</b></p>
+ <ol>
+  <li>Sa shishe janë blerë gjithsej?</li>
+  <li>Sa shishe merr secili ekip?</li>
+  <li>Sa para mblidhen nga të gjitha ekipet?</li>
+ </ol>
+ <div class="step">Shishet gjithsej: 18 × 24 = 432.</div>
+ <div class="step">Shishet për ekip: 432 : 12 = 36.</div>
+ <div class="step">Të ardhurat: 12 × 3,50 = 42 euro.</div>
+ <div class="success">
+  Janë blerë 432 shishe, secili ekip merr 36 shishe dhe mblidhen 42 euro.
+ </div>
+ <h3>Rezultatet e të nxënit</h3>
+ <ul>
+  <li><b>Niveli bazë:</b> Kryen saktë shumëzime dhe pjesëtime me numra natyrorë e dhjetorë.</li>
+  <li><b>Niveli mesatar:</b> Zbaton vetitë e veprimeve dhe radhën e veprimeve në shprehje.</li>
+  <li><b>Niveli i avancuar:</b> Zgjidh problema me disa hapa, kontrollon rezultatet dhe argumenton strategjinë e përdorur.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>1. Sfida e shpejtësisë – Llogarit pa kalkulator</h2>
+ <p>
+  Provo të përdorësh mendërisht strategji të shkurtra.
+  Shiko si mund ta thjeshtosh llogaritjen.
+ </p>
+ <div class="example">
+  <h3>Shembulli 1: 25 × 16</h3>
+  <div class="step">25 × 4 = 100.</div>
+  <div class="step">16 = 4 × 4, prandaj 25 × 16 = 100 × 4.</div>
+  <div class="formula">25 × 16 = 400</div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 2: 125 × 32</h3>
+  <div class="step">32 = 8 × 4.</div>
+  <div class="step">125 × 8 = 1000.</div>
+  <div class="formula">125 × 32 = 1000 × 4 = 4000</div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 3: 3600 : 25</h3>
+  <div class="step">25 × 4 = 100.</div>
+  <div class="step">Shumëzojmë të dy numrat me 4.</div>
+  <div class="formula">3600 : 25 = 14400 : 100 = 144</div>
+ </div>
+ <div class="example">
+  <h3>Shembulli 4: 4,8 : 0,6</h3>
+  <div class="step">Shumëzojmë të dy numrat me 10.</div>
+  <div class="formula">48 : 6 = 8</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Gjejmë gabimin</h2>
+ <p>
+  Një mënyrë shumë e mirë për të mësuar është të dallojmë dhe korrigjojmë gabimet.
+ </p>
+
+ <div class="example">
+  <b>Gabimi 1</b>
+  <p>Një nxënës shkruan:</p>
+  <div class="formula">3,5 × 2 = 7,0</div>
+  <p>A është e saktë?</p>
+  <div class="success">
+   Po. 3,5 × 2 = 7. Shkrimi 7,0 ka të njëjtën vlerë si 7.
+  </div>
+ </div>
+
+ <div class="example">
+  <b>Gabimi 2</b>
+  <p>Një nxënës shkruan:</p>
+  <div class="formula">8,4 : 0,2 = 8,4 : 2 = 4,2</div>
+  <p>A është e saktë?</p>
+  <div class="note">
+   Jo. Është shumëzuar vetëm pjesëtuesi me 10.
+   Duhet të shumëzojmë të dy numrat me 10.
+  </div>
+  <div class="formula">84 : 2 = 42</div>
+ </div>
+
+ <div class="example">
+  <b>Gabimi 3</b>
+  <p>Një nxënës llogarit:</p>
+  <div class="formula">20 − 4 × 3 = 48</div>
+  <p>A është e saktë?</p>
+  <div class="note">
+   Jo. Së pari kryhet shumëzimi:
+   4 × 3 = 12. Pastaj 20 − 12 = 8.
+  </div>
+  <div class="formula">Përgjigjja e saktë: 8</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Përforcojmë vetitë e shumëzimit</h2>
+ <div class="example">
+  <b>Vetia e ndërrimit</b>
+  <div class="formula">14 × 25 = 25 × 14 = 350</div>
+  <p>Ndërrimi i faktorëve nuk ndryshon prodhimin.</p>
+ </div>
+ <div class="example">
+  <b>Vetia e shoqërimit</b>
+  <div class="formula">(4 × 25) × 8 = 4 × (25 × 8)</div>
+  <div class="formula">100 × 8 = 4 × 200 = 800</div>
+ </div>
+ <div class="example">
+  <b>Vetia e shpërndarjes</b>
+  <div class="formula">18 × 12 = 18 × (10 + 2)</div>
+  <div class="formula">180 + 36 = 216</div>
+ </div>
+ <div class="example">
+  <b>Thjeshtimi i llogaritjes</b>
+  <div class="formula">48 × 25 = 12 × 4 × 25</div>
+  <div class="formula">12 × 100 = 1200</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Ushtrime me radhën e veprimeve</h2>
+ <p>
+  Kujto: fillimisht kllapat, pastaj shumëzimi dhe pjesëtimi nga e majta në të djathtë,
+  dhe në fund mbledhja e zbritja nga e majta në të djathtë.
+ </p>
+ <div class="example">
+  <b>Shembulli 1</b>
+  <div class="formula">36 + 48 : 6 × 2</div>
+  <div class="step">48 : 6 = 8.</div>
+  <div class="step">8 × 2 = 16.</div>
+  <div class="step">36 + 16 = 52.</div>
+  <div class="formula">Përgjigjja: 52</div>
+ </div>
+ <div class="example">
+  <b>Shembulli 2</b>
+  <div class="formula">(45 − 15) : 5 + 7 × 3</div>
+  <div class="step">45 − 15 = 30.</div>
+  <div class="step">30 : 5 = 6.</div>
+  <div class="step">7 × 3 = 21.</div>
+  <div class="step">6 + 21 = 27.</div>
+  <div class="formula">Përgjigjja: 27</div>
+ </div>
+ <div class="example">
+  <b>Shembulli 3</b>
+  <div class="formula">24,5 − 2,5 × 4 + 6</div>
+  <div class="step">2,5 × 4 = 10.</div>
+  <div class="step">24,5 − 10 + 6.</div>
+  <div class="step">14,5 + 6 = 20,5.</div>
+  <div class="formula">Përgjigjja: 20,5</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Ushtrime me numra dhjetorë</h2>
+ <div class="example">
+  <h3>Shumëzimi</h3>
+  <p>2,4 × 1,5</p>
+  <div class="step">24 × 15 = 360.</div>
+  <div class="step">Vendosim dy shifra dhjetore në prodhim.</div>
+  <div class="formula">2,4 × 1,5 = 3,60 = 3,6</div>
+ </div>
+ <div class="example">
+  <h3>Pjesëtimi</h3>
+  <p>6,72 : 0,8</p>
+  <div class="step">Shumëzojmë të dy numrat me 10.</div>
+  <div class="step">67,2 : 8 = 8,4.</div>
+  <div class="formula">6,72 : 0,8 = 8,4</div>
+ </div>
+ <div class="example">
+  <h3>Shprehje me numra dhjetorë</h3>
+  <p>3,5 × 4 + 12,6 : 0,6</p>
+  <div class="step">3,5 × 4 = 14.</div>
+  <div class="step">12,6 : 0,6 = 21.</div>
+  <div class="step">14 + 21 = 35.</div>
+  <div class="formula">Përgjigjja: 35</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Probleme sfiduese të zgjidhura</h2>
+
+ <div class="example">
+  <h3>Problemi 1 – Udhëtimi</h3>
+  <p>
+   Një autobus përshkon 168 km në 3 orë me shpejtësi mesatare të pandryshuar.
+   Sa kilometra përshkon në 5 orë me të njëjtën shpejtësi?
+  </p>
+  <div class="step">Gjejmë shpejtësinë: 168 : 3 = 56 km/orë.</div>
+  <div class="step">Gjejmë distancën për 5 orë: 56 × 5 = 280 km.</div>
+  <div class="success"><b>Përgjigje:</b> 280 km.</div>
+ </div>
+
+ <div class="example">
+  <h3>Problemi 2 – Blerjet</h3>
+  <p>
+   Një familje blen 2,5 kg mollë me çmim 1,80 euro/kg dhe
+   1,5 kg dardha me çmim 2,40 euro/kg.
+   Sa paguan gjithsej?
+  </p>
+  <div class="step">Mollët: 2,5 × 1,80 = 4,50 euro.</div>
+  <div class="step">Dardhat: 1,5 × 2,40 = 3,60 euro.</div>
+  <div class="step">Gjithsej: 4,50 + 3,60 = 8,10 euro.</div>
+  <div class="success"><b>Përgjigje:</b> 8,10 euro.</div>
+ </div>
+
+ <div class="example">
+  <h3>Problemi 3 – Prodhimi</h3>
+  <p>
+   Një punishte prodhon 125 lodra në ditë.
+   Sa lodra prodhon në 24 ditë pune?
+   Nëse lodrat paketohen në kuti me nga 15 lodra,
+   sa kuti të plota mund të mbushen dhe sa lodra mbeten?
+  </p>
+  <div class="step">Prodhimi: 125 × 24 = 3000 lodra.</div>
+  <div class="step">Kutitë: 3000 : 15 = 200.</div>
+  <div class="success"><b>Përgjigje:</b> Mbushen 200 kuti dhe nuk mbetet asnjë lodër.</div>
+ </div>
+
+ <div class="example">
+  <h3>Problemi 4 – Shpërndarja e ujit</h3>
+  <p>
+   Një rezervuar përmban 48,6 litra ujë.
+   Uji ndahet në mënyrë të barabartë në 9 bidonë.
+   Pastaj secili bidon ndahet në shishe me nga 0,9 litra.
+   Sa shishe mbushen nga një bidon?
+  </p>
+  <div class="step">Uji në një bidon: 48,6 : 9 = 5,4 litra.</div>
+  <div class="step">Shishet për bidon: 5,4 : 0,9 = 6.</div>
+  <div class="success"><b>Përgjigje:</b> Nga secili bidon mbushen 6 shishe.</div>
+ </div>
+
+ <div class="example">
+  <h3>Problemi 5 – Sfida me disa veprime</h3>
+  <p>
+   Një shkollë blen 12 kuti me nga 25 fletore.
+   Çdo fletore kushton 0,80 euro.
+   Shkolla paguan me 300 euro.
+   Sa para i kthehen?
+  </p>
+  <div class="step">Numri i fletoreve: 12 × 25 = 300.</div>
+  <div class="step">Kostoja: 300 × 0,80 = 240 euro.</div>
+  <div class="step">Kusuri: 300 − 240 = 60 euro.</div>
+  <div class="success"><b>Përgjigje:</b> I kthehen 60 euro.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>7. Ushtrime të përforcimit – Niveli I</h2>
+ <p>Synimi: të kryejmë saktë veprimet themelore.</p>
+ <div class="grid">
+  <div class="level">
+   <h3>Ushtrimet</h3>
+   <ol>
+    <li>48 × 7</li>
+    <li>125 × 16</li>
+    <li>864 : 12</li>
+    <li>936 : 24</li>
+    <li>3,6 × 5</li>
+    <li>2,5 × 1,2</li>
+    <li>8,4 : 0,4</li>
+    <li>9,6 : 0,8</li>
+    <li>15,75 : 0,25</li>
+    <li>6,25 × 4</li>
+   </ol>
+   <button onclick="toggleAnswer('level1')">Shfaq zgjidhjet</button>
+   <div class="answer" id="level1">
+    1. 336<br>2. 2000<br>3. 72<br>4. 39<br>
+    5. 18<br>6. 3<br>7. 21<br>8. 12<br>
+    9. 63<br>10. 25
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Ushtrime të përforcimit – Niveli II</h2>
+ <p>Synimi: të përdorim vetitë e veprimeve dhe radhën e veprimeve.</p>
+ <div class="grid">
+  <div class="level medium">
+   <h3>Ushtrimet</h3>
+   <ol>
+    <li>25 × 48</li>
+    <li>125 × 64</li>
+    <li>1440 : 32</li>
+    <li>18,5 × 2,4</li>
+    <li>24,75 : 1,5</li>
+    <li>36 + 72 : 8 × 3</li>
+    <li>(45 + 15) : 5 × 4</li>
+    <li>12,5 × 4 − 18 : 0,6</li>
+    <li>7,2 : 0,3 + 4,5 × 2</li>
+    <li>125 × (16 − 8)</li>
+   </ol>
+   <button onclick="toggleAnswer('level2')">Shfaq zgjidhjet</button>
+   <div class="answer" id="level2">
+    1. 1200<br>
+    2. 8000<br>
+    3. 45<br>
+    4. 44,4<br>
+    5. 16,5<br>
+    6. 36 + 9 × 3 = 63<br>
+    7. 60 : 5 × 4 = 48<br>
+    8. 50 − 30 = 20<br>
+    9. 24 + 9 = 33<br>
+    10. 125 × 8 = 1000
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Ushtrime të përforcimit – Niveli III</h2>
+ <p>Synimi: të analizojmë, të arsyetojmë dhe të zgjidhim problema me disa hapa.</p>
+ <div class="grid">
+  <div class="level hard">
+   <h3>Ushtrimet</h3>
+   <ol>
+    <li>48,6 : 0,18</li>
+    <li>15,75 × 2,4</li>
+    <li>125 × 48 − 2400</li>
+    <li>(960 : 24) × 3,5</li>
+    <li>72,9 : 0,9 − 18,5</li>
+    <li>4,8 × (12,5 − 7,5) + 6,4</li>
+    <li>2500 : 16</li>
+    <li>36,75 : 1,5 + 12,8 × 2</li>
+    <li>Një numër shumëzohet me 24 dhe jep 936. Gjej numrin.</li>
+    <li>Një numër pjesëtohet me 0,8 dhe jep 15. Gjej numrin.</li>
+   </ol>
+   <button onclick="toggleAnswer('level3')">Shfaq zgjidhjet</button>
+   <div class="answer" id="level3">
+    1. 270<br>
+    2. 37,8<br>
+    3. 6000 − 2400 = 3600<br>
+    4. 40 × 3,5 = 140<br>
+    5. 81 − 18,5 = 62,5<br>
+    6. 4,8 × 5 + 6,4 = 30,4<br>
+    7. 156,25<br>
+    8. 24,5 + 25,6 = 50,1<br>
+    9. 936 : 24 = 39<br>
+    10. 15 × 0,8 = 12
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>10. Sfida matematikore – Gjej numrin që mungon</h2>
+ <p>Plotëso numrat që mungojnë.</p>
+ <div class="example">
+  <p>1. □ × 8 = 456</p>
+  <p>2. 720 : □ = 24</p>
+  <p>3. □ × 0,5 = 18</p>
+  <p>4. 12,6 : □ = 7</p>
+  <p>5. □ : 0,25 = 40</p>
+  <button onclick="toggleAnswer('missing')">Shfaq përgjigjet</button>
+  <div class="answer" id="missing">
+   1. 57<br>
+   2. 30<br>
+   3. 36<br>
+   4. 1,8<br>
+   5. 10
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>11. Test përforcues – Kontrollo njohuritë</h2>
+ <p>
+  Përgjigju 15 pyetjeve. Çdo pyetje vlen 2 pikë.
+  Rezultati maksimal është 30 pikë.
+ </p>
+ <form id="test">
+
+ <h3>Niveli I – Bazë</h3>
+ <div class="quiz-question">
+  <b>1. Sa është 36 × 25?</b>
+  <label><input type="radio" name="q1" value="a"> A) 800</label>
+  <label><input type="radio" name="q1" value="b"> B) 900</label>
+  <label><input type="radio" name="q1" value="c"> C) 950</label>
+ </div>
+ <div class="quiz-question">
+  <b>2. Sa është 864 : 12?</b>
+  <label><input type="radio" name="q2" value="a"> A) 72</label>
+  <label><input type="radio" name="q2" value="b"> B) 74</label>
+  <label><input type="radio" name="q2" value="c"> C) 82</label>
+ </div>
+ <div class="quiz-question">
+  <b>3. Sa është 2,5 × 4?</b>
+  <label><input type="radio" name="q3" value="a"> A) 8</label>
+  <label><input type="radio" name="q3" value="b"> B) 9</label>
+  <label><input type="radio" name="q3" value="c"> C) 10</label>
+ </div>
+ <div class="quiz-question">
+  <b>4. Sa është 8,4 : 0,4?</b>
+  <label><input type="radio" name="q4" value="a"> A) 2,1</label>
+  <label><input type="radio" name="q4" value="b"> B) 21</label>
+  <label><input type="radio" name="q4" value="c"> C) 210</label>
+ </div>
+ <div class="quiz-question">
+  <b>5. Sa është 53 : 8?</b>
+  <label><input type="radio" name="q5" value="a"> A) 6 me mbetje 5</label>
+  <label><input type="radio" name="q5" value="b"> B) 7 me mbetje 1</label>
+  <label><input type="radio" name="q5" value="c"> C) 5 me mbetje 6</label>
+ </div>
+
+ <h3>Niveli II – Mesatar</h3>
+ <div class="quiz-question">
+  <b>6. Sa është 18,5 × 2,4?</b>
+  <label><input type="radio" name="q6" value="a"> A) 42,4</label>
+  <label><input type="radio" name="q6" value="b"> B) 44,4</label>
+  <label><input type="radio" name="q6" value="c"> C) 46,4</label>
+ </div>
+ <div class="quiz-question">
+  <b>7. Sa është 24,75 : 1,5?</b>
+  <label><input type="radio" name="q7" value="a"> A) 15,5</label>
+  <label><input type="radio" name="q7" value="b"> B) 16</label>
+  <label><input type="radio" name="q7" value="c"> C) 16,5</label>
+ </div>
+ <div class="quiz-question">
+  <b>8. Sa është 36 + 72 : 8 × 3?</b>
+  <label><input type="radio" name="q8" value="a"> A) 63</label>
+  <label><input type="radio" name="q8" value="b"> B) 45</label>
+  <label><input type="radio" name="q8" value="c"> C) 40,5</label>
+ </div>
+ <div class="quiz-question">
+  <b>9. Cila barazi paraqet vetinë e shpërndarjes?</b>
+  <label><input type="radio" name="q9" value="a"> A) 5 × 7 = 7 × 5</label>
+  <label><input type="radio" name="q9" value="b"> B) 4 × (10 + 2) = 4 × 10 + 4 × 2</label>
+  <label><input type="radio" name="q9" value="c"> C) 8 × 1 = 8</label>
+ </div>
+ <div class="quiz-question">
+  <b>10. Sa është 12,6 : 0,6?</b>
+  <label><input type="radio" name="q10" value="a"> A) 2,1</label>
+  <label><input type="radio" name="q10" value="b"> B) 21</label>
+  <label><input type="radio" name="q10" value="c"> C) 210</label>
+ </div>
+
+ <h3>Niveli III – Avancuar</h3>
+ <div class="quiz-question">
+  <b>11. Sa është 125 × 48 − 2400?</b>
+  <label><input type="radio" name="q11" value="a"> A) 3600</label>
+  <label><input type="radio" name="q11" value="b"> B) 4000</label>
+  <label><input type="radio" name="q11" value="c"> C) 6000</label>
+ </div>
+ <div class="quiz-question">
+  <b>12. Sa është 48,6 : 0,18?</b>
+  <label><input type="radio" name="q12" value="a"> A) 27</label>
+  <label><input type="radio" name="q12" value="b"> B) 270</label>
+  <label><input type="radio" name="q12" value="c"> C) 2700</label>
+ </div>
+ <div class="quiz-question">
+  <b>13. Një shkollë blen 15 kuti me nga 24 lapsa. Sa lapsa blen?</b>
+  <label><input type="radio" name="q13" value="a"> A) 340</label>
+  <label><input type="radio" name="q13" value="b"> B) 360</label>
+  <label><input type="radio" name="q13" value="c"> C) 380</label>
+ </div>
+ <div class="quiz-question">
+  <b>14. 18,75 litra lëng ndahen në shishe me nga 0,75 litra. Sa shishe mbushen?</b>
+  <label><input type="radio" name="q14" value="a"> A) 20</label>
+  <label><input type="radio" name="q14" value="b"> B) 25</label>
+  <label><input type="radio" name="q14" value="c"> C) 30</label>
+ </div>
+ <div class="quiz-question">
+  <b>15. Sa është (16,8 − 4,8) : 0,6 + 5?</b>
+  <label><input type="radio" name="q15" value="a"> A) 20</label>
+  <label><input type="radio" name="q15" value="b"> B) 25</label>
+  <label><input type="radio" name="q15" value="c"> C) 30</label>
+ </div>
+
+ <button type="button" class="green" onclick="gradeTest()">Kontrollo testin</button>
+ <button type="reset" class="dark" onclick="document.getElementById('testResult').innerHTML=''">Rifillo testin</button>
+ </form>
+ <div id="testResult" class="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2>12. Vlerësimi sipas pikëve</h2>
+ <table>
+  <tr><th>Pikët</th><th>Vlerësimi orientues</th></tr>
+  <tr><td>27–30</td><td>Shkëlqyeshëm</td></tr>
+  <tr><td>23–26</td><td>Shumë mirë</td></tr>
+  <tr><td>18–22</td><td>Mirë</td></tr>
+  <tr><td>15–17</td><td>Mjaftueshëm</td></tr>
+  <tr><td>0–14</td><td>Nevojitet përforcim</td></tr>
+ </table>
+ <p>
+  Ky vlerësim është orientues për vetëkontrollin e nxënësit.
+  Mund të përshtatet sipas kritereve të vlerësimit të klasës.
+ </p>
+</section>
+
+<section class="card">
+ <h2>13. Përfundim – A i zotërojmë njohuritë?</h2>
+ <ul>
+  <li>A kryejmë saktë shumëzimin dhe pjesëtimin e numrave natyrorë?</li>
+  <li>A dimë të shumëzojmë dhe pjesëtojmë numra dhjetorë?</li>
+  <li>A përdorim vetitë e shumëzimit për të thjeshtuar llogaritjet?</li>
+  <li>A respektojmë radhën e veprimeve?</li>
+  <li>A kontrollojmë pjesëtimin me shumëzim?</li>
+  <li>A dimë të zgjidhim problema me disa veprime?</li>
+ </ul>
+ <div class="success">
+  **Sfida përfundimtare:** Krijo një problem nga jeta e përditshme
+  që përmban të paktën një shumëzim dhe një pjesëtim.
+  Zgjidhe hap pas hapi dhe kontrollo rezultatin.
+ </div>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="matematike-klasa-6.html">← Kthehu në Matematikë – Klasa 6</a>
+</div>
+
+</main>
+
+<footer>
+ <b>EDU SCIENCE</b><br>
+ Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function toggleAnswer(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function gradeTest(){
+ const correct={
+  q1:"b",q2:"a",q3:"c",q4:"b",q5:"a",
+  q6:"b",q7:"c",q8:"a",q9:"b",q10:"b",
+  q11:"a",q12:"b",q13:"b",q14:"b",q15:"b"
+ };
+ let score=0;
+ let unanswered=0;
+
+ for(let i=1;i<=15;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected) unanswered++;
+  else if(selected.value===correct["q"+i]) score+=2;
+ }
+
+ const output=document.getElementById("testResult");
+ if(unanswered>0){
+  output.textContent="Ke lënë pa plotësuar "+unanswered+
+   " pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin.";
+  return;
+ }
+
+ let grade="",advice="";
+ if(score>=27){
+  grade="Shkëlqyeshëm!";
+  advice="Ke zotëruar shumë mirë njohuritë.";
+ }else if(score>=23){
+  grade="Shumë mirë!";
+  advice="Ke rezultate të mira. Përforco gabimet e vogla.";
+ }else if(score>=18){
+  grade="Mirë!";
+  advice="Vazhdo të ushtrohesh për të rritur saktësinë.";
+ }else if(score>=15){
+  grade="Mjaftueshëm.";
+  advice="Rishiko shembujt dhe puno përsëri ushtrimet.";
+ }else{
+  grade="Nevojitet përforcim.";
+  advice="Rikthehu te shpjegimet dhe fillo me ushtrimet bazë.";
+ }
+
+ output.innerHTML="<b>Rezultati: "+score+" / 30 pikë</b><br>"+
+  "<b>"+grade+"</b><br>"+advice;
+}
+</script>
+
+</body>
+</html>
