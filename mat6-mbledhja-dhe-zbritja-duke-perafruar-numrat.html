@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso mbledhjen dhe zbritjen duke përafruar numrat. Matematikë Klasa 6 – EDU SCIENCE.">
+<title>Mbledhja dhe zbritja duke përafruar numrat | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f6fc;
+  --white:#fff;
+  --text:#26364a;
+  --muted:#64748b;
+  --green:#16865c;
+  --border:#dce6f1;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+nav{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#176bb5);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"≈  +  −  ≈";
+  position:absolute;
+  right:5%;
+  top:20px;
+  font-size:65px;
+  color:rgba(255,255,255,.09);
+  font-weight:bold;
+  transform:rotate(-12deg);
+}
+.hero-content{max-width:950px;position:relative;z-index:1}
+.tag{
+  display:inline-block;
+  background:rgba(69,214,197,.17);
+  color:#8ff6e9;
+  padding:6px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:17px 0}
+.hero p{max-width:700px;color:#e0edfa;font-size:17px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);font-size:23px;margin:0 0 15px}
+h3{color:var(--navy);font-size:18px;margin-top:22px}
+p{margin:10px 0}
+.highlight{
+  background:#eaf8f6;
+  border-left:5px solid var(--cyan);
+  border-radius:9px;
+  padding:15px;
+  margin:15px 0;
+}
+.example{
+  background:#f4f8fd;
+  border:1px solid #dce8f5;
+  border-radius:12px;
+  padding:17px;
+  margin:13px 0;
+}
+.math{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--blue);
+  text-align:center;
+  padding:10px;
+}
+.steps{padding-left:22px}
+.steps li{margin:8px 0}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.level{
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+  background:#fbfdff;
+}
+.level strong{color:var(--blue)}
+.visual{
+  background:#f4f8fd;
+  border-radius:13px;
+  padding:18px;
+  text-align:center;
+  margin:15px 0;
+}
+.number-line{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:20px 0 8px;
+}
+.number-line div{
+  background:white;
+  border:2px solid var(--blue);
+  border-radius:10px;
+  padding:10px 15px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.arrow{color:var(--blue);font-size:22px}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px;
+}
+button:hover{background:var(--navy)}
+input,select{
+  padding:11px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:16px;
+  max-width:100%;
+  width:100%;
+  margin:5px 0 12px;
+}
+label{font-weight:bold;display:block;margin-top:8px}
+.tool-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.result{
+  background:#eaf8f1;
+  border:1px solid #b8e5ce;
+  border-radius:9px;
+  padding:12px;
+  margin-top:12px;
+  font-weight:bold;
+  min-height:45px;
+}
+.feedback{font-weight:bold;margin-top:10px}
+.correct{color:var(--green)}
+.wrong{color:#c0392b}
+.exercise{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.exercise p{font-weight:bold}
+footer{
+  background:var(--navy);
+  color:#dce8f5;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:35px;
+}
+.back{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--navy);
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  margin-bottom:20px;
+}
+.back:hover{background:var(--blue)}
+.small{color:var(--muted);font-size:14px}
+@media(max-width:600px){
+  header{padding:14px 5%}
+  nav{gap:12px}
+  nav a{font-size:13px}
+  .hero{padding:35px 6%}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">MATEMATIKË · KLASA 6 · TEMA 01</span>
+    <h1>Mbledhja dhe zbritja duke përafruar numrat</h1>
+    <p>Mëso si të gjesh shpejt një rezultat të përafërt pa kryer menjëherë veprimin e saktë.</p>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë 6</a>
+<section class="card">
+  <h2>1. Situata e të nxënit</h2>
+  <p>Arta shkon në një librari. Ajo dëshiron të blejë një libër që kushton 348 lekë dhe një fletore që kushton 127 lekë.</p>
+  <p>Ajo ka 500 lekë. A mund ta kuptojë shpejt nëse paratë i mjaftojnë, pa bërë fillimisht llogaritjen e saktë?</p>
+  <div class="visual">
+    <div style="font-size:42px">📚 + 📒</div>
+    <div class="math">348 lekë + 127 lekë</div>
+    <p>Arta mund t'i përafrojë çmimet:</p>
+    <div class="number-line">
+      <div>348 ≈ 350</div>
+      <span class="arrow">+</span>
+      <div>127 ≈ 130</div>
+    </div>
+    <div class="math">350 + 130 = 480 lekë</div>
+    <p>Pra, shpenzimi do të jetë afërsisht 480 lekë. Arta mund të kuptojë se 500 lekët i mjaftojnë.</p>
+  </div>
+  <div class="highlight">
+    <strong>Pyetje:</strong> Pse është e dobishme të gjejmë një rezultat të përafërt përpara se të bëjmë llogaritjen e saktë?
+  </div>
+</section>
+<section class="card">
+  <h2>2. Çfarë do të mësojmë?</h2>
+  <div class="levels">
+    <div class="level">
+      <strong>Niveli I – Bazë</strong>
+      <p>Të kuptojmë çfarë do të thotë të përafrojmë një numër dhe të rrumbullakojmë numra në dhjetëshen më të afërt.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli II – Mesatar</strong>
+      <p>Të përafrojmë numra në qindëshen më të afërt dhe të vlerësojmë shumat e diferencat.</p>
+    </div>
+    <div class="level">
+      <strong>Niveli III – I avancuar</strong>
+      <p>Të përdorim përafrimin për të zgjidhur situata praktike dhe për të kontrolluar nëse një rezultat është i arsyeshëm.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Çfarë do të thotë të përafrojmë një numër?</h2>
+  <p>Ndonjëherë nuk kemi nevojë të dimë rezultatin e saktë. Na mjafton një rezultat afërsisht i saktë.</p>
+  <p>Për këtë arsye, numrin e zëvendësojmë me një numër më të thjeshtë dhe më të afërt me të. Këtë e quajmë <strong>përafrim</strong>.</p>
+  <div class="highlight">
+    Për shembull:
+    <div class="math">48 ≈ 50</div>
+    <p>Numri 48 është afër numrit 50. Prandaj mund ta përafrojmë në 50.</p>
+  </div>
+  <h3>Si rrumbullakojmë në dhjetëshen më të afërt?</h3>
+  <ul class="steps">
+    <li>Nëse shifra e njësheve është 0, 1, 2, 3 ose 4, rrumbullakojmë poshtë.</li>
+    <li>Nëse shifra e njësheve është 5, 6, 7, 8 ose 9, rrumbullakojmë lart.</li>
+  </ul>
+  <div class="example">
+    <strong>Shembulli 1:</strong>
+    <p>Rrumbullako numrin 43 në dhjetëshen më të afërt.</p>
+    <p>Shifra e njësheve është 3. Ajo është më e vogël se 5.</p>
+    <div class="math">43 ≈ 40</div>
+  </div>
+  <div class="example">
+    <strong>Shembulli 2:</strong>
+    <p>Rrumbullako numrin 67 në dhjetëshen më të afërt.</p>
+    <p>Shifra e njësheve është 7. Ajo është 5 ose më e madhe.</p>
+    <div class="math">67 ≈ 70</div>
+  </div>
+  <h3>Si rrumbullakojmë në qindëshen më të afërt?</h3>
+  <p>Shikojmë shifrën e dhjetësheve:</p>
+  <ul class="steps">
+    <li>Nëse është 0, 1, 2, 3 ose 4, rrumbullakojmë në qindëshen më të vogël.</li>
+    <li>Nëse është 5, 6, 7, 8 ose 9, rrumbullakojmë në qindëshen më të madhe.</li>
+  </ul>
+  <div class="example">
+    <strong>Shembulli 3:</strong>
+    <p>Numri 342 në qindëshen më të afërt:</p>
+    <p>Shifra e dhjetësheve është 4.</p>
+    <div class="math">342 ≈ 300</div>
+  </div>
+  <div class="example">
+    <strong>Shembulli 4:</strong>
+    <p>Numri 376 në qindëshen më të afërt:</p>
+    <p>Shifra e dhjetësheve është 7.</p>
+    <div class="math">376 ≈ 400</div>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Mësojmë përmes një simulimi</h2>
+  <p>Zgjidh një numër dhe shiko si rrumbullakohet në dhjetëshen ose qindëshen më të afërt.</p>
+  <label for="numriSim">Shkruaj një numër nga 0 deri në 999:</label>
+  <input type="number" id="numriSim" min="0" max="999" value="347">
+  <label for="llojiRrumb">Zgjidh mënyrën e përafrimit:</label>
+  <select id="llojiRrumb">
+    <option value="10">Dhjetëshja më e afërt</option>
+    <option value="100">Qindëshja më e afërt</option>
+  </select>
+  <button onclick="simulo()">Përafro numrin</button>
+  <div class="result" id="rezSim">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+  <h2>5. Mbledhja duke përafruar numrat</h2>
+  <p>Për të vlerësuar një shumë, përafrojmë numrat dhe pastaj i mbledhim.</p>
+  <div class="example">
+    <strong>Shembull:</strong>
+    <p>Gjejmë shumën e përafërt të 46 + 32.</p>
+    <ol class="steps">
+      <li>Përafrojmë 46 në 50.</li>
+      <li>Përafrojmë 32 në 30.</li>
+      <li>Mbledhim numrat e përafërt: 50 + 30 = 80.</li>
+    </ol>
+    <div class="math">46 + 32 ≈ 50 + 30 = 80</div>
+    <p>Shuma e saktë është 78. Pra, 80 është një vlerësim i afërt.</p>
+  </div>
+  <h3>Një shembull tjetër</h3>
+  <div class="example">
+    <p>Vlerëso shumën 348 + 127 duke rrumbullakuar në dhjetëshen më të afërt.</p>
+    <div class="math">348 ≈ 350</div>
+    <div class="math">127 ≈ 130</div>
+    <div class="math">350 + 130 = 480</div>
+    <p>Shuma e përafërt është 480.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>6. Zbritja duke përafruar numrat</h2>
+  <p>Për të vlerësuar një diferencë, përafrojmë numrat dhe pastaj i zbresim.</p>
+  <div class="example">
+    <strong>Shembull:</strong>
+    <p>Vlerëso 83 − 47 duke rrumbullakuar në dhjetëshen më të afërt.</p>
+    <ol class="steps">
+      <li>83 përafrohet në 80.</li>
+      <li>47 përafrohet në 50.</li>
+      <li>Zbresim: 80 − 50 = 30.</li>
+    </ol>
+    <div class="math">83 − 47 ≈ 80 − 50 = 30</div>
+    <p>Diferenca e saktë është 36. Vlerësimi 30 është afër saj.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>7. Situata praktike nga jeta e përditshme</h2>
+  <div class="example">
+    <h3>🛒 Në supermarket</h3>
+    <p>Një familje blen produkte me çmimet 198 lekë, 302 lekë dhe 147 lekë.</p>
+    <p>Përafrojmë në qindëshen më të afërt:</p>
+    <div class="math">198 ≈ 200</div>
+    <div class="math">302 ≈ 300</div>
+    <div class="math">147 ≈ 100</div>
+    <div class="math">200 + 300 + 100 = 600 lekë</div>
+    <p>Shpenzimi i përafërt është 600 lekë.</p>
+  </div>
+  <div class="example">
+    <h3>🚶 Ecja gjatë ditës</h3>
+    <p>Një nxënës ecën 1 248 metra në mëngjes dhe 1 765 metra pasdite.</p>
+    <p>Përafrojmë në mijëshen më të afërt:</p>
+    <div class="math">1 248 ≈ 1 000</div>
+    <div class="math">1 765 ≈ 2 000</div>
+    <div class="math">1 000 + 2 000 = 3 000 m</div>
+    <p>Pra, nxënësi ka ecur afërsisht 3 000 metra.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>8. Kalkulator i thjeshtë</h2>
+  <p>Përdor kalkulatorin për të kryer mbledhje dhe zbritje të zakonshme.</p>
+  <div class="tool-grid">
+    <div>
+      <label for="vlera1">Numri i parë</label>
+      <input type="number" id="vlera1" value="348">
+    </div>
+    <div>
+      <label for="veprimi">Veprimi</label>
+      <select id="veprimi">
+        <option value="+">Mbledhje (+)</option>
+        <option value="-">Zbritje (−)</option>
+        <option value="*">Shumëzim (×)</option>
+        <option value="/">Pjesëtim (÷)</option>
+      </select>
+    </div>
+    <div>
+      <label for="vlera2">Numri i dytë</label>
+      <input type="number" id="vlera2" value="127">
+    </div>
+  </div>
+  <button onclick="llogarit()">Llogarit</button>
+  <div class="result" id="rezKalk">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+  <h2>9. Ushtrime sipas niveleve</h2>
+  <div class="exercise">
+    <strong style="color:#16865c">NIVELI I – USHTRIME BAZË</strong>
+    <p>1. Rrumbullako në dhjetëshen më të afërt:</p>
+    <p>a) 24 &nbsp; b) 56 &nbsp; c) 81 &nbsp; d) 97</p>
+    <p>2. Rrumbullako në qindëshen më të afërt:</p>
+    <p>a) 234 &nbsp; b) 671 &nbsp; c) 849</p>
+    <p>3. Gjej shumën e përafërt: 42 + 36.</p>
+    <p>4. Gjej diferencën e përafërt: 76 − 31.</p>
+  </div>
+  <div class="exercise">
+    <strong style="color:#1677d2">NIVELI II – USHTRIME MESATARE</strong>
+    <p>1. Vlerëso shumat duke rrumbullakuar në dhjetëshen më të afërt:</p>
+    <p>a) 147 + 253</p>
+    <p>b) 368 + 421</p>
+    <p>2. Vlerëso diferencat:</p>
+    <p>a) 583 − 241</p>
+    <p>b) 726 − 348</p>
+    <p>3. Në një bibliotekë ka 347 libra me tregime dhe 226 libra shkencorë. Sa libra janë gjithsej, afërsisht?</p>
+  </div>
+  <div class="exercise">
+    <strong style="color:#a15b16">NIVELI III – SFIDË</strong>
+    <p>1. Një dyqan shet 398 kg mollë të hënën dhe 612 kg të martën. Vlerëso sasinë e përgjithshme duke rrumbullakuar në qindëshen më të afërt.</p>
+    <p>2. Një shkollë ka 1 248 nxënës. Në një aktivitet marrin pjesë 786 prej tyre. Sa nxënës mbeten pa marrë pjesë? Gjej një rezultat të përafërt duke rrumbullakuar në qindëshen më të afërt.</p>
+    <p>3. Një nxënës thotë se 398 + 205 është afërsisht 700. A është vlerësimi i tij i arsyeshëm? Shpjego pse.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>10. Kontrollojmë njohuritë</h2>
+  <p>Zgjidh alternativën e saktë.</p>
+  <div class="exercise">
+    <p>1. Numri 68, i rrumbullakuar në dhjetëshen më të afërt, është:</p>
+    <label><input type="radio" name="q1" value="60"> 60</label>
+    <label><input type="radio" name="q1" value="70"> 70</label>
+    <label><input type="radio" name="q1" value="80"> 80</label>
+  </div>
+  <div class="exercise">
+    <p>2. Numri 342, i rrumbullakuar në qindëshen më të afërt, është:</p>
+    <label><input type="radio" name="q2" value="300"> 300</label>
+    <label><input type="radio" name="q2" value="400"> 400</label>
+    <label><input type="radio" name="q2" value="350"> 350</label>
+  </div>
+  <div class="exercise">
+    <p>3. Shuma e përafërt 49 + 31, duke rrumbullakuar në dhjetëshe, është:</p>
+    <label><input type="radio" name="q3" value="70"> 70</label>
+    <label><input type="radio" name="q3" value="80"> 80</label>
+    <label><input type="radio" name="q3" value="90"> 90</label>
+  </div>
+  <div class="exercise">
+    <p>4. Diferenca e përafërt 92 − 48, duke rrumbullakuar në dhjetëshe, është:</p>
+    <label><input type="radio" name="q4" value="40"> 40</label>
+    <label><input type="radio" name="q4" value="50"> 50</label>
+    <label><input type="radio" name="q4" value="60"> 60</label>
+  </div>
+  <button onclick="kontrolloTestin()">Kontrollo përgjigjet</button>
+  <div class="result" id="rezTest">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="card">
+  <h2>11. Çfarë duhet të mbajmë mend?</h2>
+  <ul class="steps">
+    <li>Përafrimi na ndihmon të gjejmë shpejt një rezultat të afërt.</li>
+    <li>Për rrumbullakimin në dhjetëshe shikojmë shifrën e njësheve.</li>
+    <li>Për rrumbullakimin në qindëshe shikojmë shifrën e dhjetësheve.</li>
+    <li>Për të vlerësuar një shumë ose diferencë, fillimisht përafrojmë numrat dhe pastaj kryejmë veprimin.</li>
+    <li>Rezultati i përafërt nuk është gjithmonë i barabartë me rezultatin e saktë.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>12. Detyrë shtëpie</h2>
+  <ol class="steps">
+    <li>Rrumbullako numrat 35, 72, 148 dhe 263 në dhjetëshen më të afërt.</li>
+    <li>Rrumbullako numrat 245, 578 dhe 831 në qindëshen më të afërt.</li>
+    <li>Vlerëso 156 + 238 duke rrumbullakuar në dhjetëshe.</li>
+    <li>Vlerëso 684 − 321 duke rrumbullakuar në qindëshe.</li>
+    <li>Në një dyqan, një çantë kushton 485 lekë dhe një laps 76 lekë. Përafro shumën që duhet paguar duke rrumbullakuar në dhjetëshe.</li>
+  </ol>
+</section>
+</main>
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>Matematikë 6 · Tema 01</p>
+</footer>
+<script>
+function simulo(){
+  const input=document.getElementById("numriSim");
+  const n=Number(input.value);
+  const baza=Number(document.getElementById("llojiRrumb").value);
+  const rezultati=document.getElementById("rezSim");
+  if(input.value==="" || !Number.isInteger(n) || n<0 || n>999){
+    rezultati.textContent="Shkruaj një numër të plotë nga 0 deri në 999.";
+    return;
+  }
+  const iRrumbullakuar=Math.floor(n/baza+0.5)*baza;
+  rezultati.textContent=n+" ≈ "+iRrumbullakuar+
+    " (në "+(baza===10?"dhjetëshen":"qindëshen")+" më të afërt).";
+}
+function llogarit(){
+  const a=Number(document.getElementById("vlera1").value);
+  const b=Number(document.getElementById("vlera2").value);
+  const veprimi=document.getElementById("veprimi").value;
+  const rez=document.getElementById("rezKalk");
+  if(document.getElementById("vlera1").value==="" ||
+     document.getElementById("vlera2").value===""){
+    rez.textContent="Plotëso të dy numrat.";
+    return;
+  }
+  if(veprimi==="/" && b===0){
+    rez.textContent="Pjesëtimi me zero nuk lejohet.";
+    return;
+  }
+  let rezultat;
+  if(veprimi==="+") rezultat=a+b;
+  if(veprimi==="-") rezultat=a-b;
+  if(veprimi==="*") rezultat=a*b;
+  if(veprimi==="/") rezultat=a/b;
+  rez.textContent="Rezultati: "+rezultat;
+}
+function kontrolloTestin(){
+  const sakte={
+    q1:"70",
+    q2:"300",
+    q3:"80",
+    q4:"40"
+  };
+  let pike=0;
+  let tePlota=Object.keys(sakte).length;
+  for(const pyetje in sakte){
+    const zgjedhja=document.querySelector(
+      'input[name="'+pyetje+'"]:checked'
+    );
+    if(zgjedhja && zgjedhja.value===sakte[pyetje]){
+      pike++;
+    }
+  }
+  const rez=document.getElementById("rezTest");
+  rez.textContent="Ke marrë "+pike+" nga "+tePlota+" pikë.";
+  if(pike===tePlota){
+    rez.textContent+=" Shkëlqyeshëm! Të gjitha përgjigjet janë të sakta.";
+  }else if(pike>=2){
+    rez.textContent+=" Mirë! Rishiko pyetjet ku ke gabuar.";
+  }else{
+    rez.textContent+=" Provo përsëri pasi të lexosh shpjegimet.";
+  }
+}
+</script>
+</body>
+</html>
