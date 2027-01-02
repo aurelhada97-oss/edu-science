@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Eksplorojmë rrethin, rrezen, diametrin, kordën dhe lidhjet ndërmjet tyre përmes simulimeve dhe ushtrimeve praktike.">
+<title>Rrethi – Eksplorojmë | Matematikë 6 | EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --white:#fff;
+ --text:#24364b;
+ --muted:#64758a;
+ --border:#dce7f1;
+ --green:#16845b;
+ --orange:#e99a32;
+ --red:#d94b55;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.tagline{
+ border-left:3px solid var(--cyan);
+ padding-left:12px;
+ font-size:12px;
+ color:#d5e7f7;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#145b9c,#1677d2);
+ color:white;
+ padding:45px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"◯";
+ position:absolute;
+ right:7%;
+ top:-65px;
+ font-size:280px;
+ color:rgba(255,255,255,.07);
+}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 12px}
+.hero p{max-width:720px;margin:0;color:#e2f2ff;font-size:17px}
+.hero-tag{
+ display:inline-block;
+ background:rgba(69,214,197,.16);
+ border:1px solid var(--cyan);
+ padding:5px 13px;
+ border-radius:20px;
+ margin-bottom:14px;
+ font-size:13px;
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:23px;
+ margin-bottom:22px;
+ box-shadow:0 5px 18px rgba(16,43,80,.05);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#155c9b;margin-bottom:8px}
+p{margin:9px 0}
+.callout{
+ background:#edf8ff;
+ border-left:5px solid var(--blue);
+ border-radius:9px;
+ padding:14px 17px;
+ margin:14px 0;
+}
+.success{
+ background:#eaf8f1;
+ border-left:5px solid var(--green);
+ border-radius:9px;
+ padding:14px 17px;
+ margin:14px 0;
+}
+.warning{
+ background:#fff7e9;
+ border-left:5px solid var(--orange);
+ border-radius:9px;
+ padding:14px 17px;
+ margin:14px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini{
+ background:#f6faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:15px;
+}
+.formula{
+ background:var(--navy);
+ color:white;
+ text-align:center;
+ padding:15px;
+ border-radius:12px;
+ font-size:21px;
+ font-weight:bold;
+ margin:15px 0;
+}
+button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:10px 16px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:5px 4px 5px 0;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{background:var(--navy)}
+button.green{background:var(--green)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number]{
+ width:100px;
+ padding:9px;
+ border:1px solid #bdcddd;
+ border-radius:8px;
+ font-size:16px;
+}
+label{font-weight:bold;display:block;margin:9px 0 4px}
+.simulation{
+ background:#f4f9ff;
+ border:1px solid var(--border);
+ padding:17px;
+ border-radius:14px;
+ margin:15px 0;
+}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.result{
+ background:#eaf8f1;
+ padding:12px;
+ border-radius:9px;
+ margin-top:10px;
+ font-weight:bold;
+}
+.exercise{
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:11px;
+ margin:12px 0;
+}
+.answer{display:none;background:#eaf8f1;padding:10px;border-radius:8px;margin-top:9px}
+.quiz-q{padding:14px 0;border-bottom:1px solid var(--border)}
+.quiz-q label{font-weight:normal;display:inline-block;margin:4px 10px 4px 0}
+footer{
+ background:var(--navy);
+ color:#d9e8f6;
+ text-align:center;
+ padding:25px 15px;
+ margin-top:40px;
+ font-size:13px;
+}
+.back{
+ display:inline-block;
+ color:white;
+ background:#1677d2;
+ padding:10px 17px;
+ border-radius:9px;
+ text-decoration:none;
+ margin-top:12px;
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ .hero{padding:35px 6%}
+ .card{padding:17px}
+ nav{gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-6.html">▦ Matematikë 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-tag">MATEMATIKË • KLASA 6 • TEMA 38</div>
+ <h1>Rrethi – Eksplorojmë</h1>
+ <p>
+  Eksplorojmë marrëdhëniet ndërmjet rrezes, diametrit dhe kordës.
+  Matim, krahasojmë, ndërtojmë dhe zbulojmë vetitë e rrethit përmes veprimtarive praktike.
+ </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Situata e të nxënit</h2>
+ <p>
+  Një biçikletë ka rrota me madhësi të ndryshme. Një nxënës dëshiron të kuptojë
+  pse rrota më e madhe përshkon një rrugë më të gjatë gjatë një rrotullimi të plotë.
+  Ai mat largësinë nga qendra deri te buza e rrotës dhe pastaj mat gjerësinë e saj.
+ </p>
+ <p>
+  Si lidhen këto dy matje? A mund ta përcaktojmë diametrin duke njohur rrezen?
+  Le ta zbulojmë përmes eksperimenteve.
+ </p>
+</section>
+
+<section class="card">
+ <h2>📌 Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="mini">
+   <h3>Niveli bazë</h3>
+   <p>Identifikon qendrën, rrezen, diametrin dhe kordën në një rreth.</p>
+  </div>
+  <div class="mini">
+   <h3>Niveli mesatar</h3>
+   <p>Mat dhe krahason rrezen me diametrin dhe zbaton lidhjen ndërmjet tyre.</p>
+  </div>
+  <div class="mini">
+   <h3>Niveli i avancuar</h3>
+   <p>Zgjidh problema që përfshijnë rrezen, diametrin dhe ndërtimin e rrethit.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>1. Kujtojmë elementet e rrethit</h2>
+ <p>
+  Rrethi është vijë e mbyllur e lakuar, ku çdo pikë e saj ndodhet në të njëjtën
+  largësi nga një pikë fikse që quhet qendër.
+ </p>
+
+ <div class="simulation">
+  <svg viewBox="0 0 440 300" role="img" aria-label="Rreth me qendër, rreze, diametër dhe kordë">
+   <circle cx="210" cy="145" r="105" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+   <line x1="210" y1="145" x2="315" y2="145" stroke="#e99a32" stroke-width="4"/>
+   <line x1="105" y1="145" x2="315" y2="145" stroke="#16845b" stroke-width="3"/>
+   <line x1="125" y1="78" x2="287" y2="205" stroke="#d94b55" stroke-width="3"/>
+   <circle cx="210" cy="145" r="4" fill="#102b50"/>
+   <circle cx="315" cy="145" r="4" fill="#102b50"/>
+   <text x="193" y="165" font-size="15" fill="#102b50" font-weight="bold">O</text>
+   <text x="250" y="132" font-size="14" fill="#b36c12" font-weight="bold">r</text>
+   <text x="205" y="130" font-size="13" fill="#16845b" font-weight="bold">d</text>
+   <text x="195" y="65" font-size="14" fill="#d94b55" font-weight="bold">Kordha</text>
+   <text x="320" y="150" font-size="13" fill="#102b50">A</text>
+   <text x="83" y="150" font-size="13" fill="#102b50">B</text>
+  </svg>
+  <p style="text-align:center;color:#64758a;font-size:13px">
+   Skemë ilustruese e elementeve të rrethit.
+  </p>
+ </div>
+
+ <div class="grid">
+  <div class="mini">
+   <h3>Qendra (O)</h3>
+   <p>Pika fikse që ndodhet në mes të rrethit.</p>
+  </div>
+  <div class="mini">
+   <h3>Rrezja (r)</h3>
+   <p>Segmenti që lidh qendrën me një pikë të rrethit.</p>
+  </div>
+  <div class="mini">
+   <h3>Diametri (d)</h3>
+   <p>Segmenti që bashkon dy pika të rrethit dhe kalon nëpër qendër.</p>
+  </div>
+  <div class="mini">
+   <h3>Korda</h3>
+   <p>Segmenti që bashkon dy pika të rrethit. Diametri është korda më e gjatë.</p>
+  </div>
+  <div class="mini">
+   <h3>Harku</h3>
+   <p>Pjesa e vijës së rrethit ndërmjet dy pikave të tij.</p>
+  </div>
+  <div class="mini">
+   <h3>Disku</h3>
+   <p>Pjesa e rrafshit që përfshin rrethin dhe të gjithë pjesën e brendshme të tij.</p>
+  </div>
+ </div>
+
+ <div class="warning">
+  <strong>Kujdes!</strong> Rrethi është vija e mbyllur. Disku përfshin edhe sipërfaqen
+  brenda kësaj vije. Në përdorimin e përditshëm, fjala “rreth” përdoret shpesh
+  edhe për të gjithë figurën.
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Zbulojmë lidhjen ndërmjet rrezes dhe diametrit</h2>
+ <p>
+  Diametri kalon nëpër qendër dhe përbëhet nga dy rreze të vendosura në të njëjtën vijë.
+  Prandaj diametri është dyfishi i rrezes.
+ </p>
+
+ <div class="formula">d = 2 × r</div>
+ <div class="formula">r = d : 2</div>
+
+ <h3>Shembull i zgjidhur</h3>
+ <p>Një rreth ka rreze 4 cm. Sa është diametri?</p>
+ <div class="callout">
+  <p>Formula: d = 2 × r</p>
+  <p>Zëvendësojmë: d = 2 × 4</p>
+  <p><strong>d = 8 cm</strong></p>
+ </div>
+
+ <p>Një rreth ka diametër 14 cm. Sa është rrezja?</p>
+ <div class="callout">
+  <p>Formula: r = d : 2</p>
+  <p>r = 14 : 2</p>
+  <p><strong>r = 7 cm</strong></p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Simulim: Ndryshojmë rrezen e rrethit</h2>
+ <p>
+  Lëviz rrëshqitësin. Vëzhgo se si ndryshon madhësia e rrethit dhe si ndryshon diametri.
+ </p>
+
+ <div class="simulation">
+  <label for="radius">Rrezja: <span id="radiusValue">50</span> njësi</label>
+  <input type="range" id="radius" min="20" max="110" value="50">
+  <svg viewBox="0 0 320 260" aria-label="Simulim i rrethit me rreze të ndryshueshme">
+   <circle id="dynamicCircle" cx="160" cy="130" r="50" fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+   <line id="dynamicDiameter" x1="50" y1="130" x2="270" y2="130" stroke="#16845b" stroke-width="2"/>
+   <line id="dynamicRadius" x1="160" y1="130" x2="210" y2="130" stroke="#e99a32" stroke-width="4"/>
+   <circle cx="160" cy="130" r="4" fill="#102b50"/>
+   <text x="170" y="120" fill="#102b50" font-size="12">O</text>
+   <text id="radiusLabel" x="185" y="119" fill="#b36c12" font-size="13" font-weight="bold">r</text>
+   <text id="diameterLabel" x="145" y="150" fill="#16845b" font-size="13" font-weight="bold">d</text>
+  </svg>
+  <div class="result" id="radiusResult">Rrezja = 50 njësi | Diametri = 100 njësi</div>
+ </div>
+
+ <div class="callout">
+  <strong>Çfarë vërejmë?</strong>
+  <ul>
+   <li>Kur rrezja rritet, rrethi bëhet më i madh.</li>
+   <li>Diametri është gjithmonë dyfishi i rrezes.</li>
+   <li>Nëse rrezja përgjysmohet, edhe diametri përgjysmohet.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Eksperiment: A janë të gjitha rrezet të barabarta?</h2>
+ <p>
+  Merr një kompas dhe vizato një rreth. Shëno qendrën O. Zgjidh disa pika në vijën
+  e rrethit dhe lidh secilën prej tyre me qendrën.
+ </p>
+ <ol>
+  <li>Mat segmentet e krijuara me vizore.</li>
+  <li>Krahaso gjatësitë e tyre.</li>
+  <li>A janë të barabarta?</li>
+  <li>Përsërite eksperimentin me një rreth tjetër.</li>
+ </ol>
+ <div class="success">
+  <strong>Përfundimi:</strong> Të gjitha rrezet e të njëjtit rreth kanë gjatësi të barabartë.
+  Kjo është vetia themelore që përcakton rrethin.
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Eksplorojmë kordën</h2>
+ <p>
+  Korda është segmenti që lidh dy pika të vijës së rrethit. Diametri është një
+  kordë e veçantë, sepse kalon nëpër qendër.
+ </p>
+
+ <div class="simulation">
+  <svg viewBox="0 0 360 260" aria-label="Korda dhe diametri në një rreth">
+   <circle cx="180" cy="125" r="95" fill="#edf6ff" stroke="#1677d2" stroke-width="3"/>
+   <line x1="85" y1="125" x2="275" y2="125" stroke="#16845b" stroke-width="3"/>
+   <line x1="105" y1="65" x2="250" y2="190" stroke="#d94b55" stroke-width="4"/>
+   <circle cx="180" cy="125" r="4" fill="#102b50"/>
+   <text x="170" y="146" fill="#102b50" font-size="13">O</text>
+   <text x="145" y="115" fill="#16845b" font-size="13" font-weight="bold">Diametri</text>
+   <text x="150" y="65" fill="#d94b55" font-size="13" font-weight="bold">Korda</text>
+  </svg>
+ </div>
+
+ <p><strong>Pyetje:</strong> A mund të jetë korda më e gjatë se diametri?</p>
+ <p><strong>Përgjigjja:</strong> Jo. Diametri është korda më e gjatë e rrethit.</p>
+
+ <h3>Veprimtari kërkimore</h3>
+ <ol>
+  <li>Vizato një rreth me kompas.</li>
+  <li>Vizato tri korda të ndryshme.</li>
+  <li>Mat gjatësitë e tyre.</li>
+  <li>Vizato një kordë që kalon nëpër qendër.</li>
+  <li>Krahaso gjatësinë e saj me tri kordhat e tjera.</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>6. Ndërtojmë një rreth me kompas</h2>
+ <p>
+  Për të ndërtuar një rreth me rreze 3 cm, veprojmë në këtë mënyrë:
+ </p>
+ <ol>
+  <li>Shënojmë një pikë O në fletë. Kjo do të jetë qendra.</li>
+  <li>Hapim kompasin në largësinë 3 cm duke përdorur vizoren.</li>
+  <li>Vendosim majën e kompasit në pikën O.</li>
+  <li>Rrotullojmë kompasin pa ndryshuar hapjen.</li>
+  <li>Vizatojmë vijën e plotë të rrethit.</li>
+ </ol>
+ <div class="success">
+  <strong>Kontroll:</strong> Mat një rreze të vizatuar. A është afërsisht 3 cm?
+  Nëse jo, kontrollo hapjen e kompasit dhe pozicionin e majës.
+ </div>
+</section>
+
+<section class="card">
+ <h2>7. Ushtrime të zgjidhura</h2>
+
+ <div class="exercise">
+  <h3>Ushtrimi 1</h3>
+  <p>Një rreth ka rreze 6 cm. Gjej diametrin.</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>d = 2 × r = 2 × 6 = <strong>12 cm</strong>.</p>
+ </div>
+
+ <div class="exercise">
+  <h3>Ushtrimi 2</h3>
+  <p>Diametri i një rrethi është 18 cm. Gjej rrezen.</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>r = d : 2 = 18 : 2 = <strong>9 cm</strong>.</p>
+ </div>
+
+ <div class="exercise">
+  <h3>Ushtrimi 3</h3>
+  <p>Një rreth ka diametër 20 cm. Një nxënës thotë se rrezja është 20 cm. A ka të drejtë?</p>
+  <p><strong>Zgjidhja:</strong> Jo. Rrezja është gjysma e diametrit:</p>
+  <p>r = 20 : 2 = <strong>10 cm</strong>.</p>
+ </div>
+
+ <div class="exercise">
+  <h3>Ushtrimi 4</h3>
+  <p>Dy rrathë kanë rreze përkatësisht 4 cm dhe 7 cm. Cili ka diametrin më të madh?</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>d₁ = 2 × 4 = 8 cm</p>
+  <p>d₂ = 2 × 7 = 14 cm</p>
+  <p>Rrethi i dytë ka diametrin më të madh.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Ushtrime për punë të pavarur</h2>
+
+ <h3>Niveli I – Bazë</h3>
+ <div class="exercise">
+  <p>1. Një rreth ka rreze 5 cm. Gjej diametrin.</p>
+  <button onclick="showAnswer('a1')">Shfaq përgjigjen</button>
+  <div class="answer" id="a1">d = 2 × 5 = <strong>10 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>2. Diametri është 16 cm. Gjej rrezen.</p>
+  <button onclick="showAnswer('a2')">Shfaq përgjigjen</button>
+  <div class="answer" id="a2">r = 16 : 2 = <strong>8 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>3. Si quhet segmenti që lidh qendrën me një pikë të rrethit?</p>
+  <button onclick="showAnswer('a3')">Shfaq përgjigjen</button>
+  <div class="answer" id="a3"><strong>Rreze.</strong></div>
+ </div>
+ <div class="exercise">
+  <p>4. A është diametri korda më e gjatë e rrethit?</p>
+  <button onclick="showAnswer('a4')">Shfaq përgjigjen</button>
+  <div class="answer" id="a4"><strong>Po.</strong></div>
+ </div>
+
+ <h3>Niveli II – Mesatar</h3>
+ <div class="exercise">
+  <p>5. Diametri i një rrethi është 26 cm. Sa është rrezja?</p>
+  <button onclick="showAnswer('a5')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a5">r = 26 : 2 = <strong>13 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>6. Rrezja e një rrethi është 8,5 cm. Gjej diametrin.</p>
+  <button onclick="showAnswer('a6')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a6">d = 2 × 8,5 = <strong>17 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>7. Një rreth ka diametër 32 mm. Shprehe rrezen në centimetra.</p>
+  <button onclick="showAnswer('a7')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a7">r = 32 : 2 = 16 mm = <strong>1,6 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>8. Dy rrathë kanë diametra 12 cm dhe 18 cm. Sa centimetra më e madhe është rrezja e rrethit të dytë?</p>
+  <button onclick="showAnswer('a8')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a8">Rrezet janë 6 cm dhe 9 cm. Diferenca: 9 − 6 = <strong>3 cm</strong>.</div>
+ </div>
+
+ <h3>Niveli III – I avancuar</h3>
+ <div class="exercise">
+  <p>9. Diametri i një rrethi është 3 herë më i madh se 8 cm. Gjej rrezen.</p>
+  <button onclick="showAnswer('a9')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a9">d = 3 × 8 = 24 cm. r = 24 : 2 = <strong>12 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>10. Rrezja e një rrethi është 4 cm më e vogël se diametri. Gjej të dyja madhësitë.</p>
+  <button onclick="showAnswer('a10')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a10">d = 2r dhe d − r = 4. Pra r = <strong>4 cm</strong> dhe d = <strong>8 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>11. Një rreth ka diametër 2,4 m. Sa është rrezja në centimetra?</p>
+  <button onclick="showAnswer('a11')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a11">2,4 m = 240 cm. r = 240 : 2 = <strong>120 cm</strong>.</div>
+ </div>
+ <div class="exercise">
+  <p>12. Një nxënës vizaton një rreth me rreze 6 cm dhe një tjetër me diametër 10 cm. Cili rreth është më i madh sipas diametrit dhe me sa centimetra?</p>
+  <button onclick="showAnswer('a12')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a12">Rrethi i parë ka d = 12 cm. I dyti ka d = 10 cm. I pari ka diametër <strong>2 cm më të madh</strong>.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Problemë nga jeta e përditshme</h2>
+ <p>
+  Një kopshtar dëshiron të vendosë një shatërvan rrethor në oborr.
+  Ai ka hapësirë për një diametër prej 3 metrash.
+ </p>
+ <p><strong>Pyetje:</strong> Sa duhet të jetë largësia nga qendra e shatërvanit deri te buza e tij?</p>
+ <button onclick="showAnswer('problem1')">Shfaq zgjidhjen</button>
+ <div class="answer" id="problem1">
+  Rrezja është gjysma e diametrit:
+  <br>r = 3 : 2 = <strong>1,5 m</strong>.
+ </div>
+</section>
+
+<section class="card">
+ <h2>10. Testojmë njohuritë</h2>
+ <p>Zgjidh alternativën e saktë. Çdo pyetje vlen 2 pikë.</p>
+
+ <form id="quiz">
+  <div class="quiz-q">
+   <strong>1. Nëse rrezja është 9 cm, diametri është:</strong><br>
+   <label><input type="radio" name="q1" value="a"> 9 cm</label>
+   <label><input type="radio" name="q1" value="b"> 18 cm</label>
+   <label><input type="radio" name="q1" value="c"> 27 cm</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>2. Nëse diametri është 30 cm, rrezja është:</strong><br>
+   <label><input type="radio" name="q2" value="a"> 15 cm</label>
+   <label><input type="radio" name="q2" value="b"> 30 cm</label>
+   <label><input type="radio" name="q2" value="c"> 60 cm</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>3. Cili segment është korda më e gjatë?</strong><br>
+   <label><input type="radio" name="q3" value="a"> Rrezja</label>
+   <label><input type="radio" name="q3" value="b"> Diametri</label>
+   <label><input type="radio" name="q3" value="c"> Harku</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>4. Sa është diametri kur rrezja është 2,5 cm?</strong><br>
+   <label><input type="radio" name="q4" value="a"> 5 cm</label>
+   <label><input type="radio" name="q4" value="b"> 2,5 cm</label>
+   <label><input type="radio" name="q4" value="c"> 7,5 cm</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>5. Cila pikë është në të njëjtën largësi nga të gjitha pikat e rrethit?</strong><br>
+   <label><input type="radio" name="q5" value="a"> Një pikë në vijën e rrethit</label>
+   <label><input type="radio" name="q5" value="b"> Qendra</label>
+   <label><input type="radio" name="q5" value="c"> Një pikë jashtë rrethit</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>6. Një kordë që kalon nëpër qendër quhet:</strong><br>
+   <label><input type="radio" name="q6" value="a"> Hark</label>
+   <label><input type="radio" name="q6" value="b"> Rreze</label>
+   <label><input type="radio" name="q6" value="c"> Diametër</label>
+  </div>
+
+  <button type="button" onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+  <button type="reset" class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+ </form>
+
+ <div id="quizResult" class="result" style="display:none"></div>
+</section>
+
+<section class="card">
+ <h2>11. Detyrë shtëpie</h2>
+ <div class="grid">
+  <div class="mini">
+   <h3>Niveli bazë</h3>
+   <ol>
+    <li>Vizato një rreth me rreze 3 cm.</li>
+    <li>Vizato dhe shëno diametrin.</li>
+    <li>Shëno qendrën dhe dy rreze.</li>
+   </ol>
+  </div>
+  <div class="mini">
+   <h3>Niveli mesatar</h3>
+   <ol>
+    <li>Gjej diametrin kur r = 11 cm.</li>
+    <li>Gjej rrezen kur d = 42 cm.</li>
+    <li>Vizato dy korda të ndryshme.</li>
+   </ol>
+  </div>
+  <div class="mini">
+   <h3>Niveli i avancuar</h3>
+   <ol>
+    <li>Një diametër është 5 herë më i madh se 4 cm. Gjej rrezen.</li>
+    <li>Shpjego pse diametri është korda më e gjatë.</li>
+    <li>Gjej një objekt rrethor në shtëpi dhe mat diametrin e tij.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>12. Vetëvlerësimi</h2>
+ <p>Vlerëso sa mirë i ke arritur objektivat e kësaj teme.</p>
+ <label><input type="checkbox"> Dalloj rrethin nga disku.</label>
+ <label><input type="checkbox"> Identifikoj qendrën, rrezen, diametrin dhe kordën.</label>
+ <label><input type="checkbox"> Përdor lidhjen d = 2 × r.</label>
+ <label><input type="checkbox"> Gjej rrezen kur njoh diametrin.</label>
+ <label><input type="checkbox"> Ndërtoj një rreth me kompas.</label>
+ <div class="success">
+  Nëse i shënove të gjitha, ke përvetësuar njohuritë kryesore të kësaj teme!
+ </div>
+</section>
+
+<a class="back" href="matematike-klasa-6.html">← Kthehu te temat e Matematikës 6</a>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ Matematikë – Klasa 6
+</footer>
+
+<script>
+function showAnswer(id){
+ const el=document.getElementById(id);
+ if(el) el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const radius=document.getElementById("radius");
+radius.addEventListener("input",function(){
+ const r=Number(this.value);
+ const d=2*r;
+ document.getElementById("radiusValue").textContent=r;
+ document.getElementById("dynamicCircle").setAttribute("r",r);
+ document.getElementById("dynamicDiameter").setAttribute("x1",160-r);
+ document.getElementById("dynamicDiameter").setAttribute("x2",160+r);
+ document.getElementById("dynamicRadius").setAttribute("x2",160+r);
+ document.getElementById("radiusLabel").setAttribute("x",160+r/2);
+ document.getElementById("radiusResult").textContent=
+ "Rrezja = "+r+" njësi | Diametri = "+d+" njësi";
+});
+
+function gradeQuiz(){
+ const correct={q1:"b",q2:"a",q3:"b",q4:"a",q5:"b",q6:"c"};
+ let score=0,answered=0;
+ for(let q in correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===correct[q]) score+=2;
+  }
+ }
+ const result=document.getElementById("quizResult");
+ result.style.display="block";
+ if(answered<6){
+  result.textContent="Ke plotësuar "+answered+" nga 6 pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin përfundimtar. Pikët deri tani: "+score+"/12.";
+  return;
+ }
+ let comment="";
+ if(score>=10) comment="Shkëlqyeshëm! I ke kuptuar shumë mirë vetitë e rrethit.";
+ else if(score>=8) comment="Punë e mirë! Rishiko pyetjet ku ke gabuar.";
+ else if(score>=6) comment="Ke përvetësuar disa njohuri, por duhet më shumë ushtrim.";
+ else comment="Rishiko shpjegimet dhe provo përsëri.";
+ result.textContent="Rezultati: "+score+"/12 pikë. "+comment;
+}
+
+function resetQuiz(){
+ document.getElementById("quizResult").style.display="none";
+}
+</script>
+
+</body>
+</html>
