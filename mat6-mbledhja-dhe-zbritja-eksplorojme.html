@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Eksplorojmë mbledhjen dhe zbritjen. Strategji llogaritjeje, ushtrime, problema dhe simulime për klasën e 6-të.">
+<title>Mbledhja dhe zbritja – Eksplorojmë | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f2f7fc;--text:#26384d;--border:#dce7f2;
+ --green:#16865b;--orange:#e58a22;--red:#d94b4b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav a{color:white;text-decoration:none;margin-left:16px;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(120deg,#102b50,#1768b5);color:white;padding:45px 7%;position:relative;overflow:hidden}
+.hero-content{max-width:1000px;margin:auto;position:relative;z-index:2}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.2;margin:12px 0}
+.hero p{max-width:720px;font-size:17px}
+.symbols{position:absolute;right:7%;top:20px;font-size:65px;color:#ffffff20;font-weight:bold}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:22px;box-shadow:0 5px 18px #102b500d}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+.tag{display:inline-block;padding:5px 12px;border-radius:20px;background:#e5f5ff;color:#1265a8;font-size:12px;font-weight:bold;margin-bottom:10px}
+.example{background:#f1f7ff;border-left:4px solid var(--blue);padding:16px;border-radius:8px;margin:14px 0}
+.steps{background:#f7fafc;padding:15px;border-radius:10px;margin:12px 0}
+.steps p{margin:6px 0}
+.math{font-size:22px;font-weight:bold;color:var(--navy);letter-spacing:1px}
+.note{background:#fff8e9;border-left:4px solid var(--orange);padding:13px 16px;border-radius:8px;margin:15px 0}
+.success{background:#eaf8f1;border-left:4px solid var(--green);padding:13px 16px;border-radius:8px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.level{border:1px solid var(--border);border-radius:12px;padding:16px;background:#fbfdff}
+.level h3{margin-top:0}
+button{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 16px;font-weight:bold;cursor:pointer;margin:5px 3px 5px 0}
+button:hover{background:#105da7}
+input,select{padding:10px;border:1px solid #bdcddd;border-radius:8px;font-size:16px;max-width:100%}
+input[type=number]{width:130px}
+.result{font-weight:bold;margin-top:10px;min-height:25px}
+table{width:100%;border-collapse:collapse;margin:15px 0;text-align:center}
+th,td{border:1px solid var(--border);padding:10px}
+th{background:#eaf3fc;color:var(--navy)}
+.calculator{max-width:420px;background:#edf5ff;border-radius:14px;padding:18px}
+.calculator input,.calculator select{width:100%;margin:5px 0 10px}
+.back{display:inline-block;color:var(--blue);text-decoration:none;font-weight:bold;margin-bottom:15px}
+footer{background:var(--navy);color:white;text-align:center;padding:25px 15px;margin-top:35px}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav a{margin:5px 8px;display:inline-block}
+ .hero{padding:35px 20px}
+ .symbols{right:10px;font-size:43px}
+ .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="symbols">+ − =</div>
+ <div class="hero-content">
+  <small>MATEMATIKË • KLASA 6 • EKSPLOROJMË</small>
+  <h1>Mbledhja dhe zbritja</h1>
+  <p>Eksplorojmë strategji të ndryshme llogaritjeje, lidhjen mes veprimeve dhe zgjidhjen e problemave me disa hapa.</p>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+<section class="card">
+ <span class="tag">SITUATË MËSIMORE</span>
+ <h2>Planifikojmë një ekskursion</h2>
+ <p>Një shkollë ka mbledhur 2450 lekë nga një aktivitet. Më pas mblodhi edhe 1780 lekë. Për organizimin e ekskursionit shpenzoi 2965 lekë.</p>
+ <p><strong>Pyetja 1:</strong> Sa lekë u mblodhën gjithsej?</p>
+ <p><strong>Pyetja 2:</strong> Sa lekë mbetën pas shpenzimit?</p>
+ <div class="example">
+  <p>Fillimisht mbledhim:</p>
+  <p class="math">2450 + 1780 = 4230</p>
+  <p>Më pas zbresim shpenzimin:</p>
+  <p class="math">4230 − 2965 = 1265</p>
+  <p><strong>Përgjigje:</strong> Mbetën 1265 lekë.</p>
+ </div>
+ <p>Në këtë mësim do të zbulojmë mënyra të ndryshme për të kryer veprimet dhe për të kontrolluar nëse përgjigjet tona janë të arsyeshme.</p>
+</section>
+<section class="card">
+ <span class="tag">REZULTATET E TË NXËNIT</span>
+ <h2>Çfarë do të arrijmë?</h2>
+ <div class="grid">
+  <div class="level">
+   <h3>Niveli bazë</h3>
+   <p>Kryen mbledhje dhe zbritje dhe shpjegon hapat e zgjidhjes.</p>
+  </div>
+  <div class="level">
+   <h3>Niveli mesatar</h3>
+   <p>Përdor strategji të ndryshme për të thjeshtuar llogaritjet dhe kontrollon rezultatet.</p>
+  </div>
+  <div class="level">
+   <h3>Niveli i avancuar</h3>
+   <p>Zgjidh problema me disa veprime, gjen numra të panjohur dhe arsyeton zgjidhjen.</p>
+  </div>
+ </div>
+</section>
+<section class="card">
+ <span class="tag">STRATEGJI LLOGARITJEJE</span>
+ <h2>1. Mbledhim duke e ndarë numrin në pjesë</h2>
+ <p>Ndonjëherë mund ta bëjmë mbledhjen më të lehtë duke e ndarë njërin numër në qindëshe, dhjetëshe dhe njësi.</p>
+ <div class="example">
+  <p class="math">348 + 125 = ?</p>
+  <div class="steps">
+   <p>E ndajmë numrin 125:</p>
+   <p>125 = 100 + 20 + 5</p>
+   <p>348 + 100 = 448</p>
+   <p>448 + 20 = 468</p>
+   <p>468 + 5 = 473</p>
+  </div>
+  <p class="math">348 + 125 = 473</p>
+ </div>
+ <h3>Provojmë një mënyrë tjetër</h3>
+ <div class="example">
+  <p class="math">275 + 198 = ?</p>
+  <p>198 është shumë afër 200. Shtojmë 200 dhe pastaj heqim 2.</p>
+  <p>275 + 200 = 475</p>
+  <p>475 − 2 = 473</p>
+  <p class="math">275 + 198 = 473</p>
+ </div>
+ <div class="note">Kjo mënyrë quhet kompensim: e bëjmë llogaritjen më të lehtë dhe pastaj korrigjojmë ndryshimin.</div>
+</section>
+<section class="card">
+ <span class="tag">STRATEGJI LLOGARITJEJE</span>
+ <h2>2. Zbresim duke e ndarë numrin</h2>
+ <p>Edhe zbritjen mund ta bëjmë me hapa të vegjël.</p>
+ <div class="example">
+  <p class="math">654 − 231 = ?</p>
+  <div class="steps">
+   <p>231 = 200 + 30 + 1</p>
+   <p>654 − 200 = 454</p>
+   <p>454 − 30 = 424</p>
+   <p>424 − 1 = 423</p>
+  </div>
+  <p class="math">654 − 231 = 423</p>
+ </div>
+ <h3>Zbritja duke rrumbullakosur</h3>
+ <div class="example">
+  <p class="math">503 − 198 = ?</p>
+  <p>198 është afër 200.</p>
+  <p>503 − 200 = 303</p>
+  <p>Meqë zbritëm 2 më shumë, i shtojmë 2:</p>
+  <p>303 + 2 = 305</p>
+  <p class="math">503 − 198 = 305</p>
+ </div>
+</section>
+<section class="card">
+ <span class="tag">LIDHJA MES VEPRIMEVE</span>
+ <h2>3. Si lidhen mbledhja dhe zbritja?</h2>
+ <p>Mbledhja dhe zbritja janë veprime të kundërta. Kjo lidhje na ndihmon të gjejmë numra që mungojnë.</p>
+ <div class="example">
+  <p><strong>Shembulli 1:</strong></p>
+  <p class="math">□ + 375 = 820</p>
+  <p>Numri që mungon gjendet me zbritje:</p>
+  <p class="math">820 − 375 = 445</p>
+  <p>Pra, □ = 445.</p>
+ </div>
+ <div class="example">
+  <p><strong>Shembulli 2:</strong></p>
+  <p class="math">920 − □ = 465</p>
+  <p>Numri që mungon gjendet duke zbritur ndryshimin nga numri fillestar:</p>
+  <p class="math">920 − 465 = 455</p>
+  <p>Pra, □ = 455.</p>
+ </div>
+ <div class="success">
+  Kontrollojmë: 920 − 455 = 465. Përgjigjja është e saktë.
+ </div>
+</section>
+<section class="card">
+ <span class="tag">VLERËSIMI I REZULTATIT</span>
+ <h2>4. Si e kuptojmë nëse përgjigjja është e arsyeshme?</h2>
+ <p>Përpara se të kryejmë veprimin, mund të rrumbullakosim numrat për të parashikuar afërsisht rezultatin.</p>
+ <div class="example">
+  <p class="math">487 + 312 = ?</p>
+  <p>Rrumbullakosim:</p>
+  <p>487 ≈ 500 dhe 312 ≈ 300.</p>
+  <p>500 + 300 = 800.</p>
+  <p>Llogarisim saktë:</p>
+  <p class="math">487 + 312 = 799</p>
+  <p>799 është shumë afër 800. Pra, rezultati është i arsyeshëm.</p>
+ </div>
+ <div class="example">
+  <p class="math">802 − 397 = ?</p>
+  <p>Afërsisht: 800 − 400 = 400.</p>
+  <p>Llogarisim saktë:</p>
+  <p class="math">802 − 397 = 405</p>
+ </div>
+ <div class="note">Vlerësimi nuk zëvendëson llogaritjen e saktë. Ai na ndihmon të dallojmë gabimet e mëdha.</div>
+</section>
+<section class="card">
+ <span class="tag">SIMULIM INTERAKTIV</span>
+ <h2>5. Eksperimento me numrat</h2>
+ <p>Ndrysho numrat dhe krahaso rezultatin e saktë me vlerësimin.</p>
+ <label for="simA">Numri i parë</label><br>
+ <input type="number" id="simA" value="487"><br><br>
+ <label for="simB">Numri i dytë</label><br>
+ <input type="number" id="simB" value="312"><br><br>
+ <label for="simOp">Veprimi</label><br>
+ <select id="simOp">
+  <option value="+">Mbledhje (+)</option>
+  <option value="-">Zbritje (−)</option>
+ </select><br>
+ <button onclick="runSimulation()">Eksploro rezultatin</button>
+ <div id="simResult" class="result"></div>
+</section>
+<section class="card">
+ <span class="tag">PROBLEMA ME DISA HAPA</span>
+ <h2>6. Zgjidhim problema duke planifikuar veprimet</h2>
+ <h3>Problemi 1 – Biblioteka</h3>
+ <p>Në bibliotekë kishte 1250 libra. Shkolla bleu edhe 375 libra. Më pas u huazuan 428 libra.</p>
+ <div class="steps">
+  <p><strong>Hapi 1:</strong> Gjejmë numrin e librave pas blerjes.</p>
+  <p>1250 + 375 = 1625</p>
+  <p><strong>Hapi 2:</strong> Zbresim librat e huazuar.</p>
+  <p>1625 − 428 = 1197</p>
+  <p><strong>Përgjigje:</strong> Në bibliotekë mbetën 1197 libra.</p>
+ </div>
+ <h3>Problemi 2 – Udhëtimi</h3>
+ <p>Një udhëtar duhet të përshkojë 1200 km. Ditën e parë përshkon 385 km, ndërsa ditën e dytë 427 km. Sa kilometra i mbeten?</p>
+ <div class="steps">
+  <p>Së pari gjejmë sa kilometra përshkoi:</p>
+  <p>385 + 427 = 812 km</p>
+  <p>Pastaj gjejmë sa kilometra mbetën:</p>
+  <p>1200 − 812 = 388 km</p>
+  <p><strong>Përgjigje:</strong> I mbetën 388 km.</p>
+ </div>
+</section>
+<section class="card">
+ <span class="tag">USHTRIME TË DIFERENCUARA</span>
+ <h2>7. Praktiko në tri nivele</h2>
+ <div class="grid">
+  <div class="level">
+   <h3>Niveli I – Bazë</h3>
+   <ol>
+    <li>325 + 240 = ?</li>
+    <li>680 − 250 = ?</li>
+    <li>450 + 125 = ?</li>
+    <li>795 − 320 = ?</li>
+   </ol>
+  </div>
+  <div class="level">
+   <h3>Niveli II – Mesatar</h3>
+   <ol>
+    <li>487 + 296 = ?</li>
+    <li>1000 − 468 = ?</li>
+    <li>675 + 389 = ?</li>
+    <li>1200 − 785 = ?</li>
+   </ol>
+  </div>
+  <div class="level">
+   <h3>Niveli III – Avancuar</h3>
+   <ol>
+    <li>□ + 485 = 1200</li>
+    <li>1500 − □ = 675</li>
+    <li>Sa duhet t'i shtojmë 798 që të marrim 1500?</li>
+    <li>Gjej një mënyrë të shpejtë për 999 + 468.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+<section class="card">
+ <span class="tag">SFIDO VETEN</span>
+ <h2>8. Probleme për arsyetim</h2>
+ <h3>Problemi 1 – Dyqani</h3>
+ <p>Një dyqan kishte 2500 fletore. Në mëngjes shiti 685 dhe pasdite 478.</p>
+ <p>a) Sa fletore shiti gjithsej?</p>
+ <p>b) Sa fletore mbetën?</p>
+ <h3>Problemi 2 – Kursimet</h3>
+ <p>Besniku kishte 1850 lekë. Ai kurseu edhe 750 lekë, pastaj bleu një çantë për 1265 lekë.</p>
+ <p>a) Sa lekë kishte para blerjes?</p>
+ <p>b) Sa lekë i mbetën?</p>
+ <h3>Problemi 3 – Gjej gabimin</h3>
+ <p>Një nxënës zgjidhi veprimin:</p>
+ <p class="math">700 − 268 = 542</p>
+ <p>a) A është e saktë përgjigjja?</p>
+ <p>b) Gjej rezultatin e saktë.</p>
+ <p>c) Shpjego si mund ta kontrollosh gabimin.</p>
+ <h3>Problemi 4 – Krijo vetë</h3>
+ <p>Krijo një problem nga jeta e përditshme që zgjidhet me një mbledhje dhe një zbritje. Shkruaj të dhënat, pyetjen dhe zgjidhjen.</p>
+</section>
+<section class="card">
+ <span class="tag">KONTROLLO NJOHURITË</span>
+ <h2>9. Test i shkurtër</h2>
+ <div class="level">
+  <p><strong>1.</strong> Sa është 275 + 198?</p>
+  <label><input type="radio" name="q1" value="463"> 463</label><br>
+  <label><input type="radio" name="q1" value="473"> 473</label><br>
+  <label><input type="radio" name="q1" value="483"> 483</label>
+ </div>
+ <div class="level">
+  <p><strong>2.</strong> Sa është 503 − 198?</p>
+  <label><input type="radio" name="q2" value="305"> 305</label><br>
+  <label><input type="radio" name="q2" value="315"> 315</label><br>
+  <label><input type="radio" name="q2" value="295"> 295</label>
+ </div>
+ <div class="level">
+  <p><strong>3.</strong> Cili numër plotëson □ + 375 = 820?</p>
+  <label><input type="radio" name="q3" value="445"> 445</label><br>
+  <label><input type="radio" name="q3" value="455"> 455</label><br>
+  <label><input type="radio" name="q3" value="435"> 435</label>
+ </div>
+ <div class="level">
+  <p><strong>4.</strong> Sa është 487 + 312?</p>
+  <label><input type="radio" name="q4" value="799"> 799</label><br>
+  <label><input type="radio" name="q4" value="789"> 789</label><br>
+  <label><input type="radio" name="q4" value="809"> 809</label>
+ </div>
+ <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+ <button onclick="resetQuiz()">Fillo përsëri</button>
+ <div id="quizResult" class="result"></div>
+</section>
+<section class="card">
+ <span class="tag">MJET NDIHMËS</span>
+ <h2>10. Kalkulator</h2>
+ <p>Përdore për të kontrolluar llogaritjet e tua.</p>
+ <div class="calculator">
+  <label for="calcA">Numri i parë</label>
+  <input type="number" id="calcA" placeholder="Shkruaj numrin">
+  <label for="calcOp">Veprimi</label>
+  <select id="calcOp">
+   <option value="+">Mbledhje (+)</option>
+   <option value="-">Zbritje (−)</option>
+   <option value="*">Shumëzim (×)</option>
+   <option value="/">Pjesëtim (÷)</option>
+  </select>
+  <label for="calcB">Numri i dytë</label>
+  <input type="number" id="calcB" placeholder="Shkruaj numrin">
+  <button onclick="calculate()">Llogarit</button>
+  <div id="calcResult" class="result"></div>
+ </div>
+</section>
+<section class="card">
+ <span class="tag">PËRMBLEDHJE</span>
+ <h2>Çfarë mësuam?</h2>
+ <ul>
+  <li>Mund t'i ndajmë numrat në qindëshe, dhjetëshe dhe njësi për ta bërë llogaritjen më të lehtë.</li>
+  <li>Mund të përdorim rrumbullakosjen dhe kompensimin.</li>
+  <li>Mbledhja dhe zbritja janë veprime të kundërta.</li>
+  <li>Vlerësimi na ndihmon të kontrollojmë nëse rezultati është i arsyeshëm.</li>
+  <li>Problemat me disa hapa kërkojnë planifikim të veprimeve.</li>
+ </ul>
+ <div class="success">
+  <strong>Detyrë shtëpie:</strong>
+  Zgjidh 4 mbledhje dhe 4 zbritje duke përdorur dy mënyra të ndryshme llogaritjeje. Krijo gjithashtu një problem me dy veprime dhe kontrollo rezultatin.
+ </div>
+</section>
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+</main>
+<footer>
+ <p><strong>EDU SCIENCE</strong></p>
+ <p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+<script>
+function runSimulation(){
+ const aText=document.getElementById("simA").value;
+ const bText=document.getElementById("simB").value;
+ const a=Number(aText),b=Number(bText);
+ const op=document.getElementById("simOp").value;
+ const out=document.getElementById("simResult");
+ if(aText.trim()===""||bText.trim()===""){
+  out.textContent="Plotëso të dy numrat.";
+  out.style.color="#d94b4b";
+  return;
+ }
+ const answer=op==="+"?a+b:a-b;
+ const estimate=op==="+"?
+  Math.round(a/100)*100+Math.round(b/100)*100:
+  Math.round(a/100)*100-Math.round(b/100)*100;
+ out.innerHTML="Llogaritja e saktë: <strong>"+a+
+  (op==="+"?" + ":" − ")+b+" = "+answer+
+  "</strong><br>Vlerësimi i përafërt: <strong>"+estimate+
+  "</strong>";
+ out.style.color="#16865b";
+}
+function calculate(){
+ const aText=document.getElementById("calcA").value;
+ const bText=document.getElementById("calcB").value;
+ const a=Number(aText),b=Number(bText);
+ const op=document.getElementById("calcOp").value;
+ const out=document.getElementById("calcResult");
+ if(aText.trim()===""||bText.trim()===""){
+  out.textContent="Plotëso të dy numrat.";
+  out.style.color="#d94b4b";
+  return;
+ }
+ if(op==="/"&&b===0){
+  out.textContent="Pjesëtimi me zero nuk lejohet.";
+  out.style.color="#d94b4b";
+  return;
+ }
+ let answer;
+ if(op==="+")answer=a+b;
+ if(op==="-")answer=a-b;
+ if(op==="*")answer=a*b;
+ if(op==="/")answer=a/b;
+ out.textContent="Rezultati: "+answer;
+ out.style.color="#16865b";
+}
+function checkQuiz(){
+ const answers={q1:"473",q2:"305",q3:"445",q4:"799"};
+ let score=0,missing=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)missing++;
+  else if(selected.value===answers[q])score++;
+ }
+ const out=document.getElementById("quizResult");
+ if(missing){
+  out.textContent="Përgjigju të gjitha pyetjeve për të parë rezultatin.";
+  out.style.color="#d94b4b";
+  return;
+ }
+ out.textContent="Rezultati: "+score+" nga 4 përgjigje të sakta.";
+ out.style.color=score===4?"#16865b":"#e58a22";
+ if(score===4)out.textContent+=" Shkëlqyeshëm!";
+ else out.textContent+=" Rishiko shembujt dhe provo përsëri.";
+}
+function resetQuiz(){
+ document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+ document.getElementById("quizResult").textContent="";
+}
+</script>
+</body>
+</html>
