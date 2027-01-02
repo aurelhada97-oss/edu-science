@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test përmbledhës i Matematikës 6 për temat 23–27. Shumëzimi dhe pjesëtimi i numrave dhjetorë, ushtrime dhe problema.">
+<title>Test përmbledhës – Temat 23–27 | EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f1f7fd;
+ --text:#26384c;
+ --green:#16845b;
+ --red:#d94b4b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--text);
+ background:#f5f8fc;
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+ border-left:3px solid var(--cyan);
+ padding-left:10px;
+ font-size:12px;
+ color:#d6e8fa;
+}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(120deg,#102b50,#1265ad);
+ color:white;
+ padding:48px 7%;
+}
+.hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 10px}
+.hero p{max-width:750px;color:#e1efff;margin:0}
+.container{max-width:1050px;margin:auto;padding:25px 18px 60px}
+.card{
+ background:white;
+ padding:24px;
+ border-radius:16px;
+ margin:22px 0;
+ box-shadow:0 8px 28px rgba(16,43,80,.08);
+}
+h2{color:var(--navy);margin-top:0}
+h3{color:#155b9c}
+.info{
+ background:#eaf4ff;
+ border-left:5px solid var(--blue);
+ padding:14px 17px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.warning{
+ background:#fff5e8;
+ border-left:5px solid #e89a32;
+ padding:14px 17px;
+ border-radius:8px;
+ margin:15px 0;
+}
+.level{
+ border:1px solid #dce7f1;
+ border-radius:13px;
+ padding:18px;
+ margin:20px 0;
+}
+.level h3{margin-top:0}
+.question{
+ padding:15px;
+ border-bottom:1px solid #e6edf4;
+}
+.question:last-child{border-bottom:0}
+.question p{margin:0 0 8px}
+.option{display:block;margin:7px 0;cursor:pointer}
+input[type=radio],input[type=checkbox]{margin-right:7px}
+input[type=text],input[type=number]{
+ padding:9px;
+ border:1px solid #b9c9d9;
+ border-radius:7px;
+ font-size:15px;
+ max-width:100%;
+}
+.short-answer{width:145px}
+button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:11px 17px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:8px 5px 5px 0;
+}
+button:hover{background:#105da9}
+button.secondary{background:var(--navy)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.result{
+ display:none;
+ background:#eaf7f1;
+ border-left:5px solid var(--green);
+ padding:20px;
+ border-radius:10px;
+ margin-top:20px;
+}
+.review{
+ display:none;
+ background:#f5f8fc;
+ border:1px solid #dce7f1;
+ padding:15px;
+ border-radius:10px;
+ margin-top:15px;
+}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #dce7f1;padding:10px;text-align:left}
+th{background:#eaf4ff;color:var(--navy)}
+footer{
+ background:var(--navy);
+ color:#dce9f7;
+ text-align:center;
+ padding:24px;
+ font-size:13px;
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ .card{padding:18px}
+ .hero{padding:38px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-6.html">Klasa 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Test përmbledhës – Temat 23–27</h1>
+ <p>
+  Kontrollo njohuritë dhe aftësitë e fituara në shumëzimin dhe pjesëtimin
+  e numrave dhjetorë, radhën e veprimeve dhe zgjidhjen e problemave.
+ </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>📚 Fusha e testimit</h2>
+ <p>Ky test përmbledh njohuritë e trajtuara në temat 23–27:</p>
+ <ol>
+  <li>Pjesëtimi i numrave dhjetorë.</li>
+  <li>Shumëzimi dhe pjesëtimi i numrave dhjetorë.</li>
+  <li>Rregullat dhe vetitë e shumëzimit e pjesëtimit.</li>
+  <li>Radhën e veprimeve dhe përdorimin e kllapave.</li>
+  <li>Ushtrime dhe problema për përforcimin e njohurive.</li>
+ </ol>
+
+ <div class="info">
+  <strong>Udhëzime:</strong>
+  <ul>
+   <li>Lexo me kujdes çdo pyetje.</li>
+   <li>Shkruaj hapat e zgjidhjes në fletore për ushtrimet me zhvillim.</li>
+   <li>Përdor presjen për numrat dhjetorë.</li>
+   <li>Kontrollo veprimet para se të dorëzosh testin.</li>
+  </ul>
+ </div>
+
+ <table>
+  <tr><th>Elementi</th><th>Vlera</th></tr>
+  <tr><td>Numri i pyetjeve</td><td>25</td></tr>
+  <tr><td>Pikët maksimale</td><td>50 pikë</td></tr>
+  <tr><td>Koha e rekomanduar</td><td>60–75 minuta</td></tr>
+  <tr><td>Struktura</td><td>3 nivele vështirësie</td></tr>
+ </table>
+
+ <div class="warning">
+  Testi është për vetëvlerësim dhe kontroll të njohurive.
+  Për ushtrimet me zhvillim, përgjigjja përfundimtare duhet të shoqërohet
+  me hapat e zgjidhjes në fletore.
+ </div>
+</section>
+
+<section class="card">
+ <h2>🟢 Niveli I – Njohuri bazë</h2>
+ <p><strong>10 pyetje × 2 pikë = 20 pikë</strong></p>
+ <p>
+  Në këtë nivel vlerësohet aftësia për të kryer veprime të drejtpërdrejta
+  me numra natyrorë dhe dhjetorë.
+ </p>
+
+ <div class="level">
+
+  <div class="question">
+   <p><strong>1.</strong> Sa është 7,2 : 0,8?</p>
+   <label class="option"><input type="radio" name="q1" value="a"> 0,9</label>
+   <label class="option"><input type="radio" name="q1" value="b"> 9</label>
+   <label class="option"><input type="radio" name="q1" value="c"> 90</label>
+   <label class="option"><input type="radio" name="q1" value="d"> 8</label>
+  </div>
+
+  <div class="question">
+   <p><strong>2.</strong> Sa është 3,6 × 0,5?</p>
+   <label class="option"><input type="radio" name="q2" value="a"> 18</label>
+   <label class="option"><input type="radio" name="q2" value="b"> 0,18</label>
+   <label class="option"><input type="radio" name="q2" value="c"> 1,8</label>
+   <label class="option"><input type="radio" name="q2" value="d"> 3,1</label>
+  </div>
+
+  <div class="question">
+   <p><strong>3.</strong> Sa është 12,5 : 5?</p>
+   <label class="option"><input type="radio" name="q3" value="a"> 2,5</label>
+   <label class="option"><input type="radio" name="q3" value="b"> 25</label>
+   <label class="option"><input type="radio" name="q3" value="c"> 0,25</label>
+   <label class="option"><input type="radio" name="q3" value="d"> 2,05</label>
+  </div>
+
+  <div class="question">
+   <p><strong>4.</strong> Sa është 0,25 × 8?</p>
+   <label class="option"><input type="radio" name="q4" value="a"> 20</label>
+   <label class="option"><input type="radio" name="q4" value="b"> 0,2</label>
+   <label class="option"><input type="radio" name="q4" value="c"> 0,32</label>
+   <label class="option"><input type="radio" name="q4" value="d"> 2</label>
+  </div>
+
+  <div class="question">
+   <p><strong>5.</strong> Sa është 144 : 12?</p>
+   <label class="option"><input type="radio" name="q5" value="a"> 11</label>
+   <label class="option"><input type="radio" name="q5" value="b"> 12</label>
+   <label class="option"><input type="radio" name="q5" value="c"> 14</label>
+   <label class="option"><input type="radio" name="q5" value="d"> 10</label>
+  </div>
+
+  <div class="question">
+   <p><strong>6.</strong> Sa është 4,8 : 0,6?</p>
+   <label class="option"><input type="radio" name="q6" value="a"> 0,8</label>
+   <label class="option"><input type="radio" name="q6" value="b"> 80</label>
+   <label class="option"><input type="radio" name="q6" value="c"> 8</label>
+   <label class="option"><input type="radio" name="q6" value="d"> 48</label>
+  </div>
+
+  <div class="question">
+   <p><strong>7.</strong> Sa është 25 × 16?</p>
+   <label class="option"><input type="radio" name="q7" value="a"> 350</label>
+   <label class="option"><input type="radio" name="q7" value="b"> 400</label>
+   <label class="option"><input type="radio" name="q7" value="c"> 425</label>
+   <label class="option"><input type="radio" name="q7" value="d"> 450</label>
+  </div>
+
+  <div class="question">
+   <p><strong>8.</strong> Sa është 15,6 : 3?</p>
+   <label class="option"><input type="radio" name="q8" value="a"> 5,2</label>
+   <label class="option"><input type="radio" name="q8" value="b"> 52</label>
+   <label class="option"><input type="radio" name="q8" value="c"> 4,2</label>
+   <label class="option"><input type="radio" name="q8" value="d"> 6,2</label>
+  </div>
+
+  <div class="question">
+   <p><strong>9.</strong> Cili është rezultati i 6 × (4 + 3)?</p>
+   <label class="option"><input type="radio" name="q9" value="a"> 27</label>
+   <label class="option"><input type="radio" name="q9" value="b"> 42</label>
+   <label class="option"><input type="radio" name="q9" value="c"> 24</label>
+   <label class="option"><input type="radio" name="q9" value="d"> 46</label>
+  </div>
+
+  <div class="question">
+   <p><strong>10.</strong> Sa është 0,7 × 0,4?</p>
+   <label class="option"><input type="radio" name="q10" value="a"> 2,8</label>
+   <label class="option"><input type="radio" name="q10" value="b"> 0,28</label>
+   <label class="option"><input type="radio" name="q10" value="c"> 0,028</label>
+   <label class="option"><input type="radio" name="q10" value="d"> 28</label>
+  </div>
+
+ </div>
+</section>
+
+<section class="card">
+ <h2>🟡 Niveli II – Zbatim dhe arsyetim</h2>
+ <p><strong>8 pyetje × 2 pikë = 16 pikë</strong></p>
+ <p>
+  Në këtë nivel vlerësohet aftësia për të zbatuar rregullat e veprimeve,
+  për të punuar me numra dhjetorë dhe për të zgjidhur problema.
+ </p>
+
+ <div class="level">
+
+  <div class="question">
+   <p><strong>11.</strong> Gjej rezultatin: 24 + 6 × 3 − 8.</p>
+   <label class="option"><input type="radio" name="q11" value="a"> 82</label>
+   <label class="option"><input type="radio" name="q11" value="b"> 34</label>
+   <label class="option"><input type="radio" name="q11" value="c"> 58</label>
+   <label class="option"><input type="radio" name="q11" value="d"> 46</label>
+  </div>
+
+  <div class="question">
+   <p><strong>12.</strong> Gjej rezultatin: 18,4 : 0,4.</p>
+   <label class="option"><input type="radio" name="q12" value="a"> 4,6</label>
+   <label class="option"><input type="radio" name="q12" value="b"> 46</label>
+   <label class="option"><input type="radio" name="q12" value="c"> 460</label>
+   <label class="option"><input type="radio" name="q12" value="d"> 40</label>
+  </div>
+
+  <div class="question">
+   <p><strong>13.</strong> Gjej rezultatin: 2,4 × 3,5.</p>
+   <label class="option"><input type="radio" name="q13" value="a"> 8,4</label>
+   <label class="option"><input type="radio" name="q13" value="b"> 84</label>
+   <label class="option"><input type="radio" name="q13" value="c"> 0,84</label>
+   <label class="option"><input type="radio" name="q13" value="d"> 7,4</label>
+  </div>
+
+  <div class="question">
+   <p><strong>14.</strong> Një shishe përmban 1,5 litra ujë. Sa litra ujë përmbajnë 8 shishe të tilla?</p>
+   <label class="option"><input type="radio" name="q14" value="a"> 9 litra</label>
+   <label class="option"><input type="radio" name="q14" value="b"> 12 litra</label>
+   <label class="option"><input type="radio" name="q14" value="c"> 10 litra</label>
+   <label class="option"><input type="radio" name="q14" value="d"> 14 litra</label>
+  </div>
+
+  <div class="question">
+   <p><strong>15.</strong> Një litar 18,6 m ndahet në 6 pjesë të barabarta. Sa metra është secila pjesë?</p>
+   <label class="option"><input type="radio" name="q15" value="a"> 3,1 m</label>
+   <label class="option"><input type="radio" name="q15" value="b"> 3,6 m</label>
+   <label class="option"><input type="radio" name="q15" value="c"> 31 m</label>
+   <label class="option"><input type="radio" name="q15" value="d"> 2,1 m</label>
+  </div>
+
+  <div class="question">
+   <p><strong>16.</strong> Gjej rezultatin: (45 − 15) : 0,5.</p>
+   <label class="option"><input type="radio" name="q16" value="a"> 15</label>
+   <label class="option"><input type="radio" name="q16" value="b"> 30</label>
+   <label class="option"><input type="radio" name="q16" value="c"> 60</label>
+   <label class="option"><input type="radio" name="q16" value="d"> 45</label>
+  </div>
+
+  <div class="question">
+   <p><strong>17.</strong> Një nxënës blen 2,5 kg mollë me çmim 1,60 euro/kg. Sa paguan?</p>
+   <label class="option"><input type="radio" name="q17" value="a"> 3 euro</label>
+   <label class="option"><input type="radio" name="q17" value="b"> 4 euro</label>
+   <label class="option"><input type="radio" name="q17" value="c"> 4,50 euro</label>
+   <label class="option"><input type="radio" name="q17" value="d"> 5 euro</label>
+  </div>
+
+  <div class="question">
+   <p><strong>18.</strong> Cili veprim është i barabartë me 7,2 : 0,6?</p>
+   <label class="option"><input type="radio" name="q18" value="a"> 72 : 6</label>
+   <label class="option"><input type="radio" name="q18" value="b"> 7,2 : 6</label>
+   <label class="option"><input type="radio" name="q18" value="c"> 72 : 60</label>
+   <label class="option"><input type="radio" name="q18" value="d"> 720 : 6000</label>
+  </div>
+
+ </div>
+</section>
+
+<section class="card">
+ <h2>🔴 Niveli III – Arsyetim dhe zgjidhje problemash</h2>
+ <p><strong>7 pyetje × 2 pikë = 14 pikë</strong></p>
+ <p>
+  Në këtë nivel kërkohet të analizosh situatat, të zgjedhësh veprimet
+  e duhura dhe të gjesh zgjidhjen.
+ </p>
+
+ <div class="level">
+
+  <div class="question">
+   <p><strong>19.</strong> Gjej rezultatin:</p>
+   <div class="info">(18,5 × 2) − (7,2 : 0,6)</div>
+   <label class="option"><input type="radio" name="q19" value="a"> 25</label>
+   <label class="option"><input type="radio" name="q19" value="b"> 37</label>
+   <label class="option"><input type="radio" name="q19" value="c"> 49</label>
+   <label class="option"><input type="radio" name="q19" value="d"> 31</label>
+  </div>
+
+  <div class="question">
+   <p><strong>20.</strong> Një depo ka 96,5 litra vaj. Vaji hidhet në shishe me nga 0,5 litra. Sa shishe të plota mbushen?</p>
+   <label class="option"><input type="radio" name="q20" value="a"> 193 shishe</label>
+   <label class="option"><input type="radio" name="q20" value="b"> 190 shishe</label>
+   <label class="option"><input type="radio" name="q20" value="c"> 196 shishe</label>
+   <label class="option"><input type="radio" name="q20" value="d"> 183 shishe</label>
+  </div>
+
+  <div class="question">
+   <p><strong>21.</strong> Një shkollë blen 15 pako me nga 24 fletore. Fletoret ndahen në mënyrë të barabartë në 10 klasa. Sa fletore merr secila klasë?</p>
+   <label class="option"><input type="radio" name="q21" value="a"> 30</label>
+   <label class="option"><input type="radio" name="q21" value="b"> 36</label>
+   <label class="option"><input type="radio" name="q21" value="c"> 40</label>
+   <label class="option"><input type="radio" name="q21" value="d"> 24</label>
+  </div>
+
+  <div class="question">
+   <p><strong>22.</strong> Gjej rezultatin:</p>
+   <div class="info">56,7 : 0,9 + 12,5 × 4</div>
+   <label class="option"><input type="radio" name="q22" value="a"> 113</label>
+   <label class="option"><input type="radio" name="q22" value="b"> 100</label>
+   <label class="option"><input type="radio" name="q22" value="c"> 63</label>
+   <label class="option"><input type="radio" name="q22" value="d"> 125</label>
+  </div>
+
+  <div class="question">
+   <p><strong>23.</strong> Një makinë përshkon 72,5 km me 5 litra karburant. Sa kilometra përshkon mesatarisht me 1 litër, nëse konsumi është i njëjtë?</p>
+   <label class="option"><input type="radio" name="q23" value="a"> 12,5 km</label>
+   <label class="option"><input type="radio" name="q23" value="b"> 14,5 km</label>
+   <label class="option"><input type="radio" name="q23" value="c"> 15,5 km</label>
+   <label class="option"><input type="radio" name="q23" value="d"> 17,5 km</label>
+  </div>
+
+  <div class="question">
+   <p><strong>24.</strong> Një dyqan ka 125 kg oriz. Ditën e parë shet 38,5 kg, ndërsa ditën e dytë shet 2 herë më shumë se ditën e parë. Sa kilogramë oriz mbeten?</p>
+   <label class="option"><input type="radio" name="q24" value="a"> 48,5 kg</label>
+   <label class="option"><input type="radio" name="q24" value="b"> 38,5 kg</label>
+   <label class="option"><input type="radio" name="q24" value="c"> 47 kg</label>
+   <label class="option"><input type="radio" name="q24" value="d"> 52 kg</label>
+  </div>
+
+  <div class="question">
+   <p><strong>25.</strong> Gjej vlerën e shprehjes:</p>
+   <div class="info">(24,8 − 8,8) : 0,4 + 3,5 × 2</div>
+   <label class="option"><input type="radio" name="q25" value="a"> 47</label>
+   <label class="option"><input type="radio" name="q25" value="b"> 40</label>
+   <label class="option"><input type="radio" name="q25" value="c"> 35</label>
+   <label class="option"><input type="radio" name="q25" value="d"> 45</label>
+  </div>
+
+ </div>
+</section>
+
+<section class="card">
+ <h2>✍️ Ushtrime me zhvillim – Punë në fletore</h2>
+ <p>
+  Këto ushtrime shërbejnë për të vlerësuar mënyrën e arsyetimit
+  dhe hapat e zgjidhjes. Shkruaji në fletore.
+ </p>
+
+ <div class="level">
+  <h3>Niveli I</h3>
+  <ol>
+   <li>Kryej: 36,8 : 4.</li>
+   <li>Kryej: 2,5 × 3,6.</li>
+   <li>Kryej: 8,4 : 0,7.</li>
+  </ol>
+ </div>
+
+ <div class="level">
+  <h3>Niveli II</h3>
+  <ol>
+   <li>Kryej: 45,6 : 0,8 + 3,5 × 2.</li>
+   <li>Kryej: (12,5 + 7,5) : 0,4.</li>
+   <li>Një nxënës blen 3,5 kg fruta me çmim 2,40 euro/kg. Sa paguan gjithsej?</li>
+  </ol>
+ </div>
+
+ <div class="level">
+  <h3>Niveli III</h3>
+  <ol>
+   <li>
+    Një depo ka 240 litra ujë. Fillimisht mbushen 35 bidonë me nga
+    2,5 litra. Pjesa e mbetur hidhet në bidonë me nga 5 litra.
+    Sa bidonë të plotë prej 5 litrash mbushen?
+   </li>
+   <li>
+    Një tregtar blen 12 kuti me nga 2,5 kg produkte.
+    Ai shet 18 kg. Sa kilogramë i mbeten?
+   </li>
+   <li>
+    Krijo një problem që zgjidhet me shprehjen:
+    (45,6 : 0,8) − 12,5 × 2.
+   </li>
+  </ol>
+ </div>
+
+ <button onclick="document.getElementById('worked').style.display='block'">
+  Shfaq përgjigjet orientuese
+ </button>
+
+ <div class="review" id="worked">
+  <h3>Zgjidhjet orientuese</h3>
+
+  <p><strong>Niveli I</strong></p>
+  <ol>
+   <li>36,8 : 4 = 9,2.</li>
+   <li>2,5 × 3,6 = 9.</li>
+   <li>8,4 : 0,7 = 84 : 7 = 12.</li>
+  </ol>
+
+  <p><strong>Niveli II</strong></p>
+  <ol>
+   <li>45,6 : 0,8 = 57; 3,5 × 2 = 7; 57 + 7 = 64.</li>
+   <li>12,5 + 7,5 = 20; 20 : 0,4 = 50.</li>
+   <li>3,5 × 2,40 = 8,40 euro.</li>
+  </ol>
+
+  <p><strong>Niveli III</strong></p>
+  <ol>
+   <li>
+    35 × 2,5 = 87,5 litra.
+    240 − 87,5 = 152,5 litra.
+    152,5 : 5 = 30 bidonë të plotë dhe mbeten 2,5 litra.
+   </li>
+   <li>
+    12 × 2,5 = 30 kg.
+    30 − 18 = 12 kg.
+   </li>
+   <li>
+    Një shembull: Një dyqan ka 45,6 kg produkte dhe i ndan në pako
+    me nga 0,8 kg. Pastaj shet 12,5 pako nga një kategori tjetër
+    me nga 2 kg. Shprehja llogarit diferencën e sasive sipas
+    të dhënave të përshkruara. Nxënësi duhet të krijojë një situatë
+    të saktë që përputhet me shprehjen.
+   </li>
+  </ol>
+ </div>
+</section>
+
+<section class="card">
+ <h2>📊 Përfundimi i testit dhe pikëzimi</h2>
+ <p>
+  Përfundo pyetjet me alternativa dhe kliko butonin e vlerësimit.
+  Çdo përgjigje e saktë vlen 2 pikë.
+ </p>
+
+ <div class="info">
+  <strong>Kujdes:</strong> Rezultati automatik llogarit 25 pyetjet me alternativa.
+  Ushtrimet me zhvillim vlerësohen veçmas nga mësuesi, sipas saktësisë
+  së veprimeve dhe arsyetimit.
+ </div>
+
+ <button type="button" onclick="gradeTest()">Vlerëso testin</button>
+ <button type="button" class="secondary" onclick="resetTest()">Pastro përgjigjet</button>
+
+ <div class="result" id="result"></div>
+ <div class="review" id="answerReview"></div>
+</section>
+
+<section class="card">
+ <h2>📈 Shkalla orientuese e vlerësimit</h2>
+ <table>
+  <tr><th>Pikët</th><th>Niveli i arritjes</th></tr>
+  <tr><td>0–20</td><td>Ka nevojë për përforcim të njohurive bazë.</td></tr>
+  <tr><td>22–30</td><td>Ka arritur pjesërisht rezultatet e pritshme.</td></tr>
+  <tr><td>32–40</td><td>Ka arritje të mira dhe zbaton njohuritë.</td></tr>
+  <tr><td>42–50</td><td>Ka arritje shumë të mira dhe arsyeton saktë.</td></tr>
+ </table>
+ <p>
+  Vlerësimi është orientues. Për vlerësimin përfundimtar duhen marrë
+  parasysh edhe ushtrimet me zhvillim.
+ </p>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a href="matematike-klasa-6.html"
+ style="display:inline-block;background:#102b50;color:white;padding:13px 23px;border-radius:9px;text-decoration:none;font-weight:bold">
+ ← Kthehu te Matematikë Klasa 6
+ </a>
+</div>
+
+</main>
+
+<footer>
+ EDU SCIENCE – Shkenca përmes dijes dhe teknologjisë.
+ <br>Test përmbledhës i Matematikës 6 – Temat 23–27.
+</footer>
+
+<script>
+const answers={
+ q1:"b",q2:"c",q3:"a",q4:"d",q5:"b",
+ q6:"c",q7:"b",q8:"a",q9:"b",q10:"b",
+ q11:"b",q12:"b",q13:"a",q14:"b",q15:"a",
+ q16:"c",q17:"b",q18:"a",q19:"a",q20:"a",
+ q21:"b",q22:"a",q23:"b",q24:"a",q25:"a"
+};
+
+const explanations={
+ q1:"7,2 : 0,8 = 72 : 8 = 9.",
+ q2:"3,6 × 0,5 = 1,8.",
+ q3:"12,5 : 5 = 2,5.",
+ q4:"0,25 × 8 = 2.",
+ q5:"144 : 12 = 12.",
+ q6:"4,8 : 0,6 = 48 : 6 = 8.",
+ q7:"25 × 16 = 400.",
+ q8:"15,6 : 3 = 5,2.",
+ q9:"Së pari 4 + 3 = 7; pastaj 6 × 7 = 42.",
+ q10:"0,7 × 0,4 = 0,28.",
+ q11:"24 + 18 − 8 = 34.",
+ q12:"18,4 : 0,4 = 184 : 4 = 46.",
+ q13:"2,4 × 3,5 = 8,4.",
+ q14:"1,5 × 8 = 12 litra.",
+ q15:"18,6 : 6 = 3,1 m.",
+ q16:"45 − 15 = 30; 30 : 0,5 = 60.",
+ q17:"2,5 × 1,60 = 4 euro.",
+ q18:"7,2 : 0,6 = 72 : 6 = 12.",
+ q19:"18,5 × 2 = 37; 7,2 : 0,6 = 12; 37 − 12 = 25.",
+ q20:"96,5 : 0,5 = 193 shishe.",
+ q21:"15 × 24 = 360; 360 : 10 = 36 fletore.",
+ q22:"56,7 : 0,9 = 63; 12,5 × 4 = 50; 63 + 50 = 113.",
+ q23:"72,5 : 5 = 14,5 km për litër.",
+ q24:"38,5 × 2 = 77; 125 − 38,5 − 77 = 9,5 kg."
+       .replace("9,5 kg","9,5 kg"),
+ q25:"24,8 − 8,8 = 16; 16 : 0,4 = 40; 3,5 × 2 = 7; 40 + 7 = 47."
+};
+
+function gradeTest(){
+ let correct=0;
+ let unanswered=0;
+ let review="";
+
+ for(let i=1;i<=25;i++){
+  const q="q"+i;
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected){
+   unanswered++;
+   review+="<p><strong>"+i+".</strong> Pa përgjigje. <span class='correct'>Përgjigjja e saktë: "+answers[q].toUpperCase()+"</span><br>"+explanations[q]+"</p>";
+  }else if(selected.value===answers[q]){
+   correct++;
+   review+="<p><strong>"+i+".</strong> <span class='correct'>Saktë.</span> "+explanations[q]+"</p>";
+  }else{
+   review+="<p><strong>"+i+".</strong> <span class='incorrect'>Gabim.</span> Përgjigjja e saktë: "+answers[q].toUpperCase()+".<br>"+explanations[q]+"</p>";
+  }
+ }
+
+ const points=correct*2;
+ let assessment="";
+ if(points<=20) assessment="Nevojitet përforcim i njohurive bazë.";
+ else if(points<=30) assessment="Arritje në zhvillim. Vazhdo të ushtrohesh.";
+ else if(points<=40) assessment="Arritje të mira.";
+ else assessment="Arritje shumë të mira.";
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=
+  "<h3>Rezultati yt</h3>"+
+  "<p>Përgjigje të sakta: <strong>"+correct+" / 25</strong></p>"+
+  "<p>Pikët: <strong>"+points+" / 50</strong></p>"+
+  "<p>Pyetje pa përgjigje: <strong>"+unanswered+"</strong></p>"+
+  "<p>"+assessment+"</p>"+
+  "<p><strong>Kujtesë:</strong> Pikët e ushtrimeve me zhvillim nuk përfshihen në këtë rezultat.</p>";
+
+ const answerReview=document.getElementById("answerReview");
+ answerReview.style.display="block";
+ answerReview.innerHTML="<h3>Kontrolli i përgjigjeve</h3>"+review;
+
+ result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetTest(){
+ document.getElementById("quiz");
+ document.querySelectorAll('input[type="radio"]').forEach(el=>el.checked=false);
+ document.getElementById("result").style.display="none";
+ document.getElementById("answerReview").style.display="none";
+ document.getElementById("result").innerHTML="";
+ document.getElementById("answerReview").innerHTML="";
+}
+</script>
+
+</body>
+</html>
