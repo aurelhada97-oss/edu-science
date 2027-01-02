@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mëso mbledhjen dhe zbritjen e numrave treshifrorë për klasën e 6-të. Shpjegime, shembuj, ushtrime dhe veprimtari praktike.">
+<title>Mbledhja dhe zbritja e numrave treshifrorë | EDU SCIENCE</title>
+<style>
+:root {
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --white:#ffffff;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f2;
+  --green:#16865b;
+  --orange:#e58a22;
+  --red:#d94b4b;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo {
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span {
+  color:var(--cyan);
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  margin-left:17px;
+  font-size:14px;
+  font-weight:bold;
+}
+nav a:hover {
+  color:var(--cyan);
+}
+.hero {
+  background:linear-gradient(120deg,#102b50,#1768b5);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-content {
+  max-width:1000px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+.hero small {
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.hero h1 {
+  font-size:clamp(27px,5vw,43px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.hero p {
+  max-width:680px;
+  font-size:17px;
+}
+.hero-symbols {
+  position:absolute;
+  right:7%;
+  top:20px;
+  font-size:65px;
+  color:rgba(255,255,255,.13);
+  font-weight:bold;
+  transform:rotate(-10deg);
+}
+.container {
+  max-width:1050px;
+  margin:30px auto;
+  padding:0 18px;
+}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.05);
+}
+h2 {
+  color:var(--navy);
+  font-size:23px;
+  margin-top:0;
+}
+h3 {
+  color:var(--blue);
+  margin-bottom:8px;
+}
+.tag {
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:20px;
+  background:#e5f5ff;
+  color:#1265a8;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.example {
+  background:#f1f7ff;
+  border-left:4px solid var(--blue);
+  padding:16px;
+  border-radius:8px;
+  margin:14px 0;
+}
+.math {
+  font-size:22px;
+  font-weight:bold;
+  color:var(--navy);
+  letter-spacing:1px;
+}
+.steps {
+  background:#f7fafc;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.steps p {
+  margin:6px 0;
+}
+.note {
+  background:#fff8e9;
+  border-left:4px solid var(--orange);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.success {
+  background:#eaf8f1;
+  border-left:4px solid var(--green);
+  padding:13px 16px;
+  border-radius:8px;
+  margin:15px 0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.level {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  background:#fbfdff;
+}
+.level h3 {
+  margin-top:0;
+}
+button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:10px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px 5px 0;
+}
+button:hover {
+  background:#105da7;
+}
+input, select {
+  padding:10px;
+  border:1px solid #bdcddd;
+  border-radius:8px;
+  font-size:16px;
+  max-width:100%;
+}
+input[type="number"] {
+  width:110px;
+}
+.result {
+  font-weight:bold;
+  margin-top:10px;
+  min-height:25px;
+}
+.place-value {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  text-align:center;
+  margin:18px 0;
+}
+.place-value div {
+  padding:15px 8px;
+  border-radius:12px;
+  background:#edf5ff;
+  border:1px solid #d5e6f8;
+}
+.place-value strong {
+  display:block;
+  font-size:27px;
+  color:var(--blue);
+}
+.place-value span {
+  font-size:13px;
+  color:var(--muted);
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  text-align:center;
+}
+th, td {
+  border:1px solid var(--border);
+  padding:10px;
+}
+th {
+  background:#eaf3fc;
+  color:var(--navy);
+}
+.calculator {
+  max-width:420px;
+  background:#edf5ff;
+  border-radius:14px;
+  padding:18px;
+}
+.calculator input {
+  width:100%;
+  margin:5px 0 10px;
+}
+.calculator select {
+  width:100%;
+  margin:5px 0 10px;
+}
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:35px;
+}
+footer p {
+  margin:5px;
+}
+.back {
+  display:inline-block;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+@media(max-width:600px) {
+  header {
+    justify-content:center;
+    text-align:center;
+  }
+  nav a {
+    margin:5px 8px;
+    display:inline-block;
+  }
+  .hero {
+    padding:35px 20px;
+  }
+  .hero-symbols {
+    right:10px;
+    font-size:45px;
+  }
+  .card {
+    padding:18px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-symbols">123 + 456</div>
+  <div class="hero-content">
+    <small>MATEMATIKË • KLASA 6 • ZBULOJMË</small>
+    <h1>Mbledhja dhe zbritja e numrave treshifrorë</h1>
+    <p>Mësojmë si të mbledhim dhe të zbresim numra treshifrorë, duke filluar nga njësitë, dhjetëshet dhe qindëshet.</p>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+<section class="card">
+  <span class="tag">SITUATË MËSIMORE</span>
+  <h2>Sa libra ka biblioteka?</h2>
+  <p>Në bibliotekën e shkollës ka 248 libra për matematikë dhe 135 libra për shkencat natyrore.</p>
+  <p><strong>Pyetja:</strong> Sa libra janë gjithsej?</p>
+  <p>Nëse gjatë vitit nxënësit marrin 126 libra për t'i lexuar, sa libra mbeten në bibliotekë?</p>
+  <div class="example">
+    <p>Do të përdorim dy veprime:</p>
+    <p class="math">248 + 135 = ?</p>
+    <p class="math">383 − 126 = ?</p>
+  </div>
+  <p>Në këtë mësim do të zbulojmë si t'i zgjidhim këto veprime me radhë dhe pa gabime.</p>
+</section>
+<section class="card">
+  <span class="tag">ÇFARË DO TË MËSOJMË?</span>
+  <h2>Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="level">
+      <h3>Niveli bazë</h3>
+      <p>Identifikon njësitë, dhjetëshet dhe qindëshet në një numër treshifror.</p>
+      <p>Kryen mbledhje dhe zbritje të thjeshta pa kalim të rendit.</p>
+    </div>
+    <div class="level">
+      <h3>Niveli mesatar</h3>
+      <p>Kryen mbledhje dhe zbritje me kalim të rendit.</p>
+      <p>Vendos saktë shifrat sipas kolonave përkatëse.</p>
+    </div>
+    <div class="level">
+      <h3>Niveli i avancuar</h3>
+      <p>Zgjidh problema me numra treshifrorë.</p>
+      <p>Kontrollon rezultatin duke përdorur veprimin e kundërt.</p>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <span class="tag">KONCEPTI KRYESOR</span>
+  <h2>1. Si ndërtohet një numër treshifror?</h2>
+  <p>Një numër treshifror ka tri shifra. Secila shifër ka një vlerë sipas vendit ku ndodhet.</p>
+  <div class="place-value">
+    <div>
+      <strong>3</strong>
+      <span>Qindëshe</span>
+    </div>
+    <div>
+      <strong>5</strong>
+      <span>Dhjetëshe</span>
+    </div>
+    <div>
+      <strong>7</strong>
+      <span>Njësi</span>
+    </div>
+  </div>
+  <p>Numri 357 përbëhet nga:</p>
+  <div class="example">
+    <p class="math">357 = 300 + 50 + 7</p>
+    <p>3 qindëshe + 5 dhjetëshe + 7 njësi.</p>
+  </div>
+  <p>Kur mbledhim ose zbresim, vendosim njësitë poshtë njësive, dhjetëshet poshtë dhjetësheve dhe qindëshet poshtë qindësheve.</p>
+</section>
+<section class="card">
+  <span class="tag">MBLEDHJA</span>
+  <h2>2. Mbledhja e numrave treshifrorë</h2>
+  <p>Le të zgjidhim veprimin:</p>
+  <div class="example">
+    <p class="math">243 + 125 = ?</p>
+    <p>I vendosim numrat njëri poshtë tjetrit:</p>
+    <table>
+      <tr>
+        <th>Qindëshe</th>
+        <th>Dhjetëshe</th>
+        <th>Njësi</th>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>4</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>2</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>6</td>
+        <td>8</td>
+      </tr>
+    </table>
+    <div class="steps">
+      <p><strong>Hapi 1 – Njësitë:</strong> 3 + 5 = 8</p>
+      <p><strong>Hapi 2 – Dhjetëshet:</strong> 4 + 2 = 6 dhjetëshe.</p>
+      <p><strong>Hapi 3 – Qindëshet:</strong> 2 + 1 = 3 qindëshe.</p>
+    </div>
+    <p class="math">243 + 125 = 368</p>
+  </div>
+  <h3>Po kur kemi kalim të rendit?</h3>
+  <p>Shikojmë veprimin:</p>
+  <div class="example">
+    <p class="math">278 + 146 = ?</p>
+    <div class="steps">
+      <p><strong>1. Njësitë:</strong> 8 + 6 = 14.</p>
+      <p>14 njësi = 1 dhjetëshe dhe 4 njësi. Shkruajmë 4 dhe mbajmë 1 dhjetëshe.</p>
+      <p><strong>2. Dhjetëshet:</strong> 7 + 4 + 1 = 12 dhjetëshe.</p>
+      <p>12 dhjetëshe = 1 qindëshe dhe 2 dhjetëshe. Shkruajmë 2 dhe mbajmë 1 qindëshe.</p>
+      <p><strong>3. Qindëshet:</strong> 2 + 1 + 1 = 4 qindëshe.</p>
+    </div>
+    <p class="math">278 + 146 = 424</p>
+  </div>
+  <div class="note">
+    <strong>Kujdes!</strong> Kur shuma e një kolone është 10 ose më shumë, kalojmë një njësi në kolonën pasuese.
+  </div>
+</section>
+<section class="card">
+  <span class="tag">ZBRITJA</span>
+  <h2>3. Zbritja e numrave treshifrorë</h2>
+  <p>Le të zgjidhim veprimin:</p>
+  <div class="example">
+    <p class="math">586 − 243 = ?</p>
+    <div class="steps">
+      <p><strong>Hapi 1 – Njësitë:</strong> 6 − 3 = 3.</p>
+      <p><strong>Hapi 2 – Dhjetëshet:</strong> 8 − 4 = 4.</p>
+      <p><strong>Hapi 3 – Qindëshet:</strong> 5 − 2 = 3.</p>
+    </div>
+    <p class="math">586 − 243 = 343</p>
+  </div>
+  <h3>Po kur duhet të marrim hua?</h3>
+  <p>Shikojmë veprimin:</p>
+  <div class="example">
+    <p class="math">452 − 178 = ?</p>
+    <div class="steps">
+      <p><strong>1. Njësitë:</strong> Nuk mund të zbresim 8 nga 2. Marrim 1 dhjetëshe nga 5 dhjetëshet.</p>
+      <p>Tani kemi 12 − 8 = 4 njësi.</p>
+      <p><strong>2. Dhjetëshet:</strong> Nga 5 dhjetëshe mbetën 4. Nuk mund të zbresim 7 nga 4. Marrim 1 qindëshe.</p>
+      <p>Tani kemi 14 − 7 = 7 dhjetëshe.</p>
+      <p><strong>3. Qindëshet:</strong> Nga 4 qindëshe mbetën 3. Pra, 3 − 1 = 2.</p>
+    </div>
+    <p class="math">452 − 178 = 274</p>
+  </div>
+  <div class="note">
+    <strong>Mbaj mend:</strong> Kur shifra sipër është më e vogël se shifra poshtë, marrim një njësi nga kolona në të majtë. Një dhjetëshe vlen 10 njësi dhe një qindëshe vlen 10 dhjetëshe.
+  </div>
+</section>
+<section class="card">
+  <span class="tag">VEPRIMTARI INTERAKTIVE</span>
+  <h2>4. Eksploro vlerën e shifrave</h2>
+  <p>Shkruaj një numër treshifror dhe shiko sa qindëshe, dhjetëshe dhe njësi përmban.</p>
+  <label for="numberExplore">Numri treshifror:</label>
+  <input type="number" id="numberExplore" min="100" max="999" value="357">
+  <button onclick="exploreNumber()">Shfaq ndarjen</button>
+  <div id="numberResult" class="result"></div>
+  <div class="place-value">
+    <div>
+      <strong id="hundreds">3</strong>
+      <span>Qindëshe</span>
+    </div>
+    <div>
+      <strong id="tens">5</strong>
+      <span>Dhjetëshe</span>
+    </div>
+    <div>
+      <strong id="units">7</strong>
+      <span>Njësi</span>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <span class="tag">PRAKTIKO</span>
+  <h2>5. Ushtrime të diferencuara</h2>
+  <div class="grid">
+    <div class="level">
+      <h3>Niveli I – Bazë</h3>
+      <p>Kryej veprimet:</p>
+      <ol>
+        <li>124 + 235 = ?</li>
+        <li>312 + 146 = ?</li>
+        <li>568 − 243 = ?</li>
+        <li>789 − 356 = ?</li>
+      </ol>
+    </div>
+    <div class="level">
+      <h3>Niveli II – Mesatar</h3>
+      <p>Kryej veprimet me kalim të rendit:</p>
+      <ol>
+        <li>268 + 157 = ?</li>
+        <li>394 + 278 = ?</li>
+        <li>523 − 187 = ?</li>
+        <li>701 − 356 = ?</li>
+      </ol>
+    </div>
+    <div class="level">
+      <h3>Niveli III – Avancuar</h3>
+      <p>Zgjidh dhe arsyeto:</p>
+      <ol>
+        <li>Një shkollë ka 368 nxënës dhe regjistrohen edhe 147. Sa nxënës ka tani?</li>
+        <li>Në një depo kishte 625 kuti. U dërguan 278. Sa kuti mbetën?</li>
+        <li>Gjej numrin që plotëson:  _ + 245 = 613.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <span class="tag">PROBLEM PRAKTIK</span>
+  <h2>6. Llogarisim në jetën e përditshme</h2>
+  <p><strong>Problemi 1:</strong> Në një librari kishte 275 fletore. Libraria bleu edhe 186 fletore. Sa fletore ka gjithsej?</p>
+  <p><strong>Problemi 2:</strong> Një autobus duhet të përshkojë 650 km. Ai ka përshkuar 285 km. Sa kilometra i kanë mbetur?</p>
+  <p><strong>Problemi 3:</strong> Në një aktivitet morën pjesë 238 nxënës nga shkolla e parë dhe 176 nga shkolla e dytë. Sa nxënës morën pjesë gjithsej?</p>
+  <div class="note">
+    Për çdo problem, lexo me kujdes të dhënat, përcakto veprimin që duhet të përdorësh dhe shkruaj përgjigjen me fjali.
+  </div>
+</section>
+<section class="card">
+  <span class="tag">KONTROLLO NJOHURITË</span>
+  <h2>7. Test i shkurtër</h2>
+  <div class="level">
+    <p><strong>1.</strong> Sa është 347 + 126?</p>
+    <label><input type="radio" name="q1" value="463"> 463</label><br>
+    <label><input type="radio" name="q1" value="473"> 473</label><br>
+    <label><input type="radio" name="q1" value="483"> 483</label>
+  </div>
+  <div class="level">
+    <p><strong>2.</strong> Sa është 625 − 238?</p>
+    <label><input type="radio" name="q2" value="387"> 387</label><br>
+    <label><input type="radio" name="q2" value="397"> 397</label><br>
+    <label><input type="radio" name="q2" value="377"> 377</label>
+  </div>
+  <div class="level">
+    <p><strong>3.</strong> Në numrin 582, sa dhjetëshe ka?</p>
+    <label><input type="radio" name="q3" value="5"> 5</label><br>
+    <label><input type="radio" name="q3" value="8"> 8</label><br>
+    <label><input type="radio" name="q3" value="2"> 2</label>
+  </div>
+  <div class="level">
+    <p><strong>4.</strong> Sa është 278 + 146?</p>
+    <label><input type="radio" name="q4" value="414"> 414</label><br>
+    <label><input type="radio" name="q4" value="424"> 424</label><br>
+    <label><input type="radio" name="q4" value="434"> 434</label>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button onclick="resetQuiz()">Fillo përsëri</button>
+  <div id="quizResult" class="result"></div>
+</section>
+<section class="card">
+  <span class="tag">MJET NDIHMËS</span>
+  <h2>8. Kalkulator i thjeshtë</h2>
+  <p>Përdor kalkulatorin për të kontrolluar mbledhjet dhe zbritjet.</p>
+  <div class="calculator">
+    <label for="calcA">Numri i parë</label>
+    <input type="number" id="calcA" placeholder="Shkruaj numrin">
+    <label for="operation">Veprimi</label>
+    <select id="operation">
+      <option value="+">Mbledhje (+)</option>
+      <option value="-">Zbritje (−)</option>
+      <option value="*">Shumëzim (×)</option>
+      <option value="/">Pjesëtim (÷)</option>
+    </select>
+    <label for="calcB">Numri i dytë</label>
+    <input type="number" id="calcB" placeholder="Shkruaj numrin">
+    <button onclick="calculate()">Llogarit</button>
+    <div id="calcResult" class="result"></div>
+  </div>
+</section>
+<section class="card">
+  <span class="tag">PËRMBLEDHJE</span>
+  <h2>Çfarë mësuam?</h2>
+  <ul>
+    <li>Numrat treshifrorë përbëhen nga qindëshet, dhjetëshet dhe njësitë.</li>
+    <li>Gjatë mbledhjes fillojmë nga njësitë dhe vazhdojmë me dhjetëshet e qindëshet.</li>
+    <li>Kur një kolonë ka 10 ose më shumë, kalojmë një njësi në kolonën pasuese.</li>
+    <li>Gjatë zbritjes, kur nuk mjafton shifra, marrim një njësi nga kolona në të majtë.</li>
+    <li>Rezultatin mund ta kontrollojmë me veprimin e kundërt.</li>
+  </ul>
+  <div class="success">
+    <strong>Detyrë shtëpie:</strong>
+    Zgjidh 5 mbledhje dhe 5 zbritje me numra treshifrorë. Përfshi të paktën 3 veprime me kalim të rendit dhe krijo një problem nga jeta e përditshme.
+  </div>
+</section>
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+</main>
+<footer>
+  <p><strong>EDU SCIENCE</strong></p>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+<script>
+function exploreNumber() {
+  const value = Number(document.getElementById("numberExplore").value);
+  const result = document.getElementById("numberResult");
+  if (!Number.isInteger(value) || value < 100 || value > 999) {
+    result.textContent = "Shkruaj një numër të plotë nga 100 deri në 999.";
+    result.style.color = "#d94b4b";
+    return;
+  }
+  const hundreds = Math.floor(value / 100);
+  const tens = Math.floor((value % 100) / 10);
+  const units = value % 10;
+  document.getElementById("hundreds").textContent = hundreds;
+  document.getElementById("tens").textContent = tens;
+  document.getElementById("units").textContent = units;
+  result.textContent = value + " = " +
+    (hundreds * 100) + " + " +
+    (tens * 10) + " + " + units;
+  result.style.color = "#16865b";
+}
+function calculate() {
+  const a = Number(document.getElementById("calcA").value);
+  const b = Number(document.getElementById("calcB").value);
+  const operation = document.getElementById("operation").value;
+  const result = document.getElementById("calcResult");
+  if (
+    document.getElementById("calcA").value.trim() === "" ||
+    document.getElementById("calcB").value.trim() === ""
+  ) {
+    result.textContent = "Plotëso të dy numrat.";
+    result.style.color = "#d94b4b";
+    return;
+  }
+  let answer;
+  if (operation === "+") answer = a + b;
+  if (operation === "-") answer = a - b;
+  if (operation === "*") answer = a * b;
+  if (operation === "/") {
+    if (b === 0) {
+      result.textContent = "Pjesëtimi me zero nuk lejohet.";
+      result.style.color = "#d94b4b";
+      return;
+    }
+    answer = a / b;
+  }
+  result.textContent = "Rezultati: " + answer;
+  result.style.color = "#16865b";
+}
+function checkQuiz() {
+  const answers = {
+    q1: "473",
+    q2: "387",
+    q3: "8",
+    q4: "424"
+  };
+  let score = 0;
+  let unanswered = 0;
+  for (const question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    if (!selected) {
+      unanswered++;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+  }
+  const result = document.getElementById("quizResult");
+  if (unanswered > 0) {
+    result.textContent = "Përgjigju të gjitha pyetjeve për të parë rezultatin.";
+    result.style.color = "#d94b4b";
+    return;
+  }
+  result.textContent = "Rezultati yt: " + score + " nga 4 përgjigje të sakta.";
+  if (score === 4) {
+    result.textContent += " Shkëlqyeshëm! Të gjitha përgjigjet janë të sakta.";
+    result.style.color = "#16865b";
+  } else {
+    result.textContent += " Rishiko shembujt dhe provo përsëri.";
+    result.style.color = "#e58a22";
+  }
+}
+function resetQuiz() {
+  document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.checked = false;
+  });
+  document.getElementById("quizResult").textContent = "";
+}
+exploreNumber();
+</script>
+</body>
+</html>
