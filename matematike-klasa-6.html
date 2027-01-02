@@ -23,291 +23,165 @@ body {
   color:var(--text);
 }
 .topbar {
-  background:#102b50;
-  color:white;
-  padding:17px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  background:#102b50;color:white;padding:17px 6%;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.brand {display:flex;align-items:center;gap:12px}
 .brand-icon {
-  width:43px;height:43px;
-  border-radius:13px;
-  display:grid;place-items:center;
-  background:#1677d2;
+  width:43px;height:43px;border-radius:13px;
+  display:grid;place-items:center;background:#1677d2;
   color:white;font-size:25px;font-weight:bold;
 }
 .brand h1 {font-size:23px;letter-spacing:.5px}
 .brand h1 span {color:#45d6c5}
 .tagline {font-size:12px;color:#c9dcef;margin-top:4px}
 .nav-links {display:flex;gap:20px;flex-wrap:wrap}
-.nav-links a {
-  color:white;text-decoration:none;
-  font-size:14px;font-weight:bold;
-}
+.nav-links a {color:white;text-decoration:none;font-size:14px;font-weight:bold}
 .nav-links a:hover {color:#45d6c5}
 
-/* HERO MATEMATIKOR */
 .hero {
-  min-height:285px;
-  padding:42px 7%;
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-  overflow:hidden;
-  position:relative;
-  isolation:isolate;
+  min-height:285px;padding:42px 7%;color:white;
+  display:flex;align-items:center;justify-content:space-between;gap:25px;
+  overflow:hidden;position:relative;isolation:isolate;
   background:
     radial-gradient(circle at 80% 45%,#247fc1 0%,transparent 31%),
     radial-gradient(circle at 15% 100%,#1677d255 0%,transparent 35%),
     linear-gradient(115deg,#102b50,#145b91);
 }
-
-/* Rrjetë e lehtë gjeometrike */
 .hero::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.13;
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.13;
   background-image:
     linear-gradient(#8ceaff 1px,transparent 1px),
     linear-gradient(90deg,#8ceaff 1px,transparent 1px);
   background-size:42px 42px;
   mask-image:linear-gradient(90deg,transparent 5%,black 100%);
 }
-
-/* Simbole dhe formula matematikore në sfond */
 .hero::after {
   content:"π     ∑     √     ∞\A △     x²     ÷     ∠";
-  white-space:pre;
-  position:absolute;
-  right:4%;
-  top:12%;
-  z-index:-1;
-  color:#b8edff;
-  opacity:.15;
-  font-size:clamp(24px,4vw,43px);
-  font-weight:bold;
-  line-height:2.2;
-  letter-spacing:8px;
-  transform:rotate(-12deg);
-  pointer-events:none;
+  white-space:pre;position:absolute;right:4%;top:12%;z-index:-1;
+  color:#b8edff;opacity:.15;font-size:clamp(24px,4vw,43px);
+  font-weight:bold;line-height:2.2;letter-spacing:8px;
+  transform:rotate(-12deg);pointer-events:none;
 }
-
 .hero-content {max-width:600px;position:relative;z-index:2}
 .hero-label {
-  display:inline-block;
-  padding:7px 14px;
-  border-radius:20px;
-  background:#ffffff1c;
-  border:1px solid #ffffff40;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:1px;
-  margin-bottom:15px;
+  display:inline-block;padding:7px 14px;border-radius:20px;
+  background:#ffffff1c;border:1px solid #ffffff40;
+  font-size:12px;font-weight:bold;letter-spacing:1px;margin-bottom:15px;
 }
 .hero h2 {font-size:clamp(30px,4vw,43px);margin-bottom:13px}
 .hero h2 span {color:#45d6c5}
 .hero p {font-size:16px;line-height:1.7;color:#e2efff;max-width:560px}
 .hero-bottom {margin-top:20px;font-size:13px;color:#c9e9ff}
-
 .hero-visual {
-  width:290px;height:210px;
-  flex:0 0 290px;
-  position:relative;
-  display:grid;place-items:center;
-  z-index:1;
+  width:290px;height:210px;flex:0 0 290px;
+  position:relative;display:grid;place-items:center;z-index:1;
 }
 .math-orbit {
-  position:absolute;
-  width:210px;height:150px;
-  border:2px solid #72dfff65;
-  border-radius:50%;
-  transform:rotate(-25deg);
+  position:absolute;width:210px;height:150px;
+  border:2px solid #72dfff65;border-radius:50%;transform:rotate(-25deg);
 }
 .math-orbit.two {
-  transform:rotate(55deg);
-  width:175px;height:190px;
+  transform:rotate(55deg);width:175px;height:190px;
   border-color:#45d6c575;
 }
 .math-center {
-  width:105px;height:105px;
-  display:grid;place-items:center;
-  border-radius:25px;
-  background:linear-gradient(145deg,#168be7,#0b477d);
-  box-shadow:0 0 35px #38baff70;
-  font-size:46px;font-weight:bold;
-  color:white;
-  transform:rotate(-8deg);
+  width:105px;height:105px;display:grid;place-items:center;
+  border-radius:25px;background:linear-gradient(145deg,#168be7,#0b477d);
+  box-shadow:0 0 35px #38baff70;font-size:46px;font-weight:bold;
+  color:white;transform:rotate(-8deg);
 }
-.math-symbol {
-  position:absolute;
-  color:#8ceaff;
-  font-weight:bold;
-  font-size:25px;
-}
+.math-symbol {position:absolute;color:#8ceaff;font-weight:bold;font-size:25px}
 .s1 {top:8px;left:30px}
 .s2 {right:12px;top:43px}
 .s3 {bottom:8px;left:55px}
 .s4 {right:35px;bottom:8px}
 
-/* MAIN */
 .container {
-  width:88%;
-  max-width:1400px;
-  margin:32px auto;
-  display:grid;
-  grid-template-columns:1.25fr .85fr;
-  gap:25px;
-  align-items:start;
+  width:88%;max-width:1400px;margin:32px auto;
+  display:grid;grid-template-columns:1.25fr .85fr;
+  gap:25px;align-items:start;
 }
 .panel {
-  background:white;
-  border:1px solid #e1eaf5;
-  border-radius:18px;
-  padding:24px;
-  box-shadow:0 5px 18px #17243a0c;
+  background:white;border:1px solid #e1eaf5;border-radius:18px;
+  padding:24px;box-shadow:0 5px 18px #17243a0c;
 }
 .section-heading {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin-bottom:21px;
-  padding-bottom:15px;
-  border-bottom:1px solid #e7eef7;
+  display:flex;align-items:center;gap:13px;margin-bottom:21px;
+  padding-bottom:15px;border-bottom:1px solid #e7eef7;
 }
 .section-icon {
-  width:42px;height:42px;
-  flex:0 0 42px;
-  display:grid;place-items:center;
-  border-radius:12px;
-  background:#e7f3ff;
-  color:#1677d2;
-  font-size:22px;
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;border-radius:12px;
+  background:#e7f3ff;color:#1677d2;font-size:22px;
 }
 .section-heading h3 {font-size:20px;color:#102b50}
 .section-heading p {font-size:12px;color:#718096;margin-top:4px}
 
-/* LESSONS */
 .lesson-list {display:flex;flex-direction:column;gap:10px}
 .lesson {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px;
-  border:1px solid #e5edf6;
-  border-radius:12px;
-  background:#fbfdff;
-  transition:.2s;
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border:1px solid #e5edf6;border-radius:12px;
+  background:#fbfdff;transition:.2s;
+  text-decoration:none;color:inherit;
 }
 .lesson:hover {
-  border-color:#8fc7f5;
-  background:#f0f7ff;
+  border-color:#8fc7f5;background:#f0f7ff;
   transform:translateX(3px);
 }
 .lesson-icon {
-  width:39px;height:39px;
-  flex:0 0 39px;
-  border-radius:11px;
-  background:#e5f2ff;
-  display:grid;place-items:center;
-  color:#1677d2;
-  font-size:18px;
+  width:39px;height:39px;flex:0 0 39px;border-radius:11px;
+  background:#e5f2ff;display:grid;place-items:center;
+  color:#1677d2;font-size:18px;
 }
 .lesson-info {flex:1;min-width:0}
 .lesson-number {
-  color:#1677d2;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:.6px;
-  margin-bottom:4px;
+  color:#1677d2;font-size:10px;font-weight:bold;
+  letter-spacing:.6px;margin-bottom:4px;
 }
-.lesson-name {
-  color:#26364b;
-  font-size:14px;
-  font-weight:bold;
-  line-height:1.4;
-}
+.lesson-name {color:#26364b;font-size:14px;font-weight:bold;line-height:1.4}
 .lesson-arrow {color:#8ba5c0;font-size:20px}
 .lesson-type {
-  display:inline-block;
-  margin-top:5px;
-  font-size:10px;
-  color:#1677d2;
-  background:#eaf4ff;
-  padding:3px 7px;
-  border-radius:8px;
-  font-weight:bold;
+  display:inline-block;margin-top:5px;font-size:10px;color:#1677d2;
+  background:#eaf4ff;padding:3px 7px;border-radius:8px;font-weight:bold;
 }
+.lesson.unlinked {
+  background:#f7f8fa;border-style:dashed;cursor:default;
+}
+.lesson.unlinked:hover {transform:none;border-color:#e5edf6;background:#f7f8fa}
+.lesson.unlinked .lesson-arrow {visibility:hidden}
 
-/* MATERIALS */
-.material-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
+.material-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .material {
-  border:1px solid #e3edf8;
-  border-radius:13px;
-  padding:15px 12px;
-  background:#fbfdff;
-  min-height:115px;
+  border:1px solid #e3edf8;border-radius:13px;padding:15px 12px;
+  background:#fbfdff;min-height:115px;
 }
 .material-icon {
-  width:35px;height:35px;
-  border-radius:10px;
-  display:grid;place-items:center;
-  background:#e8f3ff;
-  font-size:19px;
-  margin-bottom:10px;
+  width:35px;height:35px;border-radius:10px;display:grid;
+  place-items:center;background:#e8f3ff;font-size:19px;margin-bottom:10px;
 }
 .material h4 {font-size:13px;color:#26364b;margin-bottom:6px}
-.status {
-  font-size:10px;
-  color:#78899d;
-  font-weight:bold;
-}
+.status {font-size:10px;color:#78899d;font-weight:bold}
 .activity-list {display:flex;flex-direction:column;gap:10px;margin-top:15px}
 .activity {
-  display:flex;align-items:center;gap:12px;
-  padding:13px;
-  background:#f8fbff;
-  border:1px solid #e5edf6;
-  border-radius:12px;
+  display:flex;align-items:center;gap:12px;padding:13px;
+  background:#f8fbff;border:1px solid #e5edf6;border-radius:12px;
+  text-decoration:none;color:inherit;transition:.2s;
 }
+.activity:hover {border-color:#8fc7f5;background:#f0f7ff}
 .activity-icon {
-  width:38px;height:38px;
-  border-radius:11px;
-  display:grid;place-items:center;
-  background:#e8f3ff;
-  font-size:19px;
+  width:38px;height:38px;border-radius:11px;display:grid;
+  place-items:center;background:#e8f3ff;font-size:19px;flex:0 0 38px;
 }
 .activity-title {font-size:13px;font-weight:bold;color:#26364b}
 .activity small {display:block;color:#8292a5;font-size:10px;margin-top:4px}
 .back {
-  display:inline-block;
-  margin:5px 0 35px 6%;
-  color:#1677d2;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:bold;
+  display:inline-block;margin:5px 0 35px 6%;
+  color:#1677d2;text-decoration:none;font-size:14px;font-weight:bold;
 }
 footer {
-  background:#102b50;
-  color:white;
-  text-align:center;
-  padding:25px;
-  line-height:1.8;
+  background:#102b50;color:white;text-align:center;
+  padding:25px;line-height:1.8;
 }
 footer p {color:#c9dcef;font-size:13px}
 
@@ -322,12 +196,8 @@ footer p {color:#c9dcef;font-size:13px}
   .hero {padding:34px 6%;min-height:340px}
   .hero-visual {display:none}
   .hero::after {
-    right:1%;
-    top:auto;
-    bottom:12px;
-    font-size:25px;
-    letter-spacing:5px;
-    opacity:.13;
+    right:1%;top:auto;bottom:12px;font-size:25px;
+    letter-spacing:5px;opacity:.13;
   }
   .hero h2 {font-size:32px}
   .hero p {font-size:14px}
@@ -396,83 +266,400 @@ footer p {color:#c9dcef;font-size:13px}
 
   <div class="lesson-list">
 
-    <div class="lesson"><div class="lesson-icon">≈</div><div class="lesson-info"><div class="lesson-number">TEMA 01</div><div class="lesson-name">Mbledhja dhe zbritja duke përafruar numrat</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <!-- KAPITULLI 1 -->
 
-    <div class="lesson"><div class="lesson-icon">÷</div><div class="lesson-info"><div class="lesson-number">TEMA 02</div><div class="lesson-name">Radha e veprimeve</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-mbledhja-dhe-zbritja-duke-perafruar-numrat.html">
+      <div class="lesson-icon">≈</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 01</div>
+        <div class="lesson-name">Mbledhja dhe zbritja duke përafruar numrat</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">🧮</div><div class="lesson-info"><div class="lesson-number">TEMA 03</div><div class="lesson-name">Radha e veprimeve</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-radha-e-veprimeve-zbulojme.html">
+      <div class="lesson-icon">÷</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 02</div>
+        <div class="lesson-name">Radha e veprimeve</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">＋</div><div class="lesson-info"><div class="lesson-number">TEMA 04</div><div class="lesson-name">Mbledhja dhe zbritja e numrave treshifrorë</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-radha-e-veprimeve-eksplorojme.html">
+      <div class="lesson-icon">🧮</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 03</div>
+        <div class="lesson-name">Radha e veprimeve</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">🔢</div><div class="lesson-info"><div class="lesson-number">TEMA 05</div><div class="lesson-name">Mbledhja dhe zbritja e numrave treshifrorë</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-mbledhja-dhe-zbritja-numrave-treshifrore-zbulojme.html">
+      <div class="lesson-icon">＋</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 04</div>
+        <div class="lesson-name">Mbledhja dhe zbritja e numrave treshifrorë</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">＋</div><div class="lesson-info"><div class="lesson-number">TEMA 06</div><div class="lesson-name">Mbledhja dhe zbritja</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-mbledhja-dhe-zbritja-numrave-treshifrore-eksplorojme.html">
+      <div class="lesson-icon">🔢</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 05</div>
+        <div class="lesson-name">Mbledhja dhe zbritja e numrave treshifrorë</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">➖</div><div class="lesson-info"><div class="lesson-number">TEMA 07</div><div class="lesson-name">Mbledhja dhe zbritja</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-mbledhja-dhe-zbritja-zbulojme.html">
+      <div class="lesson-icon">＋</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 06</div>
+        <div class="lesson-name">Mbledhja dhe zbritja</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">−</div><div class="lesson-info"><div class="lesson-number">TEMA 08</div><div class="lesson-name">Përdorimi i numrave negativë</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-mbledhja-dhe-zbritja-eksplorojme.html">
+      <div class="lesson-icon">➖</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 07</div>
+        <div class="lesson-name">Mbledhja dhe zbritja</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">🌡️</div><div class="lesson-info"><div class="lesson-number">TEMA 09</div><div class="lesson-name">Përdorimi i numrave negativë</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-perdorimi-i-numrave-negativ-zbulojme.html">
+      <div class="lesson-icon">−</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 08</div>
+        <div class="lesson-name">Përdorimi i numrave negativë</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">✓</div><div class="lesson-info"><div class="lesson-number">TEMA 10</div><div class="lesson-name">Mbledhja dhe zbritja</div><span class="lesson-type">PËRMBLEDHIM</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-perdorimi-i-numrave-negativ-eksplorojme.html">
+      <div class="lesson-icon">🌡️</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 09</div>
+        <div class="lesson-name">Përdorimi i numrave negativë</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">✎</div><div class="lesson-info"><div class="lesson-number">TEMA 11</div><div class="lesson-name">Mbledhja dhe zbritja</div><span class="lesson-type">PËRFORCOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-mbledhja-dhe-zbritja-permbledhim.html">
+      <div class="lesson-icon">✓</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 10</div>
+        <div class="lesson-name">Mbledhja dhe zbritja</div>
+        <span class="lesson-type">PËRMBLEDHIM</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">×</div><div class="lesson-info"><div class="lesson-number">TEMA 12</div><div class="lesson-name">Shumëzimi i numrave dy-, tre- dhe katërshifrorë</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-mbledhja-dhe-zbritja-perforcojme.html">
+      <div class="lesson-icon">✎</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 11</div>
+        <div class="lesson-name">Mbledhja dhe zbritja</div>
+        <span class="lesson-type">PËRFORCOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">✖</div><div class="lesson-info"><div class="lesson-number">TEMA 13</div><div class="lesson-name">Shumëzimi i numrave dy-, tre- dhe katërshifrorë</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-shumezimi-i-numrave-dy-tre-katershifrore-zbulojme.html">
+      <div class="lesson-icon">×</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 12</div>
+        <div class="lesson-name">Shumëzimi i numrave dy-, tre- dhe katërshifrorë</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">÷</div><div class="lesson-info"><div class="lesson-number">TEMA 14</div><div class="lesson-name">Pjesëtimi i numrave treshifrorë me numra dyshifrorë</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-shumezimi-i-numrave-dy-tre-katershifrore-eksplorojme.html">
+      <div class="lesson-icon">✖</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 13</div>
+        <div class="lesson-name">Shumëzimi i numrave dy-, tre- dhe katërshifrorë</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">➗</div><div class="lesson-info"><div class="lesson-number">TEMA 15</div><div class="lesson-name">Pjesëtimi i numrave treshifrorë me numra dyshifrorë</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-pjesetimi-i-numrave-treshifrore-me-dyshifrore-zbulojme.html">
+      <div class="lesson-icon">÷</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 14</div>
+        <div class="lesson-name">Pjesëtimi i numrave treshifrorë me numra dyshifrorë</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">%</div><div class="lesson-info"><div class="lesson-number">TEMA 16</div><div class="lesson-name">Pjesëtimi me mbetje</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-pjesetimi-i-numrave-treshifrore-me-dyshifrore-eksplorojme.html">
+      <div class="lesson-icon">➗</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 15</div>
+        <div class="lesson-name">Pjesëtimi i numrave treshifrorë me numra dyshifrorë</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">🧩</div><div class="lesson-info"><div class="lesson-number">TEMA 17</div><div class="lesson-name">Pjesëtimi me mbetje</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-pjesetimi-me-mbetje-zbulojme.html">
+      <div class="lesson-icon">%</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 16</div>
+        <div class="lesson-name">Pjesëtimi me mbetje</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">×</div><div class="lesson-info"><div class="lesson-number">TEMA 18</div><div class="lesson-name">Përdorimi i vetive të shumëzimit dhe të pjesëtimit</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-pjesetimi-me-mbetje-eksplorojme.html">
+      <div class="lesson-icon">🧩</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 17</div>
+        <div class="lesson-name">Pjesëtimi me mbetje</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">✓</div><div class="lesson-info"><div class="lesson-number">TEMA 19</div><div class="lesson-name">Përdorimi i vetive të shumëzimit dhe të pjesëtimit</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-vetite-e-shumezimit-dhe-pjesetimit-zbulojme.html">
+      <div class="lesson-icon">×</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 18</div>
+        <div class="lesson-name">Përdorimi i vetive të shumëzimit dhe të pjesëtimit</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">0.5</div><div class="lesson-info"><div class="lesson-number">TEMA 20</div><div class="lesson-name">Shumëzimi i numrave dhjetorë</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-vetite-e-shumezimit-dhe-pjesetimit-eksplorojme.html">
+      <div class="lesson-icon">✓</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 19</div>
+        <div class="lesson-name">Përdorimi i vetive të shumëzimit dhe të pjesëtimit</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">0.5</div><div class="lesson-info"><div class="lesson-number">TEMA 21</div><div class="lesson-name">Shumëzimi i numrave dhjetorë</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-shumezimi-i-numrave-dhjetore-zbulojme.html">
+      <div class="lesson-icon">0.5</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 20</div>
+        <div class="lesson-name">Shumëzimi i numrave dhjetorë</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">📝</div><div class="lesson-info"><div class="lesson-number">TEMA 22</div><div class="lesson-name">Test</div><span class="lesson-type">VLERËSIM</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-shumezimi-i-numrave-dhjetore-eksplorojme.html">
+      <div class="lesson-icon">0.5</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 21</div>
+        <div class="lesson-name">Shumëzimi i numrave dhjetorë</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">÷</div><div class="lesson-info"><div class="lesson-number">TEMA 23</div><div class="lesson-name">Pjesëtimi i numrave dhjetorë</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-test-kapitulli-1.html">
+      <div class="lesson-icon">📝</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 22</div>
+        <div class="lesson-name">Testi i Kapitullit 1</div>
+        <span class="lesson-type">VLERËSIM</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">➗</div><div class="lesson-info"><div class="lesson-number">TEMA 24</div><div class="lesson-name">Pjesëtimi i numrave dhjetorë</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-pjesetimi-i-numrave-dhjetore-zbulojme.html">
+      <div class="lesson-icon">÷</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 23</div>
+        <div class="lesson-name">Pjesëtimi i numrave dhjetorë</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">✓</div><div class="lesson-info"><div class="lesson-number">TEMA 25</div><div class="lesson-name">Shumëzimi dhe pjesëtimi</div><span class="lesson-type">PËRMBLEDHIM</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-pjesetimi-i-numrave-dhjetore-eksplorojme.html">
+      <div class="lesson-icon">➗</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 24</div>
+        <div class="lesson-name">Pjesëtimi i numrave dhjetorë</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">✎</div><div class="lesson-info"><div class="lesson-number">TEMA 26</div><div class="lesson-name">Shumëzimi dhe pjesëtimi</div><span class="lesson-type">PËRFORCOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-shumezimi-dhe-pjesetimi-permbledhim.html">
+      <div class="lesson-icon">✓</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 25</div>
+        <div class="lesson-name">Shumëzimi dhe pjesëtimi</div>
+        <span class="lesson-type">PËRMBLEDHIM</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">× ÷</div><div class="lesson-info"><div class="lesson-number">TEMA 27</div><div class="lesson-name">Shumëzimi dhe pjesëtimi</div></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-shumezimi-dhe-pjesetimi-perforcojme.html">
+      <div class="lesson-icon">✎</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 26</div>
+        <div class="lesson-name">Shumëzimi dhe pjesëtimi</div>
+        <span class="lesson-type">PËRFORCOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">📚</div><div class="lesson-info"><div class="lesson-number">TEMA 28</div><div class="lesson-name">Përforcojmë kapitujt 1 – 5</div><span class="lesson-type">PËRFORCIM</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-shumezimi-dhe-pjesetimi-perforcojme-27.html">
+      <div class="lesson-icon">× ÷</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 27</div>
+        <div class="lesson-name">Shumëzimi dhe pjesëtimi</div>
+        <span class="lesson-type">PËRFORCOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">⬡</div><div class="lesson-info"><div class="lesson-number">TEMA 29</div><div class="lesson-name">Klasifikimi i shumëkëndëshave</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <!-- TEMA 28 – MINI TEST -->
+    <a class="lesson" href="mat6-test-permbledhes-temat-23-27.html">
+      <div class="lesson-icon">📝</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 28</div>
+        <div class="lesson-name">Mini test</div>
+        <span class="lesson-type">VLERËSIM</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">⬠</div><div class="lesson-info"><div class="lesson-number">TEMA 30</div><div class="lesson-name">Klasifikimi i shumëkëndëshave</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <!-- KAPITULLI 2 -->
 
-    <div class="lesson"><div class="lesson-icon">◈</div><div class="lesson-info"><div class="lesson-number">TEMA 31</div><div class="lesson-name">Vetitë e trupave (3D)</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-klasifikimi-i-shumekendeshave-zbulojme.html">
+      <div class="lesson-icon">⬡</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 29</div>
+        <div class="lesson-name">Klasifikimi i shumëkëndëshave</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">◇</div><div class="lesson-info"><div class="lesson-number">TEMA 32</div><div class="lesson-name">Vetitë e trupave (3D)</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-klasifikimi-i-shumekendeshave-eksplorojme.html">
+      <div class="lesson-icon">⬠</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 30</div>
+        <div class="lesson-name">Klasifikimi i shumëkëndëshave</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">📦</div><div class="lesson-info"><div class="lesson-number">TEMA 33</div><div class="lesson-name">Hapja e trupave (3D) nëpërmjet figurave (2D)</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-vetite-e-trupave-3d-zbulojme.html">
+      <div class="lesson-icon">◈</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 31</div>
+        <div class="lesson-name">Vetitë e trupave (3D)</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">▱</div><div class="lesson-info"><div class="lesson-number">TEMA 34</div><div class="lesson-name">Hapja e trupave (3D) nëpërmjet figurave (2D)</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-vetite-e-trupave-3d-eksplorojme.html">
+      <div class="lesson-icon">◇</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 32</div>
+        <div class="lesson-name">Vetitë e trupave (3D)</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">∠</div><div class="lesson-info"><div class="lesson-number">TEMA 35</div><div class="lesson-name">Ndërtimi i këndeve dhe këndet e një trekëndëshi</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-hapja-e-trupave-3d-2d-zbulojme.html">
+      <div class="lesson-icon">📦</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 33</div>
+        <div class="lesson-name">Hapja e trupave (3D) nëpërmjet figurave (2D)</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">△</div><div class="lesson-info"><div class="lesson-number">TEMA 36</div><div class="lesson-name">Ndërtimi i këndeve dhe këndet e një trekëndëshi</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-hapja-e-trupave-3d-2d-eksplorojme.html">
+      <div class="lesson-icon">▱</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 34</div>
+        <div class="lesson-name">Hapja e trupave (3D) nëpërmjet figurave (2D)</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">◯</div><div class="lesson-info"><div class="lesson-number">TEMA 37</div><div class="lesson-name">Rrethi</div><span class="lesson-type">ZBULOJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-ndertimi-i-kendeve-dhe-kendet-e-nje-trekendeshi-zbulojme.html">
+      <div class="lesson-icon">∠</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 35</div>
+        <div class="lesson-name">Ndërtimi i këndeve dhe këndet e një trekëndëshi</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">◉</div><div class="lesson-info"><div class="lesson-number">TEMA 38</div><div class="lesson-name">Rrethi</div><span class="lesson-type">EKSPLOROJMË</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-ndertimi-i-kendeve-dhe-kendet-e-nje-trekendeshi-eksplorojme.html">
+      <div class="lesson-icon">△</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 36</div>
+        <div class="lesson-name">Ndërtimi i këndeve dhe këndet e një trekëndëshi</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
-    <div class="lesson"><div class="lesson-icon">📐</div><div class="lesson-info"><div class="lesson-number">TEMA 39</div><div class="lesson-name">Figurat dhe trupat gjeometrikë</div><span class="lesson-type">PËRMBLEDHIM</span></div><span class="lesson-arrow">›</span></div>
+    <a class="lesson" href="mat6-rrethi-zbulojme.html">
+      <div class="lesson-icon">◯</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 37</div>
+        <div class="lesson-name">Rrethi</div>
+        <span class="lesson-type">ZBULOJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
+
+    <a class="lesson" href="mat6-rrethi-eksplorojme.html">
+      <div class="lesson-icon">◉</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 38</div>
+        <div class="lesson-name">Rrethi</div>
+        <span class="lesson-type">EKSPLOROJMË</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
+
+    <a class="lesson" href="mat6-figurat-dhe-trupat-gjeometrike-permbledhim.html">
+      <div class="lesson-icon">📐</div>
+      <div class="lesson-info">
+        <div class="lesson-number">TEMA 39</div>
+        <div class="lesson-name">Figurat dhe trupat gjeometrikë</div>
+        <span class="lesson-type">PËRMBLEDHIM</span>
+      </div>
+      <span class="lesson-arrow">›</span>
+    </a>
 
   </div>
 </section>
@@ -515,35 +702,29 @@ footer p {color:#c9dcef;font-size:13px}
   <div class="section-heading" style="margin-top:28px">
     <div class="section-icon">🎯</div>
     <div>
-      <h3>Aktivitete interaktive</h3>
+      <h3>Teste dhe aktivitete</h3>
       <p>Praktiko dhe testo njohuritë</p>
     </div>
   </div>
 
   <div class="activity-list">
-    <div class="activity">
+
+    <a class="activity" href="mat6-test-permbledhes-temat-23-27.html">
       <div class="activity-icon">📝</div>
       <div>
-        <div class="activity-title">Test njohurish</div>
-        <small>Në përgatitje</small>
+        <div class="activity-title">Mini test</div>
+        <small>Vlerësim dhe përforcim i njohurive</small>
       </div>
-    </div>
+    </a>
 
-    <div class="activity">
-      <div class="activity-icon">🧠</div>
-      <div>
-        <div class="activity-title">Kuiz matematikor</div>
-        <small>Në përgatitje</small>
-      </div>
-    </div>
-
-    <div class="activity">
+    <a class="activity" href="mat6-testi-perfundimtar.html">
       <div class="activity-icon">🏆</div>
       <div>
-        <div class="activity-title">Sfida logjike</div>
-        <small>Në përgatitje</small>
+        <div class="activity-title">Testi Përfundimtar – Matematikë 6</div>
+        <small>Testim përmbledhës i lëndës</small>
       </div>
-    </div>
+    </a>
+
   </div>
 </aside>
 
