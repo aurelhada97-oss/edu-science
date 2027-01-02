@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Vetitë e trupave gjeometrikë 3D. Mëso për faqet, brinjët dhe kulmet e trupave përmes shembujve dhe ushtrimeve.">
+<title>Vetitë e trupave 3D – Zbulojmë | EDU SCIENCE</title>
+<style>
+:root{
+--navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+--light:#f2f7fc;--text:#26384e;--muted:#64748b;
+--border:#dce7f2;--green:#15966b;--orange:#e89a27;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800}.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c9d9e9;border-left:3px solid var(--cyan);padding-left:10px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#1265ad);color:white;padding:48px 7%}
+.hero-inner{max-width:950px}
+.eyebrow{color:var(--cyan);font-weight:bold;letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(29px,5vw,43px);margin:9px 0}
+.hero p{max-width:750px;color:#e0edfa;font-size:17px}
+.badge{display:inline-block;background:#dff8f3;color:#087b70;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.back{display:inline-block;padding:10px 16px;background:white;color:var(--navy);border:1px solid var(--border);border-radius:10px;text-decoration:none;font-weight:bold;margin-bottom:20px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#145d9e;margin-bottom:7px}
+.definition{background:#eaf7ff;border-left:5px solid var(--blue);padding:15px;border-radius:9px;margin:15px 0}
+.example{background:#effaf5;border-left:5px solid var(--green);padding:15px;border-radius:9px;margin:15px 0}
+.warning{background:#fff8eb;border-left:5px solid var(--orange);padding:15px;border-radius:9px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.tile{border:1px solid var(--border);border-radius:12px;padding:15px;text-align:center;background:#fff}
+.tile svg{width:100%;max-width:170px;height:135px}
+.tile strong{display:block;color:var(--navy);font-size:17px}
+.tile small{color:var(--muted)}
+.visual{background:#f4f9ff;border:1px solid #dce9f7;border-radius:13px;padding:16px;text-align:center;margin:15px 0}
+.visual svg{max-width:100%;height:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.activity{background:#f5f9ff;border:1px solid #dce9f7;border-radius:13px;padding:18px;margin:15px 0}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{background:var(--navy)}
+.secondary{background:#64748b}
+.feedback{font-weight:bold;margin-top:8px}
+.correct{color:#12845e}.incorrect{color:#c0392b}
+.question{border:1px solid var(--border);border-radius:12px;padding:15px;margin:13px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.solution{display:none;background:#effaf5;border:1px solid #b8e6cf;padding:13px;border-radius:10px;margin-top:10px}
+input[type="radio"]{accent-color:var(--blue)}
+footer{background:var(--navy);color:#d5e5f5;text-align:center;padding:25px;margin-top:40px;font-size:13px}
+@media(max-width:650px){header{padding:15px 5%}.hero{padding:38px 6%}.card{padding:18px}table{font-size:13px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">MATEMATIKË • KLASA 6 • GJEOMETRI HAPËSINORE</div>
+  <h1>Vetitë e trupave (3D)</h1>
+  <p>Zbulo trupat gjeometrikë që na rrethojnë. Mëso të dallosh faqet, brinjët dhe kulmet e tyre dhe të krahasosh trupat me forma të ndryshme.</p>
+  <span class="badge">TEMA 31 • ZBULOJMË</span>
+ </div>
+</section>
+
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te temat e klasës 6</a>
+
+<section class="card">
+<h2>🎯 Situata e të nxënit</h2>
+<p>Shiko përreth vetes. Një kuti këpucësh, një top, një kanaçe dhe një kuti dhuratash kanë forma të ndryshme. Në matematikë, këto forma mund t'i lidhim me trupa gjeometrikë.</p>
+<div class="grid">
+<div class="tile">
+<svg viewBox="0 0 170 135">
+<path d="M25 45 L90 15 L145 45 L80 78 Z" fill="#d7eaff" stroke="#1677d2" stroke-width="3"/>
+<path d="M25 45 L25 100 L80 125 L80 78 Z" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+<path d="M80 78 L145 45 L145 100 L80 125 Z" fill="#7fb8ea" stroke="#1677d2" stroke-width="3"/>
+</svg>
+<strong>Kuti këpucësh</strong><small>Kuboid</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 170 135">
+<circle cx="85" cy="67" r="48" fill="#b9e2ff" stroke="#1677d2" stroke-width="3"/>
+<ellipse cx="85" cy="67" rx="48" ry="18" fill="none" stroke="#1677d2" stroke-width="2" opacity=".55"/>
+<path d="M48 36 Q85 12 122 36" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>
+<strong>Top</strong><small>Sferë</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 170 135">
+<ellipse cx="85" cy="27" rx="42" ry="13" fill="#d9f7ef" stroke="#15966b" stroke-width="3"/>
+<path d="M43 27 L43 105 Q85 130 127 105 L127 27" fill="#b7e9dc" stroke="#15966b" stroke-width="3"/>
+<ellipse cx="85" cy="105" rx="42" ry="13" fill="#9bdac9" stroke="#15966b" stroke-width="3"/>
+</svg>
+<strong>Kanaçe</strong><small>Cilindër</small>
+</div>
+</div>
+<p><strong>Pyetje për diskutim:</strong></p>
+<ul>
+<li>Cilat objekte kanë faqe të sheshta?</li>
+<li>Cili objekt mund të rrokulliset?</li>
+<li>Cili objekt ka vetëm sipërfaqe të lakuar?</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📌 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="tile"><strong>Niveli bazë</strong><p>Dallon trupat gjeometrikë dhe i emërton sipas formës.</p></div>
+<div class="tile"><strong>Niveli mesatar</strong><p>Identifikon faqet, brinjët dhe kulmet e trupave të thjeshtë.</p></div>
+<div class="tile"><strong>Niveli i avancuar</strong><p>Krahason trupat dhe përshkruan vetitë e tyre duke përdorur terminologji matematikore.</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. Çfarë janë trupat gjeometrikë?</h2>
+<div class="definition">
+<strong>Trup gjeometrik</strong> quhet një figurë gjeometrike tredimensionale (3D), e cila zë hapësirë dhe ka gjatësi, gjerësi dhe lartësi.
+</div>
+<p>Ndryshe nga figurat 2D, të cilat i vizatojmë në një sipërfaqe të sheshtë, trupat 3D kanë vëllim.</p>
+<div class="visual">
+<svg viewBox="0 0 600 190" role="img" aria-label="Krahasimi i figurës 2D me trupin 3D">
+<rect x="65" y="40" width="110" height="110" fill="#d9efff" stroke="#1677d2" stroke-width="4"/>
+<path d="M320 65 L405 25 L500 65 L415 108 Z" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<path d="M320 65 L320 140 L415 175 L415 108 Z" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+<path d="M415 108 L500 65 L500 140 L415 175 Z" fill="#7fb8ea" stroke="#1677d2" stroke-width="3"/>
+<g font-size="16" fill="#102b50" text-anchor="middle" font-weight="bold">
+<text x="120" y="175">Figurë 2D</text><text x="410" y="190">Trup 3D</text>
+</g>
+</svg>
+</div>
+<table>
+<tr><th>Figurat 2D</th><th>Trupat 3D</th></tr>
+<tr><td>Kanë gjatësi dhe gjerësi.</td><td>Kanë gjatësi, gjerësi dhe lartësi.</td></tr>
+<tr><td>Janë të rrafshëta.</td><td>Zënë hapësirë dhe kanë vëllim.</td></tr>
+<tr><td>Shembuj: katrori, trekëndëshi, rrethi.</td><td>Shembuj: kubi, sfera, cilindri.</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>2. Pjesët kryesore të trupave gjeometrikë</h2>
+<p>Disa trupa, si kubi dhe kuboidi, kanë faqe të sheshta, brinjë dhe kulme.</p>
+<ul>
+<li><strong>Faqja:</strong> sipërfaqja e sheshtë ose e lakuar që kufizon trupin.</li>
+<li><strong>Brinja:</strong> segmenti ku takohen dy faqe të sheshta.</li>
+<li><strong>Kulmi:</strong> pika ku takohen brinjët.</li>
+</ul>
+<div class="visual">
+<svg viewBox="0 0 540 270" role="img" aria-label="Kubi me faqen, brinjën dhe kulmin e shënuar">
+<polygon points="150,70 260,25 370,70 260,115" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<polygon points="150,70 260,115 260,230 150,185" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+<polygon points="260,115 370,70 370,185 260,230" fill="#7fb8ea" stroke="#1677d2" stroke-width="3"/>
+<circle cx="260" cy="115" r="5" fill="#e74c3c"/>
+<path d="M260 115 L430 135" stroke="#e74c3c" stroke-width="2"/>
+<text x="438" y="140" fill="#c0392b" font-size="16">Kulm</text>
+<path d="M315 93 L430 50" stroke="#15966b" stroke-width="2"/>
+<text x="435" y="50" fill="#15966b" font-size="16">Brinjë</text>
+<path d="M190 135 L65 150" stroke="#1677d2" stroke-width="2"/>
+<text x="12" y="155" fill="#1677d2" font-size="16">Faqe</text>
+</svg>
+<small>Shembull ilustrues i pjesëve të një kubi.</small>
+</div>
+<div class="warning">
+<strong>Kujdes:</strong> Te cilindri dhe koni ka sipërfaqe të lakuara. Kufiri i një faqeje të lakuar nuk është brinjë në kuptimin e brinjëve të shumëfaqëshave.
+</div>
+</section>
+
+<section class="card">
+<h2>3. Kubi dhe kuboidi</h2>
+<div class="grid">
+<div class="tile">
+<svg viewBox="0 0 180 145">
+<polygon points="45,45 95,20 145,45 95,70" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<polygon points="45,45 95,70 95,125 45,100" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+<polygon points="95,70 145,45 145,100 95,125" fill="#7fb8ea" stroke="#1677d2" stroke-width="3"/>
+</svg>
+<strong>Kubi</strong><small>6 faqe katrore, 12 brinjë dhe 8 kulme.</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 180 145">
+<polygon points="30,50 95,20 155,45 90,75" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<polygon points="30,50 90,75 90,125 30,100" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+<polygon points="90,75 155,45 155,95 90,125" fill="#7fb8ea" stroke="#1677d2" stroke-width="3"/>
+</svg>
+<strong>Kuboidi</strong><small>6 faqe drejtkëndore, 12 brinjë dhe 8 kulme.</small>
+</div>
+</div>
+<div class="definition">
+<strong>Kubi:</strong> trup me 6 faqe katrore të barabarta. Të gjitha brinjët kanë gjatësi të barabartë.
+</div>
+<div class="definition">
+<strong>Kuboidi:</strong> trup me 6 faqe drejtkëndore. Brinjët përballë janë të barabarta.
+</div>
+<p><strong>Vëzhgo:</strong> Kubi është një rast i veçantë i kuboidit, sepse çdo katror është edhe drejtkëndësh.</p>
+</section>
+
+<section class="card">
+<h2>4. Prizmi dhe piramida</h2>
+<div class="grid">
+<div class="tile">
+<svg viewBox="0 0 180 145">
+<polygon points="45,45 105,20 145,45 85,70" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<polygon points="45,45 85,70 85,125 45,100" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+<polygon points="85,70 145,45 145,100 85,125" fill="#7fb8ea" stroke="#1677d2" stroke-width="3"/>
+</svg>
+<strong>Prizëm</strong><small>Ka dy baza të barabarta dhe paralele.</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 180 145">
+<polygon points="90,15 25,115 90,135 155,115" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<path d="M90 15 L25 115 M90 15 L155 115 M90 15 L90 135" stroke="#1677d2" stroke-width="3" fill="none"/>
+</svg>
+<strong>Piramidë</strong><small>Ka një bazë shumëkëndore dhe faqe anësore trekëndore që takohen në një kulm.</small>
+</div>
+</div>
+<p>Prizmat emërtohen sipas formës së bazës. Për shembull, një prizëm me bazë trekëndore quhet prizëm trekëndor.</p>
+<p>Piramidat gjithashtu emërtohen sipas formës së bazës: piramidë trekëndore, katërkëndore etj.</p>
+</section>
+
+<section class="card">
+<h2>5. Cilindri, koni dhe sfera</h2>
+<div class="grid">
+<div class="tile">
+<svg viewBox="0 0 170 140">
+<ellipse cx="85" cy="25" rx="45" ry="14" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<path d="M40 25 L40 110 Q85 137 130 110 L130 25" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+<ellipse cx="85" cy="110" rx="45" ry="14" fill="#7fb8ea" stroke="#1677d2" stroke-width="3"/>
+</svg>
+<strong>Cilindër</strong><small>2 baza rrethore dhe 1 sipërfaqe anësore të lakuar.</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 170 140">
+<path d="M85 15 L35 112 Q85 135 135 112 Z" fill="#d9efff" stroke="#1677d2" stroke-width="3"/>
+<ellipse cx="85" cy="112" rx="50" ry="15" fill="#a9d1f4" stroke="#1677d2" stroke-width="3"/>
+</svg>
+<strong>Kon</strong><small>1 bazë rrethore dhe 1 sipërfaqe anësore të lakuar.</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 170 140">
+<circle cx="85" cy="70" r="52" fill="#b9e2ff" stroke="#1677d2" stroke-width="3"/>
+<ellipse cx="85" cy="70" rx="52" ry="19" fill="none" stroke="#1677d2" stroke-width="2" opacity=".6"/>
+<path d="M55 35 Q85 15 115 35" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>
+<strong>Sferë</strong><small>Ka vetëm sipërfaqe të lakuar.</small>
+</div>
+</div>
+<div class="warning">
+<strong>Kujdes me emërtimet:</strong> Në këtë mësim dallojmë faqet e sheshta nga sipërfaqet e lakuara. Për cilindrin, konin dhe sferën nuk përdorim numërimin e brinjëve dhe kulmeve njësoj si te kubi dhe kuboidi.
+</div>
+</section>
+
+<section class="card">
+<h2>6. Tabela e vetive të trupave</h2>
+<p>Plotësojmë tabelën për trupat që kanë vetëm faqe të sheshta.</p>
+<table>
+<thead>
+<tr><th>Trupi</th><th>Faqet</th><th>Brinjët</th><th>Kulmet</th></tr>
+</thead>
+<tbody>
+<tr><td>Kubi</td><td>6</td><td>12</td><td>8</td></tr>
+<tr><td>Kuboidi</td><td>6</td><td>12</td><td>8</td></tr>
+<tr><td>Prizmi trekëndor</td><td>5</td><td>9</td><td>6</td></tr>
+<tr><td>Piramida me bazë katrore</td><td>5</td><td>8</td><td>5</td></tr>
+</tbody>
+</table>
+<p>Vërejmë se trupat mund të kenë numër të njëjtë faqesh, por forma dhe organizimi i faqeve mund të jenë të ndryshme.</p>
+</section>
+
+<section class="card">
+<h2>7. Eksperiment i vogël – Gjej trupin</h2>
+<div class="activity">
+<p>Lexo përshkrimin dhe gjej trupin gjeometrik.</p>
+<div class="question">
+<p><strong>A.</strong> Ka 6 faqe katrore të barabarta, 12 brinjë dhe 8 kulme.</p>
+<button onclick="showAnswer('a')">Shfaq përgjigjen</button>
+<div class="solution" id="a">Kubi.</div>
+</div>
+<div class="question">
+<p><strong>B.</strong> Ka dy baza rrethore dhe një sipërfaqe anësore të lakuar.</p>
+<button onclick="showAnswer('b')">Shfaq përgjigjen</button>
+<div class="solution" id="b">Cilindri.</div>
+</div>
+<div class="question">
+<p><strong>C.</strong> Ka një bazë rrethore dhe përfundon në një kulm.</p>
+<button onclick="showAnswer('c')">Shfaq përgjigjen</button>
+<div class="solution" id="c">Koni.</div>
+</div>
+<div class="question">
+<p><strong>D.</strong> Ka një bazë katrore dhe katër faqe anësore trekëndore.</p>
+<button onclick="showAnswer('d')">Shfaq përgjigjen</button>
+<div class="solution" id="d">Piramida me bazë katrore.</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Shembuj të zgjidhur</h2>
+<div class="example">
+<h3>Shembulli 1</h3>
+<p>Sa brinjë dhe kulme ka një kub?</p>
+<p><strong>Zgjidhja:</strong> Kubi ka 6 faqe katrore. Në çdo kub numërojmë 12 brinjë dhe 8 kulme.</p>
+<p><strong>Përgjigjja:</strong> 12 brinjë dhe 8 kulme.</p>
+</div>
+<div class="example">
+<h3>Shembulli 2</h3>
+<p>Një trup ka 2 baza trekëndore dhe 3 faqe anësore drejtkëndore. Çfarë trupi është?</p>
+<p><strong>Zgjidhja:</strong> Trupi ka dy baza të barabarta trekëndore. Kjo është vetia e prizmit trekëndor.</p>
+<p><strong>Përgjigjja:</strong> Prizëm trekëndor.</p>
+</div>
+<div class="example">
+<h3>Shembulli 3</h3>
+<p>Një trup ka një bazë katrore dhe katër faqe anësore trekëndore. Sa faqe ka gjithsej?</p>
+<p><strong>Zgjidhja:</strong> 1 bazë + 4 faqe anësore = 5 faqe.</p>
+<p><strong>Përgjigjja:</strong> 5 faqe.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>9. Ushtrime sipas niveleve</h2>
+<h3>Niveli I – Bazë</h3>
+<div class="question">
+<p><strong>1.</strong> Sa faqe ka kubi?</p>
+<label><input type="radio" name="q1" value="a"> A) 4</label>
+<label><input type="radio" name="q1" value="b"> B) 6</label>
+<label><input type="radio" name="q1" value="c"> C) 8</label>
+<div id="f1" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>2.</strong> Cili trup ka vetëm sipërfaqe të lakuar?</p>
+<label><input type="radio" name="q2" value="a"> A) Kubi</label>
+<label><input type="radio" name="q2" value="b"> B) Kuboidi</label>
+<label><input type="radio" name="q2" value="c"> C) Sfera</label>
+<div id="f2" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>3.</strong> Sa kulme ka kuboidi?</p>
+<label><input type="radio" name="q3" value="a"> A) 6</label>
+<label><input type="radio" name="q3" value="b"> B) 8</label>
+<label><input type="radio" name="q3" value="c"> C) 12</label>
+<div id="f3" class="feedback"></div>
+</div>
+
+<h3>Niveli II – Mesatar</h3>
+<div class="question">
+<p><strong>4.</strong> Sa faqe ka një prizëm trekëndor?</p>
+<label><input type="radio" name="q4" value="a"> A) 4</label>
+<label><input type="radio" name="q4" value="b"> B) 5</label>
+<label><input type="radio" name="q4" value="c"> C) 6</label>
+<div id="f4" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>5.</strong> Sa brinjë ka piramida me bazë katrore?</p>
+<label><input type="radio" name="q5" value="a"> A) 6</label>
+<label><input type="radio" name="q5" value="b"> B) 8</label>
+<label><input type="radio" name="q5" value="c"> C) 12</label>
+<div id="f5" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>6.</strong> Cili trup ka dy baza rrethore?</p>
+<label><input type="radio" name="q6" value="a"> A) Koni</label>
+<label><input type="radio" name="q6" value="b"> B) Sfera</label>
+<label><input type="radio" name="q6" value="c"> C) Cilindri</label>
+<div id="f6" class="feedback"></div>
+</div>
+
+<h3>Niveli III – I avancuar</h3>
+<div class="question">
+<p><strong>7.</strong> Një trup ka 5 faqe, 9 brinjë dhe 6 kulme. Cili është?</p>
+<label><input type="radio" name="q7" value="a"> A) Prizëm trekëndor</label>
+<label><input type="radio" name="q7" value="b"> B) Kubi</label>
+<label><input type="radio" name="q7" value="c"> C) Piramidë me bazë katrore</label>
+<div id="f7" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>8.</strong> Një piramidë me bazë katrore ka 1 bazë dhe 4 faqe anësore. Sa faqe ka gjithsej?</p>
+<label><input type="radio" name="q8" value="a"> A) 4</label>
+<label><input type="radio" name="q8" value="b"> B) 5</label>
+<label><input type="radio" name="q8" value="c"> C) 6</label>
+<div id="f8" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>9.</strong> Cili pohim është i saktë?</p>
+<label><input type="radio" name="q9" value="a"> A) Kubi ka 8 brinjë.</label>
+<label><input type="radio" name="q9" value="b"> B) Kuboidi ka 6 kulme.</label>
+<label><input type="radio" name="q9" value="c"> C) Kubi dhe kuboidi kanë nga 12 brinjë.</label>
+<div id="f9" class="feedback"></div>
+</div>
+<button onclick="checkAnswers()">Kontrollo përgjigjet</button>
+<button class="secondary" onclick="resetAnswers()">Rifillo testin</button>
+<h3 id="result"></h3>
+</section>
+
+<section class="card">
+<h2>10. Përmbledhje – Çfarë zbuluam?</h2>
+<ul>
+<li>Trupat 3D kanë gjatësi, gjerësi dhe lartësi.</li>
+<li>Kubi ka 6 faqe katrore, 12 brinjë dhe 8 kulme.</li>
+<li>Kuboidi ka 6 faqe drejtkëndore, 12 brinjë dhe 8 kulme.</li>
+<li>Prizmi ka dy baza të barabarta dhe paralele.</li>
+<li>Piramida ka një bazë shumëkëndore dhe faqe anësore trekëndore.</li>
+<li>Cilindri ka dy baza rrethore dhe sipërfaqe anësore të lakuar.</li>
+<li>Koni ka një bazë rrethore dhe një kulm.</li>
+<li>Sfera ka vetëm sipërfaqe të lakuar.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>🏠 Detyrë shtëpie</h2>
+<ol>
+<li>Gjej në shtëpi një objekt që i ngjan kubit, një që i ngjan kuboidit dhe një që i ngjan cilindrit.</li>
+<li>Vizato kubin dhe shëno faqet, brinjët dhe kulmet.</li>
+<li>Shkruaj tri ndryshime ndërmjet kubit dhe kuboidit.</li>
+<li>Vizato një prizëm trekëndor dhe një piramidë me bazë katrore.</li>
+<li>Shpjego pse topi i ngjan sferës dhe kanaçja i ngjan cilindrit.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>Matematikë – Klasa 6</p>
+</footer>
+
+<script>
+function showAnswer(id){
+const el=document.getElementById(id);
+el.style.display=el.style.display==="block"?"none":"block";
+}
+const answers={
+q1:"b",q2:"c",q3:"b",q4:"b",q5:"b",
+q6:"c",q7:"a",q8:"b",q9:"c"
+};
+const explanations={
+q1:"Kubi ka 6 faqe.",
+q2:"Sfera ka vetëm një sipërfaqe të lakuar.",
+q3:"Kuboidi ka 8 kulme.",
+q4:"Prizmi trekëndor ka 2 baza trekëndore dhe 3 faqe anësore, gjithsej 5 faqe.",
+q5:"Piramida me bazë katrore ka 4 brinjë të bazës dhe 4 brinjë anësore, gjithsej 8.",
+q6:"Cilindri ka dy baza rrethore.",
+q7:"Prizmi trekëndor ka 5 faqe, 9 brinjë dhe 6 kulme.",
+q8:"1 bazë + 4 faqe anësore = 5 faqe.",
+q9:"Kubi dhe kuboidi kanë secili 12 brinjë."
+};
+function checkAnswers(){
+let score=0,missing=0;
+for(let i=1;i<=9;i++){
+const name="q"+i;
+const selected=document.querySelector('input[name="'+name+'"]:checked');
+const feedback=document.getElementById("f"+i);
+if(!selected){
+missing++;
+feedback.className="feedback incorrect";
+feedback.textContent="Pa përgjigje. "+explanations[name];
+}else if(selected.value===answers[name]){
+score++;
+feedback.className="feedback correct";
+feedback.textContent="✓ Saktë! "+explanations[name];
+}else{
+feedback.className="feedback incorrect";
+feedback.textContent="✗ Përgjigjja e saktë: "+explanations[name];
+}
+}
+document.getElementById("result").textContent=
+"Rezultati: "+score+" / 9 pikë. "+
+(missing?"Pyetje pa përgjigje: "+missing+". ":"")+
+(score===9?"Shkëlqyeshëm!":score>=7?"Shumë mirë!":score>=5?"Mirë, vazhdo të ushtrohesh.":"Rishiko mësimin dhe provo përsëri.");
+}
+function resetAnswers(){
+document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+document.querySelectorAll(".feedback").forEach(x=>{x.textContent="";x.className="feedback";});
+document.getElementById("result").textContent="";
+}
+</script>
+</body>
+</html>
