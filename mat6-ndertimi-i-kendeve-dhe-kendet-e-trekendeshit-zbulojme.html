@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ndërtimi i këndeve me raportor dhe eksplorimi i këndeve të trekëndëshit. Matematikë klasa 6 – EDU SCIENCE.">
+<title>Ndërtimi i këndeve dhe këndet e një trekëndëshi – Zbulojmë | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#eef6ff;--ink:#23344d;--muted:#64748b;
+ --green:#168653;--red:#d64545;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#102b50,#174c83);color:white;padding:18px 6%}
+.top{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#d7eaff;border-left:3px solid var(--cyan);padding-left:12px}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px}
+nav a{color:#e5f2ff;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(130deg,#102b50,#1766a8);color:white;padding:42px 6%}
+.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:25px}
+.hero h1{font-size:clamp(26px,4vw,39px);line-height:1.2;margin:10px 0}
+.hero p{color:#e0efff}
+.eyebrow{color:var(--cyan);font-weight:bold;font-size:13px;letter-spacing:1.5px}
+.hero-art{font-size:60px;text-align:center;color:#b9f8f1;text-shadow:0 0 25px #45d6c5}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{background:white;border-radius:17px;padding:24px;margin-bottom:22px;box-shadow:0 5px 22px #173b6010;border:1px solid #e5edf6}
+h2{color:var(--navy);margin-top:0;font-size:23px}
+h3{color:#174c83;margin-bottom:8px}
+.info{background:#eaf5ff;border-left:5px solid var(--blue);padding:15px 18px;border-radius:9px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.goal{background:#f4f9ff;border:1px solid #dceafa;border-radius:12px;padding:15px}
+.goal strong{color:var(--blue)}
+.example,.activity{background:#f8fbff;border:1px solid #e1ebf6;padding:17px;border-radius:12px;margin:15px 0}
+.simulator{background:#f7fbff;border:1px solid #d7e7f6;border-radius:15px;padding:17px;margin:18px 0}
+.simulator svg{width:100%;height:auto;max-height:330px;display:block}
+.control{margin:13px 0}
+.control label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number]{width:90px;padding:9px;border:1px solid #b9cce0;border-radius:8px;font-size:16px}
+button{border:0;background:var(--blue);color:white;padding:11px 17px;border-radius:9px;cursor:pointer;font-weight:bold;margin:5px 5px 5px 0}
+button:hover{background:#105da8}
+button.secondary{background:#64748b}
+.readout{background:#eaf5ff;padding:12px;border-radius:9px;margin-top:10px;font-weight:bold;color:#174c83}
+.question{padding:15px 0;border-bottom:1px solid #e5edf6}
+.question:last-child{border:0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+input[type=radio]{accent-color:var(--blue);margin-right:7px}
+.feedback{display:none;padding:12px;border-radius:9px;margin-top:10px}
+.feedback.show{display:block}
+.good{background:#e7f7ed;color:#126b40}
+.bad{background:#fff0f0;color:#a52d2d}
+.back{display:inline-block;text-decoration:none;background:#eaf5ff;color:#155b9b;padding:10px 15px;border-radius:9px;font-weight:bold;margin-bottom:18px}
+footer{background:var(--navy);color:#d5e7fa;text-align:center;padding:25px 15px;margin-top:35px;font-size:13px}
+@media(max-width:700px){.hero-inner{grid-template-columns:1fr}.hero-art{font-size:45px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div>
+   <div class="logo">EDU <span>SCIENCE</span></div>
+   <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <div>📐 Matematikë – Klasa 6</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-6.html">▦ Matematikë Klasa 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">TEMA 35 · ZBULOJMË</div>
+   <h1>Ndërtimi i këndeve dhe këndet e një trekëndëshi</h1>
+   <p>Mësojmë të ndërtojmë kënde me raportor, të dallojmë llojet e tyre dhe të zbulojmë lidhjen ndërmjet tri këndeve të trekëndëshit.</p>
+  </div>
+  <div class="hero-art">∠ △ ∠</div>
+ </div>
+</section>
+
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te klasa 6</a>
+
+<section class="card">
+ <h2>🎯 Situata e të nxënit</h2>
+ <p>Një arkitekt po projekton çatinë e një shtëpie. Për të ndërtuar strukturën, ai duhet të vizatojë kënde të sakta dhe të kontrollojë këndet që formohen në trekëndëshat e strukturës.</p>
+ <div class="info">
+  <strong>Pyetja kërkimore:</strong> Si mund të ndërtojmë një kënd me madhësi të caktuar dhe çfarë lidhjeje ekziston ndërmjet tri këndeve të një trekëndëshi?
+ </div>
+</section>
+
+<section class="card">
+ <h2>🎯 Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="goal"><strong>Niveli bazë</strong><p>Identifikon kulmin dhe brinjët e një këndi dhe dallon këndet sipas madhësisë.</p></div>
+  <div class="goal"><strong>Niveli mesatar</strong><p>Përdor raportorin për të ndërtuar dhe matur kënde të dhëna.</p></div>
+  <div class="goal"><strong>Niveli i avancuar</strong><p>Analizon këndet e trekëndëshit dhe zbaton lidhjen ndërmjet tyre në situata problemore.</p></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>1. Çfarë është këndi?</h2>
+ <p>Këndi formohet nga dy gjysmëdrejtëza që kanë të njëjtën pikë fillimi. Pika e përbashkët quhet <strong>kulmi i këndit</strong>, ndërsa gjysmëdrejtëzat quhen <strong>brinjët e këndit</strong>.</p>
+ <div class="example">
+  <p>Një kënd shënohet me simbolin ∠. Për shembull, ∠AOB ka kulmin O dhe brinjët OA dhe OB.</p>
+  <svg viewBox="0 0 440 190" role="img" aria-label="Këndi AOB me kulm O dhe brinjë OA dhe OB">
+   <line x1="65" y1="145" x2="365" y2="145" stroke="#1677d2" stroke-width="4"/>
+   <line x1="65" y1="145" x2="260" y2="30" stroke="#1677d2" stroke-width="4"/>
+   <path d="M120 145 A55 55 0 0 0 112 117" fill="none" stroke="#45a99c" stroke-width="3"/>
+   <circle cx="65" cy="145" r="4" fill="#102b50"/>
+   <text x="47" y="165" font-size="16" fill="#102b50">O</text>
+   <text x="372" y="150" font-size="16" fill="#102b50">A</text>
+   <text x="264" y="25" font-size="16" fill="#102b50">B</text>
+   <text x="125" y="120" font-size="15" fill="#168653">∠</text>
+  </svg>
+ </div>
+ <h3>Llojet e këndeve</h3>
+ <div class="grid">
+  <div class="goal"><strong>Kënd i ngushtë</strong><p>Më i vogël se 90°.</p><div style="font-size:35px;color:#1677d2">∠ 45°</div></div>
+  <div class="goal"><strong>Kënd i drejtë</strong><p>I barabartë me 90°.</p><div style="font-size:35px;color:#1677d2">∟ 90°</div></div>
+  <div class="goal"><strong>Kënd i gjerë</strong><p>Më i madh se 90° dhe më i vogël se 180°.</p><div style="font-size:35px;color:#1677d2">∠ 120°</div></div>
+  <div class="goal"><strong>Kënd i shtrirë</strong><p>I barabartë me 180°.</p><div style="font-size:35px;color:#1677d2">— 180°</div></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Simulim: Ndërto këndin tënd</h2>
+ <p>Ndrysho madhësinë e këndit me rrëshqitësin. Shiko si rrotullohet brinja e dytë rreth kulmit O.</p>
+ <div class="simulator">
+  <svg id="angleSvg" viewBox="0 0 420 290" role="img" aria-label="Simulim interaktiv i ndërtimit të këndit">
+   <line x1="45" y1="220" x2="380" y2="220" stroke="#b7c9dc" stroke-width="1.5" stroke-dasharray="5 5"/>
+   <path id="angleArc" d="" fill="none" stroke="#45a99c" stroke-width="4"/>
+   <line x1="55" y1="220" x2="370" y2="220" stroke="#1677d2" stroke-width="4" stroke-linecap="round"/>
+   <line id="movingRay" x1="55" y1="220" x2="300" y2="80" stroke="#e08b35" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="55" cy="220" r="5" fill="#102b50"/>
+   <text x="39" y="244" fill="#102b50" font-size="16">O</text>
+   <text x="375" y="225" fill="#1677d2" font-size="15">OA</text>
+   <text id="rayLabel" x="300" y="80" fill="#b36a1d" font-size="15">OB</text>
+   <text id="angleText" x="115" y="190" fill="#168653" font-size="18" font-weight="bold">45°</text>
+  </svg>
+  <div class="control">
+   <label for="angleRange">Madhësia e këndit: <span id="angleValue">45°</span></label>
+   <input id="angleRange" type="range" min="0" max="180" value="45" step="1">
+  </div>
+  <div class="readout" id="angleType">Kënd i ngushtë</div>
+  <p class="lead">Provo kënde 30°, 60°, 90°, 120° dhe 180°. Vëzhgo ndryshimin e hapjes.</p>
+ </div>
+
+ <h3>Si ndërtojmë një kënd 60° me raportor?</h3>
+ <ol>
+  <li>Vizato një gjysmëdrejtëz OA.</li>
+  <li>Vendos qendrën e raportorit te pika O.</li>
+  <li>Përputh vijën bazë të raportorit me OA.</li>
+  <li>Gjej shenjën 60° në shkallën e duhur.</li>
+  <li>Shëno një pikë B te shenja 60°.</li>
+  <li>Vizato gjysmëdrejtëzën OB. Kështu formohet këndi AOB = 60°.</li>
+ </ol>
+ <div class="info">Kujdes: Raportori ka dy shkallë numërimi. Zgjidh shkallën që fillon me 0° në anën ku ndodhet brinja OA.</div>
+</section>
+
+<section class="card">
+ <h2>3. Simulim: Ndërto një trekëndësh</h2>
+ <p>Ndrysho dy këndet e trekëndëshit. Këndi i tretë llogaritet automatikisht, sepse shuma e këndeve të brendshme të çdo trekëndëshi është 180°.</p>
+ <div class="simulator">
+  <svg id="triangleSvg" viewBox="0 0 420 280" role="img" aria-label="Trekëndësh me tre kënde të ndryshueshme">
+   <polygon id="triangleShape" points="65,220 355,220 210,70" fill="#8bc5f5" fill-opacity=".3" stroke="#1677d2" stroke-width="3"/>
+   <circle id="vertexA" cx="65" cy="220" r="4" fill="#102b50"/>
+   <circle id="vertexB" cx="355" cy="220" r="4" fill="#102b50"/>
+   <circle id="vertexC" cx="210" cy="70" r="4" fill="#102b50"/>
+   <text x="45" y="244" font-size="15" fill="#102b50">A</text>
+   <text x="360" y="244" font-size="15" fill="#102b50">B</text>
+   <text x="210" y="55" font-size="15" fill="#102b50">C</text>
+   <text id="labelA" x="90" y="207" fill="#168653" font-size="15" font-weight="bold">45°</text>
+   <text id="labelB" x="310" y="207" fill="#168653" font-size="15" font-weight="bold">60°</text>
+   <text id="labelC" x="195" y="110" fill="#168653" font-size="15" font-weight="bold">75°</text>
+  </svg>
+  <div class="control">
+   <label for="triA">Këndi A: <span id="triAValue">45°</span></label>
+   <input id="triA" type="range" min="20" max="140" value="45">
+  </div>
+  <div class="control">
+   <label for="triB">Këndi B: <span id="triBValue">60°</span></label>
+   <input id="triB" type="range" min="20" max="140" value="60">
+  </div>
+  <div class="readout" id="triReadout">A = 45°, B = 60°, C = 75°. Shuma = 180°.</div>
+  <button type="button" onclick="setTriangle(60,60)">Trekëndësh barabrinjës</button>
+  <button type="button" onclick="setTriangle(90,45)">Trekëndësh kënddrejtë</button>
+  <button type="button" class="secondary" onclick="setTriangle(40,70)">Rast tjetër</button>
+ </div>
+ <div class="info">
+  <strong>Rregulli kryesor:</strong> A + B + C = 180°.
+  <br>Nëse A = 45° dhe B = 60°, atëherë C = 180° − 45° − 60° = 75°.
+ </div>
+ <p><strong>Vërejtje:</strong> Simulimi paraqet marrëdhënien ndërmjet masave të këndeve. Forma vizuale është skematike dhe nuk duhet përdorur si matje e saktë me vizore ose raportor.</p>
+</section>
+
+<section class="card">
+ <h2>4. Çfarë zbulojmë për këndet e trekëndëshit?</h2>
+ <p>Çdo trekëndësh ka tri kënde të brendshme. Pavarësisht formës apo madhësisë së tij, shuma e këtyre këndeve është gjithmonë 180°.</p>
+ <div class="example">
+  <h3>Shembull i zgjidhur</h3>
+  <p>Në një trekëndësh, këndi A është 50° dhe këndi B është 65°. Gjejmë këndin C.</p>
+  <p>A + B + C = 180°</p>
+  <p>50° + 65° + C = 180°</p>
+  <p>115° + C = 180°</p>
+  <p><strong>C = 180° − 115° = 65°</strong></p>
+  <p>Pra, këndi C është 65°.</p>
+ </div>
+ <h3>Klasifikimi sipas këndeve</h3>
+ <div class="grid">
+  <div class="goal"><strong>Trekëndësh këndmprehtë</strong><p>Të tre këndet janë më të vegjël se 90°.</p></div>
+  <div class="goal"><strong>Trekëndësh kënddrejtë</strong><p>Njëri kënd është 90°.</p></div>
+  <div class="goal"><strong>Trekëndësh këndgjerë</strong><p>Njëri kënd është më i madh se 90°.</p></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Ushtrime të zgjidhura</h2>
+ <div class="example">
+  <h3>Ushtrimi 1</h3>
+  <p>Ndërto një kënd prej 35°.</p>
+  <p><strong>Zgjidhje:</strong> Vizato OA, vendos raportorin me qendër në O, shëno 35° dhe vizato OB. Këndi i formuar është 35°.</p>
+ </div>
+ <div class="example">
+  <h3>Ushtrimi 2</h3>
+  <p>Dy kënde të një trekëndëshi janë 80° dhe 40°. Gjej këndin e tretë.</p>
+  <p>C = 180° − 80° − 40° = <strong>60°</strong>.</p>
+ </div>
+ <div class="example">
+  <h3>Ushtrimi 3</h3>
+  <p>Një trekëndësh ka këndet 90° dhe 35°. Sa është këndi i tretë?</p>
+  <p>C = 180° − 90° − 35° = <strong>55°</strong>.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Kontrollojmë njohuritë</h2>
+ <div id="quiz">
+  <div class="question">
+   <strong>1. Si quhet pika e përbashkët e dy gjysmëdrejtëzave që formojnë një kënd?</strong>
+   <label><input type="radio" name="q1" value="a"> Brinjë</label>
+   <label><input type="radio" name="q1" value="b"> Kulm</label>
+   <label><input type="radio" name="q1" value="c"> Qendër</label>
+  </div>
+  <div class="question">
+   <strong>2. Sa është masa e një këndi të drejtë?</strong>
+   <label><input type="radio" name="q2" value="a"> 45°</label>
+   <label><input type="radio" name="q2" value="b"> 90°</label>
+   <label><input type="radio" name="q2" value="c"> 180°</label>
+  </div>
+  <div class="question">
+   <strong>3. Sa është shuma e këndeve të brendshme të një trekëndëshi?</strong>
+   <label><input type="radio" name="q3" value="a"> 90°</label>
+   <label><input type="radio" name="q3" value="b"> 270°</label>
+   <label><input type="radio" name="q3" value="c"> 180°</label>
+  </div>
+  <div class="question">
+   <strong>4. Një trekëndësh ka kënde 50° dhe 60°. Sa është këndi i tretë?</strong>
+   <label><input type="radio" name="q4" value="a"> 70°</label>
+   <label><input type="radio" name="q4" value="b"> 80°</label>
+   <label><input type="radio" name="q4" value="c"> 90°</label>
+  </div>
+  <div class="question">
+   <strong>5. Cili trekëndësh ka një kënd të barabartë me 90°?</strong>
+   <label><input type="radio" name="q5" value="a"> Këndmprehtë</label>
+   <label><input type="radio" name="q5" value="b"> Këndgjerë</label>
+   <label><input type="radio" name="q5" value="c"> Kënddrejtë</label>
+  </div>
+  <div class="question">
+   <strong>6. Dy kënde të një trekëndëshi janë 35° dhe 95°. Sa është këndi i tretë?</strong>
+   <label><input type="radio" name="q6" value="a"> 40°</label>
+   <label><input type="radio" name="q6" value="b"> 50°</label>
+   <label><input type="radio" name="q6" value="c"> 60°</label>
+  </div>
+  <button onclick="checkQuiz()">Kontrollo përgjigjet</button>
+  <button class="secondary" onclick="resetQuiz()">Rifillo testin</button>
+  <div id="quizResult" class="readout" style="display:none"></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>7. Detyra për në shtëpi</h2>
+ <h3>Niveli bazë</h3>
+ <ol>
+  <li>Vizato një kënd 40° dhe një kënd 90°.</li>
+  <li>Shkruaj dallimin ndërmjet këndit të ngushtë dhe këndit të gjerë.</li>
+ </ol>
+ <h3>Niveli mesatar</h3>
+ <ol>
+  <li>Gjej këndin e tretë të trekëndëshit me kënde 75° dhe 55°.</li>
+  <li>Një trekëndësh ka një kënd 90° dhe një kënd 25°. Gjej këndin e tretë.</li>
+ </ol>
+ <h3>Niveli i avancuar</h3>
+ <ol>
+  <li>Një trekëndësh ka dy kënde të barabarta dhe këndi i tretë është 40°. Gjej dy këndet e barabarta.</li>
+  <li>A mund të ekzistojë një trekëndësh me kënde 90°, 60° dhe 40°? Arsyeto përgjigjen.</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>8. Vetëvlerësimi</h2>
+ <label><input type="checkbox"> Identifikoj kulmin dhe brinjët e një këndi.</label><br>
+ <label><input type="checkbox"> Dalloj këndet sipas madhësisë.</label><br>
+ <label><input type="checkbox"> Ndërtoj kënde duke përdorur raportorin.</label><br>
+ <label><input type="checkbox"> Llogaris këndin e tretë të trekëndëshit.</label><br>
+ <label><input type="checkbox"> Klasifikoj trekëndëshat sipas këndeve.</label>
+</section>
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ Matematikë – Klasa 6
+</footer>
+
+<script>
+const angleRange=document.getElementById("angleRange");
+function updateAngle(){
+ const deg=Number(angleRange.value);
+ const rad=deg*Math.PI/180;
+ const ox=55,oy=220,len=275;
+ const x=ox+len*Math.cos(rad);
+ const y=oy-len*Math.sin(rad);
+ document.getElementById("movingRay").setAttribute("x2",x);
+ document.getElementById("movingRay").setAttribute("y2",y);
+ document.getElementById("rayLabel").setAttribute("x",Math.min(390,x+8));
+ document.getElementById("rayLabel").setAttribute("y",Math.max(18,y-8));
+ document.getElementById("angleValue").textContent=deg+"°";
+ document.getElementById("angleText").textContent=deg+"°";
+ const r=45;
+ const sx=ox+r,sy=oy;
+ const ex=ox+r*Math.cos(rad),ey=oy-r*Math.sin(rad);
+ document.getElementById("angleArc").setAttribute("d",`M ${sx} ${sy} A ${r} ${r} 0 0 0 ${ex} ${ey}`);
+ let type;
+ if(deg===0)type="Kënd zero";
+ else if(deg<90)type="Kënd i ngushtë";
+ else if(deg===90)type="Kënd i drejtë";
+ else if(deg<180)type="Kënd i gjerë";
+ else type="Kënd i shtrirë";
+ document.getElementById("angleType").textContent=type;
+}
+angleRange.addEventListener("input",updateAngle);
+updateAngle();
+
+function setTriangle(a,b){
+ document.getElementById("triA").value=a;
+ document.getElementById("triB").value=b;
+ updateTriangle();
+}
+function updateTriangle(){
+ const a=Number(document.getElementById("triA").value);
+ const b=Number(document.getElementById("triB").value);
+ const c=180-a-b;
+ document.getElementById("triAValue").textContent=a+"°";
+ document.getElementById("triBValue").textContent=b+"°";
+ const readout=document.getElementById("triReadout");
+ const poly=document.getElementById("triangleShape");
+
+ if(c<=0){
+  readout.textContent="Këto dy kënde nuk mund të formojnë trekëndësh: shuma e tyre duhet të jetë më e vogël se 180°.";
+  poly.setAttribute("points","65,220 355,220 210,70");
+  document.getElementById("labelA").textContent=a+"°";
+  document.getElementById("labelB").textContent=b+"°";
+  document.getElementById("labelC").textContent="—";
+  return;
+ }
+
+ // Krijojmë trekëndëshin me bazë AB horizontale.
+ // Këndi A është a dhe këndi B është b.
+ const A={x:65,y:220},B={x:355,y:220};
+ const ar=a*Math.PI/180,br=b*Math.PI/180;
+ const tanA=Math.tan(ar),tanB=Math.tan(br);
+ const x=(A.x*tanA+B.x*tanB)/(tanA+tanB);
+ const y=A.y-(x-A.x)*tanA;
+ const C={x:x,y:y};
+
+ poly.setAttribute("points",`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`);
+ document.getElementById("vertexC").setAttribute("cx",C.x);
+ document.getElementById("vertexC").setAttribute("cy",C.y);
+ document.getElementById("labelA").textContent=a+"°";
+ document.getElementById("labelB").textContent=b+"°";
+ document.getElementById("labelC").textContent=c+"°";
+ document.getElementById("labelC").setAttribute("x",C.x-15);
+ document.getElementById("labelC").setAttribute("y",C.y+25);
+ document.getElementById("triReadout").textContent=`A = ${a}°, B = ${b}°, C = ${c}°. Shuma = ${a+b+c}°.`;
+}
+document.getElementById("triA").addEventListener("input",updateTriangle);
+document.getElementById("triB").addEventListener("input",updateTriangle);
+updateTriangle();
+
+function checkQuiz(){
+ const answers={q1:"b",q2:"b",q3:"c",q4:"a",q5:"c",q6:"b"};
+ const explanations={
+ q1:"Kulmi është pika e përbashkët ku fillojnë dy gjysmëdrejtëzat.",
+ q2:"Këndi i drejtë ka masën 90°.",
+ q3:"Shuma e tri këndeve të brendshme të çdo trekëndëshi është 180°.",
+ q4:"180° − 50° − 60° = 70°.",
+ q5:"Trekëndëshi kënddrejtë ka një kënd 90°.",
+ q6:"180° − 35° − 95° = 50°."
+ };
+ let score=0,answered=0;
+ for(const q in answers){
+  const selected=document.querySelector(`input[name="${q}"]:checked`);
+  if(selected){
+   answered++;
+   if(selected.value===answers[q])score++;
+  }
+ }
+ const box=document.getElementById("quizResult");
+ box.style.display="block";
+ if(answered!==6){
+  box.textContent=`Ke plotësuar ${answered} nga 6 pyetje. Plotësoji të gjitha për të parë rezultatin.`;
+  return;
+ }
+ let html=`Rezultati: ${score}/6<br>`;
+ html+=score===6?"Shkëlqyeshëm!":score>=4?"Punë e mirë! Rishiko pyetjet ku gabove.":"Rikthehu te shpjegimi dhe provo përsëri.";
+ for(const q in answers){
+  const selected=document.querySelector(`input[name="${q}"]:checked`);
+  html+=`<p>${selected.value===answers[q]?"✅":"❌"} ${explanations[q]}</p>`;
+ }
+ box.innerHTML=html;
+}
+function resetQuiz(){
+ document.querySelectorAll('#quiz input[type="radio"]').forEach(x=>x.checked=false);
+ const box=document.getElementById("quizResult");
+ box.style.display="none";
+ box.innerHTML="";
+}
+</script>
+</body>
+</html>
