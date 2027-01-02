@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Eksplorojmë ndërtimin e këndeve dhe këndet e trekëndëshit me simulime, ushtrime dhe veprimtari praktike.">
+<title>Ndërtimi i këndeve dhe këndet e trekëndëshit – Eksplorojmë | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f1;
+  --green:#16845b;
+  --red:#c43d4b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#f4f8fc;
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c9d9eb;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+  padding:55px 7%;
+  color:white;
+  background:linear-gradient(120deg,#102b50,#1677d2);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"∠  △  π";
+  position:absolute;
+  right:5%;
+  top:20px;
+  font-size:75px;
+  color:rgba(255,255,255,.10);
+  font-weight:bold;
+  transform:rotate(-12deg);
+}
+.hero h1{font-size:clamp(27px,4vw,43px);max-width:850px;margin:0 0 12px}
+.hero p{max-width:750px;color:#e0efff;margin:0}
+.tag{
+  display:inline-block;
+  background:var(--cyan);
+  color:#102b50;
+  padding:5px 13px;
+  border-radius:20px;
+  font-weight:bold;
+  font-size:12px;
+  margin-bottom:14px;
+}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:9px 0}
+.note{
+  background:#eaf5ff;
+  border-left:4px solid var(--blue);
+  padding:14px 17px;
+  border-radius:9px;
+  margin:15px 0;
+}
+.success{
+  background:#eaf8f1;
+  border-left:4px solid var(--green);
+  padding:13px 16px;
+  border-radius:9px;
+}
+.warning{
+  background:#fff5e8;
+  border-left:4px solid #e69a30;
+  padding:13px 16px;
+  border-radius:9px;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.mini{
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:16px;
+  background:#fbfdff;
+}
+.formula{
+  background:var(--navy);
+  color:white;
+  padding:15px;
+  text-align:center;
+  border-radius:12px;
+  font-size:22px;
+  font-weight:bold;
+  margin:15px 0;
+}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input[type=number],input[type=text]{
+  width:100%;
+  max-width:220px;
+  padding:10px;
+  border:1px solid #b9c9d9;
+  border-radius:8px;
+  font-size:16px;
+}
+input[type=range]{width:100%;accent-color:var(--blue)}
+button{
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 4px 5px 0;
+}
+button:hover{background:var(--navy)}
+button.secondary{background:#e6f1fb;color:var(--navy)}
+button.secondary:hover{background:#d1e6fa}
+.result{
+  padding:12px;
+  border-radius:9px;
+  background:#eef5fc;
+  margin-top:12px;
+  font-weight:bold;
+  min-height:45px;
+}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.quiz-question{
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:12px;
+  margin:13px 0;
+}
+.quiz-question label{font-weight:normal;margin:7px 0}
+.quiz-question input{margin-right:7px}
+footer{
+  text-align:center;
+  background:var(--navy);
+  color:#d5e5f5;
+  padding:25px;
+  font-size:13px;
+}
+.back{
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  padding:11px 18px;
+  border-radius:9px;
+  margin-top:10px;
+}
+.small{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="matematike-klasa-6.html">▦ Matematikë 6</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <span class="tag">TEMA 36 · EKSPLOROJMË</span>
+  <h1>Ndërtimi i këndeve dhe këndet e një trekëndëshi</h1>
+  <p>Eksplorojmë si ndërtohen këndet me këndmatës, si ndryshojnë këndet e një trekëndëshi dhe pse shuma e tyre është gjithmonë 180°.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>1. Situatë e të nxënit</h2>
+  <p>Një arkitekt po projekton çatinë e një shtëpie. Për të krijuar një strukturë të qëndrueshme, ai përdor trekëndësha. Por si mund të sigurohet që këndet e trekëndëshit janë të sakta?</p>
+  <p>Le të hetojmë duke ndërtuar kënde, duke ndryshuar madhësitë e tyre dhe duke kontrolluar marrëdhëniet mes tyre.</p>
+  <div class="note"><strong>Pyetja udhëzuese:</strong> A mund të formojmë një trekëndësh me çfarëdo tri këndesh që zgjedhim?</div>
+</section>
+
+<section class="card">
+  <h2>2. Rezultatet e të nxënit</h2>
+  <div class="grid">
+    <div class="mini">
+      <h3>Niveli bazë</h3>
+      <p>Identifikon këndet dhe përdor këndmatësin për të matur kënde të thjeshta.</p>
+    </div>
+    <div class="mini">
+      <h3>Niveli mesatar</h3>
+      <p>Ndërton kënde me madhësi të dhënë dhe gjen këndin e tretë të trekëndëshit.</p>
+    </div>
+    <div class="mini">
+      <h3>Niveli i avancuar</h3>
+      <p>Arsyeton nëse tri kënde të dhëna mund të formojnë një trekëndësh dhe zgjidh problema me kënde.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Rikujtojmë: si matet një kënd?</h2>
+  <p>Këndi matet në gradë (°). Për ta matur përdorim këndmatësin.</p>
+  <ol>
+    <li>Vendosim qendrën e këndmatësit mbi kulmin e këndit.</li>
+    <li>Vendosim vijën bazë të këndmatësit mbi njërin krah të këndit.</li>
+    <li>Lexojmë numrin ku kalon krahu tjetër.</li>
+  </ol>
+  <div class="grid">
+    <div class="mini"><strong>Kënd i ngushtë</strong><p>Më i vogël se 90°.</p></div>
+    <div class="mini"><strong>Kënd i drejtë</strong><p>Është 90°.</p></div>
+    <div class="mini"><strong>Kënd i gjerë</strong><p>Më i madh se 90° dhe më i vogël se 180°.</p></div>
+    <div class="mini"><strong>Kënd i shtrirë</strong><p>Është 180°.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Simulim: ndërto këndin tënd</h2>
+  <p>Lëviz rrëshqitësin për të ndryshuar madhësinë e këndit. Vëzhgo si hapen ose mbyllen krahët.</p>
+  <label for="angleRange">Madhësia e këndit: <span id="angleValue">60°</span></label>
+  <input id="angleRange" type="range" min="0" max="180" value="60" oninput="drawAngle()">
+  <div class="grid">
+    <div class="mini">
+      <svg id="angleSVG" viewBox="0 0 340 240" role="img" aria-label="Simulim i ndryshimit të një këndi">
+        <line x1="55" y1="185" x2="300" y2="185" stroke="#1677d2" stroke-width="4" stroke-linecap="round"/>
+        <line id="movingRay" x1="55" y1="185" x2="177.5" y2="33" stroke="#e69a30" stroke-width="4" stroke-linecap="round"/>
+        <path id="angleArc" d="" fill="none" stroke="#16845b" stroke-width="3"/>
+        <circle cx="55" cy="185" r="5" fill="#102b50"/>
+        <text x="42" y="207" fill="#102b50" font-size="13">O</text>
+        <text x="305" y="190" fill="#1677d2" font-size="13">A</text>
+        <text id="rayLabel" x="180" y="25" fill="#e69a30" font-size="13">B</text>
+      </svg>
+      <div class="result" id="angleType">Kënd i ngushtë</div>
+    </div>
+    <div class="mini">
+      <h3>Provo këto madhësi</h3>
+      <button class="secondary" onclick="setAngle(30)">30°</button>
+      <button class="secondary" onclick="setAngle(60)">60°</button>
+      <button class="secondary" onclick="setAngle(90)">90°</button>
+      <button class="secondary" onclick="setAngle(120)">120°</button>
+      <button class="secondary" onclick="setAngle(180)">180°</button>
+      <p class="small">Vëzhgo ndryshimin e figurës dhe emërtimin e këndit.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Eksploro:</strong> Çfarë ndodh me këndin kur rrëshqitësi lëviz nga 30° drejt 180°?</div>
+</section>
+
+<section class="card">
+  <h2>5. Veprimtari: ndërto një kënd 75°</h2>
+  <p>Ndiq hapat për të ndërtuar një kënd me madhësi 75°.</p>
+  <ol>
+    <li>Vizato një gjysmëdrejtëz OA.</li>
+    <li>Vendos qendrën e këndmatësit te pika O.</li>
+    <li>Përputh vijën 0° me gjysmëdrejtëzën OA.</li>
+    <li>Gjej shenjën 75° dhe vendos një pikë B.</li>
+    <li>Hiq këndmatësin dhe vizato gjysmëdrejtëzën OB.</li>
+  </ol>
+  <div class="success">Këndi AOB është 75° dhe është kënd i ngushtë.</div>
+  <h3>Kontrollo njohuritë</h3>
+  <p>Një kënd është 75°. Sa gradë duhet të shtojmë për ta bërë kënd të drejtë?</p>
+  <input type="number" id="angleAdd" placeholder="Shkruaj gradët">
+  <button onclick="checkAngleAdd()">Kontrollo</button>
+  <div class="result" id="angleAddResult"></div>
+</section>
+
+<section class="card">
+  <h2>6. Zbulojmë shumën e këndeve të trekëndëshit</h2>
+  <p>Çdo trekëndësh ka tri kënde të brendshme. Kur i mbledhim ato, marrim gjithmonë 180°.</p>
+  <div class="formula">A + B + C = 180°</div>
+  <p>Shembull: Nëse A = 50° dhe B = 60°, atëherë:</p>
+  <p><strong>C = 180° − 50° − 60° = 70°</strong></p>
+  <svg viewBox="0 0 440 245" role="img" aria-label="Trekëndësh me kënde 50, 60 dhe 70 gradë">
+    <polygon points="65,195 365,195 205,35" fill="#e9f5ff" stroke="#1677d2" stroke-width="3"/>
+    <text x="75" y="180" font-size="17" fill="#102b50">50°</text>
+    <text x="320" y="180" font-size="17" fill="#102b50">60°</text>
+    <text x="193" y="65" font-size="17" fill="#16845b">70°</text>
+    <text x="48" y="215" font-size="14">A</text>
+    <text x="370" y="215" font-size="14">B</text>
+    <text x="205" y="25" font-size="14">C</text>
+  </svg>
+  <div class="note">Kjo veti vlen për çdo trekëndësh në gjeometrinë e rrafshit, pavarësisht formës apo madhësisë së tij.</div>
+</section>
+
+<section class="card">
+  <h2>7. Simulim: ndrysho këndet e trekëndëshit</h2>
+  <p>Ndrysho këndin A dhe këndin B. Këndi C llogaritet automatikisht. Të tre këndet duhet të jenë pozitive dhe shuma e tyre duhet të jetë 180°.</p>
+  <div class="grid">
+    <div class="mini">
+      <label for="triA">Këndi A: <span id="triAVal">60°</span></label>
+      <input id="triA" type="range" min="10" max="150" value="60" oninput="updateTriangle()">
+      <label for="triB">Këndi B: <span id="triBVal">60°</span></label>
+      <input id="triB" type="range" min="10" max="150" value="60" oninput="updateTriangle()">
+      <div class="result" id="triCVal">Këndi C: 60°</div>
+    </div>
+    <div class="mini">
+      <svg id="triangleSVG" viewBox="0 0 340 230" role="img" aria-label="Trekëndësh interaktiv">
+        <polygon id="triangleShape" points="35,190 305,190 170,55" fill="#e5f5f1" stroke="#16845b" stroke-width="3"/>
+        <text id="labelA" x="37" y="211" font-size="14" fill="#102b50">A: 60°</text>
+        <text id="labelB" x="240" y="211" font-size="14" fill="#102b50">B: 60°</text>
+        <text id="labelC" x="177" y="48" font-size="14" fill="#16845b">C: 60°</text>
+      </svg>
+      <div class="result" id="triangleType">Trekëndësh këndmprehtë</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="mini">
+      <button class="secondary" onclick="setTriangle(60,60)">Barabrinjës</button>
+      <button class="secondary" onclick="setTriangle(90,45)">Kënddrejtë</button>
+      <button class="secondary" onclick="setTriangle(100,40)">Këndgjerë</button>
+    </div>
+    <div class="mini">
+      <strong>Pyetje për vëzhgim</strong>
+      <p>A mund të kemi dy kënde të drejta në të njëjtin trekëndësh?</p>
+      <p class="small">Provo ta ndryshosh simulimin dhe shpjego përgjigjen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. Hetim: a mund të formojnë këto kënde një trekëndësh?</h2>
+  <p>Shkruaj tri kënde dhe kontrollo nëse mund të jenë këndet e brendshme të një trekëndëshi.</p>
+  <div class="grid">
+    <div class="mini">
+      <label for="testA">Këndi A (°)</label>
+      <input id="testA" type="number" min="1" max="179" value="50">
+      <label for="testB">Këndi B (°)</label>
+      <input id="testB" type="number" min="1" max="179" value="60">
+      <label for="testC">Këndi C (°)</label>
+      <input id="testC" type="number" min="1" max="179" value="70">
+      <button onclick="checkThreeAngles()">Kontrollo trekëndëshin</button>
+      <div class="result" id="threeResult">Shuma: 180°</div>
+    </div>
+    <div class="mini">
+      <h3>Provo kombinimet</h3>
+      <button class="secondary" onclick="fillAngles(60,60,60)">60°, 60°, 60°</button>
+      <button class="secondary" onclick="fillAngles(90,60,30)">90°, 60°, 30°</button>
+      <button class="secondary" onclick="fillAngles(100,50,30)">100°, 50°, 30°</button>
+      <button class="secondary" onclick="fillAngles(90,90,20)">90°, 90°, 20°</button>
+      <button class="secondary" onclick="fillAngles(40,50,80)">40°, 50°, 80°</button>
+    </div>
+  </div>
+  <div class="note"><strong>Kujdes:</strong> Nuk mjafton që shuma të jetë 180°. Secili kënd duhet të jetë më i madh se 0° dhe më i vogël se 180°.</div>
+</section>
+
+<section class="card">
+  <h2>9. Shembuj të zgjidhur</h2>
+
+  <h3>Shembulli 1</h3>
+  <p>Dy kënde të një trekëndëshi janë 45° dhe 65°. Gjej këndin e tretë.</p>
+  <p>Shuma e dy këndeve: 45° + 65° = 110°.</p>
+  <p>Këndi i tretë: 180° − 110° = <strong>70°</strong>.</p>
+
+  <h3>Shembulli 2</h3>
+  <p>Një trekëndësh ka këndet 90° dhe 35°. Gjej këndin e tretë.</p>
+  <p>C = 180° − 90° − 35° = <strong>55°</strong>.</p>
+  <p>Meqë një kënd është 90°, trekëndëshi është kënddrejtë.</p>
+
+  <h3>Shembulli 3</h3>
+  <p>A mund të formohet trekëndësh me këndet 80°, 60° dhe 50°?</p>
+  <p>80° + 60° + 50° = 190°.</p>
+  <p class="warning">Jo. Shuma është 190°, jo 180°, prandaj këto kënde nuk mund të jenë këndet e brendshme të një trekëndëshi.</p>
+
+  <h3>Shembulli 4</h3>
+  <p>Dy kënde të një trekëndëshi janë të barabarta. Këndi i tretë është 40°. Gjej dy këndet e barabarta.</p>
+  <p>180° − 40° = 140°.</p>
+  <p>140° : 2 = <strong>70°</strong>.</p>
+  <p>Pra, këndet janë 70°, 70° dhe 40°.</p>
+</section>
+
+<section class="card">
+  <h2>10. Ushtrime sipas niveleve</h2>
+
+  <h3>Niveli I – Bazë</h3>
+  <ol>
+    <li>Gjej këndin që mungon: 40°, 60°, ___.</li>
+    <li>Gjej këndin që mungon: 90°, 25°, ___.</li>
+    <li>A mund të formohet trekëndësh me këndet 60°, 60° dhe 60°?</li>
+    <li>Sa gradë ka këndi i drejtë?</li>
+  </ol>
+
+  <h3>Niveli II – Mesatar</h3>
+  <ol>
+    <li>Dy kënde të një trekëndëshi janë 72° dhe 48°. Gjej të tretin.</li>
+    <li>Një trekëndësh ka dy kënde të barabarta nga 55°. Gjej këndin e tretë.</li>
+    <li>A mund të formohet trekëndësh me këndet 35°, 65° dhe 80°? Arsyeto.</li>
+    <li>Një trekëndësh kënddrejtë ka një kënd tjetër 28°. Gjej këndin e tretë.</li>
+  </ol>
+
+  <h3>Niveli III – I avancuar</h3>
+  <ol>
+    <li>Këndet e një trekëndëshi janë në raportin 2 : 3 : 4. Gjej madhësinë e secilit kënd.</li>
+    <li>Një kënd është dyfishi i një këndi tjetër. Këndi i tretë është 60°. Gjej tri këndet.</li>
+    <li>Një trekëndësh ka kënde A = x, B = x + 20° dhe C = 2x. Gjej x dhe këndet.</li>
+    <li>Shpjego pse një trekëndësh nuk mund të ketë dy kënde të drejta.</li>
+  </ol>
+  <div class="note"><strong>Këshillë:</strong> Në çdo problem me kënde të trekëndëshit, nis nga barazimi A + B + C = 180°.</div>
+</section>
+
+<section class="card">
+  <h2>11. Test i shkurtër – Kontrollo njohuritë</h2>
+  <form id="quiz">
+    <div class="quiz-question">
+      <strong>1. Sa është shuma e këndeve të brendshme të një trekëndëshi?</strong>
+      <label><input type="radio" name="q1" value="a"> 90°</label>
+      <label><input type="radio" name="q1" value="b"> 180°</label>
+      <label><input type="radio" name="q1" value="c"> 360°</label>
+    </div>
+    <div class="quiz-question">
+      <strong>2. Dy kënde janë 50° dhe 60°. Këndi i tretë është:</strong>
+      <label><input type="radio" name="q2" value="a"> 60°</label>
+      <label><input type="radio" name="q2" value="b"> 70°</label>
+      <label><input type="radio" name="q2" value="c"> 80°</label>
+    </div>
+    <div class="quiz-question">
+      <strong>3. Cila treshe nuk mund të formojë trekëndësh?</strong>
+      <label><input type="radio" name="q3" value="a"> 60°, 60°, 60°</label>
+      <label><input type="radio" name="q3" value="b"> 90°, 45°, 45°</label>
+      <label><input type="radio" name="q3" value="c"> 80°, 70°, 40°</label>
+    </div>
+    <div class="quiz-question">
+      <strong>4. Një trekëndësh kënddrejtë ka një kënd 35°. Këndi i tretë është:</strong>
+      <label><input type="radio" name="q4" value="a"> 45°</label>
+      <label><input type="radio" name="q4" value="b"> 55°</label>
+      <label><input type="radio" name="q4" value="c"> 65°</label>
+    </div>
+    <div class="quiz-question">
+      <strong>5. Nëse dy kënde të trekëndëshit janë 70° dhe 70°, trekëndëshi është:</strong>
+      <label><input type="radio" name="q5" value="a"> Kënddrejtë</label>
+      <label><input type="radio" name="q5" value="b"> Këndgjerë</label>
+      <label><input type="radio" name="q5" value="c"> Këndmprehtë</label>
+    </div>
+    <div class="quiz-question">
+      <strong>6. A mund të ketë trekëndëshi dy kënde të drejta?</strong>
+      <label><input type="radio" name="q6" value="a"> Po, gjithmonë</label>
+      <label><input type="radio" name="q6" value="b"> Jo, sepse shuma do të ishte të paktën 180° pa këndin e tretë</label>
+      <label><input type="radio" name="q6" value="c"> Vetëm në trekëndëshin barabrinjës</label>
+    </div>
+    <button type="button" onclick="gradeQuiz()">Vlerëso testin</button>
+    <button type="reset" class="secondary" onclick="document.getElementById('quizResult').textContent=''">Pastro përgjigjet</button>
+  </form>
+  <div class="result" id="quizResult"></div>
+</section>
+
+<section class="card">
+  <h2>12. Veprimtari praktike: trekëndëshi prej letre</h2>
+  <ol>
+    <li>Vizato dhe prit një trekëndësh prej letre.</li>
+    <li>Shëno tri këndet e tij me A, B dhe C.</li>
+    <li>Priti tri cepat e trekëndëshit.</li>
+    <li>Vendosi tri pjesët pranë njëra-tjetrës, në mënyrë që kulmet e këndeve të takohen.</li>
+    <li>Vëzhgo figurën që formohet.</li>
+  </ol>
+  <p>Tri këndet vendosen së bashku dhe formojnë një kënd të shtrirë, pra 180°.</p>
+  <div class="success"><strong>Përfundim:</strong> Shuma e këndeve të brendshme të çdo trekëndëshi është 180°.</div>
+</section>
+
+<section class="card">
+  <h2>13. Detyrë shtëpie</h2>
+  <h3>Niveli bazë</h3>
+  <ol>
+    <li>Gjej këndin e tretë kur dy këndet janë 30° dhe 80°.</li>
+    <li>Gjej këndin e tretë kur dy këndet janë 90° dhe 40°.</li>
+  </ol>
+  <h3>Niveli mesatar</h3>
+  <ol>
+    <li>Këndet e një trekëndëshi janë x, x + 30° dhe x + 60°. Gjej këndet.</li>
+    <li>Një trekëndësh ka dy kënde të barabarta dhe këndi i tretë është 36°. Gjej dy këndet e tjera.</li>
+  </ol>
+  <h3>Niveli i avancuar</h3>
+  <ol>
+    <li>Këndet e një trekëndëshi janë në raportin 3 : 4 : 5. Gjej këndet.</li>
+    <li>Një trekëndësh ka këndet x + 10°, 2x dhe 3x − 10°. Gjej x dhe madhësitë e këndeve.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>14. Vetëvlerësim</h2>
+  <p>Shëno çfarë arrite të bësh:</p>
+  <label><input type="checkbox"> Mat një kënd me këndmatës.</label>
+  <label><input type="checkbox"> Ndërtoj një kënd me madhësi të caktuar.</label>
+  <label><input type="checkbox"> Përdor shumën 180° për të gjetur këndin që mungon.</label>
+  <label><input type="checkbox"> Kontrolloj nëse tri kënde mund të formojnë trekëndësh.</label>
+  <label><input type="checkbox"> Shpjegoj pse shuma e këndeve të trekëndëshit është 180°.</label>
+</section>
+
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë – Klasa 6</a>
+
+</main>
+
+<footer>
+  EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function drawAngle(){
+  const deg=Number(document.getElementById('angleRange').value);
+  document.getElementById('angleValue').textContent=deg+'°';
+  const cx=55,cy=185,r=175;
+  const rad=deg*Math.PI/180;
+  const x=cx+r*Math.cos(rad);
+  const y=cy-r*Math.sin(rad);
+  document.getElementById('movingRay').setAttribute('x2',x);
+  document.getElementById('movingRay').setAttribute('y2',y);
+
+  const arcR=42;
+  const ax=cx+arcR;
+  const ay=cy;
+  const bx=cx+arcR*Math.cos(rad);
+  const by=cy-arcR*Math.sin(rad);
+  const large=deg>180?1:0;
+  document.getElementById('angleArc').setAttribute(
+    'd',deg===0?'':`M ${ax} ${ay} A ${arcR} ${arcR} 0 ${large} 0 ${bx} ${by}`
+  );
+  document.getElementById('rayLabel').setAttribute('x',Math.min(310,x+5));
+  document.getElementById('rayLabel').setAttribute('y',Math.max(18,y-8));
+
+  let type='Kënd i ngushtë';
+  if(deg===0) type='Kënd zero';
+  else if(deg===90) type='Kënd i drejtë';
+  else if(deg===180) type='Kënd i shtrirë';
+  else if(deg>90) type='Kënd i gjerë';
+  document.getElementById('angleType').textContent='Madhësia: '+deg+'° · '+type;
+}
+function setAngle(v){
+  document.getElementById('angleRange').value=v;
+  drawAngle();
+}
+function checkAngleAdd(){
+  const v=Number(document.getElementById('angleAdd').value);
+  const out=document.getElementById('angleAddResult');
+  if(document.getElementById('angleAdd').value===''){
+    out.textContent='Shkruaj një përgjigje.';
+  }else if(v===15){
+    out.textContent='Saktë! 75° + 15° = 90°.';
+  }else{
+    out.textContent='Provo përsëri. Llogarit 90° − 75°.';
+  }
+}
+function trianglePoints(A,B){
+  const left=35,right=305,baseY=190;
+  const base=right-left;
+  const ar=A*Math.PI/180;
+  const br=B*Math.PI/180;
+  const x=left+(base*Math.tan(br))/(Math.tan(ar)+Math.tan(br));
+  const h=(x-left)*Math.tan(ar);
+  return `${left},${baseY} ${right},${baseY} ${x},${baseY-h}`;
+}
+function updateTriangle(){
+  const A=Number(document.getElementById('triA').value);
+  const B=Number(document.getElementById('triB').value);
+  const C=180-A-B;
+  document.getElementById('triAVal').textContent=A+'°';
+  document.getElementById('triBVal').textContent=B+'°';
+  document.getElementById('triCVal').textContent='Këndi C: '+C+'°';
+  document.getElementById('labelA').textContent='A: '+A+'°';
+  document.getElementById('labelB').textContent='B: '+B+'°';
+  document.getElementById('labelC').textContent='C: '+C+'°';
+  if(C<=0){
+    document.getElementById('triangleType').textContent='Këto dy kënde nuk krijojnë trekëndësh: shuma duhet të jetë më e vogël se 180°.';
+    document.getElementById('triangleShape').setAttribute('opacity','0.2');
+    return;
+  }
+  document.getElementById('triangleShape').setAttribute('opacity','1');
+  document.getElementById('triangleShape').setAttribute('points',trianglePoints(A,B));
+  let type='Trekëndësh këndmprehtë';
+  if(A===90||B===90||C===90) type='Trekëndësh kënddrejtë';
+  else if(A>90||B>90||C>90) type='Trekëndësh këndgjerë';
+  document.getElementById('triangleType').textContent=type;
+}
+function setTriangle(A,B){
+  document.getElementById('triA').value=A;
+  document.getElementById('triB').value=B;
+  updateTriangle();
+}
+function fillAngles(A,B,C){
+  document.getElementById('testA').value=A;
+  document.getElementById('testB').value=B;
+  document.getElementById('testC').value=C;
+  checkThreeAngles();
+}
+function checkThreeAngles(){
+  const fields=['testA','testB','testC'];
+  const vals=fields.map(id=>Number(document.getElementById(id).value));
+  const out=document.getElementById('threeResult');
+  if(fields.some(id=>document.getElementById(id).value.trim()==='')){
+    out.textContent='Plotëso të tria vlerat.';
+    return;
+  }
+  if(vals.some(v=>!Number.isFinite(v)||v<=0||v>=180)){
+    out.textContent='Secili kënd duhet të jetë më i madh se 0° dhe më i vogël se 180°.';
+    return;
+  }
+  const sum=vals.reduce((a,b)=>a+b,0);
+  if(sum===180){
+    out.textContent='Saktë! Shuma është 180°. Këto kënde mund të formojnë një trekëndësh.';
+  }else{
+    out.textContent='Shuma është '+sum+'°. Nuk mund të formojnë trekëndësh, sepse shuma duhet të jetë 180°.';
+  }
+}
+function gradeQuiz(){
+  const answers={q1:'b',q2:'b',q3:'c',q4:'b',q5:'c',q6:'b'};
+  let score=0,answered=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected){
+      answered++;
+      if(selected.value===answers[q]) score++;
+    }
+  }
+  const out=document.getElementById('quizResult');
+  if(answered<6){
+    out.textContent='Ke plotësuar '+answered+' nga 6 pyetje. Plotëso testin për të marrë vlerësimin.';
+    return;
+  }
+  out.textContent='Rezultati: '+score+'/6 përgjigje të sakta ('+(score*100/6).toFixed(0)+'%). '+
+    (score===6?'Shkëlqyeshëm!':score>=4?'Punë e mirë! Rishiko pyetjet e pasakta.':'Rikthehu te shpjegimi dhe provo përsëri.');
+}
+drawAngle();
+updateTriangle();
+</script>
+</body>
+</html>
