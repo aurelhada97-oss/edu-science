@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Përmbledhim shumëzimin dhe pjesëtimin. Rregulla, shembuj të zgjidhur, problema dhe test sipas niveleve.">
+<title>Shumëzimi dhe pjesëtimi – Përmbledhim | EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f1f6fc;
+ --text:#26384d;
+ --muted:#65778b;
+ --green:#16845b;
+ --orange:#e58a22;
+ --red:#d94b4b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+nav a{
+ color:white;text-decoration:none;
+ margin-left:16px;font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#145c9e,#1677d2);
+ color:white;padding:45px 7%;
+ position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"×  ÷  +  −";
+ position:absolute;right:5%;top:25px;
+ font-size:65px;font-weight:bold;
+ color:rgba(255,255,255,.12);
+ transform:rotate(-12deg);
+}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:10px 0}
+.hero p{max-width:780px;color:#e3efff;font-size:17px}
+.tag{
+ display:inline-block;background:#dff8f4;color:#08796d;
+ padding:5px 12px;border-radius:20px;
+ font-size:13px;font-weight:bold;
+}
+.container{max-width:1100px;margin:auto;padding:28px 18px}
+.card{
+ background:white;border-radius:16px;
+ padding:24px;margin-bottom:22px;
+ box-shadow:0 8px 25px rgba(16,43,80,.08);
+}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#145c9e;margin-top:22px}
+.formula{
+ background:#eaf4ff;border-left:5px solid var(--blue);
+ border-radius:9px;padding:14px;margin:14px 0;
+ font-size:19px;font-weight:bold;text-align:center;
+}
+.example{
+ background:#f7faff;border:1px solid #dce8f5;
+ border-radius:12px;padding:16px;margin:14px 0;
+}
+.step{
+ background:white;border-left:4px solid var(--cyan);
+ padding:9px 13px;margin:9px 0;border-radius:5px;
+}
+.note{
+ background:#fff7e9;border-left:5px solid var(--orange);
+ padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.success{
+ background:#eaf8f0;border-left:5px solid var(--green);
+ padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+ gap:15px;
+}
+.level{
+ background:#f8fbff;border-radius:12px;
+ padding:17px;border-top:5px solid var(--cyan);
+}
+.level.medium{border-color:var(--blue)}
+.level.hard{border-color:var(--orange)}
+button{
+ border:0;background:var(--blue);color:white;
+ padding:11px 17px;border-radius:8px;
+ cursor:pointer;font-weight:bold;margin:5px 3px;
+}
+button:hover{filter:brightness(.92)}
+button.green{background:var(--green)}
+button.dark{background:var(--navy)}
+input[type="text"]{
+ padding:10px;border:1px solid #bdccdc;
+ border-radius:7px;width:170px;font-size:16px;
+}
+.answer{
+ display:none;background:#eaf8f0;
+ padding:12px;border-radius:8px;margin-top:10px;
+}
+.quiz-question{
+ padding:14px 0;border-bottom:1px solid #e1e8f0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.result{
+ background:#eaf4ff;border-radius:9px;
+ padding:14px;margin-top:15px;font-weight:bold;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #d6e1ed;padding:10px;text-align:center}
+th{background:#eaf4ff;color:var(--navy)}
+footer{
+ background:var(--navy);color:white;
+ text-align:center;padding:22px;margin-top:25px;
+}
+.back{
+ display:inline-block;text-decoration:none;
+ color:white;background:var(--green);
+ padding:12px 18px;border-radius:9px;font-weight:bold;
+}
+@media(max-width:600px){
+ header{padding:14px 5%}
+ nav a{margin:4px 8px 4px 0;display:inline-block}
+ .hero{padding:34px 6%}
+ .card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <span class="tag">MATEMATIKË • KLASA 6 • TEMA 25</span>
+ <h1>Shumëzimi dhe pjesëtimi – Përmbledhim</h1>
+ <p>
+  Rikujtojmë rregullat, lidhjet dhe vetitë e shumëzimit e pjesëtimit.
+  Zgjidhim ushtrime dhe problema që na ndihmojnë të përdorim njohuritë
+  matematikore në situata të ndryshme.
+ </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Situata e të nxënit</h2>
+ <p>
+  Një shkollë porosit 24 kuti me fletore. Në çdo kuti ka 18 fletore.
+  Fletoret do të shpërndahen në mënyrë të barabartë te 36 nxënës.
+ </p>
+ <p><b>Pyetjet:</b></p>
+ <ol>
+  <li>Sa fletore janë porositur gjithsej?</li>
+  <li>Sa fletore merr secili nxënës?</li>
+  <li>Si mund ta kontrollojmë rezultatin?</li>
+ </ol>
+ <div class="formula">24 × 18 = 432</div>
+ <div class="formula">432 : 36 = 12</div>
+ <div class="success">
+  Janë porositur 432 fletore dhe secili nxënës merr 12 fletore.
+ </div>
+
+ <h3>Rezultatet e të nxënit</h3>
+ <ul>
+  <li><b>Niveli bazë:</b> Kryen shumëzime dhe pjesëtime me numra natyrorë e dhjetorë.</li>
+  <li><b>Niveli mesatar:</b> Përdor vetitë e veprimeve dhe zbaton radhën e veprimeve.</li>
+  <li><b>Niveli i avancuar:</b> Zgjidh problema me disa veprime dhe argumenton zgjidhjen.</li>
+ </ul>
+</section>
+
+<section class="card">
+ <h2>1. Rikujtojmë shumëzimin</h2>
+ <p>
+  Shumëzimi është veprim matematikor që mund të paraqesë mbledhjen
+  e përsëritur të të njëjtit numër.
+ </p>
+ <div class="formula">5 × 4 = 5 + 5 + 5 + 5 = 20</div>
+
+ <h3>Vetitë e shumëzimit</h3>
+
+ <div class="example">
+  <b>1. Vetia e ndërrimit të faktorëve</b>
+  <p>Ndërrimi i vendit të faktorëve nuk e ndryshon prodhimin.</p>
+  <div class="formula">7 × 8 = 8 × 7 = 56</div>
+ </div>
+
+ <div class="example">
+  <b>2. Vetia e shoqërimit</b>
+  <p>Mund të ndryshojmë grupimin e faktorëve.</p>
+  <div class="formula">(2 × 5) × 4 = 2 × (5 × 4) = 40</div>
+ </div>
+
+ <div class="example">
+  <b>3. Vetia e shpërndarjes</b>
+  <p>Shumëzimi shpërndahet ndaj mbledhjes ose zbritjes.</p>
+  <div class="formula">6 × (10 + 3) = 6 × 10 + 6 × 3 = 78</div>
+ </div>
+
+ <div class="example">
+  <b>4. Elementi njësi</b>
+  <div class="formula">a × 1 = a</div>
+  <p>Çdo numër i shumëzuar me 1 jep po atë numër.</p>
+ </div>
+
+ <div class="example">
+  <b>5. Vetia e zeros</b>
+  <div class="formula">a × 0 = 0</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Rikujtojmë pjesëtimin</h2>
+ <p>
+  Pjesëtimi përdoret për të ndarë një sasi në pjesë të barabarta
+  ose për të gjetur sa herë përmbahet një numër te një numër tjetër.
+ </p>
+ <div class="formula">36 : 6 = 6</div>
+
+ <h3>Lidhja ndërmjet shumëzimit dhe pjesëtimit</h3>
+ <p>
+  Shumëzimi dhe pjesëtimi janë veprime të kundërta.
+ </p>
+ <div class="formula">8 × 6 = 48</div>
+ <div class="formula">48 : 6 = 8</div>
+ <div class="formula">48 : 8 = 6</div>
+
+ <h3>Kontrolli i pjesëtimit</h3>
+ <div class="formula">
+  Herësi × Pjesëtuesi + Mbetja = I pjesëtueshmi
+ </div>
+ <div class="example">
+  <b>Shembull:</b> 53 : 8 = 6 me mbetje 5.
+  <div class="formula">6 × 8 + 5 = 53</div>
+  <p>Kontrolli është i saktë.</p>
+ </div>
+
+ <div class="note">
+  Mbetja duhet të jetë gjithmonë më e vogël se pjesëtuesi.
+  Në këtë shembull, 5 është më e vogël se 8.
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Shumëzimi dhe pjesëtimi i numrave dhjetorë</h2>
+
+ <h3>Shumëzimi i numrave dhjetorë</h3>
+ <p>
+  Shumëzojmë numrat sikur të ishin numra natyrorë. Pastaj vendosim
+  presjen dhjetore në prodhim duke numëruar shifrat dhjetore të
+  të dy faktorëve gjithsej.
+ </p>
+ <div class="example">
+  <b>Shembull:</b> 2,4 × 1,5
+  <div class="step">24 × 15 = 360</div>
+  <div class="step">Të dy faktorët kanë gjithsej dy shifra dhjetore.</div>
+  <div class="formula">2,4 × 1,5 = 3,60 = 3,6</div>
+ </div>
+
+ <h3>Pjesëtimi i numrave dhjetorë</h3>
+ <p>
+  Kur pjesëtuesi është numër dhjetor, shumëzojmë të dy numrat
+  me 10, 100 ose 1000, në mënyrë që pjesëtuesi të bëhet numër i plotë.
+ </p>
+ <div class="example">
+  <b>Shembull:</b> 7,2 : 0,3
+  <div class="step">Shumëzojmë të dy numrat me 10.</div>
+  <div class="step">72 : 3 = 24.</div>
+  <div class="formula">7,2 : 0,3 = 24</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Rendi i veprimeve</h2>
+ <p>
+  Kur një shprehje përmban disa veprime, duhet të respektojmë radhën
+  e kryerjes së tyre.
+ </p>
+ <ol>
+  <li>Së pari kryejmë veprimet brenda kllapave.</li>
+  <li>Pastaj kryejmë shumëzimin dhe pjesëtimin, nga e majta në të djathtë.</li>
+  <li>Në fund kryejmë mbledhjen dhe zbritjen, nga e majta në të djathtë.</li>
+ </ol>
+
+ <div class="example">
+  <b>Shembulli 1:</b>
+  <div class="formula">18 + 4 × 5</div>
+  <div class="step">Së pari: 4 × 5 = 20.</div>
+  <div class="step">Pastaj: 18 + 20 = 38.</div>
+  <div class="formula">Përgjigjja: 38</div>
+ </div>
+
+ <div class="example">
+  <b>Shembulli 2:</b>
+  <div class="formula">(18 + 4) × 5</div>
+  <div class="step">Së pari: 18 + 4 = 22.</div>
+  <div class="step">Pastaj: 22 × 5 = 110.</div>
+  <div class="formula">Përgjigjja: 110</div>
+ </div>
+
+ <div class="example">
+  <b>Shembulli 3:</b>
+  <div class="formula">48 : 6 × 3 + 7</div>
+  <div class="step">48 : 6 = 8.</div>
+  <div class="step">8 × 3 = 24.</div>
+  <div class="step">24 + 7 = 31.</div>
+  <div class="formula">Përgjigjja: 31</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Eksplorojmë me kalkulator</h2>
+ <p>
+  Përdor kalkulatorin për të kontrolluar shumëzimin ose pjesëtimin
+  e numrave dhjetorë.
+ </p>
+
+ <div class="grid">
+  <div>
+   <label for="numberA"><b>Numri i parë</b></label><br>
+   <input type="text" id="numberA" value="12,5">
+  </div>
+  <div>
+   <label for="numberB"><b>Numri i dytë</b></label><br>
+   <input type="text" id="numberB" value="0,5">
+  </div>
+  <div>
+   <label for="operation"><b>Veprimi</b></label><br>
+   <select id="operation">
+    <option value="multiply">Shumëzim</option>
+    <option value="divide">Pjesëtim</option>
+   </select>
+  </div>
+ </div>
+
+ <button onclick="calculate()">Llogarit</button>
+ <div id="calculatorResult" class="result" aria-live="polite">
+  Rezultati do të shfaqet këtu.
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Shembuj të zgjidhur hap pas hapi</h2>
+
+ <div class="example">
+  <h3>Shembulli 1</h3>
+  <p>Kryejmë: 125 × 24</p>
+  <div class="step">125 × 20 = 2500.</div>
+  <div class="step">125 × 4 = 500.</div>
+  <div class="step">2500 + 500 = 3000.</div>
+  <div class="formula">125 × 24 = 3000</div>
+ </div>
+
+ <div class="example">
+  <h3>Shembulli 2</h3>
+  <p>Kryejmë: 936 : 24</p>
+  <div class="step">24 × 30 = 720.</div>
+  <div class="step">936 − 720 = 216.</div>
+  <div class="step">24 × 9 = 216.</div>
+  <div class="step">30 + 9 = 39.</div>
+  <div class="formula">936 : 24 = 39</div>
+ </div>
+
+ <div class="example">
+  <h3>Shembulli 3</h3>
+  <p>Kryejmë: 3,6 × 2,5</p>
+  <div class="step">36 × 25 = 900.</div>
+  <div class="step">Gjithsej kemi dy shifra dhjetore.</div>
+  <div class="formula">3,6 × 2,5 = 9,00 = 9</div>
+ </div>
+
+ <div class="example">
+  <h3>Shembulli 4</h3>
+  <p>Kryejmë: 14,4 : 0,6</p>
+  <div class="step">Shumëzojmë të dy numrat me 10.</div>
+  <div class="step">144 : 6 = 24.</div>
+  <div class="formula">14,4 : 0,6 = 24</div>
+ </div>
+
+ <div class="example">
+  <h3>Shembulli 5 – Shprehje me disa veprime</h3>
+  <p>Kryejmë: 6,5 + 2,5 × 4 − 3</p>
+  <div class="step">Së pari: 2,5 × 4 = 10.</div>
+  <div class="step">Pastaj: 6,5 + 10 − 3.</div>
+  <div class="step">16,5 − 3 = 13,5.</div>
+  <div class="formula">Përgjigjja: 13,5</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>7. Probleme të zgjidhura</h2>
+
+ <div class="example">
+  <h3>Problemi 1 – Shpërndarja e librave</h3>
+  <p>
+   Një bibliotekë ka 15 rafte. Në çdo raft vendosen nga 28 libra.
+   Sa libra janë gjithsej?
+  </p>
+  <div class="formula">15 × 28 = 420</div>
+  <b>Përgjigje:</b> Biblioteka ka 420 libra.
+ </div>
+
+ <div class="example">
+  <h3>Problemi 2 – Ndarja e barabartë</h3>
+  <p>
+   864 fletore ndahen në mënyrë të barabartë në 24 klasa.
+   Sa fletore merr secila klasë?
+  </p>
+  <div class="formula">864 : 24 = 36</div>
+  <b>Përgjigje:</b> Secila klasë merr 36 fletore.
+ </div>
+
+ <div class="example">
+  <h3>Problemi 3 – Blerja e frutave</h3>
+  <p>
+   Një kilogram mollë kushton 1,8 euro. Sa paguajmë për 3,5 kg?
+  </p>
+  <div class="formula">1,8 × 3,5 = 6,30</div>
+  <b>Përgjigje:</b> Paguajmë 6,30 euro.
+ </div>
+
+ <div class="example">
+  <h3>Problemi 4 – Ndarja e lëngut</h3>
+  <p>
+   Në një enë ka 18,75 litra lëng. Ai ndahet në shishe me nga
+   0,75 litra. Sa shishe mbushen?
+  </p>
+  <div class="formula">18,75 : 0,75 = 1875 : 75 = 25</div>
+  <b>Përgjigje:</b> Mbushen 25 shishe.
+ </div>
+
+ <div class="example">
+  <h3>Problemi 5 – Planifikimi i shpenzimeve</h3>
+  <p>
+   Një nxënës blen 4 fletore me nga 1,25 euro dhe 3 lapsa me nga
+   0,80 euro. Sa paguan gjithsej?
+  </p>
+  <div class="step">Fletoret: 4 × 1,25 = 5 euro.</div>
+  <div class="step">Lapsat: 3 × 0,80 = 2,40 euro.</div>
+  <div class="step">Gjithsej: 5 + 2,40 = 7,40 euro.</div>
+  <div class="formula">Përgjigjja: 7,40 euro</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Ushtrime sipas niveleve të vështirësisë</h2>
+ <p>
+  Zgjidhi ushtrimet në fletore. Shkruaj hapat e zgjidhjes dhe jo vetëm
+  rezultatin përfundimtar.
+ </p>
+
+ <div class="grid">
+
+  <div class="level">
+   <h3>Niveli I – Bazë</h3>
+   <p><b>1.</b> 36 × 8 = ?</p>
+   <p><b>2.</b> 144 : 12 = ?</p>
+   <p><b>3.</b> 2,4 × 3 = ?</p>
+   <p><b>4.</b> 8,4 : 0,2 = ?</p>
+   <p><b>5.</b> 125 × 4 = ?</p>
+   <p><b>6.</b> 96 : 8 = ?</p>
+   <p><b>7.</b> 1,5 × 4 = ?</p>
+   <p><b>8.</b> 6,4 : 0,8 = ?</p>
+   <button onclick="toggleAnswer('basic')">Shfaq zgjidhjet</button>
+   <div class="answer" id="basic">
+    1. 288<br>
+    2. 12<br>
+    3. 7,2<br>
+    4. 42<br>
+    5. 500<br>
+    6. 12<br>
+    7. 6<br>
+    8. 8
+   </div>
+  </div>
+
+  <div class="level medium">
+   <h3>Niveli II – Mesatar</h3>
+   <p><b>1.</b> 245 × 16 = ?</p>
+   <p><b>2.</b> 936 : 18 = ?</p>
+   <p><b>3.</b> 4,8 × 2,5 = ?</p>
+   <p><b>4.</b> 7,5 : 0,25 = ?</p>
+   <p><b>5.</b> 18,6 × 1,2 = ?</p>
+   <p><b>6.</b> 15,75 : 1,5 = ?</p>
+   <p><b>7.</b> 24 × (15 + 5) = ?</p>
+   <p><b>8.</b> 180 : 6 × 2 = ?</p>
+   <button onclick="toggleAnswer('medium')">Shfaq zgjidhjet</button>
+   <div class="answer" id="medium">
+    1. 3920<br>
+    2. 52<br>
+    3. 12<br>
+    4. 30<br>
+    5. 22,32<br>
+    6. 10,5<br>
+    7. 480<br>
+    8. 60
+   </div>
+  </div>
+
+  <div class="level hard">
+   <h3>Niveli III – I avancuar</h3>
+   <p><b>1.</b> 125 × 36 − 750 = ?</p>
+   <p><b>2.</b> 1440 : (12 × 5) = ?</p>
+   <p><b>3.</b> 12,5 × 3,6 = ?</p>
+   <p><b>4.</b> 28,8 : 0,24 = ?</p>
+   <p><b>5.</b> 45,6 : 1,2 + 8,5 = ?</p>
+   <p><b>6.</b> (16,8 − 4,8) : 0,6 = ?</p>
+   <p><b>7.</b> 2,5 × (8,4 + 3,6) = ?</p>
+   <p><b>8.</b> 2500 : 24 = ? Jep përgjigjen me mbetje.</p>
+   <button onclick="toggleAnswer('hard')">Shfaq zgjidhjet</button>
+   <div class="answer" id="hard">
+    1. 4500 − 750 = <b>3750</b><br>
+    2. 1440 : 60 = <b>24</b><br>
+    3. <b>45</b><br>
+    4. 2880 : 24 = <b>120</b><br>
+    5. 38 + 8,5 = <b>46,5</b><br>
+    6. 12 : 0,6 = <b>20</b><br>
+    7. 2,5 × 12 = <b>30</b><br>
+    8. 24 × 104 = 2496, prandaj <b>104 me mbetje 4</b>.
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Test përmbledhës – Shumëzimi dhe pjesëtimi</h2>
+ <p>
+  Testi përmban 15 pyetje. Çdo pyetje vlen 2 pikë.
+  Pikët maksimale janë 30.
+ </p>
+
+ <form id="test">
+
+ <h3>Niveli I – Njohuri bazë</h3>
+
+ <div class="quiz-question">
+  <b>1. Sa është 25 × 12?</b>
+  <label><input type="radio" name="q1" value="a"> A) 250</label>
+  <label><input type="radio" name="q1" value="b"> B) 300</label>
+  <label><input type="radio" name="q1" value="c"> C) 350</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>2. Sa është 144 : 12?</b>
+  <label><input type="radio" name="q2" value="a"> A) 12</label>
+  <label><input type="radio" name="q2" value="b"> B) 14</label>
+  <label><input type="radio" name="q2" value="c"> C) 16</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>3. Sa është 2,5 × 4?</b>
+  <label><input type="radio" name="q3" value="a"> A) 1</label>
+  <label><input type="radio" name="q3" value="b"> B) 8</label>
+  <label><input type="radio" name="q3" value="c"> C) 10</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>4. Sa është 6,4 : 0,8?</b>
+  <label><input type="radio" name="q4" value="a"> A) 0,8</label>
+  <label><input type="radio" name="q4" value="b"> B) 8</label>
+  <label><input type="radio" name="q4" value="c"> C) 80</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>5. Cili është rezultati i 53 : 8?</b>
+  <label><input type="radio" name="q5" value="a"> A) 6 me mbetje 5</label>
+  <label><input type="radio" name="q5" value="b"> B) 7 me mbetje 1</label>
+  <label><input type="radio" name="q5" value="c"> C) 5 me mbetje 6</label>
+ </div>
+
+ <h3>Niveli II – Zbatim</h3>
+
+ <div class="quiz-question">
+  <b>6. Sa është 3,6 × 2,5?</b>
+  <label><input type="radio" name="q6" value="a"> A) 8</label>
+  <label><input type="radio" name="q6" value="b"> B) 9</label>
+  <label><input type="radio" name="q6" value="c"> C) 9,5</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>7. Sa është 7,5 : 0,25?</b>
+  <label><input type="radio" name="q7" value="a"> A) 3</label>
+  <label><input type="radio" name="q7" value="b"> B) 25</label>
+  <label><input type="radio" name="q7" value="c"> C) 30</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>8. Sa është 18 + 4 × 5?</b>
+  <label><input type="radio" name="q8" value="a"> A) 110</label>
+  <label><input type="radio" name="q8" value="b"> B) 38</label>
+  <label><input type="radio" name="q8" value="c"> C) 90</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>9. Cila barazi tregon vetinë e ndërrimit të faktorëve?</b>
+  <label><input type="radio" name="q9" value="a"> A) 7 × 8 = 8 × 7</label>
+  <label><input type="radio" name="q9" value="b"> B) 7 × 0 = 7</label>
+  <label><input type="radio" name="q9" value="c"> C) 7 + 8 = 7 × 8</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>10. Si kontrollohet pjesëtimi 72 : 8 = 9?</b>
+  <label><input type="radio" name="q10" value="a"> A) 72 + 8 = 9</label>
+  <label><input type="radio" name="q10" value="b"> B) 9 × 8 = 72</label>
+  <label><input type="radio" name="q10" value="c"> C) 72 × 9 = 8</label>
+ </div>
+
+ <h3>Niveli III – Arsyetim dhe problematika</h3>
+
+ <div class="quiz-question">
+  <b>11. Sa është 125 × 36 − 750?</b>
+  <label><input type="radio" name="q11" value="a"> A) 3750</label>
+  <label><input type="radio" name="q11" value="b"> B) 4500</label>
+  <label><input type="radio" name="q11" value="c"> C) 5250</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>12. Sa është 28,8 : 0,24?</b>
+  <label><input type="radio" name="q12" value="a"> A) 12</label>
+  <label><input type="radio" name="q12" value="b"> B) 120</label>
+  <label><input type="radio" name="q12" value="c"> C) 1200</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>13. Një shkollë blen 18 kuti me nga 24 lapsa. Sa lapsa blen gjithsej?</b>
+  <label><input type="radio" name="q13" value="a"> A) 412</label>
+  <label><input type="radio" name="q13" value="b"> B) 432</label>
+  <label><input type="radio" name="q13" value="c"> C) 442</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>14. 15,75 litra lëng ndahen në shishe me nga 0,75 litra. Sa shishe mbushen?</b>
+  <label><input type="radio" name="q14" value="a"> A) 20</label>
+  <label><input type="radio" name="q14" value="b"> B) 21</label>
+  <label><input type="radio" name="q14" value="c"> C) 22</label>
+ </div>
+
+ <div class="quiz-question">
+  <b>15. Sa është (16,8 − 4,8) : 0,6?</b>
+  <label><input type="radio" name="q15" value="a"> A) 2</label>
+  <label><input type="radio" name="q15" value="b"> B) 20</label>
+  <label><input type="radio" name="q15" value="c"> C) 200</label>
+ </div>
+
+ <button type="button" class="green" onclick="gradeTest()">Përfundo testin</button>
+ <button type="reset" class="dark" onclick="document.getElementById('testResult').innerHTML=''">Rifillo testin</button>
+
+ </form>
+
+ <div id="testResult" class="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2>10. Vlerësimi sipas pikëve</h2>
+ <table>
+  <tr><th>Pikët</th><th>Vlerësimi orientues</th></tr>
+  <tr><td>27–30</td><td>Shkëlqyeshëm</td></tr>
+  <tr><td>23–26</td><td>Shumë mirë</td></tr>
+  <tr><td>18–22</td><td>Mirë</td></tr>
+  <tr><td>15–17</td><td>Mjaftueshëm</td></tr>
+  <tr><td>0–14</td><td>Nevojitet përforcim</td></tr>
+ </table>
+ <p>
+  Ky është vlerësim orientues për vetëkontroll. Mësuesi mund ta përshtatë
+  sipas kritereve të vlerësimit të përdorura në klasë.
+ </p>
+</section>
+
+<section class="card">
+ <h2>11. Përmbledhje – Çfarë duhet të mbajmë mend?</h2>
+ <ul>
+  <li>Shumëzimi dhe pjesëtimi janë veprime të kundërta.</li>
+  <li>Shumëzimi ka vetinë e ndërrimit dhe të shoqërimit të faktorëve.</li>
+  <li>Shumëzimi shpërndahet ndaj mbledhjes dhe zbritjes.</li>
+  <li>Për pjesëtimin me mbetje përdorim kontrollin: herësi × pjesëtuesi + mbetja.</li>
+  <li>Në shumëzimin e numrave dhjetorë vendosim presjen duke numëruar shifrat dhjetore të faktorëve.</li>
+  <li>Në pjesëtimin me pjesëtues dhjetor, shumëzojmë të dy numrat me të njëjtin numër të përshtatshëm.</li>
+  <li>Në shprehjet me disa veprime respektojmë radhën e veprimeve.</li>
+  <li>Në problema zgjedhim veprimin e duhur dhe interpretojmë përgjigjen.</li>
+ </ul>
+ <div class="success">
+  <b>Synimi ynë:</b> Të mos mësojmë vetëm rregullat përmendësh,
+  por të kuptojmë kur dhe pse i përdorim ato.
+ </div>
+</section>
+
+<section class="card">
+ <h2>Detyrë për përforcim</h2>
+ <ol>
+  <li>Krijo tri ushtrime me shumëzim të numrave dhjetorë dhe zgjidhi.</li>
+  <li>Krijo tri ushtrime me pjesëtim të numrave dhjetorë.</li>
+  <li>Shkruaj një shprehje që përmban mbledhje, shumëzim dhe pjesëtim. Zgjidhe duke respektuar radhën e veprimeve.</li>
+  <li>Krijo një problem nga jeta e përditshme që kërkon të paktën dy veprime matematikore.</li>
+ </ol>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+ <a class="back" href="matematike-klasa-6.html">← Kthehu në Matematikë – Klasa 6</a>
+</div>
+
+</main>
+
+<footer>
+ <b>EDU SCIENCE</b><br>
+ Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function toggleAnswer(id){
+ const element=document.getElementById(id);
+ element.style.display=element.style.display==="block"?"none":"block";
+}
+
+function parseDecimal(value){
+ return Number(value.trim().replace(",","."));
+}
+
+function calculate(){
+ const a=parseDecimal(document.getElementById("numberA").value);
+ const b=parseDecimal(document.getElementById("numberB").value);
+ const operation=document.getElementById("operation").value;
+ const output=document.getElementById("calculatorResult");
+
+ if(!Number.isFinite(a)||!Number.isFinite(b)){
+  output.textContent="Ju lutem vendosni numra të vlefshëm.";
+  return;
+ }
+
+ if(operation==="divide" && b===0){
+  output.textContent="Pjesëtimi me zero nuk lejohet.";
+  return;
+ }
+
+ const result=operation==="multiply"?a*b:a/b;
+ const symbol=operation==="multiply"?"×":":";
+
+ output.innerHTML=
+  "<b>"+a+" "+symbol+" "+b+" = "+
+  Number(result.toFixed(10))+"</b>";
+}
+
+function gradeTest(){
+ const correct={
+  q1:"b",q2:"a",q3:"c",q4:"b",q5:"a",
+  q6:"b",q7:"c",q8:"b",q9:"a",q10:"b",
+  q11:"a",q12:"b",q13:"b",q14:"b",q15:"b"
+ };
+
+ let score=0;
+ let unanswered=0;
+
+ for(let i=1;i<=15;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===correct["q"+i]){
+   score+=2;
+  }
+ }
+
+ const output=document.getElementById("testResult");
+
+ if(unanswered>0){
+  output.innerHTML="Ke lënë pa plotësuar "+unanswered+
+   " pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin.";
+  return;
+ }
+
+ let grade="";
+ let advice="";
+
+ if(score>=27){
+  grade="Shkëlqyeshëm!";
+  advice="Ke zotëruar shumë mirë njohuritë e kësaj teme.";
+ }else if(score>=23){
+  grade="Shumë mirë!";
+  advice="Ke rezultate të mira. Përforco vetëm gabimet e vogla.";
+ }else if(score>=18){
+  grade="Mirë!";
+  advice="Vazhdo të ushtrohesh për të përmirësuar saktësinë.";
+ }else if(score>=15){
+  grade="Mjaftueshëm.";
+  advice="Rikthehu te shembujt e zgjidhur dhe ushtrohu përsëri.";
+ }else{
+  grade="Nevojitet përforcim.";
+  advice="Rishiko rregullat dhe zgjidh ushtrimet e nivelit bazë.";
+ }
+
+ output.innerHTML="<b>Rezultati: "+score+" / 30 pikë</b><br>"+
+  "<b>"+grade+"</b><br>"+advice;
+}
+</script>
+
+</body>
+</html>
