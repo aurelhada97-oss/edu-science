@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Klasifikimi i shumëkëndëshave. Mëso për brinjët, kulmet dhe llojet e shumëkëndëshave përmes shembujve dhe ushtrimeve.">
+<title>Klasifikimi i shumëkëndëshave | Matematikë 6 | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#23354d;
+  --muted:#64748b;
+  --white:#fff;
+  --border:#dce7f2;
+  --green:#15966b;
+  --orange:#f0a12b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--cyan)}
+.tagline{
+  font-size:12px;
+  color:#c6d8ec;
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  margin-top:4px;
+}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#1265ad);
+  color:white;
+  padding:55px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"⬠  △  ◇  ⬡";
+  position:absolute;
+  right:4%;
+  top:25px;
+  font-size:65px;
+  letter-spacing:12px;
+  color:rgba(255,255,255,.09);
+  transform:rotate(-12deg);
+  max-width:45%;
+}
+.hero-content{max-width:900px;position:relative;z-index:1}
+.eyebrow{
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.hero h1{font-size:clamp(29px,5vw,44px);margin:10px 0}
+.hero p{max-width:700px;color:#e0edfa;font-size:17px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.back{
+  display:inline-block;
+  background:white;
+  color:var(--navy);
+  border:1px solid var(--border);
+  padding:10px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+  margin-bottom:22px;
+}
+.back:hover{background:#eaf4ff}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(16,43,80,.045);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:#145d9e;margin-bottom:8px}
+p{margin:9px 0}
+.badge{
+  display:inline-block;
+  background:#e4f8f5;
+  color:#087e70;
+  padding:5px 12px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+}
+.learning{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.learning div{
+  background:#f4f8fd;
+  border-radius:12px;
+  padding:16px;
+  border-left:4px solid var(--blue);
+}
+.visual{
+  background:#f5f9ff;
+  border:1px solid #d9e8f8;
+  border-radius:14px;
+  padding:18px;
+  margin:16px 0;
+  text-align:center;
+}
+.visual svg{max-width:100%;height:auto}
+.definition{
+  background:#eaf7ff;
+  border-left:5px solid var(--blue);
+  padding:16px 18px;
+  border-radius:10px;
+  margin:16px 0;
+}
+.example{
+  background:#f5fbf8;
+  border-left:5px solid var(--green);
+  padding:15px 18px;
+  border-radius:10px;
+  margin:14px 0;
+}
+.warning{
+  background:#fff8eb;
+  border-left:5px solid var(--orange);
+  padding:15px 18px;
+  border-radius:10px;
+  margin:14px 0;
+}
+.grid-types{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:13px;
+  margin-top:15px;
+}
+.type{
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px;
+  text-align:center;
+  background:#fff;
+}
+.type svg{width:100%;max-width:145px;height:110px}
+.type strong{display:block;color:var(--navy);font-size:17px}
+.type small{color:var(--muted)}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:11px;
+  text-align:left;
+}
+th{background:#eaf3fc;color:var(--navy)}
+.simulator{
+  background:linear-gradient(135deg,#f0f8ff,#eefcf9);
+  border:1px solid #d5e9f5;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+.simulator button,.action{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 15px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:700;
+  margin:5px;
+}
+.simulator button:hover,.action:hover{background:var(--navy)}
+#shapeDisplay{min-height:150px;display:flex;align-items:center;justify-content:center}
+#shapeDisplay svg{width:190px;height:150px}
+.answer{
+  display:none;
+  background:#eaf8f1;
+  border:1px solid #b8e6cf;
+  border-radius:10px;
+  padding:12px;
+  margin-top:12px;
+}
+.question{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:13px 0;
+}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.feedback{font-weight:700;margin-top:8px}
+.correct{color:#12845e}
+.incorrect{color:#c0392b}
+footer{
+  background:var(--navy);
+  color:#d5e5f5;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:40px;
+  font-size:13px;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  nav{gap:12px}
+  .hero{padding:40px 6%}
+  .card{padding:19px}
+  table{font-size:13px}
+  th,td{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+  </div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">MATEMATIKË • KLASA 6 • GJEOMETRI</div>
+    <h1>Klasifikimi i shumëkëndëshave</h1>
+    <p>Si i dallojmë figurat gjeometrike? Zbulo lidhjen ndërmjet brinjëve, kulmeve dhe këndeve dhe mëso si klasifikohen shumëkëndëshat.</p>
+    <span class="badge">TEMA 29 • ZBULOJMË</span>
+  </div>
+</section>
+
+<main class="container">
+
+<a class="back" href="matematike-klasa-6.html">← Kthehu te temat e klasës 6</a>
+
+<section class="card">
+  <h2>🎯 Situata e të nxënit</h2>
+  <p>Imagjino një arkitekt që po projekton një park. Në projektin e tij ai përdor pllaka në formë trekëndëshi, katërkëndëshi, pesëkëndëshi dhe gjashtëkëndëshi.</p>
+  <p>Ai duhet t’i emërtojë dhe t’i grupojë figurat sipas numrit të brinjëve. Si mund ta bëjë këtë?</p>
+  <div class="visual">
+    <svg viewBox="0 0 650 155" role="img" aria-label="Shembuj shumëkëndëshash">
+      <polygon points="75,20 20,125 130,125" fill="#d9efff" stroke="#1677d2" stroke-width="4"/>
+      <rect x="175" y="35" width="105" height="90" fill="#d9f7ef" stroke="#15966b" stroke-width="4"/>
+      <polygon points="370,15 425,55 405,120 335,120 315,55" fill="#fff0d7" stroke="#e39a25" stroke-width="4"/>
+      <polygon points="525,20 585,45 605,95 565,130 505,130 465,95 485,45" fill="#eee6ff" stroke="#8256c8" stroke-width="4"/>
+      <g font-size="13" fill="#23354d" text-anchor="middle">
+        <text x="75" y="148">3 brinjë</text>
+        <text x="228" y="148">4 brinjë</text>
+        <text x="370" y="148">5 brinjë</text>
+        <text x="535" y="148">6 brinjë</text>
+      </g>
+    </svg>
+    <small>Vëzhgo figurat: çfarë ndryshon nga njëra te tjetra?</small>
+  </div>
+  <p><strong>Pyetje për diskutim:</strong></p>
+  <ul>
+    <li>Çfarë kanë të përbashkët këto figura?</li>
+    <li>Si mund t’i dallojmë pa i matur?</li>
+    <li>A mjafton të numërojmë brinjët për t’i klasifikuar?</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>📌 Rezultatet e të nxënit</h2>
+  <div class="learning">
+    <div>
+      <strong>Niveli bazë</strong>
+      <p>Përkufizon shumëkëndëshin dhe dallon brinjët e kulmet e tij.</p>
+    </div>
+    <div>
+      <strong>Niveli mesatar</strong>
+      <p>Klasifikon shumëkëndëshat sipas numrit të brinjëve dhe i emërton saktë.</p>
+    </div>
+    <div>
+      <strong>Niveli i avancuar</strong>
+      <p>Krahason shumëkëndësha dhe argumenton pse një figurë është ose nuk është shumëkëndësh.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>1. Çfarë është shumëkëndëshi?</h2>
+  <p>Vëzhgo figurat e mëposhtme. Ato janë të formuara nga segmente të drejta që lidhen njëri pas tjetrit dhe krijojnë një vijë të mbyllur.</p>
+
+  <div class="definition">
+    <strong>Shumëkëndësh</strong> quhet figura e rrafshët, e mbyllur, e kufizuar vetëm nga segmente të drejta që bashkohen në skajet e tyre.
+  </div>
+
+  <p>Një shumëkëndësh ka:</p>
+  <ul>
+    <li><strong>Brinjë:</strong> segmentet e drejta që formojnë kufirin e figurës.</li>
+    <li><strong>Kulme:</strong> pikat ku takohen dy brinjë.</li>
+    <li><strong>Kënde:</strong> këndet që formohen ndërmjet dy brinjëve fqinje.</li>
+  </ul>
+
+  <div class="visual">
+    <svg viewBox="0 0 500 240" role="img" aria-label="Pesëkëndësh me brinjë dhe kulme të shënuara">
+      <polygon points="250,25 390,125 335,210 165,210 110,125"
+        fill="#e4f3ff" stroke="#1677d2" stroke-width="4"/>
+      <g fill="#e74c3c">
+        <circle cx="250" cy="25" r="5"/><circle cx="390" cy="125" r="5"/>
+        <circle cx="335" cy="210" r="5"/><circle cx="165" cy="210" r="5"/>
+        <circle cx="110" cy="125" r="5"/>
+      </g>
+      <g font-size="15" font-weight="bold" fill="#102b50">
+        <text x="240" y="15">A</text><text x="400" y="125">B</text>
+        <text x="340" y="230">C</text><text x="145" y="230">D</text>
+        <text x="90" y="125">E</text>
+      </g>
+      <g font-size="14" fill="#15966b">
+        <text x="315" y="70">Brinja AB</text>
+        <text x="205" y="125">Brinja</text>
+      </g>
+    </svg>
+    <small>Pesëkëndëshi ABCDE ka 5 brinjë, 5 kulme dhe 5 kënde.</small>
+  </div>
+
+  <div class="example">
+    <strong>Shembull:</strong>
+    <p>Nëse një figurë ka 6 segmente të drejta të lidhura dhe formon një vijë të mbyllur, ajo është një shumëkëndësh me 6 brinjë.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Si i dallojmë shumëkëndëshat?</h2>
+  <p>Për të vendosur nëse një figurë është shumëkëndësh, kontrollojmë tri kushte:</p>
+  <ol>
+    <li>Figura duhet të jetë e mbyllur.</li>
+    <li>Kufiri i saj duhet të përbëhet vetëm nga segmente të drejta.</li>
+    <li>Segmentet duhet të bashkohen në skajet e tyre për të formuar një figurë të vetme.</li>
+  </ol>
+
+  <div class="grid-types">
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="75,10 135,95 15,95" fill="#d9efff" stroke="#1677d2" stroke-width="4"/>
+      </svg>
+      <strong>Është shumëkëndësh</strong>
+      <small>Figurë e mbyllur me segmente të drejta.</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <path d="M20 90 L45 15 L125 35" fill="none" stroke="#e39a25" stroke-width="4"/>
+      </svg>
+      <strong>Nuk është</strong>
+      <small>Vija nuk është e mbyllur.</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <path d="M20 80 L45 20 Q100 0 125 75 Z" fill="#fbe7e7" stroke="#d34b4b" stroke-width="4"/>
+      </svg>
+      <strong>Nuk është</strong>
+      <small>Ka një pjesë të lakuar.</small>
+    </div>
+  </div>
+
+  <div class="warning">
+    <strong>Kujdes!</strong> Një rreth nuk është shumëkëndësh, sepse kufiri i tij është i lakuar dhe jo i përbërë nga segmente të drejta.
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Klasifikimi sipas numrit të brinjëve</h2>
+  <p>Shumëkëndëshat emërtohen sipas numrit të brinjëve që kanë. Numri i brinjëve është i barabartë me numrin e kulmeve dhe të këndeve.</p>
+
+  <div class="grid-types">
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="75,10 135,95 15,95" fill="#d9efff" stroke="#1677d2" stroke-width="4"/>
+      </svg>
+      <strong>Trekëndësh</strong>
+      <small>3 brinjë, 3 kulme, 3 kënde</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="35,15 115,15 135,90 15,90" fill="#d9f7ef" stroke="#15966b" stroke-width="4"/>
+      </svg>
+      <strong>Katërkëndësh</strong>
+      <small>4 brinjë, 4 kulme, 4 kënde</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="75,8 137,52 113,100 37,100 13,52" fill="#fff0d7" stroke="#e39a25" stroke-width="4"/>
+      </svg>
+      <strong>Pesëkëndësh</strong>
+      <small>5 brinjë, 5 kulme, 5 kënde</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="40,12 110,12 140,55 110,98 40,98 10,55" fill="#eee6ff" stroke="#8256c8" stroke-width="4"/>
+      </svg>
+      <strong>Gjashtëkëndësh</strong>
+      <small>6 brinjë, 6 kulme, 6 kënde</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="75,7 119,25 139,65 110,100 40,100 11,65 31,25" fill="#ffe8ed" stroke="#d64d78" stroke-width="4"/>
+      </svg>
+      <strong>Shtatëkëndësh</strong>
+      <small>7 brinjë, 7 kulme, 7 kënde</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="75,7 110,20 135,48 135,78 110,100 40,100 15,78 15,48 40,20" fill="#e5f5f2" stroke="#168f87" stroke-width="4"/>
+      </svg>
+      <strong>Tetëkëndësh</strong>
+      <small>8 brinjë, 8 kulme, 8 kënde</small>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Numri i brinjëve</th><th>Emërtimi</th><th>Numri i kulmeve</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>3</td><td>Trekëndësh</td><td>3</td></tr>
+      <tr><td>4</td><td>Katërkëndësh</td><td>4</td></tr>
+      <tr><td>5</td><td>Pesëkëndësh</td><td>5</td></tr>
+      <tr><td>6</td><td>Gjashtëkëndësh</td><td>6</td></tr>
+      <tr><td>7</td><td>Shtatëkëndësh</td><td>7</td></tr>
+      <tr><td>8</td><td>Tetëkëndësh</td><td>8</td></tr>
+      <tr><td>9</td><td>Nëntëkëndësh</td><td>9</td></tr>
+      <tr><td>10</td><td>Dhjetëkëndësh</td><td>10</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>4. Shumëkëndësha të rregullt dhe të çrregullt</h2>
+  <p>Shumëkëndëshat mund të klasifikohen edhe sipas barazisë së brinjëve dhe këndeve.</p>
+
+  <div class="grid-types">
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="75,8 137,53 113,100 37,100 13,53" fill="#d9f7ef" stroke="#15966b" stroke-width="4"/>
+      </svg>
+      <strong>Shumëkëndësh i rregullt</strong>
+      <small>Të gjitha brinjët dhe të gjitha këndet janë të barabarta.</small>
+    </div>
+    <div class="type">
+      <svg viewBox="0 0 150 110">
+        <polygon points="35,10 130,30 110,100 20,80 10,40" fill="#fff0d7" stroke="#e39a25" stroke-width="4"/>
+      </svg>
+      <strong>Shumëkëndësh i çrregullt</strong>
+      <small>Brinjët ose këndet nuk janë të gjitha të barabarta.</small>
+    </div>
+  </div>
+
+  <div class="definition">
+    <strong>Shumëkëndësh i rregullt:</strong> ka të gjitha brinjët me gjatësi të barabartë dhe të gjitha këndet me masë të barabartë.
+  </div>
+  <p><strong>Shembuj:</strong> trekëndëshi barabrinjës dhe katrori janë shumëkëndësha të rregullt.</p>
+  <p>Një drejtkëndësh që nuk është katror është katërkëndësh i çrregullt, sepse jo të gjitha brinjët e tij kanë gjatësi të barabartë.</p>
+</section>
+
+<section class="card">
+  <h2>5. Zbulo dhe provo vetë</h2>
+  <p>Zgjidh një figurë dhe vëzhgo numrin e brinjëve dhe kulmeve të saj.</p>
+  <div class="simulator">
+    <h3 id="shapeName">Trekëndësh</h3>
+    <div id="shapeDisplay">
+      <svg viewBox="0 0 200 150">
+        <polygon points="100,15 180,130 20,130" fill="#d9efff" stroke="#1677d2" stroke-width="5"/>
+      </svg>
+    </div>
+    <p id="shapeInfo">Ka 3 brinjë dhe 3 kulme.</p>
+    <button onclick="showShape(0)">Trekëndësh</button>
+    <button onclick="showShape(1)">Katërkëndësh</button>
+    <button onclick="showShape(2)">Pesëkëndësh</button>
+    <button onclick="showShape(3)">Gjashtëkëndësh</button>
+  </div>
+  <p><strong>Detyrë vëzhgimi:</strong> Për secilën figurë, numëro brinjët, kulmet dhe këndet. Çfarë përfundimi nxjerr?</p>
+</section>
+
+<section class="card">
+  <h2>6. Shembuj të zgjidhur</h2>
+
+  <div class="example">
+    <h3>Shembulli 1</h3>
+    <p>Një figurë ka 7 brinjë. Si quhet ajo dhe sa kulme ka?</p>
+    <p><strong>Zgjidhja:</strong></p>
+    <p>Numri i brinjëve është 7. Prandaj figura është shtatëkëndësh.</p>
+    <p>Një shumëkëndësh ka po aq kulme sa brinjë.</p>
+    <p><strong>Përgjigjja:</strong> Shtatëkëndësh me 7 kulme.</p>
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 2</h3>
+    <p>Një figurë ka 6 kulme dhe është e mbyllur me segmente të drejta. Sa brinjë ka dhe si quhet?</p>
+    <p><strong>Zgjidhja:</strong></p>
+    <p>Numri i brinjëve është i barabartë me numrin e kulmeve.</p>
+    <p>Pra, figura ka 6 brinjë dhe quhet gjashtëkëndësh.</p>
+  </div>
+
+  <div class="example">
+    <h3>Shembulli 3</h3>
+    <p>Një figurë ka 5 brinjë të barabarta dhe 5 kënde të barabarta. Çfarë lloj shumëkëndëshi është?</p>
+    <p><strong>Zgjidhja:</strong></p>
+    <p>Meqë ka 5 brinjë, është pesëkëndësh. Meqë të gjitha brinjët dhe këndet janë të barabarta, është i rregullt.</p>
+    <p><strong>Përgjigjja:</strong> Pesëkëndësh i rregullt.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Ushtrime për përforcim</h2>
+  <p>Zgjidh ushtrimet sipas niveleve. Përpiqu të shpjegosh edhe arsyetimin tënd.</p>
+
+  <h3>Niveli I – Bazë</h3>
+  <div class="question">
+    <p><strong>1.</strong> Sa brinjë ka një trekëndësh?</p>
+    <label><input type="radio" name="q1" value="a"> A) 2</label>
+    <label><input type="radio" name="q1" value="b"> B) 3</label>
+    <label><input type="radio" name="q1" value="c"> C) 4</label>
+    <div id="f1" class="feedback"></div>
+  </div>
+  <div class="question">
+    <p><strong>2.</strong> Si quhet shumëkëndëshi me 6 brinjë?</p>
+    <label><input type="radio" name="q2" value="a"> A) Pesëkëndësh</label>
+    <label><input type="radio" name="q2" value="b"> B) Gjashtëkëndësh</label>
+    <label><input type="radio" name="q2" value="c"> C) Tetëkëndësh</label>
+    <div id="f2" class="feedback"></div>
+  </div>
+  <div class="question">
+    <p><strong>3.</strong> Sa kulme ka një katërkëndësh?</p>
+    <label><input type="radio" name="q3" value="a"> A) 3</label>
+    <label><input type="radio" name="q3" value="b"> B) 5</label>
+    <label><input type="radio" name="q3" value="c"> C) 4</label>
+    <div id="f3" class="feedback"></div>
+  </div>
+
+  <h3>Niveli II – Mesatar</h3>
+  <div class="question">
+    <p><strong>4.</strong> Një shumëkëndësh ka 8 brinjë. Sa kënde ka?</p>
+    <label><input type="radio" name="q4" value="a"> A) 6</label>
+    <label><input type="radio" name="q4" value="b"> B) 8</label>
+    <label><input type="radio" name="q4" value="c"> C) 10</label>
+    <div id="f4" class="feedback"></div>
+  </div>
+  <div class="question">
+    <p><strong>5.</strong> Cila nga figurat e mëposhtme nuk është shumëkëndësh?</p>
+    <label><input type="radio" name="q5" value="a"> A) Katrori</label>
+    <label><input type="radio" name="q5" value="b"> B) Trekëndëshi</label>
+    <label><input type="radio" name="q5" value="c"> C) Rrethi</label>
+    <div id="f5" class="feedback"></div>
+  </div>
+  <div class="question">
+    <p><strong>6.</strong> Një figurë ka 9 brinjë. Si quhet?</p>
+    <label><input type="radio" name="q6" value="a"> A) Nëntëkëndësh</label>
+    <label><input type="radio" name="q6" value="b"> B) Tetëkëndësh</label>
+    <label><input type="radio" name="q6" value="c"> C) Dhjetëkëndësh</label>
+    <div id="f6" class="feedback"></div>
+  </div>
+
+  <h3>Niveli III – I avancuar</h3>
+  <div class="question">
+    <p><strong>7.</strong> Një shumëkëndësh ka 5 brinjë të barabarta dhe 5 kënde të barabarta. Cili pohim është i saktë?</p>
+    <label><input type="radio" name="q7" value="a"> A) Është pesëkëndësh i rregullt.</label>
+    <label><input type="radio" name="q7" value="b"> B) Është gjashtëkëndësh i rregullt.</label>
+    <label><input type="radio" name="q7" value="c"> C) Nuk është shumëkëndësh.</label>
+    <div id="f7" class="feedback"></div>
+  </div>
+  <div class="question">
+    <p><strong>8.</strong> Një figurë ka 10 brinjë. Sa kulme dhe kënde ka ajo?</p>
+    <label><input type="radio" name="q8" value="a"> A) 5 kulme dhe 10 kënde</label>
+    <label><input type="radio" name="q8" value="b"> B) 10 kulme dhe 10 kënde</label>
+    <label><input type="radio" name="q8" value="c"> C) 10 kulme dhe 5 kënde</label>
+    <div id="f8" class="feedback"></div>
+  </div>
+
+  <button class="action" onclick="checkAnswers()">Kontrollo përgjigjet</button>
+  <button class="action" onclick="resetAnswers()" style="background:#64748b">Rifillo</button>
+  <h3 id="result"></h3>
+</section>
+
+<section class="card">
+  <h2>8. Përmbledhim atë që mësuam</h2>
+  <ul>
+    <li>Shumëkëndëshi është figurë e mbyllur e kufizuar nga segmente të drejta.</li>
+    <li>Brinjët janë segmentet që formojnë kufirin e figurës.</li>
+    <li>Kulmet janë pikat ku takohen dy brinjë.</li>
+    <li>Çdo shumëkëndësh ka po aq brinjë sa kulme dhe kënde.</li>
+    <li>Shumëkëndëshat emërtohen sipas numrit të brinjëve.</li>
+    <li>Shumëkëndëshi i rregullt ka të gjitha brinjët dhe këndet të barabarta.</li>
+  </ul>
+  <div class="definition">
+    <strong>Mbaj mend:</strong> Për të klasifikuar një shumëkëndësh, fillimisht numëro brinjët. Ky numër të tregon emërtimin e tij.
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏠 Detyrë shtëpie</h2>
+  <ol>
+    <li>Vizato një trekëndësh, një katërkëndësh, një pesëkëndësh dhe një gjashtëkëndësh.</li>
+    <li>Shëno me ngjyrë të kuqe kulmet dhe me ngjyrë blu brinjët e secilës figurë.</li>
+    <li>Gjej në mjedisin përreth tri objekte që kanë formë shumëkëndëshi. Përshkruaj formën e tyre.</li>
+    <li>Vizato një shumëkëndësh të rregullt dhe një të çrregullt. Shpjego ndryshimin ndërmjet tyre.</li>
+    <li>Krijo një figurë me të paktën 7 brinjë dhe shkruaj emërtimin e saj.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong>
+  <p>Shkenca përmes dijes dhe teknologjisë.</p>
+  <p>Matematikë – Klasa 6</p>
+</footer>
+
+<script>
+const shapes = [
+  {
+    name:"Trekëndësh",
+    sides:3,
+    points:"100,15 180,130 20,130",
+    color:"#d9efff"
+  },
+  {
+    name:"Katërkëndësh",
+    sides:4,
+    points:"35,25 165,25 180,125 20,125",
+    color:"#d9f7ef"
+  },
+  {
+    name:"Pesëkëndësh",
+    sides:5,
+    points:"100,10 180,65 150,135 50,135 20,65",
+    color:"#fff0d7"
+  },
+  {
+    name:"Gjashtëkëndësh",
+    sides:6,
+    points:"50,15 150,15 185,75 150,135 50,135 15,75",
+    color:"#eee6ff"
+  }
+];
+
+function showShape(index){
+  const s=shapes[index];
+  document.getElementById("shapeName").textContent=s.name;
+  document.getElementById("shapeInfo").textContent=
+    "Ka "+s.sides+" brinjë, "+s.sides+" kulme dhe "+s.sides+" kënde.";
+  document.getElementById("shapeDisplay").innerHTML=
+    '<svg viewBox="0 0 200 150" role="img" aria-label="'+s.name+'">'+
+    '<polygon points="'+s.points+'" fill="'+s.color+'" stroke="#1677d2" stroke-width="5"/></svg>';
+}
+
+const key={
+  q1:"b",
+  q2:"b",
+  q3:"c",
+  q4:"b",
+  q5:"c",
+  q6:"a",
+  q7:"a",
+  q8:"b"
+};
+
+const explanations={
+  q1:"Trekëndëshi ka 3 brinjë.",
+  q2:"Gjashtëkëndëshi ka 6 brinjë.",
+  q3:"Katërkëndëshi ka 4 kulme.",
+  q4:"Numri i brinjëve, kulmeve dhe këndeve është 8.",
+  q5:"Rrethi nuk është shumëkëndësh, sepse ka vijë kufizuese të lakuar.",
+  q6:"Shumëkëndëshi me 9 brinjë quhet nëntëkëndësh.",
+  q7:"Pesë brinjë dhe pesë kënde të barabarta tregojnë një pesëkëndësh të rregullt.",
+  q8:"Një shumëkëndësh me 10 brinjë ka edhe 10 kulme dhe 10 kënde."
+};
+
+function checkAnswers(){
+  let score=0;
+  let unanswered=0;
+
+  for(let i=1;i<=8;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    const feedback=document.getElementById("f"+i);
+
+    if(!selected){
+      unanswered++;
+      feedback.className="feedback incorrect";
+      feedback.textContent="Nuk është zgjedhur përgjigje. "+explanations["q"+i];
+    }else if(selected.value===key["q"+i]){
+      score++;
+      feedback.className="feedback correct";
+      feedback.textContent="✓ Saktë! "+explanations["q"+i];
+    }else{
+      feedback.className="feedback incorrect";
+      feedback.textContent="✗ Përgjigjja e saktë: "+explanations["q"+i];
+    }
+  }
+
+  document.getElementById("result").textContent=
+    "Rezultati: "+score+" / 8 pikë. "+
+    (unanswered>0 ? "Ke lënë "+unanswered+" pyetje pa përgjigje. " : "")+
+    (score===8 ? "Shkëlqyeshëm!" :
+    score>=6 ? "Punë shumë e mirë!" :
+    score>=4 ? "Vazhdo të ushtrohesh!" :
+    "Rishiko shpjegimin dhe provo përsëri.");
+}
+
+function resetAnswers(){
+  document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+  document.querySelectorAll(".feedback").forEach(el=>{
+    el.textContent="";
+    el.className="feedback";
+  });
+  document.getElementById("result").textContent="";
+}
+</script>
+
+</body>
+</html>
