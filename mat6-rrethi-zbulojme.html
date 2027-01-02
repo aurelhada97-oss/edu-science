@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Rrethi: zbulojmë qendrën, rrezen, diametrin, harkun dhe elementet e rrethit përmes simulimeve dhe ushtrimeve.">
+<title>Rrethi – Zbulojmë | Matematikë Klasa 6 | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f2f7fc;--text:#24364b;--muted:#64748b;
+ --border:#dce7f1;--green:#16845b;--orange:#e69a30;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c9d9eb;border-left:3px solid var(--cyan);padding-left:10px;margin-top:4px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{padding:55px 7%;color:white;background:linear-gradient(120deg,#102b50,#1677d2);position:relative;overflow:hidden}
+.hero:after{content:"◯  ⊙  ⌀";position:absolute;right:5%;top:25px;font-size:68px;color:rgba(255,255,255,.12);font-weight:bold}
+.hero h1{font-size:clamp(28px,4vw,43px);max-width:850px;margin:0 0 12px}
+.hero p{max-width:760px;color:#e0efff;margin:0}
+.tag{display:inline-block;background:var(--cyan);color:#102b50;padding:5px 13px;border-radius:20px;font-weight:bold;font-size:12px;margin-bottom:14px}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:23px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:25px;margin-top:0}
+h3{color:var(--blue);margin-bottom:8px}
+p{margin:9px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.mini{border:1px solid var(--border);border-radius:13px;padding:16px;background:#fbfdff}
+.note{background:#eaf5ff;border-left:4px solid var(--blue);padding:14px 17px;border-radius:9px;margin:15px 0}
+.success{background:#eaf8f1;border-left:4px solid var(--green);padding:13px 16px;border-radius:9px}
+.warning{background:#fff5e8;border-left:4px solid var(--orange);padding:13px 16px;border-radius:9px}
+.formula{background:var(--navy);color:white;padding:15px;text-align:center;border-radius:12px;font-size:22px;font-weight:bold;margin:15px 0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number]{width:100%;max-width:210px;padding:10px;border:1px solid #b9c9d9;border-radius:8px;font-size:16px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 16px;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
+button:hover{background:var(--navy)}
+button.secondary{background:#e6f1fb;color:var(--navy)}
+button.secondary:hover{background:#d1e6fa}
+.result{padding:12px;border-radius:9px;background:#eef5fc;margin-top:12px;font-weight:bold;min-height:43px}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.quiz-question{border:1px solid var(--border);padding:15px;border-radius:12px;margin:13px 0}
+.quiz-question label{font-weight:normal;margin:7px 0}
+.quiz-question input{margin-right:7px}
+.small{color:var(--muted);font-size:13px}
+.back{display:inline-block;background:var(--navy);color:white;text-decoration:none;padding:11px 18px;border-radius:9px;margin-top:10px}
+footer{text-align:center;background:var(--navy);color:#d5e5f5;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-6.html">▦ Matematikë 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <span class="tag">TEMA 37 · ZBULOJMË</span>
+ <h1>Rrethi</h1>
+ <p>Zbulojmë formën e rrethit, qendrën, rrezen, diametrin dhe elementet e tjera gjeometrike përmes figurave, matjeve dhe simulimeve interaktive.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>1. Situatë e të nxënit</h2>
+ <p>Vëzhgojmë një biçikletë, një orë muri, një monedhë dhe një pjatë. Të gjitha kanë forma të rrumbullakëta.</p>
+ <div class="grid">
+  <div class="mini"><h3>Rrota e biçikletës</h3><p>Ka formë rrethore dhe rrotullohet rreth qendrës.</p></div>
+  <div class="mini"><h3>Ora e murit</h3><p>Shenjat e orës vendosen përgjatë një vije rrethore.</p></div>
+  <div class="mini"><h3>Monedha</h3><p>Ka formë të diskut, me kufi rrethor.</p></div>
+ </div>
+ <div class="note"><strong>Pyetje:</strong> Çfarë kanë të përbashkët këto objekte? Si mund ta përshkruajmë formën e tyre me gjuhën e matematikës?</div>
+</section>
+
+<section class="card">
+ <h2>2. Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="mini"><h3>Niveli bazë</h3><p>Identifikon rrethin dhe qendrën e tij në figura dhe objekte të përditshme.</p></div>
+  <div class="mini"><h3>Niveli mesatar</h3><p>Dallon rrezen nga diametri dhe identifikon elementet kryesore të rrethit.</p></div>
+  <div class="mini"><h3>Niveli i avancuar</h3><p>Shpjegon marrëdhënien ndërmjet rrezes dhe diametrit dhe zbaton njohuritë në situata praktike.</p></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Çfarë është rrethi?</h2>
+ <p><strong>Rreth</strong> quhet bashkësia e pikave të planit që ndodhen në të njëjtën largësi nga një pikë e caktuar, e quajtur qendër.</p>
+ <p>Largësia nga qendra deri te çdo pikë e rrethit është e njëjtë.</p>
+ <div class="grid">
+  <div class="mini">
+   <h3>Rrethi</h3>
+   <p>Është vija e mbyllur, të gjitha pikat e së cilës janë në të njëjtën largësi nga qendra.</p>
+  </div>
+  <div class="mini">
+   <h3>Disku</h3>
+   <p>Është pjesa e planit e kufizuar nga rrethi, duke përfshirë edhe pikët brenda tij.</p>
+  </div>
+ </div>
+ <svg viewBox="0 0 500 220" role="img" aria-label="Dallimi ndërmjet rrethit dhe diskut">
+  <circle cx="125" cy="105" r="70" fill="none" stroke="#1677d2" stroke-width="4"/>
+  <circle cx="125" cy="105" r="4" fill="#102b50"/>
+  <text x="125" y="195" text-anchor="middle" font-size="16" fill="#102b50">Rrethi</text>
+  <circle cx="365" cy="105" r="70" fill="#bde9e2" stroke="#16845b" stroke-width="4"/>
+  <circle cx="365" cy="105" r="4" fill="#102b50"/>
+  <text x="365" y="195" text-anchor="middle" font-size="16" fill="#102b50">Disku</text>
+ </svg>
+ <div class="note">Në bisedën e përditshme përdorim shpesh fjalën “rreth” për të dyja, por në gjeometri dallojmë vijën rrethore nga pjesa e mbushur brenda saj.</div>
+</section>
+
+<section class="card">
+ <h2>4. Elementet kryesore të rrethit</h2>
+ <svg viewBox="0 0 500 330" role="img" aria-label="Rrethi me qendrën, rrezen, diametrin dhe kordën">
+  <circle cx="245" cy="160" r="115" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+  <line x1="130" y1="160" x2="360" y2="160" stroke="#e69a30" stroke-width="4"/>
+  <line x1="245" y1="160" x2="327" y2="80" stroke="#16845b" stroke-width="4"/>
+  <line x1="150" y1="95" x2="340" y2="225" stroke="#9b59b6" stroke-width="4"/>
+  <circle cx="245" cy="160" r="5" fill="#102b50"/>
+  <circle cx="130" cy="160" r="4" fill="#102b50"/>
+  <circle cx="360" cy="160" r="4" fill="#102b50"/>
+  <circle cx="327" cy="80" r="4" fill="#102b50"/>
+  <text x="235" y="181" font-size="15" fill="#102b50">O</text>
+  <text x="117" y="150" font-size="15" fill="#102b50">A</text>
+  <text x="365" y="150" font-size="15" fill="#102b50">B</text>
+  <text x="333" y="75" font-size="15" fill="#102b50">C</text>
+  <text x="245" y="145" text-anchor="middle" font-size="14" fill="#16845b">r</text>
+  <text x="245" y="150" text-anchor="middle" font-size="14" fill="#e69a30"> </text>
+  <text x="245" y="145" text-anchor="middle" font-size="14" fill="#e69a30"></text>
+  <text x="245" y="148" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" text-anchor="middle" font-size="14"></text>
+  <text x="245" y="150" font-size="14" fill="#e69a30">Diametri AB</text>
+  <text x="320" y="65" font-size="14" fill="#16845b">Rrezja OC</text>
+  <text x="165" y="260" font-size="14" fill="#9b59b6">Korda</text>
+ </svg>
+ <div class="grid">
+  <div class="mini"><h3>Qendra</h3><p>Pika O është qendra e rrethit. Ajo ndodhet në të njëjtën largësi nga çdo pikë e rrethit.</p></div>
+  <div class="mini"><h3>Rrezja</h3><p>Segmenti që bashkon qendrën me një pikë të rrethit quhet rreze. Zakonisht shënohet me r.</p></div>
+  <div class="mini"><h3>Diametri</h3><p>Segmenti që bashkon dy pika të rrethit dhe kalon nga qendra quhet diametër.</p></div>
+  <div class="mini"><h3>Korda</h3><p>Segmenti që bashkon dy pika të rrethit quhet kordë. Diametri është korda më e gjatë.</p></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Rrezja dhe diametri</h2>
+ <p>Diametri përbëhet nga dy rreze të vendosura në të njëjtën vijë të drejtë, në drejtime të kundërta.</p>
+ <div class="formula">d = 2 × r</div>
+ <p>Diametri është dyfishi i rrezes. Rrezja është gjysma e diametrit.</p>
+ <div class="formula">r = d : 2</div>
+ <div class="grid">
+  <div class="mini"><strong>Nëse r = 4 cm</strong><p>d = 2 × 4 = 8 cm</p></div>
+  <div class="mini"><strong>Nëse d = 14 cm</strong><p>r = 14 : 2 = 7 cm</p></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Simulim: ndrysho rrezen e rrethit</h2>
+ <p>Lëviz rrëshqitësin dhe vëzhgo se si ndryshon madhësia e rrethit. Diametri ndryshon gjithmonë në raportin dy me një ndaj rrezes.</p>
+ <label for="radiusRange">Rrezja: <span id="radiusValue">50</span> njësi</label>
+ <input id="radiusRange" type="range" min="20" max="100" value="50" oninput="updateCircle()">
+ <svg viewBox="0 0 400 270" role="img" aria-label="Simulim i rrethit me rreze dhe diametër">
+  <circle id="dynamicCircle" cx="200" cy="130" r="50" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+  <line id="dynamicRadius" x1="200" y1="130" x2="250" y2="130" stroke="#16845b" stroke-width="4"/>
+  <line id="dynamicDiameter" x1="150" y1="130" x2="250" y2="130" stroke="#e69a30" stroke-width="3"/>
+  <circle cx="200" cy="130" r="4" fill="#102b50"/>
+  <text x="187" y="150" fill="#102b50" font-size="14">O</text>
+  <text id="radiusLabel" x="220" y="118" fill="#16845b" font-size="14">r = 50</text>
+  <text id="diameterLabel" x="170" y="116" fill="#b56b13" font-size="14">d = 100</text>
+ </svg>
+ <div class="grid">
+  <div class="mini"><h3>Rrezja</h3><div class="result" id="radiusOutput">50 njësi</div></div>
+  <div class="mini"><h3>Diametri</h3><div class="result" id="diameterOutput">100 njësi</div></div>
+ </div>
+ <div class="note">Provo ta dyfishosh rrezen. Çfarë ndodh me diametrin? A mbetet raporti i njëjtë?</div>
+</section>
+
+<section class="card">
+ <h2>7. Harku dhe gjysmërrethi</h2>
+ <div class="grid">
+  <div class="mini">
+   <h3>Harku</h3>
+   <p>Një pjesë e vijës rrethore ndërmjet dy pikave të saj quhet hark.</p>
+   <svg viewBox="0 0 220 160" role="img" aria-label="Harku i një rrethi">
+    <circle cx="110" cy="78" r="58" fill="none" stroke="#cbd9e8" stroke-width="3"/>
+    <path d="M52 78 A58 58 0 0 1 168 78" fill="none" stroke="#1677d2" stroke-width="5"/>
+    <circle cx="52" cy="78" r="4" fill="#102b50"/>
+    <circle cx="168" cy="78" r="4" fill="#102b50"/>
+    <text x="110" y="150" text-anchor="middle" fill="#102b50" font-size="14">Harku</text>
+   </svg>
+  </div>
+  <div class="mini">
+   <h3>Gjysmërrethi</h3>
+   <p>Diametri e ndan rrethin në dy pjesë të barabarta, të quajtura gjysmërrethe.</p>
+   <svg viewBox="0 0 220 160" role="img" aria-label="Dy gjysmërrethe">
+    <path d="M40 85 A70 70 0 0 1 180 85 Z" fill="#bde9e2" stroke="#16845b" stroke-width="3"/>
+    <path d="M40 85 A70 70 0 0 0 180 85 Z" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+    <line x1="40" y1="85" x2="180" y2="85" stroke="#102b50" stroke-width="3"/>
+    <text x="110" y="150" text-anchor="middle" fill="#102b50" font-size="14">Dy gjysmërrethe</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Si vizatohet një rreth me kompas?</h2>
+ <ol>
+  <li>Shënojmë një pikë O, e cila do të jetë qendra.</li>
+  <li>Hapim kompasin sipas rrezes që dëshirojmë të ndërtojmë.</li>
+  <li>Vendosim majën e kompasit në pikën O.</li>
+  <li>Rrotullojmë kompasin pa ndryshuar hapjen e tij.</li>
+  <li>Gjurmën e lapsit e ndjekim derisa të krijohet vija e mbyllur rrethore.</li>
+ </ol>
+ <div class="note"><strong>Eksperiment:</strong> Vizato tri rrathë me të njëjtën qendër, por me rreze të ndryshme. Çfarë vëren?</div>
+</section>
+
+<section class="card">
+ <h2>9. Shembuj të zgjidhur</h2>
+ <h3>Shembulli 1 – Gjej diametrin</h3>
+ <p>Rrezja e një rrethi është 6 cm. Sa është diametri?</p>
+ <p>d = 2 × r = 2 × 6 = <strong>12 cm</strong>.</p>
+
+ <h3>Shembulli 2 – Gjej rrezen</h3>
+ <p>Diametri i një rrethi është 18 cm. Sa është rrezja?</p>
+ <p>r = d : 2 = 18 : 2 = <strong>9 cm</strong>.</p>
+
+ <h3>Shembulli 3 – Rrota</h3>
+ <p>Një rrotë biçiklete ka diametër 60 cm. Sa është largësia nga qendra deri te buza e rrotës?</p>
+ <p>Rrezja është gjysma e diametrit:</p>
+ <p>r = 60 : 2 = <strong>30 cm</strong>.</p>
+
+ <h3>Shembulli 4 – Krahasimi</h3>
+ <p>Rrethi A ka rreze 5 cm, ndërsa rrethi B ka rreze 8 cm. Sa është diferenca ndërmjet diametrave?</p>
+ <p>dA = 2 × 5 = 10 cm.</p>
+ <p>dB = 2 × 8 = 16 cm.</p>
+ <p>Diferenca = 16 − 10 = <strong>6 cm</strong>.</p>
+</section>
+
+<section class="card">
+ <h2>10. Ushtrime sipas niveleve</h2>
+ <h3>Niveli I – Bazë</h3>
+ <ol>
+  <li>Si quhet pika nga e cila çdo pikë e rrethit ka të njëjtën largësi?</li>
+  <li>Sa është diametri kur rrezja është 3 cm?</li>
+  <li>Sa është rrezja kur diametri është 20 cm?</li>
+  <li>Si quhet segmenti që bashkon qendrën me një pikë të rrethit?</li>
+ </ol>
+ <h3>Niveli II – Mesatar</h3>
+ <ol>
+  <li>Një rreth ka diametër 26 cm. Gjej rrezen.</li>
+  <li>Rrezja e një rrethi është 7,5 cm. Gjej diametrin.</li>
+  <li>Një rreth ka rreze 4 cm. Një tjetër ka diametër 12 cm. Cili është më i madh?</li>
+  <li>Një diametër është 3 herë më i madh se një segment me gjatësi 4 cm. Sa është rrezja e rrethit?</li>
+ </ol>
+ <h3>Niveli III – I avancuar</h3>
+ <ol>
+  <li>Diametri i rrethit A është 8 cm më i madh se diametri i rrethit B. Nëse rrezja e B është 5 cm, gjej diametrin e A.</li>
+  <li>Rrezja e një rrethi është 3 herë më e madhe se 4 cm. Gjej diametrin.</li>
+  <li>Një rreth ka diametër 24 cm. Një rreth tjetër ka rreze 9 cm. Sa centimetra është më i madh diametri i rrethit të parë ose të dytë?</li>
+  <li>Shpjego pse diametri është korda më e gjatë e një rrethi.</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>11. Test i shkurtër – Kontrollo njohuritë</h2>
+ <form id="quiz">
+  <div class="quiz-question">
+   <strong>1. Çfarë është rrezja?</strong>
+   <label><input type="radio" name="q1" value="a"> Segmenti që bashkon qendrën me një pikë të rrethit</label>
+   <label><input type="radio" name="q1" value="b"> Segmenti që bashkon dy pika të rrethit dhe kalon nga qendra</label>
+   <label><input type="radio" name="q1" value="c"> Vija e jashtme e rrethit</label>
+  </div>
+  <div class="quiz-question">
+   <strong>2. Nëse rrezja është 8 cm, diametri është:</strong>
+   <label><input type="radio" name="q2" value="a"> 4 cm</label>
+   <label><input type="radio" name="q2" value="b"> 16 cm</label>
+   <label><input type="radio" name="q2" value="c"> 24 cm</label>
+  </div>
+  <div class="quiz-question">
+   <strong>3. Nëse diametri është 30 cm, rrezja është:</strong>
+   <label><input type="radio" name="q3" value="a"> 15 cm</label>
+   <label><input type="radio" name="q3" value="b"> 60 cm</label>
+   <label><input type="radio" name="q3" value="c"> 10 cm</label>
+  </div>
+  <div class="quiz-question">
+   <strong>4. Cili segment është korda më e gjatë?</strong>
+   <label><input type="radio" name="q4" value="a"> Rrezja</label>
+   <label><input type="radio" name="q4" value="b"> Diametri</label>
+   <label><input type="radio" name="q4" value="c"> Harku</label>
+  </div>
+  <div class="quiz-question">
+   <strong>5. Çfarë është qendra e rrethit?</strong>
+   <label><input type="radio" name="q5" value="a"> Pika që është në të njëjtën largësi nga të gjitha pikat e rrethit</label>
+   <label><input type="radio" name="q5" value="b"> Një pikë e vendosur gjithmonë në vijën rrethore</label>
+   <label><input type="radio" name="q5" value="c"> Pika më e largët e rrethit</label>
+  </div>
+  <div class="quiz-question">
+   <strong>6. Një diametër është 22 cm. Rrezja është:</strong>
+   <label><input type="radio" name="q6" value="a"> 44 cm</label>
+   <label><input type="radio" name="q6" value="b"> 11 cm</label>
+   <label><input type="radio" name="q6" value="c"> 20 cm</label>
+  </div>
+  <button type="button" onclick="gradeQuiz()">Vlerëso testin</button>
+  <button type="reset" class="secondary" onclick="document.getElementById('quizResult').textContent=''">Pastro përgjigjet</button>
+ </form>
+ <div class="result" id="quizResult"></div>
+</section>
+
+<section class="card">
+ <h2>12. Veprimtari praktike: gjej qendrën e një rrethi</h2>
+ <p>Materialet: një monedhë ose kapak rrethor, letër, laps dhe vizore.</p>
+ <ol>
+  <li>Vendos monedhën mbi letër dhe vizato kufirin e saj.</li>
+  <li>Shëno dy korda të ndryshme në rreth.</li>
+  <li>Gjej mesin e secilës kordë duke matur gjatësinë e saj.</li>
+  <li>Vizato pingulen në mes të secilës kordë.</li>
+  <li>Pika ku priten pingulat është qendra e rrethit.</li>
+ </ol>
+ <div class="note">Kjo veprimtari tregon një mënyrë gjeometrike për të përcaktuar qendrën e një rrethi të vizatuar.</div>
+</section>
+
+<section class="card">
+ <h2>13. Detyrë shtëpie</h2>
+ <h3>Niveli bazë</h3>
+ <ol>
+  <li>Vizato një rreth me rreze 3 cm.</li>
+  <li>Vizato një diametër dhe shëno qendrën.</li>
+  <li>Gjej diametrin kur rrezja është 9 cm.</li>
+ </ol>
+ <h3>Niveli mesatar</h3>
+ <ol>
+  <li>Vizato dy rrathë me rreze 2 cm dhe 4 cm. Krahaso diametrat.</li>
+  <li>Një rreth ka diametër 17 cm. Gjej rrezen.</li>
+  <li>Shpjego dallimin ndërmjet rrethit dhe diskut.</li>
+ </ol>
+ <h3>Niveli i avancuar</h3>
+ <ol>
+  <li>Një rreth ka diametër 10 cm. Një tjetër ka diametër dy herë më të madh. Gjej rrezen e rrethit të dytë.</li>
+  <li>Shpjego pse çdo diametër është kordë, por jo çdo kordë është diametër.</li>
+  <li>Gjej një objekt në shtëpi me formë rrethore dhe mat diametrin e tij. Llogarit rrezen.</li>
+ </ol>
+</section>
+
+<section class="card">
+ <h2>14. Vetëvlerësim</h2>
+ <label><input type="checkbox"> Identifikoj qendrën e rrethit.</label>
+ <label><input type="checkbox"> Dalloj rrezen nga diametri.</label>
+ <label><input type="checkbox"> Përdor formulën d = 2 × r.</label>
+ <label><input type="checkbox"> Përdor formulën r = d : 2.</label>
+ <label><input type="checkbox"> Dalloj rrethin nga disku.</label>
+ <label><input type="checkbox"> Vizatoj një rreth me kompas.</label>
+</section>
+
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë – Klasa 6</a>
+</main>
+
+<footer>EDU SCIENCE · Shkenca përmes dijes dhe teknologjisë.</footer>
+
+<script>
+function updateCircle(){
+ const r=Number(document.getElementById('radiusRange').value);
+ const d=2*r;
+ document.getElementById('radiusValue').textContent=r;
+ document.getElementById('dynamicCircle').setAttribute('r',r);
+ document.getElementById('dynamicRadius').setAttribute('x2',200+r);
+ document.getElementById('dynamicDiameter').setAttribute('x1',200-r);
+ document.getElementById('dynamicDiameter').setAttribute('x2',200+r);
+ document.getElementById('radiusLabel').setAttribute('x',200+r/2-15);
+ document.getElementById('radiusLabel').textContent='r = '+r;
+ document.getElementById('diameterLabel').setAttribute('x',200-r/2-25);
+ document.getElementById('diameterLabel').textContent='d = '+d;
+ document.getElementById('radiusOutput').textContent=r+' njësi';
+ document.getElementById('diameterOutput').textContent=d+' njësi';
+}
+function gradeQuiz(){
+ const answers={q1:'a',q2:'b',q3:'a',q4:'b',q5:'a',q6:'b'};
+ let score=0,answered=0;
+ for(const q in answers){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ }
+ const out=document.getElementById('quizResult');
+ if(answered<6){
+  out.textContent='Ke plotësuar '+answered+' nga 6 pyetje. Plotëso të gjitha pyetjet.';
+  return;
+ }
+ out.textContent='Rezultati: '+score+'/6 përgjigje të sakta ('+(score/6*100).toFixed(0)+'%). '+
+ (score===6?'Shkëlqyeshëm!':score>=4?'Punë e mirë! Rishiko përgjigjet e pasakta.':'Rikthehu te shpjegimi dhe provo përsëri.');
+}
+updateCircle();
+</script>
+</body>
+</html>
