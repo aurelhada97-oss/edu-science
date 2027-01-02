@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Eksplorojmë pjesëtimin e numrave dhjetorë me situata praktike, shembuj të zgjidhur dhe ushtrime interaktive.">
+<title>Pjesëtimi i numrave dhjetorë – Eksplorojmë | EDU SCIENCE</title>
+
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f1f6fc;
+  --white:#fff;
+  --text:#24364b;
+  --muted:#63758b;
+  --green:#16845b;
+  --orange:#e58a22;
+  --red:#d94b4b;
+  --shadow:0 8px 25px rgba(16,43,80,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--cyan)}
+nav a{
+  color:white;text-decoration:none;
+  margin-left:17px;font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+  background:linear-gradient(125deg,#102b50,#145c9e,#1677d2);
+  color:white;
+  padding:48px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"÷  0,5  2,4  12,5";
+  position:absolute;right:4%;top:25px;
+  font-size:clamp(25px,5vw,48px);
+  font-weight:bold;color:rgba(255,255,255,.12);
+  transform:rotate(-12deg);
+}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 12px}
+.hero p{max-width:760px;font-size:17px;color:#e2efff}
+.container{max-width:1100px;margin:auto;padding:28px 18px}
+.card{
+  background:white;border-radius:16px;padding:24px;
+  margin-bottom:22px;box-shadow:var(--shadow);
+}
+h2{color:var(--navy);margin-top:0;font-size:24px}
+h3{color:#145c9e;margin-top:22px}
+.tag{
+  display:inline-block;background:#e3f8f5;color:#087c70;
+  padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold;
+}
+.formula{
+  background:#eaf4ff;border-left:5px solid var(--blue);
+  border-radius:10px;padding:15px;margin:15px 0;
+  font-size:19px;font-weight:bold;text-align:center;
+}
+.example{
+  background:#f7faff;border:1px solid #dce8f5;
+  border-radius:12px;padding:17px;margin:14px 0;
+}
+.step{
+  background:#fff;border-left:4px solid var(--cyan);
+  padding:10px 14px;margin:9px 0;border-radius:5px;
+}
+.note{
+  background:#fff7e9;border-left:5px solid var(--orange);
+  padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.success{
+  background:#eaf8f0;border-left:5px solid var(--green);
+  padding:13px 16px;border-radius:8px;margin:15px 0;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+}
+.level{
+  border-top:5px solid var(--cyan);
+  background:#f8fbff;border-radius:12px;padding:17px;
+}
+.level.medium{border-color:var(--blue)}
+.level.hard{border-color:var(--orange)}
+button{
+  border:0;background:var(--blue);color:white;
+  padding:11px 17px;border-radius:8px;
+  cursor:pointer;font-weight:bold;margin:5px 3px;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{background:var(--navy)}
+button.green{background:var(--green)}
+input,select{
+  padding:11px;border:1px solid #bdccdc;
+  border-radius:8px;font-size:16px;max-width:100%;
+}
+input[type="text"]{width:190px}
+.answer{
+  display:none;background:#eaf8f0;
+  padding:12px;border-radius:8px;margin-top:10px;
+}
+.quiz-question{
+  padding:15px 0;border-bottom:1px solid #e1e8f0;
+}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+.result{
+  font-weight:bold;margin-top:15px;padding:14px;
+  border-radius:9px;background:#eaf4ff;
+}
+footer{
+  text-align:center;background:var(--navy);
+  color:white;padding:22px;margin-top:25px;
+}
+.back{
+  display:inline-block;text-decoration:none;color:white;
+  background:var(--green);padding:12px 18px;
+  border-radius:9px;font-weight:bold;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #d6e1ed;padding:10px;text-align:center}
+th{background:#eaf4ff;color:var(--navy)}
+@media(max-width:600px){
+  header{padding:14px 5%}
+  nav a{margin:4px 8px 4px 0;display:inline-block}
+  .hero{padding:35px 6%}
+  .card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <span class="tag">MATEMATIKË • KLASA 6 • TEMA 24</span>
+  <h1>Pjesëtimi i numrave dhjetorë – Eksplorojmë</h1>
+  <p>
+    Si mund ta përdorim pjesëtimin e numrave dhjetorë në jetën e përditshme?
+    Eksplorojmë situata reale, zbulojmë mënyra zgjidhjeje dhe kontrollojmë rezultatet.
+  </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>🎯 Situata e të nxënit</h2>
+<p>
+Një dyqan ka 12,6 kg mollë dhe dëshiron t'i vendosë në qese me nga
+0,6 kg secila. Sa qese mund të përgatisë?
+</p>
+<p>
+Për ta zgjidhur këtë problem, duhet të gjejmë:
+</p>
+<div class="formula">12,6 : 0,6 = ?</div>
+<p>
+A mund ta kryejmë këtë pjesëtim duke e kthyer pjesëtuesin në numër të plotë?
+Le ta zbulojmë!
+</p>
+
+<h3>Rezultatet e të nxënit</h3>
+<ul>
+<li><b>Niveli bazë:</b> Kryen pjesëtimin e numrave dhjetorë duke shumëzuar të dy numrat me 10, 100 ose 1000.</li>
+<li><b>Niveli mesatar:</b> Zbaton pjesëtimin e numrave dhjetorë në situata praktike.</li>
+<li><b>Niveli i avancuar:</b> Zgjidh problema me disa veprime dhe argumenton saktësinë e rezultatit.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>1. Eksplorojmë problemin hap pas hapi</h2>
+
+<h3>Problemi: Paketimi i mollëve</h3>
+<p>Kemi 12,6 kg mollë. Çdo qese duhet të përmbajë 0,6 kg mollë.</p>
+
+<div class="example">
+<b>Hapi 1 – Shkruajmë veprimin</b>
+<div class="formula">12,6 : 0,6</div>
+
+<b>Hapi 2 – E kthejmë pjesëtuesin në numër të plotë</b>
+<p>Shumëzojmë të dy numrat me 10:</p>
+<div class="formula">(12,6 × 10) : (0,6 × 10)</div>
+
+<b>Hapi 3 – Kryejmë veprimin</b>
+<div class="formula">126 : 6 = 21</div>
+
+<b>Hapi 4 – Përgjigjja</b>
+<div class="success">
+Dyqani mund të përgatisë <b>21 qese</b> me nga 0,6 kg mollë.
+</div>
+</div>
+
+<h3>2. Pse shumëzojmë të dy numrat?</h3>
+<p>
+Kur shumëzojmë pjesëtuesin dhe të pjesëtueshmin me të njëjtin numër
+jo zero, herësi nuk ndryshon.
+</p>
+<div class="formula">
+12,6 : 0,6 = 126 : 6 = 21
+</div>
+<p>
+Pra, ne nuk e ndryshojmë vlerën e pjesëtimit. Vetëm e shndërrojmë atë
+në një veprim më të lehtë.
+</p>
+
+<div class="note">
+<b>Kujdes!</b> Nuk duhet të shumëzojmë vetëm njërin numër.
+Duhet të shumëzojmë si të pjesëtueshmin, ashtu edhe pjesëtuesin
+me të njëjtën fuqi të 10.
+</div>
+</section>
+
+<section class="card">
+<h2>3. Eksperimentojmë me shembuj</h2>
+
+<div class="example">
+<h3>Shembulli 1: 8,4 : 0,2</h3>
+<div class="step">Shumëzojmë të dy numrat me 10.</div>
+<div class="step">8,4 × 10 = 84 dhe 0,2 × 10 = 2.</div>
+<div class="step">84 : 2 = 42.</div>
+<div class="formula">8,4 : 0,2 = 42</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 2: 7,5 : 0,25</h3>
+<div class="step">Pjesëtuesi 0,25 ka dy shifra dhjetore.</div>
+<div class="step">Shumëzojmë të dy numrat me 100.</div>
+<div class="step">7,5 × 100 = 750 dhe 0,25 × 100 = 25.</div>
+<div class="step">750 : 25 = 30.</div>
+<div class="formula">7,5 : 0,25 = 30</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 3: 4,32 : 1,2</h3>
+<div class="step">Pjesëtuesi ka një shifër dhjetore.</div>
+<div class="step">Shumëzojmë të dy numrat me 10.</div>
+<div class="step">43,2 : 12 = 3,6.</div>
+<div class="formula">4,32 : 1,2 = 3,6</div>
+</div>
+
+<div class="example">
+<h3>Shembulli 4: 18,75 : 0,15</h3>
+<div class="step">Shumëzojmë të dy numrat me 100.</div>
+<div class="step">18,75 × 100 = 1875.</div>
+<div class="step">0,15 × 100 = 15.</div>
+<div class="step">1875 : 15 = 125.</div>
+<div class="formula">18,75 : 0,15 = 125</div>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Zgjedhim shumëzuesin e duhur</h2>
+<p>
+Për ta kthyer pjesëtuesin në numër të plotë, zgjedhim 10, 100 ose 1000,
+në varësi të numrit të shifrave pas presjes dhjetore.
+</p>
+
+<table>
+<tr><th>Pjesëtuesi</th><th>Shumëzuesi</th><th>Shembull</th></tr>
+<tr><td>0,4</td><td>10</td><td>0,4 × 10 = 4</td></tr>
+<tr><td>0,25</td><td>100</td><td>0,25 × 100 = 25</td></tr>
+<tr><td>0,125</td><td>1000</td><td>0,125 × 1000 = 125</td></tr>
+<tr><td>1,5</td><td>10</td><td>1,5 × 10 = 15</td></tr>
+<tr><td>2,35</td><td>100</td><td>2,35 × 100 = 235</td></tr>
+</table>
+
+<div class="note">
+Nëse pjesëtuesi ka një shifër pas presjes, zakonisht shumëzojmë me 10;
+me dy shifra, me 100; me tri shifra, me 1000.
+</div>
+</section>
+
+<section class="card">
+<h2>5. Kalkulatori interaktiv</h2>
+<p>
+Shkruaj dy numra dhjetorë. Mund të përdorësh presjen ose pikën dhjetore.
+Kalkulatori do të tregojë rezultatin dhe një mënyrë për ta kthyer
+pjesëtuesin në numër të plotë.
+</p>
+
+<div class="grid">
+<div>
+<label for="dividend"><b>I pjesëtueshmi</b></label><br>
+<input id="dividend" type="text" value="12,6">
+</div>
+<div>
+<label for="divisor"><b>Pjesëtuesi</b></label><br>
+<input id="divisor" type="text" value="0,6">
+</div>
+</div>
+<button onclick="calculate()">Llogarit</button>
+<div id="calcResult" class="result" aria-live="polite">
+Rezultati do të shfaqet këtu.
+</div>
+
+<script>
+function parseNumber(value){
+  return Number(value.trim().replace(",", "."));
+}
+function calculate(){
+  const a=parseNumber(document.getElementById("dividend").value);
+  const b=parseNumber(document.getElementById("divisor").value);
+  const output=document.getElementById("calcResult");
+
+  if(!Number.isFinite(a)||!Number.isFinite(b)||b===0){
+    output.innerHTML="Kontrollo numrat e vendosur. Pjesëtuesi nuk mund të jetë zero.";
+    return;
+  }
+
+  let factor=1;
+  while(Math.abs(b*factor-Math.round(b*factor))>1e-9 && factor<1000000){
+    factor*=10;
+  }
+
+  const newA=a*factor;
+  const newB=b*factor;
+  const result=a/b;
+
+  output.innerHTML=
+    "<b>Rezultati: "+Number(result.toFixed(8))+"</b><br><br>"+
+    "Shumëzojmë të dy numrat me "+factor+".<br>"+
+    Number(newA.toFixed(8))+" : "+Number(newB.toFixed(8))+
+    " = "+Number(result.toFixed(8));
+}
+</script>
+</section>
+
+<section class="card">
+<h2>6. Kontrollojmë rezultatin me shumëzim</h2>
+<p>
+Një pjesëtim mund ta kontrollojmë duke shumëzuar herësin me pjesëtuesin.
+Nëse marrim numrin fillestar, veprimi është kryer saktë.
+</p>
+
+<div class="formula">
+I pjesëtueshmi : Pjesëtuesi = Herësi
+</div>
+<div class="formula">
+Herësi × Pjesëtuesi = I pjesëtueshmi
+</div>
+
+<div class="example">
+<b>Shembull:</b>
+<p>8,4 : 0,2 = 42</p>
+<p>Kontrolli:</p>
+<div class="formula">42 × 0,2 = 8,4</div>
+<p class="success">Përgjigjja është e saktë!</p>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Probleme nga jeta e përditshme</h2>
+
+<div class="example">
+<h3>Problemi 1 – Shishet me lëng</h3>
+<p>
+Një enë përmban 9,6 litra lëng. Lëngu hidhet në shishe me nga
+0,8 litra. Sa shishe mbushen?
+</p>
+<div class="formula">9,6 : 0,8 = 96 : 8 = 12</div>
+<p><b>Përgjigje:</b> Mbushen 12 shishe.</p>
+</div>
+
+<div class="example">
+<h3>Problemi 2 – Copat e pëlhurës</h3>
+<p>
+Një rrobaqepës ka 15,75 metra pëlhurë. Për çdo produkt përdor
+1,25 metra. Sa produkte mund të përgatisë?
+</p>
+<div class="formula">15,75 : 1,25 = 1575 : 125 = 12,6</div>
+<p>
+Mund të përgatisë 12 produkte të plota dhe do t'i mbeten
+0,75 metra pëlhurë.
+</p>
+<div class="note">
+Nuk mund të përgatisë 12,6 produkte të plota. Në problema praktike
+duhet të interpretojmë rezultatin sipas situatës.
+</div>
+</div>
+
+<div class="example">
+<h3>Problemi 3 – Çmimi për kilogram</h3>
+<p>
+Për 2,5 kg fruta paguhen 7,5 euro. Sa kushton 1 kg?
+</p>
+<div class="formula">7,5 : 2,5 = 75 : 25 = 3</div>
+<p><b>Përgjigje:</b> Një kilogram kushton 3 euro.</p>
+</div>
+
+<div class="example">
+<h3>Problemi 4 – Distanca</h3>
+<p>
+Një biçiklist përshkon 18,9 km për 0,9 orë.
+Sa kilometra përshkon mesatarisht në një orë?
+</p>
+<div class="formula">18,9 : 0,9 = 189 : 9 = 21</div>
+<p><b>Përgjigje:</b> Shpejtësia mesatare është 21 km/orë.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Ushtrime për punë të pavarur</h2>
+<p>Zgjidh ushtrimet pa parë fillimisht përgjigjet. Pastaj hap zgjidhjet për të kontrolluar punën.</p>
+
+<div class="grid">
+<div class="level">
+<h3>Niveli I – Bazë</h3>
+<p>1. 6,4 : 0,8 = ?</p>
+<p>2. 9,6 : 0,3 = ?</p>
+<p>3. 4,5 : 0,5 = ?</p>
+<p>4. 8,4 : 0,2 = ?</p>
+<p>5. 12,6 : 0,6 = ?</p>
+<button onclick="toggle('answers1')">Shfaq zgjidhjet</button>
+<div class="answer" id="answers1">
+1. 64 : 8 = <b>8</b><br>
+2. 96 : 3 = <b>32</b><br>
+3. 45 : 5 = <b>9</b><br>
+4. 84 : 2 = <b>42</b><br>
+5. 126 : 6 = <b>21</b>
+</div>
+</div>
+
+<div class="level medium">
+<h3>Niveli II – Mesatar</h3>
+<p>1. 7,2 : 0,3 = ?</p>
+<p>2. 5,25 : 0,25 = ?</p>
+<p>3. 8,64 : 0,12 = ?</p>
+<p>4. 15,75 : 1,5 = ?</p>
+<p>5. 6,48 : 0,24 = ?</p>
+<button onclick="toggle('answers2')">Shfaq zgjidhjet</button>
+<div class="answer" id="answers2">
+1. 72 : 3 = <b>24</b><br>
+2. 525 : 25 = <b>21</b><br>
+3. 864 : 12 = <b>72</b><br>
+4. 157,5 : 15 = <b>10,5</b><br>
+5. 648 : 24 = <b>27</b>
+</div>
+</div>
+
+<div class="level hard">
+<h3>Niveli III – I avancuar</h3>
+<p>1. 15,6 : 0,6 = ?</p>
+<p>2. 8,75 : 3,5 = ?</p>
+<p>3. 24,5 : 0,7 = ?</p>
+<p>4. 187,5 : 12,5 = ?</p>
+<p>5. 18,9 : 4,5 = ?</p>
+<button onclick="toggle('answers3')">Shfaq zgjidhjet</button>
+<div class="answer" id="answers3">
+1. 156 : 6 = <b>26</b><br>
+2. 87,5 : 35 = <b>2,5</b><br>
+3. 245 : 7 = <b>35</b><br>
+4. 1875 : 125 = <b>15</b><br>
+5. 189 : 45 = <b>4,2</b>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>9. Test i shkurtër – Kontrollo njohuritë</h2>
+<p>Zgjidh alternativën e saktë për secilën pyetje. Çdo pyetje vlen 2 pikë.</p>
+
+<form id="quiz">
+
+<div class="quiz-question">
+<b>1. Sa është 7,2 : 0,6?</b>
+<label><input type="radio" name="q1" value="a"> A) 1,2</label>
+<label><input type="radio" name="q1" value="b"> B) 12</label>
+<label><input type="radio" name="q1" value="c"> C) 120</label>
+</div>
+
+<div class="quiz-question">
+<b>2. Me çfarë duhet të shumëzojmë të dy numrat te 4,5 : 0,25?</b>
+<label><input type="radio" name="q2" value="a"> A) 100</label>
+<label><input type="radio" name="q2" value="b"> B) 10</label>
+<label><input type="radio" name="q2" value="c"> C) 1000</label>
+</div>
+
+<div class="quiz-question">
+<b>3. Sa është 5,4 : 0,9?</b>
+<label><input type="radio" name="q3" value="a"> A) 0,6</label>
+<label><input type="radio" name="q3" value="b"> B) 60</label>
+<label><input type="radio" name="q3" value="c"> C) 6</label>
+</div>
+
+<div class="quiz-question">
+<b>4. Sa është 8,64 : 0,24?</b>
+<label><input type="radio" name="q4" value="a"> A) 3,6</label>
+<label><input type="radio" name="q4" value="b"> B) 36</label>
+<label><input type="radio" name="q4" value="c"> C) 360</label>
+</div>
+
+<div class="quiz-question">
+<b>5. Si kontrollohet një pjesëtim?</b>
+<label><input type="radio" name="q5" value="a"> A) Herësi shumëzohet me pjesëtuesin.</label>
+<label><input type="radio" name="q5" value="b"> B) Herësi mblidhet me pjesëtuesin.</label>
+<label><input type="radio" name="q5" value="c"> C) Herësi pjesëtohet me pjesëtuesin.</label>
+</div>
+
+<button type="button" class="green" onclick="gradeQuiz()">Kontrollo përgjigjet</button>
+<button type="reset" class="secondary" onclick="document.getElementById('quizResult').innerHTML=''">Rifillo testin</button>
+</form>
+
+<div id="quizResult" class="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>10. Përmbledhim atë që mësuam</h2>
+<ul>
+<li>Për të pjesëtuar dy numra dhjetorë, mund ta kthejmë pjesëtuesin në numër të plotë.</li>
+<li>Shumëzojmë të dy numrat me të njëjtin numër: 10, 100 ose 1000.</li>
+<li>Pastaj kryejmë pjesëtimin e ri.</li>
+<li>Kontrollojmë rezultatin duke shumëzuar herësin me pjesëtuesin.</li>
+<li>Në problema praktike interpretojmë rezultatin sipas asaj që kërkohet.</li>
+</ul>
+
+<div class="formula">
+a : b = (a × 10ⁿ) : (b × 10ⁿ), për b ≠ 0
+</div>
+
+<div class="success">
+<b>Mbaj mend:</b> Shumëzimi i të dy numrave me të njëjtin numër
+jo zero nuk e ndryshon herësin.
+</div>
+</section>
+
+<section class="card">
+<h2>Detyrë shtëpie</h2>
+<ol>
+<li>Kryej: 14,4 : 0,6; 9,45 : 0,15; 16,8 : 1,2.</li>
+<li>Një bidon përmban 22,5 litra ujë. Uji hidhet në shishe me nga 0,75 litra. Sa shishe mbushen?</li>
+<li>Një makinë përshkon 37,5 km për 0,5 orë. Sa është shpejtësia mesatare në km/orë?</li>
+<li>Krijo vetë një problem nga jeta e përditshme që zgjidhet me pjesëtim të dy numrave dhjetorë.</li>
+</ol>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+<a class="back" href="matematike-klasa-6.html">← Kthehu në Matematikë – Klasa 6</a>
+</div>
+
+</main>
+
+<footer>
+<b>EDU SCIENCE</b><br>
+Shkenca përmes dijes dhe teknologjisë.
+</footer>
+
+<script>
+function toggle(id){
+  const element=document.getElementById(id);
+  element.style.display=element.style.display==="block"?"none":"block";
+}
+
+function gradeQuiz(){
+  const answers={q1:"b",q2:"a",q3:"c",q4:"b",q5:"a"};
+  let score=0;
+  let unanswered=0;
+
+  for(let i=1;i<=5;i++){
+    const selected=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!selected){
+      unanswered++;
+    }else if(selected.value===answers["q"+i]){
+      score+=2;
+    }
+  }
+
+  const result=document.getElementById("quizResult");
+
+  if(unanswered>0){
+    result.innerHTML="Ke lënë pa plotësuar "+unanswered+
+      " pyetje. Plotësoji të gjitha për të marrë rezultatin.";
+    return;
+  }
+
+  let message="";
+  if(score>=8) message="Shumë mirë! I ke kuptuar konceptet kryesore.";
+  else if(score>=6) message="Mirë! Rishiko pyetjet ku ke gabuar.";
+  else message="Duhet më shumë ushtrim. Rikthehu te shembujt dhe provo përsëri.";
+
+  result.innerHTML="Rezultati: "+score+" / 10 pikë.<br>"+message;
+}
+</script>
+
+</body>
+</html>
