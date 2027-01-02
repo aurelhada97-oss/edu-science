@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mbledhja dhe zbritja – Përmbledhim njohuritë, Matematikë Klasa 6, EDU SCIENCE.">
+<title>Mbledhja dhe zbritja – Përmbledhim | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+ --light:#f3f8ff;--text:#24364b;--border:#dce7f3;
+ --green:#16865b;--red:#d94b55;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:800}.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#155da4);color:white;padding:52px 7%}
+.hero-content{max-width:850px}
+.tag{display:inline-block;background:rgba(69,214,197,.18);color:#8ff5e8;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:bold}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:15px 0 10px}
+.hero p{max-width:700px;color:#e0edff;font-size:17px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.back{display:inline-block;color:var(--blue);text-decoration:none;font-weight:bold;margin-bottom:20px}
+.section{background:white;border:1px solid var(--border);border-radius:17px;padding:24px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:#155da4;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.callout{background:#eaf5ff;border-left:5px solid var(--blue);padding:15px 17px;border-radius:9px;margin:15px 0}
+.good{background:#eaf8f2;border-left:5px solid var(--green);padding:14px 16px;border-radius:9px;margin:13px 0}
+.example{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:16px;margin:13px 0}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+input,select{padding:10px 12px;border:1px solid #b9cadd;border-radius:8px;font-size:16px;max-width:220px}
+button{background:var(--blue);color:white;border:0;padding:10px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#105da9}
+.result{background:#f0f6ff;padding:13px;border-radius:9px;margin-top:12px;font-weight:bold}
+.question{border:1px solid var(--border);padding:15px;border-radius:11px;margin:13px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.feedback{font-weight:bold;margin-top:8px}
+.correct{color:var(--green)}.wrong{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:center}
+th{background:#eaf3ff;color:var(--navy)}
+footer{background:var(--navy);color:#dceaff;text-align:center;padding:25px 15px;margin-top:35px}
+footer strong{color:var(--cyan)}
+@media(max-width:600px){header{padding:14px 5%}nav{gap:10px}.hero{padding:40px 6%}.section{padding:18px}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EDU <span>SCIENCE</span></div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="hero-content">
+  <span class="tag">MATEMATIKË · KLASA 6 · PËRMBLEDHIM</span>
+  <h1>Mbledhja dhe zbritja</h1>
+  <p>Përmbledhim njohuritë, lidhim mënyrat e llogaritjes dhe zgjidhim problema që kërkojnë arsyetim matematikor.</p>
+ </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+<section class="section">
+<h2>🎯 Situata e të nxënit</h2>
+<p>Një shkollë organizon një panair libri. Ditën e parë shet 248 libra, ditën e dytë 175 libra dhe ditën e tretë 196 libra.</p>
+<p>Në fund të panairit, shkolla kishte porositur gjithsej 700 libra.</p>
+<div class="callout">
+<strong>Pyetje për të menduar:</strong>
+<ul>
+<li>Sa libra u shitën gjithsej?</li>
+<li>Sa libra mbetën pa u shitur?</li>
+<li>Si mund ta përafrojmë rezultatin përpara se të llogarisim saktësisht?</li>
+</ul>
+</div>
+</section>
+<section class="section">
+<h2>📌 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="mini"><strong>Niveli bazë</strong><p>Kryen mbledhje dhe zbritje të numrave natyrorë dhe identifikon numrat negativë.</p></div>
+<div class="mini"><strong>Niveli mesatar</strong><p>Përdor përafrimin, radhën e veprimeve dhe mënyra të ndryshme llogaritjeje.</p></div>
+<div class="mini"><strong>Niveli i avancuar</strong><p>Zgjidh problema me disa hapa, kontrollon rezultatet dhe shpjegon strategjinë e përdorur.</p></div>
+</div>
+</section>
+<section class="section">
+<h2>1. Rikujtojmë mbledhjen</h2>
+<p>Mbledhja përdoret për të gjetur shumën e dy ose më shumë numrave.</p>
+<div class="example">
+<h3>Shembull</h3>
+<p>347 + 286</p>
+<p>347 + 200 = 547</p>
+<p>547 + 80 = 627</p>
+<p>627 + 6 = 633</p>
+<p><strong>Pra: 347 + 286 = 633.</strong></p>
+</div>
+<div class="callout"><strong>Kontroll:</strong> Mund ta verifikojmë duke zbritur: 633 − 286 = 347.</div>
+</section>
+<section class="section">
+<h2>2. Rikujtojmë zbritjen</h2>
+<p>Zbritja përdoret për të gjetur ndryshimin ndërmjet dy numrave ose sa mbetet pas heqjes së një sasie.</p>
+<div class="example">
+<h3>Shembull</h3>
+<p>702 − 368</p>
+<p>702 − 300 = 402</p>
+<p>402 − 60 = 342</p>
+<p>342 − 8 = 334</p>
+<p><strong>Pra: 702 − 368 = 334.</strong></p>
+</div>
+<div class="good">Për të kontrolluar zbritjen, mbledhim ndryshimin me numrin që zbritëm: 334 + 368 = 702.</div>
+</section>
+<section class="section">
+<h2>3. Përafrimi i numrave</h2>
+<p>Përafrimi na ndihmon të parashikojmë një rezultat të përafërt dhe të kuptojmë nëse përgjigjja e saktë është e arsyeshme.</p>
+<div class="example">
+<h3>Shembull</h3>
+<p>Vlerëso 398 + 204.</p>
+<p>398 është afërsisht 400.</p>
+<p>204 është afërsisht 200.</p>
+<p>400 + 200 = 600.</p>
+<p><strong>Vlera e përafërt është 600.</strong></p>
+<p>Rezultati i saktë është 602, pra vlerësimi ishte shumë pranë.</p>
+</div>
+</section>
+<section class="section">
+<h2>4. Radha e veprimeve</h2>
+<p>Kur një shprehje përmban disa veprime, duhet të respektojmë radhën e tyre.</p>
+<div class="callout">
+<ol>
+<li>Së pari kryejmë veprimet brenda kllapave.</li>
+<li>Më pas kryejmë shumëzimin dhe pjesëtimin, nga e majta në të djathtë.</li>
+<li>Në fund kryejmë mbledhjen dhe zbritjen, nga e majta në të djathtë.</li>
+</ol>
+</div>
+<div class="example">
+<h3>Shembull 1</h3>
+<p>24 + 18 − 7</p>
+<p>24 + 18 = 42</p>
+<p>42 − 7 = 35</p>
+<p><strong>Rezultati: 35.</strong></p>
+</div>
+<div class="example">
+<h3>Shembull 2</h3>
+<p>50 − (12 + 8)</p>
+<p>Së pari kllapat: 12 + 8 = 20.</p>
+<p>Pastaj: 50 − 20 = 30.</p>
+<p><strong>Rezultati: 30.</strong></p>
+</div>
+</section>
+<section class="section">
+<h2>5. Numrat negativë</h2>
+<p>Numrat negativë janë më të vegjël se zero dhe vendosen në të majtë të zeros në boshtin numerik.</p>
+<div class="example">
+<h3>Krahasimi</h3>
+<p>−3 është më i madh se −7, sepse ndodhet më djathtas në boshtin numerik.</p>
+<p><strong>−3 &gt; −7</strong></p>
+</div>
+<div class="example">
+<h3>Largësia ndërmjet dy numrave</h3>
+<p>Gjej largësinë ndërmjet −4 dhe +3.</p>
+<p>Nga −4 deri në 0 janë 4 njësi.</p>
+<p>Nga 0 deri në +3 janë 3 njësi.</p>
+<p>4 + 3 = 7.</p>
+<p><strong>Largësia është 7 njësi.</strong></p>
+</div>
+</section>
+<section class="section">
+<h2>6. Strategji të ndryshme llogaritjeje</h2>
+<div class="example">
+<h3>Strategjia 1 – Ndarja në pjesë</h3>
+<p>256 + 132</p>
+<p>256 + 100 = 356</p>
+<p>356 + 30 = 386</p>
+<p>386 + 2 = 388</p>
+</div>
+<div class="example">
+<h3>Strategjia 2 – Plotësimi i numrit të rrumbullakët</h3>
+<p>498 + 36</p>
+<p>498 është vetëm 2 njësi larg 500.</p>
+<p>498 + 2 = 500.</p>
+<p>36 − 2 = 34.</p>
+<p>500 + 34 = 534.</p>
+</div>
+<div class="example">
+<h3>Strategjia 3 – Zbritja duke e ndarë numrin</h3>
+<p>850 − 275</p>
+<p>850 − 200 = 650</p>
+<p>650 − 75 = 575</p>
+<p><strong>Rezultati: 575.</strong></p>
+</div>
+</section>
+<section class="section">
+<h2>7. Problema të zgjidhura</h2>
+<div class="example">
+<h3>Problema 1 – Biblioteka</h3>
+<p>Në një bibliotekë kishte 1250 libra. U dhuruan 185 libra dhe më pas u blenë 240 libra të rinj.</p>
+<p><strong>Sa libra ka tani biblioteka?</strong></p>
+<p>1250 − 185 = 1065</p>
+<p>1065 + 240 = 1305</p>
+<p><strong>Përgjigjja: 1305 libra.</strong></p>
+</div>
+<div class="example">
+<h3>Problema 2 – Buxheti</h3>
+<p>Një familje ka 1800 €. Shpenzon 475 € për qira dhe 320 € për ushqime.</p>
+<p><strong>Sa para mbeten?</strong></p>
+<p>475 + 320 = 795 €</p>
+<p>1800 − 795 = 1005 €</p>
+<p><strong>Përgjigjja: Mbeten 1005 €.</strong></p>
+</div>
+<div class="example">
+<h3>Problema 3 – Temperatura</h3>
+<p>Në mëngjes temperatura ishte −5°C. Në mesditë u rrit deri në +4°C.</p>
+<p><strong>Sa gradë ishte ndryshimi?</strong></p>
+<p>Nga −5 deri në 0 janë 5 gradë.</p>
+<p>Nga 0 deri në +4 janë 4 gradë.</p>
+<p>5 + 4 = 9.</p>
+<p><strong>Përgjigjja: Temperatura u rrit me 9°C.</strong></p>
+</div>
+</section>
+<section class="section">
+<h2>🧮 Kalkulator i thjeshtë</h2>
+<p>Përdor kalkulatorin për të kontrolluar llogaritjet e tua.</p>
+<div class="controls">
+<input type="number" id="numri1" placeholder="Numri i parë" step="any">
+<select id="veprimi" aria-label="Veprimi">
+<option value="+">Mbledhje (+)</option>
+<option value="-">Zbritje (−)</option>
+<option value="*">Shumëzim (×)</option>
+<option value="/">Pjesëtim (÷)</option>
+</select>
+<input type="number" id="numri2" placeholder="Numri i dytë" step="any">
+<button onclick="llogarit()">Llogarit</button>
+</div>
+<div class="result" id="rezultatiKalkulatorit" aria-live="polite">Rezultati do të shfaqet këtu.</div>
+</section>
+<section class="section">
+<h2>✏️ Ushtrime – Niveli bazë</h2>
+<ol>
+<li>245 + 132 = ?</li>
+<li>568 − 243 = ?</li>
+<li>400 + 275 = ?</li>
+<li>900 − 450 = ?</li>
+<li>Vendos shenjën: −5 ___ −2.</li>
+<li>Rendit nga më i vogli te më i madhi: −3, 0, +2, −6.</li>
+</ol>
+</section>
+<section class="section">
+<h2>🧠 Ushtrime – Niveli mesatar</h2>
+<ol>
+<li>478 + 356 = ?</li>
+<li>1000 − 467 = ?</li>
+<li>250 + 175 − 90 = ?</li>
+<li>600 − (125 + 175) = ?</li>
+<li>Vlerëso 597 + 208 duke rrumbullakosur në qindëshe të afërta. Pastaj gjej rezultatin e saktë.</li>
+<li>Gjej largësinë ndërmjet −8 dhe +5.</li>
+</ol>
+</section>
+<section class="section">
+<h2>🚀 Ushtrime – Niveli i avancuar</h2>
+<ol>
+<li>Një magazinë kishte 2450 produkte. Shiti 875 dhe më pas mori 620 produkte të reja. Sa produkte ka tani?</li>
+<li>Gjej vlerën e shprehjes: 850 − (240 + 175).</li>
+<li>Një shkollë ka 785 nxënës. 248 janë në ciklin e ulët dhe 276 në ciklin e mesëm. Sa nxënës janë në grupin e mbetur?</li>
+<li>Një temperaturë ndryshoi nga −9°C në +6°C. Sa gradë ishte ndryshimi?</li>
+<li>Një nxënës mendoi se 700 − 268 = 542. Gjej gabimin dhe shpjego pse rezultati i saktë është 432.</li>
+<li>Shkruaj një problem me dy veprime që zgjidhet me shprehjen 1250 − 375 + 240. Zgjidhe atë.</li>
+</ol>
+</section>
+<section class="section">
+<h2>🎯 Test përmbledhës</h2>
+<p>Zgjidh përgjigjen e saktë.</p>
+<form id="testi">
+<div class="question">
+<strong>1. Sa është 375 + 248?</strong>
+<label><input type="radio" name="q1" value="a"> 613</label>
+<label><input type="radio" name="q1" value="b"> 623</label>
+<label><input type="radio" name="q1" value="c"> 633</label>
+<div class="feedback" id="f1"></div>
+</div>
+<div class="question">
+<strong>2. Sa është 800 − 356?</strong>
+<label><input type="radio" name="q2" value="a"> 444</label>
+<label><input type="radio" name="q2" value="b"> 454</label>
+<label><input type="radio" name="q2" value="c"> 464</label>
+<div class="feedback" id="f2"></div>
+</div>
+<div class="question">
+<strong>3. Sa është 40 − (12 + 8)?</strong>
+<label><input type="radio" name="q3" value="a"> 20</label>
+<label><input type="radio" name="q3" value="b"> 28</label>
+<label><input type="radio" name="q3" value="c"> 36</label>
+<div class="feedback" id="f3"></div>
+</div>
+<div class="question">
+<strong>4. Cili numër është më i madh?</strong>
+<label><input type="radio" name="q4" value="a"> −9</label>
+<label><input type="radio" name="q4" value="b"> −4</label>
+<label><input type="radio" name="q4" value="c"> −12</label>
+<div class="feedback" id="f4"></div>
+</div>
+<div class="question">
+<strong>5. Sa është largësia ndërmjet −3 dhe +5?</strong>
+<label><input type="radio" name="q5" value="a"> 2</label>
+<label><input type="radio" name="q5" value="b"> 8</label>
+<label><input type="radio" name="q5" value="c"> 5</label>
+<div class="feedback" id="f5"></div>
+</div>
+<div class="question">
+<strong>6. Sa është 498 + 202?</strong>
+<label><input type="radio" name="q6" value="a"> 690</label>
+<label><input type="radio" name="q6" value="b"> 700</label>
+<label><input type="radio" name="q6" value="c"> 710</label>
+<div class="feedback" id="f6"></div>
+</div>
+<button type="button" onclick="kontrolloTestin()">Kontrollo përgjigjet</button>
+<button type="reset" onclick="rivendosTestin()" style="background:#64748b">Rifillo testin</button>
+<div class="result" id="rezultatiTestit" aria-live="polite">Përgjigju pyetjeve dhe kontrollo rezultatin.</div>
+</form>
+</section>
+<section class="section">
+<h2>📚 Çfarë përmbledhëm?</h2>
+<ul>
+<li>Mbledhjen dhe zbritjen e numrave natyrorë.</li>
+<li>Përafrimin dhe vlerësimin e rezultateve.</li>
+<li>Radhën e veprimeve dhe përdorimin e kllapave.</li>
+<li>Krahasimin dhe renditjen e numrave negativë dhe pozitivë.</li>
+<li>Zgjidhjen e problemave me disa hapa.</li>
+<li>Kontrollin e rezultateve me veprimin e kundërt.</li>
+</ul>
+</section>
+<section class="section">
+<h2>🏠 Detyrë shtëpie</h2>
+<ol>
+<li>Gjej: 675 + 248.</li>
+<li>Gjej: 1200 − 586.</li>
+<li>Llogarit: 450 − (125 + 75).</li>
+<li>Rendit: −9, +4, −2, 0, +1.</li>
+<li>Një dyqan kishte 1500 produkte. Shiti 425 dhe mori 275 të reja. Sa produkte ka tani?</li>
+<li>Shpjego si mund ta kontrollosh një zbritje duke përdorur mbledhjen.</li>
+</ol>
+</section>
+</main>
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+<script>
+function llogarit(){
+ const aText=document.getElementById("numri1").value;
+ const bText=document.getElementById("numri2").value;
+ const a=Number(aText),b=Number(bText);
+ const op=document.getElementById("veprimi").value;
+ const out=document.getElementById("rezultatiKalkulatorit");
+ if(aText==="" || bText===""){
+  out.textContent="Plotëso të dy numrat.";
+  return;
+ }
+ if(op==="/" && b===0){
+  out.textContent="Pjesëtimi me zero nuk lejohet.";
+  return;
+ }
+ let r;
+ if(op==="+")r=a+b;
+ if(op==="-")r=a-b;
+ if(op==="*")r=a*b;
+ if(op==="/")r=a/b;
+ out.textContent="Rezultati: "+Number(r.toFixed(8));
+}
+function kontrolloTestin(){
+ const sakte={q1:"b",q2:"a",q3:"a",q4:"b",q5:"b",q6:"b"};
+ let piket=0;
+ for(let i=1;i<=6;i++){
+  const zgjedhur=document.querySelector('input[name="q'+i+'"]:checked');
+  const f=document.getElementById("f"+i);
+  if(!zgjedhur){
+   f.textContent="Nuk ke zgjedhur përgjigje.";
+   f.className="feedback wrong";
+  }else if(zgjedhur.value===sakte["q"+i]){
+   piket++;
+   f.textContent="Saktë!";
+   f.className="feedback correct";
+  }else{
+   f.textContent="Përgjigjja nuk është e saktë.";
+   f.className="feedback wrong";
+  }
+ }
+ document.getElementById("rezultatiTestit").textContent="Rezultati: "+piket+" nga 6 pikë.";
+}
+function rivendosTestin(){
+ setTimeout(()=>{
+  for(let i=1;i<=6;i++){
+   const f=document.getElementById("f"+i);
+   f.textContent="";
+   f.className="feedback";
+  }
+  document.getElementById("rezultatiTestit").textContent="Përgjigju pyetjeve dhe kontrollo rezultatin.";
+ },0);
+}
+</script>
+</body>
+</html>
