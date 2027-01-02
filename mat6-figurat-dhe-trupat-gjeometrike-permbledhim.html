@@ -1,0 +1,962 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Përmbledhje e figurave dhe trupave gjeometrikë, shumëkëndëshave, këndeve, rrethit dhe trupave 3D.">
+<title>Figurat dhe trupat gjeometrikë – Përmbledhim | Matematikë 6 | EDU SCIENCE</title>
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#f2f7fc;
+ --white:#fff;
+ --text:#24364b;
+ --muted:#64758a;
+ --border:#dce7f1;
+ --green:#16845b;
+ --orange:#e99a32;
+ --red:#d94b55;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.65;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.tagline{
+ border-left:3px solid var(--cyan);
+ padding-left:12px;
+ font-size:12px;
+ color:#d5e7f7;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#145b9c,#1677d2);
+ color:white;
+ padding:45px 7%;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"△ ◯ □";
+ position:absolute;
+ right:3%;
+ top:15px;
+ font-size:75px;
+ color:rgba(255,255,255,.10);
+ transform:rotate(-12deg);
+}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 12px}
+.hero p{max-width:760px;margin:0;color:#e2f2ff;font-size:17px}
+.hero-tag{
+ display:inline-block;
+ background:rgba(69,214,197,.16);
+ border:1px solid var(--cyan);
+ padding:5px 13px;
+ border-radius:20px;
+ margin-bottom:14px;
+ font-size:13px;
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:23px;
+ margin-bottom:22px;
+ box-shadow:0 5px 18px rgba(16,43,80,.05);
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#155c9b;margin-bottom:8px}
+p{margin:9px 0}
+.callout{
+ background:#edf8ff;
+ border-left:5px solid var(--blue);
+ border-radius:9px;
+ padding:14px 17px;
+ margin:14px 0;
+}
+.success{
+ background:#eaf8f1;
+ border-left:5px solid var(--green);
+ border-radius:9px;
+ padding:14px 17px;
+ margin:14px 0;
+}
+.warning{
+ background:#fff7e9;
+ border-left:5px solid var(--orange);
+ border-radius:9px;
+ padding:14px 17px;
+ margin:14px 0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px;
+}
+.mini{
+ background:#f6faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:15px;
+}
+.formula{
+ background:var(--navy);
+ color:white;
+ text-align:center;
+ padding:13px;
+ border-radius:11px;
+ font-size:19px;
+ font-weight:bold;
+ margin:12px 0;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:14px 0;
+ font-size:14px;
+}
+th,td{
+ border:1px solid var(--border);
+ padding:10px;
+ text-align:left;
+}
+th{background:#eaf4fd;color:var(--navy)}
+button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:10px 16px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:5px 4px 5px 0;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{background:var(--navy)}
+button.green{background:var(--green)}
+input[type=number]{
+ width:100px;
+ padding:9px;
+ border:1px solid #bdcddd;
+ border-radius:8px;
+ font-size:16px;
+}
+.exercise{
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:11px;
+ margin:12px 0;
+}
+.answer{
+ display:none;
+ background:#eaf8f1;
+ padding:10px;
+ border-radius:8px;
+ margin-top:9px;
+}
+.quiz-q{
+ padding:14px 0;
+ border-bottom:1px solid var(--border);
+}
+.quiz-q label{
+ font-weight:normal;
+ display:inline-block;
+ margin:4px 10px 4px 0;
+}
+.quiz-q input{margin-right:5px}
+.result{
+ background:#eaf8f1;
+ padding:14px;
+ border-radius:9px;
+ margin-top:14px;
+ font-weight:bold;
+}
+.diagram{
+ background:#f5faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:12px;
+ margin:15px 0;
+}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+footer{
+ background:var(--navy);
+ color:#d9e8f6;
+ text-align:center;
+ padding:25px 15px;
+ margin-top:40px;
+ font-size:13px;
+}
+.back{
+ display:inline-block;
+ color:white;
+ background:#1677d2;
+ padding:10px 17px;
+ border-radius:9px;
+ text-decoration:none;
+ margin-top:12px;
+}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ .hero{padding:35px 6%}
+ .card{padding:17px}
+ nav{gap:12px}
+ table{font-size:12px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike-klasa-6.html">▦ Matematikë 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-tag">MATEMATIKË • KLASA 6 • TEMA 39</div>
+ <h1>Figurat dhe trupat gjeometrikë – Përmbledhim</h1>
+ <p>
+  Rikujtojmë dhe lidhim njohuritë për figurat planare dhe trupat gjeometrikë.
+  Zgjidhim ushtrime, analizojmë situata dhe kontrollojmë sa kemi përvetësuar.
+ </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <h2>🎯 Situata e të nxënit</h2>
+ <p>
+  Një arkitekt po projekton një kënd lojërash. Në projekt ka një shesh në formë
+  drejtkëndëshi, një shatërvan rrethor, një tabelë trekëndore dhe disa struktura
+  në formë kubi, prizmi dhe cilindri.
+ </p>
+ <p>
+  Për të realizuar projektin, ai duhet të njohë figurat, të dallojë trupat
+  gjeometrikë, të përcaktojë vetitë e tyre dhe të kuptojë si mund të ndërtohen
+  trupat nga figura të sheshta.
+ </p>
+ <div class="callout">
+  **Pyetja udhëheqëse:** Si na ndihmon gjeometria të përshkruajmë dhe të ndërtojmë
+  objektet që shohim në jetën e përditshme?
+ </div>
+</section>
+
+<section class="card">
+ <h2>📌 Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="mini">
+   <h3>Niveli bazë</h3>
+   <p>Identifikon figurat planare dhe trupat gjeometrikë dhe emërton elementet kryesore të tyre.</p>
+  </div>
+  <div class="mini">
+   <h3>Niveli mesatar</h3>
+   <p>Klasifikon shumëkëndëshat, krahason vetitë e trupave dhe zgjidh ushtrime me kënde e rrethin.</p>
+  </div>
+  <div class="mini">
+   <h3>Niveli i avancuar</h3>
+   <p>Analizon situata problemore dhe lidh figurat 2D me trupat 3D dhe zhvillimet e tyre.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>1. Figurat planare – Rikujtojmë</h2>
+ <p>
+  Figurat planare janë figura dydimensionale. Ato kanë gjatësi dhe gjerësi,
+  por nuk kanë trashësi.
+ </p>
+
+ <div class="grid">
+  <div class="mini">
+   <h3>Trekëndëshi</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 120">
+     <polygon points="90,12 18,105 162,105" fill="#dceeff" stroke="#1677d2" stroke-width="3"/>
+    </svg>
+   </div>
+   <p>Ka 3 brinjë, 3 kulme dhe 3 kënde.</p>
+  </div>
+  <div class="mini">
+   <h3>Katrori</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 120">
+     <rect x="42" y="12" width="96" height="96" fill="#e7f7f3" stroke="#16845b" stroke-width="3"/>
+    </svg>
+   </div>
+   <p>Ka 4 brinjë të barabarta dhe 4 kënde të drejta.</p>
+  </div>
+  <div class="mini">
+   <h3>Drejtkëndëshi</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 120">
+     <rect x="18" y="28" width="144" height="70" fill="#fff1dc" stroke="#e99a32" stroke-width="3"/>
+    </svg>
+   </div>
+   <p>Brinjët përballë janë të barabarta dhe 4 këndet janë të drejta.</p>
+  </div>
+  <div class="mini">
+   <h3>Rrethi</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 120">
+     <circle cx="90" cy="60" r="48" fill="#f3eaff" stroke="#8757bd" stroke-width="3"/>
+     <circle cx="90" cy="60" r="3" fill="#102b50"/>
+    </svg>
+   </div>
+   <p>Ka qendër dhe të gjitha rrezet e tij janë të barabarta.</p>
+  </div>
+ </div>
+
+ <h3>Shumëkëndëshat</h3>
+ <p>
+  Shumëkëndëshi është figurë e rrafshët e mbyllur, e formuar vetëm nga segmente
+  të drejta. Numri i brinjëve është i barabartë me numrin e kulmeve.
+ </p>
+ <table>
+  <tr><th>Figura</th><th>Brinjë</th><th>Kulme</th></tr>
+  <tr><td>Trekëndësh</td><td>3</td><td>3</td></tr>
+  <tr><td>Katërkëndësh</td><td>4</td><td>4</td></tr>
+  <tr><td>Pentagon</td><td>5</td><td>5</td></tr>
+  <tr><td>Heksagon</td><td>6</td><td>6</td></tr>
+  <tr><td>Heptagon</td><td>7</td><td>7</td></tr>
+  <tr><td>Oktagon</td><td>8</td><td>8</td></tr>
+ </table>
+
+ <div class="warning">
+  Rrethi nuk është shumëkëndësh, sepse kufiri i tij është i lakuar dhe nuk përbëhet
+  nga segmente të drejta.
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Këndet dhe trekëndëshi</h2>
+ <h3>Këndet</h3>
+ <table>
+  <tr><th>Lloji i këndit</th><th>Masa</th><th>Përshkrimi</th></tr>
+  <tr><td>Kënd i ngushtë</td><td>Më i vogël se 90°</td><td>Hapje e vogël</td></tr>
+  <tr><td>Kënd i drejtë</td><td>90°</td><td>Formon një kënd si cepi i katrorit</td></tr>
+  <tr><td>Kënd i gjerë</td><td>Më i madh se 90° dhe më i vogël se 180°</td><td>Hapje më e madhe se këndi i drejtë</td></tr>
+  <tr><td>Kënd i shtrirë</td><td>180°</td><td>Formon një vijë të drejtë</td></tr>
+ </table>
+
+ <h3>Këndet e trekëndëshit</h3>
+ <p>
+  Shuma e masave të tri këndeve të brendshme të çdo trekëndëshi është 180°.
+ </p>
+ <div class="formula">A + B + C = 180°</div>
+
+ <div class="diagram">
+  <svg viewBox="0 0 360 210">
+   <polygon points="180,20 40,175 320,175" fill="#e8f4ff" stroke="#1677d2" stroke-width="3"/>
+   <text x="175" y="15" font-size="15" fill="#102b50">A</text>
+   <text x="22" y="190" font-size="15" fill="#102b50">B</text>
+   <text x="325" y="190" font-size="15" fill="#102b50">C</text>
+   <text x="145" y="190" font-size="13" fill="#16845b">A + B + C = 180°</text>
+  </svg>
+ </div>
+
+ <h3>Shembull i zgjidhur</h3>
+ <p>Dy kënde të një trekëndëshi janë 55° dhe 65°. Gjej këndin e tretë.</p>
+ <div class="callout">
+  C = 180° − (55° + 65°)<br>
+  C = 180° − 120°<br>
+  <strong>C = 60°</strong>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Rrethi – Rikujtojmë elementet dhe lidhjet</h2>
+ <div class="diagram">
+  <svg viewBox="0 0 360 245">
+   <circle cx="180" cy="120" r="95" fill="#eaf5ff" stroke="#1677d2" stroke-width="3"/>
+   <line x1="85" y1="120" x2="275" y2="120" stroke="#16845b" stroke-width="3"/>
+   <line x1="180" y1="120" x2="275" y2="120" stroke="#e99a32" stroke-width="4"/>
+   <line x1="110" y1="60" x2="250" y2="190" stroke="#d94b55" stroke-width="3"/>
+   <circle cx="180" cy="120" r="4" fill="#102b50"/>
+   <text x="166" y="142" fill="#102b50" font-size="13">O</text>
+   <text x="221" y="110" fill="#b36c12" font-size="13">r</text>
+   <text x="172" y="110" fill="#16845b" font-size="13">d</text>
+   <text x="152" y="52" fill="#d94b55" font-size="13">Korda</text>
+  </svg>
+ </div>
+ <div class="grid">
+  <div class="mini"><h3>Qendra</h3><p>Pika fikse në mes të rrethit.</p></div>
+  <div class="mini"><h3>Rrezja</h3><p>Segmenti nga qendra te një pikë e rrethit.</p></div>
+  <div class="mini"><h3>Diametri</h3><p>Korda që kalon nëpër qendër.</p></div>
+  <div class="mini"><h3>Korda</h3><p>Segmenti që bashkon dy pika të rrethit.</p></div>
+  <div class="mini"><h3>Harku</h3><p>Pjesë e vijës së rrethit.</p></div>
+ </div>
+ <div class="formula">d = 2 × r &nbsp;&nbsp;&nbsp; r = d : 2</div>
+ <p><strong>Shembull:</strong> Nëse r = 7 cm, atëherë d = 2 × 7 = 14 cm.</p>
+ <p><strong>Shembull:</strong> Nëse d = 24 cm, atëherë r = 24 : 2 = 12 cm.</p>
+</section>
+
+<section class="card">
+ <h2>4. Trupat gjeometrikë – Rikujtojmë</h2>
+ <p>
+  Trupat gjeometrikë janë figura tredimensionale. Ata kanë gjatësi, gjerësi dhe lartësi.
+  Disa kanë faqe të sheshta, ndërsa të tjerë kanë edhe sipërfaqe të lakuara.
+ </p>
+
+ <div class="grid">
+  <div class="mini">
+   <h3>Kubi</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 140">
+     <path d="M35 45 L105 45 L145 20 L75 20 Z M105 45 L145 20 L145 90 L105 115 Z M35 45 L105 45 L105 115 L35 115 Z" fill="#dceeff" stroke="#1677d2" stroke-width="2.5"/>
+    <path d="M35 45 L75 20 L145 20 M75 20 L75 90 L35 115 M75 90 L145 90 L145 20" fill="none" stroke="#1677d2" stroke-width="2"/>
+    </svg>
+   </div>
+   <p>6 faqe katrore, 12 brinjë, 8 kulme.</p>
+  </div>
+
+  <div class="mini">
+   <h3>Kuboidi</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 140">
+     <path d="M25 48 L115 48 L150 25 L60 25 Z M115 48 L150 25 L150 92 L115 115 Z M25 48 L115 48 L115 115 L25 115 Z" fill="#e7f7f3" stroke="#16845b" stroke-width="2.5"/>
+     <path d="M25 48 L60 25 L60 92 L25 115 M60 92 L150 92" fill="none" stroke="#16845b" stroke-width="2"/>
+    </svg>
+   </div>
+   <p>6 faqe drejtkëndore, 12 brinjë, 8 kulme.</p>
+  </div>
+
+  <div class="mini">
+   <h3>Prizmi trekëndor</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 140">
+     <path d="M25 105 L65 35 L105 105 Z M65 35 L115 15 L155 85 L105 105 M25 105 L75 85 L155 85" fill="#fff1dc" stroke="#e99a32" stroke-width="2.5"/>
+     <path d="M65 35 L115 15 M105 105 L155 85 M25 105 L75 85" stroke="#e99a32" stroke-width="2.5" fill="none"/>
+    </svg>
+   </div>
+   <p>5 faqe, 9 brinjë, 6 kulme.</p>
+  </div>
+
+  <div class="mini">
+   <h3>Piramida me bazë katrore</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 140">
+     <path d="M90 15 L25 105 L90 125 L155 105 Z M90 15 L90 125 M90 15 L25 105 M90 15 L155 105" fill="#f3eaff" stroke="#8757bd" stroke-width="2.5"/>
+    </svg>
+   </div>
+   <p>5 faqe, 8 brinjë, 5 kulme.</p>
+  </div>
+
+  <div class="mini">
+   <h3>Cilindri</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 140">
+     <path d="M40 35 C40 10 140 10 140 35 L140 105 C140 130 40 130 40 105 Z" fill="#e1f7f4" stroke="#16845b" stroke-width="2.5"/>
+     <ellipse cx="90" cy="35" rx="50" ry="15" fill="#d3f2ed" stroke="#16845b" stroke-width="2.5"/>
+     <path d="M40 105 C40 125 140 125 140 105" fill="none" stroke="#16845b" stroke-width="2.5"/>
+    </svg>
+   </div>
+   <p>2 baza rrethore dhe një sipërfaqe anësore të lakuar.</p>
+  </div>
+
+  <div class="mini">
+   <h3>Koni</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 140">
+     <path d="M90 15 L35 110 Q90 135 145 110 Z" fill="#fff1dc" stroke="#e99a32" stroke-width="2.5"/>
+     <ellipse cx="90" cy="110" rx="55" ry="16" fill="#ffe5bd" stroke="#e99a32" stroke-width="2.5"/>
+    </svg>
+   </div>
+   <p>1 bazë rrethore, një sipërfaqe anësore të lakuar dhe një kulm.</p>
+  </div>
+
+  <div class="mini">
+   <h3>Sfera</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 180 140">
+     <defs><radialGradient id="sphereGrad" cx="30%" cy="25%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#1677d2"/>
+     </radialGradient></defs>
+     <circle cx="90" cy="70" r="52" fill="url(#sphereGrad)" stroke="#145b9c" stroke-width="2"/>
+    </svg>
+   </div>
+   <p>Ka sipërfaqe të lakuar dhe nuk ka faqe të sheshta, brinjë apo kulme.</p>
+  </div>
+ </div>
+
+ <div class="warning">
+  **Kujdes me terminologjinë:** Kubi dhe kuboidi kanë faqe të sheshta.
+  Cilindri dhe koni kanë baza të sheshta dhe sipërfaqe anësore të lakuara.
+  Sfera ka vetëm sipërfaqe të lakuar.
+ </div>
+</section>
+
+<section class="card">
+ <h2>5. Tabela përmbledhëse e trupave</h2>
+ <table>
+  <tr>
+   <th>Trupi</th><th>Faqe të sheshta</th><th>Brinjë</th><th>Kulme</th>
+  </tr>
+  <tr><td>Kubi</td><td>6</td><td>12</td><td>8</td></tr>
+  <tr><td>Kuboidi</td><td>6</td><td>12</td><td>8</td></tr>
+  <tr><td>Prizmi trekëndor</td><td>5</td><td>9</td><td>6</td></tr>
+  <tr><td>Piramida me bazë katrore</td><td>5</td><td>8</td><td>5</td></tr>
+  <tr><td>Cilindri</td><td>2 baza rrethore</td><td>2 kufij rrethorë</td><td>0</td></tr>
+  <tr><td>Koni</td><td>1 bazë rrethore</td><td>1 kufi rrethor</td><td>1 kulm</td></tr>
+  <tr><td>Sfera</td><td>0</td><td>0</td><td>0</td></tr>
+ </table>
+ <p style="font-size:13px;color:#64758a">
+  Shënim: Për cilindrin dhe konin, kufijtë rrethorë nuk janë brinjë të drejta si te shumëfaqëshat.
+  Në këtë tabelë paraqiten veçmas për të mos i ngatërruar me brinjët e trupave shumëfaqësh.
+ </p>
+</section>
+
+<section class="card">
+ <h2>6. Hapja e trupave 3D – Zhvillimi në plan</h2>
+ <p>
+  Kur një trup gjeometrik pritet përgjatë disa brinjëve dhe shpaloset në një plan,
+  fitojmë zhvillimin e tij. Zhvillimi përbëhet nga figurat që formojnë sipërfaqen e trupit.
+ </p>
+
+ <div class="grid">
+  <div class="mini">
+   <h3>Zhvillimi i kubit</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 220 180">
+     <g fill="#dceeff" stroke="#1677d2" stroke-width="2">
+      <rect x="75" y="10" width="45" height="45"/>
+      <rect x="30" y="55" width="45" height="45"/>
+      <rect x="75" y="55" width="45" height="45"/>
+      <rect x="120" y="55" width="45" height="45"/>
+      <rect x="75" y="100" width="45" height="45"/>
+      <rect x="75" y="145" width="45" height="0"/>
+     </g>
+    </svg>
+   </div>
+   <p>Një zhvillim i kubit përbëhet nga 6 katrorë të barabartë.</p>
+  </div>
+
+  <div class="mini">
+   <h3>Zhvillimi i piramidës katrore</h3>
+   <div class="diagram">
+    <svg viewBox="0 0 220 180">
+     <rect x="85" y="65" width="50" height="50" fill="#e8ddf8" stroke="#8757bd" stroke-width="2"/>
+     <path d="M85 65 L110 20 L135 65 M135 65 L180 90 L135 115 M135 115 L110 160 L85 115 M85 115 L40 90 L85 65" fill="#f3eaff" stroke="#8757bd" stroke-width="2"/>
+    </svg>
+   </div>
+   <p>Një katror dhe katër trekëndësha.</p>
+  </div>
+ </div>
+
+ <div class="callout">
+  **Kontrollo zhvillimin:** Numëro figurat, kontrollo formën e tyre dhe sigurohu që
+  ato mund të bashkohen për të formuar trupin e synuar.
+ </div>
+</section>
+
+<section class="card">
+ <h2>7. Ushtrime të zgjidhura – Përsëritje</h2>
+
+ <div class="exercise">
+  <h3>Shembulli 1 – Klasifikimi i shumëkëndëshit</h3>
+  <p>Një figurë ka 6 brinjë dhe 6 kulme. Si quhet?</p>
+  <p><strong>Zgjidhja:</strong> Shumëkëndëshi me 6 brinjë quhet <strong>heksagon</strong>.</p>
+ </div>
+
+ <div class="exercise">
+  <h3>Shembulli 2 – Këndi i panjohur</h3>
+  <p>Dy kënde të një trekëndëshi janë 40° dhe 80°. Gjej të tretin.</p>
+  <p><strong>Zgjidhja:</strong></p>
+  <p>180° − (40° + 80°) = 180° − 120° = <strong>60°</strong>.</p>
+ </div>
+
+ <div class="exercise">
+  <h3>Shembulli 3 – Rrezja dhe diametri</h3>
+  <p>Diametri është 36 cm. Gjej rrezen.</p>
+  <p><strong>Zgjidhja:</strong> r = 36 : 2 = <strong>18 cm</strong>.</p>
+ </div>
+
+ <div class="exercise">
+  <h3>Shembulli 4 – Trupi gjeometrik</h3>
+  <p>Një trup ka 5 faqe, 9 brinjë dhe 6 kulme. Cili është?</p>
+  <p><strong>Zgjidhja:</strong> Këto janë vetitë e <strong>prizmit trekëndor</strong>.</p>
+ </div>
+
+ <div class="exercise">
+  <h3>Shembulli 5 – Zhvillimi i trupit</h3>
+  <p>Një zhvillim përbëhet nga një katror dhe katër trekëndësha. Cilin trup mund të formojë?</p>
+  <p><strong>Zgjidhja:</strong> Piramidën me bazë katrore.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Ushtrime për punë të pavarur</h2>
+
+ <h3>Niveli I – Bazë</h3>
+ <div class="exercise">
+  <p>1. Sa brinjë ka një trekëndësh?</p>
+  <button onclick="showAnswer('a1')">Shfaq përgjigjen</button>
+  <div class="answer" id="a1">3 brinjë.</div>
+ </div>
+ <div class="exercise">
+  <p>2. Si quhet shumëkëndëshi me 5 brinjë?</p>
+  <button onclick="showAnswer('a2')">Shfaq përgjigjen</button>
+  <div class="answer" id="a2">Pentagon.</div>
+ </div>
+ <div class="exercise">
+  <p>3. Sa është shuma e këndeve të brendshme të një trekëndëshi?</p>
+  <button onclick="showAnswer('a3')">Shfaq përgjigjen</button>
+  <div class="answer" id="a3">180°.</div>
+ </div>
+ <div class="exercise">
+  <p>4. Nëse rrezja është 6 cm, sa është diametri?</p>
+  <button onclick="showAnswer('a4')">Shfaq përgjigjen</button>
+  <div class="answer" id="a4">d = 2 × 6 = 12 cm.</div>
+ </div>
+ <div class="exercise">
+  <p>5. Sa faqe, brinjë dhe kulme ka kubi?</p>
+  <button onclick="showAnswer('a5')">Shfaq përgjigjen</button>
+  <div class="answer" id="a5">6 faqe, 12 brinjë dhe 8 kulme.</div>
+ </div>
+
+ <h3>Niveli II – Mesatar</h3>
+ <div class="exercise">
+  <p>6. Një trekëndësh ka kënde 35° dhe 75°. Gjej këndin e tretë.</p>
+  <button onclick="showAnswer('a6')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a6">180° − (35° + 75°) = 70°.</div>
+ </div>
+ <div class="exercise">
+  <p>7. Diametri i një rrethi është 4,8 cm. Gjej rrezen.</p>
+  <button onclick="showAnswer('a7')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a7">r = 4,8 : 2 = 2,4 cm.</div>
+ </div>
+ <div class="exercise">
+  <p>8. Një trup ka 5 faqe, 8 brinjë dhe 5 kulme. Cili është?</p>
+  <button onclick="showAnswer('a8')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a8">Piramida me bazë katrore.</div>
+ </div>
+ <div class="exercise">
+  <p>9. Sa faqe drejtkëndore dhe sa faqe trekëndore ka një prizëm trekëndor?</p>
+  <button onclick="showAnswer('a9')">Shfaq përgjigjen</button>
+  <div class="answer" id="a9">3 faqe drejtkëndore dhe 2 faqe trekëndore.</div>
+ </div>
+ <div class="exercise">
+  <p>10. Shpjego dallimin ndërmjet rrethit dhe diskut.</p>
+  <button onclick="showAnswer('a10')">Shfaq përgjigjen</button>
+  <div class="answer" id="a10">Rrethi është vija e mbyllur; disku përfshin vijën dhe pjesën e brendshme.</div>
+ </div>
+
+ <h3>Niveli III – I avancuar</h3>
+ <div class="exercise">
+  <p>11. Një trekëndësh ka kënde në raportin 2 : 3 : 4. Gjej masën e secilit kënd.</p>
+  <button onclick="showAnswer('a11')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a11">
+   Shuma e pjesëve është 2 + 3 + 4 = 9.<br>
+   Një pjesë = 180° : 9 = 20°.<br>
+   Këndet janë 40°, 60° dhe 80°.
+  </div>
+ </div>
+ <div class="exercise">
+  <p>12. Një rreth ka rreze 12,5 cm. Një rreth tjetër ka diametër 20 cm. Sa centimetra më i madh është diametri i rrethit të parë?</p>
+  <button onclick="showAnswer('a12')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a12">
+   Diametri i parë: 2 × 12,5 = 25 cm.<br>
+   Diametri i dytë: 20 cm.<br>
+   Diferenca: 25 − 20 = 5 cm.
+  </div>
+ </div>
+ <div class="exercise">
+  <p>13. Një trup ka 6 faqe, 12 brinjë dhe 8 kulme. A mund të jetë kub ose kuboid? Shpjego.</p>
+  <button onclick="showAnswer('a13')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a13">
+   Po. Të dy trupat kanë 6 faqe, 12 brinjë dhe 8 kulme.
+   Për t'i dalluar, duhet të shqyrtojmë formën dhe përmasat e faqeve:
+   kubi ka 6 faqe katrore të barabarta, ndërsa kuboidi ka faqe drejtkëndore.
+  </div>
+ </div>
+ <div class="exercise">
+  <p>14. Një kuti ka formën e kuboidit. Sa faqe, brinjë dhe kulme ka? Nëse hapet, çfarë figurash shfaqen në zhvillimin e saj?</p>
+  <button onclick="showAnswer('a14')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a14">
+   Ka 6 faqe, 12 brinjë dhe 8 kulme.
+   Zhvillimi përbëhet nga 6 drejtkëndësha, ku faqet përballë janë të barabarta.
+  </div>
+ </div>
+ <div class="exercise">
+  <p>15. Një projekt përmban një trekëndësh me kënde 50° dhe 65°. Nxënësi pretendon se këndi i tretë është 75°. A është i saktë? Argumento.</p>
+  <button onclick="showAnswer('a15')">Shfaq zgjidhjen</button>
+  <div class="answer" id="a15">
+   Po. 50° + 65° + 75° = 190°? Jo.
+   Shuma është 115° + 75° = 190°, prandaj pretendimi është i gabuar.
+   Këndi i saktë është 180° − 115° = 65°.
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Test përmbledhës – Figurat dhe trupat gjeometrikë</h2>
+ <p>
+  Testi përmban pyetje me nivele të ndryshme vështirësie. Përgjigju pa parë
+  zgjidhjet e ushtrimeve të mësipërme.
+ </p>
+ <div class="callout">
+  **Vlerësimi:** 15 pyetje × 2 pikë = 30 pikë.
+  Për çdo pyetje ka vetëm një alternativë të saktë.
+ </div>
+
+ <form id="finalQuiz">
+
+  <h3>Niveli I – Njohuri bazë</h3>
+
+  <div class="quiz-q">
+   <strong>1. Cila nga figurat e mëposhtme nuk është shumëkëndësh?</strong><br>
+   <label><input type="radio" name="q1" value="a"> Trekëndëshi</label>
+   <label><input type="radio" name="q1" value="b"> Rrethi</label>
+   <label><input type="radio" name="q1" value="c"> Katrori</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>2. Sa kulme ka një heksagon?</strong><br>
+   <label><input type="radio" name="q2" value="a"> 5</label>
+   <label><input type="radio" name="q2" value="b"> 6</label>
+   <label><input type="radio" name="q2" value="c"> 8</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>3. Sa është masa e një këndi të drejtë?</strong><br>
+   <label><input type="radio" name="q3" value="a"> 45°</label>
+   <label><input type="radio" name="q3" value="b"> 90°</label>
+   <label><input type="radio" name="q3" value="c"> 180°</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>4. Sa është shuma e këndeve të brendshme të një trekëndëshi?</strong><br>
+   <label><input type="radio" name="q4" value="a"> 90°</label>
+   <label><input type="radio" name="q4" value="b"> 180°</label>
+   <label><input type="radio" name="q4" value="c"> 360°</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>5. Nëse rrezja është 8 cm, diametri është:</strong><br>
+   <label><input type="radio" name="q5" value="a"> 4 cm</label>
+   <label><input type="radio" name="q5" value="b"> 16 cm</label>
+   <label><input type="radio" name="q5" value="c"> 24 cm</label>
+  </div>
+
+  <h3>Niveli II – Zbatim</h3>
+
+  <div class="quiz-q">
+   <strong>6. Një trekëndësh ka kënde 45° dhe 85°. Këndi i tretë është:</strong><br>
+   <label><input type="radio" name="q6" value="a"> 40°</label>
+   <label><input type="radio" name="q6" value="b"> 50°</label>
+   <label><input type="radio" name="q6" value="c"> 60°</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>7. Diametri është 42 cm. Rrezja është:</strong><br>
+   <label><input type="radio" name="q7" value="a"> 21 cm</label>
+   <label><input type="radio" name="q7" value="b"> 42 cm</label>
+   <label><input type="radio" name="q7" value="c"> 84 cm</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>8. Cili trup ka 5 faqe, 9 brinjë dhe 6 kulme?</strong><br>
+   <label><input type="radio" name="q8" value="a"> Kubi</label>
+   <label><input type="radio" name="q8" value="b"> Prizmi trekëndor</label>
+   <label><input type="radio" name="q8" value="c"> Piramida katrore</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>9. Zhvillimi i një piramide me bazë katrore përmban:</strong><br>
+   <label><input type="radio" name="q9" value="a"> 6 katrorë</label>
+   <label><input type="radio" name="q9" value="b"> 1 katror dhe 4 trekëndësha</label>
+   <label><input type="radio" name="q9" value="c"> 2 trekëndësha dhe 3 drejtkëndësha</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>10. Cili pohim për kubin është i saktë?</strong><br>
+   <label><input type="radio" name="q10" value="a"> Ka 6 faqe katrore të barabarta</label>
+   <label><input type="radio" name="q10" value="b"> Ka 5 faqe</label>
+   <label><input type="radio" name="q10" value="c"> Ka 6 kulme</label>
+  </div>
+
+  <h3>Niveli III – Arsyetim</h3>
+
+  <div class="quiz-q">
+   <strong>11. Këndet e një trekëndëshi janë në raportin 1 : 2 : 3. Cilat janë masat e tyre?</strong><br>
+   <label><input type="radio" name="q11" value="a"> 30°, 60°, 90°</label>
+   <label><input type="radio" name="q11" value="b"> 20°, 60°, 100°</label>
+   <label><input type="radio" name="q11" value="c"> 40°, 60°, 80°</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>12. Një rreth ka diametër 3,6 dm. Sa është rrezja në centimetra?</strong><br>
+   <label><input type="radio" name="q12" value="a"> 18 cm</label>
+   <label><input type="radio" name="q12" value="b"> 36 cm</label>
+   <label><input type="radio" name="q12" value="c"> 9 cm</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>13. Cili trup ka dy baza rrethore dhe një sipërfaqe anësore të lakuar?</strong><br>
+   <label><input type="radio" name="q13" value="a"> Koni</label>
+   <label><input type="radio" name="q13" value="b"> Cilindri</label>
+   <label><input type="radio" name="q13" value="c"> Sfera</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>14. Një trup ka 6 faqe, 12 brinjë dhe 8 kulme. Cili pohim është i saktë?</strong><br>
+   <label><input type="radio" name="q14" value="a"> Mund të jetë kub ose kuboid</label>
+   <label><input type="radio" name="q14" value="b"> Është patjetër cilindër</label>
+   <label><input type="radio" name="q14" value="c"> Është patjetër kon</label>
+  </div>
+
+  <div class="quiz-q">
+   <strong>15. Një trekëndësh ka dy kënde nga 70° secili. Si është këndi i tretë?</strong><br>
+   <label><input type="radio" name="q15" value="a"> 30°</label>
+   <label><input type="radio" name="q15" value="b"> 40°</label>
+   <label><input type="radio" name="q15" value="c"> 50°</label>
+  </div>
+
+  <button type="button" onclick="gradeFinalQuiz()">Përfundo testin</button>
+  <button type="reset" class="secondary" onclick="resetFinalQuiz()">Rifillo testin</button>
+ </form>
+
+ <div id="finalResult" class="result" style="display:none"></div>
+ <div id="finalFeedback" style="display:none;margin-top:12px"></div>
+</section>
+
+<section class="card">
+ <h2>10. Vlerësimi i rezultateve</h2>
+ <table>
+  <tr><th>Pikët</th><th>Vlerësimi orientues</th><th>Çfarë duhet të bësh?</th></tr>
+  <tr><td>27–30</td><td>Shkëlqyeshëm</td><td>Ke përvetësuar shumë mirë njohuritë. Provo problema më sfiduese.</td></tr>
+  <tr><td>23–26</td><td>Shumë mirë</td><td>Rishiko disa hollësi dhe vazhdo me ushtrime.</td></tr>
+  <tr><td>18–22</td><td>Mirë</td><td>Përforco lidhjet ndërmjet vetive të figurave dhe trupave.</td></tr>
+  <tr><td>15–17</td><td>Mjaftueshëm</td><td>Përsërit temat ku ke bërë gabime.</td></tr>
+  <tr><td>0–14</td><td>Nevojitet përforcim</td><td>Rikthehu te shpjegimet dhe zgjidh ushtrimet hap pas hapi.</td></tr>
+ </table>
+ <p style="font-size:13px;color:#64758a">
+  Ky është një vlerësim orientues për testin me 30 pikë, jo zëvendësim i skemës zyrtare të notimit.
+ </p>
+</section>
+
+<section class="card">
+ <h2>11. Vetëvlerësimi përfundimtar</h2>
+ <p>Shëno aftësitë që mendon se i ke arritur:</p>
+ <label><input type="checkbox"> Dalloj dhe klasifikoj shumëkëndëshat.</label><br>
+ <label><input type="checkbox"> Identifikoj llojet e këndeve.</label><br>
+ <label><input type="checkbox"> Zbatoj shumën 180° të këndeve të trekëndëshit.</label><br>
+ <label><input type="checkbox"> Identifikoj qendrën, rrezen, diametrin dhe kordën.</label><br>
+ <label><input type="checkbox"> Dalloj vetitë e trupave gjeometrikë.</label><br>
+ <label><input type="checkbox"> Lidh zhvillimin 2D me trupin përkatës 3D.</label><br>
+ <label><input type="checkbox"> Zgjidh problema duke përdorur njohuritë gjeometrike.</label>
+
+ <div class="success">
+  **Urime!** Ke përfunduar përmbledhjen e kapitullit për figurat dhe trupat gjeometrikë.
+  Vazhdo të ushtrohesh dhe të përdorësh gjeometrinë për të kuptuar objektet rreth teje.
+ </div>
+</section>
+
+<a class="back" href="matematike-klasa-6.html">← Kthehu te temat e Matematikës 6</a>
+
+</main>
+
+<footer>
+ <strong>EDU SCIENCE</strong><br>
+ Shkenca përmes dijes dhe teknologjisë.<br>
+ Matematikë – Klasa 6
+</footer>
+
+<script>
+function showAnswer(id){
+ const el=document.getElementById(id);
+ if(el){
+  el.style.display=el.style.display==="block"?"none":"block";
+ }
+}
+
+function gradeFinalQuiz(){
+ const correct={
+  q1:"b",q2:"b",q3:"b",q4:"b",q5:"b",
+  q6:"b",q7:"a",q8:"b",q9:"b",q10:"a",
+  q11:"a",q12:"a",q13:"b",q14:"a",q15:"b"
+ };
+
+ let score=0;
+ let answered=0;
+ let wrong=[];
+
+ for(let q in correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){
+   answered++;
+   if(selected.value===correct[q]){
+    score+=2;
+   }else{
+    wrong.push(q.substring(1));
+   }
+  }
+ }
+
+ const result=document.getElementById("finalResult");
+ const feedback=document.getElementById("finalFeedback");
+
+ result.style.display="block";
+
+ if(answered<15){
+  result.textContent=
+   "Ke plotësuar "+answered+" nga 15 pyetje. Plotëso të gjitha pyetjet për të marrë rezultatin përfundimtar.";
+  feedback.style.display="none";
+  return;
+ }
+
+ let level="";
+ if(score>=27) level="Shkëlqyeshëm! Njohuritë janë përvetësuar në nivel shumë të mirë.";
+ else if(score>=23) level="Shumë mirë! Ke një përvetësim të mirë të kapitullit.";
+ else if(score>=18) level="Mirë! Vazhdo të përforcosh njohuritë.";
+ else if(score>=15) level="Ke arritur nivelin fillestar të kërkuar, por nevojitet përsëritje.";
+ else level="Duhet të rikthehesh te shpjegimet dhe të ushtrohesh më shumë.";
+
+ result.textContent="Rezultati yt: "+score+" / 30 pikë. "+level;
+
+ if(wrong.length===0){
+  feedback.innerHTML="<div class='success'><strong>Të gjitha përgjigjet janë të sakta!</strong> Urime për punën!</div>";
+ }else{
+  feedback.innerHTML=
+   "<div class='warning'><strong>Pyetjet që duhet të rishikosh:</strong> "+
+   wrong.join(", ")+". Rilexo shpjegimet përkatëse dhe provo përsëri.</div>";
+ }
+ feedback.style.display="block";
+}
+
+function resetFinalQuiz(){
+ document.getElementById("finalResult").style.display="none";
+ document.getElementById("finalFeedback").style.display="none";
+}
+</script>
+
+</body>
+</html>
