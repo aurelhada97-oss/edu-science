@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Eksplorojmë klasifikimin e shumëkëndëshave me veprimtari, krahasime dhe ushtrime të zgjidhura.">
+<title>Klasifikimi i shumëkëndëshave – Eksplorojmë | EDU SCIENCE</title>
+<style>
+:root{
+--navy:#102b50;--blue:#1677d2;--cyan:#45d6c5;
+--light:#f2f7fc;--text:#26384e;--muted:#64748b;
+--border:#dce7f2;--green:#15966b;--orange:#e89a27;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800}.logo span{color:var(--cyan)}
+.tagline{font-size:12px;color:#c9d9e9;border-left:3px solid var(--cyan);padding-left:10px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#1265ad);color:white;padding:48px 7%}
+.hero-inner{max-width:950px}
+.eyebrow{color:var(--cyan);font-weight:bold;letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(29px,5vw,43px);margin:9px 0}
+.hero p{max-width:750px;color:#e0edfa;font-size:17px}
+.badge{display:inline-block;background:#dff8f3;color:#087b70;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.back{display:inline-block;padding:10px 16px;background:white;color:var(--navy);border:1px solid var(--border);border-radius:10px;text-decoration:none;font-weight:bold;margin-bottom:20px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#145d9e;margin-bottom:7px}
+.definition{background:#eaf7ff;border-left:5px solid var(--blue);padding:15px;border-radius:9px;margin:15px 0}
+.example{background:#effaf5;border-left:5px solid var(--green);padding:15px;border-radius:9px;margin:15px 0}
+.warning{background:#fff8eb;border-left:5px solid var(--orange);padding:15px;border-radius:9px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.tile{border:1px solid var(--border);border-radius:12px;padding:15px;text-align:center;background:#fff}
+.tile svg{width:100%;max-width:145px;height:110px}
+.tile strong{display:block;color:var(--navy)}
+.tile small{color:var(--muted)}
+.visual{background:#f4f9ff;border:1px solid #dce9f7;border-radius:13px;padding:16px;text-align:center;margin:15px 0}
+.visual svg{max-width:100%;height:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#eaf3fc;color:var(--navy)}
+.activity{background:#f5f9ff;border:1px solid #dce9f7;border-radius:13px;padding:18px;margin:15px 0}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:hover{background:var(--navy)}
+.secondary{background:#64748b}
+.feedback{font-weight:bold;margin-top:8px}
+.correct{color:#12845e}.incorrect{color:#c0392b}
+.question{border:1px solid var(--border);border-radius:12px;padding:15px;margin:13px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.solution{display:none;background:#effaf5;border:1px solid #b8e6cf;padding:13px;border-radius:10px;margin-top:10px}
+input[type="radio"]{accent-color:var(--blue)}
+footer{background:var(--navy);color:#d5e5f5;text-align:center;padding:25px;margin-top:40px;font-size:13px}
+@media(max-width:650px){header{padding:15px 5%}.hero{padding:38px 6%}.card{padding:18px}table{font-size:13px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="fizike.html">Fizikë</a>
+  <a href="matematike.html">Matematikë</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">MATEMATIKË • KLASA 6 • GJEOMETRI</div>
+  <h1>Klasifikimi i shumëkëndëshave</h1>
+  <p>Eksploro, krahaso dhe klasifiko shumëkëndëshat. Zbulo çfarë i dallon figurat e rregullta nga ato të çrregullta dhe si mund t'i përshkruajmë ato me saktësi.</p>
+  <span class="badge">TEMA 30 • EKSPLOROJMË</span>
+ </div>
+</section>
+
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te temat e klasës 6</a>
+
+<section class="card">
+<h2>🎯 Situata e të nxënit</h2>
+<p>Një kompani po prodhon pllaka për shtrimin e një sheshi. Pllakat kanë forma të ndryshme: trekëndësha, katrorë, pesëkëndësha dhe gjashtëkëndësha.</p>
+<p>Për të krijuar një model të rregullt, projektuesit duhet të zgjedhin figura me karakteristika të caktuara.</p>
+<div class="visual">
+<svg viewBox="0 0 620 160" role="img" aria-label="Pllaka me forma të ndryshme shumëkëndore">
+<polygon points="75,15 135,125 15,125" fill="#d9efff" stroke="#1677d2" stroke-width="4"/>
+<rect x="190" y="25" width="100" height="100" fill="#d9f7ef" stroke="#15966b" stroke-width="4"/>
+<polygon points="410,15 470,60 445,125 375,125 350,60" fill="#fff0d7" stroke="#e39a25" stroke-width="4"/>
+<polygon points="540,20 590,48 590,102 540,130 490,102 490,48" fill="#eee6ff" stroke="#8256c8" stroke-width="4"/>
+<g fill="#23354d" font-size="13" text-anchor="middle">
+<text x="75" y="150">Trekëndësh</text><text x="240" y="150">Katror</text>
+<text x="410" y="150">Pesëkëndësh</text><text x="540" y="150">Gjashtëkëndësh</text>
+</g>
+</svg>
+</div>
+<p><strong>Diskuto:</strong></p>
+<ul>
+<li>Cila nga figurat ka më shumë brinjë?</li>
+<li>Cilat figura kanë të gjitha brinjët me gjatësi të barabartë?</li>
+<li>A mund të jenë dy shumëkëndësha me të njëjtin numër brinjësh, por me forma të ndryshme?</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>📌 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="tile"><strong>Niveli bazë</strong><p>Dallon shumëkëndëshat dhe numëron brinjët, kulmet dhe këndet.</p></div>
+<div class="tile"><strong>Niveli mesatar</strong><p>Klasifikon shumëkëndëshat sipas numrit të brinjëve dhe karakteristikave të tyre.</p></div>
+<div class="tile"><strong>Niveli i avancuar</strong><p>Arsyeton, krahason dhe zgjidh problema që lidhen me shumëkëndëshat.</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. Eksplorojmë brinjët, kulmet dhe këndet</h2>
+<p>Le të marrim një pesëkëndësh ABCDE. Çdo dy brinjë fqinje takohen në një kulm dhe formojnë një kënd.</p>
+<div class="visual">
+<svg viewBox="0 0 500 240" role="img" aria-label="Pesëkëndësh me kulmet A B C D E">
+<polygon points="250,20 400,125 340,215 160,215 100,125" fill="#e2f1ff" stroke="#1677d2" stroke-width="4"/>
+<g fill="#e74c3c">
+<circle cx="250" cy="20" r="5"/><circle cx="400" cy="125" r="5"/><circle cx="340" cy="215" r="5"/><circle cx="160" cy="215" r="5"/><circle cx="100" cy="125" r="5"/>
+</g>
+<g fill="#102b50" font-weight="bold" font-size="16">
+<text x="240" y="13">A</text><text x="410" y="125">B</text><text x="345" y="235">C</text><text x="140" y="235">D</text><text x="80" y="125">E</text>
+</g>
+<g fill="#15966b" font-size="14"><text x="320" y="70">AB</text><text x="190" y="120">DE</text></g>
+</svg>
+<p><strong>Vëzhgo:</strong> Pesëkëndëshi ka 5 brinjë, 5 kulme dhe 5 kënde.</p>
+</div>
+<div class="definition">
+<strong>Rregull i rëndësishëm:</strong> Në çdo shumëkëndësh, numri i brinjëve është i barabartë me numrin e kulmeve dhe me numrin e këndeve.
+</div>
+<p>Nëse një shumëkëndësh ka \(n\) brinjë, atëherë ka edhe \(n\) kulme dhe \(n\) kënde.</p>
+</section>
+
+<section class="card">
+<h2>2. Krahasojmë shumëkëndëshat</h2>
+<p>Dy shumëkëndësha mund të kenë të njëjtin numër brinjësh, por të mos kenë të njëjtën formë ose të njëjtat gjatësi brinjësh.</p>
+<div class="grid">
+<div class="tile">
+<svg viewBox="0 0 150 110"><rect x="30" y="15" width="90" height="90" fill="#d9f7ef" stroke="#15966b" stroke-width="4"/></svg>
+<strong>Katror</strong><small>4 brinjë të barabarta dhe 4 kënde të drejta.</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 150 110"><rect x="10" y="30" width="130" height="65" fill="#d9efff" stroke="#1677d2" stroke-width="4"/></svg>
+<strong>Drejtkëndësh</strong><small>4 kënde të drejta; brinjët përballë të barabarta.</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 150 110"><polygon points="75,10 140,95 10,95" fill="#fff0d7" stroke="#e39a25" stroke-width="4"/></svg>
+<strong>Trekëndësh</strong><small>3 brinjë dhe 3 kënde.</small>
+</div>
+</div>
+<table>
+<thead><tr><th>Figura</th><th>Brinjët</th><th>Këndet</th></tr></thead>
+<tbody>
+<tr><td>Katrori</td><td>4 të barabarta</td><td>4 kënde të drejta</td></tr>
+<tr><td>Drejtkëndëshi</td><td>Brinjët përballë të barabarta</td><td>4 kënde të drejta</td></tr>
+<tr><td>Trekëndëshi barabrinjës</td><td>3 të barabarta</td><td>3 të barabarta</td></tr>
+<tr><td>Pesëkëndëshi i rregullt</td><td>5 të barabarta</td><td>5 të barabarta</td></tr>
+</tbody>
+</table>
+<div class="warning"><strong>Kujdes:</strong> Katrori është njëkohësisht edhe drejtkëndësh, sepse ka katër kënde të drejta. Por ai ka edhe një veçori shtesë: të katër brinjët janë të barabarta.</div>
+</section>
+
+<section class="card">
+<h2>3. Shumëkëndëshat e rregullt dhe të çrregullt</h2>
+<p>Një shumëkëndësh nuk është i rregullt vetëm sepse duket simetrik. Duhet të kontrollojmë si brinjët, ashtu edhe këndet.</p>
+<div class="grid">
+<div class="tile">
+<svg viewBox="0 0 150 110"><polygon points="75,8 137,53 113,100 37,100 13,53" fill="#d9f7ef" stroke="#15966b" stroke-width="4"/></svg>
+<strong>I rregullt</strong><small>Të gjitha brinjët dhe këndet janë të barabarta.</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 150 110"><polygon points="35,10 130,30 110,100 20,80 10,40" fill="#fff0d7" stroke="#e39a25" stroke-width="4"/></svg>
+<strong>I çrregullt</strong><small>Brinjët ose këndet nuk janë të gjitha të barabarta.</small>
+</div>
+</div>
+<div class="example">
+<strong>Shembull:</strong> Një pesëkëndësh ka pesë brinjë me gjatësi të barabartë, por këndet e tij nuk janë të gjitha të barabarta. A është i rregullt?
+<p><strong>Zgjidhja:</strong> Jo. Për të qenë i rregullt, duhet të ketë njëkohësisht të gjitha brinjët dhe të gjitha këndet të barabarta.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Veprimtari praktike – Klasifiko figurat</h2>
+<p>Vëzhgo figurat dhe plotëso klasifikimin. Numëro brinjët dhe kontrollo nëse figura është e rregullt.</p>
+<div class="activity">
+<div class="grid">
+<div class="tile">
+<svg viewBox="0 0 150 110"><polygon points="75,8 137,53 113,100 37,100 13,53" fill="#eaf4ff" stroke="#1677d2" stroke-width="4"/></svg>
+<strong>Figura A</strong><small>Pesëkëndësh</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 150 110"><polygon points="40,12 110,12 140,55 110,98 40,98 10,55" fill="#eaf4ff" stroke="#1677d2" stroke-width="4"/></svg>
+<strong>Figura B</strong><small>Gjashtëkëndësh</small>
+</div>
+<div class="tile">
+<svg viewBox="0 0 150 110"><rect x="25" y="15" width="100" height="80" fill="#eaf4ff" stroke="#1677d2" stroke-width="4"/></svg>
+<strong>Figura C</strong><small>Katërkëndësh</small>
+</div>
+</div>
+<p><strong>Detyra:</strong> Plotëso tabelën në fletore.</p>
+<table>
+<tr><th>Figura</th><th>Numri i brinjëve</th><th>Emërtimi</th><th>A është e rregullt?</th></tr>
+<tr><td>A</td><td>_____</td><td>_____</td><td>_____</td></tr>
+<tr><td>B</td><td>_____</td><td>_____</td><td>_____</td></tr>
+<tr><td>C</td><td>_____</td><td>_____</td><td>_____</td></tr>
+</table>
+<button onclick="document.getElementById('activityAnswer').style.display='block'">Shfaq përgjigjet</button>
+<div class="solution" id="activityAnswer">
+<p><strong>Figura A:</strong> 5 brinjë, pesëkëndësh i rregullt në vizatimin e paraqitur.</p>
+<p><strong>Figura B:</strong> 6 brinjë, gjashtëkëndësh i rregullt në vizatimin e paraqitur.</p>
+<p><strong>Figura C:</strong> 4 brinjë, katror, pra katërkëndësh i rregullt.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Ushtrime të zgjidhura hap pas hapi</h2>
+
+<div class="example">
+<h3>Ushtrimi 1 – Gjej numrin e brinjëve</h3>
+<p>Një shumëkëndësh ka 12 kulme. Sa brinjë dhe sa kënde ka?</p>
+<p><strong>Hapi 1:</strong> Kujtojmë se numri i kulmeve është i barabartë me numrin e brinjëve.</p>
+<p><strong>Hapi 2:</strong> Pra, ka 12 brinjë.</p>
+<p><strong>Hapi 3:</strong> Numri i këndeve është gjithashtu 12.</p>
+<p><strong>Përgjigjja:</strong> 12 brinjë, 12 kulme dhe 12 kënde.</p>
+</div>
+
+<div class="example">
+<h3>Ushtrimi 2 – Klasifikimi</h3>
+<p>Një figurë e mbyllur përbëhet nga 8 segmente të drejta. Si quhet?</p>
+<p><strong>Zgjidhja:</strong> Numërojmë segmentet: janë 8. Shumëkëndëshi me 8 brinjë quhet tetëkëndësh.</p>
+<p><strong>Përgjigjja:</strong> Tetëkëndësh.</p>
+</div>
+
+<div class="example">
+<h3>Ushtrimi 3 – A është i rregullt?</h3>
+<p>Një katërkëndësh ka të katër brinjët të barabarta, por këndet nuk janë të drejta. A është katror? A është i rregullt?</p>
+<p><strong>Zgjidhja:</strong></p>
+<ul>
+<li>Nuk është katror, sepse katrori ka katër kënde të drejta.</li>
+<li>Nëse të katër këndet janë gjithashtu të barabarta, atëherë ato janë nga 90° dhe figura do të ishte katror.</li>
+<li>Meqë këndet nuk janë të drejta, katërkëndëshi nuk është katror. Nëse këndet nuk janë të gjitha të barabarta, ai nuk është i rregullt.</li>
+</ul>
+</div>
+
+<div class="example">
+<h3>Ushtrimi 4 – Arsyetim</h3>
+<p>Ardi thotë: “Çdo katror është drejtkëndësh, por çdo drejtkëndësh nuk është katror.” A ka të drejtë?</p>
+<p><strong>Zgjidhja:</strong> Po. Katrori ka katër kënde të drejta, prandaj plotëson kushtin e drejtkëndëshit. Por drejtkëndëshi mund të ketë vetëm brinjët përballë të barabarta dhe jo të katër brinjët, prandaj nuk është domosdoshmërisht katror.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Ushtrime sipas niveleve</h2>
+
+<h3>Niveli I – Bazë</h3>
+<div class="question">
+<p><strong>1.</strong> Një pesëkëndësh ka:</p>
+<label><input type="radio" name="q1" value="a"> A) 4 brinjë</label>
+<label><input type="radio" name="q1" value="b"> B) 5 brinjë</label>
+<label><input type="radio" name="q1" value="c"> C) 6 brinjë</label>
+<div id="f1" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>2.</strong> Një shumëkëndësh me 8 brinjë quhet:</p>
+<label><input type="radio" name="q2" value="a"> A) Tetëkëndësh</label>
+<label><input type="radio" name="q2" value="b"> B) Shtatëkëndësh</label>
+<label><input type="radio" name="q2" value="c"> C) Nëntëkëndësh</label>
+<div id="f2" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>3.</strong> Sa kulme ka një gjashtëkëndësh?</p>
+<label><input type="radio" name="q3" value="a"> A) 5</label>
+<label><input type="radio" name="q3" value="b"> B) 6</label>
+<label><input type="radio" name="q3" value="c"> C) 7</label>
+<div id="f3" class="feedback"></div>
+</div>
+
+<h3>Niveli II – Mesatar</h3>
+<div class="question">
+<p><strong>4.</strong> Cili pohim për katrorin është i saktë?</p>
+<label><input type="radio" name="q4" value="a"> A) Ka vetëm dy brinjë të barabarta.</label>
+<label><input type="radio" name="q4" value="b"> B) Ka katër kënde të drejta dhe katër brinjë të barabarta.</label>
+<label><input type="radio" name="q4" value="c"> C) Ka tri brinjë.</label>
+<div id="f4" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>5.</strong> Një shumëkëndësh ka 11 brinjë. Sa kulme ka?</p>
+<label><input type="radio" name="q5" value="a"> A) 10</label>
+<label><input type="radio" name="q5" value="b"> B) 12</label>
+<label><input type="radio" name="q5" value="c"> C) 11</label>
+<div id="f5" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>6.</strong> Cila figurë nuk është shumëkëndësh?</p>
+<label><input type="radio" name="q6" value="a"> A) Pesëkëndëshi</label>
+<label><input type="radio" name="q6" value="b"> B) Rrethi</label>
+<label><input type="radio" name="q6" value="c"> C) Gjashtëkëndëshi</label>
+<div id="f6" class="feedback"></div>
+</div>
+
+<h3>Niveli III – I avancuar</h3>
+<div class="question">
+<p><strong>7.</strong> Një figurë ka 6 brinjë të barabarta, por këndet nuk janë të gjitha të barabarta. Si klasifikohet?</p>
+<label><input type="radio" name="q7" value="a"> A) Gjashtëkëndësh i rregullt</label>
+<label><input type="radio" name="q7" value="b"> B) Gjashtëkëndësh i çrregullt</label>
+<label><input type="radio" name="q7" value="c"> C) Pesëkëndësh i rregullt</label>
+<div id="f7" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>8.</strong> Një shumëkëndësh ka 15 brinjë. Sa janë gjithsej brinjët dhe kulmet e tij?</p>
+<label><input type="radio" name="q8" value="a"> A) 15</label>
+<label><input type="radio" name="q8" value="b"> B) 30</label>
+<label><input type="radio" name="q8" value="c"> C) 45</label>
+<div id="f8" class="feedback"></div>
+</div>
+<div class="question">
+<p><strong>9.</strong> Një katërkëndësh ka katër brinjë të barabarta dhe katër kënde të drejta. Çfarë figure është?</p>
+<label><input type="radio" name="q9" value="a"> A) Drejtkëndësh që nuk është katror</label>
+<label><input type="radio" name="q9" value="b"> B) Katror</label>
+<label><input type="radio" name="q9" value="c"> C) Trekëndësh</label>
+<div id="f9" class="feedback"></div>
+</div>
+
+<button onclick="checkAnswers()">Kontrollo përgjigjet</button>
+<button class="secondary" onclick="resetAnswers()">Rifillo testin</button>
+<h3 id="result"></h3>
+</section>
+
+<section class="card">
+<h2>7. Probleme për të menduar</h2>
+<div class="example">
+<h3>Problemi 1</h3>
+<p>Në një mozaik përdoren 4 trekëndësha, 3 katrorë dhe 2 gjashtëkëndësha. Sa figura përdoren gjithsej?</p>
+<p><strong>Zgjidhja:</strong> 4 + 3 + 2 = 9 figura.</p>
+<p><strong>Përgjigjja:</strong> 9 figura.</p>
+</div>
+<div class="example">
+<h3>Problemi 2</h3>
+<p>Në një koleksion ka 6 pesëkëndësha dhe 4 tetëkëndësha. Sa brinjë kanë gjithsej këto figura?</p>
+<p><strong>Zgjidhja:</strong></p>
+<p>6 × 5 = 30 brinjë te pesëkëndëshat.</p>
+<p>4 × 8 = 32 brinjë te tetëkëndëshat.</p>
+<p>30 + 32 = 62 brinjë.</p>
+<p><strong>Përgjigjja:</strong> 62 brinjë gjithsej.</p>
+</div>
+<div class="example">
+<h3>Problemi 3</h3>
+<p>Një figurë ka 9 kulme. Një tjetër ka 12 brinjë. Sa brinjë kanë së bashku dy figurat?</p>
+<p><strong>Zgjidhja:</strong> Figura e parë ka 9 brinjë. Figura e dytë ka 12 brinjë.</p>
+<p>9 + 12 = 21 brinjë.</p>
+<p><strong>Përgjigjja:</strong> 21 brinjë gjithsej.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>8. Përmbledhje dhe vetëvlerësim</h2>
+<ul>
+<li>Një shumëkëndësh ka të njëjtin numër brinjësh, kulmesh dhe këndesh.</li>
+<li>Emërtimi i shumëkëndëshit varet nga numri i brinjëve.</li>
+<li>Shumëkëndëshi i rregullt ka të gjitha brinjët dhe këndet të barabarta.</li>
+<li>Shumëkëndëshi i çrregullt nuk i ka të gjitha brinjët dhe këndet të barabarta.</li>
+<li>Katrori është një lloj i veçantë drejtkëndëshi.</li>
+</ul>
+<h3>Kontrollo veten</h3>
+<p>A mundesh tani të:</p>
+<ul>
+<li>Emërtosh shumëkëndëshat sipas numrit të brinjëve?</li>
+<li>Dallosh një shumëkëndësh të rregullt nga një i çrregullt?</li>
+<li>Shpjegosh ndryshimin ndërmjet katrorit dhe drejtkëndëshit?</li>
+<li>Argumentosh pse rrethi nuk është shumëkëndësh?</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>🏠 Detyrë shtëpie</h2>
+<ol>
+<li>Vizato një trekëndësh, një katërkëndësh, një pesëkëndësh dhe një gjashtëkëndësh.</li>
+<li>Për secilën figurë shëno numrin e brinjëve, kulmeve dhe këndeve.</li>
+<li>Vizato një pesëkëndësh të rregullt dhe një pesëkëndësh të çrregullt.</li>
+<li>Shpjego me fjalët e tua pse çdo katror është drejtkëndësh, por jo çdo drejtkëndësh është katror.</li>
+<li>Krijo një problem të shkurtër ku përdoren të paktën dy lloje shumëkëndëshash dhe zgjidhe.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+<p>Matematikë – Klasa 6</p>
+</footer>
+
+<script>
+const answers={
+q1:"b",q2:"a",q3:"b",q4:"b",q5:"c",
+q6:"b",q7:"b",q8:"b",q9:"b"
+};
+const explanations={
+q1:"Pesëkëndëshi ka 5 brinjë.",
+q2:"Tetëkëndëshi ka 8 brinjë.",
+q3:"Gjashtëkëndëshi ka 6 kulme.",
+q4:"Katrori ka katër brinjë të barabarta dhe katër kënde të drejta.",
+q5:"Numri i kulmeve është i barabartë me numrin e brinjëve: 11.",
+q6:"Rrethi ka kufi të lakuar, prandaj nuk është shumëkëndësh.",
+q7:"Ka 6 brinjë, por jo të gjitha këndet të barabarta. Prandaj është gjashtëkëndësh i çrregullt.",
+q8:"15 brinjë + 15 kulme = 30.",
+q9:"Katër brinjë të barabarta dhe katër kënde të drejta formojnë katror."
+};
+function checkAnswers(){
+let score=0,missing=0;
+for(let i=1;i<=9;i++){
+const name="q"+i;
+const selected=document.querySelector('input[name="'+name+'"]:checked');
+const feedback=document.getElementById("f"+i);
+if(!selected){
+missing++;
+feedback.className="feedback incorrect";
+feedback.textContent="Pa përgjigje. "+explanations[name];
+}else if(selected.value===answers[name]){
+score++;
+feedback.className="feedback correct";
+feedback.textContent="✓ Saktë! "+explanations[name];
+}else{
+feedback.className="feedback incorrect";
+feedback.textContent="✗ Përgjigjja e saktë: "+explanations[name];
+}
+}
+document.getElementById("result").textContent=
+"Rezultati: "+score+" / 9 pikë. "+
+(missing ? "Pyetje pa përgjigje: "+missing+". " : "")+
+(score===9?"Shkëlqyeshëm!":score>=7?"Shumë mirë!":score>=5?"Mirë, por ushtrohu edhe pak.":"Rishiko mësimin dhe provo përsëri.");
+}
+function resetAnswers(){
+document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+document.querySelectorAll(".feedback").forEach(x=>{x.textContent="";x.className="feedback";});
+document.getElementById("result").textContent="";
+}
+</script>
+</body>
+</html>
