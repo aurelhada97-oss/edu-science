@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Test përmbledhës i Matematikës 6 – temat 1–21. Ushtrime me alternativa, nivele vështirësie dhe pikëzim automatik.">
+<title>Test Përmbledhës – Matematikë 6 | EDU SCIENCE</title>
+
+<style>
+:root {
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f2f7fc;
+  --text:#24364b;
+  --green:#168653;
+  --red:#d64545;
+  --border:#dce6f0;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.6;
+}
+header {
+  background:linear-gradient(120deg,#102b50,#176bb5);
+  color:white;
+  padding:22px 6%;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span { color:var(--cyan); }
+.tagline {
+  border-left:3px solid var(--cyan);
+  padding-left:10px;
+  font-size:13px;
+  opacity:.9;
+}
+.hero {
+  max-width:1000px;
+  margin:30px auto 0;
+  text-align:center;
+  padding:25px 15px 35px;
+}
+.hero .symbol {
+  font-size:48px;
+  color:var(--cyan);
+}
+.hero h1 {
+  margin:8px 0;
+  font-size:clamp(27px,5vw,42px);
+}
+.hero p {
+  max-width:700px;
+  margin:10px auto;
+  color:#e1efff;
+}
+.container {
+  max-width:1000px;
+  margin:28px auto;
+  padding:0 16px 45px;
+}
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+  margin-bottom:22px;
+}
+.info-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 3px 12px #102b5010;
+}
+.info-card strong {
+  display:block;
+  color:var(--blue);
+  font-size:22px;
+}
+.instructions {
+  background:#e6f5ff;
+  border-left:5px solid var(--blue);
+  border-radius:10px;
+  padding:16px 20px;
+  margin-bottom:25px;
+}
+.level-title {
+  background:var(--navy);
+  color:white;
+  border-radius:12px;
+  padding:13px 17px;
+  margin:28px 0 15px;
+}
+.level-title small {
+  display:block;
+  color:#bdeaff;
+  font-weight:normal;
+}
+.question {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin:13px 0;
+  box-shadow:0 3px 12px #102b5009;
+}
+.question h3 {
+  margin:0 0 13px;
+  color:var(--navy);
+  font-size:17px;
+}
+.options {
+  display:grid;
+  gap:9px;
+}
+.option {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px 12px;
+  cursor:pointer;
+  transition:.2s;
+}
+.option:hover {
+  background:#eef7ff;
+  border-color:var(--blue);
+}
+.option input {
+  margin-top:5px;
+  accent-color:var(--blue);
+}
+.option.correct {
+  border-color:var(--green);
+  background:#e8f8ef;
+}
+.option.wrong {
+  border-color:var(--red);
+  background:#fff0f0;
+}
+.explanation {
+  display:none;
+  margin-top:12px;
+  padding:11px 13px;
+  border-radius:8px;
+  background:#eef7ff;
+  border-left:4px solid var(--blue);
+  font-size:14px;
+}
+.result {
+  display:none;
+  background:white;
+  border:2px solid var(--blue);
+  border-radius:16px;
+  padding:23px;
+  margin:28px 0;
+  text-align:center;
+}
+.result h2 { color:var(--navy); }
+.score {
+  color:var(--blue);
+  font-size:38px;
+  font-weight:800;
+}
+.progress-wrap {
+  height:12px;
+  background:#e5edf5;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transition:.4s;
+}
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0;
+}
+button,.back-link {
+  border:0;
+  border-radius:10px;
+  padding:13px 21px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  transition:.2s;
+}
+.primary {
+  color:white;
+  background:var(--blue);
+}
+.primary:hover { background:#105fae; }
+.secondary {
+  color:var(--navy);
+  background:#e4edf7;
+}
+.back-link {
+  color:white;
+  background:#168653;
+}
+.back-link:hover { background:#116b41; }
+button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+footer {
+  background:var(--navy);
+  color:#d9e9fa;
+  text-align:center;
+  padding:23px 15px;
+  font-size:13px;
+}
+@media(max-width:600px) {
+  header { padding:18px 5%; }
+  .hero { padding-top:20px; }
+  .question { padding:14px; }
+  .buttons button,.buttons a { width:100%; text-align:center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo">EDU <span>SCIENCE</span></div>
+    <div class="tagline">Shkenca përmes dijes dhe teknologjisë.</div>
+  </div>
+
+  <section class="hero">
+    <div class="symbol">∑ ÷ × √</div>
+    <h1>Test Përmbledhës – Matematikë 6</h1>
+    <p>
+      Kontrollo njohuritë e fituara nga temat 1–21.
+      Zgjidh alternativën e saktë dhe provo aftësitë e tua matematikore!
+    </p>
+  </section>
+</header>
+
+<main class="container">
+
+  <section class="info-grid">
+    <div class="info-card">
+      <strong>30</strong>
+      Pyetje
+    </div>
+    <div class="info-card">
+      <strong>3</strong>
+      Nivele vështirësie
+    </div>
+    <div class="info-card">
+      <strong>60</strong>
+      Pikë gjithsej
+    </div>
+    <div class="info-card">
+      <strong>100%</strong>
+      Vlerësim automatik
+    </div>
+  </section>
+
+  <div class="instructions">
+    <strong>Udhëzime për testin:</strong>
+    <ul>
+      <li>Lexo me kujdes çdo pyetje.</li>
+      <li>Zgjidh vetëm një alternativë për secilën pyetje.</li>
+      <li>Niveli I: 1 pikë për përgjigje të saktë.</li>
+      <li>Niveli II: 2 pikë për përgjigje të saktë.</li>
+      <li>Niveli III: 3 pikë për përgjigje të saktë.</li>
+      <li>Në fund shtyp butonin “Përfundo testin”.</li>
+      <li>Pas përfundimit do të shfaqen pikët dhe shpjegimet e përgjigjeve.</li>
+    </ul>
+  </div>
+
+  <form id="testForm">
+
+    <div class="level-title">
+      NIVELI I – NJOHURI BAZË
+      <small>10 pyetje × 1 pikë = 10 pikë</small>
+    </div>
+
+    <div class="question" data-q="q1">
+      <h3>1. Numri 4768, i rrumbullakosur në qindëshin më të afërt, është:</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="a"> a) 4700</label>
+        <label class="option"><input type="radio" name="q1" value="b"> b) 4800</label>
+        <label class="option"><input type="radio" name="q1" value="c"> c) 4760</label>
+      </div>
+      <div class="explanation">Shifra e dhjetësheve është 6, prandaj rrumbullakosim lart: 4768 ≈ 4800.</div>
+    </div>
+
+    <div class="question" data-q="q2">
+      <h3>2. Sa është 350 + 275?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="a"> a) 615</label>
+        <label class="option"><input type="radio" name="q2" value="b"> b) 620</label>
+        <label class="option"><input type="radio" name="q2" value="c"> c) 625</label>
+      </div>
+      <div class="explanation">350 + 275 = 350 + 200 + 75 = 625.</div>
+    </div>
+
+    <div class="question" data-q="q3">
+      <h3>3. Sa është 900 − 468?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="a"> a) 432</label>
+        <label class="option"><input type="radio" name="q3" value="b"> b) 442</label>
+        <label class="option"><input type="radio" name="q3" value="c"> c) 532</label>
+      </div>
+      <div class="explanation">900 − 468 = 432.</div>
+    </div>
+
+    <div class="question" data-q="q4">
+      <h3>4. Cila është vlera e shprehjes 8 + 4 × 3?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="a"> a) 36</label>
+        <label class="option"><input type="radio" name="q4" value="b"> b) 20</label>
+        <label class="option"><input type="radio" name="q4" value="c"> c) 24</label>
+      </div>
+      <div class="explanation">Shumëzimi kryhet përpara mbledhjes: 4 × 3 = 12; 8 + 12 = 20.</div>
+    </div>
+
+    <div class="question" data-q="q5">
+      <h3>5. Cili është numri më i vogël?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="a"> a) −3</label>
+        <label class="option"><input type="radio" name="q5" value="b"> b) −8</label>
+        <label class="option"><input type="radio" name="q5" value="c"> c) 0</label>
+      </div>
+      <div class="explanation">Në boshtin numerik, −8 ndodhet më majtas se −3 dhe 0.</div>
+    </div>
+
+    <div class="question" data-q="q6">
+      <h3>6. Sa është 24 × 15?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="a"> a) 340</label>
+        <label class="option"><input type="radio" name="q6" value="b"> b) 350</label>
+        <label class="option"><input type="radio" name="q6" value="c"> c) 360</label>
+      </div>
+      <div class="explanation">24 × 15 = 24 × (10 + 5) = 240 + 120 = 360.</div>
+    </div>
+
+    <div class="question" data-q="q7">
+      <h3>7. Sa është 864 : 24?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="a"> a) 36</label>
+        <label class="option"><input type="radio" name="q7" value="b"> b) 34</label>
+        <label class="option"><input type="radio" name="q7" value="c"> c) 38</label>
+      </div>
+      <div class="explanation">24 × 36 = 864, prandaj 864 : 24 = 36.</div>
+    </div>
+
+    <div class="question" data-q="q8">
+      <h3>8. Sa është mbetja e pjesëtimit 47 : 6?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="a"> a) 5</label>
+        <label class="option"><input type="radio" name="q8" value="b"> b) 6</label>
+        <label class="option"><input type="radio" name="q8" value="c"> c) 7</label>
+      </div>
+      <div class="explanation">47 = 6 × 7 + 5. Mbetja është 5 dhe duhet të jetë më e vogël se pjesëtuesi.</div>
+    </div>
+
+    <div class="question" data-q="q9">
+      <h3>9. Cila barazi tregon vetinë e ndërrimit të faktorëve?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="a"> a) 5 × 3 = 5 + 3</label>
+        <label class="option"><input type="radio" name="q9" value="b"> b) 5 × 3 = 3 × 5</label>
+        <label class="option"><input type="radio" name="q9" value="c"> c) 5 × 3 = 5 × 2</label>
+      </div>
+      <div class="explanation">Në shumëzim, ndërrimi i rendit të faktorëve nuk ndryshon prodhimin.</div>
+    </div>
+
+    <div class="question" data-q="q10">
+      <h3>10. Sa është 2,4 × 3?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="a"> a) 6,2</label>
+        <label class="option"><input type="radio" name="q10" value="b"> b) 7,0</label>
+        <label class="option"><input type="radio" name="q10" value="c"> c) 7,2</label>
+      </div>
+      <div class="explanation">2,4 × 3 = 7,2.</div>
+    </div>
+
+    <div class="level-title">
+      NIVELI II – ZBATIM DHE ARSYETIM
+      <small>10 pyetje × 2 pikë = 20 pikë</small>
+    </div>
+
+    <div class="question" data-q="q11">
+      <h3>11. Llogarit: 18 750 + 2 680.</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="a"> a) 21 330</label>
+        <label class="option"><input type="radio" name="q11" value="b"> b) 21 430</label>
+        <label class="option"><input type="radio" name="q11" value="c"> c) 20 430</label>
+      </div>
+      <div class="explanation">18 750 + 2 680 = 21 430.</div>
+    </div>
+
+    <div class="question" data-q="q12">
+      <h3>12. Gjej vlerën e shprehjes: 72 − 6 × (8 + 2).</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="a"> a) 12</label>
+        <label class="option"><input type="radio" name="q12" value="b"> b) 60</label>
+        <label class="option"><input type="radio" name="q12" value="c"> c) 660</label>
+      </div>
+      <div class="explanation">Fillimisht kllapat: 8 + 2 = 10. Pastaj 6 × 10 = 60. Në fund 72 − 60 = 12.</div>
+    </div>
+
+    <div class="question" data-q="q13">
+      <h3>13. Llogarit: −4 + 9.</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q13" value="a"> a) −13</label>
+        <label class="option"><input type="radio" name="q13" value="b"> b) 5</label>
+        <label class="option"><input type="radio" name="q13" value="c"> c) −5</label>
+      </div>
+      <div class="explanation">Nisemi nga −4 dhe lëvizim 9 njësi djathtas: rezultati është 5.</div>
+    </div>
+
+    <div class="question" data-q="q14">
+      <h3>14. Sa është 28 × 36?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q14" value="a"> a) 1008</label>
+        <label class="option"><input type="radio" name="q14" value="b"> b) 908</label>
+        <label class="option"><input type="radio" name="q14" value="c"> c) 1080</label>
+      </div>
+      <div class="explanation">28 × 36 = 28 × (30 + 6) = 840 + 168 = 1008.</div>
+    </div>
+
+    <div class="question" data-q="q15">
+      <h3>15. Sa është 936 : 24?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q15" value="a"> a) 38</label>
+        <label class="option"><input type="radio" name="q15" value="b"> b) 39</label>
+        <label class="option"><input type="radio" name="q15" value="c"> c) 41</label>
+      </div>
+      <div class="explanation">24 × 39 = 936, prandaj pjesëtimi jep 39.</div>
+    </div>
+
+    <div class="question" data-q="q16">
+      <h3>16. Sa është 1900 : 12?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q16" value="a"> a) 158 me mbetje 4</label>
+        <label class="option"><input type="radio" name="q16" value="b"> b) 157 me mbetje 6</label>
+        <label class="option"><input type="radio" name="q16" value="c"> c) 159 me mbetje 2</label>
+      </div>
+      <div class="explanation">12 × 158 = 1896 dhe 1900 − 1896 = 4. Pra, herësi është 158 dhe mbetja 4.</div>
+    </div>
+
+    <div class="question" data-q="q17">
+      <h3>17. Cila shprehje është e barabartë me 8 × 17, duke përdorur vetinë shpërndarëse?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q17" value="a"> a) 8 × (10 + 7)</label>
+        <label class="option"><input type="radio" name="q17" value="b"> b) 8 + 10 + 7</label>
+        <label class="option"><input type="radio" name="q17" value="c"> c) 8 × 10 + 7</label>
+      </div>
+      <div class="explanation">17 = 10 + 7, prandaj 8 × 17 = 8 × (10 + 7) = 80 + 56 = 136.</div>
+    </div>
+
+    <div class="question" data-q="q18">
+      <h3>18. Sa është 3,6 : 0,6?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18" value="a"> a) 0,6</label>
+        <label class="option"><input type="radio" name="q18" value="b"> b) 6</label>
+        <label class="option"><input type="radio" name="q18" value="c"> c) 60</label>
+      </div>
+      <div class="explanation">Shumëzojmë të dy numrat me 10: 36 : 6 = 6.</div>
+    </div>
+
+    <div class="question" data-q="q19">
+      <h3>19. Sa është 0,35 × 0,4?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q19" value="a"> a) 1,4</label>
+        <label class="option"><input type="radio" name="q19" value="b"> b) 0,014</label>
+        <label class="option"><input type="radio" name="q19" value="c"> c) 0,14</label>
+      </div>
+      <div class="explanation">35 × 4 = 140. Numrat kanë gjithsej 3 shifra pas presjes, prandaj prodhimi është 0,140 = 0,14.</div>
+    </div>
+
+    <div class="question" data-q="q20">
+      <h3>20. Llogarit: 120 : 5 × 2.</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q20" value="a"> a) 12</label>
+        <label class="option"><input type="radio" name="q20" value="b"> b) 48</label>
+        <label class="option"><input type="radio" name="q20" value="c"> c) 24</label>
+      </div>
+      <div class="explanation">Pjesëtimi dhe shumëzimi kanë të njëjtën përparësi. Veprojmë nga e majta në të djathtë: 120 : 5 = 24; 24 × 2 = 48.</div>
+    </div>
+
+    <div class="level-title">
+      NIVELI III – ARSYETIM DHE PROBLEMA
+      <small>10 pyetje × 3 pikë = 30 pikë</small>
+    </div>
+
+    <div class="question" data-q="q21">
+      <h3>21. Një bibliotekë kishte 2450 libra. U dhuruan 685 libra dhe më pas u blenë 790 libra të rinj. Sa libra ka tani biblioteka?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q21" value="a"> a) 2555 libra</label>
+        <label class="option"><input type="radio" name="q21" value="b"> b) 985 libra</label>
+        <label class="option"><input type="radio" name="q21" value="c"> c) 1075 libra</label>
+      </div>
+      <div class="explanation">2450 − 685 = 1765. Pastaj 1765 + 790 = 2555 libra.</div>
+    </div>
+
+    <div class="question" data-q="q22">
+      <h3>22. Gjej vlerën e shprehjes: 240 − [36 : 6 + 4 × (15 − 9)].</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q22" value="a"> a) 216</label>
+        <label class="option"><input type="radio" name="q22" value="b"> b) 210</label>
+        <label class="option"><input type="radio" name="q22" value="c"> c) 204</label>
+      </div>
+      <div class="explanation">15 − 9 = 6; 36 : 6 = 6; 4 × 6 = 24. Brenda kllapave: 6 + 24 = 30. Në fund: 240 − 30 = 210.</div>
+    </div>
+
+    <div class="question" data-q="q23">
+      <h3>23. Temperatura në mëngjes ishte −12°C. Gjatë ditës u rrit me 7°C dhe në mbrëmje ra me 5°C. Sa ishte temperatura në mbrëmje?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q23" value="a"> a) −10°C</label>
+        <label class="option"><input type="radio" name="q23" value="b"> b) 0°C</label>
+        <label class="option"><input type="radio" name="q23" value="c"> c) −14°C</label>
+      </div>
+      <div class="explanation">−12 + 7 = −5. Pastaj −5 − 5 = −10°C.</div>
+    </div>
+
+    <div class="question" data-q="q24">
+      <h3>24. Një shkollë bleu 25 kuti me nga 51 fletore secila. Sa fletore bleu gjithsej?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q24" value="a"> a) 1250</label>
+        <label class="option"><input type="radio" name="q24" value="b"> b) 1275</label>
+        <label class="option"><input type="radio" name="q24" value="c"> c) 1300</label>
+      </div>
+      <div class="explanation">25 × 51 = 25 × (50 + 1) = 1250 + 25 = 1275 fletore.</div>
+    </div>
+
+    <div class="question" data-q="q25">
+      <h3>25. Një numër pjesëtohet me 18 dhe herësi është 14, ndërsa mbetja është 11. Cili është numri?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q25" value="a"> a) 263</label>
+        <label class="option"><input type="radio" name="q25" value="b"> b) 252</label>
+        <label class="option"><input type="radio" name="q25" value="c"> c) 265</label>
+      </div>
+      <div class="explanation">Numri = pjesëtuesi × herësi + mbetja = 18 × 14 + 11 = 252 + 11 = 263.</div>
+    </div>
+
+    <div class="question" data-q="q26">
+      <h3>26. Një sallë ka 25 rreshta me nga 36 karrige. Sa karrige ka gjithsej?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q26" value="a"> a) 850</label>
+        <label class="option"><input type="radio" name="q26" value="b"> b) 900</label>
+        <label class="option"><input type="radio" name="q26" value="c"> c) 925</label>
+      </div>
+      <div class="explanation">25 × 36 = 25 × (30 + 6) = 750 + 150 = 900 karrige.</div>
+    </div>
+
+    <div class="question" data-q="q27">
+      <h3>27. Arta bleu 2,5 kg mollë me çmim 1,80 € për kg dhe 1,5 kg dardha me çmim 2,40 € për kg. Sa pagoi gjithsej?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q27" value="a"> a) 8,10 €</label>
+        <label class="option"><input type="radio" name="q27" value="b"> b) 7,80 €</label>
+        <label class="option"><input type="radio" name="q27" value="c"> c) 9,10 €</label>
+      </div>
+      <div class="explanation">Mollët: 2,5 × 1,80 = 4,50 €. Dardhat: 1,5 × 2,40 = 3,60 €. Gjithsej: 4,50 + 3,60 = 8,10 €.</div>
+    </div>
+
+    <div class="question" data-q="q28">
+      <h3>28. Sa është 7,2 : 0,6?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q28" value="a"> a) 1,2</label>
+        <label class="option"><input type="radio" name="q28" value="b"> b) 120</label>
+        <label class="option"><input type="radio" name="q28" value="c"> c) 12</label>
+      </div>
+      <div class="explanation">Shumëzojmë pjesëtuesin dhe të pjesëtueshmin me 10: 72 : 6 = 12.</div>
+    </div>
+
+    <div class="question" data-q="q29">
+      <h3>29. Një copë pëlhure ka gjatësi 4,8 m. Sa metra pëlhurë duhen për 3,5 copa me këtë gjatësi?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q29" value="a"> a) 16,8 m</label>
+        <label class="option"><input type="radio" name="q29" value="b"> b) 15,8 m</label>
+        <label class="option"><input type="radio" name="q29" value="c"> c) 17,8 m</label>
+      </div>
+      <div class="explanation">4,8 × 3,5 = 4,8 × (3 + 0,5) = 14,4 + 2,4 = 16,8 m.</div>
+    </div>
+
+    <div class="question" data-q="q30">
+      <h3>30. Një familje ka 150 €. Ajo blen 2,5 kg mish me çmim 8,40 €/kg dhe 3 kg fruta me çmim 2,60 €/kg. Sa para i mbeten?</h3>
+      <div class="options">
+        <label class="option"><input type="radio" name="q30" value="a"> a) 120,00 €</label>
+        <label class="option"><input type="radio" name="q30" value="b"> b) 121,20 €</label>
+        <label class="option"><input type="radio" name="q30" value="c"> c) 122,80 €</label>
+      </div>
+      <div class="explanation">Mishi: 2,5 × 8,40 = 21,00 €. Frutat: 3 × 2,60 = 7,80 €. Shpenzimet: 28,80 €. Paratë e mbetura: 150 − 28,80 = 121,20 €.</div>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="primary" id="finishBtn" onclick="finishTest()">Përfundo testin</button>
+      <button type="button" class="secondary" onclick="resetTest()">Rifillo testin</button>
+    </div>
+
+  </form>
+
+  <section class="result" id="result">
+    <h2>Rezultati yt</h2>
+    <div class="score" id="score">0 / 60</div>
+    <p id="percentage"></p>
+    <div class="progress-wrap">
+      <div class="progress" id="progress"></div>
+    </div>
+    <h3 id="grade"></h3>
+    <p id="correctCount"></p>
+    <p id="wrongCount"></p>
+    <p id="unansweredCount"></p>
+    <p><strong>Shiko shpjegimet te secila pyetje për të kuptuar gabimet.</strong></p>
+  </section>
+
+  <div class="buttons">
+    <a class="back-link" href="matematike-klasa-6.html">← Kthehu në klasë</a>
+  </div>
+
+</main>
+
+<footer>
+  <strong>EDU SCIENCE</strong><br>
+  Shkenca përmes dijes dhe teknologjisë.<br>
+  Matematikë – Klasa 6
+</footer>
+
+<script>
+const answerKey = {
+  q1:"b", q2:"c", q3:"a", q4:"b", q5:"b",
+  q6:"c", q7:"a", q8:"a", q9:"b", q10:"c",
+  q11:"b", q12:"a", q13:"b", q14:"a", q15:"b",
+  q16:"a", q17:"a", q18:"b", q19:"c", q20:"b",
+  q21:"a", q22:"b", q23:"a", q24:"b", q25:"a",
+  q26:"b", q27:"a", q28:"c", q29:"a", q30:"b"
+};
+
+const points = {};
+for (let i = 1; i <= 30; i++) {
+  points["q" + i] = i <= 10 ? 1 : (i <= 20 ? 2 : 3);
+}
+
+function finishTest() {
+  let total = 0;
+  let correct = 0;
+  let wrong = 0;
+  let unanswered = 0;
+
+  for (let i = 1; i <= 30; i++) {
+    const q = "q" + i;
+    const selected = document.querySelector('input[name="' + q + '"]:checked');
+    const question = document.querySelector('[data-q="' + q + '"]');
+    const options = question.querySelectorAll(".option");
+    const explanation = question.querySelector(".explanation");
+
+    options.forEach(option => {
+      option.classList.remove("correct", "wrong");
+      const input = option.querySelector("input");
+      if (input.value === answerKey[q]) {
+        option.classList.add("correct");
+      }
+      if (selected && input.checked && input.value !== answerKey[q]) {
+        option.classList.add("wrong");
+      }
+    });
+
+    explanation.style.display = "block";
+
+    if (!selected) {
+      unanswered++;
+    } else if (selected.value === answerKey[q]) {
+      total += points[q];
+      correct++;
+    } else {
+      wrong++;
+    }
+  }
+
+  const percent = Math.round((total / 60) * 100);
+
+  document.getElementById("score").textContent = total + " / 60 pikë";
+  document.getElementById("percentage").textContent = "Përqindja e arritur: " + percent + "%";
+  document.getElementById("progress").style.width = percent + "%";
+  document.getElementById("correctCount").textContent = "Përgjigje të sakta: " + correct;
+  document.getElementById("wrongCount").textContent = "Përgjigje të gabuara: " + wrong;
+  document.getElementById("unansweredCount").textContent = "Pyetje pa përgjigje: " + unanswered;
+
+  let message = "";
+  if (percent >= 90) {
+    message = "Shkëlqyeshëm! Ke zotëruar shumë mirë njohuritë.";
+  } else if (percent >= 75) {
+    message = "Shumë mirë! Vazhdo të ushtrohesh.";
+  } else if (percent >= 60) {
+    message = "Mirë! Ka ende disa njohuri për të përforcuar.";
+  } else if (percent >= 40) {
+    message = "Duhet më shumë përsëritje dhe ushtrime.";
+  } else {
+    message = "Rikthehu te temat mësimore dhe provo përsëri.";
+  }
+
+  document.getElementById("grade").textContent = message;
+  document.getElementById("result").style.display = "block";
+  document.getElementById("finishBtn").disabled = true;
+
+  document.querySelectorAll("#testForm input").forEach(input => {
+    input.disabled = true;
+  });
+
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function resetTest() {
+  document.getElementById("testForm").reset();
+
+  document.querySelectorAll(".option").forEach(option => {
+    option.classList.remove("correct", "wrong");
+    option.querySelector("input").disabled = false;
+  });
+
+  document.querySelectorAll(".explanation").forEach(item => {
+    item.style.display = "none";
+  });
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("finishBtn").disabled = false;
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+</script>
+
+</body>
+</html>
