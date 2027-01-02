@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematikë klasa 6 – Shumëzimi i numrave dhjetorë. Mëso rregullin, zgjidh shembuj dhe ushtrohu në mënyrë interaktive.">
+<title>Shumëzimi i numrave dhjetorë – Zbulojmë | EDU SCIENCE</title>
+
+<style>
+:root{
+ --navy:#102b50;
+ --blue:#1677d2;
+ --cyan:#45d6c5;
+ --light:#eef6ff;
+ --text:#26384d;
+ --muted:#64748b;
+ --border:#dce7f3;
+ --green:#16845b;
+ --red:#c43d4d;
+ --orange:#e58a20;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f3f7fc;
+ color:var(--text);
+ line-height:1.7;
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:16px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+.tagline{
+ font-size:12px;
+ color:#cbdcf0;
+ border-left:3px solid var(--cyan);
+ padding-left:10px;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:14px;
+ font-size:14px;
+}
+nav a:hover{color:var(--cyan)}
+.hero{
+ background:linear-gradient(125deg,#102b50,#1467a8);
+ color:white;
+ padding:45px 6%;
+ overflow:hidden;
+ position:relative;
+}
+.hero:after{
+ content:"2,5 × 1,2";
+ position:absolute;
+ right:4%;
+ top:20px;
+ font-size:clamp(35px,7vw,75px);
+ font-weight:bold;
+ color:rgba(255,255,255,.09);
+ transform:rotate(-8deg);
+}
+.hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1}
+.eyebrow{
+ color:var(--cyan);
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+.hero h1{font-size:clamp(28px,4vw,43px);margin:10px 0}
+.hero p{max-width:760px;color:#e2efff;font-size:17px}
+.tag{
+ display:inline-block;
+ padding:5px 13px;
+ border-radius:20px;
+ background:rgba(69,214,197,.15);
+ color:#9af4e8;
+ border:1px solid rgba(69,214,197,.5);
+ font-size:12px;
+ font-weight:bold;
+}
+.container{max-width:1080px;margin:28px auto;padding:0 17px}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:23px;
+ margin-bottom:22px;
+ box-shadow:0 7px 22px rgba(16,43,80,.07);
+}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:#145c9d;margin-bottom:7px}
+.section-label{
+ color:var(--blue);
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1px;
+ text-transform:uppercase;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+}
+.mini{
+ background:#f4f9ff;
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:12px;
+}
+.mini strong{color:var(--navy)}
+.formula{
+ background:#eaf5ff;
+ border-left:5px solid var(--blue);
+ padding:17px;
+ border-radius:10px;
+ margin:15px 0;
+ text-align:center;
+ font-size:21px;
+ font-weight:bold;
+ color:var(--navy);
+}
+.example{
+ background:#f7fbff;
+ border:1px solid #d8e8f8;
+ border-radius:12px;
+ padding:17px;
+ margin:15px 0;
+}
+.step{
+ border-left:3px solid var(--cyan);
+ padding:7px 13px;
+ margin:9px 0;
+ background:white;
+}
+.answer{
+ color:var(--green);
+ font-weight:bold;
+}
+.warning{
+ background:#fff7e9;
+ border-left:4px solid var(--orange);
+ padding:13px;
+ border-radius:8px;
+ margin:14px 0;
+}
+.tip{
+ background:#eafaf5;
+ border-left:4px solid var(--green);
+ padding:13px;
+ border-radius:8px;
+ margin:14px 0;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:10px 17px;
+ background:var(--blue);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 3px 5px 0;
+}
+button:hover{filter:brightness(.92)}
+input,select{
+ padding:10px;
+ border:1px solid #bdcddd;
+ border-radius:8px;
+ font-size:15px;
+ max-width:100%;
+}
+.interactive{
+ background:#f3f8ff;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:18px;
+ margin:15px 0;
+}
+.result{
+ margin-top:12px;
+ padding:12px;
+ border-radius:8px;
+ font-weight:bold;
+ min-height:42px;
+}
+.correct{background:#e5f8ef;color:#126b48}
+.incorrect{background:#fff0f0;color:#ad2938}
+.question{
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:15px;
+ margin:13px 0;
+ background:#fff;
+}
+.question label{display:block;margin:5px 0;cursor:pointer}
+footer{
+ background:var(--navy);
+ color:#d4e2f2;
+ text-align:center;
+ padding:23px;
+ margin-top:35px;
+ font-size:13px;
+}
+table{border-collapse:collapse;width:100%;margin:13px 0}
+th,td{border:1px solid var(--border);padding:9px;text-align:center}
+th{background:#eaf3fc;color:var(--navy)}
+@media(max-width:650px){
+ header{align-items:flex-start}
+ nav{width:100%}
+ nav a{margin:0 10px 0 0}
+ .card{padding:17px}
+ .hero{padding:35px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <div class="tagline">Shkenca përmes dijes dhe teknologjisë</div>
+ </div>
+ <nav>
+  <a href="index.html">⌂ Kryefaqja</a>
+  <a href="matematike.html">Matematikë</a>
+  <a href="matematike-klasa-6.html">Klasa 6</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">MATEMATIKË • KLASA 6</div>
+  <h1>Shumëzimi i numrave dhjetorë</h1>
+  <p>
+   Si shumëzohen numrat dhjetorë? Si e përcaktojmë vendin e presjes
+   dhjetore në rezultat? Zbulo rregullin përmes shembujve dhe situatave
+   nga jeta e përditshme.
+  </p>
+  <span class="tag">TEMA 20 • ZBULOJMË</span>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="card">
+ <div class="section-label">01 • Situata e të nxënit</div>
+ <h2>Sa kushtojnë 2,5 kg mollë?</h2>
+ <p>
+  Në një dyqan, 1 kg mollë kushton 1,20 €. Një familje blen 2,5 kg mollë.
+  Sa para duhet të paguajë?
+ </p>
+
+ <div class="grid">
+  <div class="mini">
+   <strong>Çmimi për 1 kg</strong>
+   <h3>1,20 €</h3>
+  </div>
+  <div class="mini">
+   <strong>Sasia e blerë</strong>
+   <h3>2,5 kg</h3>
+  </div>
+  <div class="mini">
+   <strong>Veprimi</strong>
+   <h3>1,20 × 2,5</h3>
+  </div>
+ </div>
+
+ <p>
+  Për të gjetur çmimin e përgjithshëm, shumëzojmë çmimin për një kilogram
+  me sasinë e blerë.
+ </p>
+ <div class="formula">1,20 × 2,5 = 3,00 €</div>
+ <p>
+  Familja duhet të paguajë <strong>3 euro</strong>.
+  Por si e kryejmë këtë shumëzim pa u ngatërruar me presjen dhjetore?
+  Këtë do ta zbulojmë në këtë mësim.
+ </p>
+</section>
+
+<section class="card">
+ <div class="section-label">02 • Çfarë do të mësojmë?</div>
+ <h2>Rezultatet e të nxënit</h2>
+ <div class="grid">
+  <div class="mini">
+   <h3>Niveli bazë</h3>
+   <p>Identifikon numrat dhjetorë dhe shumëzon numra dhjetorë me numra natyrorë.</p>
+  </div>
+  <div class="mini">
+   <h3>Niveli mesatar</h3>
+   <p>Zbaton rregullin e shumëzimit të dy numrave dhjetorë dhe vendos saktë presjen.</p>
+  </div>
+  <div class="mini">
+   <h3>Niveli i avancuar</h3>
+   <p>Zgjidh problema praktike që përfshijnë shumëzimin e numrave dhjetorë dhe arsyeton zgjidhjen.</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-label">03 • Rikujtojmë njohuritë</div>
+ <h2>Çfarë është numri dhjetor?</h2>
+ <p>
+  Numri dhjetor është numër që ka pjesë të plotë dhe pjesë dhjetore,
+  të ndara nga presja dhjetore.
+ </p>
+
+ <div class="formula">3,45 = 3 + 0,4 + 0,05</div>
+
+ <table>
+  <tr>
+   <th>Numri</th>
+   <th>Pjesa e plotë</th>
+   <th>Të dhjetat</th>
+   <th>Të qindtat</th>
+  </tr>
+  <tr><td>2,5</td><td>2</td><td>5</td><td>0</td></tr>
+  <tr><td>4,28</td><td>4</td><td>2</td><td>8</td></tr>
+  <tr><td>0,76</td><td>0</td><td>7</td><td>6</td></tr>
+ </table>
+
+ <div class="tip">
+  <strong>Kujdes:</strong> Shifra e parë pas presjes tregon të dhjetat,
+  ndërsa shifra e dytë tregon të qindtat.
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-label">04 • Zbulojmë rregullin</div>
+ <h2>Si shumëzohen numrat dhjetorë?</h2>
+
+ <p>
+  Për të shumëzuar dy numra dhjetorë, fillimisht i shumëzojmë sikur të
+  ishin numra natyrorë. Pastaj vendosim presjen dhjetore në rezultat.
+ </p>
+
+ <div class="formula">
+  Numri i shifrave dhjetore në rezultat =
+  shuma e shifrave dhjetore të faktorëve
+ </div>
+
+ <h3>Shembulli 1: 2,4 × 3</h3>
+ <div class="example">
+  <div class="step"><strong>Hapi 1:</strong> Përkohësisht e heqim presjen dhe llogarisim 24 × 3.</div>
+  <div class="step"><strong>Hapi 2:</strong> 24 × 3 = 72.</div>
+  <div class="step"><strong>Hapi 3:</strong> Numri 2,4 ka një shifër pas presjes.</div>
+  <div class="step"><strong>Hapi 4:</strong> Vendosim një shifër pas presjes në rezultat.</div>
+  <div class="formula">2,4 × 3 = 7,2</div>
+ </div>
+
+ <h3>Shembulli 2: 1,25 × 4</h3>
+ <div class="example">
+  <div class="step">125 × 4 = 500</div>
+  <div class="step">Numri 1,25 ka dy shifra pas presjes.</div>
+  <div class="step">Vendosim dy shifra pas presjes: 5,00.</div>
+  <div class="formula">1,25 × 4 = 5,00 = 5</div>
+ </div>
+
+ <h3>Shembulli 3: 2,3 × 1,4</h3>
+ <div class="example">
+  <div class="step">Heqim përkohësisht presjet: 23 × 14.</div>
+  <div class="step">23 × 14 = 322.</div>
+  <div class="step">
+   Faktori i parë ka 1 shifër dhjetore dhe faktori i dytë ka 1.
+   Gjithsej kemi 2 shifra dhjetore.
+  </div>
+  <div class="step">Vendosim presjen dy vende nga e djathta: 3,22.</div>
+  <div class="formula">2,3 × 1,4 = 3,22</div>
+ </div>
+
+ <div class="warning">
+  <strong>Kujdes!</strong> Mos e vendos presjen duke numëruar shifrat
+  e numrit më të madh. Numëro gjithmonë shifrat pas presjes në të dy faktorët.
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-label">05 • Mësojmë përmes krahasimit</div>
+ <h2>Pse funksionon ky rregull?</h2>
+
+ <p>
+  Le të shqyrtojmë shumëzimin 1,2 × 1,3.
+  Dimë se 1,2 = 12/10 dhe 1,3 = 13/10.
+ </p>
+
+ <div class="formula">
+  1,2 × 1,3 = (12 × 13) / 100 = 156 / 100 = 1,56
+ </div>
+
+ <p>
+  Pra, kur shumëzojmë dy numra që kanë nga një shifër pas presjes,
+  prodhimi ka dy shifra pas presjes.
+ </p>
+
+ <h3>Një tjetër mënyrë për ta kuptuar</h3>
+ <p>
+  1,2 × 1,3 mund ta mendojmë si 12 të dhjeta shumëzuar me 13 të dhjeta.
+  Kjo jep 156 të qindta, pra 1,56.
+ </p>
+</section>
+
+<section class="card">
+ <div class="section-label">06 • Simulim interaktiv</div>
+ <h2>Provo vetë shumëzimin</h2>
+ <p>
+  Shkruaj dy numra dhjetorë dhe shiko si llogaritet prodhimi.
+  Përdor presjen ose pikën për pjesën dhjetore.
+ </p>
+
+ <div class="interactive">
+  <div class="grid">
+   <div>
+    <label for="numA"><strong>Numri i parë</strong></label><br>
+    <input id="numA" type="text" value="2,4">
+   </div>
+   <div>
+    <label for="numB"><strong>Numri i dytë</strong></label><br>
+    <input id="numB" type="text" value="1,5">
+   </div>
+  </div>
+  <button onclick="calculateDecimal()">Llogarit prodhimin</button>
+  <div id="decimalResult" class="result"></div>
+ </div>
+
+ <h3>Provoje me këta shembuj</h3>
+ <button onclick="setExample('1,2','1,5')">1,2 × 1,5</button>
+ <button onclick="setExample('2,5','4')">2,5 × 4</button>
+ <button onclick="setExample('0,25','0,4')">0,25 × 0,4</button>
+ <button onclick="setExample('3,12','2,5')">3,12 × 2,5</button>
+</section>
+
+<section class="card">
+ <div class="section-label">07 • Ushtrime të zgjidhura</div>
+ <h2>Ushtrohemi hap pas hapi</h2>
+
+ <div class="example">
+  <h3>Ushtrimi 1</h3>
+  <p>Llogarit: 3,6 × 2</p>
+  <div class="step">36 × 2 = 72.</div>
+  <div class="step">Faktori 3,6 ka një shifër pas presjes.</div>
+  <div class="answer">Përgjigjja: 7,2</div>
+ </div>
+
+ <div class="example">
+  <h3>Ushtrimi 2</h3>
+  <p>Llogarit: 0,8 × 0,5</p>
+  <div class="step">8 × 5 = 40.</div>
+  <div class="step">Kemi gjithsej dy shifra pas presjes.</div>
+  <div class="step">40 bëhet 0,40.</div>
+  <div class="answer">Përgjigjja: 0,4</div>
+ </div>
+
+ <div class="example">
+  <h3>Ushtrimi 3</h3>
+  <p>Llogarit: 4,25 × 1,2</p>
+  <div class="step">425 × 12 = 5100.</div>
+  <div class="step">4,25 ka dy shifra dhjetore; 1,2 ka një.</div>
+  <div class="step">Gjithsej kemi tri shifra dhjetore.</div>
+  <div class="step">5100 bëhet 5,100 = 5,1.</div>
+  <div class="answer">Përgjigjja: 5,1</div>
+ </div>
+
+ <div class="example">
+  <h3>Ushtrimi 4</h3>
+  <p>Një metër pëlhurë kushton 3,75 €. Sa kushtojnë 2,4 metra?</p>
+  <div class="step">Shkruajmë veprimin: 3,75 × 2,4.</div>
+  <div class="step">375 × 24 = 9000.</div>
+  <div class="step">Kemi gjithsej tri shifra dhjetore.</div>
+  <div class="step">9000 bëhet 9,000.</div>
+  <div class="answer">Përgjigjja: 9 €.</div>
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-label">08 • Ushtrime të diferencuara</div>
+ <h2>Provo njohuritë e tua</h2>
+
+ <h3>Niveli I – Bazë</h3>
+ <p>Llogarit prodhimet:</p>
+ <ol>
+  <li>2,5 × 2 = ______</li>
+  <li>1,4 × 3 = ______</li>
+  <li>0,6 × 5 = ______</li>
+  <li>3,2 × 4 = ______</li>
+  <li>0,25 × 2 = ______</li>
+ </ol>
+
+ <h3>Niveli II – Mesatar</h3>
+ <p>Llogarit me kujdes vendosjen e presjes:</p>
+ <ol start="6">
+  <li>1,2 × 1,5 = ______</li>
+  <li>2,4 × 1,3 = ______</li>
+  <li>0,8 × 0,7 = ______</li>
+  <li>3,25 × 1,2 = ______</li>
+  <li>4,08 × 2,5 = ______</li>
+ </ol>
+
+ <h3>Niveli III – I avancuar</h3>
+ <ol start="11">
+  <li>Një shishe përmban 1,25 litra ujë. Sa litra ujë përmbajnë 8 shishe të tilla?</li>
+  <li>Një metër kabllo kushton 2,75 €. Sa kushtojnë 3,6 metra?</li>
+  <li>Një makinë përshkon 12,5 km në një orë. Sa kilometra përshkon për 2,4 orë, nëse ruan të njëjtën shpejtësi?</li>
+  <li>Gjej numrin që mungon: □ × 1,5 = 6,75.</li>
+  <li>Një drejtkëndësh ka gjatësi 4,5 cm dhe gjerësi 2,4 cm. Gjej syprinën e tij.</li>
+ </ol>
+
+ <button onclick="showAnswers()">Shfaq përgjigjet</button>
+ <div id="exerciseAnswers" class="result" style="display:none">
+  <strong>Përgjigjet:</strong><br>
+  1) 5; 2) 4,2; 3) 3; 4) 12,8; 5) 0,5;<br>
+  6) 1,8; 7) 3,12; 8) 0,56; 9) 3,9; 10) 10,2;<br>
+  11) 10 L; 12) 9,9 €; 13) 30 km; 14) 4,5; 15) 10,8 cm².
+ </div>
+</section>
+
+<section class="card">
+ <div class="section-label">09 • Kontrollojmë njohuritë</div>
+ <h2>Test i shkurtër interaktiv</h2>
+ <p>Zgjidh alternativën e saktë për secilën pyetje.</p>
+
+ <form id="quiz">
+  <div class="question">
+   <strong>1. Sa është 2,5 × 4?</strong>
+   <label><input type="radio" name="q1" value="a"> 1</label>
+   <label><input type="radio" name="q1" value="b"> 10</label>
+   <label><input type="radio" name="q1" value="c"> 100</label>
+  </div>
+
+  <div class="question">
+   <strong>2. Sa është 1,2 × 1,5?</strong>
+   <label><input type="radio" name="q2" value="a"> 1,8</label>
+   <label><input type="radio" name="q2" value="b"> 18</label>
+   <label><input type="radio" name="q2" value="c"> 0,18</label>
+  </div>
+
+  <div class="question">
+   <strong>3. Sa shifra pas presjes do të ketë prodhimi 2,34 × 1,2?</strong>
+   <label><input type="radio" name="q3" value="a"> Një</label>
+   <label><input type="radio" name="q3" value="b"> Dy</label>
+   <label><input type="radio" name="q3" value="c"> Tri</label>
+  </div>
+
+  <div class="question">
+   <strong>4. Sa është 0,4 × 0,5?</strong>
+   <label><input type="radio" name="q4" value="a"> 2</label>
+   <label><input type="radio" name="q4" value="b"> 0,2</label>
+   <label><input type="radio" name="q4" value="c"> 0,02</label>
+  </div>
+
+  <div class="question">
+   <strong>5. Sa është 3,25 × 2?</strong>
+   <label><input type="radio" name="q5" value="a"> 6,5</label>
+   <label><input type="radio" name="q5" value="b"> 65</label>
+   <label><input type="radio" name="q5" value="c"> 0,65</label>
+  </div>
+
+  <button type="button" onclick="checkQuiz()">Kontrollo testin</button>
+  <button type="reset" onclick="resetQuiz()">Fillo përsëri</button>
+ </form>
+ <div id="quizResult" class="result"></div>
+</section>
+
+<section class="card">
+ <div class="section-label">10 • Përmbledhim</div>
+ <h2>Çfarë duhet të mbajmë mend?</h2>
+ <ul>
+  <li>Shumëzimi i numrave dhjetorë fillon duke shumëzuar sikur numrat të ishin natyrorë.</li>
+  <li>Në rezultat vendosim presjen duke numëruar shifrat dhjetore të të dy faktorëve.</li>
+  <li>Numri i shifrave dhjetore në prodhim është shuma e shifrave dhjetore të faktorëve, duke plotësuar me zero në të majtë kur është e nevojshme.</li>
+  <li>Zeroja në fund të pjesës dhjetore mund të hiqet: 5,00 = 5.</li>
+  <li>Shumëzimi i numrave dhjetorë përdoret në blerje, matje, llogaritje të gjatësive dhe situata të tjera praktike.</li>
+ </ul>
+ <div class="formula">2,4 × 1,5 = 3,60 = 3,6</div>
+</section>
+
+<section class="card">
+ <div class="section-label">11 • Detyrë shtëpie</div>
+ <h2>Ushtrohu në shtëpi</h2>
+ <ol>
+  <li>Gjej prodhimin: 3,4 × 2,5.</li>
+  <li>Llogarit: 0,35 × 0,8.</li>
+  <li>Një kilogram djathë kushton 8,40 €. Sa kushtojnë 1,5 kg?</li>
+  <li>Një vrapues përshkon 2,75 km çdo ditë. Sa kilometra përshkon për 4 ditë?</li>
+  <li>Shpjego me fjalët e tua pse te prodhimi 1,25 × 1,2 vendosim tri shifra pas presjes para se të heqim zerot e panevojshme.</li>
+ </ol>
+</section>
+
+</main>
+
+<footer>
+ EDU SCIENCE • Shkenca përmes dijes dhe teknologjisë
+</footer>
+
+<script>
+function parseDecimal(id){
+ const raw=document.getElementById(id).value.trim().replace(",",".");
+ if(raw==="" || !Number.isFinite(Number(raw))) return null;
+ return Number(raw);
+}
+
+function formatDecimal(n){
+ return Number(n.toFixed(10)).toString().replace(".",",");
+}
+
+function countDecimalPlaces(s){
+ const normalized=s.trim().replace(",",".");
+ if(!normalized.includes(".")) return 0;
+ return normalized.split(".")[1].length;
+}
+
+function calculateDecimal(){
+ const a=parseDecimal("numA");
+ const b=parseDecimal("numB");
+ const output=document.getElementById("decimalResult");
+
+ if(a===null || b===null){
+  output.className="result incorrect";
+  output.textContent="Shkruaj dy numra të vlefshëm.";
+  return;
+ }
+
+ const product=a*b;
+ output.className="result correct";
+ output.innerHTML=
+  "Veprimi: "+formatDecimal(a)+" × "+formatDecimal(b)+
+  "<br>Prodhimi: <strong>"+formatDecimal(product)+"</strong>"+
+  "<br>Kontroll: "+a+" × "+b+" = "+product;
+}
+
+function setExample(a,b){
+ document.getElementById("numA").value=a;
+ document.getElementById("numB").value=b;
+ calculateDecimal();
+}
+
+function showAnswers(){
+ const box=document.getElementById("exerciseAnswers");
+ box.style.display=box.style.display==="none"?"block":"none";
+}
+
+function checkQuiz(){
+ const correct={q1:"b",q2:"a",q3:"c",q4:"b",q5:"a"};
+ let score=0;
+ let unanswered=0;
+
+ for(const q in correct){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected){unanswered++;continue;}
+  if(selected.value===correct[q])score++;
+ }
+
+ const output=document.getElementById("quizResult");
+ output.className="result "+(score>=4?"correct":"incorrect");
+ output.textContent="Rezultati: "+score+" nga 5 pikë. "+
+  (unanswered>0?"Ke lënë "+unanswered+" pyetje pa përgjigje. ":"")+
+  (score===5?"Shkëlqyeshëm!":score>=3?"Mirë! Rishiko pyetjet ku gabove.":"Rikthehu te shembujt dhe provo përsëri.");
+}
+
+function resetQuiz(){
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("quizResult").className="result";
+}
+</script>
+
+</body>
+</html>
