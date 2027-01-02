@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Përdorimi i numrave negativë – Eksplorojmë, Matematikë Klasa 6, EDU SCIENCE.">
+<title>Përdorimi i numrave negativë – Eksplorojmë | EDU SCIENCE</title>
+<style>
+:root{
+  --navy:#102b50;
+  --blue:#1677d2;
+  --cyan:#45d6c5;
+  --light:#f3f8ff;
+  --text:#24364b;
+  --muted:#64748b;
+  --border:#dce7f3;
+  --green:#16865b;
+  --red:#d94b55;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{background:linear-gradient(125deg,#102b50,#155da4);color:white;padding:52px 7%;position:relative;overflow:hidden}
+.hero:after{content:"− 0 +";position:absolute;right:7%;top:20px;font-size:90px;font-weight:900;color:rgba(255,255,255,.08)}
+.hero-content{max-width:850px;position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(69,214,197,.18);color:#8ff5e8;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:bold}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:15px 0 10px}
+.hero p{max-width:700px;color:#e0edff;font-size:17px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.back{display:inline-block;color:var(--blue);text-decoration:none;font-weight:bold;margin-bottom:20px}
+.section{background:white;border:1px solid var(--border);border-radius:17px;padding:24px;margin-bottom:22px;box-shadow:0 5px 18px rgba(16,43,80,.045)}
+h2{color:var(--navy);font-size:24px;margin-top:0}
+h3{color:#155da4;margin-bottom:8px}
+p{margin:9px 0}
+.callout{background:#eaf5ff;border-left:5px solid var(--blue);padding:15px 17px;border-radius:9px;margin:15px 0}
+.good{background:#eaf8f2;border-left:5px solid var(--green);padding:14px 16px;border-radius:9px;margin:13px 0}
+.example{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:16px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini{background:#f7faff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.mini strong{color:var(--navy)}
+.number{color:var(--blue);font-weight:800}
+.numberline-wrap{overflow-x:auto;padding:15px 5px}
+.numberline{min-width:570px;display:flex;align-items:center;justify-content:space-between;position:relative;padding:27px 5px 10px}
+.numberline:before{content:"";position:absolute;height:4px;background:#8ca7c4;left:12px;right:12px;top:45px}
+.point{position:relative;z-index:1;text-align:center;width:35px}
+.point span{display:block;width:15px;height:15px;background:var(--blue);border:3px solid white;outline:1px solid var(--blue);border-radius:50%;margin:0 auto 12px}
+.point b{font-size:14px}
+.point.neg b{color:var(--red)}
+.point.zero b{color:var(--navy)}
+.point.pos b{color:var(--green)}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+input[type=number],input[type=text],select{padding:10px 12px;border:1px solid #b9cadd;border-radius:8px;font-size:16px;max-width:220px}
+button{background:var(--blue);color:white;border:0;padding:10px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#105da9}
+.result{background:#f0f6ff;padding:13px;border-radius:9px;margin-top:12px;font-weight:bold}
+.question{border:1px solid var(--border);padding:15px;border-radius:11px;margin:13px 0}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.feedback{font-weight:bold;margin-top:8px}
+.correct{color:var(--green)}
+.wrong{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:center}
+th{background:#eaf3ff;color:var(--navy)}
+footer{background:var(--navy);color:#dceaff;text-align:center;padding:25px 15px;margin-top:35px}
+footer strong{color:var(--cyan)}
+@media(max-width:600px){header{padding:14px 5%}nav{gap:10px}.hero{padding:40px 6%}.section{padding:18px}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EDU <span>SCIENCE</span></div>
+  <nav>
+    <a href="index.html">⌂ Kryefaqja</a>
+    <a href="fizike.html">Fizikë</a>
+    <a href="matematike.html">Matematikë</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">MATEMATIKË · KLASA 6 · EKSPLOROJMË</span>
+    <h1>Përdorimi i numrave negativë</h1>
+    <p>Eksploro krahasimin, renditjen dhe përdorimin e numrave negativë në situata reale. Arsyeto, llogarit dhe zgjidh problema.</p>
+  </div>
+</section>
+<main class="container">
+<a class="back" href="matematike-klasa-6.html">← Kthehu te Matematikë Klasa 6</a>
+<section class="section">
+<h2>🎯 Situata e të nxënit</h2>
+<p>Një stacion meteorologjik regjistroi këto temperatura gjatë pesë ditëve:</p>
+<table>
+<tr><th>Dita</th><th>Temperatura</th></tr>
+<tr><td>E hënë</td><td>−6°C</td></tr>
+<tr><td>E martë</td><td>−2°C</td></tr>
+<tr><td>E mërkurë</td><td>+1°C</td></tr>
+<tr><td>E enjte</td><td>−4°C</td></tr>
+<tr><td>E premte</td><td>+3°C</td></tr>
+</table>
+<p>Vëzhgo të dhënat dhe përgjigju:</p>
+<ul>
+<li>Cila ditë ishte më e ftohta?</li>
+<li>Cila ditë ishte më e ngrohta?</li>
+<li>Në cilat ditë temperatura ishte nën zero?</li>
+<li>Si mund t'i renditim temperaturat nga më e ulëta te më e larta?</li>
+</ul>
+<div class="callout"><strong>Pyetja kryesore:</strong> Si na ndihmojnë numrat negativë të përshkruajmë dhe krahasojmë situata të ndryshme?</div>
+</section>
+<section class="section">
+<h2>📌 Rezultatet e të nxënit</h2>
+<div class="grid">
+<div class="mini"><strong>Niveli bazë</strong><p>Identifikon numrat negativë dhe pozitivë dhe i vendos në boshtin numerik.</p></div>
+<div class="mini"><strong>Niveli mesatar</strong><p>Krahason dhe rendit numra të plotë duke përdorur shenjat e krahasimit.</p></div>
+<div class="mini"><strong>Niveli i avancuar</strong><p>Zgjidh problema me numra negativë dhe shpjegon arsyetimin e përdorur.</p></div>
+</div>
+</section>
+<section class="section">
+<h2>1. Rikujtojmë boshtin numerik</h2>
+<p>Në boshtin numerik:</p>
+<ul>
+<li>Numrat negativë ndodhen në të majtë të zeros.</li>
+<li>Numri zero është pika ndarëse.</li>
+<li>Numrat pozitivë ndodhen në të djathtë të zeros.</li>
+</ul>
+<div class="numberline-wrap">
+<div class="numberline">
+<div class="point neg"><span></span><b>−5</b></div>
+<div class="point neg"><span></span><b>−4</b></div>
+<div class="point neg"><span></span><b>−3</b></div>
+<div class="point neg"><span></span><b>−2</b></div>
+<div class="point neg"><span></span><b>−1</b></div>
+<div class="point zero"><span></span><b>0</b></div>
+<div class="point pos"><span></span><b>+1</b></div>
+<div class="point pos"><span></span><b>+2</b></div>
+<div class="point pos"><span></span><b>+3</b></div>
+<div class="point pos"><span></span><b>+4</b></div>
+<div class="point pos"><span></span><b>+5</b></div>
+</div>
+</div>
+<div class="good"><strong>Rregulli kryesor:</strong> Në boshtin numerik, numri që ndodhet më djathtas është më i madh.</div>
+</section>
+<section class="section">
+<h2>2. Krahasojmë numrat negativë</h2>
+<p>Kur krahasojmë dy numra negativë, nuk duhet të mendojmë se numri me shifrën më të madhe është gjithmonë më i vogël apo më i madh. Duhet të shohim pozicionin e tij në bosht.</p>
+<div class="example">
+<h3>Shembulli 1</h3>
+<p>Krahaso −3 dhe −8.</p>
+<p>−3 ndodhet më djathtas se −8.</p>
+<p><strong>−3 &gt; −8</strong></p>
+</div>
+<div class="example">
+<h3>Shembulli 2</h3>
+<p>Krahaso −10 dhe −6.</p>
+<p>−10 ndodhet më majtas se −6.</p>
+<p><strong>−10 &lt; −6</strong></p>
+</div>
+<div class="example">
+<h3>Shembulli 3</h3>
+<p>Krahaso −4 dhe +4.</p>
+<p>Çdo numër pozitiv është më i madh se çdo numër negativ.</p>
+<p><strong>−4 &lt; +4</strong></p>
+</div>
+<div class="callout">
+<strong>Kujdes!</strong> −9 është më i vogël se −2, edhe pse 9 është më i madh se 2. Në boshtin numerik, −9 ndodhet më majtas.
+</div>
+</section>
+<section class="section">
+<h2>3. Renditja e numrave të plotë</h2>
+<p>Për të renditur numrat nga më i vogli te më i madhi, fillojmë nga ana e majtë e boshtit numerik dhe lëvizim djathtas.</p>
+<div class="example">
+<h3>Shembull i zgjidhur</h3>
+<p>Rendit numrat: +3, −5, 0, −1, +6, −3.</p>
+<p><strong>Hapi 1:</strong> Gjejmë numrat negativë: −5, −3, −1.</p>
+<p><strong>Hapi 2:</strong> I renditim nga më i vogli: −5, −3, −1.</p>
+<p><strong>Hapi 3:</strong> Vendosim zeron dhe numrat pozitivë.</p>
+<p><strong>Përgjigjja:</strong> −5, −3, −1, 0, +3, +6.</p>
+</div>
+</section>
+<section class="section">
+<h2>4. Ndryshimi i temperaturës</h2>
+<p>Temperaturat mund të jenë negative, zero ose pozitive. Për të gjetur ndryshimin midis dy temperaturave, mund të numërojmë sa gradë larg janë ato në boshtin numerik.</p>
+<div class="example">
+<h3>Shembulli 1</h3>
+<p>Në mëngjes temperatura është −4°C. Në mesditë është +3°C.</p>
+<p>Nga −4 deri në 0 janë 4 gradë. Nga 0 deri në +3 janë 3 gradë.</p>
+<p>4 + 3 = 7</p>
+<p><strong>Temperatura është rritur me 7°C.</strong></p>
+</div>
+<div class="example">
+<h3>Shembulli 2</h3>
+<p>Në mëngjes temperatura është +5°C. Në mbrëmje është −2°C.</p>
+<p>Nga +5 deri në 0 janë 5 gradë. Nga 0 deri në −2 janë 2 gradë.</p>
+<p>5 + 2 = 7</p>
+<p><strong>Temperatura është ulur me 7°C.</strong></p>
+</div>
+<div class="good"><strong>Mbaj mend:</strong> Për të gjetur sa larg janë dy temperatura në boshtin numerik, numërojmë njësitë ndërmjet tyre.</div>
+</section>
+<section class="section">
+<h2>5. Problema të zgjidhura</h2>
+<div class="example">
+<h3>Problema 1 – Zhytësi</h3>
+<p>Një zhytës ndodhet 7 metra nën nivelin e detit. Një peshk noton 3 metra nën nivelin e detit.</p>
+<p><strong>Kush ndodhet më afër sipërfaqes?</strong></p>
+<p>Pozicioni i zhytësit: −7 m.</p>
+<p>Pozicioni i peshkut: −3 m.</p>
+<p>−3 &gt; −7, prandaj peshku është më afër sipërfaqes.</p>
+</div>
+<div class="example">
+<h3>Problema 2 – Ashensori</h3>
+<p>Një ndërtesë ka kate nga −2 deri në +5. Një person ndodhet në katin −2, ndërsa një tjetër në katin +4.</p>
+<p><strong>Sa kate larg janë?</strong></p>
+<p>Nga −2 deri në 0 janë 2 kate.</p>
+<p>Nga 0 deri në +4 janë 4 kate.</p>
+<p>2 + 4 = 6.</p>
+<p><strong>Përgjigjja:</strong> Janë 6 kate larg.</p>
+</div>
+<div class="example">
+<h3>Problema 3 – Gjendja e llogarisë</h3>
+<p>Një llogari ka gjendjen −12 €. Çfarë tregon kjo shifër?</p>
+<p>Shenja minus tregon se gjendja është negative. Në këtë shembull, ajo mund të përfaqësojë një detyrim prej 12 eurosh.</p>
+<p><strong>Përgjigjja:</strong> Llogaria paraqet një detyrim prej 12 €.</p>
+</div>
+</section>
+<section class="section">
+<h2>🧪 Simulim: Krahaso dy numra</h2>
+<p>Zgjidh dy numra nga −10 deri në +10. Simulimi do të tregojë cili është më i madh dhe sa njësi larg janë në boshtin numerik.</p>
+<div class="controls">
+<label for="numriA">Numri A:</label>
+<input type="number" id="numriA" min="-10" max="10" value="-6">
+<label for="numriB">Numri B:</label>
+<input type="number" id="numriB" min="-10" max="10" value="-2">
+<button onclick="krahasoNumrat()">Krahaso</button>
+</div>
+<div class="result" id="rezultatiKrahasimit" aria-live="polite">−2 është më i madh se −6. Ata janë 4 njësi larg.</div>
+</section>
+<section class="section">
+<h2>✏️ Ushtrime – Niveli bazë</h2>
+<ol>
+<li>Vendos shenjën e duhur: −4 ___ −2.</li>
+<li>Vendos shenjën e duhur: −7 ___ −9.</li>
+<li>Vendos shenjën e duhur: 0 ___ −3.</li>
+<li>Rendit nga më i vogli te më i madhi: −2, 0, +3, −5.</li>
+<li>Cila temperaturë është më e ulët: −8°C apo −3°C?</li>
+</ol>
+</section>
+<section class="section">
+<h2>🧠 Ushtrime – Niveli mesatar</h2>
+<ol>
+<li>Rendit numrat −10, +4, −6, 0, +1, −2 nga më i vogli te më i madhi.</li>
+<li>Gjej ndryshimin ndërmjet temperaturave −5°C dhe +4°C.</li>
+<li>Një zhytës ndodhet në −9 m dhe një tjetër në −4 m. Cili ndodhet më afër sipërfaqes?</li>
+<li>Një ashensor është në katin −3. Një person tjetër është në katin +2. Sa kate larg janë?</li>
+<li>Shkruaj pesë numra të plotë që janë më të mëdhenj se −4 dhe më të vegjël se +2.</li>
+</ol>
+</section>
+<section class="section">
+<h2>🚀 Ushtrime – Niveli i avancuar</h2>
+<ol>
+<li>Temperatura në një qytet ishte −8°C në mëngjes dhe +5°C në mesditë. Sa gradë u rrit temperatura?</li>
+<li>Temperatura në një qytet ishte +6°C. Gjatë natës u ul me 9°C. Sa u bë temperatura?</li>
+<li>Një zhytës ndodhet në −12 m. Ai ngjitet deri në −5 m. Sa metra është ngjitur?</li>
+<li>Një ashensor ndodhet në katin −4 dhe shkon në katin +6. Sa kate përshkon?</li>
+<li>Gjej një numër negativ që është më i madh se −8 dhe më i vogël se −3. Shkruaj të gjithë numrat e plotë që plotësojnë kushtin.</li>
+<li>Katër qytete kanë temperaturat −7°C, −1°C, +2°C dhe −4°C. Gjej ndryshimin ndërmjet temperaturës më të lartë dhe asaj më të ulët.</li>
+</ol>
+</section>
+<section class="section">
+<h2>🎯 Test për kontrollin e njohurive</h2>
+<p>Zgjidh përgjigjen e saktë.</p>
+<form id="testi">
+<div class="question">
+<strong>1. Cili është numri më i madh?</strong>
+<label><input type="radio" name="q1" value="a"> −8</label>
+<label><input type="radio" name="q1" value="b"> −3</label>
+<label><input type="radio" name="q1" value="c"> −10</label>
+<div class="feedback" id="f1"></div>
+</div>
+<div class="question">
+<strong>2. Cila renditje është nga më i vogli te më i madhi?</strong>
+<label><input type="radio" name="q2" value="a"> −1, −4, 0, +2</label>
+<label><input type="radio" name="q2" value="b"> +2, 0, −1, −4</label>
+<label><input type="radio" name="q2" value="c"> −4, −1, 0, +2</label>
+<div class="feedback" id="f2"></div>
+</div>
+<div class="question">
+<strong>3. Sa është largësia ndërmjet −5 dhe +3?</strong>
+<label><input type="radio" name="q3" value="a"> 2 njësi</label>
+<label><input type="radio" name="q3" value="b"> 8 njësi</label>
+<label><input type="radio" name="q3" value="c"> 5 njësi</label>
+<div class="feedback" id="f3"></div>
+</div>
+<div class="question">
+<strong>4. Cila temperaturë është më e ulët?</strong>
+<label><input type="radio" name="q4" value="a"> −9°C</label>
+<label><input type="radio" name="q4" value="b"> −2°C</label>
+<label><input type="radio" name="q4" value="c"> +1°C</label>
+<div class="feedback" id="f4"></div>
+</div>
+<div class="question">
+<strong>5. Një person ndodhet në katin −2 dhe tjetri në +3. Sa kate larg janë?</strong>
+<label><input type="radio" name="q5" value="a"> 1 kat</label>
+<label><input type="radio" name="q5" value="b"> 5 kate</label>
+<label><input type="radio" name="q5" value="c"> 6 kate</label>
+<div class="feedback" id="f5"></div>
+</div>
+<button type="button" onclick="kontrolloTestin()">Kontrollo përgjigjet</button>
+<button type="reset" onclick="rivendosTestin()" style="background:#64748b">Rifillo testin</button>
+<div class="result" id="rezultatiTestit" aria-live="polite">Përgjigju pyetjeve dhe kontrollo rezultatin.</div>
+</form>
+</section>
+<section class="section">
+<h2>📚 Përmbledhje</h2>
+<ul>
+<li>Numri që ndodhet më djathtas në boshtin numerik është më i madh.</li>
+<li>Ndër numrat negativë, ai që është më afër zeros është më i madh.</li>
+<li>Çdo numër pozitiv është më i madh se çdo numër negativ.</li>
+<li>Për të gjetur largësinë ndërmjet dy numrave, numërojmë njësitë ndërmjet tyre.</li>
+<li>Numrat negativë përdoren për të paraqitur temperatura nën zero, pozicione nën nivelin e detit, kate nëntokësore dhe detyrime financiare.</li>
+</ul>
+</section>
+<section class="section">
+<h2>🏠 Detyrë shtëpie</h2>
+<ol>
+<li>Rendit numrat −12, −4, +3, 0, −8, +7 nga më i vogli te më i madhi.</li>
+<li>Gjej largësinë ndërmjet −7 dhe +5 në boshtin numerik.</li>
+<li>Në mëngjes temperatura është −6°C, ndërsa në mesditë +4°C. Sa gradë është rritur?</li>
+<li>Një zhytës ndodhet në −15 m dhe ngjitet deri në −6 m. Sa metra ka përshkuar drejt sipërfaqes?</li>
+<li>Shpjego me fjalët e tua pse −3 është më i madh se −8.</li>
+</ol>
+</section>
+</main>
+<footer>
+<strong>EDU SCIENCE</strong>
+<p>Shkenca përmes dijes dhe teknologjisë.</p>
+</footer>
+<script>
+function krahasoNumrat(){
+ const aInput=document.getElementById("numriA");
+ const bInput=document.getElementById("numriB");
+ const a=Number(aInput.value);
+ const b=Number(bInput.value);
+ const out=document.getElementById("rezultatiKrahasimit");
+ if(aInput.value==="" || bInput.value==="" ||
+    !Number.isInteger(a) || !Number.isInteger(b) ||
+    a < -10 || a > 10 || b < -10 || b > 10){
+   out.textContent="Vendos dy numra të plotë nga −10 deri në +10.";
+   return;
+ }
+ if(a===b){
+   out.textContent="Numrat janë të barabartë: "+a+" = "+b+". Largësia është 0 njësi.";
+ }else{
+   const madh=a>b?a:b;
+   const vogel=a>b?b:a;
+   out.textContent=madh+" është më i madh se "+vogel+
+   ". Largësia ndërmjet tyre është "+Math.abs(a-b)+" njësi.";
+ }
+}
+function kontrolloTestin(){
+ const sakte={q1:"b",q2:"c",q3:"b",q4:"a",q5:"b"};
+ let piket=0;
+ for(let i=1;i<=5;i++){
+   const zgjedhur=document.querySelector('input[name="q'+i+'"]:checked');
+   const f=document.getElementById("f"+i);
+   if(!zgjedhur){
+     f.textContent="Nuk ke zgjedhur përgjigje.";
+     f.className="feedback wrong";
+   }else if(zgjedhur.value===sakte["q"+i]){
+     piket++;
+     f.textContent="Saktë!";
+     f.className="feedback correct";
+   }else{
+     f.textContent="Përgjigjja nuk është e saktë.";
+     f.className="feedback wrong";
+   }
+ }
+ document.getElementById("rezultatiTestit").textContent="Rezultati: "+piket+" nga 5 pikë.";
+}
+function rivendosTestin(){
+ setTimeout(()=>{
+   for(let i=1;i<=5;i++){
+     const f=document.getElementById("f"+i);
+     f.textContent="";
+     f.className="feedback";
+   }
+   document.getElementById("rezultatiTestit").textContent="Përgjigju pyetjeve dhe kontrollo rezultatin.";
+ },0);
+}
+</script>
+</body>
+</html>
